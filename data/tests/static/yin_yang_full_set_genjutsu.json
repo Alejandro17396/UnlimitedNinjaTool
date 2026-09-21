@@ -1,0 +1,29 @@
+{
+  "test_schema_version": "0.1",
+  "kind": "STATIC_EQUIPMENT_LOADOUT",
+  "id": "test:yin_yang_full_set_genjutsu",
+  "definition": "data/examples/equipment/yin_yang.json",
+  "owner_actor_id": "owner",
+  "equipped_piece_ids": [
+    "equipment_piece:yin_yang_scroll",
+    "equipment_piece:yin_yang_armor",
+    "equipment_piece:yin_yang_headband",
+    "equipment_piece:yin_yang_cloak",
+    "equipment_piece:yin_yang_boots",
+    "equipment_piece:yin_yang_belt"
+  ],
+  "assertions": [
+    {"type":"STAT_TOTAL","actor_id":"owner","stat_id":"stat:strategy_attack","operation":"ADD_FLAT","expected":86500},
+    {"type":"STAT_TOTAL","actor_id":"owner","stat_id":"stat:strategy_attack","operation":"ADD_PERCENT_POINTS","expected":15},
+    {"type":"STAT_TOTAL","actor_id":"owner","stat_id":"stat:physical_defense","operation":"ADD_FLAT","expected":173000},
+    {"type":"STAT_TOTAL","actor_id":"owner","stat_id":"stat:strategy_defense","operation":"ADD_FLAT","expected":86500},
+    {"type":"STAT_TOTAL","actor_id":"owner","stat_id":"stat:speed","operation":"ADD_FLAT","expected":86500},
+    {"type":"STAT_TOTAL","actor_id":"owner","stat_id":"stat:power","operation":"ADD_FLAT","expected":865000},
+    {"type":"STAT_TOTAL","actor_id":"owner","stat_id":"stat:agility","operation":"ADD_FLAT","expected":60000},
+    {"type":"STAT_TOTAL","actor_id":"owner","stat_id":"stat:attack","operation":"ADD_PERCENT_POINTS","expected":40},
+    {"type":"STAT_TOTAL","actor_id":"owner","stat_id":"stat:damage_rate","operation":"ADD_PERCENT_POINTS","expected":50},
+    {"type":"STAT_TOTAL","actor_id":"owner","stat_id":"stat:final_damage","operation":"ADD_PERCENT_POINTS","expected":20},
+    {"type":"STAT_TOTAL","actor_id":"owner","stat_id":"stat:weaken_enemy_attack","operation":"ADD_PERCENT_POINTS","expected":30},
+    {"type":"EXCLUDED_TRIGGER_COUNT","trigger":"ON_SKILL","expected":4}
+  ]
+}

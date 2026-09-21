@@ -1,0 +1,322 @@
+# 05 — Static Calculation v0.1
+
+## Objetivo
+Definir el comportamiento del primer evaluador útil de la aplicación sin fingir que conocemos las fórmulas internas completas del juego.
+
+El `StaticEvaluator` no intenta reconstruir el valor final del HUD cuando una fórmula es desconocida. Su responsabilidad inicial es:
+
+1. determinar qué efectos permanentes están activos;
+2. determinar a qué actores afectan;
+3. acumular contribuciones compatibles;
+4. conservar separadas las operaciones que pertenecen a etapas matemáticas distintas;
+5. producir un ledger trazable por fuente;
+6. señalar qué partes no pueden resolverse todavía.
+
+## Principio: contribution ledger antes que final stat resolver
+
+Ejemplo válido aun sin conocer `AGILITY -> SPEED`:
+
+```text
+AGILITY
+  +96,000  Senju Bangle + Bracelet
+
+SPEED
+  +86,500 flat  Equipment Boots
+  +118 pp         Natsu talent
+```
+
+El evaluador NO debe inventar:
+
+```text
+Final Speed = ...
+```
+
+hasta disponer de la fórmula correspondiente.
+
+## Familias de stats
+
+La taxonomía `ATTRIBUTE`, `COMBAT_STAT`, `RATE_STAT`, etc. sirve para clasificar datos, no para afirmar un orden matemático completo.
+
+Relaciones como:
+
+```text
+AGILITY CONTRIBUTES_TO SPEED
+POWER   CONTRIBUTES_TO HP
+```
+
+son relaciones conocidas con fórmula actualmente `UNKNOWN`.
+
+## Entrada mínima
+
+El evaluador recibe un `EvaluationContext` conceptual:
+
+```text
+actors[]
+  actorId
+  team
+  role
+  combatType
+  nature
+  characterId
+  characterGroupIds[]
+  active/alive
+  awakeningStage
+
+loadouts[]
+  equipment pieces
+  accessory pieces
+```
+
+Para v0.1 todos los actores se consideran vivos salvo que el escenario indique lo contrario.
+
+## Fase 1 — Resolver progresión / awakening
+
+Antes de aplicar efectos se construye la versión activa de cada definición.
+
+Operaciones soportadas:
+
+- `ADD_EFFECT_GROUP`
+- `REPLACE_EFFECT_GROUP`
+- `REMOVE_EFFECT_GROUP`
+- `PATCH_SKILL` (almacenado, no necesario para cálculo estático)
+
+Ejemplo Natsu:
+
+```text
+BASE
++ AW1 => group:natsu_talent_awakening = AW1
++ AW2 => REPLACE group:natsu_talent_awakening por AW2
+```
+
+Ejemplo Shodai:
+
+```text
+AW1 => group:shodai_aw1 activo
+AW2 => group:shodai_aw2 activo
+AW3 => group:shodai_aw2 eliminado; AW1 permanece
+```
+
+## Fase 2 — Seleccionar efectos estáticos
+
+Se evalúan automáticamente los efectos cuyo:
+
+```text
+trigger = ALWAYS
+```
+
+Los efectos `ON_SKILL`, `ON_ATTACKED`, etc. no se aplican al estado estático.
+
+No se pierden: se conservan para `ScenarioEvaluator` y para la interfaz de información.
+
+Una pasiva con:
+
+```text
+lifetime = WHILE_SOURCE_ACTIVE
+```
+
+está activa mientras la fuente siga activa/viva. No se trata como un buff temporal ni como algo que pueda limpiarse.
+
+## Fase 3 — Resolver targets
+
+Orden conceptual:
+
+1. `side` (`SELF`, `ALLY`, `ENEMY`);
+2. `include_self`;
+3. filtros por `role`;
+4. filtros por `nature`;
+5. filtros por `combatType`;
+6. `characterIds`;
+7. `characterGroupIds`;
+8. `isMainCharacter`;
+9. estrategia `selection`.
+
+### Selection soportado en StaticEvaluator v0.1
+
+- `ALL`: soportado.
+- `HIGHEST` / `LOWEST`: sólo si el ranking key puede resolverse con un snapshot disponible; si no, queda `UNRESOLVED`.
+- `RANDOM`: no tiene un único resultado estático. Se registra como efecto condicional/no determinista y no se agrega a un actor concreto.
+
+El evaluador nunca debe escoger aleatoriamente un target para fabricar un resultado estático.
+
+## Fase 4 — Condiciones
+
+Las condiciones deterministas conocidas pueden evaluarse.
+
+Ejemplos:
+
+```text
+target.nature IN [FIRE, EARTH, THUNDER]
+target.role == SUPPORT
+source.active == true
+```
+
+Condiciones dependientes de un escenario (`HP_LOST`, `ATTACKER_HP`, etc.) no forman parte del estado estático normal y quedan pendientes del `ScenarioEvaluator`.
+
+## Fase 5 — Piezas y bonuses de Equipment
+
+Las stats propias de cada pieza equipada generan contribuciones directas.
+
+Para un bonus de `N` piezas:
+
+```text
+effectiveStage(N) = stage máximo para el que existen al menos N piezas
+                    de ese stage o superior.
+```
+
+Se activa una única variante de cada threshold (2/4/6), la de mayor stage alcanzable.
+
+Los efectos `ALWAYS` del bonus entran en StaticEvaluator. Los `ON_SKILL`, etc. no.
+
+## Fase 6 — Accessories
+
+Cada pieza equipada aporta sus stats propias.
+
+Un pair bonus se activa únicamente si están presentes los dos slots requeridos del mismo Accessory Set.
+
+El full-set bonus se activa cuando se cumplen sus ocho piezas.
+
+La progresión se resuelve con el mismo principio de stage mínimo suficiente que Equipment.
+
+## Fase 7 — Ledger
+
+Cada contribución conserva como mínimo:
+
+```text
+sourceId
+sourceEffectId / sourcePieceId
+targetActorId
+statId
+operation
+value
+stackingRule
+capPolicy
+```
+
+Ejemplo:
+
+```text
+Target: ally_1
+Stat: ATTACK
+Operation: ADD_PERCENT_POINTS
+
++30  effect:natsu:allies_core
++20  effect:senju:chakra_pair
+--------------------------------
++50 percentage points
+```
+
+## Buckets separados
+
+No se mezclan operaciones diferentes sólo porque afectan al mismo stat.
+
+Ejemplo:
+
+```text
+STRATEGY_ATTACK
+  ADD_FLAT:            +86,500
+  ADD_PERCENT_POINTS:  +15
+```
+
+El ledger puede mostrar ambas, pero no convertirlas en un único número final hasta conocer el orden/fórmula.
+
+## Stacking
+
+Reglas iniciales:
+
+- `ADDITIVE`: sumar contribuciones dentro del mismo bucket/op.
+- `MULTIPLY_CURRENT`: conservar como operación multiplicativa ordenada; no mezclar con puntos porcentuales.
+
+El sistema debe poder ampliar las reglas sin modificar los objetos concretos del juego.
+
+## Caps
+
+Cada contribución conserva su `cap_policy`:
+
+- `NORMAL_CAP`
+- `CAN_EXCEED_CAP`
+
+En v0.1 el ledger NO presupone la fórmula completa para resolver una mezcla de ambos tipos. Puede, por ejemplo, mostrar:
+
+```text
+CRIT
+  +25 pp [CAN_EXCEED_CAP] — Senju Agility pair
+  +25 pp [CAN_EXCEED_CAP] — Senju Power pair
+```
+
+El futuro `StatResolver` aplicará el cap correctamente cuando la regla esté confirmada.
+
+## Enemy Attack Down vs Weaken Enemy Attack
+
+Se mantienen separados.
+
+### Enemy Attack Down
+Una pasiva del tipo:
+
+```text
+Decreases all enemies' Attack by 30%
+```
+
+genera una contribución sobre el enemigo/aura correspondiente mientras la fuente siga activa.
+
+### Weaken Enemy Attack
+Es una stat defensiva del portador. Equipment/Accessories y textos del tipo:
+
+```text
+Immune to 10% enemy attack
+```
+
+pueden contribuir a `WEAKEN_ENEMY_ATTACK` del propio actor.
+
+No deben fusionarse en el ledger aunque ambos participen más adelante en el daño efectivo recibido.
+
+## Unknown formulas
+
+Si una relación tiene `formula_status = UNKNOWN`, el evaluador debe marcar el valor final dependiente de ella como no resuelto, pero conservar las contribuciones conocidas.
+
+Ejemplo:
+
+```text
+AGILITY +96,000
+SPEED +86,500 flat
+SPEED +118 pp
+
+Final SPEED: UNRESOLVED_FORMULA
+```
+
+Esto es un resultado válido, no un error.
+
+## Unresolved effects
+
+Un resultado incluye una colección explícita:
+
+```text
+unresolvedEffects[]
+```
+
+Ejemplos:
+
+- selector `HIGHEST GAME_DAMAGE` sin definición confirmada;
+- selector aleatorio en estado estático;
+- efecto marcado `calculation_support = NONE`;
+- fórmula desconocida necesaria para producir un número final.
+
+La interfaz debe poder mostrar estos límites al usuario.
+
+## Resultado de v0.1
+
+El objetivo inicial no es:
+
+```text
+Physical Attack final = 4,718,213
+```
+
+sino poder responder de forma reproducible:
+
+```text
+Esta build contiene estas contribuciones,
+provenientes de estas fuentes,
+activadas por estas condiciones,
+y estas otras partes todavía no pueden resolverse.
+```
+
+Esa salida es suficiente para construir el catálogo, los builders manuales y la primera versión del cálculo estático sin inventar fórmulas del juego.

@@ -1,0 +1,12 @@
+{
+  "test_schema_version": "0.1",
+  "kind": "AWAKENING_RESOLUTION",
+  "id": "test:shodai_aw3_cancels_aw2",
+  "definition": "data/examples/ninjas/shodai_hokage.json",
+  "awakening_stage": "AW3",
+  "assertions": [
+    {"type":"EFFECT_ACTIVE","effect_id":"effect:shodai:aw1:higher_hp","expected":true},
+    {"type":"EFFECT_ACTIVE","effect_id":"effect:shodai:aw1:lower_hp","expected":true},
+    {"type":"EFFECT_ACTIVE","effect_id":"effect:shodai:aw2:aid_down","expected":false}
+  ]
+}

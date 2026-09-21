@@ -1,0 +1,32 @@
+{
+  "test_schema_version": "0.1",
+  "kind": "STATIC_ACCESSORY_LOADOUT",
+  "id": "test:senju_full_set_static",
+  "definition": "data/examples/accessories/senju.json",
+  "owner_actor_id": "owner",
+  "equipped_piece_ids": [
+    "accessory_piece:senju_headband",
+    "accessory_piece:senju_necklace",
+    "accessory_piece:senju_pendant",
+    "accessory_piece:senju_amulet",
+    "accessory_piece:senju_bangle",
+    "accessory_piece:senju_bracelet",
+    "accessory_piece:senju_gloves",
+    "accessory_piece:senju_ring"
+  ],
+  "assertions": [
+    {"type":"STAT_TOTAL","actor_id":"owner","stat_id":"stat:force","operation":"ADD_FLAT","expected":92000},
+    {"type":"STAT_TOTAL","actor_id":"owner","stat_id":"stat:chakra","operation":"ADD_FLAT","expected":92000},
+    {"type":"STAT_TOTAL","actor_id":"owner","stat_id":"stat:agility","operation":"ADD_FLAT","expected":96000},
+    {"type":"STAT_TOTAL","actor_id":"owner","stat_id":"stat:power","operation":"ADD_FLAT","expected":940000},
+    {"type":"STAT_TOTAL","actor_id":"owner","stat_id":"stat:block_rate","operation":"ADD_PERCENT_POINTS","expected":50},
+    {"type":"STAT_TOTAL","actor_id":"owner","stat_id":"stat:crit_rate","operation":"ADD_PERCENT_POINTS","expected":50},
+    {"type":"STAT_TOTAL","actor_id":"owner","stat_id":"stat:cc_resistance","operation":"ADD_PERCENT_POINTS","expected":60},
+    {"type":"STAT_TOTAL","actor_id":"owner","stat_id":"stat:attack","operation":"ADD_PERCENT_POINTS","expected":20},
+    {"type":"STAT_TOTAL","actor_id":"owner","stat_id":"stat:hp","operation":"ADD_PERCENT_POINTS","expected":30},
+    {"type":"STAT_TOTAL","actor_id":"owner","stat_id":"stat:damage_rate","operation":"ADD_PERCENT_POINTS","expected":40},
+    {"type":"STAT_TOTAL","actor_id":"owner","stat_id":"stat:avoid_injury","operation":"ADD_PERCENT_POINTS","expected":40},
+    {"type":"CAP_BYPASS_TOTAL","actor_id":"owner","stat_id":"stat:block_rate","expected":50},
+    {"type":"CAP_BYPASS_TOTAL","actor_id":"owner","stat_id":"stat:crit_rate","expected":50}
+  ]
+}

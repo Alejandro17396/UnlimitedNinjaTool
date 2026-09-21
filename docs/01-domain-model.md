@@ -1,0 +1,197 @@
+# 01 — Domain Model v0.3
+
+## Definition vs Configuration
+- `NinjaDefinition`: dato canónico.
+- `ProfileNinja`: estado persistente del ninja en un perfil (naturaleza, awakening, etc.).
+- `NinjaBuild`: ProfileNinja + Equipment + Accessories.
+- `Formation`: Main Character + 4 Special Ninjas.
+
+Los nombres visibles no son IDs.
+
+## Roles y tipos
+Roles: `VANGUARD`, `ASSAULTER`, `SUPPORT`.
+
+Tipos: `TAIJUTSU`, `NINJUTSU`, `GENJUTSU`.
+
+Compatibilidad de arma actual:
+- Taijutsu: Kunai o Shuriken.
+- Ninjutsu: Kunai o Shuriken.
+- Genjutsu: Scroll.
+
+## Nature
+No pertenece a `NinjaDefinition`. Vive en `ProfileNinja` porque el jugador puede asignarla a un ninja aunque no esté en formación.
+
+Valores: `NONE`, `FIRE`, `WATER`, `EARTH`, `WIND`, `THUNDER`.
+
+`NONE` es mecánico, no dato desconocido.
+
+## Modelo neutral de stats
+No se presupone que exista una jerarquía técnica “base -> derivado” en el código interno del juego. Se distinguen stats diferentes y se registran relaciones conocidas entre ellos.
+
+### Attributes
+- `FORCE`
+- `CHAKRA`
+- `AGILITY`
+- `POWER`
+
+### Combat stats
+- `PHYSICAL_ATTACK`
+- `STRATEGY_ATTACK`
+- `PHYSICAL_DEFENSE`
+- `STRATEGY_DEFENSE`
+- `SPEED`
+- `HP`
+
+Relaciones conocidas, con fórmula aún desconocida:
+```text
+FORCE   -> contributes to Physical Attack / Physical Defense
+CHAKRA  -> contributes to Strategy Attack / Strategy Defense
+AGILITY -> contributes to Speed
+POWER   -> contributes to HP
+```
+
+Esto NO implica que Physical Attack, Speed o HP sólo puedan obtenerse a partir del atributo relacionado. Equipment y otros efectos pueden modificarlos directamente, y existen multiplicadores/porcentajes adicionales.
+
+`Power +470k` y `HP +30%` son mecanismos distintos aunque ambos terminen influyendo en la vida final. `Agility` y `Speed` también son stats distintos.
+
+Todos los ninjas poseen internamente Physical Attack y Strategy Attack, además de ambas defensas. El HUD suele mostrar sólo el ataque principal:
+- Taijutsu/Ninjutsu: Physical Attack.
+- Genjutsu: Strategy Attack.
+
+Las fórmulas exactas siguen abiertas; el sistema debe poder almacenar y desglosar contribuciones aunque todavía no pueda calcular el valor final del HUD.
+
+## Equipment
+Un set define hasta 8 piezas potenciales: Kunai, Shuriken, Scroll, Armor, Headband, Cloak, Boots y Belt.
+
+Una build usa 6: una arma compatible + las cinco piezas no-arma.
+
+Equipment puede aportar directamente Physical/Strategy Attack, Physical/Strategy Defense y Speed. Belt puede aportar `POWER`.
+
+Bonuses: 2/4/6 piezas.
+
+La progresión se guarda por pieza. Para un bonus de N piezas, se usa la variante más alta para la que existan al menos N piezas en ese stage o superior.
+
+## Accessories
+Los ocho slots canónicos son:
+- `HEADBAND` + `NECKLACE` -> FORCE
+- `PENDANT` + `AMULET` -> CHAKRA
+- `BANGLE` + `BRACELET` -> AGILITY
+- `GLOVES` + `RING` -> POWER
+
+Cada pieza tiene nombre propio del set, por ejemplo `Senju Headband` o `Radiance Ring`. No se modelan como `FORCE_1`, `FORCE_2`, etc.
+
+Las piezas suelen aportar el Attribute correspondiente. El bonus de pareja exige los dos slots concretos del mismo Accessory Set. Algunos sets tienen además bonus global de 8 piezas.
+
+Equipment y Accessories siguen siendo entidades de dominio separadas, aunque puedan compartir nombres visibles como Headband.
+
+## Awakenings
+Operaciones mínimas:
+- `ADD_EFFECT_GROUP`
+- `REMOVE_EFFECT_GROUP`
+- `REPLACE_EFFECT_GROUP`
+- `PATCH_SKILL`
+
+Casos:
+- Natsu AW2 reemplaza AW1.
+- Shodai AW3 cancela AW2 sin borrar AW1.
+- Una Skill Awakening puede modificar target y growth sin reemplazar toda la skill.
+
+## Effects
+Estructura:
+```text
+Effect
+  id
+  trigger
+  resolutionTiming
+  lifetime
+  target
+  conditions[]
+  chance?
+  actions[]
+  calculationSupport
+  sourceText?
+```
+
+Triggers iniciales: `ALWAYS`, `ON_SKILL`, `ON_ATTACKED`, `ON_NORMAL_ATTACK`, `ON_ALLY_DEATH`, `ON_SELF_DEATH`.
+
+`resolutionTiming` se separa del trigger porque `ON_ATTACKED` puede resolverse tras el daño.
+
+## Lifetime vs removability
+Una aura pasiva que existe mientras la fuente está activa:
+```text
+lifetime = WHILE_SOURCE_ACTIVE
+```
+No es un buff “uncleansable”. Al morir o dejar de estar activa la fuente, desaparece la contribución.
+
+Un estado temporal:
+```text
+lifetime = TIMED
+duration = N
+```
+
+`RemovalPolicy`: `DEFAULT`, `CLEANSABLE`, `UNCLEANSABLE`, `UNDISPELLABLE`, `SPECIAL`.
+
+## Targets
+Selector componible con:
+- side;
+- includeSelf;
+- roles;
+- natures;
+- combatTypes;
+- characterIds;
+- characterGroupIds;
+- isMainCharacter;
+- quantity;
+- selection (`ALL`, `RANDOM`, `HIGHEST`, `LOWEST`);
+- rankingKey.
+
+Los grupos como “Naruto allies” o “Jinchuriki” son listas explícitas de IDs, no inferencias por nombre.
+
+## Actions
+Iniciales:
+- `MODIFY_STAT`
+- `APPLY_STATUS`
+- `ADD_IMMUNITY`
+- `CLEANSE_DEBUFFS`
+- `DISPEL_BUFFS`
+- `HEAL`
+- `RESTORE_FURY`
+- `DEAL_DAMAGE`
+- `LOSE_HP`
+
+## Enemy Attack Down vs Weaken Enemy Attack
+Son mecánicas distintas.
+
+`Decreases all enemies' Attack by X%` modifica a los enemigos mientras la fuente/aura permanezca activa.
+
+`Weaken enemy's ATK +X%` es un stat defensivo del portador. `Immune to X% enemy attack`, según la mecánica confirmada, aporta a esa misma familia defensiva del portador.
+
+## Stacking
+Por defecto muchas pasivas usan suma aditiva, pero el modelo admite:
+- `ADD_FLAT`
+- `ADD_PERCENT_POINTS`
+- `REDUCE_PERCENT_POINTS`
+- `MULTIPLY_CURRENT`
+
+Esto permite representar estados/debuffs multiplicativos sin fingir que todos los +X% funcionan igual.
+
+## Caps
+Crit, Block y S.Attack: cap normal conocido de 90%.
+
+Un modificador puede usar:
+- `NORMAL_CAP`
+- `CAN_EXCEED_CAP`
+
+La fórmula exacta de interacción sigue abierta.
+
+## Scenario Evaluator
+Tres niveles:
+1. StaticEvaluator: pasivas/ALWAYS, todos vivos.
+2. ScenarioEvaluator: after skill, after attacked, X% HP lost, fuente muerta, pequeñas colas de eventos.
+3. CombatSimulator: fuera del objetivo inicial.
+
+Warrior Sakura muestra la necesidad de una cola corta:
+`SKILL_START -> LOSE_HP -> thresholds -> reactions -> skill resolution -> AFTER_SKILL`.
+
+## Trazabilidad
+Todo resultado debe desglosar su procedencia. Los datos interpretados conservan `source_text` cuando sea útil.

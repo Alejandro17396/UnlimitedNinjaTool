@@ -1,0 +1,93 @@
+# Unlimited Ninja Build Tool — Specification v0.4
+
+This revision freezes the first application architecture before production implementation.
+
+## Added in v0.4
+
+- `docs/06-application-architecture.md`: Rust-core / React-Tauri boundary and crate responsibilities.
+- `docs/07-development-workflow.md`: testing, Git and change workflow.
+- `docs/08-windows-bootstrap-checklist.md`: ordered setup plan for the first Windows development session.
+- ADR-010: Rust production core.
+- ADR-011: thin Tauri commands and presentation-oriented React.
+- ADR-012: SQLite behind Rust repositories.
+- ADR-013: JSON-fixture-first core bootstrap.
+
+## Next milestone
+
+**Milestone 1 — Rust Core implemented:** workspace with `domain`, `engine` and `application`, JSON Schema validation + Serde loading, awakening resolution, static evaluator and auditable debug CLI. The five agreed cases pass in Rust, including parity with all reference totals and ledger contributions. See [implementation and Windows setup](docs/09-milestone-1-status.md) for scope and limits.
+
+From a new PowerShell terminal in this directory:
+
+```powershell
+cargo fmt --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+cargo run -p application -- data/tests/static/senju_full_set.json
+```
+
+The CLI prints JSON containing totals, ledger, immunities, inactive/unresolved effects and unresolved final stats. It checks the fixture assertions and returns a nonzero exit code on failure. An optional second argument supplies the repository root when running elsewhere.
+
+Rust is pinned in `rust-toolchain.toml`; commit `Cargo.lock` for reproducibility. Python remains the executable reference and is not required to run the Rust core. SQLite and the Tauri/React vertical slice are the next phase, outside this session's implementation scope.
+
+---
+
+## Previous v0.3 material
+
+# Unlimited Ninja Build Tool — Specification v0.3
+
+Especificación viva del dominio, fixtures reales y primeros casos de cálculo ejecutables para validar el modelo antes de implementar la aplicación.
+
+## Estado
+- Prioridad: catálogo + constructores manuales + cálculo estático.
+- Segundo nivel: cálculo por escenarios (`ON_SKILL`, `ON_ATTACKED`, pérdida de HP, etc.).
+- Más adelante: optimizadores de Equipment, Accessories, Ninja Build y Formation.
+- Fuera del alcance inicial: simulador completo de combate.
+
+## Cambios v0.3
+- Se define formalmente el `StaticEvaluator` como un evaluador de contribuciones trazables, separado del futuro `StatResolver` que calculará valores finales del HUD.
+- La clasificación `ATTRIBUTE` / `COMBAT_STAT` se mantiene como taxonomía neutral: no implica una jerarquía matemática base→derivado.
+- Fórmulas desconocidas (`FORCE -> Physical Attack`, `AGILITY -> Speed`, etc.) ya no bloquean el cálculo: se preservan las contribuciones y el valor final se marca como no resuelto.
+- `Decreases enemies' Attack -X%` se representa como `stat:attack` negativo aplicado a targets enemigos. `WEAKEN_ENEMY_ATTACK` sigue siendo una stat distinta del portador.
+- Se añaden cinco casos de prueba ejecutables: Senju, Yin-Yang Equipment, Natsu AW2, Nezuko por naturalezas y Shodai AW3.
+- Se añade un evaluator Python de referencia únicamente como especificación ejecutable; no es la implementación final del core.
+
+## Cambios heredados de v0.2
+- `FORCE`, `CHAKRA`, `AGILITY` y `POWER` no se etiquetan como “base” frente a stats “derivados”.
+- `HP` y `POWER` son stats distintos; `POWER` contribuye a `HP` mediante una fórmula aún desconocida.
+- Accessories usan sus ocho slots reales: Headband, Necklace, Pendant, Amulet, Bangle, Bracelet, Gloves y Ring.
+- Los pair bonuses declaran los dos slots concretos que los activan.
+
+## Estructura
+- `docs/00-product-scope.md`
+- `docs/01-domain-model.md`
+- `docs/02-mechanics-glossary.md`
+- `docs/03-data-schema.md`
+- `docs/04-open-questions.md`
+- `docs/05-static-calculation.md`
+- `docs/adr/`
+- `schemas/content.schema.json`
+- `schemas/calculation-test.schema.json`
+- `data/reference/`
+- `data/examples/`
+- `data/tests/`
+- `tools/reference_static_evaluator.py`
+
+## Fixtures de contenido
+1. Natsu Dragneel
+2. Kamado Nezuko
+3. Shodai Hokage
+4. Yin-Yang Equipment
+5. Senju Accessories
+
+## Validación actual
+- 5/5 fixtures de contenido válidos contra `content.schema.json`.
+- 5/5 casos de cálculo válidos contra `calculation-test.schema.json`.
+- 5/5 casos pasan el evaluator de referencia.
+
+Ejecutar:
+
+```bash
+python tools/reference_static_evaluator.py
+```
+
+Los documentos y JSON son la fuente de verdad del proyecto. La memoria del chat es sólo apoyo.

@@ -1,0 +1,400 @@
+//! Pure content and evaluation input types. No filesystem or UI dependencies.
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use std::collections::BTreeMap;
+
+/// Preserve schema extensions and scenario payloads without interpreting them.
+pub type Extensions = BTreeMap<String, Value>;
+
+macro_rules! id {
+    ($($name:ident),+) => {$ (
+        #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+        #[serde(transparent)]
+        pub struct $name(pub String);
+        impl From<&str> for $name { fn from(value: &str) -> Self { Self(value.into()) } }
+        impl std::fmt::Display for $name {
+            fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result { self.0.fmt(f) }
+        }
+    )+};
+}
+id!(ContentId, ActorId, StatId, EffectId, PieceId, GroupId);
+
+macro_rules! enumeration {
+    ($name:ident { $($variant:ident),+ $(,)? }) => {
+        #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+        #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+        pub enum $name { $($variant),+ }
+    };
+}
+enumeration!(NinjaRole {
+    Vanguard,
+    Assaulter,
+    Support
+});
+enumeration!(CombatType {
+    Taijutsu,
+    Ninjutsu,
+    Genjutsu
+});
+enumeration!(Nature {
+    None,
+    Fire,
+    Water,
+    Earth,
+    Wind,
+    Thunder
+});
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Side {
+    #[serde(rename = "SELF")]
+    Self_,
+    #[serde(rename = "ALLY")]
+    Ally,
+    #[serde(rename = "ENEMY")]
+    Enemy,
+}
+enumeration!(Selection {
+    All,
+    Random,
+    Highest,
+    Lowest
+});
+enumeration!(Operation {
+    AddFlat,
+    AddPercentPoints,
+    ReducePercentPoints,
+    MultiplyCurrent
+});
+enumeration!(CapPolicy {
+    NormalCap,
+    CanExceedCap
+});
+enumeration!(CalculationSupport {
+    Full,
+    Partial,
+    None
+});
+enumeration!(AttributeFamily {
+    Force,
+    Chakra,
+    Agility,
+    Power
+});
+enumeration!(EquipmentSlot {
+    Weapon,
+    Armor,
+    Headband,
+    Cloak,
+    Boots,
+    Belt
+});
+enumeration!(AccessorySlot {
+    Headband,
+    Necklace,
+    Pendant,
+    Amulet,
+    Bangle,
+    Bracelet,
+    Gloves,
+    Ring
+});
+enumeration!(WeaponKind {
+    Kunai,
+    Shuriken,
+    Scroll
+});
+
+/// Stage labels remain extensible; ordering is supplied explicitly by the caller.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(transparent)]
+pub struct Stage(pub String);
+impl Default for Stage {
+    fn default() -> Self {
+        Self("BASE".into())
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct TargetSelector {
+    pub side: Side,
+    pub selection: Selection,
+    #[serde(default)]
+    pub include_self: bool,
+    #[serde(default)]
+    pub roles: Vec<NinjaRole>,
+    #[serde(default)]
+    pub natures: Vec<Nature>,
+    #[serde(default, alias = "combatTypes")]
+    pub combat_types: Vec<CombatType>,
+    #[serde(default, alias = "characterIds")]
+    pub character_ids: Vec<ContentId>,
+    #[serde(default, alias = "characterGroupIds")]
+    pub character_group_ids: Vec<GroupId>,
+    pub is_main_character: Option<bool>,
+    pub quantity: Option<usize>,
+    pub ranking_key: Option<String>,
+    #[serde(flatten)]
+    pub extra: Extensions,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(tag = "type", rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum Lifetime {
+    WhileSourceActive,
+    Timed { duration_rounds: u32 },
+    Instant,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(tag = "type", rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum EffectAction {
+    ModifyStat {
+        stat_id: StatId,
+        operation: Operation,
+        value: f64,
+        stacking_rule: Option<String>,
+        cap_policy: Option<CapPolicy>,
+        #[serde(flatten)]
+        extra: Extensions,
+    },
+    AddImmunity {
+        mechanic_id: String,
+        value: Option<f64>,
+        #[serde(flatten)]
+        extra: Extensions,
+    },
+    ApplyStatus {
+        #[serde(flatten)]
+        payload: Extensions,
+    },
+    CleanseDebuffs {
+        #[serde(flatten)]
+        payload: Extensions,
+    },
+    DispelBuffs {
+        #[serde(flatten)]
+        payload: Extensions,
+    },
+    Heal {
+        #[serde(flatten)]
+        payload: Extensions,
+    },
+    RestoreFury {
+        #[serde(flatten)]
+        payload: Extensions,
+    },
+    DealDamage {
+        #[serde(flatten)]
+        payload: Extensions,
+    },
+    LoseHp {
+        #[serde(flatten)]
+        payload: Extensions,
+    },
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Condition {
+    #[serde(rename = "type")]
+    pub kind: String,
+    #[serde(flatten)]
+    pub payload: Extensions,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Effect {
+    pub id: EffectId,
+    pub trigger: String,
+    pub resolution_timing: String,
+    pub lifetime: Lifetime,
+    pub target: TargetSelector,
+    pub conditions: Vec<Condition>,
+    pub chance: Option<f64>,
+    pub actions: Vec<EffectAction>,
+    pub calculation_support: CalculationSupport,
+    pub source_text: Option<String>,
+    #[serde(flatten)]
+    pub extra: Extensions,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Talent {
+    pub name: String,
+    pub effects: Vec<Effect>,
+    #[serde(flatten)]
+    pub extra: Extensions,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Skill {
+    pub id: String,
+    pub name: String,
+    pub effects: Vec<Effect>,
+    #[serde(flatten)]
+    pub extra: Extensions,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Awakening {
+    pub stage: Stage,
+    pub operations: Vec<AwakeningOperation>,
+    #[serde(flatten)]
+    pub extra: Extensions,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(tag = "type", rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum AwakeningOperation {
+    AddEffectGroup {
+        group_id: GroupId,
+        effects: Vec<Effect>,
+    },
+    ReplaceEffectGroup {
+        group_id: GroupId,
+        effects: Vec<Effect>,
+    },
+    RemoveEffectGroup {
+        group_id: GroupId,
+    },
+    PatchSkill {
+        #[serde(flatten)]
+        payload: Extensions,
+    },
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct NinjaDefinition {
+    pub schema_version: String,
+    pub id: ContentId,
+    pub name: String,
+    pub role: NinjaRole,
+    pub combat_type: Option<CombatType>,
+    pub talent: Talent,
+    #[serde(default)]
+    pub talent_awakenings: Vec<Awakening>,
+    pub skills: Vec<Skill>,
+    #[serde(flatten)]
+    pub extra: Extensions,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct StatValue {
+    pub stat_id: StatId,
+    pub value: f64,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct EquipmentPiece {
+    pub id: PieceId,
+    pub slot: EquipmentSlot,
+    pub weapon_kind: Option<WeaponKind>,
+    pub stats: Vec<StatValue>,
+    #[serde(flatten)]
+    pub extra: Extensions,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AccessoryPiece {
+    pub id: PieceId,
+    pub name: String,
+    pub slot: AccessorySlot,
+    pub attribute_family: AttributeFamily,
+    pub stats: Vec<StatValue>,
+    #[serde(flatten)]
+    pub extra: Extensions,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SetBonus {
+    pub required_pieces: usize,
+    pub stage: Stage,
+    pub effects: Vec<Effect>,
+    #[serde(flatten)]
+    pub extra: Extensions,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PairBonus {
+    pub category: AttributeFamily,
+    pub required_slots: [AccessorySlot; 2],
+    pub stage: Stage,
+    pub effects: Vec<Effect>,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct EquipmentSetDefinition {
+    pub schema_version: String,
+    pub id: ContentId,
+    pub name: String,
+    pub progression_stage_of_source: Stage,
+    pub pieces: Vec<EquipmentPiece>,
+    pub set_bonuses: Vec<SetBonus>,
+    #[serde(flatten)]
+    pub extra: Extensions,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AccessorySetDefinition {
+    pub schema_version: String,
+    pub id: ContentId,
+    pub name: String,
+    pub progression_stage_of_source: Stage,
+    pub pieces: Vec<AccessoryPiece>,
+    pub pair_bonuses: Vec<PairBonus>,
+    pub full_set_bonus: Option<SetBonus>,
+    #[serde(flatten)]
+    pub extra: Extensions,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum Content {
+    NinjaDefinition(NinjaDefinition),
+    EquipmentSetDefinition(EquipmentSetDefinition),
+    AccessorySetDefinition(AccessorySetDefinition),
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ProfileNinja {
+    pub character_id: ContentId,
+    pub nature: Nature,
+    pub awakening_stage: Stage,
+}
+fn yes() -> bool {
+    true
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Actor {
+    pub actor_id: ActorId,
+    pub team: String,
+    pub character_id: ContentId,
+    pub role: NinjaRole,
+    pub combat_type: Option<CombatType>,
+    pub nature: Nature,
+    #[serde(default)]
+    pub character_group_ids: Vec<GroupId>,
+    #[serde(default)]
+    pub is_main_character: bool,
+    #[serde(default = "yes")]
+    pub active: bool,
+    #[serde(default = "yes")]
+    pub alive: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct EquippedPiece {
+    pub piece_id: PieceId,
+    pub stage: Stage,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct StatDefinition {
+    pub id: StatId,
+    pub display_name: String,
+    pub kind: String,
+    pub normal_cap: Option<f64>,
+    #[serde(default)]
+    pub aliases: Vec<String>,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct StatRelationship {
+    pub from: StatId,
+    pub to: StatId,
+    #[serde(rename = "type")]
+    pub kind: String,
+    pub formula_status: String,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct StatCatalogue {
+    pub stats: Vec<StatDefinition>,
+    pub relationships: Vec<StatRelationship>,
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/unlimited-ninja/calculation-test.schema.json",
+  "title": "Unlimited Ninja Calculation Test v0.1",
+  "type": "object",
+  "required": ["test_schema_version", "kind", "id", "definition", "assertions"],
+  "properties": {
+    "test_schema_version": {"const": "0.1"},
+    "kind": {
+      "enum": [
+        "STATIC_NINJA_TALENT",
+        "STATIC_ACCESSORY_LOADOUT",
+        "STATIC_EQUIPMENT_LOADOUT",
+        "AWAKENING_RESOLUTION"
+      ]
+    },
+    "id": {"type": "string"},
+    "definition": {"type": "string"},
+    "source_actor_id": {"type": "string"},
+    "owner_actor_id": {"type": "string"},
+    "awakening_stage": {"type": "string"},
+    "actors": {"type": "array", "items": {"type": "object"}},
+    "equipped_piece_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "assertions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["type", "expected"],
+        "properties": {
+          "type": {"type": "string"},
+          "expected": {},
+          "actor_id": {"type": "string"},
+          "stat_id": {"type": "string"},
+          "operation": {"type": "string"},
+          "effect_id": {"type": "string"},
+          "trigger": {"type": "string"},
+          "reason": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

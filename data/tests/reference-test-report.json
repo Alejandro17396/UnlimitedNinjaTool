@@ -1,0 +1,1537 @@
+{
+  "tests": [
+    {
+      "id": "test:shodai_aw3_cancels_aw2",
+      "path": "data\\tests\\resolution\\shodai_aw3_cancels_aw2.json",
+      "status": "PASS",
+      "failures": [],
+      "result": {
+        "totals": [],
+        "cap_bypass_totals": [],
+        "ledger": [],
+        "immunities": [],
+        "unresolved": [],
+        "excluded_triggers": {},
+        "active_effect_ids": [
+          "effect:shodai:allies_core",
+          "effect:shodai:aw1:higher_hp",
+          "effect:shodai:aw1:lower_hp",
+          "effect:shodai:enemy_down",
+          "effect:shodai:immunities",
+          "effect:shodai:on_attacked_support_dodge",
+          "effect:shodai:self_core"
+        ]
+      }
+    },
+    {
+      "id": "test:natsu_aw2_replacement",
+      "path": "data\\tests\\static\\natsu_aw2_replacement.json",
+      "status": "PASS",
+      "failures": [],
+      "result": {
+        "totals": [
+          {
+            "actor_id": "enemy",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0
+          },
+          {
+            "actor_id": "enemy",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -20.0
+          },
+          {
+            "actor_id": "enemy",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -20.0
+          },
+          {
+            "actor_id": "enemy",
+            "stat_id": "stat:physical_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -15.0
+          },
+          {
+            "actor_id": "enemy",
+            "stat_id": "stat:punch_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -40.0
+          },
+          {
+            "actor_id": "enemy",
+            "stat_id": "stat:strategy_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -15.0
+          },
+          {
+            "actor_id": "fire_ally",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0
+          },
+          {
+            "actor_id": "fire_ally",
+            "stat_id": "stat:control_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25.0
+          },
+          {
+            "actor_id": "fire_ally",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25.0
+          },
+          {
+            "actor_id": "fire_ally",
+            "stat_id": "stat:final_damage_reduction",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25.0
+          },
+          {
+            "actor_id": "fire_ally",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0
+          },
+          {
+            "actor_id": "fire_ally",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 118.0
+          },
+          {
+            "actor_id": "natsu",
+            "stat_id": "stat:agility",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0
+          },
+          {
+            "actor_id": "natsu",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0
+          },
+          {
+            "actor_id": "natsu",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 75.0
+          },
+          {
+            "actor_id": "natsu",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0
+          },
+          {
+            "actor_id": "natsu",
+            "stat_id": "stat:control_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25.0
+          },
+          {
+            "actor_id": "natsu",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25.0
+          },
+          {
+            "actor_id": "natsu",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 75.0
+          },
+          {
+            "actor_id": "natsu",
+            "stat_id": "stat:final_damage_reduction",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25.0
+          },
+          {
+            "actor_id": "natsu",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 90.0
+          },
+          {
+            "actor_id": "natsu",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 211.0
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:control_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25.0
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25.0
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 118.0
+          }
+        ],
+        "cap_bypass_totals": [],
+        "ledger": [
+          {
+            "actor_id": "natsu",
+            "stat_id": "stat:agility",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60,
+            "source_effect_id": "effect:natsu:self_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "natsu",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60,
+            "source_effect_id": "effect:natsu:self_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "natsu",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60,
+            "source_effect_id": "effect:natsu:self_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "natsu",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 93,
+            "source_effect_id": "effect:natsu:self_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "natsu",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 75,
+            "source_effect_id": "effect:natsu:self_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "natsu",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 75,
+            "source_effect_id": "effect:natsu:self_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "natsu",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 118,
+            "source_effect_id": "effect:natsu:allies_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "natsu",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "source_effect_id": "effect:natsu:allies_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "natsu",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "source_effect_id": "effect:natsu:allies_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "natsu",
+            "stat_id": "stat:control_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25,
+            "source_effect_id": "effect:natsu:allies_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "natsu",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25,
+            "source_effect_id": "effect:natsu:allies_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "fire_ally",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 118,
+            "source_effect_id": "effect:natsu:allies_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "fire_ally",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "source_effect_id": "effect:natsu:allies_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "fire_ally",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "source_effect_id": "effect:natsu:allies_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "fire_ally",
+            "stat_id": "stat:control_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25,
+            "source_effect_id": "effect:natsu:allies_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "fire_ally",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25,
+            "source_effect_id": "effect:natsu:allies_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 118,
+            "source_effect_id": "effect:natsu:allies_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "source_effect_id": "effect:natsu:allies_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "source_effect_id": "effect:natsu:allies_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:control_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25,
+            "source_effect_id": "effect:natsu:allies_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25,
+            "source_effect_id": "effect:natsu:allies_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "enemy",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -20,
+            "source_effect_id": "effect:natsu:enemies_base_debuff",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "enemy",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -20,
+            "source_effect_id": "effect:natsu:enemies_base_debuff",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "natsu",
+            "stat_id": "stat:final_damage_reduction",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25,
+            "source_effect_id": "effect:natsu:aw2:element_allies",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "fire_ally",
+            "stat_id": "stat:final_damage_reduction",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25,
+            "source_effect_id": "effect:natsu:aw2:element_allies",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "enemy",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30,
+            "source_effect_id": "effect:natsu:aw2:enemy_debuff",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "enemy",
+            "stat_id": "stat:physical_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -15,
+            "source_effect_id": "effect:natsu:aw2:enemy_debuff",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "enemy",
+            "stat_id": "stat:strategy_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -15,
+            "source_effect_id": "effect:natsu:aw2:enemy_debuff",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "enemy",
+            "stat_id": "stat:punch_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -40,
+            "source_effect_id": "effect:natsu:aw2:enemy_debuff",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          }
+        ],
+        "immunities": [
+          {
+            "actor_id": "natsu",
+            "mechanic_id": "mechanic:damage_reflection",
+            "value": 150,
+            "source_effect_id": "effect:natsu:immunities"
+          },
+          {
+            "actor_id": "natsu",
+            "mechanic_id": "mechanic:super_dodge",
+            "value": null,
+            "source_effect_id": "effect:natsu:immunities"
+          },
+          {
+            "actor_id": "natsu",
+            "mechanic_id": "mechanic:s_super_dodge",
+            "value": null,
+            "source_effect_id": "effect:natsu:immunities"
+          },
+          {
+            "actor_id": "natsu",
+            "mechanic_id": "mechanic:death_seed",
+            "value": null,
+            "source_effect_id": "effect:natsu:immunities"
+          },
+          {
+            "actor_id": "natsu",
+            "mechanic_id": "mechanic:disable",
+            "value": null,
+            "source_effect_id": "effect:natsu:immunities"
+          },
+          {
+            "actor_id": "natsu",
+            "mechanic_id": "mechanic:fury_reduction",
+            "value": null,
+            "source_effect_id": "effect:natsu:immunities"
+          },
+          {
+            "actor_id": "natsu",
+            "mechanic_id": "mechanic:weakened_state",
+            "value": null,
+            "source_effect_id": "effect:natsu:immunities"
+          }
+        ],
+        "unresolved": [],
+        "excluded_triggers": {},
+        "active_effect_ids": [
+          "effect:natsu:allies_core",
+          "effect:natsu:aw2:element_allies",
+          "effect:natsu:aw2:enemy_debuff",
+          "effect:natsu:enemies_base_debuff",
+          "effect:natsu:immunities",
+          "effect:natsu:self_core"
+        ]
+      }
+    },
+    {
+      "id": "test:nezuko_nature_targeting",
+      "path": "data\\tests\\static\\nezuko_nature_targeting.json",
+      "status": "PASS",
+      "failures": [],
+      "result": {
+        "totals": [
+          {
+            "actor_id": "enemy",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0
+          },
+          {
+            "actor_id": "fire_ally",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0
+          },
+          {
+            "actor_id": "fire_ally",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25.0
+          },
+          {
+            "actor_id": "fire_ally",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40.0
+          },
+          {
+            "actor_id": "fire_ally",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0
+          },
+          {
+            "actor_id": "fire_ally",
+            "stat_id": "stat:s_attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0
+          },
+          {
+            "actor_id": "fire_ally",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 116.0
+          },
+          {
+            "actor_id": "nezuko",
+            "stat_id": "stat:agility",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0
+          },
+          {
+            "actor_id": "nezuko",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0
+          },
+          {
+            "actor_id": "nezuko",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 70.0
+          },
+          {
+            "actor_id": "nezuko",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0
+          },
+          {
+            "actor_id": "nezuko",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 70.0
+          },
+          {
+            "actor_id": "nezuko",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 90.0
+          },
+          {
+            "actor_id": "nezuko",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 208.0
+          },
+          {
+            "actor_id": "thunder_ally",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0
+          },
+          {
+            "actor_id": "thunder_ally",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40.0
+          },
+          {
+            "actor_id": "thunder_ally",
+            "stat_id": "stat:control_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25.0
+          },
+          {
+            "actor_id": "thunder_ally",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0
+          },
+          {
+            "actor_id": "thunder_ally",
+            "stat_id": "stat:resistance_to_ignore_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0
+          },
+          {
+            "actor_id": "thunder_ally",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 116.0
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:control_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25.0
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25.0
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:resistance_to_ignore_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:s_attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 116.0
+          }
+        ],
+        "cap_bypass_totals": [],
+        "ledger": [
+          {
+            "actor_id": "nezuko",
+            "stat_id": "stat:agility",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60,
+            "source_effect_id": "effect:nezuko:self_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "nezuko",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60,
+            "source_effect_id": "effect:nezuko:self_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "nezuko",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60,
+            "source_effect_id": "effect:nezuko:self_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "nezuko",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 92,
+            "source_effect_id": "effect:nezuko:self_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "nezuko",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 70,
+            "source_effect_id": "effect:nezuko:self_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "nezuko",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 70,
+            "source_effect_id": "effect:nezuko:self_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "nezuko",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 116,
+            "source_effect_id": "effect:nezuko:allies_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "nezuko",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "source_effect_id": "effect:nezuko:allies_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "nezuko",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "source_effect_id": "effect:nezuko:allies_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 116,
+            "source_effect_id": "effect:nezuko:allies_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "source_effect_id": "effect:nezuko:allies_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "source_effect_id": "effect:nezuko:allies_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "fire_ally",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 116,
+            "source_effect_id": "effect:nezuko:allies_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "fire_ally",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "source_effect_id": "effect:nezuko:allies_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "fire_ally",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "source_effect_id": "effect:nezuko:allies_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "thunder_ally",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 116,
+            "source_effect_id": "effect:nezuko:allies_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "thunder_ally",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "source_effect_id": "effect:nezuko:allies_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "thunder_ally",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "source_effect_id": "effect:nezuko:allies_core",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:control_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25,
+            "source_effect_id": "effect:nezuko:water_wind_thunder_control",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "thunder_ally",
+            "stat_id": "stat:control_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25,
+            "source_effect_id": "effect:nezuko:water_wind_thunder_control",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25,
+            "source_effect_id": "effect:nezuko:water_fire_earth_control_res",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "fire_ally",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25,
+            "source_effect_id": "effect:nezuko:water_fire_earth_control_res",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "fire_ally",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40,
+            "source_effect_id": "effect:nezuko:fire_wind_damage",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "fire_ally",
+            "stat_id": "stat:s_attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "source_effect_id": "effect:nezuko:fire_wind_damage",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "thunder_ally",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40,
+            "source_effect_id": "effect:nezuko:earth_thunder_defense",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "thunder_ally",
+            "stat_id": "stat:resistance_to_ignore_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "source_effect_id": "effect:nezuko:earth_thunder_defense",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "source_effect_id": "effect:nezuko:water_extra",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "source_effect_id": "effect:nezuko:water_extra",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:s_attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "source_effect_id": "effect:nezuko:water_extra",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "water_ally",
+            "stat_id": "stat:resistance_to_ignore_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "source_effect_id": "effect:nezuko:water_extra",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "enemy",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30,
+            "source_effect_id": "effect:nezuko:enemy_attack_down",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          }
+        ],
+        "immunities": [
+          {
+            "actor_id": "nezuko",
+            "mechanic_id": "mechanic:reflect_rate",
+            "value": 150,
+            "source_effect_id": "effect:nezuko:immunities"
+          },
+          {
+            "actor_id": "nezuko",
+            "mechanic_id": "mechanic:s_super_dodge",
+            "value": null,
+            "source_effect_id": "effect:nezuko:immunities"
+          },
+          {
+            "actor_id": "nezuko",
+            "mechanic_id": "mechanic:poisonous_wind",
+            "value": null,
+            "source_effect_id": "effect:nezuko:immunities"
+          },
+          {
+            "actor_id": "nezuko",
+            "mechanic_id": "mechanic:weakened_state",
+            "value": null,
+            "source_effect_id": "effect:nezuko:immunities"
+          },
+          {
+            "actor_id": "nezuko",
+            "mechanic_id": "mechanic:fury_reduction",
+            "value": null,
+            "source_effect_id": "effect:nezuko:immunities"
+          },
+          {
+            "actor_id": "nezuko",
+            "mechanic_id": "mechanic:death_seed",
+            "value": null,
+            "source_effect_id": "effect:nezuko:immunities"
+          }
+        ],
+        "unresolved": [
+          {
+            "effect_id": "effect:nezuko:highest_damage",
+            "reason": "RANKING_SELECTOR"
+          },
+          {
+            "effect_id": "effect:nezuko:highest_avoid_control",
+            "reason": "RANKING_SELECTOR"
+          }
+        ],
+        "excluded_triggers": {},
+        "active_effect_ids": [
+          "effect:nezuko:allies_core",
+          "effect:nezuko:earth_thunder_defense",
+          "effect:nezuko:enemy_attack_down",
+          "effect:nezuko:fire_wind_damage",
+          "effect:nezuko:highest_avoid_control",
+          "effect:nezuko:highest_damage",
+          "effect:nezuko:immunities",
+          "effect:nezuko:self_core",
+          "effect:nezuko:water_extra",
+          "effect:nezuko:water_fire_earth_control_res",
+          "effect:nezuko:water_wind_thunder_control"
+        ]
+      }
+    },
+    {
+      "id": "test:senju_full_set_static",
+      "path": "data\\tests\\static\\senju_full_set.json",
+      "status": "PASS",
+      "failures": [],
+      "result": {
+        "totals": [
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:agility",
+            "operation": "ADD_FLAT",
+            "value": 96000.0
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 20.0
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40.0
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:block_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 50.0
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:cc_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_FLAT",
+            "value": 92000.0
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:crit_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 50.0
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40.0
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:force",
+            "operation": "ADD_FLAT",
+            "value": 92000.0
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:power",
+            "operation": "ADD_FLAT",
+            "value": 940000.0
+          }
+        ],
+        "cap_bypass_totals": [
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:block_rate",
+            "value": 50.0
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:crit_rate",
+            "value": 50.0
+          }
+        ],
+        "ledger": [
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:agility",
+            "operation": "ADD_FLAT",
+            "value": 48000,
+            "source_piece_id": "accessory_piece:senju_bangle",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:power",
+            "operation": "ADD_FLAT",
+            "value": 470000,
+            "source_piece_id": "accessory_piece:senju_ring",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_FLAT",
+            "value": 46000,
+            "source_piece_id": "accessory_piece:senju_amulet",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:power",
+            "operation": "ADD_FLAT",
+            "value": 470000,
+            "source_piece_id": "accessory_piece:senju_gloves",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:force",
+            "operation": "ADD_FLAT",
+            "value": 46000,
+            "source_piece_id": "accessory_piece:senju_headband",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_FLAT",
+            "value": 46000,
+            "source_piece_id": "accessory_piece:senju_pendant",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:agility",
+            "operation": "ADD_FLAT",
+            "value": 48000,
+            "source_piece_id": "accessory_piece:senju_bracelet",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:force",
+            "operation": "ADD_FLAT",
+            "value": 46000,
+            "source_piece_id": "accessory_piece:senju_necklace",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:block_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25,
+            "source_effect_id": "effect:senju:force_pair",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": "CAN_EXCEED_CAP"
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:cc_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "source_effect_id": "effect:senju:force_pair",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:block_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25,
+            "source_effect_id": "effect:senju:chakra_pair",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": "CAN_EXCEED_CAP"
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 20,
+            "source_effect_id": "effect:senju:chakra_pair",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:crit_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25,
+            "source_effect_id": "effect:senju:agility_pair",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": "CAN_EXCEED_CAP"
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:cc_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "source_effect_id": "effect:senju:agility_pair",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:crit_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25,
+            "source_effect_id": "effect:senju:power_pair",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": "CAN_EXCEED_CAP"
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "source_effect_id": "effect:senju:power_pair",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40,
+            "source_effect_id": "effect:senju:full_set",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40,
+            "source_effect_id": "effect:senju:full_set",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          }
+        ],
+        "immunities": [],
+        "unresolved": [],
+        "excluded_triggers": {},
+        "active_effect_ids": [
+          "effect:senju:agility_pair",
+          "effect:senju:chakra_pair",
+          "effect:senju:force_pair",
+          "effect:senju:full_set",
+          "effect:senju:power_pair"
+        ]
+      }
+    },
+    {
+      "id": "test:yin_yang_full_set_genjutsu",
+      "path": "data\\tests\\static\\yin_yang_full_set_genjutsu.json",
+      "status": "PASS",
+      "failures": [],
+      "result": {
+        "totals": [
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:agility",
+            "operation": "ADD_FLAT",
+            "value": 60000.0
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40.0
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 50.0
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:final_damage",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 20.0
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:physical_defense",
+            "operation": "ADD_FLAT",
+            "value": 173000.0
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:power",
+            "operation": "ADD_FLAT",
+            "value": 865000.0
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:speed",
+            "operation": "ADD_FLAT",
+            "value": 86500.0
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:strategy_attack",
+            "operation": "ADD_FLAT",
+            "value": 86500.0
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:strategy_attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 15.0
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:strategy_defense",
+            "operation": "ADD_FLAT",
+            "value": 86500.0
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:weaken_enemy_attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0
+          }
+        ],
+        "cap_bypass_totals": [],
+        "ledger": [
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:physical_defense",
+            "operation": "ADD_FLAT",
+            "value": 86500,
+            "source_piece_id": "equipment_piece:yin_yang_headband",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:power",
+            "operation": "ADD_FLAT",
+            "value": 865000,
+            "source_piece_id": "equipment_piece:yin_yang_belt",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:strategy_attack",
+            "operation": "ADD_FLAT",
+            "value": 86500,
+            "source_piece_id": "equipment_piece:yin_yang_scroll",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:speed",
+            "operation": "ADD_FLAT",
+            "value": 86500,
+            "source_piece_id": "equipment_piece:yin_yang_boots",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:physical_defense",
+            "operation": "ADD_FLAT",
+            "value": 86500,
+            "source_piece_id": "equipment_piece:yin_yang_armor",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:strategy_defense",
+            "operation": "ADD_FLAT",
+            "value": 86500,
+            "source_piece_id": "equipment_piece:yin_yang_cloak",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:agility",
+            "operation": "ADD_FLAT",
+            "value": 25000,
+            "source_effect_id": "effect:yin_yang_eq:2",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 20,
+            "source_effect_id": "effect:yin_yang_eq:2",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "source_effect_id": "effect:yin_yang_eq:2",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:strategy_attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 15,
+            "source_effect_id": "effect:yin_yang_eq:4:static",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:final_damage",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 20,
+            "source_effect_id": "effect:yin_yang_eq:4:static",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:agility",
+            "operation": "ADD_FLAT",
+            "value": 35000,
+            "source_effect_id": "effect:yin_yang_eq:6:static",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 20,
+            "source_effect_id": "effect:yin_yang_eq:6:static",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 20,
+            "source_effect_id": "effect:yin_yang_eq:6:static",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "owner",
+            "stat_id": "stat:weaken_enemy_attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "source_effect_id": "effect:yin_yang_eq:6:static",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          }
+        ],
+        "immunities": [],
+        "unresolved": [],
+        "excluded_triggers": {
+          "ON_SKILL": 4
+        },
+        "active_effect_ids": [
+          "effect:yin_yang_eq:2",
+          "effect:yin_yang_eq:4:enemy_assaulter",
+          "effect:yin_yang_eq:4:static",
+          "effect:yin_yang_eq:4:wind_release",
+          "effect:yin_yang_eq:6:armor_break",
+          "effect:yin_yang_eq:6:self_position",
+          "effect:yin_yang_eq:6:static"
+        ]
+      }
+    }
+  ],
+  "passed": 5,
+  "failed": 0
+}

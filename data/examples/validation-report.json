@@ -1,0 +1,61 @@
+{
+  "schema_version": "0.3",
+  "content_files": [
+    {
+      "file": "data/examples/accessories/senju.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "file": "data/examples/equipment/yin_yang.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "file": "data/examples/ninjas/kamado_nezuko.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "file": "data/examples/ninjas/natsu_dragneel.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "file": "data/examples/ninjas/shodai_hokage.json",
+      "valid": true,
+      "errors": []
+    }
+  ],
+  "test_files": [
+    {
+      "file": "data/tests/resolution/shodai_aw3_cancels_aw2.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "file": "data/tests/static/natsu_aw2_replacement.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "file": "data/tests/static/nezuko_nature_targeting.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "file": "data/tests/static/senju_full_set.json",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "file": "data/tests/static/yin_yang_full_set_genjutsu.json",
+      "valid": true,
+      "errors": []
+    }
+  ],
+  "content_valid": 5,
+  "content_invalid": 0,
+  "tests_valid": 5,
+  "tests_invalid": 0
+}

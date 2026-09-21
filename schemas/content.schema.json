@@ -1,0 +1,380 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/unlimited-ninja/content.schema.json",
+  "title": "Unlimited Ninja Content v0.3",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "id",
+    "name"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.3"
+    },
+    "kind": {
+      "enum": [
+        "ninja_definition",
+        "equipment_set_definition",
+        "accessory_set_definition"
+      ]
+    },
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "target": {
+      "type": "object",
+      "required": [
+        "side",
+        "selection"
+      ],
+      "properties": {
+        "side": {
+          "enum": [
+            "SELF",
+            "ALLY",
+            "ENEMY"
+          ]
+        },
+        "selection": {
+          "enum": [
+            "ALL",
+            "RANDOM",
+            "HIGHEST",
+            "LOWEST"
+          ]
+        },
+        "include_self": {
+          "type": "boolean"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "VANGUARD",
+              "ASSAULTER",
+              "SUPPORT"
+            ]
+          }
+        },
+        "natures": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "NONE",
+              "FIRE",
+              "WATER",
+              "EARTH",
+              "WIND",
+              "THUNDER"
+            ]
+          }
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ranking_key": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "lifetime": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "WHILE_SOURCE_ACTIVE",
+            "TIMED",
+            "INSTANT"
+          ]
+        },
+        "duration_rounds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "effect": {
+      "type": "object",
+      "required": [
+        "id",
+        "trigger",
+        "resolution_timing",
+        "lifetime",
+        "target",
+        "conditions",
+        "actions",
+        "calculation_support"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "trigger": {
+          "type": "string"
+        },
+        "resolution_timing": {
+          "type": "string"
+        },
+        "lifetime": {
+          "$ref": "#/$defs/lifetime"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "conditions": {
+          "type": "array"
+        },
+        "actions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object"
+          }
+        },
+        "chance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "calculation_support": {
+          "enum": [
+            "FULL",
+            "PARTIAL",
+            "NONE"
+          ]
+        },
+        "source_text": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "stat_value": {
+      "type": "object",
+      "required": [
+        "stat_id",
+        "value"
+      ],
+      "properties": {
+        "stat_id": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": true
+    },
+    "accessory_piece": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "slot",
+        "attribute_family",
+        "stats"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "slot": {
+          "enum": [
+            "HEADBAND",
+            "NECKLACE",
+            "PENDANT",
+            "AMULET",
+            "BANGLE",
+            "BRACELET",
+            "GLOVES",
+            "RING"
+          ]
+        },
+        "attribute_family": {
+          "enum": [
+            "FORCE",
+            "CHAKRA",
+            "AGILITY",
+            "POWER"
+          ]
+        },
+        "stats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/stat_value"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "accessory_pair_bonus": {
+      "type": "object",
+      "required": [
+        "category",
+        "required_slots",
+        "stage",
+        "effects"
+      ],
+      "properties": {
+        "category": {
+          "enum": [
+            "FORCE",
+            "CHAKRA",
+            "AGILITY",
+            "POWER"
+          ]
+        },
+        "required_slots": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "HEADBAND",
+              "NECKLACE",
+              "PENDANT",
+              "AMULET",
+              "BANGLE",
+              "BRACELET",
+              "GLOVES",
+              "RING"
+            ]
+          }
+        },
+        "stage": {
+          "type": "string"
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "ninja_definition"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "role",
+          "talent",
+          "skills"
+        ],
+        "properties": {
+          "role": {
+            "enum": [
+              "VANGUARD",
+              "ASSAULTER",
+              "SUPPORT"
+            ]
+          },
+          "combat_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "talent": {
+            "type": "object",
+            "required": [
+              "name",
+              "effects"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "effects": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/effect"
+                }
+              }
+            }
+          },
+          "skills": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "equipment_set_definition"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "pieces",
+          "set_bonuses"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "accessory_set_definition"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "pieces",
+          "pair_bonuses",
+          "full_set_bonus"
+        ],
+        "properties": {
+          "pieces": {
+            "type": "array",
+            "minItems": 8,
+            "maxItems": 8,
+            "items": {
+              "$ref": "#/$defs/accessory_piece"
+            }
+          },
+          "pair_bonuses": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "$ref": "#/$defs/accessory_pair_bonus"
+            }
+          },
+          "full_set_bonus": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  ]
+}

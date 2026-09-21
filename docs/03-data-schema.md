@@ -1,0 +1,65 @@
+# 03 — Data Schema v0.2
+
+El JSON Schema ejecutable está en `../schemas/content.schema.json`.
+
+## IDs
+Ejemplos:
+- `ninja:natsu_dragneel`
+- `equipment_set:yin_yang`
+- `accessory_set:senju`
+- `accessory_piece:senju_headband`
+- `status:pyroblast`
+- `stat:damage_rate`
+
+## Stats
+`data/reference/stats.json` usa una taxonomía neutral (`ATTRIBUTE`, `COMBAT_STAT`, `RATE_STAT`, etc.) en lugar de asumir “base” y “derived”.
+
+Las dependencias conocidas se guardan por separado como relaciones `CONTRIBUTES_TO`; su existencia no presupone una fórmula conocida ni impide modificaciones directas del stat destino.
+
+## Accessory slots
+`data/reference/accessory_slots.json` define los ocho slots canónicos y su familia:
+
+```text
+HEADBAND + NECKLACE   -> FORCE
+PENDANT + AMULET      -> CHAKRA
+BANGLE + BRACELET     -> AGILITY
+GLOVES + RING         -> POWER
+```
+
+Cada `AccessoryPiece` tiene `name`, `slot`, `attribute_family` y `stats`. Los pair bonuses guardan `required_slots` en vez de depender de posiciones genéricas `FORCE_1/FORCE_2`.
+
+## Effect mínimo
+```json
+{
+  "id": "effect:example",
+  "trigger": "ALWAYS",
+  "resolution_timing": "IMMEDIATE",
+  "lifetime": {"type": "WHILE_SOURCE_ACTIVE"},
+  "target": {"side": "ALLY", "selection": "ALL"},
+  "conditions": [],
+  "actions": [
+    {
+      "type": "MODIFY_STAT",
+      "stat_id": "stat:attack",
+      "operation": "ADD_PERCENT_POINTS",
+      "value": 30
+    }
+  ],
+  "calculation_support": "FULL"
+}
+```
+
+## Progression
+Los stages no se congelan todavía. Los fixtures usan `BASE`, `AW1`, `AW2`, `AW3`, `R1`, `R2`, etc.
+
+Si la etapa de una captura no está confirmada se usa `UNSPECIFIED`; no se inventa `BASE`.
+
+## calculation_support
+- `FULL`
+- `PARTIAL`
+- `NONE`
+
+Permite introducir contenido antes de implementar toda su mecánica.
+
+## source_text
+Texto original opcional para auditoría. No es la semántica ejecutable.

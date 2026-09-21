@@ -1,0 +1,184 @@
+{
+  "schema_version": "0.3",
+  "kind": "stat_catalog",
+  "stats": [
+    {
+      "id": "stat:force",
+      "display_name": "Force",
+      "kind": "ATTRIBUTE"
+    },
+    {
+      "id": "stat:chakra",
+      "display_name": "Chakra",
+      "kind": "ATTRIBUTE"
+    },
+    {
+      "id": "stat:agility",
+      "display_name": "Agility",
+      "kind": "ATTRIBUTE"
+    },
+    {
+      "id": "stat:power",
+      "display_name": "Power",
+      "kind": "ATTRIBUTE"
+    },
+    {
+      "id": "stat:physical_attack",
+      "display_name": "Physical Attack",
+      "kind": "COMBAT_STAT"
+    },
+    {
+      "id": "stat:strategy_attack",
+      "display_name": "Strategy Attack",
+      "kind": "COMBAT_STAT"
+    },
+    {
+      "id": "stat:physical_defense",
+      "display_name": "Physical Defense",
+      "kind": "COMBAT_STAT"
+    },
+    {
+      "id": "stat:strategy_defense",
+      "display_name": "Strategy Defense",
+      "kind": "COMBAT_STAT"
+    },
+    {
+      "id": "stat:speed",
+      "display_name": "Speed",
+      "kind": "COMBAT_STAT"
+    },
+    {
+      "id": "stat:hp",
+      "display_name": "HP",
+      "kind": "COMBAT_STAT"
+    },
+    {
+      "id": "stat:attack",
+      "display_name": "Attack",
+      "kind": "RATE_STAT"
+    },
+    {
+      "id": "stat:damage_rate",
+      "display_name": "Damage Rate",
+      "kind": "RATE_STAT"
+    },
+    {
+      "id": "stat:final_damage",
+      "display_name": "Final Damage",
+      "aliases": [
+        "Final Damage Increase",
+        "Bonus damage after attack"
+      ],
+      "kind": "RATE_STAT"
+    },
+    {
+      "id": "stat:final_damage_reduction",
+      "display_name": "Final Damage Reduction",
+      "kind": "RATE_STAT"
+    },
+    {
+      "id": "stat:avoid_injury",
+      "display_name": "Avoid Injury Rate",
+      "kind": "RATE_STAT"
+    },
+    {
+      "id": "stat:control_rate",
+      "display_name": "Control Rate",
+      "kind": "RATE_STAT"
+    },
+    {
+      "id": "stat:control_resistance",
+      "display_name": "Control Resistance",
+      "kind": "RATE_STAT"
+    },
+    {
+      "id": "stat:resistance_to_ignore_defense",
+      "display_name": "Resistance to Ignore Defense",
+      "kind": "RATE_STAT"
+    },
+    {
+      "id": "stat:punch_rate",
+      "display_name": "Punch Rate",
+      "kind": "RATE_STAT"
+    },
+    {
+      "id": "stat:crit_rate",
+      "display_name": "Crit Rate",
+      "normal_cap": 90,
+      "kind": "RATE_STAT"
+    },
+    {
+      "id": "stat:block_rate",
+      "display_name": "Block Rate",
+      "normal_cap": 90,
+      "kind": "RATE_STAT"
+    },
+    {
+      "id": "stat:s_attack",
+      "display_name": "S.Attack",
+      "normal_cap": 90,
+      "kind": "RATE_STAT"
+    },
+    {
+      "id": "stat:weaken_enemy_attack",
+      "display_name": "Weaken Enemy Attack",
+      "aliases": [
+        "Immune to X% enemy attack"
+      ],
+      "kind": "RATE_STAT"
+    },
+    {
+      "id": "stat:cc_resistance",
+      "display_name": "CC Resistance",
+      "kind": "RATE_STAT"
+    },
+    {
+      "id": "stat:aid_rate",
+      "display_name": "Aid Rate",
+      "kind": "RATE_STAT"
+    },
+    {
+      "id": "stat:hit_rate",
+      "display_name": "Hit Rate",
+      "kind": "RATE_STAT"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "stat:force",
+      "to": "stat:physical_attack",
+      "type": "CONTRIBUTES_TO",
+      "formula_status": "UNKNOWN"
+    },
+    {
+      "from": "stat:force",
+      "to": "stat:physical_defense",
+      "type": "CONTRIBUTES_TO",
+      "formula_status": "UNKNOWN"
+    },
+    {
+      "from": "stat:chakra",
+      "to": "stat:strategy_attack",
+      "type": "CONTRIBUTES_TO",
+      "formula_status": "UNKNOWN"
+    },
+    {
+      "from": "stat:chakra",
+      "to": "stat:strategy_defense",
+      "type": "CONTRIBUTES_TO",
+      "formula_status": "UNKNOWN"
+    },
+    {
+      "from": "stat:agility",
+      "to": "stat:speed",
+      "type": "CONTRIBUTES_TO",
+      "formula_status": "UNKNOWN"
+    },
+    {
+      "from": "stat:power",
+      "to": "stat:hp",
+      "type": "CONTRIBUTES_TO",
+      "formula_status": "UNKNOWN"
+    }
+  ]
+}

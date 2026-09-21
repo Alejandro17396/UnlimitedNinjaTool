@@ -1,0 +1,76 @@
+{
+  "schema_version": "0.3",
+  "kind": "accessory_slot_catalog",
+  "slots": [
+    {
+      "id": "HEADBAND",
+      "display_name": "Headband",
+      "attribute_family": "FORCE"
+    },
+    {
+      "id": "NECKLACE",
+      "display_name": "Necklace",
+      "attribute_family": "FORCE"
+    },
+    {
+      "id": "PENDANT",
+      "display_name": "Pendant",
+      "attribute_family": "CHAKRA"
+    },
+    {
+      "id": "AMULET",
+      "display_name": "Amulet",
+      "attribute_family": "CHAKRA"
+    },
+    {
+      "id": "BANGLE",
+      "display_name": "Bangle",
+      "attribute_family": "AGILITY"
+    },
+    {
+      "id": "BRACELET",
+      "display_name": "Bracelet",
+      "attribute_family": "AGILITY"
+    },
+    {
+      "id": "GLOVES",
+      "display_name": "Gloves",
+      "attribute_family": "POWER"
+    },
+    {
+      "id": "RING",
+      "display_name": "Ring",
+      "attribute_family": "POWER"
+    }
+  ],
+  "pairs": [
+    {
+      "attribute_family": "FORCE",
+      "required_slots": [
+        "HEADBAND",
+        "NECKLACE"
+      ]
+    },
+    {
+      "attribute_family": "CHAKRA",
+      "required_slots": [
+        "PENDANT",
+        "AMULET"
+      ]
+    },
+    {
+      "attribute_family": "AGILITY",
+      "required_slots": [
+        "BANGLE",
+        "BRACELET"
+      ]
+    },
+    {
+      "attribute_family": "POWER",
+      "required_slots": [
+        "GLOVES",
+        "RING"
+      ]
+    }
+  ]
+}

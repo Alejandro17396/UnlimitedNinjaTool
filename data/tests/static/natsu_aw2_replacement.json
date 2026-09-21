@@ -1,0 +1,28 @@
+{
+  "test_schema_version": "0.1",
+  "kind": "STATIC_NINJA_TALENT",
+  "id": "test:natsu_aw2_replacement",
+  "definition": "data/examples/ninjas/natsu_dragneel.json",
+  "source_actor_id": "natsu",
+  "awakening_stage": "AW2",
+  "actors": [
+    {"actor_id":"natsu","team":"A","character_id":"ninja:natsu_dragneel","role":"SUPPORT","nature":"FIRE"},
+    {"actor_id":"fire_ally","team":"A","character_id":"test:fire_ally","role":"ASSAULTER","nature":"FIRE"},
+    {"actor_id":"water_ally","team":"A","character_id":"test:water_ally","role":"VANGUARD","nature":"WATER"},
+    {"actor_id":"enemy","team":"B","character_id":"test:enemy","role":"ASSAULTER","nature":"NONE"}
+  ],
+  "assertions": [
+    {"type":"STAT_TOTAL","actor_id":"fire_ally","stat_id":"stat:speed","operation":"ADD_PERCENT_POINTS","expected":118},
+    {"type":"STAT_TOTAL","actor_id":"fire_ally","stat_id":"stat:attack","operation":"ADD_PERCENT_POINTS","expected":30},
+    {"type":"STAT_TOTAL","actor_id":"fire_ally","stat_id":"stat:control_rate","operation":"ADD_PERCENT_POINTS","expected":25},
+    {"type":"STAT_TOTAL","actor_id":"fire_ally","stat_id":"stat:final_damage_reduction","operation":"ADD_PERCENT_POINTS","expected":25},
+    {"type":"STAT_TOTAL","actor_id":"fire_ally","stat_id":"stat:final_damage","operation":"ADD_PERCENT_POINTS","expected":0},
+    {"type":"STAT_TOTAL","actor_id":"water_ally","stat_id":"stat:final_damage_reduction","operation":"ADD_PERCENT_POINTS","expected":0},
+    {"type":"STAT_TOTAL","actor_id":"enemy","stat_id":"stat:attack","operation":"ADD_PERCENT_POINTS","expected":-30},
+    {"type":"STAT_TOTAL","actor_id":"enemy","stat_id":"stat:physical_defense","operation":"ADD_PERCENT_POINTS","expected":-15},
+    {"type":"STAT_TOTAL","actor_id":"enemy","stat_id":"stat:strategy_defense","operation":"ADD_PERCENT_POINTS","expected":-15},
+    {"type":"STAT_TOTAL","actor_id":"enemy","stat_id":"stat:punch_rate","operation":"ADD_PERCENT_POINTS","expected":-40},
+    {"type":"EFFECT_ACTIVE","effect_id":"effect:natsu:aw2:element_allies","expected":true},
+    {"type":"EFFECT_ACTIVE","effect_id":"effect:natsu:aw1:element_allies","expected":false}
+  ]
+}

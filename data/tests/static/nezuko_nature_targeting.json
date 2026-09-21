@@ -1,0 +1,29 @@
+{
+  "test_schema_version": "0.1",
+  "kind": "STATIC_NINJA_TALENT",
+  "id": "test:nezuko_nature_targeting",
+  "definition": "data/examples/ninjas/kamado_nezuko.json",
+  "source_actor_id": "nezuko",
+  "awakening_stage": "BASE",
+  "actors": [
+    {"actor_id":"nezuko","team":"A","character_id":"ninja:kamado_nezuko","role":"SUPPORT","nature":"NONE"},
+    {"actor_id":"water_ally","team":"A","character_id":"test:water","role":"VANGUARD","nature":"WATER"},
+    {"actor_id":"fire_ally","team":"A","character_id":"test:fire","role":"ASSAULTER","nature":"FIRE"},
+    {"actor_id":"thunder_ally","team":"A","character_id":"test:thunder","role":"ASSAULTER","nature":"THUNDER"},
+    {"actor_id":"enemy","team":"B","character_id":"test:enemy","role":"ASSAULTER","nature":"NONE"}
+  ],
+  "assertions": [
+    {"type":"STAT_TOTAL","actor_id":"water_ally","stat_id":"stat:control_rate","operation":"ADD_PERCENT_POINTS","expected":25},
+    {"type":"STAT_TOTAL","actor_id":"water_ally","stat_id":"stat:control_resistance","operation":"ADD_PERCENT_POINTS","expected":25},
+    {"type":"STAT_TOTAL","actor_id":"water_ally","stat_id":"stat:damage_rate","operation":"ADD_PERCENT_POINTS","expected":30},
+    {"type":"STAT_TOTAL","actor_id":"water_ally","stat_id":"stat:avoid_injury","operation":"ADD_PERCENT_POINTS","expected":30},
+    {"type":"STAT_TOTAL","actor_id":"fire_ally","stat_id":"stat:control_rate","operation":"ADD_PERCENT_POINTS","expected":0},
+    {"type":"STAT_TOTAL","actor_id":"fire_ally","stat_id":"stat:control_resistance","operation":"ADD_PERCENT_POINTS","expected":25},
+    {"type":"STAT_TOTAL","actor_id":"fire_ally","stat_id":"stat:damage_rate","operation":"ADD_PERCENT_POINTS","expected":40},
+    {"type":"STAT_TOTAL","actor_id":"thunder_ally","stat_id":"stat:control_rate","operation":"ADD_PERCENT_POINTS","expected":25},
+    {"type":"STAT_TOTAL","actor_id":"thunder_ally","stat_id":"stat:control_resistance","operation":"ADD_PERCENT_POINTS","expected":0},
+    {"type":"STAT_TOTAL","actor_id":"thunder_ally","stat_id":"stat:avoid_injury","operation":"ADD_PERCENT_POINTS","expected":40},
+    {"type":"STAT_TOTAL","actor_id":"enemy","stat_id":"stat:attack","operation":"ADD_PERCENT_POINTS","expected":-30},
+    {"type":"UNRESOLVED_EFFECT_COUNT","reason":"RANKING_SELECTOR","expected":2}
+  ]
+}
