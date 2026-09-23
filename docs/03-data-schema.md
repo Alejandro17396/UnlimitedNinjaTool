@@ -1,5 +1,7 @@
 # 03 — Data Schema v0.2
 
+Catalogue assets are described separately by `schemas/assets.schema.json` (version 0.1), with generic media metadata and explicit entity/role/asset references. See ADR-014 and `10-assets-and-persistence.md`. Content v0.3 and its five fixtures remain unchanged.
+
 El JSON Schema ejecutable está en `../schemas/content.schema.json`.
 
 ## IDs

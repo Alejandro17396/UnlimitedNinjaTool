@@ -1,0 +1,2 @@
+# Migration history compares the embedded SQL text across checkouts/platforms.
+*.sql text eol=lf

@@ -1,8 +1,10 @@
 # 06 — Application Architecture v0.1
 
-Status: **accepted v0.4 baseline; Milestone 1 implemented**.
+Status: **accepted v0.4 baseline; Milestones 1, 2A and catalogue persistence 2 implemented**.
 
 Implementation status and current API boundaries: [09 — Milestone 1 status](09-milestone-1-status.md).
+
+Catalogue assets and persistence status: [10 — Assets and persistence](10-assets-and-persistence.md). ADR-014 adds generic external media references; ADR-015 implements the existing SQLite/repository decision without changing game rules.
 
 This document fixes the first production architecture for the Unlimited Ninja Build Tool. It is intentionally conservative: the domain model and calculation engine are isolated from the UI, persistence and Tauri shell so that each layer can evolve independently.
 
@@ -48,6 +50,8 @@ Persistence / SQLite     Future optimizers
 ```
 
 Dependencies flow inward. Domain code does not depend on Tauri, React, SQLite or operating-system APIs.
+
+Current Rust crate dependencies are `engine -> domain`, `application -> engine + domain`, and `persistence -> application + domain`. Repository traits live in application; persistence implements them. The persistence CLI is the temporary composition root, so application has no dependency on SQLite. The conceptual flow above is not a Cargo dependency graph.
 
 ## 4. Planned repository layout
 
@@ -186,6 +190,8 @@ Conceptual split:
 - display preferences.
 
 Updating game data must not delete user data.
+
+Milestone 2 stores validated original content JSON with indexed IDs/types/names, a registered ninja/piece entity table, asset metadata and explicit associations, plus the stat catalogue and pack metadata. Full catalogue replacement and schema migrations are transactional. Only catalogue-owned tables are replaced; no user persistence feature is implemented yet. See ADR-015 for the snapshot contract.
 
 ### 5.5 `optimizer` — future
 

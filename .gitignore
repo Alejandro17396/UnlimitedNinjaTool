@@ -1,6 +1,20 @@
-/target/
+target/
 node_modules/
 dist/
 .venv/
 __pycache__/
 *.log
+
+# Local/test SQLite databases and SQLite transaction sidecars.
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-*
+*.sqlite3-*
+*.db-*
+
+# Scratch files/directories (source fixtures remain tracked).
+/tmp/
+/temp/
+*.tmp
+*.py[cod]

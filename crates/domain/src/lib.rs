@@ -3,6 +3,9 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::BTreeMap;
 
+mod assets;
+pub use assets::*;
+
 /// Preserve schema extensions and scenario payloads without interpreting them.
 pub type Extensions = BTreeMap<String, Value>;
 

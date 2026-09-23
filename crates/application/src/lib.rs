@@ -3,6 +3,7 @@ use domain::*;
 use engine::*;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
+pub mod catalogue;
 use std::{
     error::Error,
     fs,
@@ -184,7 +185,16 @@ pub fn load_case(path: &Path) -> AppResult<CalculationCase> {
 pub fn evaluate_case(root: &Path, case: &CalculationCase) -> AppResult<EvaluationResult> {
     let content = load_content(&root.join(&case.definition))?;
     let stats = load_stats(&root.join("data/reference/stats.json"))?;
-    let result = match (&case.kind, &content) {
+    evaluate_content_case(&content, &stats, case)
+}
+
+/// Shared evaluation path for JSON and repository data; no filesystem dependency.
+pub fn evaluate_content_case(
+    content: &Content,
+    stats: &StatCatalogue,
+    case: &CalculationCase,
+) -> AppResult<EvaluationResult> {
+    let result = match (&case.kind, content) {
         (CaseKind::AwakeningResolution, Content::NinjaDefinition(d)) => {
             let resolved = resolve_ninja(d, &case.awakening_stage)?;
             EvaluationResult {
@@ -206,7 +216,7 @@ pub fn evaluate_case(root: &Path, case: &CalculationCase) -> AppResult<Evaluatio
                 }],
                 equipment: &[],
                 accessories: &[],
-                stats: &stats,
+                stats,
             })?
         }
         (CaseKind::StaticEquipmentLoadout, Content::EquipmentSetDefinition(d)) => {
@@ -233,7 +243,7 @@ pub fn evaluate_case(root: &Path, case: &CalculationCase) -> AppResult<Evaluatio
                     stage_order: &[],
                 }],
                 accessories: &[],
-                stats: &stats,
+                stats,
             })?
         }
         (CaseKind::StaticAccessoryLoadout, Content::AccessorySetDefinition(d)) => {
@@ -260,7 +270,7 @@ pub fn evaluate_case(root: &Path, case: &CalculationCase) -> AppResult<Evaluatio
                     pieces: &pieces,
                     stage_order: &[],
                 }],
-                stats: &stats,
+                stats,
             })?
         }
         _ => return Err("Case kind does not match content kind".into()),

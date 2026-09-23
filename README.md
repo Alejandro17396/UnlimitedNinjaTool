@@ -12,7 +12,19 @@ This revision freezes the first application architecture before production imple
 - ADR-012: SQLite behind Rust repositories.
 - ADR-013: JSON-fixture-first core bootstrap.
 
-## Next milestone
+## Implementation status
+
+**Milestone 2A + Milestone 2 implemented:** generic asset metadata/references, application-owned repository interfaces and SQLite catalogue persistence. See [assets and persistence](docs/10-assets-and-persistence.md), [ADR-014](docs/adr/ADR-014-explicit-catalogue-assets.md) and [ADR-015](docs/adr/ADR-015-transactional-catalogue-repository.md). The workspace has four crates: `domain`, `engine`, `application`, `persistence`.
+
+Catalogue CLI (run from repository root; `target/` exists after compilation):
+
+```powershell
+cargo run -p persistence -- import target/catalogue.sqlite data/catalogue.json
+cargo run -p persistence -- list target/catalogue.sqlite
+cargo run -p persistence -- evaluate target/catalogue.sqlite accessory_set:senju data/tests/static/senju_full_set.json
+```
+
+Import replaces the complete catalogue snapshot transactionally, not a partial merge. Media files stay outside SQLite; the original fixtures declare no assets, so the supplied catalogue imports five definitions and zero assets. Synthetic tests exercise explicit ninja/piece references, GIF and video metadata without inventing actual media files.
 
 **Milestone 1 — Rust Core implemented:** workspace with `domain`, `engine` and `application`, JSON Schema validation + Serde loading, awakening resolution, static evaluator and auditable debug CLI. The five agreed cases pass in Rust, including parity with all reference totals and ledger contributions. See [implementation and Windows setup](docs/09-milestone-1-status.md) for scope and limits.
 
@@ -27,7 +39,7 @@ cargo run -p application -- data/tests/static/senju_full_set.json
 
 The CLI prints JSON containing totals, ledger, immunities, inactive/unresolved effects and unresolved final stats. It checks the fixture assertions and returns a nonzero exit code on failure. An optional second argument supplies the repository root when running elsewhere.
 
-Rust is pinned in `rust-toolchain.toml`; commit `Cargo.lock` for reproducibility. Python remains the executable reference and is not required to run the Rust core. SQLite and the Tauri/React vertical slice are the next phase, outside this session's implementation scope.
+Rust is pinned in `rust-toolchain.toml`; keep `Cargo.lock` for reproducibility. Python remains the executable reference and is not required to run the Rust core. SQLite is bundled by the Rust dependency. Tauri/React, thumbnails, asset management and optimizers remain deferred. The suite now has 38 passing Rust tests, including exact JSON/SQLite evaluation parity.
 
 ---
 

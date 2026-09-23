@@ -1,5 +1,9 @@
 # 01 — Domain Model v0.3
 
+## Catalogue assets (Milestone 2A)
+
+`AssetDefinition` describes a generic external media file by stable `AssetId`, relative path and MIME type. `EntityAssetRef` explicitly joins an entity ID, an `AssetRole` and an asset ID. A separate manifest contains those records: ninja roles include PORTRAIT/STATS_CARD/SKILL_PREVIEW and individual equipment/accessory pieces use ITEM_IMAGE. Multiple references and GIF/video metadata are supported; no relationship is inferred from filenames. See ADR-014. This metadata does not affect the Static Evaluator.
+
 ## Definition vs Configuration
 - `NinjaDefinition`: dato canónico.
 - `ProfileNinja`: estado persistente del ninja en un perfil (naturaleza, awakening, etc.).

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/unlimited-ninja/assets.schema.json",
+  "title": "Catalogue assets v0.1",
+  "type": "object",
+  "required": ["schema_version", "assets", "entity_assets"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "assets": {"type": "array", "items": {"$ref": "#/$defs/asset"}},
+    "entity_assets": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/reference"}}
+  },
+  "$defs": {
+    "asset_id": {"type": "string", "pattern": "^asset:[A-Za-z0-9_.:-]+$"},
+    "asset": {
+      "type": "object",
+      "required": ["id", "relative_path", "media_type"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/asset_id"},
+        "relative_path": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*$",
+          "not": {"pattern": "(^|/)([.]{1,2}|[A-Za-z0-9_.-]*[.]|[cC][oO][nN]([.][^/]*)?|[pP][rR][nN]([.][^/]*)?|[aA][uU][xX]([.][^/]*)?|[nN][uU][lL]([.][^/]*)?|[cC][oO][mM][1-9]([.][^/]*)?|[lL][pP][tT][1-9]([.][^/]*)?)(/|$)"}
+        },
+        "media_type": {"type": "string", "pattern": "^[A-Za-z0-9!#$&^_.+-]+/[A-Za-z0-9!#$&^_.+-]+$"}
+      }
+    },
+    "reference": {
+      "type": "object",
+      "required": ["entity_id", "role", "asset_id"],
+      "additionalProperties": false,
+      "properties": {
+        "entity_id": {"type": "string", "minLength": 1, "pattern": "\\S"},
+        "role": {"enum": ["PORTRAIT", "STATS_CARD", "SKILL_PREVIEW", "ITEM_IMAGE"]},
+        "asset_id": {"$ref": "#/$defs/asset_id"}
+      }
+    }
+  }
+}

@@ -2,6 +2,8 @@
 
 Date: 2026-09-21. Architecture/specification remains v0.4; content schema remains v0.3 and calculation-test schema v0.1. No domain or architecture decision was changed.
 
+Follow-up: asset phase 2A and catalogue persistence Milestone 2 are now implemented; see [10 — Assets and persistence](10-assets-and-persistence.md). The report below records the Milestone 1 baseline and its 20 tests; the current workspace has four crates and 38 tests.
+
 ## Windows inspection and preparation
 
 | Dependency | Initial state | Result |
@@ -64,4 +66,4 @@ The CLI writes the complete result as JSON to stdout and assertion status/errors
 
 ## Next work
 
-Milestone 1 is complete for the agreed fixtures. No optimizer, SQLite crate or frontend scaffold exists. Next: catalogue/persistence integration and then the minimal Tauri command -> application -> engine -> React result path, when requested. Preserve the existing JSON fixtures and rule boundaries during that work.
+The next work identified at Milestone 1 was catalogue/persistence integration followed by a minimal Tauri command -> application -> engine -> React path. Catalogue persistence is now complete, after asset phase 2A. The Tauri/React path remains deferred until requested. Preserve the existing JSON fixtures and rule boundaries during that work.
