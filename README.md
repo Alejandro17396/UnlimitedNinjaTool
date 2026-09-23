@@ -14,7 +14,18 @@ This revision freezes the first application architecture before production imple
 
 ## Implementation status
 
-**Milestone 2A + Milestone 2 implemented:** generic asset metadata/references, application-owned repository interfaces and SQLite catalogue persistence. See [assets and persistence](docs/10-assets-and-persistence.md), [ADR-014](docs/adr/ADR-014-explicit-catalogue-assets.md) and [ADR-015](docs/adr/ADR-015-transactional-catalogue-repository.md). The workspace has four crates: `domain`, `engine`, `application`, `persistence`.
+**Milestone 4 — Catalog UX & Human-readable Content implemented:** English player catalogue with original Talent/Skill/awakening prose, Natsu metadata and explicit local media, eight Senju piece images, placeholders, configurable paginated Structured Effects and an opt-in technical inspector. The Rust evaluator remains unchanged. See [Milestone 4 status](docs/12-milestone-4-status.md) and [ADR-017](docs/adr/ADR-017-catalogue-presentation-and-local-media.md).
+
+```powershell
+npm ci
+npm run tauri -- dev
+```
+
+The workspace includes `src-tauri` (`unlimited-ninja-desktop`) and `frontend/`. Validation: 54 Rust tests, 14 frontend tests, three real Windows desktop smoke tests and five inherited Python cases. Builders, scenarios, optimizers and media management remain deferred. [Milestone 3](docs/11-milestone-3-status.md) documents the persistent desktop vertical slice.
+
+For the optimized executable run `npm run tauri -- build --no-bundle`, then `target/release/unlimited-ninja-desktop.exe`. Keep its sibling `assets/` resources with the executable. Existing catalogues are never automatically replaced: see the explicit backup/import procedure in the Milestone 4 report.
+
+**Milestone 2A + Milestone 2 implemented:** generic asset metadata/references, application-owned repository interfaces and SQLite catalogue persistence. See [assets and persistence](docs/10-assets-and-persistence.md), [ADR-014](docs/adr/ADR-014-explicit-catalogue-assets.md) and [ADR-015](docs/adr/ADR-015-transactional-catalogue-repository.md). At its closure the workspace contained four crates: `domain`, `engine`, `application`, `persistence`.
 
 Catalogue CLI (run from repository root; `target/` exists after compilation):
 
@@ -24,7 +35,7 @@ cargo run -p persistence -- list target/catalogue.sqlite
 cargo run -p persistence -- evaluate target/catalogue.sqlite accessory_set:senju data/tests/static/senju_full_set.json
 ```
 
-Import replaces the complete catalogue snapshot transactionally, not a partial merge. Media files stay outside SQLite; the original fixtures declare no assets, so the supplied catalogue imports five definitions and zero assets. Synthetic tests exercise explicit ninja/piece references, GIF and video metadata without inventing actual media files.
+Import replaces the complete catalogue snapshot transactionally, not a partial merge. Media files stay outside SQLite; the enriched catalogue imports five definitions and eleven registered assets. The original Milestone 2 pack had zero assets. Synthetic tests exercise explicit ninja/piece references, GIF and video metadata without inventing actual media files.
 
 **Milestone 1 — Rust Core implemented:** workspace with `domain`, `engine` and `application`, JSON Schema validation + Serde loading, awakening resolution, static evaluator and auditable debug CLI. The five agreed cases pass in Rust, including parity with all reference totals and ledger contributions. See [implementation and Windows setup](docs/09-milestone-1-status.md) for scope and limits.
 
@@ -39,7 +50,7 @@ cargo run -p application -- data/tests/static/senju_full_set.json
 
 The CLI prints JSON containing totals, ledger, immunities, inactive/unresolved effects and unresolved final stats. It checks the fixture assertions and returns a nonzero exit code on failure. An optional second argument supplies the repository root when running elsewhere.
 
-Rust is pinned in `rust-toolchain.toml`; keep `Cargo.lock` for reproducibility. Python remains the executable reference and is not required to run the Rust core. SQLite is bundled by the Rust dependency. Tauri/React, thumbnails, asset management and optimizers remain deferred. The suite now has 38 passing Rust tests, including exact JSON/SQLite evaluation parity.
+Rust is pinned in `rust-toolchain.toml`; keep `Cargo.lock` for reproducibility. Python remains the executable reference and is not required to run the Rust core. SQLite is bundled by the Rust dependency. Milestone 2 closed with 38 passing Rust tests, including exact JSON/SQLite evaluation parity; the current suite is described above.
 
 ---
 

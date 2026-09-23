@@ -18,3 +18,7 @@ __pycache__/
 /temp/
 *.tmp
 *.py[cod]
+
+# Tauri-generated ACL/config schemas and frontend test output.
+/src-tauri/gen/
+coverage/

@@ -1,0 +1,105 @@
+import { invoke, convertFileSrc } from "@tauri-apps/api/core";
+import { t } from "./i18n";
+export const assetUrl = (id: string) => convertFileSrc(id, "catalogue-asset");
+export type Category = "Ninjas" | "Equipment" | "Accessories";
+export interface Summary {
+  id: string;
+  name: string;
+  portrait_id?: string | null;
+  role?: string | null;
+  combat_type?: string | null;
+}
+export interface Field {
+  label: string;
+  value: string | number | boolean | null;
+  children: Field[];
+}
+export interface Asset {
+  entity_id: string;
+  asset_id: string;
+  role: string;
+  relative_path: string;
+  media_type: string;
+}
+export interface Detail extends Summary {
+  sections: Field[];
+  assets: Asset[];
+  player: Player;
+}
+export interface Fact {
+  label: string;
+  value: string;
+  growth: number | null;
+}
+export interface Prose {
+  heading: string;
+  name: string;
+  original: { text: string; language: string; provenance: string } | null;
+  note: string | null;
+}
+export interface EffectRow {
+  id: string;
+  effect: string;
+  value: string;
+  target: string;
+  trigger: string;
+  operation: string;
+  stacking: string;
+  cap: string;
+  chance: string;
+  duration: string;
+  source: string;
+  condition: string;
+}
+export interface Player {
+  facts: Fact[];
+  prose: Prose[];
+  pieces: { id: string; name: string; group: string; stats: Fact[] }[];
+  bonuses: { heading: string; stage: string; rows: EffectRow[] }[];
+  effects: EffectRow[];
+}
+export interface LedgerRow {
+  source_id: string;
+  source_actor_id: string;
+  source_effect_id: string | null;
+  source_piece_id: string | null;
+  actor_id: string;
+  stat_id: string;
+  operation: string;
+  value: number;
+  stacking_rule: string | null;
+  cap_policy: string | null;
+}
+export interface Evaluation {
+  case_id: string;
+  assertion_failures: string[];
+  ledger: LedgerRow[];
+  sections: Field[];
+}
+const commands = {
+  Ninjas: ["list_ninjas", "get_ninja"],
+  Equipment: ["list_equipment_sets", "get_equipment_set"],
+  Accessories: ["list_accessory_sets", "get_accessory_set"],
+} as const;
+export const api = {
+  list: (category: Category) => invoke<Summary[]>(commands[category][0]),
+  detail: (category: Category, id: string) =>
+    invoke<Detail>(commands[category][1], { id }),
+  evaluate: () => invoke<Evaluation>("evaluate_demo"),
+};
+export function errorMessage(error: unknown): string {
+  if (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    "message" in error
+  ) {
+    const labels: Record<string, string> = {
+      NOT_FOUND: t("notFound"),
+      DATABASE_UNAVAILABLE: t("unavailable"),
+      INVALID_DATA: t("invalid"),
+    };
+    return `${labels[String(error.code)] ?? t("error")}: ${String(error.message)}`;
+  }
+  return t("connectionError");
+}

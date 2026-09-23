@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1",
   "pack_id": "unlimited-ninja-reference",
-  "pack_version": "0.1.0",
+  "pack_version": "0.2.0",
   "content_files": [
     "data/examples/ninjas/natsu_dragneel.json",
     "data/examples/ninjas/kamado_nezuko.json",
@@ -9,5 +9,6 @@
     "data/examples/equipment/yin_yang.json",
     "data/examples/accessories/senju.json"
   ],
-  "stats_file": "data/reference/stats.json"
+  "stats_file": "data/reference/stats.json",
+  "assets_file": "data/assets.json"
 }

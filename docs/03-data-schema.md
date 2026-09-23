@@ -64,4 +64,13 @@ Si la etapa de una captura no está confirmada se usa `UNSPECIFIED`; no se inven
 Permite introducir contenido antes de implementar toda su mecánica.
 
 ## source_text
-Texto original opcional para auditoría. No es la semántica ejecutable.
+Campo histórico opcional para auditoría. En los fixtures actuales contiene notas de interpretación, no la descripción original completa; no es semántica ejecutable.
+
+
+## Milestone 4: original text and catalogue metadata
+
+ADR-017 adds optional `original_text: {text, language, provenance}` independently to Talent, Skill and each Talent/Skill Awakening. Text must be nonblank, language nonempty and valid, and provenance nonblank. React renders it as literal text, never reconstructs it from actions. Existing `source_text` notes remain separate.
+
+Ninja definitions optionally contain `base_attributes` with Force/Chakra/Agility/Power value and growth pairs (nonnegative numbers), `rating`, and `catalog_source`. These are recorded catalogue data, not calculated HUD values. Catalog Source is unrelated to a mechanical ledger Source. Natsu's user-supplied Power remains Power; the screenshot's HP label does not establish a conversion formula.
+
+These additive fields preserve content schema version 0.3 and existing documents. Catalogue pack 0.2.0 includes the enriched five documents and the explicit asset manifest. SQLite stores documents and references through its existing migration, with no media bytes or inferred filename relationships.

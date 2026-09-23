@@ -33,10 +33,14 @@ fn ninja(effects: Vec<Effect>) -> NinjaDefinition {
         combat_type: Some(CombatType::Genjutsu),
         talent: Talent {
             name: "Talent".into(),
+            original_text: None,
             effects,
             extra: Extensions::new(),
         },
         talent_awakenings: vec![],
+        base_attributes: None,
+        rating: None,
+        catalog_source: None,
         skills: vec![],
         extra: Extensions::new(),
     }
@@ -224,6 +228,7 @@ fn invalid_awakening_and_missing_group_are_errors() {
     assert!(resolve_ninja(&d, &Stage("AW2".into())).is_err());
     d.talent_awakenings.push(Awakening {
         stage: Stage("AW1".into()),
+        original_text: None,
         operations: vec![AwakeningOperation::ReplaceEffectGroup {
             group_id: "missing".into(),
             effects: vec![],

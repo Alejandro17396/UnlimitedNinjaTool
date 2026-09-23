@@ -1,0 +1,281 @@
+// Real Windows WebView2 + Tauri IPC + SQLite. No mocked commands or browser install.
+// Build first: npm run tauri -- build --debug --no-bundle
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { createServer } from "node:net";
+import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { resolve, join } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
+import { chromium, expect } from "@playwright/test";
+
+const root = resolve(import.meta.dirname, "..");
+const executable = join(root, "target/debug/unlimited-ninja-desktop.exe");
+await mkdir(join(root, "target"), { recursive: true });
+const suite = await mkdtemp(join(root, "target/desktop-smoke-"));
+
+async function start(directory, name) {
+  const listener = createServer();
+  listener.listen(0, "127.0.0.1");
+  await once(listener, "listening");
+  const port = listener.address().port;
+  await new Promise((resolve) => listener.close(resolve));
+  const child = spawn(executable, [], {
+    cwd: root,
+    stdio: ["ignore", "pipe", "pipe"],
+    env: {
+      ...process.env,
+      UNLIMITED_NINJA_TEST_DATA_DIR: directory,
+      WEBVIEW2_USER_DATA_FOLDER: join(suite, `webview-${name}`),
+      WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${port} --remote-debugging-address=127.0.0.1`,
+    },
+  });
+  let output = "";
+  child.stdout.on("data", (b) => {
+    output += b;
+  });
+  child.stderr.on("data", (b) => {
+    output += b;
+  });
+  let spawnError;
+  child.on("error", (e) => {
+    spawnError = e;
+  });
+  const endpoint = `http://127.0.0.1:${port}`;
+  let browser;
+  try {
+    let ready = false;
+    for (let i = 0; i < 150; i++) {
+      if (spawnError) throw spawnError;
+      if (child.exitCode !== null) throw new Error(`Desktop exited: ${output}`);
+      try {
+        ready = (
+          await fetch(`${endpoint}/json/version`, {
+            signal: AbortSignal.timeout(500),
+          })
+        ).ok;
+      } catch {
+        /* starting */
+      }
+      if (ready) break;
+      await delay(200);
+    }
+    if (!ready) throw new Error(`WebView2 CDP did not start: ${output}`);
+    browser = await chromium.connectOverCDP(endpoint);
+    const context = browser.contexts()[0];
+    const page = context.pages()[0] ?? (await context.waitForEvent("page"));
+    await page.waitForURL(/tauri\.localhost/);
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    return {
+      page,
+      errors,
+      async close() {
+        await page.screenshot({
+          path: join(suite, `${name}.png`),
+          fullPage: false,
+        });
+        await browser.close();
+        if (child.exitCode === null) {
+          const exit = once(child, "exit");
+          child.kill();
+          await exit;
+        }
+        await writeFile(join(suite, `${name}.log`), output);
+      },
+    };
+  } catch (e) {
+    await browser?.close();
+    if (child.exitCode === null) child.kill();
+    throw e;
+  }
+}
+
+test(
+  "real desktop: search, three details, Rust ledger and persistent reopen",
+  { timeout: 120_000 },
+  async () => {
+    const data = join(suite, "catalogue");
+    let app = await start(data, "catalogue");
+    try {
+      const { page } = app;
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      await page.getByRole("searchbox").fill("natsu");
+      await expect(page.getByRole("status")).toHaveText("1 results");
+      await page.getByRole("button", { name: /Natsu Dragneel/ }).click();
+      await expect(
+        page.getByRole("heading", { name: "Natsu Dragneel" }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("heading", { name: "Blaze Dragon King Mode" }),
+      ).toBeVisible();
+      await expect(
+        page.getByText("ADD_PERCENT_POINTS", { exact: true }),
+      ).toHaveCount(0);
+      const portrait = page.locator("img.portrait");
+      await expect(portrait).toBeVisible();
+      await expect
+        .poll(() => portrait.evaluate((img) => img.naturalWidth))
+        .toBeGreaterThan(0);
+      await expect(
+        page.getByText("24500", { exact: false }).first(),
+      ).toBeVisible();
+      await expect(page.locator('img[src*="skill_preview"]')).toHaveCount(0);
+      await page.getByRole("button", { name: /Skill Preview/ }).click();
+      const gif = page.getByRole("dialog").getByRole("img");
+      await expect(gif).toBeVisible();
+      await expect
+        .poll(() => gif.evaluate((img) => img.naturalWidth))
+        .toBeGreaterThan(0);
+      await page.getByRole("button", { name: "Close", exact: true }).click();
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await page
+        .getByRole("button", { name: "Enlarge Stats Card", exact: true })
+        .click();
+      await expect(
+        page.getByRole("dialog", { name: "Stats Card" }),
+      ).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await page.screenshot({ path: join(suite, "natsu-overview.png") });
+      await page.getByRole("tab", { name: "Structured Effects" }).click();
+      await expect(page.getByRole("table").getByRole("row")).toHaveCount(11);
+      await page.getByText("Columns", { exact: true }).click();
+      await page.getByLabel("Operation", { exact: true }).check();
+      await page
+        .getByRole("columnheader", { name: "Stat / Effect" })
+        .getByRole("button")
+        .click();
+      await page.getByLabel("Rows per page").selectOption("25");
+      await expect(page.getByRole("table").getByRole("row")).toHaveCount(26);
+      await page.getByRole("button", { name: "Next", exact: true }).click();
+      await page.screenshot({ path: join(suite, "structured.png") });
+      await page
+        .getByRole("tab", { name: "Technical / Developer Details" })
+        .click();
+      const inspector = page.locator("details.technical");
+      await expect(inspector).not.toHaveAttribute("open");
+      await inspector.locator(":scope > summary").click();
+      await expect(
+        page.getByText("ninja:natsu_dragneel", { exact: true }),
+      ).toBeVisible();
+      await page
+        .locator("summary")
+        .filter({ hasText: /^Talent$/ })
+        .click();
+      await expect(
+        page.getByText("effect:natsu:self_core", { exact: true }),
+      ).toBeVisible();
+      for (const name of ["Kamado Nezuko", "Shodai Hokage"]) {
+        await page.getByRole("searchbox").fill(name);
+        await page.getByRole("button", { name: new RegExp(name) }).click();
+        await expect(
+          page.getByRole("heading", { name, exact: true }),
+        ).toBeVisible();
+        await expect(page.locator(".portrait.media-placeholder")).toBeVisible();
+        await expect(page.locator(".prose-card")).not.toHaveCount(0);
+      }
+      for (const [category, name] of [
+        ["Equipment", "Yin-Yang"],
+        ["Accessories", "Senju"],
+      ]) {
+        await page
+          .getByRole("navigation")
+          .getByRole("button", { name: new RegExp(category) })
+          .click();
+        await page.getByRole("button", { name: new RegExp(name) }).click();
+        await expect(page.locator(".piece-card")).toHaveCount(8);
+        if (category === "Accessories") {
+          await expect(page.locator(".piece-card img")).toHaveCount(8);
+          await expect
+            .poll(() =>
+              page
+                .locator(".piece-card img")
+                .evaluateAll((imgs) =>
+                  imgs.every((img) => img.naturalWidth > 0),
+                ),
+            )
+            .toBe(true);
+          await expect(
+            page.getByText("8-piece full-set bonus", { exact: false }),
+          ).toBeVisible();
+        } else {
+          await expect(
+            page.locator(".piece-image.media-placeholder"),
+          ).toHaveCount(8);
+          await expect(
+            page.getByText("6-piece bonus", { exact: false }).first(),
+          ).toBeVisible();
+        }
+        await page.screenshot({ path: join(suite, `${category}.png`) });
+      }
+      await page.getByRole("button", { name: /Static Evaluator/ }).click();
+      await page.getByRole("button", { name: "Run evaluation" }).click();
+      await expect(page.getByRole("status")).toHaveText(
+        "All reference assertions pass.",
+      );
+      await expect(page.getByRole("table")).toContainText(
+        "effect:natsu:aw2:element_allies",
+      );
+      await expect(page.getByRole("table")).toContainText("stat:speed");
+      assert.deepEqual(app.errors, []);
+    } finally {
+      await app.close();
+    }
+    const before = await readFile(join(data, "catalogue.sqlite"));
+    app = await start(data, "reopened");
+    try {
+      await expect(
+        app.page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      assert.deepEqual(await readFile(join(data, "catalogue.sqlite")), before);
+      assert.deepEqual(app.errors, []);
+    } finally {
+      await app.close();
+    }
+  },
+);
+
+test(
+  "real desktop renders corrupted SQLite without replacing it",
+  { timeout: 60_000 },
+  async () => {
+    const data = join(suite, "corrupt");
+    await mkdir(data);
+    await writeFile(join(data, "catalogue.sqlite"), "broken SQLite");
+    const app = await start(data, "corrupt");
+    try {
+      await expect(app.page.getByRole("alert")).toContainText(
+        "Invalid catalogue data",
+      );
+      assert.equal(
+        await readFile(join(data, "catalogue.sqlite"), "utf8"),
+        "broken SQLite",
+      );
+      assert.deepEqual(app.errors, []);
+    } finally {
+      await app.close();
+    }
+  },
+);
+
+test(
+  "real desktop renders unavailable database directory",
+  { timeout: 60_000 },
+  async () => {
+    const file = join(suite, "unavailable");
+    await writeFile(file, "occupied");
+    const app = await start(join(file, "data"), "unavailable");
+    try {
+      await expect(app.page.getByRole("alert")).toContainText(
+        "Database unavailable",
+      );
+      assert.deepEqual(app.errors, []);
+    } finally {
+      await app.close();
+    }
+  },
+);

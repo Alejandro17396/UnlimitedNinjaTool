@@ -4,6 +4,8 @@ use engine::*;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 pub mod catalogue;
+pub mod desktop;
+pub mod presentation;
 use std::{
     error::Error,
     fs,
@@ -178,8 +180,11 @@ impl CalculationCase {
     }
 }
 pub fn load_case(path: &Path) -> AppResult<CalculationCase> {
-    let value: Value = serde_json::from_str(&fs::read_to_string(path)?)?;
-    validate(&value, &TEST_SCHEMA, &path.display().to_string())?;
+    parse_case(&fs::read_to_string(path)?).map_err(|e| format!("{}: {e}", path.display()).into())
+}
+pub fn parse_case(text: &str) -> AppResult<CalculationCase> {
+    let value: Value = serde_json::from_str(text)?;
+    validate(&value, &TEST_SCHEMA, "Calculation case")?;
     Ok(serde_json::from_value(value)?)
 }
 pub fn evaluate_case(root: &Path, case: &CalculationCase) -> AppResult<EvaluationResult> {

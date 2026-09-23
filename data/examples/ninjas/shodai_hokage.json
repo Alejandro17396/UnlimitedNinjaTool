@@ -8,7 +8,7 @@
   "combat_type": null,
   "base_attributes": null,
   "talent": {
-    "name": "Talent",
+    "name": "Wooden Shield",
     "effects": [
       {
         "id": "effect:shodai:self_core",
@@ -228,7 +228,12 @@
         ],
         "calculation_support": "FULL"
       }
-    ]
+    ],
+    "original_text": {
+      "text": "Increases self agility, force, and hp (60%), 86% speed, 70% damage rate, and 70% avoid injury.\nIncreases all allies' speed by 116%, hp by 40%, avoid injury by 40%, final damage reduction by 30%, and control resistance by 15%.\nDecreases enemies' attack by 30%, damage rate by 30%, and punch rate by 30%.\nAfter being attacked, 30% chance for ally supporters to enter super dodge for 2 rounds.\nImmune to 10% enemy attack, 55% control rate, death seed, freeze, fury reduction, and weakened state.",
+      "language": "en",
+      "provenance": "User-supplied original game text, Milestone 4"
+    }
   },
   "talent_awakenings": [
     {
@@ -309,7 +314,12 @@
             }
           ]
         }
-      ]
+      ],
+      "original_text": {
+        "text": "When attacked, if self hp is higher than the attacker's, increases all allies' defenses by 90%.\nIf self hp is lower, increases all allies' avoid injury by 30%.",
+        "language": "en",
+        "provenance": "User-supplied original game text, Milestone 4"
+      }
     },
     {
       "stage": "AW2",
@@ -344,7 +354,12 @@
             }
           ]
         }
-      ]
+      ],
+      "original_text": {
+        "text": "When attacked, reduces all allies' aid rate by 100%.",
+        "language": "en",
+        "provenance": "User-supplied original game text, Milestone 4"
+      }
     },
     {
       "stage": "AW3",
@@ -354,13 +369,18 @@
           "type": "REMOVE_EFFECT_GROUP",
           "group_id": "group:shodai_aw2"
         }
-      ]
+      ],
+      "original_text": {
+        "text": "Cancels Talent Awakening 2.",
+        "language": "en",
+        "provenance": "User-supplied original game text, Milestone 4"
+      }
     }
   ],
   "skills": [
     {
       "id": "skill:shodai_main",
-      "name": "Skill",
+      "name": "Wooden Style Wooden Dum",
       "effects": [
         {
           "id": "effect:shodai:skill:damage",
@@ -642,7 +662,12 @@
           ],
           "calculation_support": "FULL"
         }
-      ]
+      ],
+      "original_text": {
+        "text": "Attacks enemies with 420% growth rate.\nHeals all allies with 100% rate.\nEnemy vanguard enters heal forbid for 2 rounds.\nIncreases ally vanguard's defenses by 200% for 2 rounds.\nAlly vanguard enters bond state for 2 rounds.\nEnemy assaulters enter weakened state for 2 rounds.\nDecreases enemy assaulters' avoid injury by 50% for 2 rounds.\nAlly assaulters enter pyroblast for 2 rounds.\nIncreases ally assaulters' attack by 30% for 2 rounds.\n30% chance to put enemy supporters into forbid fury for 2 rounds.\nDecreases enemy supporters' control rate by 30% for 2 rounds.\nAlly supporters gain fury shield for 2 rounds.\nIncreases ally supporters' speed by 15% for 2 rounds.\nRestores 68 self fury, 30 for allies.",
+        "language": "en",
+        "provenance": "User-supplied original game text, Milestone 4"
+      }
     }
   ],
   "notes": [

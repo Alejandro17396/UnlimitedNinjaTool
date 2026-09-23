@@ -1,0 +1,44 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Unlimited Ninja",
+  "version": "0.1.0",
+  "identifier": "com.unlimitedninja.catalogue",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../frontend/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Unlimited Ninja - Catalogue",
+        "width": 1280,
+        "height": 850,
+        "minWidth": 900,
+        "minHeight": 600
+      }
+    ],
+    "security": {
+      "devCsp": "default-src 'self'; connect-src ipc: http://ipc.localhost http://127.0.0.1:1420 ws://127.0.0.1:1420; style-src 'self' 'unsafe-inline'; img-src 'self' data: http://catalogue-asset.localhost",
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; img-src 'self' data: http://catalogue-asset.localhost"
+    }
+  },
+  "bundle": {
+    "active": false,
+    "resources": {
+      "../assets/images/ninjas/natsu-face.png": "assets/images/ninjas/natsu-face.png",
+      "../assets/images/ninjas/natsu.png": "assets/images/ninjas/natsu.png",
+      "../assets/images/ninjas/natsu-skill.gif": "assets/images/ninjas/natsu-skill.gif",
+      "../assets/images/accessories/senju-headband.jpg": "assets/images/accessories/senju-headband.jpg",
+      "../assets/images/accessories/senju-necklace.jpg": "assets/images/accessories/senju-necklace.jpg",
+      "../assets/images/accessories/senju-pendant.jpg": "assets/images/accessories/senju-pendant.jpg",
+      "../assets/images/accessories/senju-amulet.jpg": "assets/images/accessories/senju-amulet.jpg",
+      "../assets/images/accessories/senju-bangle.jpg": "assets/images/accessories/senju-bangle.jpg",
+      "../assets/images/accessories/senju-bracelet.jpg": "assets/images/accessories/senju-bracelet.jpg",
+      "../assets/images/accessories/senju-gloves.jpg": "assets/images/accessories/senju-gloves.jpg",
+      "../assets/images/accessories/senju-ring.jpg": "assets/images/accessories/senju-ring.jpg"
+    }
+  }
+}

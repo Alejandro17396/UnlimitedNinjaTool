@@ -389,3 +389,14 @@ Every confirmed game-behaviour bug should become a failing test before the fix w
 7. No React, SQLite or Tauri UI is required for those tests.
 
 After Milestone 1, add persistence/catalogue integration, then the minimal Tauri/React vertical slice.
+
+## 16. Implemented vertical slice
+
+Milestone 3 implements this path with `frontend/`, the `src-tauri` composition crate and application-owned presentation queries/DTOs. ADR-016 specifies first-run embedded fixtures, persistent per-app SQLite, read-only commands, typed errors and unresolved media placeholders. See `11-milestone-3-status.md` for the current workspace, launch commands and validation. No game-domain decision changed.
+
+
+## 17. Player catalogue and local media
+
+Milestone 4 adds application-owned player DTOs in `application::presentation`, alongside the retained technical inspector. Original source prose, catalogue attributes, pieces/bonuses and individual mechanical rows are separate read models. React handles navigation and table presentation only; it does not resolve awakening variants or evaluate a build.
+
+The Tauri `catalogue-asset` protocol resolves registered AssetIds through the repository and restricts file reads to canonical paths within the bundled assets resource directory. It exposes no arbitrary filesystem API. The generic asset domain remains multimedia-capable; this renderer supports existing PNG/JPEG/GIF/WebP files and placeholders for missing or unsupported media. ADR-017 and `12-milestone-4-status.md` document the decisions and current validation. No evaluator or repository interface changes are required.

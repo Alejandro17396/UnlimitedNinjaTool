@@ -1,0 +1,407 @@
+import { useEffect, useState } from "react";
+import {
+  api,
+  errorMessage,
+  type Category,
+  type Detail,
+  type Evaluation,
+  type Field,
+  type Summary,
+} from "./api";
+
+import { t } from "./i18n";
+import { Media } from "./Media";
+import { PlayerDetail, EffectTable } from "./PlayerDetail";
+
+const categories: Category[] = ["Ninjas", "Equipment", "Accessories"];
+function Fields({ fields }: { fields: Field[] }) {
+  return (
+    <dl className="fields">
+      {fields.map((field, i) =>
+        field.children.length > 0 ? (
+          <div className="field-group" key={`${field.label}-${i}`}>
+            <dt>{field.label.replaceAll("_", " ")}</dt>
+            <dd>
+              <Fields fields={field.children} />
+            </dd>
+          </div>
+        ) : (
+          <div className="field" key={`${field.label}-${i}`}>
+            <dt>{field.label.replaceAll("_", " ")}</dt>
+            <dd>
+              {field.children.length > 0 ? (
+                <Fields fields={field.children} />
+              ) : field.value === null ? (
+                <span className="muted">{t("noData")}</span>
+              ) : (
+                String(field.value)
+              )}
+            </dd>
+          </div>
+        ),
+      )}
+    </dl>
+  );
+}
+function Sections({ fields }: { fields: Field[] }) {
+  return (
+    <div className="sections">
+      {fields.map((field, i) => (
+        <details className="section" key={field.label} open={i < 2}>
+          <summary>{field.label}</summary>
+          <Fields fields={field.children.length ? field.children : [field]} />
+        </details>
+      ))}
+    </div>
+  );
+}
+function ErrorBox({ message, retry }: { message: string; retry?: () => void }) {
+  return (
+    <div className="error" role="alert">
+      <p>{message}</p>
+      {retry && <button onClick={retry}>{t("retry")}</button>}
+    </div>
+  );
+}
+function EntityDetail({ category, id }: { category: Category; id: string }) {
+  const [detail, setDetail] = useState<Detail>();
+  const [error, setError] = useState("");
+  const [attempt, setAttempt] = useState(0);
+  const [view, setView] = useState<"overview" | "structured" | "technical">(
+    "overview",
+  );
+  useEffect(() => {
+    let current = true;
+    setDetail(undefined);
+    setError("");
+    api
+      .detail(category, id)
+      .then((data) => {
+        if (current) setDetail(data);
+      })
+      .catch((e) => {
+        if (current) setError(errorMessage(e));
+      });
+    return () => {
+      current = false;
+    };
+  }, [category, id, attempt]);
+  if (error)
+    return <ErrorBox message={error} retry={() => setAttempt((a) => a + 1)} />;
+  if (!detail) return <p role="status">{t("loadingDetail")}</p>;
+  return (
+    <>
+      <header className="entity-header">
+        <Media
+          id={
+            detail.assets.find(
+              (a) => a.entity_id === detail.id && a.role === "PORTRAIT",
+            )?.asset_id
+          }
+          name={detail.name}
+          className="portrait"
+        />
+        <div>
+          <span className="eyebrow">
+            {category} / {t("definition")}
+          </span>
+          <h2>{detail.name}</h2>
+          <p className="muted">{t("readOnly")}</p>
+        </div>
+      </header>
+      <div className="detail-tabs" role="tablist" aria-label={t("definition")}>
+        {(["overview", "structured", "technical"] as const).map((v) => (
+          <button
+            key={v}
+            role="tab"
+            aria-selected={view === v}
+            onClick={() => setView(v)}
+          >
+            {t(v)}
+          </button>
+        ))}
+      </div>
+      {view === "overview" && <PlayerDetail detail={detail} />}
+      {view === "structured" && (
+        <>
+          <p className="notice">{t("individual")}</p>
+          <EffectTable rows={detail.player.effects} />
+        </>
+      )}
+      {view === "technical" && (
+        <details className="technical">
+          <summary>{t("technical")}</summary>
+          <code>{detail.id}</code>
+          <Sections fields={detail.sections} />
+          <details className="section">
+            <summary>{t("assets")}</summary>
+            <pre>{JSON.stringify(detail.assets, null, 2)}</pre>
+          </details>
+        </details>
+      )}
+    </>
+  );
+}
+function Catalogue({ category }: { category: Category }) {
+  const [rows, setRows] = useState<Summary[]>();
+  const [selected, setSelected] = useState("");
+  const [query, setQuery] = useState("");
+  const [error, setError] = useState("");
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    let current = true;
+    setRows(undefined);
+    setError("");
+    api
+      .list(category)
+      .then((data) => {
+        if (current) setRows(data);
+      })
+      .catch((e) => {
+        if (current) setError(errorMessage(e));
+      });
+    return () => {
+      current = false;
+    };
+  }, [category, attempt]);
+  const filtered = rows?.filter((row) =>
+    row.name.toLocaleLowerCase().includes(query.toLocaleLowerCase().trim()),
+  );
+  return (
+    <div className="catalogue">
+      <section className="list-pane" aria-label={t(category)}>
+        <div className="list-top">
+          <span className="eyebrow">{t("local")}</span>
+          <h1>{t(category)}</h1>
+          <label htmlFor="search">{t("search")}</label>
+          <input
+            id="search"
+            type="search"
+            placeholder={t("searchHint")}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </div>
+        {error ? (
+          <ErrorBox message={error} retry={() => setAttempt((a) => a + 1)} />
+        ) : !rows ? (
+          <p role="status">{t("loading")}</p>
+        ) : (
+          <>
+            <p className="count" role="status">
+              {filtered?.length} {t("results")}
+            </p>
+            <ul className="entity-list">
+              {filtered?.map((row) => (
+                <li key={row.id}>
+                  <button
+                    aria-pressed={selected === row.id}
+                    onClick={() => setSelected(row.id)}
+                  >
+                    <Media
+                      id={row.portrait_id}
+                      name={row.name}
+                      className="avatar"
+                    />
+                    <span>
+                      <strong>{row.name}</strong>
+                      <small>
+                        {[row.role, row.combat_type]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </small>
+                    </span>
+                    <span aria-hidden="true">›</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            {filtered?.length === 0 && <p className="empty">{t("empty")}</p>}
+          </>
+        )}
+      </section>
+      <section
+        key={selected}
+        className="detail-pane"
+        aria-label={t("definition")}
+      >
+        {selected ? (
+          <EntityDetail
+            key={`${category}-${selected}`}
+            category={category}
+            id={selected}
+          />
+        ) : (
+          <div className="welcome">
+            <span className="seal" aria-hidden="true">
+              忍
+            </span>
+            <span className="eyebrow">{t("explore")}</span>
+            <h2>{t("choose")}</h2>
+            <p>
+              {t("chooseHint")}
+              <br />
+            </p>
+            <span className="tag">SQLite → Rust → Tauri → React</span>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}
+function Evaluator() {
+  const [result, setResult] = useState<Evaluation>();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  async function run() {
+    setBusy(true);
+    setError("");
+    setResult(undefined);
+    try {
+      setResult(await api.evaluate());
+    } catch (e) {
+      setError(errorMessage(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <section className="evaluator">
+      <span className="eyebrow">{t("core")}</span>
+      <h1>{t("evaluatorTitle")}</h1>
+      <p>
+        <strong>{t("demo")}</strong>
+        <br />
+        {t("demoHint")}
+      </p>
+      <button className="primary" disabled={busy} onClick={run}>
+        {busy ? t("running") : t("run")}
+      </button>
+      {error && <ErrorBox message={error} />}
+      {result && (
+        <div className="evaluation-result">
+          <div className="result-heading">
+            <h2>{t("result")}</h2>
+            <span className="tag">
+              {result.ledger.length} {t("contributions")}
+            </span>
+          </div>
+          <code>{result.case_id}</code>
+          <p role="status">
+            {result.assertion_failures.length === 0
+              ? t("assertionsPass")
+              : t("assertionsFail")}
+          </p>
+          {result.assertion_failures.map((f) => (
+            <p className="error" key={f}>
+              {f}
+            </p>
+          ))}
+          <p className="notice">{t("ledgerHint")}</p>
+          <h3>{t("ledger")}</h3>
+          <div className="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>{t("target")}</th>
+                  <th>{t("operation")}</th>
+                  <th>{t("value")}</th>
+                  <th>{t("origin")}</th>
+                  <th>{t("stacking")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {result.ledger.map((r, i) => (
+                  <tr key={i}>
+                    <td>
+                      <strong>{r.actor_id}</strong>
+                      <br />
+                      {r.stat_id}
+                    </td>
+                    <td>{r.operation}</td>
+                    <td className="numeric">{r.value}</td>
+                    <td>
+                      {r.source_id}
+                      <br />
+                      <small>
+                        {t("actor")}: {r.source_actor_id}
+                      </small>
+                      <br />
+                      <small>
+                        {r.source_effect_id ?? r.source_piece_id ?? "—"}
+                      </small>
+                      {r.source_effect_id && r.source_piece_id && (
+                        <small>{r.source_piece_id}</small>
+                      )}
+                    </td>
+                    <td>
+                      {r.stacking_rule ?? "—"}
+                      <br />
+                      {r.cap_policy ?? "—"}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <h3>{t("breakdown")}</h3>
+          <Sections fields={result.sections} />
+        </div>
+      )}
+    </section>
+  );
+}
+export default function App() {
+  const [view, setView] = useState<Category | "Evaluator">("Ninjas");
+  return (
+    <div className="app">
+      <aside className="sidebar">
+        <div className="brand">
+          <span className="brand-mark">UN</span>
+          <div>
+            UNLIMITED<span>NINJA / TOOL</span>
+          </div>
+        </div>
+        <span className="nav-label">{t("library")}</span>
+        <nav aria-label={t("library")}>
+          {categories.map((category, i) => (
+            <button
+              key={category}
+              aria-current={view === category ? "page" : undefined}
+              onClick={() => setView(category)}
+            >
+              <span className="nav-number">0{i + 1}</span>
+              {t(category)}
+            </button>
+          ))}
+        </nav>
+        <div className="nav-divider" />
+        <span className="nav-label">{t("laboratory")}</span>
+        <button
+          className="eval-nav"
+          aria-current={view === "Evaluator" ? "page" : undefined}
+          onClick={() => setView("Evaluator")}
+        >
+          ↗ {t("evaluator")}
+        </button>
+        <footer>
+          <span className="status-dot" /> {t("persistent")}
+          <small>{t("milestone")}</small>
+        </footer>
+      </aside>
+      <main>
+        <header className="topbar">
+          <span>
+            {t("workspace")} <b>/</b> {t(view)}
+          </span>
+          <span className="tag">{t("readOnly")}</span>
+        </header>
+        {view === "Evaluator" ? (
+          <Evaluator />
+        ) : (
+          <Catalogue key={view} category={view} />
+        )}
+      </main>
+    </div>
+  );
+}

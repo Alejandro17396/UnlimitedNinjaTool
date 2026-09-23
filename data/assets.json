@@ -1,0 +1,117 @@
+{
+  "schema_version": "0.1",
+  "assets": [
+    {
+      "id": "asset:natsu:portrait",
+      "relative_path": "images/ninjas/natsu-face.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:natsu:stats_card",
+      "relative_path": "images/ninjas/natsu.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:natsu:skill_preview",
+      "relative_path": "images/ninjas/natsu-skill.gif",
+      "media_type": "image/gif"
+    },
+    {
+      "id": "asset:senju:headband",
+      "relative_path": "images/accessories/senju-headband.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:senju:necklace",
+      "relative_path": "images/accessories/senju-necklace.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:senju:pendant",
+      "relative_path": "images/accessories/senju-pendant.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:senju:amulet",
+      "relative_path": "images/accessories/senju-amulet.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:senju:bangle",
+      "relative_path": "images/accessories/senju-bangle.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:senju:bracelet",
+      "relative_path": "images/accessories/senju-bracelet.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:senju:gloves",
+      "relative_path": "images/accessories/senju-gloves.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:senju:ring",
+      "relative_path": "images/accessories/senju-ring.jpg",
+      "media_type": "image/jpeg"
+    }
+  ],
+  "entity_assets": [
+    {
+      "entity_id": "ninja:natsu_dragneel",
+      "role": "PORTRAIT",
+      "asset_id": "asset:natsu:portrait"
+    },
+    {
+      "entity_id": "ninja:natsu_dragneel",
+      "role": "STATS_CARD",
+      "asset_id": "asset:natsu:stats_card"
+    },
+    {
+      "entity_id": "ninja:natsu_dragneel",
+      "role": "SKILL_PREVIEW",
+      "asset_id": "asset:natsu:skill_preview"
+    },
+    {
+      "entity_id": "accessory_piece:senju_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:senju:headband"
+    },
+    {
+      "entity_id": "accessory_piece:senju_necklace",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:senju:necklace"
+    },
+    {
+      "entity_id": "accessory_piece:senju_pendant",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:senju:pendant"
+    },
+    {
+      "entity_id": "accessory_piece:senju_amulet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:senju:amulet"
+    },
+    {
+      "entity_id": "accessory_piece:senju_bangle",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:senju:bangle"
+    },
+    {
+      "entity_id": "accessory_piece:senju_bracelet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:senju:bracelet"
+    },
+    {
+      "entity_id": "accessory_piece:senju_gloves",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:senju:gloves"
+    },
+    {
+      "entity_id": "accessory_piece:senju_ring",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:senju:ring"
+    }
+  ]
+}

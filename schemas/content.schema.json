@@ -269,6 +269,84 @@
         }
       },
       "additionalProperties": true
+    },
+    "original_text": {
+      "type": "object",
+      "required": [
+        "text",
+        "language",
+        "provenance"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$"
+        },
+        "provenance": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": false
+    },
+    "catalogue_attribute": {
+      "type": "object",
+      "required": [
+        "value",
+        "growth"
+      ],
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "growth": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "catalogue_attributes": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "force",
+        "chakra",
+        "agility",
+        "power"
+      ],
+      "properties": {
+        "force": {
+          "$ref": "#/$defs/catalogue_attribute"
+        },
+        "chakra": {
+          "$ref": "#/$defs/catalogue_attribute"
+        },
+        "agility": {
+          "$ref": "#/$defs/catalogue_attribute"
+        },
+        "power": {
+          "$ref": "#/$defs/catalogue_attribute"
+        }
+      },
+      "additionalProperties": false
+    },
+    "awakening_presentation": {
+      "type": "object",
+      "properties": {
+        "original_text": {
+          "$ref": "#/$defs/original_text"
+        }
+      }
     }
   },
   "allOf": [
@@ -315,11 +393,47 @@
                 "items": {
                   "$ref": "#/$defs/effect"
                 }
+              },
+              "original_text": {
+                "$ref": "#/$defs/original_text"
               }
             }
           },
           "skills": {
-            "type": "array"
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "original_text": {
+                  "$ref": "#/$defs/original_text"
+                },
+                "awakenings": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/awakening_presentation"
+                  }
+                }
+              }
+            }
+          },
+          "base_attributes": {
+            "$ref": "#/$defs/catalogue_attributes"
+          },
+          "rating": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "catalog_source": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "talent_awakenings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/awakening_presentation"
+            }
           }
         }
       }

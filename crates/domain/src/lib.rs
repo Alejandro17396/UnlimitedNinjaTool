@@ -223,6 +223,8 @@ pub struct Effect {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Talent {
     pub name: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub original_text: Option<OriginalText>,
     pub effects: Vec<Effect>,
     #[serde(flatten)]
     pub extra: Extensions,
@@ -231,6 +233,10 @@ pub struct Talent {
 pub struct Skill {
     pub id: String,
     pub name: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub original_text: Option<OriginalText>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub awakenings: Vec<Awakening>,
     pub effects: Vec<Effect>,
     #[serde(flatten)]
     pub extra: Extensions,
@@ -238,6 +244,8 @@ pub struct Skill {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Awakening {
     pub stage: Stage,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub original_text: Option<OriginalText>,
     pub operations: Vec<AwakeningOperation>,
     #[serde(flatten)]
     pub extra: Extensions,
@@ -268,12 +276,40 @@ pub struct NinjaDefinition {
     pub name: String,
     pub role: NinjaRole,
     pub combat_type: Option<CombatType>,
+    pub base_attributes: Option<CatalogueAttributes>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rating: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub catalog_source: Option<String>,
     pub talent: Talent,
     #[serde(default)]
     pub talent_awakenings: Vec<Awakening>,
     pub skills: Vec<Skill>,
     #[serde(flatten)]
     pub extra: Extensions,
+}
+
+/// Verbatim editorial source, independent of executable mechanics and interpretation notes.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct OriginalText {
+    pub text: String,
+    pub language: String,
+    pub provenance: String,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CatalogueAttribute {
+    pub value: f64,
+    pub growth: f64,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CatalogueAttributes {
+    pub force: CatalogueAttribute,
+    pub chakra: CatalogueAttribute,
+    pub agility: CatalogueAttribute,
+    pub power: CatalogueAttribute,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

@@ -6,7 +6,24 @@
   "franchise": "FAIRY_TAIL",
   "role": "SUPPORT",
   "combat_type": "GENJUTSU",
-  "base_attributes": null,
+  "base_attributes": {
+    "force": {
+      "value": 24500,
+      "growth": 24.5
+    },
+    "chakra": {
+      "value": 46000,
+      "growth": 46
+    },
+    "agility": {
+      "value": 44500,
+      "growth": 44.5
+    },
+    "power": {
+      "value": 400000,
+      "growth": 40
+    }
+  },
   "talent": {
     "name": "Blaze Dragon King Mode",
     "effects": [
@@ -195,7 +212,12 @@
         ],
         "calculation_support": "FULL"
       }
-    ]
+    ],
+    "original_text": {
+      "text": "Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury.\nIncreases all allies' speed by 118%, hp by 30%, attack by 30%, control rate by 25%, and control resistance by 25%.\nDecreases all enemies' damage rate by 20%, and avoid injury by 20%.\nImmune to 150% damage reflection, super dodge, s-super dodge, death seed, disable, fury reduction, and weakened state.",
+      "language": "en",
+      "provenance": "User-supplied original game text, Milestone 4"
+    }
   },
   "talent_awakenings": [
     {
@@ -287,7 +309,13 @@
             }
           ]
         }
-      ]
+      ],
+      "name": "Fire Dragon's Iron Fist",
+      "original_text": {
+        "text": "Increases earth, fire, and thunder allies' control rate by 5%, final damage by 25%, and punch rate by 30%.\nDecreases all enemies' attack by 12% and defenses by 30%.",
+        "language": "en",
+        "provenance": "User-supplied original game text, Milestone 4"
+      }
     },
     {
       "stage": "AW2",
@@ -372,7 +400,13 @@
             }
           ]
         }
-      ]
+      ],
+      "name": "Fire Dragon's Talon",
+      "original_text": {
+        "text": "Increases earth, fire, and thunder allies' final damage reduction by 25%.\nDecreases all enemies' attack by 30%, defenses by 15%, and punch rate by 40%.\n\nThe effects of Talent Awakening 2 replace those of Talent Awakening 1.",
+        "language": "en",
+        "provenance": "User-supplied original game text, Milestone 4"
+      }
     }
   ],
   "skills": [
@@ -611,12 +645,24 @@
                 }
               }
             }
-          ]
+          ],
+          "original_text": {
+            "text": "Attacks one random enemy with 550% growth rate.\n(This skill awakening replaces the growth rate and target of the base skill)",
+            "language": "en",
+            "provenance": "User-supplied original game text, Milestone 4"
+          }
         }
-      ]
+      ],
+      "original_text": {
+        "text": "Attacks all enemies with 330% growth rate.\nMakes ally vanguard and assaulters enter shatter storm for 2 rounds.\nMakes 1 random ally enter superarmor for 2 rounds.\nApplies (30%) armor break to 3 random enemies for 2 rounds.\nApplies crit resistance reduction (20%) to 1 random enemy for 2 rounds.\nMakes 2 random enemies enter painful will for 2 rounds.\nDispels all allies' debuffs.\nRestores 68 self fury, 30 for allies.\n\nArmor Break: reduces enemy defenses by 30% (uncleansable).\nCrit Resistance Reduction: reduces enemy crit resistance by 20%. (uncleansable).",
+        "language": "en",
+        "provenance": "User-supplied original game text, Milestone 4"
+      }
     }
   ],
   "notes": [
-    "Base attribute values/growth not supplied."
-  ]
+    "Catalogue attributes supplied by the user; the Stats Card labels the Power display slot HP. No conversion formula is inferred."
+  ],
+  "rating": "SSR",
+  "catalog_source": "Other"
 }

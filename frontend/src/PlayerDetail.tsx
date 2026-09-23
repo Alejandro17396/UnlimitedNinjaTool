@@ -1,0 +1,176 @@
+import { useState } from "react";
+import type { Detail, EffectRow } from "./api";
+import { DataTable, type Column } from "./DataTable";
+import { Media, Modal } from "./Media";
+import { t } from "./i18n";
+export const effectColumns: Column<EffectRow>[] = (
+  [
+    "effect",
+    "value",
+    "target",
+    "trigger",
+    "source",
+    "operation",
+    "stacking",
+    "cap",
+    "chance",
+    "duration",
+    "condition",
+  ] as const
+).map((id) => ({
+  id,
+  label: t(id),
+  value: (row) => row[id],
+  visible: ["effect", "value", "target", "trigger", "source"].includes(id),
+}));
+export function EffectTable({ rows }: { rows: EffectRow[] }) {
+  return <DataTable rows={rows} columns={effectColumns} rowId={(r) => r.id} />;
+}
+export function PlayerDetail({ detail }: { detail: Detail }) {
+  const [preview, setPreview] = useState<{ id: string; name: string }>();
+  const player = detail.player;
+  const cards = detail.assets.filter((a) => a.role === "STATS_CARD");
+  const previews = detail.assets.filter((a) => a.role === "SKILL_PREVIEW");
+  const groups = [...new Set(player.pieces.map((p) => p.group))];
+  return (
+    <>
+      <dl className="facts">
+        {player.facts.map((f) => (
+          <div key={f.label}>
+            <dt>{f.label}</dt>
+            <dd>
+              {f.value}
+              {f.growth !== null && (
+                <small>
+                  {t("growth")} {f.growth}
+                </small>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {(cards.length > 0 || previews.length > 0) && (
+        <div className="media-strip">
+          {cards.map((a) => (
+            <button
+              className="stats-card-button"
+              key={a.asset_id}
+              aria-label={t("enlarge")}
+              onClick={() =>
+                setPreview({ id: a.asset_id, name: t("statsCard") })
+              }
+            >
+              <Media
+                id={a.asset_id}
+                name={t("statsCard")}
+                className="stats-card"
+              />
+              <span>{t("enlarge")} ↗</span>
+            </button>
+          ))}
+          <div>
+            {previews.map((a) => (
+              <button
+                className="primary"
+                key={a.asset_id}
+                onClick={() =>
+                  setPreview({ id: a.asset_id, name: t("skillPreview") })
+                }
+              >
+                {t("skillPreview")} ▷
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      <div className="prose-sections">
+        {player.prose.map((p, i) => (
+          <section className="prose-card" key={`${p.heading}-${i}`}>
+            <span className="eyebrow">{p.heading}</span>
+            <h3>{p.name}</h3>
+            {p.original ? (
+              <>
+                <p className="original-text" lang={p.original.language}>
+                  {p.original.text}
+                </p>
+                <small>
+                  {t("provenance")}: {p.original.provenance}
+                </small>
+              </>
+            ) : (
+              <p className="muted">{t("originalMissing")}</p>
+            )}
+            {p.note && (
+              <p className="interpretation">
+                <strong>{t("interpretation")}:</strong> {p.note}
+              </p>
+            )}
+          </section>
+        ))}
+      </div>
+      {groups.map((group) => (
+        <section className="piece-group" key={group}>
+          <h3>{group}</h3>
+          <div className="piece-grid">
+            {player.pieces
+              .filter((p) => p.group === group)
+              .map((p) => (
+                <article className="piece-card" key={p.id}>
+                  <Media
+                    id={
+                      detail.assets.find(
+                        (a) => a.entity_id === p.id && a.role === "ITEM_IMAGE",
+                      )?.asset_id
+                    }
+                    name={p.name}
+                    className="piece-image"
+                  />
+                  <div>
+                    <h4>{p.name}</h4>
+                    {p.stats.map((s) => (
+                      <p key={s.label}>
+                        {s.label} <strong>{s.value}</strong>
+                      </p>
+                    ))}
+                  </div>
+                </article>
+              ))}
+          </div>
+        </section>
+      ))}
+      {player.bonuses.length > 0 && (
+        <section>
+          <h3>{t("bonuses")}</h3>
+          {player.bonuses.map((b, i) => (
+            <article className="bonus-card" key={i}>
+              <h4>
+                {b.heading} <span className="tag">{b.stage}</span>
+              </h4>
+              <ul>
+                {b.rows.map((r) => (
+                  <li key={r.id}>
+                    <strong>
+                      {r.effect} · {r.value}
+                    </strong>
+                    <span>
+                      {r.target} · {r.trigger}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </section>
+      )}
+      {preview && (
+        <Modal title={preview.name} onClose={() => setPreview(undefined)}>
+          <Media
+            id={preview.id}
+            name={preview.name}
+            className="expanded-media"
+          />
+        </Modal>
+      )}
+    </>
+  );
+}
