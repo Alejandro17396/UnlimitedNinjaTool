@@ -144,7 +144,7 @@ export function PlayerDetail({ detail }: { detail: Detail }) {
           {player.bonuses.map((b, i) => (
             <article className="bonus-card" key={i}>
               <h4>
-                {b.heading} <span className="tag">{b.stage}</span>
+                {b.heading} {b.stage && <span className="tag">{b.stage}</span>}
               </h4>
               <ul>
                 {b.rows.map((r) => (

@@ -3,6 +3,8 @@ import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi } from "vitest";
 import { DataTable, type Column } from "./DataTable";
 import { Media } from "./Media";
+import { RuntimeDetails } from "./RuntimeDetails";
+import { invoke } from "@tauri-apps/api/core";
 import { PlayerDetail } from "./PlayerDetail";
 import { t } from "./i18n";
 import { en } from "./i18n/en";
@@ -12,6 +14,17 @@ vi.mock("@tauri-apps/api/core", () => ({
   convertFileSrc: (id: string) => `http://catalogue-asset.localhost/${id}`,
 }));
 describe("player catalogue", () => {
+  it("shows physical runtime paths from Tauri only in the diagnostic component", async () => {
+    vi.mocked(invoke).mockResolvedValueOnce({
+      database: "C:/actual/catalogue.sqlite",
+      asset_root: "C:/installed/assets",
+    });
+    render(<RuntimeDetails />);
+    expect(
+      await screen.findByText("C:/actual/catalogue.sqlite"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("C:/installed/assets")).toBeInTheDocument();
+  });
   it("renders only the current page, sorts and configures columns and page size", async () => {
     const user = userEvent.setup();
     const rows = Array.from({ length: 1000 }, (_, i) => ({

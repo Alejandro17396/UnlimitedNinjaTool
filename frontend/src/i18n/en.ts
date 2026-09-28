@@ -1,4 +1,6 @@
 export const en = {
+  databasePath: "Database path",
+  assetRoot: "Asset root",
   Ninjas: "Ninjas",
   Equipment: "Equipment",
   Accessories: "Accessories",

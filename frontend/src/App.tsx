@@ -10,6 +10,7 @@ import {
 } from "./api";
 
 import { t } from "./i18n";
+import { RuntimeDetails } from "./RuntimeDetails";
 import { Media } from "./Media";
 import { PlayerDetail, EffectTable } from "./PlayerDetail";
 
@@ -132,6 +133,7 @@ function EntityDetail({ category, id }: { category: Category; id: string }) {
         <details className="technical">
           <summary>{t("technical")}</summary>
           <code>{detail.id}</code>
+          <RuntimeDetails />
           <Sections fields={detail.sections} />
           <details className="section">
             <summary>{t("assets")}</summary>

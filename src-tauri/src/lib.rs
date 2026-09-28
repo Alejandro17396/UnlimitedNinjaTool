@@ -8,6 +8,7 @@ use std::{
 };
 use tauri::Manager;
 mod media;
+mod repair;
 
 #[derive(Debug, Clone, Serialize)]
 pub struct ApiError {
@@ -68,7 +69,9 @@ fn open_catalogue(path: &Path) -> Result<SqliteCatalogue, ApiError> {
             }
         }
     }
-    let repository = SqliteCatalogue::open(path).map_err(ApiError::from_read)?;
+    let mut repository = SqliteCatalogue::open(path).map_err(ApiError::from_read)?;
+    repair::repair_known_legacy(&mut repository, path.parent().unwrap_or(Path::new(".")))
+        .map_err(ApiError::from_read)?;
     repository
         .snapshot()
         .map_err(ApiError::from_read)?
@@ -77,6 +80,15 @@ fn open_catalogue(path: &Path) -> Result<SqliteCatalogue, ApiError> {
 }
 #[derive(Clone)]
 pub struct DesktopState(Arc<Mutex<Result<SqliteCatalogue, ApiError>>>);
+#[derive(Clone, Serialize)]
+struct RuntimePaths {
+    database: String,
+    asset_root: String,
+}
+#[tauri::command]
+fn get_runtime_paths(paths: tauri::State<'_, RuntimePaths>) -> RuntimePaths {
+    paths.inner().clone()
+}
 impl DesktopState {
     fn new(repository: Result<SqliteCatalogue, ApiError>) -> Self {
         Self(Arc::new(Mutex::new(repository)))
@@ -193,12 +205,12 @@ pub fn run() {
             });
         })
         .setup(|app| {
-            app.manage(media::MediaRoot(
-                app.path()
-                    .resource_dir()
-                    .map(|p| p.join("assets"))
-                    .map_err(|e| e.to_string()),
-            ));
+            let asset_root = app
+                .path()
+                .resource_dir()
+                .map(|p| p.join("assets"))
+                .map_err(|e| e.to_string());
+            app.manage(media::MediaRoot(asset_root.clone()));
             let directory = app
                 .path()
                 .app_local_data_dir()
@@ -208,7 +220,20 @@ pub fn run() {
             let directory = std::env::var_os("UNLIMITED_NINJA_TEST_DATA_DIR")
                 .map(|path| Ok(std::path::PathBuf::from(path)))
                 .unwrap_or(directory);
-            let repository = directory.and_then(|p| open_catalogue(&p.join("catalogue.sqlite")));
+            let path = directory.map(|p| p.join("catalogue.sqlite"));
+            let repository = path
+                .as_ref()
+                .map_err(Clone::clone)
+                .and_then(|p| open_catalogue(p));
+            // canonicalize reports the physical path, including Windows package redirection.
+            app.manage(RuntimePaths {
+                database: path
+                    .map(|p| p.canonicalize().unwrap_or(p).display().to_string())
+                    .unwrap_or_else(|e| e.message),
+                asset_root: asset_root
+                    .map(|p| p.canonicalize().unwrap_or(p).display().to_string())
+                    .unwrap_or_else(|e| e),
+            });
             app.manage(DesktopState::new(repository));
             Ok(())
         })
@@ -219,7 +244,8 @@ pub fn run() {
             get_equipment_set,
             list_accessory_sets,
             get_accessory_set,
-            evaluate_demo
+            evaluate_demo,
+            get_runtime_paths
         ])
         .run(tauri::generate_context!())
         .expect("Could not launch the desktop runtime");

@@ -22,7 +22,7 @@ async function start(directory, name) {
   const port = listener.address().port;
   await new Promise((resolve) => listener.close(resolve));
   const child = spawn(executable, [], {
-    cwd: root,
+    cwd: suite,
     stdio: ["ignore", "pipe", "pipe"],
     env: {
       ...process.env,
@@ -46,7 +46,8 @@ async function start(directory, name) {
   let browser;
   try {
     let ready = false;
-    for (let i = 0; i < 150; i++) {
+    const deadline = Date.now() + 60_000;
+    while (Date.now() < deadline) {
       if (spawnError) throw spawnError;
       if (child.exitCode !== null) throw new Error(`Desktop exited: ${output}`);
       try {
@@ -65,7 +66,10 @@ async function start(directory, name) {
     browser = await chromium.connectOverCDP(endpoint);
     const context = browser.contexts()[0];
     const page = context.pages()[0] ?? (await context.waitForEvent("page"));
-    await page.waitForURL(/tauri\.localhost/);
+    await page.waitForURL(/tauri\.localhost/, {
+      waitUntil: "domcontentloaded",
+      timeout: 60_000,
+    });
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
     return {
@@ -94,7 +98,7 @@ async function start(directory, name) {
 
 test(
   "real desktop: search, three details, Rust ledger and persistent reopen",
-  { timeout: 120_000 },
+  { timeout: 180_000 },
   async () => {
     const data = join(suite, "catalogue");
     let app = await start(data, "catalogue");
@@ -159,6 +163,8 @@ test(
       const inspector = page.locator("details.technical");
       await expect(inspector).not.toHaveAttribute("open");
       await inspector.locator(":scope > summary").click();
+      await expect(inspector).toContainText(join(data, "catalogue.sqlite"));
+      await expect(inspector).toContainText(join(root, "target/debug/assets"));
       await expect(
         page.getByText("ninja:natsu_dragneel", { exact: true }),
       ).toBeVisible();
@@ -231,6 +237,48 @@ test(
       await expect(
         app.page.getByRole("button", { name: /Natsu Dragneel/ }),
       ).toBeVisible();
+      const page = app.page;
+      await page.getByRole("button", { name: /Natsu Dragneel/ }).click();
+      await expect
+        .poll(() =>
+          page.locator("img.portrait").evaluate((img) => img.naturalWidth),
+        )
+        .toBeGreaterThan(0);
+      await expect
+        .poll(() =>
+          page.locator("img.stats-card").evaluate((img) => img.naturalWidth),
+        )
+        .toBeGreaterThan(0);
+      await expect(page.locator(".facts")).toContainText("24500");
+      await expect(page.locator(".prose-sections")).not.toContainText(
+        "Original description not recorded",
+      );
+      await page.getByRole("button", { name: /Skill Preview/ }).click();
+      await expect
+        .poll(() =>
+          page
+            .getByRole("dialog")
+            .getByRole("img")
+            .evaluate((img) => img.naturalWidth),
+        )
+        .toBeGreaterThan(0);
+      await page.getByRole("button", { name: "Close", exact: true }).click();
+      await page
+        .getByRole("navigation")
+        .getByRole("button", { name: /Accessories/ })
+        .click();
+      await page.getByRole("button", { name: /Senju/ }).click();
+      await expect(page.locator(".piece-card img")).toHaveCount(8);
+      await expect
+        .poll(() =>
+          page
+            .locator(".piece-card img")
+            .evaluateAll((imgs) => imgs.every((img) => img.naturalWidth > 0)),
+        )
+        .toBe(true);
+      await expect(page.locator(".detail-pane")).not.toContainText(
+        "UNSPECIFIED",
+      );
       assert.deepEqual(await readFile(join(data, "catalogue.sqlite")), before);
       assert.deepEqual(app.errors, []);
     } finally {
@@ -241,7 +289,7 @@ test(
 
 test(
   "real desktop renders corrupted SQLite without replacing it",
-  { timeout: 60_000 },
+  { timeout: 90_000 },
   async () => {
     const data = join(suite, "corrupt");
     await mkdir(data);
@@ -264,7 +312,7 @@ test(
 
 test(
   "real desktop renders unavailable database directory",
-  { timeout: 60_000 },
+  { timeout: 90_000 },
   async () => {
     const file = join(suite, "unavailable");
     await writeFile(file, "occupied");

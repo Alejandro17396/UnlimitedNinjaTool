@@ -54,6 +54,9 @@ pub struct EffectRowDto {
     pub condition: String,
 }
 pub fn label(raw: &str) -> String {
+    if raw == "UNSPECIFIED" {
+        return "Not recorded".into();
+    }
     raw.rsplit(':')
         .next()
         .unwrap_or(raw)
@@ -179,10 +182,10 @@ fn rows(effects: &[Effect], source: &str, stats: &StatCatalogue) -> AppResult<Ve
                         Operation::AddFlat => number(*value),
                         Operation::MultiplyCurrent => format!("×{value}"),
                         Operation::AddPercentPoints => {
-                            format!("{} percentage points", number(*value))
+                            format!("{}%", number(*value))
                         }
                         Operation::ReducePercentPoints => {
-                            format!("Reduce {value} percentage points")
+                            format!("Reduce {value}%")
                         }
                     },
                     enum_label(operation),
@@ -409,11 +412,19 @@ pub fn player(content: &Content, stats: &StatCatalogue) -> AppResult<PlayerDto> 
             }
             for b in &d.set_bonuses {
                 let heading = format!("{}-piece bonus", b.required_pieces);
-                let r = rows(&b.effects, &format!("{heading} · {}", b.stage.0), stats)?;
+                let r = rows(
+                    &b.effects,
+                    &format!("{heading} · {}", label(&b.stage.0)),
+                    stats,
+                )?;
                 result.effects.extend(r.clone());
                 result.bonuses.push(BonusDto {
                     heading,
-                    stage: b.stage.0.clone(),
+                    stage: if b.stage.0 == "UNSPECIFIED" {
+                        String::new()
+                    } else {
+                        b.stage.0.clone()
+                    },
                     rows: r,
                 });
             }
@@ -438,21 +449,37 @@ pub fn player(content: &Content, stats: &StatCatalogue) -> AppResult<PlayerDto> 
                     enum_label(&b.required_slots[0]),
                     enum_label(&b.required_slots[1])
                 );
-                let r = rows(&b.effects, &format!("{heading} · {}", b.stage.0), stats)?;
+                let r = rows(
+                    &b.effects,
+                    &format!("{heading} · {}", label(&b.stage.0)),
+                    stats,
+                )?;
                 result.effects.extend(r.clone());
                 result.bonuses.push(BonusDto {
                     heading,
-                    stage: b.stage.0.clone(),
+                    stage: if b.stage.0 == "UNSPECIFIED" {
+                        String::new()
+                    } else {
+                        b.stage.0.clone()
+                    },
                     rows: r,
                 });
             }
             if let Some(b) = &d.full_set_bonus {
                 let heading = format!("{}-piece full-set bonus", b.required_pieces);
-                let r = rows(&b.effects, &format!("{heading} · {}", b.stage.0), stats)?;
+                let r = rows(
+                    &b.effects,
+                    &format!("{heading} · {}", label(&b.stage.0)),
+                    stats,
+                )?;
                 result.effects.extend(r.clone());
                 result.bonuses.push(BonusDto {
                     heading,
-                    stage: b.stage.0.clone(),
+                    stage: if b.stage.0 == "UNSPECIFIED" {
+                        String::new()
+                    } else {
+                        b.stage.0.clone()
+                    },
                     rows: r,
                 });
             }

@@ -12,6 +12,11 @@ pub struct SqliteCatalogue {
     connection: Connection,
 }
 impl SqliteCatalogue {
+    /// Consistent SQLite backup, including committed WAL pages; media remains external.
+    pub fn backup_to(&self, path: &Path) -> AppResult<()> {
+        self.connection.backup(rusqlite::MAIN_DB, path, None)?;
+        Ok(())
+    }
     pub fn open(path: &Path) -> AppResult<Self> {
         Self::from_connection(Connection::open(path)?)
     }

@@ -9,7 +9,7 @@ application.workspace = true
 domain.workspace = true
 serde.workspace = true
 serde_json.workspace = true
-rusqlite = { version = "0.40", features = ["bundled"] }
+rusqlite = { version = "0.40", features = ["bundled", "backup"] }
 
 [dev-dependencies]
 tempfile = "3"

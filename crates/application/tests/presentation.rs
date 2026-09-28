@@ -152,8 +152,9 @@ fn structured_values_preserve_operation_units_and_signs() -> AppResult<()> {
     let seed = reference_catalogue()?;
     let mut doc: serde_json::Value = serde_json::from_str(&seed.documents()[0])?;
     for (operation, value, expected) in [
-        ("ADD_PERCENT_POINTS", -20.0, "-20 percentage points"),
-        ("REDUCE_PERCENT_POINTS", 20.0, "Reduce 20 percentage points"),
+        ("ADD_PERCENT_POINTS", -20.0, "-20%"),
+        ("ADD_PERCENT_POINTS", 20.0, "+20%"),
+        ("REDUCE_PERCENT_POINTS", 20.0, "Reduce 20%"),
         ("ADD_FLAT", 400.0, "+400"),
         ("MULTIPLY_CURRENT", 1.5, "×1.5"),
     ] {

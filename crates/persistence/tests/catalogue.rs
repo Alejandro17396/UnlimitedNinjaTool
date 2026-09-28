@@ -242,3 +242,79 @@ fn changed_asset_path_keeps_stable_id_and_refs_after_reimport() -> AppResult<()>
     );
     Ok(())
 }
+
+#[test]
+fn player_content_and_assets_survive_import_reimport_and_reopen() -> AppResult<()> {
+    use application::desktop::catalogue_detail;
+    let dir = tempfile::tempdir()?;
+    let path = dir.path().join("catalogue.sqlite");
+    let seed = pack();
+    for _ in 0..2 {
+        let mut repo = SqliteCatalogue::open(&path)?;
+        import_catalogue(&mut repo, &seed)?;
+        drop(repo);
+        let repo = SqliteCatalogue::open(&path)?;
+        let n =
+            catalogue_detail(&repo, ContentKind::NinjaDefinition, "ninja:natsu_dragneel")?.unwrap();
+        for (label, value, growth) in [
+            ("Force", "24500", 24.5),
+            ("Chakra", "46000", 46.0),
+            ("Agility", "44500", 44.5),
+            ("Power", "400000", 40.0),
+        ] {
+            let f = n.player.facts.iter().find(|f| f.label == label).unwrap();
+            assert_eq!(f.value, value);
+            assert_eq!(f.growth, Some(growth));
+        }
+        for (label, value) in [
+            ("Combat Type", "Genjutsu"),
+            ("Role / Formation", "Support"),
+            ("Rating", "SSR"),
+            ("Catalog Source", "Other"),
+        ] {
+            assert_eq!(
+                n.player
+                    .facts
+                    .iter()
+                    .find(|f| f.label == label)
+                    .unwrap()
+                    .value,
+                value
+            );
+        }
+        assert_eq!(n.assets.len(), 3);
+        for (id, count) in [
+            ("ninja:natsu_dragneel", 5),
+            ("ninja:kamado_nezuko", 3),
+            ("ninja:shodai_hokage", 5),
+        ] {
+            let d = catalogue_detail(&repo, ContentKind::NinjaDefinition, id)?.unwrap();
+            assert_eq!(d.player.prose.len(), count);
+            assert!(
+                d.player
+                    .prose
+                    .iter()
+                    .all(|p| p.original.as_ref().is_some_and(|s| !s.text.is_empty()))
+            );
+            let expected = seed
+                .snapshot()
+                .contents
+                .iter()
+                .find(|c| entry(c).id.0 == id)
+                .unwrap();
+            assert_eq!(
+                serde_json::to_value(repo.get_content(&id.into())?.unwrap())?,
+                serde_json::to_value(expected)?
+            );
+        }
+        let senju = catalogue_detail(
+            &repo,
+            ContentKind::AccessorySetDefinition,
+            "accessory_set:senju",
+        )?
+        .unwrap();
+        assert_eq!(senju.assets.len(), 8);
+        assert!(!serde_json::to_string(&senju.player)?.contains("UNSPECIFIED"));
+    }
+    Ok(())
+}
