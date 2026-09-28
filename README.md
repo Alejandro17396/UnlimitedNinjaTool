@@ -2,6 +2,8 @@
 
 This revision freezes the first application architecture before production implementation.
 
+**Continuing development? Start with [docs/CURRENT-STATE.md](docs/CURRENT-STATE.md)** for current status, pending acceptance, architecture, commands and commit anchors.
+
 ## Added in v0.4
 
 - `docs/06-application-architecture.md`: Rust-core / React-Tauri boundary and crate responsibilities.
@@ -14,6 +16,8 @@ This revision freezes the first application architecture before production imple
 
 ## Implementation status
 
+**Milestone 4.1 stabilization:** see [diagnosis, repair and validation status](docs/13-milestone-4-1-status.md) and [ADR-018](docs/adr/ADR-018-known-catalogue-repair-and-runtime-paths.md). The exact legacy reference catalogue is repaired with a backup in the actual desktop process; custom catalogues remain untouched. Technical displays physical runtime paths.
+
 **Milestone 4 — Catalog UX & Human-readable Content implemented:** English player catalogue with original Talent/Skill/awakening prose, Natsu metadata and explicit local media, eight Senju piece images, placeholders, configurable paginated Structured Effects and an opt-in technical inspector. The Rust evaluator remains unchanged. See [Milestone 4 status](docs/12-milestone-4-status.md) and [ADR-017](docs/adr/ADR-017-catalogue-presentation-and-local-media.md).
 
 ```powershell
@@ -21,9 +25,9 @@ npm ci
 npm run tauri -- dev
 ```
 
-The workspace includes `src-tauri` (`unlimited-ninja-desktop`) and `frontend/`. Validation: 54 Rust tests, 14 frontend tests, three real Windows desktop smoke tests and five inherited Python cases. Builders, scenarios, optimizers and media management remain deferred. [Milestone 3](docs/11-milestone-3-status.md) documents the persistent desktop vertical slice.
+The workspace includes `src-tauri` (`unlimited-ninja-desktop`) and `frontend/`. Checks on 2026-09-28: 58 Rust tests, 15 frontend tests and five inherited Python cases pass. Three real Windows desktop tests passed on 2026-09-24; user-context acceptance for 4.1 remains pending. Builders, scenarios, optimizers and media management remain deferred. [Milestone 3](docs/11-milestone-3-status.md) documents the persistent desktop vertical slice.
 
-For the optimized executable run `npm run tauri -- build --no-bundle`, then `target/release/unlimited-ninja-desktop.exe`. Keep its sibling `assets/` resources with the executable. Existing catalogues are never automatically replaced: see the explicit backup/import procedure in the Milestone 4 report.
+For the optimized executable run `npm run tauri -- build --no-bundle`, then `target/release/unlimited-ninja-desktop.exe`. Keep its sibling `assets/` resources with the executable. Custom catalogues are never automatically replaced. ADR-018 permits a backed-up repair only of the exact shipped legacy reference pack; see CURRENT-STATE for the remaining user-context check.
 
 **Milestone 2A + Milestone 2 implemented:** generic asset metadata/references, application-owned repository interfaces and SQLite catalogue persistence. See [assets and persistence](docs/10-assets-and-persistence.md), [ADR-014](docs/adr/ADR-014-explicit-catalogue-assets.md) and [ADR-015](docs/adr/ADR-015-transactional-catalogue-repository.md). At its closure the workspace contained four crates: `domain`, `engine`, `application`, `persistence`.
 

@@ -1,6 +1,6 @@
 # Milestone 4 — Catalog UX & Human-readable Content
 
-Implemented and validated on Windows on 2026-09-23. ADR-017 records the additive content and local-media decisions. The architecture remains React → Tauri → application → persistence/domain/engine; no game rule or evaluator calculation changed.
+Implemented and validated on Windows on 2026-09-23. **Correction from Milestone 4.1:** the CLI update described below affected a Windows package-redirected database, not the user’s Explorer-launched database. See `13-milestone-4-1-status.md` and ADR-018 for the diagnosis and bounded repair. ADR-017 records the additive content and local-media decisions. The architecture remains React → Tauri → application → persistence/domain/engine; no game rule or evaluator calculation changed.
 
 ## Player catalogue
 

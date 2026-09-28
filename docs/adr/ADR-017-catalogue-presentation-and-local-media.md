@@ -23,3 +23,5 @@ Rename the two legacy directories to accessories/equipment; preserve every file,
 Bundle the selected local files as external Tauri resources. A narrow local asset protocol resolves only registered AssetIds from SQLite, checks canonical containment inside the resource assets directory and serves supported media types. Missing/unsupported media yields a placeholder. GIF previews mount only in an explicit modal and unmount on close. No thumbnails, cache, conversions, online access or media management.
 
 The reference pack is enriched using the existing transactional import path; no new SQLite migration and no automatic datapack updater. Existing databases are not silently replaced at startup. Updating the local development catalogue uses an explicit CLI import with a backup retained first.
+
+Milestone 4.1 exception: ADR-018 adds a backed-up startup repair only for the exact known legacy reference pack, performed inside the actual desktop process after discovering Windows AppData package redirection. Custom catalogues remain preserved.

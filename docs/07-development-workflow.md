@@ -82,3 +82,7 @@ A game-data update should normally not require an application release unless it 
 - reference test expectations are reproduced;
 - debug CLI can print an auditable ledger;
 - architecture/docs reflect any important changes discovered during implementation.
+
+## 9. Permanent handoff entry point
+
+Maintain [CURRENT-STATE.md](CURRENT-STATE.md) at every milestone/handoff: current phase, delivered capabilities, known limits/issues, next authorized work, dated validation and commit anchors. Link to detailed reports and ADRs rather than copying them. Keep README and START-HERE pointing to it. Record pending acceptance explicitly; an implementation checkpoint or clean tree does not constitute milestone closure.
