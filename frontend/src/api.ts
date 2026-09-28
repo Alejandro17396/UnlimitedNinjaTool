@@ -51,11 +51,38 @@ export interface EffectRow {
   source: string;
   condition: string;
 }
+export interface Bonus {
+  heading: string;
+  stage: string;
+  rows: EffectRow[];
+  source_text: string | null;
+  display_text?: string | null;
+  editorial_notes?: {
+    field: string;
+    source: string;
+    validation: string;
+    note: string;
+  }[];
+  piece_ids: string[];
+}
+export interface Piece {
+  id: string;
+  name: string;
+  group: string;
+  stats: Fact[];
+}
+export interface SetVariant {
+  stage: string;
+  pieces: Piece[];
+  bonuses: Bonus[];
+  effects: EffectRow[];
+}
 export interface Player {
+  variants: SetVariant[];
   facts: Fact[];
   prose: Prose[];
-  pieces: { id: string; name: string; group: string; stats: Fact[] }[];
-  bonuses: { heading: string; stage: string; rows: EffectRow[] }[];
+  pieces: Piece[];
+  bonuses: Bonus[];
   effects: EffectRow[];
 }
 export interface LedgerRow {

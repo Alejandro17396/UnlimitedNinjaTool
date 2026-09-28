@@ -2,7 +2,7 @@
 
 This revision freezes the first application architecture before production implementation.
 
-**Continuing development? Start with [docs/CURRENT-STATE.md](docs/CURRENT-STATE.md)** for current status, pending acceptance, architecture, commands and commit anchors.
+**Continuing development? Start with [docs/CURRENT-STATE.md](docs/CURRENT-STATE.md)** for current status, acceptance evidence, architecture, commands and commit anchors.
 
 ## Added in v0.4
 
@@ -16,6 +16,10 @@ This revision freezes the first application architecture before production imple
 
 ## Implementation status
 
+**Milestone 5A accepted and closed (2026-09-28):** nine catalogue definitions, Izanami BASE/R1/R2, Iron Will BASE/R2, Radiance/Guren BASE, normalized display with original evidence, confirmed stat aliases, status registry and validated damage/timing contracts. No scenario evaluator or builders. Reference pack 0.4.0. See [M5A status](docs/15-milestone-5a-status.md) and [ADR-020](docs/adr/ADR-020-catalogue-mechanics-and-source-evidence.md).
+
+**Catalogue refinement implemented (2026-09-28):** Equipment/Accessories original bonus text, Yin-Yang BASE/R2 selection, correct Self/ally/enemy target labels and accessible item popovers. Content reader accepts 0.3/0.4; reference pack was 0.3.0 at that milestone. R1 remains absent until supplied. Exact archived reference catalogues upgrade with backup; custom catalogues remain untouched. See [refinement status](docs/14-catalogue-refinement-status.md) and [ADR-019](docs/adr/ADR-019-set-catalogue-variants-and-original-bonuses.md). M4.1 Explorer-context acceptance passed on 2026-09-28, including close/reopen.
+
 **Milestone 4.1 stabilization:** see [diagnosis, repair and validation status](docs/13-milestone-4-1-status.md) and [ADR-018](docs/adr/ADR-018-known-catalogue-repair-and-runtime-paths.md). The exact legacy reference catalogue is repaired with a backup in the actual desktop process; custom catalogues remain untouched. Technical displays physical runtime paths.
 
 **Milestone 4 — Catalog UX & Human-readable Content implemented:** English player catalogue with original Talent/Skill/awakening prose, Natsu metadata and explicit local media, eight Senju piece images, placeholders, configurable paginated Structured Effects and an opt-in technical inspector. The Rust evaluator remains unchanged. See [Milestone 4 status](docs/12-milestone-4-status.md) and [ADR-017](docs/adr/ADR-017-catalogue-presentation-and-local-media.md).
@@ -25,9 +29,9 @@ npm ci
 npm run tauri -- dev
 ```
 
-The workspace includes `src-tauri` (`unlimited-ninja-desktop`) and `frontend/`. Checks on 2026-09-28: 58 Rust tests, 15 frontend tests and five inherited Python cases pass. Three real Windows desktop tests passed on 2026-09-24; user-context acceptance for 4.1 remains pending. Builders, scenarios, optimizers and media management remain deferred. [Milestone 3](docs/11-milestone-3-status.md) documents the persistent desktop vertical slice.
+The workspace includes `src-tauri` (`unlimited-ninja-desktop`) and `frontend/`. Checks on 2026-09-28: 75 Rust tests, 25 frontend tests and five inherited Python cases pass. Three real Windows desktop tests pass; final Explorer-context release acceptance closes M4.1 and M5A. Builders, scenarios, optimizers and media management remain deferred. [Milestone 3](docs/11-milestone-3-status.md) documents the persistent desktop vertical slice.
 
-For the optimized executable run `npm run tauri -- build --no-bundle`, then `target/release/unlimited-ninja-desktop.exe`. Keep its sibling `assets/` resources with the executable. Custom catalogues are never automatically replaced. ADR-018 permits a backed-up repair only of the exact shipped legacy reference pack; see CURRENT-STATE for the remaining user-context check.
+For the optimized executable run `npm run tauri -- build --no-bundle`, then `target/release/unlimited-ninja-desktop.exe`. Keep its sibling `assets/` resources with the executable. Custom catalogues are never automatically replaced. ADR-018/019 permit backed-up upgrades only of exact archived reference packs; see CURRENT-STATE for completed native acceptance and deferred scope.
 
 **Milestone 2A + Milestone 2 implemented:** generic asset metadata/references, application-owned repository interfaces and SQLite catalogue persistence. See [assets and persistence](docs/10-assets-and-persistence.md), [ADR-014](docs/adr/ADR-014-explicit-catalogue-assets.md) and [ADR-015](docs/adr/ADR-015-transactional-catalogue-repository.md). At its closure the workspace contained four crates: `domain`, `engine`, `application`, `persistence`.
 
@@ -39,7 +43,7 @@ cargo run -p persistence -- list target/catalogue.sqlite
 cargo run -p persistence -- evaluate target/catalogue.sqlite accessory_set:senju data/tests/static/senju_full_set.json
 ```
 
-Import replaces the complete catalogue snapshot transactionally, not a partial merge. Media files stay outside SQLite; the enriched catalogue imports five definitions and eleven registered assets. The original Milestone 2 pack had zero assets. Synthetic tests exercise explicit ninja/piece references, GIF and video metadata without inventing actual media files.
+Import replaces the complete catalogue snapshot transactionally, not a partial merge. Media files stay outside SQLite; the current catalogue imports nine definitions and eleven registered assets. The original Milestone 2 pack had zero assets. Synthetic tests exercise explicit ninja/piece references, GIF and video metadata without inventing actual media files.
 
 **Milestone 1 — Rust Core implemented:** workspace with `domain`, `engine` and `application`, JSON Schema validation + Serde loading, awakening resolution, static evaluator and auditable debug CLI. The five agreed cases pass in Rust, including parity with all reference totals and ledger contributions. See [implementation and Windows setup](docs/09-milestone-1-status.md) for scope and limits.
 

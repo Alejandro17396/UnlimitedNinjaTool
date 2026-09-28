@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Detail, EffectRow } from "./api";
 import { DataTable, type Column } from "./DataTable";
 import { Media, Modal } from "./Media";
+import { ItemDetailsPopover, BonusText } from "./ItemDetailsPopover";
 import { t } from "./i18n";
 export const effectColumns: Column<EffectRow>[] = (
   [
@@ -26,7 +27,15 @@ export const effectColumns: Column<EffectRow>[] = (
 export function EffectTable({ rows }: { rows: EffectRow[] }) {
   return <DataTable rows={rows} columns={effectColumns} rowId={(r) => r.id} />;
 }
-export function PlayerDetail({ detail }: { detail: Detail }) {
+export function PlayerDetail({
+  detail,
+  equipment = false,
+  stage,
+}: {
+  detail: Detail;
+  equipment?: boolean;
+  stage?: string;
+}) {
   const [preview, setPreview] = useState<{ id: string; name: string }>();
   const player = detail.player;
   const cards = detail.assets.filter((a) => a.role === "STATS_CARD");
@@ -115,7 +124,16 @@ export function PlayerDetail({ detail }: { detail: Detail }) {
             {player.pieces
               .filter((p) => p.group === group)
               .map((p) => (
-                <article className="piece-card" key={p.id}>
+                <ItemDetailsPopover
+                  key={p.id}
+                  piece={p}
+                  stage={stage ?? player.bonuses.find((b) => b.stage)?.stage}
+                  bonuses={
+                    equipment
+                      ? player.bonuses
+                      : player.bonuses.filter((b) => b.piece_ids.includes(p.id))
+                  }
+                >
                   <Media
                     id={
                       detail.assets.find(
@@ -133,7 +151,7 @@ export function PlayerDetail({ detail }: { detail: Detail }) {
                       </p>
                     ))}
                   </div>
-                </article>
+                </ItemDetailsPopover>
               ))}
           </div>
         </section>
@@ -146,18 +164,7 @@ export function PlayerDetail({ detail }: { detail: Detail }) {
               <h4>
                 {b.heading} {b.stage && <span className="tag">{b.stage}</span>}
               </h4>
-              <ul>
-                {b.rows.map((r) => (
-                  <li key={r.id}>
-                    <strong>
-                      {r.effect} · {r.value}
-                    </strong>
-                    <span>
-                      {r.target} · {r.trigger}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              <BonusText bonus={b} />
             </article>
           ))}
         </section>

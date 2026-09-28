@@ -5,6 +5,8 @@ use std::collections::BTreeMap;
 
 mod assets;
 pub use assets::*;
+mod mechanics;
+pub use mechanics::*;
 
 /// Preserve schema extensions and scenario payloads without interpreting them.
 pub type Extensions = BTreeMap<String, Value>;
@@ -168,7 +170,7 @@ pub enum EffectAction {
     },
     ApplyStatus {
         #[serde(flatten)]
-        payload: Extensions,
+        payload: StatusApplication,
     },
     CleanseDebuffs {
         #[serde(flatten)]
@@ -188,7 +190,7 @@ pub enum EffectAction {
     },
     DealDamage {
         #[serde(flatten)]
-        payload: Extensions,
+        payload: DamageAction,
     },
     LoseHp {
         #[serde(flatten)]
@@ -338,18 +340,51 @@ pub struct AccessoryPiece {
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SetBonus {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub display_text: Option<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub editorial_notes: Vec<EditorialNote>,
     pub required_pieces: usize,
     pub stage: Stage,
     pub effects: Vec<Effect>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_text: Option<String>,
     #[serde(flatten)]
     pub extra: Extensions,
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct PairBonus {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub display_text: Option<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub editorial_notes: Vec<EditorialNote>,
     pub category: AttributeFamily,
     pub required_slots: [AccessorySlot; 2],
     pub stage: Stage,
     pub effects: Vec<Effect>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source_text: Option<String>,
+    #[serde(flatten)]
+    pub extra: Extensions,
+}
+/// Stage-specific values reference stable piece identities; no duplicated media or slots.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PieceStatsVariant {
+    pub piece_id: PieceId,
+    pub stats: Vec<StatValue>,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct EquipmentVariant {
+    pub stage: Stage,
+    pub piece_stats: Vec<PieceStatsVariant>,
+    pub set_bonuses: Vec<SetBonus>,
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AccessoryVariant {
+    pub stage: Stage,
+    pub piece_stats: Vec<PieceStatsVariant>,
+    pub pair_bonuses: Vec<PairBonus>,
+    pub full_set_bonus: Option<SetBonus>,
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct EquipmentSetDefinition {
@@ -359,6 +394,8 @@ pub struct EquipmentSetDefinition {
     pub progression_stage_of_source: Stage,
     pub pieces: Vec<EquipmentPiece>,
     pub set_bonuses: Vec<SetBonus>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub variants: Vec<EquipmentVariant>,
     #[serde(flatten)]
     pub extra: Extensions,
 }
@@ -371,8 +408,46 @@ pub struct AccessorySetDefinition {
     pub pieces: Vec<AccessoryPiece>,
     pub pair_bonuses: Vec<PairBonus>,
     pub full_set_bonus: Option<SetBonus>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub variants: Vec<AccessoryVariant>,
     #[serde(flatten)]
     pub extra: Extensions,
+}
+impl EquipmentSetDefinition {
+    pub fn piece_stats_at(&self, id: &PieceId, stage: &Stage) -> Option<&[StatValue]> {
+        if stage == &self.progression_stage_of_source {
+            return self
+                .pieces
+                .iter()
+                .find(|p| &p.id == id)
+                .map(|p| p.stats.as_slice());
+        }
+        self.variants
+            .iter()
+            .find(|v| &v.stage == stage)?
+            .piece_stats
+            .iter()
+            .find(|p| &p.piece_id == id)
+            .map(|p| p.stats.as_slice())
+    }
+}
+impl AccessorySetDefinition {
+    pub fn piece_stats_at(&self, id: &PieceId, stage: &Stage) -> Option<&[StatValue]> {
+        if stage == &self.progression_stage_of_source {
+            return self
+                .pieces
+                .iter()
+                .find(|p| &p.id == id)
+                .map(|p| p.stats.as_slice());
+        }
+        self.variants
+            .iter()
+            .find(|v| &v.stage == stage)?
+            .piece_stats
+            .iter()
+            .find(|p| &p.piece_id == id)
+            .map(|p| p.stats.as_slice())
+    }
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
@@ -434,6 +509,8 @@ pub struct StatRelationship {
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct StatCatalogue {
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub statuses: Vec<StatusDefinition>,
     pub stats: Vec<StatDefinition>,
     pub relationships: Vec<StatRelationship>,
 }

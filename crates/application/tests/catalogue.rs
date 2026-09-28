@@ -28,14 +28,14 @@ fn memory_repository_supports_import_list_read_and_evaluation_without_sqlite() {
     assert!(repo.snapshot().unwrap().is_none());
     let pack = pack();
     import_catalogue(&mut repo, &pack).unwrap();
-    assert_eq!(repo.list().unwrap().len(), 5);
+    assert_eq!(repo.list().unwrap().len(), 9);
     assert!(repo.get_content(&"missing".into()).unwrap().is_none());
     let mut case = load_case(&root().join("data/tests/static/natsu_aw2_replacement.json")).unwrap();
     case.definition = "not/read/from/disk.json".into();
     let result = evaluate_repository_case(&repo, &"ninja:natsu_dragneel".into(), &case).unwrap();
     assert!(case.failures(&result).is_empty());
     import_catalogue(&mut repo, &pack).unwrap();
-    assert_eq!(repo.list().unwrap().len(), 5);
+    assert_eq!(repo.list().unwrap().len(), 9);
 }
 #[test]
 fn duplicate_content_and_piece_ids_are_rejected() {

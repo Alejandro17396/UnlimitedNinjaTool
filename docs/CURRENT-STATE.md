@@ -2,9 +2,13 @@
 
 Last reviewed: **2026-09-28**, against the source, tests and Git history. This is the permanent entry point for continuing development without chat history. Follow linked reports/ADRs for detail; historical milestone reports are not necessarily current status.
 
+## Milestone 5A — accepted and closed
+
+Catalogue Seed Expansion is accepted and formally closed (2026-09-28). The user reviewed the implementation visually; final native acceptance and the coherent M4.1/M5A closure are recorded in the reports below. See [M5A report](15-milestone-5a-status.md) and [ADR-020](adr/ADR-020-catalogue-mechanics-and-source-evidence.md). Nine definitions: three ninjas, three equipment sets and three accessory sets. Izanami BASE/R1/R2, Iron Will BASE/R2, Radiance BASE and Guren BASE are added. Iron Will R1 is absent. Source/display/effects/editorial evidence remain separate; typed damage and a declarative status registry preserve validated mechanics without executing scenarios.
+
 ## Phase and Git anchors
 
-**Milestone 4.1 — Catalog stabilization & asset/data fixes is implemented and checkpointed, but NOT formally closed.** Native acceptance in the user's Explorer-launched release, including close/reopen, remains pending. No next milestone has been started or agreed.
+**Milestone 4.1 and Milestone 5A are formally closed.** On 2026-09-28 the release was opened, closed and reopened through Windows Explorer. Its Technical view confirmed the physical user SQLite path and sibling release assets, and catalogue/media checks passed. Catalogue refinement is accepted; no builder has started. See [refinement status](14-catalogue-refinement-status.md) and [M4.1 acceptance](13-milestone-4-1-status.md).
 
 | Phase | Status |
 | --- | --- |
@@ -12,12 +16,14 @@ Last reviewed: **2026-09-28**, against the source, tests and Git history. This i
 | Milestone 2A + 2 | Generic assets, repository interfaces, transactional SQLite/migration and JSON/SQLite ledger parity complete. |
 | Milestone 3 | Tauri/React vertical slice complete; committed together with Milestone 4. |
 | Milestone 4 | Player catalogue, original prose, explicit media and Structured Effects delivered. Subsequent user-launch defect is tracked in 4.1. |
-| Milestone 4.1 | Repair/backup, runtime diagnostics, presentation fixes and regression tests implemented; manual closure check outstanding. |
+| Milestone 4.1 | Repair/backup, runtime diagnostics, presentation fixes and regression tests implemented; Explorer-context acceptance passed; formally closed. |
+| Milestone 5A | Catalogue expansion, independent display/source/editorial data and confirmed mechanics registry accepted and closed; see M5A report. |
+| Catalogue refinement | Equipment/Accessories original bonuses, BASE/R2 variants, readable targets and item popovers implemented; accepted and closed. |
 
-- Last closed milestone baseline: **`81a2c9bbef80e53215b10b042b2e240b10fa7695`** (M3/M4). This historical baseline has the launch-context defect below; “closed” does not mean bug-free.
-- Current implementation checkpoint: **`07f05e16a8e11e9a4e1e54633b84519e19b677b9`** (existing M4.1 work preserved, not a milestone closure).
+- Historical M3/M4 closure baseline: **`81a2c9bbef80e53215b10b042b2e240b10fa7695`** (M3/M4). This historical baseline has the launch-context defect below; “closed” does not mean bug-free.
+- Historical M4.1 implementation checkpoint: **`07f05e16a8e11e9a4e1e54633b84519e19b677b9`** (existing M4.1 work preserved, not a milestone closure).
 - M2 baseline: `4bd3d4cb2c861b4b84edc7dd6bd0d2ff99db9e5e`.
-- Branch at handoff: `feat/milestone-1-rust-core`. Use `git log -3 --oneline` and `git status` for the latest documentation commit/current checkout. No stash or old chat is needed to recover the implementation.
+- Branch at handoff: `feat/milestone-1-rust-core`. Use `git log -3 --oneline` and `git status` for the latest documentation commit/current checkout. No stash or old chat is needed to recover the implementation. The coherent closure commit is titled `feat(catalogue): close M4.1 and M5A with expanded seeds and native acceptance`; resolve its hash with Git. No next milestone is authorized by this handoff.
 
 ## Working capabilities and architecture
 
@@ -25,13 +31,13 @@ Last reviewed: **2026-09-28**, against the source, tests and Git history. This i
 
 | Component | Current responsibility/state |
 | --- | --- |
-| `crates/domain` | Typed definitions, IDs, actions, awakenings, targets, separate equipment/accessory models, generic assets and optional original prose/catalogue metadata. No I/O. |
-| `crates/engine` | Static contributions, awakening group resolution, targeting, loadout validation, bonuses, immunities and provenance ledger. No storage/UI or named-ninja mechanics. |
+| `crates/domain` | Typed definitions, IDs, actions, awakenings, targets, separate equipment/accessory models, generic assets, original prose/catalogue metadata and typed set variants with stage-specific piece stats. No I/O. |
+| `crates/engine` | Static contributions, awakening group resolution, targeting, loadout validation, bonuses, immunities and provenance ledger. Exact recorded per-stage piece stats; no storage/UI or named-ninja mechanics. |
 | `crates/application` | JSON Schema + Serde loading, use cases and repository interfaces. `desktop.rs`: list/detail/demo DTOs and embedded pack. `presentation.rs`: player read models. CLI evaluates JSON cases. |
 | `crates/persistence` | SQLite adapter, migration `001_catalogue.sql`, transactional snapshot import/read and consistent backup; import/list/evaluate CLI. No media bytes. |
 | `src-tauri` | `unlimited-ninja-desktop` crate: bootstrap, paths, bounded legacy repair, blocking Rust work, seven catalogue/evaluation commands plus `get_runtime_paths`. `media.rs` resolves registered asset IDs. |
-| `frontend` | React/TypeScript/Vite, English resources, DTO rendering, `DataTable`, `PlayerDetail`, `Media`, Technical diagnostics. No SQL or gameplay calculations. |
-| `data`, `schemas`, `assets` | Natsu, Nezuko, Shodai, Yin-Yang and Senju fixtures; pack 0.2.0, content schema 0.3, eleven explicit registrations in `data/assets.json`. App version 0.1.0 is separate. Unused legacy assets are retained. |
+| `frontend` | React/TypeScript/Vite, English resources, DTO rendering, `DataTable`, `PlayerDetail`, `ItemDetailsPopover`, variant selection, `Media`, Technical diagnostics. No SQL or gameplay calculations. |
+| `data`, `schemas`, `assets` | Natsu, Nezuko, Shodai, Yin-Yang, Senju, Izanami, Iron Will, Radiance and Guren fixtures; pack 0.4.0, content reader 0.3/0.4 (set fixtures 0.4), eleven explicit registrations in `data/assets.json`. App version 0.1.0 is separate. Unused legacy assets are retained. |
 | `tools/desktop-smoke.mjs` | Real Windows executable/WebView2/SQLite tests; isolated data, unrelated working directory, media checks after reopen. Outputs stay under ignored `target/`. |
 
 Implemented/tested behavior:
@@ -39,47 +45,46 @@ Implemented/tested behavior:
 - Read-only ninja/equipment/accessory catalogue navigation, name search and detail from SQLite; typed missing-entity/database/invalid-data errors.
 - Overview with original Talent/Skill/awakening text; configurable, sortable, paginated Structured Effects (10/25/50 rows, only current page mounted); separate, initially collapsed Technical inspector.
 - Natsu attributes/growth, SSR/Other metadata, portrait, expandable Stats Card and GIF on demand. Nezuko/Shodai have their own recorded prose and placeholders for missing data/media.
-- Eight Senju images grouped by attribute, piece stats and pair/full-set bonuses. Yin-Yang has eight piece variants, bonuses and image placeholders.
+- Eight Senju images grouped by attribute, piece stats and pair/full-set bonuses. Yin-Yang has eight pieces and explicit BASE/R2 snapshots, original 2/4/6-piece bonus text and image placeholders. Senju pair/full-set text is also recorded.
+- Variant selection changes stats, original prose and structured rows together; R1 is absent until recorded. Item popovers open by hover/focus/click. Equipment piece popovers show name, stage, stats and complete original 2/4/6-piece bonus text; a single Set Details control beside the variant selector shows full set bonuses. Accessories retain pair/full-set context. A shared controller allows only one visible card, with pinned cards taking priority over hover; pinning another replaces it. Targets render Self, All allies except self, All enemies and 3 random enemies while preserving filters.
 - Rust Natsu AW2 evaluation demo and ledger; persistent import/reopen and exact JSON/SQLite evaluation parity. Catalogue rows remain individual mechanics, not aggregated build totals.
 
-The user's normal launch context is the remaining acceptance gap, despite automated coverage and earlier desktop observations.
+Native acceptance now complements automated coverage: the Explorer-launched release resolves the user database and resources correctly across close/reopen.
 
 ## Decisions to preserve
 
 - Rust owns game rules; React only presents/navigates. Definitions stay separate from future user configurations, equipment from accessories, profile nature from ninja definitions. See ADR-001/002/003 and ADR-010/011.
 - The Static Evaluator emits contributions, not final HUD stats. Preserve unknown formulas, cap metadata and ordered multipliers. Power is distinct from HP; ninja `catalog_source` is editorial metadata, unrelated to mechanical ledger Source.
-- Original descriptions are stored independently per Talent/Skill/Awakening with language/provenance. Never synthesize prose from effects or interpret prose as executable rules.
+- Original descriptions are stored independently per Talent/Skill/Awakening with language/provenance. Equipment and accessory bonuses have independent optional `source_text` and `display_text` for each stage, with typed editorial notes for provenance and corrections. Never synthesize prose from effects or interpret prose as executable rules.
 - Relationships use explicit `AssetId`/`EntityAssetRef` roles, never filename inference. SQLite stores metadata/references only. **Asset root: `Tauri resource_dir()/assets`**, the EXE's sibling `assets` directory on Windows, independent of working directory. Copy those resources with the EXE.
 - Database: `%LOCALAPPDATA%/com.unlimitedninja.catalogue/catalogue.sqlite`, subject to Windows package redirection. Technical shows canonical physical paths; environment variables alone cannot prove which database a process opened.
-- Startup seeds absent databases. ADR-018 permits a backed-up repair only of the exact shipped reference pack 0.1.0 to 0.2.0 (frozen definitions, stats, empty assets checked). Custom/modified/newer packs are preserved. Backups are `catalogue-before-m4-1-*.sqlite` beside the actual database. This is not a general/online updater.
+- Startup seeds absent databases. ADR-018/019 permit backed-up upgrades only of matching archived reference packs 0.1.0, 0.2.0 or 0.3.0 to 0.4.0 (definitions, stats and assets checked). Custom/modified/newer packs are preserved. Backups are `catalogue-before-m4-1-*.sqlite` beside the actual database. This is not a general/online updater.
 
-## Known issue and immediate next work
+## Resolved launch-context issue and next work
 
-The prior CLI import launched from Codex updated a redirected copy under `AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/…`. The user's Explorer-launched EXE still showed the old catalogue: no asset references, attributes or original descriptions. The source data and media already existed; the importer/React did not drop them. Even helper-launched releases inherited Codex's package context.
+The prior Codex-launched CLI import updated a package-redirected database while the Explorer-launched app used the legacy user catalogue. This incident is closed by the 2026-09-28 Explorer acceptance, not by a helper launch or a fresh test database. Technical showed `C:\Users\Alex\AppData\Local\com.unlimitedninja.catalogue\catalogue.sqlite` and `C:\Users\Alex\Documents\Codex\UnlimitedNinjaTool\target\release\assets` (canonical Windows paths with the extended-length prefix).
 
-The repair is implemented and tested, but **do not close 4.1 until completing these steps in the actual user context**:
+All nine entries, supplied equipment variants, normalized/original bonus evidence, editorial corrections, popovers, Structured Effects and Technical were reviewed. Natsu media and recorded ninja prose, eight Senju images and equipment placeholders remained available after reopening. See the M4.1/M5A reports for the exact acceptance scope and checks.
 
-1. Have the user open `target/release/unlimited-ninja-desktop.exe` from Explorer (rebuild if needed). The previous Computer Use authorization for Explorer expired, so this check was not completed.
-2. Record the canonical database and asset root in Technical. Confirm the intended catalogue/backup if repaired; do not force-import over a custom catalogue.
-3. Verify Natsu portrait in list/detail, Stats Card, GIF, four attributes/growth and five prose sections; recorded Nezuko/Shodai text, eight Senju images, Yin-Yang placeholders and Structured Effects.
-4. Close and reopen from Explorer and repeat. A fresh test database or a launch inheriting Codex's context does not replace this check.
-5. Record evidence in the 4.1 report and this file, review/validate and create a milestone closure commit if successful.
+A source-only bonus rendering artifact (a stray `0` for an empty notes array) was found during acceptance and corrected with a frontend regression. No domain/data changes were needed for that correction. The release was rebuilt for final verification.
 
-Only then agree the next scope with the user. A first manual loadout/builder slice or more catalogue coverage could be discussed; neither is yet an authorized next milestone.
+Wait for the user's next objective. No builder or broader milestone has begun.
 
 ## Limits and deliberately deferred work
 
 - `PATCH_SKILL` is preserved, not executed. Scenario triggers, random/ranked choices, nontrivial chance/conditions and unknown mechanics remain unresolved. Unknown final-stat formulas are not invented; see the core report for exact boundaries.
-- Piece fixtures are snapshots, not complete per-stage stat tables. Unknown stage is not BASE; absent stats are not extrapolated. Unrecorded Nezuko/Shodai attributes and media retain fallbacks.
+- Piece fixtures contain only recorded snapshots: Yin-Yang BASE/R2, Izanami BASE/R1/R2, Iron Will BASE/R2, Radiance/Guren BASE and Senju at an unknown stage. Yin-Yang R1, Iron Will R1 and additional accessory stages are absent. Unknown stage is not BASE; absent stats are not extrapolated. Unrecorded Nezuko/Shodai attributes and media retain fallbacks.
 - Only English resources/Rust presentation labels exist. Current media renderer supports PNG/JPEG/GIF/WebP; an EXE copied without resources cannot display bundled assets.
-- WebView2 test startup has timed out under host load; readiness/navigation waits are bounded. A passing test does not prove the user-context incident is closed.
+- WebView2 test startup has timed out under host load; readiness/navigation waits are bounded. Automated tests are separate from the completed Explorer-context acceptance.
 - No Equipment/Accessory/Ninja/Formation builders, profiles, saved builds, drag and drop, optimizers, ScenarioEvaluator, combat simulator, administrative editor, online datapacks, thumbnail generation, media cache/manager or mass import/conversion. Installer/signing distribution is not delivered.
 
 ## Validation and commands
 
-**Rechecked 2026-09-28:** 58 Rust tests, 15 frontend tests, five Python cases, Rust formatting, warning-free workspace/all-target Clippy, frontend formatting and TypeScript/Vite build. All eleven media files exist; the archived repair baseline matches its source commit. No new implementation changes were made during this handoff.
+M5A: 75 Rust tests, 25 frontend tests and five Python reference cases pass. Rust formatting, warning-free workspace/all-target Clippy, frontend formatting and TypeScript/Vite build pass. Tauri debug build passes. Tauri release build and three real desktop tests pass, including all new sets and original evidence. See the M5A report.
 
-**Historical checks, 2026-09-24:** three real desktop tests passed in the final run (112 seconds), debug/release Tauri builds passed, dev-mode portrait rendering was inspected. Native builds/runs were not repeated for this documentation handoff. User-context acceptance remains pending.
+**Catalogue refinement checked 2026-09-28:** 67 Rust tests, 22 frontend tests, five Python reference cases, Rust formatting, warning-free workspace/all-target Clippy, frontend formatting and TypeScript/Vite build. Tauri debug/release builds and three real desktop tests passed, including BASE/R2 switching and item popovers. Screenshots were inspected. See the refinement report for detail. All eleven registered media files remain available. The previous documentation-only handoff checks are historical.
+
+**Historical checks, 2026-09-24:** three real desktop tests passed in the final run (112 seconds), debug/release Tauri builds passed, dev-mode portrait rendering was inspected. Those runs predate the catalogue refinement checks above. The Explorer-context acceptance was subsequently completed on 2026-09-28.
 
 PowerShell, from repository root. Requirements: MSVC C++ tools/Windows SDK, WebView2, pinned Rust 1.98.1 + rustfmt/Clippy, Node/npm (Node 24 was used). Check the setup report before installing anything; use the lockfiles.
 
@@ -114,7 +119,7 @@ Import replaces the full catalogue transactionally; back up real data first. `UN
 
 ## Reading order and maintenance
 
-1. [M4.1 diagnosis/acceptance](13-milestone-4-1-status.md), [ADR-018: bounded repair/runtime paths](adr/ADR-018-known-catalogue-repair-and-runtime-paths.md).
+1. [Milestone 5A](15-milestone-5a-status.md), [ADR-020](adr/ADR-020-catalogue-mechanics-and-source-evidence.md), then [Catalogue refinement](14-catalogue-refinement-status.md), [ADR-019: variants and originals](adr/ADR-019-set-catalogue-variants-and-original-bonuses.md), [M4.1 diagnosis/acceptance](13-milestone-4-1-status.md), [ADR-018: bounded repair/runtime paths](adr/ADR-018-known-catalogue-repair-and-runtime-paths.md).
 2. [Architecture](06-application-architecture.md), [ADR-010: Rust](adr/ADR-010-rust-production-core.md), [ADR-011: UI boundary](adr/ADR-011-thin-tauri-react-boundary.md), [ADR-012: SQLite](adr/ADR-012-sqlite-behind-rust.md).
 3. [Assets/persistence](10-assets-and-persistence.md), [ADR-014: explicit assets](adr/ADR-014-explicit-catalogue-assets.md), [ADR-015: transactions](adr/ADR-015-transactional-catalogue-repository.md), [ADR-016: desktop bootstrap](adr/ADR-016-desktop-catalogue-slice.md), [ADR-017: original prose/media](adr/ADR-017-catalogue-presentation-and-local-media.md).
 4. [Core limits](09-milestone-1-status.md), [domain](01-domain-model.md), [schema](03-data-schema.md), [open questions](04-open-questions.md), [static calculation](05-static-calculation.md), [ADR-008: ledger](adr/ADR-008-ledger-before-final-resolution.md), [ADR-009: scenarios](adr/ADR-009-static-vs-scenario-effects.md).

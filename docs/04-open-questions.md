@@ -40,16 +40,22 @@ No convertir estas preguntas en suposiciones silenciosas.
 23. Otros grupos.
 
 ## Progression
-24. Stage de las capturas de Yin-Yang Equipment y Senju Accessories.
+24. Stage de Senju pendiente. Yin-Yang confirmado por el usuario: BASE (78500/785000) y R2 (86500/865000); R1 sin datos.
 25. Valores reencarnados.
 26. Convención para sets que llegan a R6.
 
 ## Fixtures
 27. Combat type de Shodai.
-28. Base attributes/growth de los tres ninjas.
+28. Base attributes/growth de Nezuko y Shodai pendientes; los de Natsu ya están registrados.
 
 ## Static evaluator / final resolver
 29. Fórmula exacta para convertir cada `ATTRIBUTE` en los `COMBAT_STAT` relacionados.
 30. Orden real entre contribuciones flat, porcentajes sobre Combat Stats y stats globales como `Attack +X%`.
 31. Momento/snapshot exacto para selectors `HIGHEST` / `LOWEST`.
 32. Regla completa para resolver caps cuando se mezclan contribuciones normales y `CAN_EXCEED_CAP`.
+
+## Milestone 5A resolutions and remaining questions
+
+Confirmed catalogue registry semantics supersede the older broad status questions above for supplied definitions. Strong State(20%) affects both stats; Radiance ranks absolute current HP and deals NORMAL Strategy damage. Guren group chance is once per activation; Water includes eligible self; reactions wait for the entire attack and require survival. AFTER_SKILL means after complete skill resolution.
+
+Still open: equal-value ranking ties, other unconfirmed timing and chance semantics of future content. None block catalogue storage. Forbid Fury has no supplied full profile. Upwind ALL ENEMIES is accepted from wording without independent empirical verification. Senju stage, Yin-Yang R1 and Iron Will R1 remain unrecorded.

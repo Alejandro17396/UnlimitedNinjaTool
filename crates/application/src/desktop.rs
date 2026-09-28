@@ -139,7 +139,7 @@ pub fn catalogue_detail(
     };
     let summary = entry(content);
     let mut entity_ids = vec![id.to_owned()];
-    let sections = match content {
+    let mut sections = match content {
         Content::NinjaDefinition(d) => vec![
             section("Role", &d.role)?,
             section("Combat type", &d.combat_type)?,
@@ -152,6 +152,7 @@ pub fn catalogue_detail(
             vec![
                 section("Source stage", &d.progression_stage_of_source)?,
                 section("Pieces", &d.pieces)?,
+                section("Variants", &d.variants)?,
                 section("Set bonuses", &d.set_bonuses)?,
             ]
         }
@@ -160,11 +161,13 @@ pub fn catalogue_detail(
             vec![
                 section("Source stage", &d.progression_stage_of_source)?,
                 section("Pieces", &d.pieces)?,
+                section("Variants", &d.variants)?,
                 section("Pair bonuses", &d.pair_bonuses)?,
                 section("Full set bonus", &d.full_set_bonus)?,
             ]
         }
     };
+    sections.push(section("Status registry", &snapshot.stats.statuses)?);
     let assets = snapshot
         .assets
         .entity_assets
@@ -199,7 +202,7 @@ pub fn reference_catalogue() -> AppResult<ValidatedCatalogue> {
     ValidatedCatalogue::new(
         PackInfo {
             id: "unlimited-ninja-reference".into(),
-            version: "0.2.0".into(),
+            version: "0.4.0".into(),
         },
         [
             include_str!("../../../data/examples/ninjas/natsu_dragneel.json"),
@@ -207,6 +210,10 @@ pub fn reference_catalogue() -> AppResult<ValidatedCatalogue> {
             include_str!("../../../data/examples/ninjas/shodai_hokage.json"),
             include_str!("../../../data/examples/equipment/yin_yang.json"),
             include_str!("../../../data/examples/accessories/senju.json"),
+            include_str!("../../../data/examples/equipment/izanami.json"),
+            include_str!("../../../data/examples/equipment/iron_will.json"),
+            include_str!("../../../data/examples/accessories/radiance.json"),
+            include_str!("../../../data/examples/accessories/guren.json"),
         ]
         .into_iter()
         .map(str::to_owned)

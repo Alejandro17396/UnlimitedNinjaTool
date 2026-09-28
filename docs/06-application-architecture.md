@@ -402,3 +402,11 @@ Milestone 4 adds application-owned player DTOs in `application::presentation`, a
 The Tauri `catalogue-asset` protocol resolves registered AssetIds through the repository and restricts file reads to canonical paths within the bundled assets resource directory. It exposes no arbitrary filesystem API. The generic asset domain remains multimedia-capable; this renderer supports existing PNG/JPEG/GIF/WebP files and placeholders for missing or unsupported media. ADR-017 and `12-milestone-4-status.md` document the decisions and current validation. No evaluator or repository interface changes are required.
 
 Milestone 4.1 adds the narrow `get_runtime_paths` diagnostic command (Technical only), exposing canonical database/resource paths. ADR-018 documents the one-time backed-up repair for the exact legacy reference catalogue; this is not a generic updater.
+
+## 18. Set catalogue refinement
+
+ADR-019 adds content 0.4 set variants while preserving 0.3 loading and stable piece/media identity. Rust projects complete stage DTOs; React switches the selected presentation. Bonus source_text is stored independently from effects and rendered literally in Overview/item popovers. Technical includes variant data. No builder, new IPC write command or SQLite migration.
+
+## Milestone 5A catalogue contracts
+
+Domain owns typed damage/status applications and declarative status compositions. Application validates references and confirmed stat-ID compatibility; the existing stat catalogue snapshot carries status definitions through persistence. React displays normalized prose plus expandable original evidence. No event execution was added. See ADR-020.

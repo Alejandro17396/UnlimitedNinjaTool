@@ -199,3 +199,11 @@ Warrior Sakura muestra la necesidad de una cola corta:
 
 ## Trazabilidad
 Todo resultado debe desglosar su procedencia. Los datos interpretados conservan `source_text` cuando sea útil.
+
+## Recorded set variants (catalogue refinement)
+
+`EquipmentVariant` and `AccessoryVariant` add stage-specific stats keyed by stable PieceId and their own bonuses. `SetBonus.source_text` and `PairBonus.source_text` preserve original prose independently from effects. The original top-level source snapshot remains readable. Only recorded stages can supply piece stats; no R1 interpolation. See ADR-019 for validation and compatibility.
+
+## Milestone 5A: catalogue mechanics
+
+See ADR-020 for typed StatusDefinition/StatusApplication/DamageAction and separate source/display/editorial data. Status behavior comes from composition, not names. Explicit magnitude overrides default; unnamed temporary buffs carry CLEANSABLE. Radiance ranks absolute CURRENT_HP. ON_SKILL/AFTER_SKILL waits for complete skill resolution. Guren ON_ATTACKED/AFTER_ATTACK_ACTION reacts once after the entire attacking action, including multihit, and only if the wearer survives. Collective chance is PER_ACTIVATION for the validated fixtures, not a universal default.

@@ -835,3 +835,59 @@ dialog h2 {
   width: 50%;
   font-size: 10px;
 }
+
+.variant-picker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 18px;
+}
+.variant-picker select {
+  min-width: 110px;
+  padding: 8px 12px;
+}
+.piece-trigger {
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.piece-trigger:focus-visible {
+  outline: 2px solid #b76727;
+  outline-offset: 3px;
+}
+.item-popover {
+  position: fixed;
+  z-index: 100;
+  width: min(380px, calc(100vw - 24px));
+  max-height: min(360px, calc(100vh - 24px));
+  overflow: auto;
+  padding: 20px;
+  border: 1px solid #d2c4ae;
+  border-radius: 12px;
+  background: #171d26;
+  color: #d4dce8;
+  box-shadow: 0 12px 40px #0003;
+}
+.item-popover > .tag {
+  margin-left: 10px;
+}
+.item-popover h4 {
+  margin: 16px 0 6px;
+}
+.item-popover p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.set-context {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.set-context .variant-picker {
+  margin: 0;
+}

@@ -1,6 +1,6 @@
 # Milestone 4.1 — Catalog stabilization & asset/data fixes
 
-Implementation: 2026-09-24. **Closure pending native verification in the user’s Explorer launch context; no closure commit yet.** Existing implementation was checkpointed on 2026-09-28 as `07f05e16a8e11e9a4e1e54633b84519e19b677b9` for a clean, recoverable handoff. See [CURRENT-STATE.md](CURRENT-STATE.md) for current checks and next work. ADR-018 records the cause and narrow repair. No domain/schema or engine changes; Overview, Structured Effects and Technical remain separate and retain their layout.
+Implementation: 2026-09-24. **Formally closed on 2026-09-28 after Explorer-context release acceptance and close/reopen.** Existing implementation was checkpointed on 2026-09-28 as `07f05e16a8e11e9a4e1e54633b84519e19b677b9` for a clean, recoverable handoff. See [CURRENT-STATE.md](CURRENT-STATE.md) for current checks and next work. ADR-018 records the cause and narrow repair. No domain/schema or engine changes; Overview, Structured Effects and Technical remain separate and retain their layout.
 
 ## Root cause and end-to-end trace
 
@@ -36,8 +36,21 @@ The optional Technical view now displays the canonical physical database path an
 
 ## Native user-context verification
 
-Pending the user's Explorer launch of the rebuilt release, after the Computer Use permission for Explorer expired. The helper-launched release has already shown Natsu portrait, attributes, Stats Card and GIF, but its diagnostic path confirms the redirected database, so that observation is deliberately not counted as the user-context check.
+Completed 2026-09-28 using native Computer Use in Windows Explorer. The release executable was double-clicked in its actual `target/release` folder, closed with Alt+F4, confirmed absent from the window list, and double-clicked again. This was not a shell/helper launch inheriting Codex's package context.
+
+Technical displayed these canonical physical locations (with Windows extended-length prefix):
+
+- Database: `C:\Users\Alex\AppData\Local\com.unlimitedninja.catalogue\catalogue.sqlite`.
+- Asset root: `C:\Users\Alex\Documents\Codex\UnlimitedNinjaTool\target\release\assets`.
+
+The native app loaded all nine catalogue entries. Checks covered Natsu portrait in list/detail, four attributes/growth, Stats Card expansion and animated Skill Preview, five Natsu prose sections, three Nezuko and five Shodai sections, all eight Senju piece images, Yin-Yang placeholders and BASE/R2 switching, Structured Effects and Technical. Reopening retained catalogue and resource resolution; no manual import or database replacement was performed during acceptance. Backup/upgrade/custom-preservation correctness remains supported by the earlier automated repair tests; no new repair was forced for this check.
+
+The final M5A acceptance also found and fixed a source-only bonus UI artifact; see the M5A report for the regenerated release and final verification. No unresolved launch-context issue remains.
 
 ## Scope
 
 No builders, profiles, optimizers, ScenarioEvaluator, combat mechanics, online datapacks, multimedia manager or UI redesign. No asset files were deleted or renamed in this patch. Generated databases/backups/screenshots/build artifacts remain ignored.
+
+## Subsequent catalogue refinement — 2026-09-28
+
+ADR-019 extends the bounded backed-up startup mechanism to exact reference 0.2.0 and targets pack 0.3.0. ADR-020 subsequently targets pack 0.4.0 and adds the exact archived 0.3.0 pack. Final Explorer acceptance above closes the former context gap. See the catalogue refinement report for current capabilities/checks.

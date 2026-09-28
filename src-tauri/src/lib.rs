@@ -260,7 +260,7 @@ mod tests {
         let dir = tempfile::tempdir()?;
         let path = dir.path().join("catalogue.sqlite");
         let first = open_catalogue(&path).unwrap();
-        assert_eq!(first.list()?.len(), 5);
+        assert_eq!(first.list()?.len(), 9);
         let ledger = serde_json::to_value(evaluate_demonstration(&first)?)?;
         drop(first);
         let reopened = open_catalogue(&path).unwrap();
@@ -321,8 +321,8 @@ mod tests {
         import_catalogue(&mut repo, &reference_catalogue()?)?;
         for (kind, count) in [
             (ContentKind::NinjaDefinition, 3),
-            (ContentKind::EquipmentSetDefinition, 1),
-            (ContentKind::AccessorySetDefinition, 1),
+            (ContentKind::EquipmentSetDefinition, 3),
+            (ContentKind::AccessorySetDefinition, 3),
         ] {
             let rows = list(&repo, kind.clone()).unwrap();
             assert_eq!(rows.len(), count);

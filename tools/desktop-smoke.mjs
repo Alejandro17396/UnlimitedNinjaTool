@@ -208,6 +208,33 @@ test(
           await expect(
             page.getByText("8-piece full-set bonus", { exact: false }),
           ).toBeVisible();
+          const pendant = page.getByRole("button", {
+            name: "Senju Pendant — Item details",
+          });
+          await pendant.focus();
+          await expect(page.locator(".item-popover")).toContainText(
+            "Chakra pair",
+          );
+          await expect(page.locator(".item-popover")).toContainText(
+            "Pendant / Amulet",
+          );
+          await expect(page.locator(".item-popover")).not.toContainText(
+            "Force pair",
+          );
+          await page.keyboard.press("Escape");
+          await pendant.click();
+          await expect(page.locator(".item-popover")).toContainText(
+            "Avoid-Injury Rate +40%",
+          );
+          await page.screenshot({
+            path: join(suite, "Accessories-popover.png"),
+          });
+          await page.keyboard.press("Escape");
+          await expect(page.locator(".item-popover")).toHaveCount(0);
+          await page.locator(".bonus-card").first().scrollIntoViewIfNeeded();
+          await page.screenshot({
+            path: join(suite, "Accessories-bonuses.png"),
+          });
         } else {
           await expect(
             page.locator(".piece-image.media-placeholder"),
@@ -215,8 +242,136 @@ test(
           await expect(
             page.getByText("6-piece bonus", { exact: false }).first(),
           ).toBeVisible();
+          const variants = page.getByRole("combobox", { name: "Variant" });
+          await expect(variants).toHaveValue("BASE");
+          await expect(page.locator(".piece-card").first()).toContainText(
+            "78500",
+          );
+          await expect(page.locator(".bonus-card").first()).toContainText(
+            "Damage rate +20%",
+          );
+          await variants.selectOption("R2");
+          await expect(page.locator(".piece-card").first()).toContainText(
+            "86500",
+          );
+          await expect(page.locator(".bonus-card").first()).toContainText(
+            "Damage rate +30%",
+          );
+          await page.getByRole("tab", { name: "Structured Effects" }).click();
+          await expect(
+            page.getByRole("cell", { name: "Self", exact: true }).first(),
+          ).toBeVisible();
+          await expect(
+            page.getByRole("cell", { name: "+30%", exact: true }).first(),
+          ).toBeVisible();
+          await page.getByRole("tab", { name: "Overview" }).click();
+          const item = page.getByRole("button", {
+            name: "Kunai — Item details",
+          });
+          await item.hover();
+          await expect(page.locator(".item-popover")).toContainText("86500");
+          for (const count of [2, 4, 6]) {
+            await expect(page.locator(".item-popover")).toContainText(
+              `${count}-piece bonus`,
+            );
+          }
+          await expect(page.locator(".item-popover")).toContainText(
+            "Damage rate +30%",
+          );
+          await expect(page.locator(".item-popover")).toContainText("R2");
+          await page.screenshot({
+            path: join(suite, "Equipment-piece-popover.png"),
+          });
+          await page
+            .getByRole("button", { name: "Set Details", exact: true })
+            .click();
+          await expect(page.locator(".item-popover")).toHaveCount(1);
+          for (const count of [2, 4, 6]) {
+            await expect(page.locator(".item-popover")).toContainText(
+              `${count}-piece bonus`,
+            );
+          }
+          await expect(page.locator(".item-popover")).toContainText(
+            "Damage rate +30%",
+          );
+          await item.hover();
+          await expect(page.locator(".item-popover")).toHaveCount(1);
+          await expect(page.locator(".item-popover")).toHaveAttribute(
+            "aria-label",
+            "Set Details",
+          );
+
+          await page.screenshot({ path: join(suite, "Equipment-popover.png") });
+          await page.keyboard.press("Escape");
+          await expect(page.locator(".item-popover")).toHaveCount(0);
+          await variants.selectOption("BASE");
         }
         await page.screenshot({ path: join(suite, `${category}.png`) });
+      }
+      for (const [category, name] of [
+        ["Equipment", "Izanami"],
+        ["Equipment", "Iron Will"],
+        ["Accessories", "Radiance"],
+        ["Accessories", "Guren"],
+      ]) {
+        await page
+          .getByRole("navigation")
+          .getByRole("button", { name: new RegExp(category) })
+          .click();
+        await page.getByRole("searchbox").fill(name);
+        await page.getByRole("button", { name: new RegExp(name) }).click();
+        await expect(page.locator(".piece-card")).toHaveCount(8);
+        await expect(
+          page.locator(".piece-image.media-placeholder"),
+        ).toHaveCount(8);
+        if (name === "Izanami") {
+          const variant = page.getByRole("combobox", { name: "Variant" });
+          await expect(variant.locator("option")).toHaveCount(3);
+          const bonus = page.locator(".bonus-card").nth(2);
+          await expect(bonus.locator(":scope > .original-text")).toContainText(
+            "Attack +21%",
+          );
+          await bonus.locator("summary").click();
+          await expect(bonus.locator("details")).toContainText("Attack +22%");
+          await variant.selectOption("R1");
+          await expect(bonus.locator(":scope > .original-text")).toContainText(
+            "Attack +22%",
+          );
+          await variant.selectOption("R2");
+          await expect(page.locator(".bonus-card").first()).toContainText(
+            "Avoid Injury Rate +30%",
+          );
+          await page
+            .getByRole("button", { name: "Kunai — Item details" })
+            .click();
+          await expect(page.locator(".item-popover")).toHaveCount(1);
+          await expect(page.locator(".item-popover")).toContainText(
+            "Ignore Defense +30%",
+          );
+          await page.screenshot({ path: join(suite, "M5A-Izanami.png") });
+          await page.keyboard.press("Escape");
+        } else if (name === "Iron Will") {
+          await expect(
+            page.getByRole("combobox", { name: "Variant" }).locator("option"),
+          ).toHaveCount(2);
+          await expect(page.locator(".bonus-card").first()).toContainText(
+            "Crit Damage +15%",
+          );
+        } else if (name === "Radiance") {
+          await expect(
+            page
+              .locator(".bonus-card")
+              .first()
+              .locator(":scope > .original-text"),
+          ).toContainText("Final Damage +20%");
+        } else {
+          await expect(
+            page
+              .locator(".bonus-card")
+              .first()
+              .locator(":scope > .original-text"),
+          ).toContainText("CC Resistance +30%");
+        }
       }
       await page.getByRole("button", { name: /Static Evaluator/ }).click();
       await page.getByRole("button", { name: "Run evaluation" }).click();

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://local.invalid/unlimited-ninja/content.schema.json",
-  "title": "Unlimited Ninja Content v0.3",
+  "title": "Unlimited Ninja Content v0.4 (v0.3 compatible)",
   "type": "object",
   "required": [
     "schema_version",
@@ -11,7 +11,10 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "0.3"
+      "enum": [
+        "0.3",
+        "0.4"
+      ]
     },
     "kind": {
       "enum": [
@@ -81,10 +84,39 @@
           "minimum": 1
         },
         "ranking_key": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "CURRENT_HP",
+            "GAME_DAMAGE",
+            "AVOID_CONTROL",
+            "CONTROL_RATE",
+            "SPEED"
+          ]
         }
       },
-      "additionalProperties": true
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "selection": {
+                "enum": [
+                  "LOWEST",
+                  "HIGHEST"
+                ]
+              }
+            },
+            "required": [
+              "selection"
+            ]
+          },
+          "then": {
+            "required": [
+              "ranking_key"
+            ]
+          }
+        }
+      ]
     },
     "lifetime": {
       "type": "object",
@@ -158,9 +190,86 @@
         },
         "source_text": {
           "type": "string"
+        },
+        "chance_scope": {
+          "enum": [
+            "PER_ACTIVATION",
+            "PER_TARGET"
+          ]
+        },
+        "requires_source_alive": {
+          "type": "boolean"
+        },
+        "activation_scope": {
+          "enum": [
+            "PER_ATTACK_ACTION",
+            "PER_HIT"
+          ]
         }
       },
-      "additionalProperties": true
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "resolution_timing": {
+                "const": "AFTER_SKILL"
+              }
+            },
+            "required": [
+              "resolution_timing"
+            ]
+          },
+          "then": {
+            "properties": {
+              "trigger": {
+                "const": "ON_SKILL"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "resolution_timing": {
+                "const": "AFTER_ATTACK_ACTION"
+              }
+            },
+            "required": [
+              "resolution_timing"
+            ]
+          },
+          "then": {
+            "properties": {
+              "trigger": {
+                "const": "ON_ATTACKED"
+              },
+              "requires_source_alive": {
+                "const": true
+              },
+              "activation_scope": {
+                "const": "PER_ATTACK_ACTION"
+              }
+            },
+            "required": [
+              "requires_source_alive",
+              "activation_scope"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "chance_scope"
+            ]
+          },
+          "then": {
+            "required": [
+              "chance"
+            ]
+          }
+        }
+      ]
     },
     "stat_value": {
       "type": "object",
@@ -266,6 +375,45 @@
           "items": {
             "$ref": "#/$defs/effect"
           }
+        },
+        "source_text": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "display_text": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "editorial_notes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "field",
+              "source",
+              "validation",
+              "note"
+            ],
+            "properties": {
+              "field": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "source": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "validation": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "note": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "additionalProperties": false
+          }
         }
       },
       "additionalProperties": true
@@ -347,6 +495,172 @@
           "$ref": "#/$defs/original_text"
         }
       }
+    },
+    "set_bonus": {
+      "type": "object",
+      "required": [
+        "required_pieces",
+        "stage",
+        "effects"
+      ],
+      "properties": {
+        "required_pieces": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "stage": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "source_text": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          }
+        },
+        "display_text": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "editorial_notes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "field",
+              "source",
+              "validation",
+              "note"
+            ],
+            "properties": {
+              "field": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "source": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "validation": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "note": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "piece_stats_variant": {
+      "type": "object",
+      "required": [
+        "piece_id",
+        "stats"
+      ],
+      "properties": {
+        "piece_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "stats": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "stat_id",
+              "value"
+            ],
+            "properties": {
+              "stat_id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "equipment_variant": {
+      "type": "object",
+      "required": [
+        "stage",
+        "piece_stats",
+        "set_bonuses"
+      ],
+      "properties": {
+        "stage": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "piece_stats": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/piece_stats_variant"
+          }
+        },
+        "set_bonuses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/set_bonus"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "accessory_variant": {
+      "type": "object",
+      "required": [
+        "stage",
+        "piece_stats",
+        "pair_bonuses",
+        "full_set_bonus"
+      ],
+      "properties": {
+        "stage": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "piece_stats": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/piece_stats_variant"
+          }
+        },
+        "pair_bonuses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/accessory_pair_bonus"
+          }
+        },
+        "full_set_bonus": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/set_bonus"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
     }
   },
   "allOf": [
@@ -450,7 +764,21 @@
         "required": [
           "pieces",
           "set_bonuses"
-        ]
+        ],
+        "properties": {
+          "variants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/equipment_variant"
+            }
+          },
+          "set_bonuses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/set_bonus"
+            }
+          }
+        }
       }
     },
     {
@@ -485,7 +813,20 @@
             }
           },
           "full_set_bonus": {
-            "type": "object"
+            "anyOf": [
+              {
+                "$ref": "#/$defs/set_bonus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "variants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/accessory_variant"
+            }
           }
         }
       }

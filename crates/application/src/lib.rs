@@ -5,7 +5,9 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 pub mod catalogue;
 pub mod desktop;
+pub mod mechanics;
 pub mod presentation;
+mod variants;
 use std::{
     error::Error,
     fs,
@@ -78,16 +80,20 @@ fn validate(value: &Value, schema: &jsonschema::Validator, label: &str) -> AppRe
     Ok(())
 }
 pub fn parse_content(text: &str) -> AppResult<Content> {
-    let value: Value = serde_json::from_str(text)?;
+    let mut value: Value = serde_json::from_str(text)?;
+    mechanics::normalize_ids(&mut value);
+    mechanics::validate_actions(&value, None)?;
     validate(&value, &CONTENT_SCHEMA, "Content schema validation")?;
     validate_nested_effects(&value, "")?;
-    Ok(serde_json::from_value(value)?)
+    let content = serde_json::from_value(value)?;
+    variants::validate(&content)?;
+    Ok(content)
 }
 pub fn load_content(path: &Path) -> AppResult<Content> {
     parse_content(&fs::read_to_string(path)?).map_err(|e| format!("{}: {e}", path.display()).into())
 }
 pub fn load_stats(path: &Path) -> AppResult<StatCatalogue> {
-    Ok(serde_json::from_str(&fs::read_to_string(path)?)?)
+    mechanics::parse_stats(&fs::read_to_string(path)?)
 }
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize)]

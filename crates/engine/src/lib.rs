@@ -78,7 +78,11 @@ impl EvaluationResult {
     pub fn total(&self, actor: &ActorId, stat: &StatId, op: Operation) -> f64 {
         self.totals
             .iter()
-            .filter(|t| &t.actor_id == actor && &t.stat_id == stat && t.operation == op)
+            .filter(|t| {
+                &t.actor_id == actor
+                    && canonical_stat_id(&t.stat_id.0) == canonical_stat_id(&stat.0)
+                    && t.operation == op
+            })
             .map(|t| t.value)
             .sum()
     }
@@ -87,14 +91,15 @@ impl EvaluationResult {
             .iter()
             .filter(|e| {
                 &e.actor_id == actor
-                    && &e.stat_id == stat
+                    && canonical_stat_id(&e.stat_id.0) == canonical_stat_id(&stat.0)
                     && e.cap_policy == Some(CapPolicy::CanExceedCap)
                     && e.operation == Operation::AddPercentPoints
             })
             .map(|e| e.value)
             .sum()
     }
-    fn contribute(&mut self, entry: LedgerEntry) {
+    fn contribute(&mut self, mut entry: LedgerEntry) {
+        entry.stat_id = canonical_stat_id(&entry.stat_id.0).into();
         // Multipliers retain ledger order; they must never be summed as percentages.
         if entry.operation != Operation::MultiplyCurrent {
             if let Some(total) = self.totals.iter_mut().find(|t| {
@@ -397,6 +402,10 @@ fn stage_qualifies(
     if stages.iter().all(|s| s == bonus) {
         return Ok(stages.len() >= threshold);
     }
+    // Without a progression order, homogeneous snapshots match their exact stage only.
+    if order.is_empty() && stages.windows(2).all(|s| s[0] == s[1]) {
+        return Ok(false);
+    }
     let rank = order
         .iter()
         .position(|s| s == bonus)
@@ -558,9 +567,9 @@ pub fn evaluate_static(context: &EvaluationContext<'_>) -> Result<EvaluationResu
             if !equipment_slots.insert((input.owner, piece.slot)) {
                 return Err(invalid("Duplicate equipment slot"));
             }
-            if equipped.stage != d.progression_stage_of_source {
-                return Err(invalid("Piece stats unavailable for requested stage"));
-            }
+            let values = d
+                .piece_stats_at(&piece.id, &equipped.stage)
+                .ok_or_else(|| invalid("Piece stats unavailable for requested stage"))?;
             if piece.slot == EquipmentSlot::Weapon {
                 let compatible = match (owner.combat_type, piece.weapon_kind) {
                     (Some(CombatType::Genjutsu), Some(WeaponKind::Scroll)) => true,
@@ -580,9 +589,15 @@ pub fn evaluate_static(context: &EvaluationContext<'_>) -> Result<EvaluationResu
                 }
             }
             stages.push(equipped.stage.clone());
-            piece_stats(&d.id, owner, &piece.id, &piece.stats, &mut out);
+            piece_stats(&d.id, owner, &piece.id, values, &mut out);
         }
-        for bonus in choose_bonus(d.set_bonuses.iter(), &stages, input.stage_order)? {
+        for bonus in choose_bonus(
+            d.set_bonuses
+                .iter()
+                .chain(d.variants.iter().flat_map(|v| &v.set_bonuses)),
+            &stages,
+            input.stage_order,
+        )? {
             for effect in &bonus.effects {
                 apply_effect(&d.id, owner, context.actors, effect, &mut out);
             }
@@ -608,14 +623,18 @@ pub fn evaluate_static(context: &EvaluationContext<'_>) -> Result<EvaluationResu
             if !accessory_slots.insert((input.owner, piece.slot)) {
                 return Err(invalid("Duplicate accessory slot"));
             }
-            if equipped.stage != d.progression_stage_of_source {
-                return Err(invalid("Piece stats unavailable for requested stage"));
-            }
+            let values = d
+                .piece_stats_at(&piece.id, &equipped.stage)
+                .ok_or_else(|| invalid("Piece stats unavailable for requested stage"))?;
             slots.insert(piece.slot, equipped.stage.clone());
-            piece_stats(&d.id, owner, &piece.id, &piece.stats, &mut out);
+            piece_stats(&d.id, owner, &piece.id, values, &mut out);
         }
         let mut pairs: BTreeMap<[AccessorySlot; 2], &PairBonus> = BTreeMap::new();
-        for bonus in &d.pair_bonuses {
+        for bonus in d
+            .pair_bonuses
+            .iter()
+            .chain(d.variants.iter().flat_map(|v| &v.pair_bonuses))
+        {
             let mut key = bonus.required_slots;
             key.sort();
             if key[0] == key[1] {
@@ -648,7 +667,13 @@ pub fn evaluate_static(context: &EvaluationContext<'_>) -> Result<EvaluationResu
             }
         }
         let stages: Vec<_> = slots.into_values().collect();
-        for bonus in choose_bonus(d.full_set_bonus.iter(), &stages, input.stage_order)? {
+        for bonus in choose_bonus(
+            d.full_set_bonus
+                .iter()
+                .chain(d.variants.iter().filter_map(|v| v.full_set_bonus.as_ref())),
+            &stages,
+            input.stage_order,
+        )? {
             for effect in &bonus.effects {
                 apply_effect(&d.id, owner, context.actors, effect, &mut out);
             }
@@ -716,6 +741,9 @@ mod progression_tests {
         for threshold in [2, 4, 6] {
             for stage in &order {
                 bonuses.push(SetBonus {
+                    source_text: None,
+                    display_text: None,
+                    editorial_notes: vec![],
                     required_pieces: threshold,
                     stage: stage.clone(),
                     effects: vec![],

@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.3",
+  "schema_version": "0.4",
   "kind": "accessory_set_definition",
   "id": "accessory_set:senju",
   "name": "Senju",
@@ -130,7 +130,7 @@
             },
             {
               "type": "MODIFY_STAT",
-              "stat_id": "stat:cc_resistance",
+              "stat_id": "stat:control_resistance",
               "operation": "ADD_PERCENT_POINTS",
               "value": 30,
               "stacking_rule": "ADDITIVE"
@@ -142,7 +142,8 @@
       "required_slots": [
         "HEADBAND",
         "NECKLACE"
-      ]
+      ],
+      "source_text": "Block Rate +25% (can surpass limit)\nCC resistance+30%"
     },
     {
       "category": "CHAKRA",
@@ -183,7 +184,8 @@
       "required_slots": [
         "PENDANT",
         "AMULET"
-      ]
+      ],
+      "source_text": "Block Rate +25% (can surpass limit)\nAttack +20%"
     },
     {
       "category": "AGILITY",
@@ -212,7 +214,7 @@
             },
             {
               "type": "MODIFY_STAT",
-              "stat_id": "stat:cc_resistance",
+              "stat_id": "stat:control_resistance",
               "operation": "ADD_PERCENT_POINTS",
               "value": 30,
               "stacking_rule": "ADDITIVE"
@@ -224,7 +226,8 @@
       "required_slots": [
         "BANGLE",
         "BRACELET"
-      ]
+      ],
+      "source_text": "Crit Rate +25% (can surpass limit)\nCC resistance +30%"
     },
     {
       "category": "POWER",
@@ -265,7 +268,8 @@
       "required_slots": [
         "GLOVES",
         "RING"
-      ]
+      ],
+      "source_text": "Crit Rate +25% (can surpass limit)\nHP +30%"
     }
   ],
   "full_set_bonus": {
@@ -302,9 +306,11 @@
         ],
         "calculation_support": "FULL"
       }
-    ]
+    ],
+    "source_text": "Damage Rate +40%\nAvoid-Injury Rate +40%"
   },
   "notes": [
-    "Screenshot stage not confirmed; UNSPECIFIED is intentional."
+    "Screenshot stage not confirmed; UNSPECIFIED is intentional.",
+    "Bonus source_text transcribed from user-supplied Senju screenshot on 2026-09-28; line wrapping normalized."
   ]
 }

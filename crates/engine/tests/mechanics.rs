@@ -24,6 +24,110 @@ fn effect() -> Effect {
 fn stats() -> StatCatalogue {
     serde_json::from_str(include_str!("../../../data/reference/stats.json")).unwrap()
 }
+
+#[test]
+fn self_and_allies_except_self_select_the_correct_actors() {
+    let actors = [
+        actor("owner", "A", Nature::None),
+        actor("ally", "A", Nature::None),
+        actor("enemy", "B", Nature::None),
+    ];
+    for (side, expected) in [
+        (Side::Self_, "owner"),
+        (Side::Ally, "ally"),
+        (Side::Enemy, "enemy"),
+    ] {
+        let mut e = effect();
+        e.target.side = side;
+        e.target.include_self = false;
+        let result = evaluate(vec![e], &actors);
+        assert_eq!(result.ledger.len(), 1);
+        assert_eq!(result.ledger[0].actor_id.0, expected);
+    }
+}
+
+#[test]
+fn equipment_stage_stats_and_bonuses_are_resolved_without_inventing_r1() {
+    let Content::EquipmentSetDefinition(d) = serde_json::from_str(include_str!(
+        "../../../data/examples/equipment/yin_yang.json"
+    ))
+    .unwrap() else {
+        panic!()
+    };
+    let owner = actor("owner", "A", Nature::None);
+    let order = [Stage("BASE".into()), Stage("R1".into()), Stage("R2".into())];
+    for (stage, attack, damage, final_damage) in
+        [("BASE", 78500.0, 35.0, 10.0), ("R2", 86500.0, 50.0, 20.0)]
+    {
+        let pieces = d.pieces[2..]
+            .iter()
+            .map(|p| EquippedPiece {
+                piece_id: p.id.clone(),
+                stage: Stage(stage.into()),
+            })
+            .collect::<Vec<_>>();
+        let out = evaluate_static(&EvaluationContext {
+            actors: std::slice::from_ref(&owner),
+            ninjas: &[],
+            accessories: &[],
+            stats: &stats(),
+            equipment: &[EquipmentLoadout {
+                definition: &d,
+                owner: &owner.actor_id,
+                pieces: &pieces,
+                stage_order: &order,
+            }],
+        })
+        .unwrap();
+        assert_eq!(
+            out.total(
+                &owner.actor_id,
+                &"stat:strategy_attack".into(),
+                Operation::AddFlat
+            ),
+            attack
+        );
+        assert_eq!(
+            out.total(
+                &owner.actor_id,
+                &"stat:damage_rate".into(),
+                Operation::AddPercentPoints
+            ),
+            damage
+        );
+        assert_eq!(
+            out.total(
+                &owner.actor_id,
+                &"stat:final_damage".into(),
+                Operation::AddPercentPoints
+            ),
+            final_damage
+        );
+    }
+    assert!(
+        d.piece_stats_at(&d.pieces[0].id, &Stage("R1".into()))
+            .is_none()
+    );
+    let pieces = [EquippedPiece {
+        piece_id: d.pieces[2].id.clone(),
+        stage: Stage("R1".into()),
+    }];
+    assert!(
+        evaluate_static(&EvaluationContext {
+            actors: std::slice::from_ref(&owner),
+            ninjas: &[],
+            accessories: &[],
+            stats: &stats(),
+            equipment: &[EquipmentLoadout {
+                definition: &d,
+                owner: &owner.actor_id,
+                pieces: &pieces,
+                stage_order: &order
+            }],
+        })
+        .is_err()
+    );
+}
 fn ninja(effects: Vec<Effect>) -> NinjaDefinition {
     NinjaDefinition {
         schema_version: "0.3".into(),

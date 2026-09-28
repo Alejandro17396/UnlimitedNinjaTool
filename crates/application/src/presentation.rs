@@ -29,9 +29,21 @@ pub struct BonusDto {
     pub heading: String,
     pub stage: String,
     pub rows: Vec<EffectRowDto>,
+    pub source_text: Option<String>,
+    pub display_text: Option<String>,
+    pub editorial_notes: Vec<EditorialNote>,
+    pub piece_ids: Vec<String>,
+}
+#[derive(Debug, Clone, Serialize)]
+pub struct VariantDto {
+    pub stage: String,
+    pub pieces: Vec<PieceDto>,
+    pub bonuses: Vec<BonusDto>,
+    pub effects: Vec<EffectRowDto>,
 }
 #[derive(Debug, Clone, Serialize)]
 pub struct PlayerDto {
+    pub variants: Vec<VariantDto>,
     pub facts: Vec<FactDto>,
     pub prose: Vec<ProseDto>,
     pub pieces: Vec<PieceDto>,
@@ -97,22 +109,38 @@ fn fact(label: impl Into<String>, value: impl ToString) -> FactDto {
     }
 }
 fn target(t: &TargetSelector) -> String {
-    let side = match t.side {
-        Side::Self_ => "Self",
-        Side::Ally => {
-            if t.include_self {
-                "Allies including self"
-            } else {
-                "Allies excluding self"
-            }
-        }
-        Side::Enemy => "Enemies",
+    let noun = match t.side {
+        Side::Self_ => "self",
+        Side::Ally => "allies",
+        Side::Enemy => "enemies",
     };
-    let mut parts = vec![format!(
-        "{}{} · {side}",
-        enum_label(&t.selection),
-        t.quantity.map(|q| format!(" {q}")).unwrap_or_default()
-    )];
+    let mut description = if t.side == Side::Self_ && t.selection == Selection::All {
+        "Self".to_owned()
+    } else {
+        match t.selection {
+            Selection::All => t
+                .quantity
+                .map(|q| format!("Up to {q} {noun} (selection not specified)"))
+                .unwrap_or_else(|| format!("All {noun}")),
+            Selection::Random => format!(
+                "{}random {noun}",
+                t.quantity.map(|q| format!("{q} ")).unwrap_or_default()
+            ),
+            Selection::Highest | Selection::Lowest => format!(
+                "{}{} ranked {noun}",
+                t.quantity.map(|q| format!("{q} ")).unwrap_or_default(),
+                enum_label(&t.selection).to_lowercase()
+            ),
+        }
+    };
+    if t.side == Side::Ally {
+        description.push_str(if t.include_self {
+            " including self"
+        } else {
+            " except self"
+        });
+    }
+    let mut parts = vec![description];
     for (name, values) in [
         ("Roles", t.roles.iter().map(enum_label).collect::<Vec<_>>()),
         ("Natures", t.natures.iter().map(enum_label).collect()),
@@ -325,6 +353,7 @@ fn awakenings(
 }
 pub fn player(content: &Content, stats: &StatCatalogue) -> AppResult<PlayerDto> {
     let mut result = PlayerDto {
+        variants: vec![],
         facts: vec![],
         prose: vec![],
         pieces: vec![],
@@ -425,6 +454,10 @@ pub fn player(content: &Content, stats: &StatCatalogue) -> AppResult<PlayerDto> 
                     } else {
                         b.stage.0.clone()
                     },
+                    source_text: b.source_text.clone(),
+                    display_text: b.display_text.clone(),
+                    editorial_notes: b.editorial_notes.clone(),
+                    piece_ids: d.pieces.iter().map(|p| p.id.0.clone()).collect(),
                     rows: r,
                 });
             }
@@ -462,6 +495,15 @@ pub fn player(content: &Content, stats: &StatCatalogue) -> AppResult<PlayerDto> 
                     } else {
                         b.stage.0.clone()
                     },
+                    source_text: b.source_text.clone(),
+                    display_text: b.display_text.clone(),
+                    editorial_notes: b.editorial_notes.clone(),
+                    piece_ids: d
+                        .pieces
+                        .iter()
+                        .filter(|p| b.required_slots.contains(&p.slot))
+                        .map(|p| p.id.0.clone())
+                        .collect(),
                     rows: r,
                 });
             }
@@ -480,10 +522,85 @@ pub fn player(content: &Content, stats: &StatCatalogue) -> AppResult<PlayerDto> 
                     } else {
                         b.stage.0.clone()
                     },
+                    source_text: b.source_text.clone(),
+                    display_text: b.display_text.clone(),
+                    editorial_notes: b.editorial_notes.clone(),
+                    piece_ids: d.pieces.iter().map(|p| p.id.0.clone()).collect(),
                     rows: r,
                 });
             }
         }
+    }
+    let mut snapshots = Vec::new();
+    match content {
+        Content::EquipmentSetDefinition(d) if !d.variants.is_empty() => {
+            let mut primary = d.clone();
+            primary.variants.clear();
+            snapshots.push((
+                d.progression_stage_of_source.0.clone(),
+                Content::EquipmentSetDefinition(primary),
+            ));
+            for v in &d.variants {
+                let mut snapshot = d.clone();
+                snapshot.variants.clear();
+                snapshot.progression_stage_of_source = v.stage.clone();
+                snapshot.set_bonuses = v.set_bonuses.clone();
+                for p in &mut snapshot.pieces {
+                    p.stats = v
+                        .piece_stats
+                        .iter()
+                        .find(|s| s.piece_id == p.id)
+                        .ok_or("Variant missing piece stats")?
+                        .stats
+                        .clone();
+                }
+                snapshots.push((v.stage.0.clone(), Content::EquipmentSetDefinition(snapshot)));
+            }
+        }
+        Content::AccessorySetDefinition(d) if !d.variants.is_empty() => {
+            let mut primary = d.clone();
+            primary.variants.clear();
+            snapshots.push((
+                d.progression_stage_of_source.0.clone(),
+                Content::AccessorySetDefinition(primary),
+            ));
+            for v in &d.variants {
+                let mut snapshot = d.clone();
+                snapshot.variants.clear();
+                snapshot.progression_stage_of_source = v.stage.clone();
+                snapshot.pair_bonuses = v.pair_bonuses.clone();
+                snapshot.full_set_bonus = v.full_set_bonus.clone();
+                for p in &mut snapshot.pieces {
+                    p.stats = v
+                        .piece_stats
+                        .iter()
+                        .find(|s| s.piece_id == p.id)
+                        .ok_or("Variant missing piece stats")?
+                        .stats
+                        .clone();
+                }
+                snapshots.push((v.stage.0.clone(), Content::AccessorySetDefinition(snapshot)));
+            }
+        }
+        _ => {}
+    }
+    snapshots.sort_by_key(|(stage, _)| match stage.as_str() {
+        "BASE" => (0, 0, String::new()),
+        s if s.starts_with('R') => (1, s[1..].parse::<u32>().unwrap_or(u32::MAX), s.to_owned()),
+        s => (2, 0, s.to_owned()),
+    });
+    for (stage, snapshot) in snapshots {
+        let dto = player(&snapshot, stats)?;
+        result.variants.push(VariantDto {
+            stage: if stage == "UNSPECIFIED" {
+                "Not recorded".into()
+            } else {
+                stage
+            },
+            pieces: dto.pieces,
+            bonuses: dto.bonuses,
+            effects: dto.effects,
+        });
     }
     Ok(result)
 }

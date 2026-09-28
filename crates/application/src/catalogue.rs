@@ -102,7 +102,7 @@ impl ValidatedCatalogue {
             .iter()
             .map(|text| parse_content(text))
             .collect::<AppResult<Vec<_>>>()?;
-        let stats: StatCatalogue = serde_json::from_str(&stats_json)?;
+        let stats = crate::mechanics::parse_stats(&stats_json)?;
         let mut ids = BTreeSet::new();
         for stat in &stats.stats {
             if stat.id.0.trim().is_empty() || !ids.insert(stat.id.0.clone()) {
@@ -147,6 +147,10 @@ impl ValidatedCatalogue {
                 }
             }
             validate_stat_refs(&serde_json::to_value(content)?, &ids)?;
+            crate::mechanics::validate_actions(
+                &serde_json::to_value(content)?,
+                Some(&stats.statuses),
+            )?;
         }
         let mut entity_map = BTreeMap::new();
         for entity in &entities {

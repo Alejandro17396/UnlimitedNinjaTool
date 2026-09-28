@@ -94,7 +94,14 @@ describe("player catalogue", () => {
           media_type: "image/gif",
         },
       ],
-      player: { facts: [], prose: [], pieces: [], bonuses: [], effects: [] },
+      player: {
+        variants: [],
+        facts: [],
+        prose: [],
+        pieces: [],
+        bonuses: [],
+        effects: [],
+      },
     };
     render(<PlayerDetail detail={d} />);
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
@@ -122,6 +129,7 @@ describe("player catalogue", () => {
           sections: [],
           assets: [],
           player: {
+            variants: [],
             facts: [],
             prose: [
               {

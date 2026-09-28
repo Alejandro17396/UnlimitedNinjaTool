@@ -23,7 +23,7 @@ POWER y HP no son sinónimos.
 No es lo mismo que `Decreases all enemies' Attack by X%`, que es una reducción aplicada al enemigo por una fuente pasiva.
 
 ## Bonus Damage After Attack
-Puede ser alias de `FINAL_DAMAGE`. La equivalencia se registra explícitamente; nunca se deduce por similitud textual.
+Es un alias confirmado de `FINAL_DAMAGE`. La equivalencia se registra explícitamente; nunca se deduce por similitud textual.
 
 ## Nature
 `NONE`, `FIRE`, `WATER`, `EARTH`, `WIND`, `THUNDER`.
@@ -43,3 +43,19 @@ Una pasiva de formación no se limpia: existe mientras la fuente permanezca acti
 
 ## Character groups
 “Naruto allies”, “Jinchuriki”, etc. son conjuntos explícitos de IDs.
+
+## Confirmed terminology (Milestone 5A)
+
+- Bonus damage after attack = Final Damage (definitive).
+- Weaken Enemy DEF = Ignore Defense, an offensive wearer stat; it does not reduce Defense. Armor Break reduces Physical/Strategy Defense separately.
+- Immune Weak DEF / Immune Weaken DEF = Resistance to Ignore Defense.
+- Crit DMG = Crit Damage; Iron Will Crit = Crit Rate.
+- Confirmed defensive Decrease enemy CC Rate / Decrease success rate of enemy control skills = wearer Control Resistance. Legacy cc_resistance maps to control_resistance. Do not apply fuzzy normalization to future ambiguous prose.
+- Wind Release(X) = wearer Weaken Enemy Attack +X while the status lasts, not Damage Taken reduction. Wind Escape is an alias; bare Shield remains contextual.
+- Amenotejikara / Shielding State / Position Interchange share identity. Protection is direct enemy skill damage, excluding S.Crit, S.Block, Pierce, DoTs and Poisonous Wind. The generic source description does not broaden it.
+- Shatter Storm / Breaking Wind share identity; default Attack and both Defenses +15%.
+- Incinerate / Burn share one uncleansable DoT identity.
+- Upwind / Headwind default Healing Rate and CC Resistance -30%; earlier 40% information was corrected by the user. Explicit applications override defaults.
+- Immune Control State / CC-free State is cleansable immunity to all CC, not +100% resistance.
+
+Profiles are in data/reference/stats.json. Their presence does not imply scenario execution. Unknown legacy Forbid Fury mechanics/removal remain absent.

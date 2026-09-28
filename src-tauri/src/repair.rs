@@ -1,4 +1,4 @@
-//! One-time repair of the exact shipped 0.1.0 pack, never a general datapack updater.
+//! Backed-up upgrades of exact archived reference packs; custom content is preserved.
 use application::{AppResult, catalogue::*, desktop::reference_catalogue, parse_content};
 use persistence::SqliteCatalogue;
 use std::path::Path;
@@ -16,18 +16,47 @@ pub fn repair_known_legacy(repo: &mut SqliteCatalogue, directory: &Path) -> AppR
     let Some(snapshot) = repo.snapshot()? else {
         return Ok(());
     };
-    if snapshot.info.id != "unlimited-ninja-reference"
-        || snapshot.info.version != "0.1.0"
-        || !snapshot.assets.assets.is_empty()
-        || !snapshot.assets.entity_assets.is_empty()
-    {
+    if snapshot.info.id != "unlimited-ninja-reference" {
         return Ok(());
     }
     let replacement = reference_catalogue()?;
-    if serde_json::to_value(&snapshot.contents)? != serde_json::to_value(legacy_documents()?)?
-        || serde_json::to_value(&snapshot.stats)?
-            != serde_json::to_value(&replacement.snapshot().stats)?
-    {
+    let matches = match snapshot.info.version.as_str() {
+        "0.1.0" => {
+            snapshot.assets.assets.is_empty()
+                && snapshot.assets.entity_assets.is_empty()
+                && serde_json::to_value(&snapshot.contents)?
+                    == serde_json::to_value(legacy_documents()?)?
+                && serde_json::to_value(&snapshot.stats)?
+                    == serde_json::to_value(application::mechanics::parse_stats(
+                        &serde_json::from_str::<serde_json::Value>(include_str!(
+                            "../fixtures/reference-0.2.0.json"
+                        ))?["stats"]
+                            .to_string(),
+                    )?)?
+        }
+        "0.2.0" | "0.3.0" => {
+            let frozen: serde_json::Value =
+                serde_json::from_str(if snapshot.info.version == "0.3.0" {
+                    include_str!("../fixtures/reference-0.3.0.json")
+                } else {
+                    include_str!("../fixtures/reference-0.2.0.json")
+                })?;
+            let documents = frozen["documents"]
+                .as_array()
+                .ok_or("Invalid archived pack")?
+                .iter()
+                .map(|d| parse_content(&d.to_string()))
+                .collect::<AppResult<Vec<_>>>()?;
+            serde_json::to_value(&snapshot.contents)? == serde_json::to_value(documents)?
+                && serde_json::to_value(&snapshot.assets)? == frozen["assets"]
+                && serde_json::to_value(&snapshot.stats)?
+                    == serde_json::to_value(application::mechanics::parse_stats(
+                        &frozen["stats"].to_string(),
+                    )?)?
+        }
+        _ => false,
+    };
+    if !matches {
         return Ok(());
     }
     // Reserve a unique backup path; retain it even if the subsequent import fails.
@@ -44,8 +73,160 @@ pub fn repair_known_legacy(repo: &mut SqliteCatalogue, directory: &Path) -> AppR
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn reference_03_upgrade_preserves_backup_and_custom_edits() -> AppResult<()> {
+        let frozen: serde_json::Value =
+            serde_json::from_str(include_str!("../fixtures/reference-0.3.0.json"))?;
+        for custom in [false, true] {
+            let dir = tempfile::tempdir()?;
+            let path = dir.path().join("catalogue.sqlite");
+            let mut docs = frozen["documents"].as_array().unwrap().clone();
+            if custom {
+                docs[3]["name"] = "Custom Yin-Yang".into();
+            }
+            let pack = ValidatedCatalogue::new(
+                PackInfo {
+                    id: "unlimited-ninja-reference".into(),
+                    version: "0.3.0".into(),
+                },
+                docs.iter().map(|v| v.to_string()).collect(),
+                frozen["stats"].to_string(),
+                parse_assets(&frozen["assets"].to_string())?,
+            )?;
+            let mut repo = SqliteCatalogue::open(&path)?;
+            import_catalogue(&mut repo, &pack)?;
+            repair_known_legacy(&mut repo, dir.path())?;
+            drop(repo);
+            let repo = SqliteCatalogue::open(&path)?;
+            let snapshot = repo.snapshot()?.unwrap();
+            assert_eq!(snapshot.contents.len(), if custom { 5 } else { 9 });
+            assert_eq!(
+                snapshot.info.version,
+                if custom { "0.3.0" } else { "0.4.0" }
+            );
+            let backups = std::fs::read_dir(dir.path())?
+                .filter_map(Result::ok)
+                .filter(|f| {
+                    f.file_name()
+                        .to_string_lossy()
+                        .starts_with("catalogue-before-")
+                })
+                .collect::<Vec<_>>();
+            assert_eq!(backups.len(), if custom { 0 } else { 1 });
+            if !custom {
+                let backup = SqliteCatalogue::open(&backups[0].path())?;
+                assert_eq!(backup.snapshot()?.unwrap().contents.len(), 5);
+                assert_eq!(backup.snapshot()?.unwrap().info.version, "0.3.0");
+                assert!(snapshot.stats.status("Wind Escape").is_some());
+                let detail = application::desktop::catalogue_detail(
+                    &repo,
+                    ContentKind::EquipmentSetDefinition,
+                    "equipment_set:izanami",
+                )?
+                .unwrap();
+                assert!(
+                    detail.player.variants[0].bonuses[2]
+                        .display_text
+                        .as_ref()
+                        .unwrap()
+                        .contains("Attack +21%")
+                );
+            }
+        }
+        Ok(())
+    }
+    fn previous_pack() -> AppResult<ValidatedCatalogue> {
+        let frozen: serde_json::Value =
+            serde_json::from_str(include_str!("../fixtures/reference-0.2.0.json"))?;
+        ValidatedCatalogue::new(
+            PackInfo {
+                id: "unlimited-ninja-reference".into(),
+                version: "0.2.0".into(),
+            },
+            frozen["documents"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|v| v.to_string())
+                .collect(),
+            frozen["stats"].to_string(),
+            parse_assets(&frozen["assets"].to_string())?,
+        )
+    }
+    #[test]
+    fn reference_02_upgrade_backs_up_preserves_ledger_and_reopens_variants() -> AppResult<()> {
+        let dir = tempfile::tempdir()?;
+        let path = dir.path().join("catalogue.sqlite");
+        let mut repo = SqliteCatalogue::open(&path)?;
+        import_catalogue(&mut repo, &previous_pack()?)?;
+        let before =
+            serde_json::to_value(application::desktop::evaluate_demonstration(&repo)?.ledger)?;
+        drop(repo);
+        for _ in 0..2 {
+            let repo = crate::open_catalogue(&path).unwrap();
+            assert_eq!(repo.snapshot()?.unwrap().info.version, "0.4.0");
+            let d = application::desktop::catalogue_detail(
+                &repo,
+                ContentKind::EquipmentSetDefinition,
+                "equipment_set:yin_yang",
+            )?
+            .unwrap();
+            assert_eq!(d.player.variants.len(), 2);
+            assert_eq!(d.player.variants[0].pieces[0].stats[0].value, "78500");
+            assert!(d.player.variants[0].bonuses[0].source_text.is_some());
+            assert_eq!(
+                before,
+                serde_json::to_value(application::desktop::evaluate_demonstration(&repo)?.ledger)?
+            );
+        }
+        let backups = std::fs::read_dir(dir.path())?
+            .filter_map(Result::ok)
+            .filter(|e| {
+                e.file_name()
+                    .to_string_lossy()
+                    .starts_with("catalogue-before-")
+            })
+            .collect::<Vec<_>>();
+        assert_eq!(backups.len(), 1);
+        assert_eq!(
+            SqliteCatalogue::open(&backups[0].path())?
+                .snapshot()?
+                .unwrap()
+                .info
+                .version,
+            "0.2.0"
+        );
+        Ok(())
+    }
+    #[test]
+    fn changed_02_originals_assets_and_backup_failure_prevent_replacement() -> AppResult<()> {
+        let dir = tempfile::tempdir()?;
+        let old = previous_pack()?;
+        for changed_asset in [false, true] {
+            let mut docs = old.documents().to_vec();
+            let mut assets = old.snapshot().assets.clone();
+            if changed_asset {
+                assets.assets[0].media_type = "image/webp".into();
+            } else {
+                let mut d: serde_json::Value = serde_json::from_str(&docs[4])?;
+                d["pair_bonuses"][0]["source_text"] = "Custom original".into();
+                docs[4] = d.to_string();
+            }
+            let custom =
+                ValidatedCatalogue::new(old.info().clone(), docs, old.stats_json().into(), assets)?;
+            let mut repo = SqliteCatalogue::in_memory()?;
+            import_catalogue(&mut repo, &custom)?;
+            repair_known_legacy(&mut repo, dir.path())?;
+            assert_eq!(repo.snapshot()?.unwrap().info.version, "0.2.0");
+        }
+        let mut repo = SqliteCatalogue::in_memory()?;
+        import_catalogue(&mut repo, &old)?;
+        assert!(repair_known_legacy(&mut repo, &dir.path().join("missing")).is_err());
+        assert_eq!(repo.snapshot()?.unwrap().info.version, "0.2.0");
+        assert_eq!(std::fs::read_dir(dir.path())?.count(), 0);
+        Ok(())
+    }
     fn old_pack() -> AppResult<ValidatedCatalogue> {
-        let current = reference_catalogue()?;
         ValidatedCatalogue::new(
             PackInfo {
                 id: "unlimited-ninja-reference".into(),
@@ -57,7 +238,10 @@ mod tests {
             .iter()
             .map(|v| v.to_string())
             .collect(),
-            current.stats_json().into(),
+            serde_json::from_str::<serde_json::Value>(include_str!(
+                "../fixtures/reference-0.2.0.json"
+            ))?["stats"]
+                .to_string(),
             Default::default(),
         )
     }

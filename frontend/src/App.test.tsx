@@ -21,6 +21,7 @@ const detail: Detail = {
   ],
   assets: [],
   player: {
+    variants: [],
     facts: [],
     prose: [
       { heading: "Talent", name: "Dragon Force", original: null, note: null },

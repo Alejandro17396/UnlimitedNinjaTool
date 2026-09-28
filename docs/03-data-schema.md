@@ -1,6 +1,6 @@
 # 03 — Data Schema v0.2
 
-Catalogue assets are described separately by `schemas/assets.schema.json` (version 0.1), with generic media metadata and explicit entity/role/asset references. See ADR-014 and `10-assets-and-persistence.md`. Content v0.3 and its five fixtures remain unchanged.
+Catalogue assets are described separately by `schemas/assets.schema.json` (version 0.1), with generic media metadata and explicit entity/role/asset references. See ADR-014 and `10-assets-and-persistence.md`. The current reader accepts content 0.3 and 0.4; see the catalogue-refinement section below.
 
 El JSON Schema ejecutable está en `../schemas/content.schema.json`.
 
@@ -74,3 +74,13 @@ ADR-017 adds optional `original_text: {text, language, provenance}` independentl
 Ninja definitions optionally contain `base_attributes` with Force/Chakra/Agility/Power value and growth pairs (nonnegative numbers), `rating`, and `catalog_source`. These are recorded catalogue data, not calculated HUD values. Catalog Source is unrelated to a mechanical ledger Source. Natsu's user-supplied Power remains Power; the screenshot's HP label does not establish a conversion formula.
 
 These additive fields preserve content schema version 0.3 and existing documents. Catalogue pack 0.2.0 includes the enriched five documents and the explicit asset manifest. SQLite stores documents and references through its existing migration, with no media bytes or inferred filename relationships.
+
+## Catalogue refinement: content 0.4
+
+Equipment/accessory bonus variants have optional `source_text` independent from `effects`. Set definitions accept additional explicit `variants` with `stage`, complete `piece_stats: [{piece_id, stats}]`, and stage-specific bonuses. Existing top-level pieces/bonuses remain the source snapshot; stable piece identity and media references are shared. Missing stage data never falls back to another stage. Both Equipment and Accessories use this contract; R1 requires actual recorded data before it appears. See [ADR-019](adr/ADR-019-set-catalogue-variants-and-original-bonuses.md). Pack 0.3.0 uses this extension; no SQLite migration is needed.
+
+## Milestone 5A additive contracts
+
+SetBonus and PairBonus add optional nonblank display_text and typed editorial_notes (field/source/validation/note). source_text remains literal even when incorrect. Stats document adds optional statuses with identity, aliases, removal policy, default magnitude and typed composition. Pack version is 0.4.0; content reader retains 0.3/0.4 compatibility.
+
+APPLY_STATUS validates identity, positive duration and optional nonnegative magnitude. DEAL_DAMAGE validates basis, nonnegative percentage coefficient and NORMAL/PIERCE category. CURRENT_HP means absolute current HP. Effects can record chance_scope PER_ACTIVATION/PER_TARGET. AFTER_ATTACK_ACTION requires ON_ATTACKED, PER_ATTACK_ACTION and requires_source_alive=true. AFTER_SKILL requires ON_SKILL. See ADR-020.

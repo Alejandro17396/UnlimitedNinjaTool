@@ -1,4 +1,9 @@
 export const en = {
+  variant: "Variant",
+  setDetails: "Set Details",
+  itemDetails: "Item details",
+  sourceMissing: "Original bonus text not available.",
+  stageNotRecorded: "Stage not recorded",
   databasePath: "Database path",
   assetRoot: "Asset root",
   Ninjas: "Ninjas",

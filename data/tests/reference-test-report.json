@@ -1074,7 +1074,7 @@
           },
           {
             "actor_id": "owner",
-            "stat_id": "stat:cc_resistance",
+            "stat_id": "stat:control_resistance",
             "operation": "ADD_PERCENT_POINTS",
             "value": 60.0
           },
@@ -1211,7 +1211,7 @@
           },
           {
             "actor_id": "owner",
-            "stat_id": "stat:cc_resistance",
+            "stat_id": "stat:control_resistance",
             "operation": "ADD_PERCENT_POINTS",
             "value": 30,
             "source_effect_id": "effect:senju:force_pair",
@@ -1247,7 +1247,7 @@
           },
           {
             "actor_id": "owner",
-            "stat_id": "stat:cc_resistance",
+            "stat_id": "stat:control_resistance",
             "operation": "ADD_PERCENT_POINTS",
             "value": 30,
             "source_effect_id": "effect:senju:agility_pair",

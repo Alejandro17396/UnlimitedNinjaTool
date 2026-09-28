@@ -12,6 +12,8 @@ import {
 import { t } from "./i18n";
 import { RuntimeDetails } from "./RuntimeDetails";
 import { Media } from "./Media";
+import { PopoverProvider } from "./PopoverProvider";
+import { SetDetailsPopover } from "./ItemDetailsPopover";
 import { PlayerDetail, EffectTable } from "./PlayerDetail";
 
 const categories: Category[] = ["Ninjas", "Equipment", "Accessories"];
@@ -68,6 +70,7 @@ function EntityDetail({ category, id }: { category: Category; id: string }) {
   const [detail, setDetail] = useState<Detail>();
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
+  const [stage, setStage] = useState("");
   const [view, setView] = useState<"overview" | "structured" | "technical">(
     "overview",
   );
@@ -90,8 +93,14 @@ function EntityDetail({ category, id }: { category: Category; id: string }) {
   if (error)
     return <ErrorBox message={error} retry={() => setAttempt((a) => a + 1)} />;
   if (!detail) return <p role="status">{t("loadingDetail")}</p>;
+  const variant =
+    detail.player.variants.find((v) => v.stage === stage) ??
+    detail.player.variants[0];
+  const selectedDetail = variant
+    ? { ...detail, player: { ...detail.player, ...variant } }
+    : detail;
   return (
-    <>
+    <PopoverProvider scope={`${detail.id}/${variant?.stage ?? ""}/${view}`}>
       <header className="entity-header">
         <Media
           id={
@@ -110,6 +119,31 @@ function EntityDetail({ category, id }: { category: Category; id: string }) {
           <p className="muted">{t("readOnly")}</p>
         </div>
       </header>
+      <div className="set-context">
+        {detail.player.variants.length > 0 && (
+          <label className="variant-picker">
+            {t("variant")}
+            <select
+              aria-label={t("variant")}
+              value={variant?.stage}
+              onChange={(e) => setStage(e.target.value)}
+            >
+              {detail.player.variants.map((v) => (
+                <option key={v.stage} value={v.stage}>
+                  {v.stage}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        {category === "Equipment" && (
+          <SetDetailsPopover
+            name={detail.name}
+            bonuses={selectedDetail.player.bonuses}
+            stage={variant?.stage}
+          />
+        )}
+      </div>
       <div className="detail-tabs" role="tablist" aria-label={t("definition")}>
         {(["overview", "structured", "technical"] as const).map((v) => (
           <button
@@ -122,11 +156,21 @@ function EntityDetail({ category, id }: { category: Category; id: string }) {
           </button>
         ))}
       </div>
-      {view === "overview" && <PlayerDetail detail={detail} />}
+      {view === "overview" && (
+        <PlayerDetail
+          key={variant?.stage ?? detail.id}
+          detail={selectedDetail}
+          equipment={category === "Equipment"}
+          stage={variant?.stage}
+        />
+      )}
       {view === "structured" && (
         <>
           <p className="notice">{t("individual")}</p>
-          <EffectTable rows={detail.player.effects} />
+          <EffectTable
+            key={variant?.stage ?? detail.id}
+            rows={selectedDetail.player.effects}
+          />
         </>
       )}
       {view === "technical" && (
@@ -141,7 +185,7 @@ function EntityDetail({ category, id }: { category: Category; id: string }) {
           </details>
         </details>
       )}
-    </>
+    </PopoverProvider>
   );
 }
 function Catalogue({ category }: { category: Category }) {

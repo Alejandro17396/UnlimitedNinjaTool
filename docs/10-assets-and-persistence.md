@@ -77,3 +77,11 @@ No game-domain rule or important existing domain decision changed. Next possible
 Reviewed all Milestone 2A/2 changes, including new source, tests, schemas, dependency lockfile and documentation. Revalidated all 38 Rust tests, the five Python reference cases, `cargo fmt --check` and Clippy with `-D warnings`. No Milestone 3 work is included.
 
 `.gitignore` excludes build directories, temporary files, development/test SQLite databases (`.sqlite`, `.sqlite3`, `.db`) and their journal/WAL/SHM sidecars, including outside `target/`. Generated databases and build output are not part of the closure commit. SQL migration sources use LF via `.gitattributes` so their embedded text remains stable across Git checkouts on Windows.
+
+## Catalogue refinement follow-up
+
+Content 0.4 variants and original bonus text round-trip through the existing original-JSON storage and migration 001. Stable piece IDs keep assets shared across stages. Pack 0.3.0 is embedded for fresh installations. ADR-019 extends startup backup/upgrade to exact frozen 0.2.0 reference packs; custom content remains untouched.
+
+## Milestone 5A
+
+Pack 0.4.0 contains nine definitions and the same eleven asset registrations. New sets use placeholders. Status definitions persist in stats_document; display/editorial fields persist in content JSON. No SQL table migration. Matching archived reference packs 0.1/0.2/0.3 upgrade with backup; custom packs remain untouched. Legacy CC Resistance references normalize compatibly on read; source text is never rewritten. See ADR-020.
