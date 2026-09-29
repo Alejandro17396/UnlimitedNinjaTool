@@ -71,13 +71,22 @@ export interface Piece {
   group: string;
   stats: Fact[];
 }
+export interface EditorialNote {
+  field: string;
+  source: string;
+  validation: string;
+  note: string;
+}
 export interface SetVariant {
   stage: string;
   pieces: Piece[];
   bonuses: Bonus[];
   effects: EffectRow[];
+  /** Stage-level provenance/corrections, e.g. a source image with stale piece stats. */
+  editorial_notes?: EditorialNote[];
 }
 export interface Player {
+  editorial_notes?: EditorialNote[];
   variants: SetVariant[];
   facts: Fact[];
   prose: Prose[];

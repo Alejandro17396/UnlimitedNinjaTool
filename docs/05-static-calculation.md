@@ -324,3 +324,7 @@ Esa salida es suficiente para construir el catálogo, los builders manuales y la
 ## M5B: unbound Equipment evaluation
 
 Group pieces by set and independently resolve 2/4/6 to the highest recorded stage with at least that many pieces at that rank or higher. Static SELF effects reuse the existing evaluator; Ninja/formation filters remain unresolved without real context. The build summary additionally partitions by stacking and cap policy; multipliers remain individual, flat values never combine with percentages. Granted event effects carry their original actions and provenance but do not execute. ADR-021 and the M5B report contain examples and tested boundaries.
+
+## Izanami accessories (ADR-022)
+
+The set contributes static SELF percentages (CC Resistance, HP, defenses, Avoid Injury, Final Damage Reduction, Weaken Enemy Attack) and force/chakra/agility/power flats per stage; its Bond, Strong, Position Interchange and Chaotic Storm effects are `ON_SKILL` and stay excluded from static evaluation.

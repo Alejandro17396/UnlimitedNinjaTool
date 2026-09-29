@@ -88,3 +88,7 @@ APPLY_STATUS validates identity, positive duration and optional nonnegative magn
 ## M5B: build request/result (not catalogue content)
 
 The IPC request is `{loadout: {weapon, armor, headband, cloak, boots, belt}}`; each field is null or `{set_id, piece_id, stage}`. Unknown fields and invalid catalogue references/stages/slots are rejected. The application result includes equipped pieces, active_bonuses, summary, ledger, conditional_effects and raw engine data. Summary ledger_indices preserve provenance. No content schema version, pack version, SQL migration or saved-build schema changes. See ADR-021.
+
+## Chance scope and accessory variant notes (pack 0.5.0)
+
+`chance_scope` (`PER_ACTIVATION`/`PER_TARGET`) requires `chance` and now maps to a typed Rust field. Accessory variants accept optional `editorial_notes` (field/source/validation/note). Pack version is 0.5.0; content reader compatibility is unchanged. See ADR-022.

@@ -74,6 +74,9 @@
     {
       "id": "stat:final_damage_reduction",
       "display_name": "Final Damage Reduction",
+      "aliases": [
+        "Damage taken reduction"
+      ],
       "kind": "RATE_STAT"
     },
     {
@@ -96,7 +99,8 @@
         "Decrease enemy CC Rate",
         "Decrease CC Rate",
         "Decrease success rate of enemy control skills",
-        "Decrease the success rate of enemy’s control skills"
+        "Decrease the success rate of enemy’s control skills",
+        "Decrease the success rate of enemy's control skills"
       ]
     },
     {

@@ -40,6 +40,8 @@ pub struct VariantDto {
     pub pieces: Vec<PieceDto>,
     pub bonuses: Vec<BonusDto>,
     pub effects: Vec<EffectRowDto>,
+    /// Stage-level provenance/corrections (e.g. a stale source image); empty when none.
+    pub editorial_notes: Vec<EditorialNote>,
 }
 #[derive(Debug, Clone, Serialize)]
 pub struct PlayerDto {
@@ -268,10 +270,14 @@ pub(crate) fn rows(
                 operation,
                 stacking,
                 cap,
-                chance: e
-                    .chance
-                    .map(|c| format!("{c}%"))
-                    .unwrap_or("Not specified".into()),
+                chance: match (e.chance, e.chance_scope) {
+                    (Some(c), Some(ChanceScope::PerTarget)) => format!("{c}% · per target"),
+                    (Some(c), Some(ChanceScope::PerActivation)) => {
+                        format!("{c}% · per activation")
+                    }
+                    (Some(c), None) => format!("{c}%"),
+                    (None, _) => "Not specified".into(),
+                },
                 duration: match e.lifetime {
                     Lifetime::Instant => "Instant".into(),
                     Lifetime::WhileSourceActive => "While source is active".into(),
@@ -535,7 +541,7 @@ pub fn player(content: &Content, stats: &StatCatalogue) -> AppResult<PlayerDto> 
             }
         }
     }
-    let mut snapshots = Vec::new();
+    let mut snapshots: Vec<(String, Content, Vec<EditorialNote>)> = Vec::new();
     match content {
         Content::EquipmentSetDefinition(d) if !d.variants.is_empty() => {
             let mut primary = d.clone();
@@ -543,6 +549,7 @@ pub fn player(content: &Content, stats: &StatCatalogue) -> AppResult<PlayerDto> 
             snapshots.push((
                 d.progression_stage_of_source.0.clone(),
                 Content::EquipmentSetDefinition(primary),
+                vec![],
             ));
             for v in &d.variants {
                 let mut snapshot = d.clone();
@@ -558,7 +565,11 @@ pub fn player(content: &Content, stats: &StatCatalogue) -> AppResult<PlayerDto> 
                         .stats
                         .clone();
                 }
-                snapshots.push((v.stage.0.clone(), Content::EquipmentSetDefinition(snapshot)));
+                snapshots.push((
+                    v.stage.0.clone(),
+                    Content::EquipmentSetDefinition(snapshot),
+                    vec![],
+                ));
             }
         }
         Content::AccessorySetDefinition(d) if !d.variants.is_empty() => {
@@ -567,6 +578,7 @@ pub fn player(content: &Content, stats: &StatCatalogue) -> AppResult<PlayerDto> 
             snapshots.push((
                 d.progression_stage_of_source.0.clone(),
                 Content::AccessorySetDefinition(primary),
+                vec![],
             ));
             for v in &d.variants {
                 let mut snapshot = d.clone();
@@ -583,17 +595,21 @@ pub fn player(content: &Content, stats: &StatCatalogue) -> AppResult<PlayerDto> 
                         .stats
                         .clone();
                 }
-                snapshots.push((v.stage.0.clone(), Content::AccessorySetDefinition(snapshot)));
+                snapshots.push((
+                    v.stage.0.clone(),
+                    Content::AccessorySetDefinition(snapshot),
+                    v.editorial_notes.clone(),
+                ));
             }
         }
         _ => {}
     }
-    snapshots.sort_by_key(|(stage, _)| match stage.as_str() {
+    snapshots.sort_by_key(|(stage, _, _)| match stage.as_str() {
         "BASE" => (0, 0, String::new()),
         s if s.starts_with('R') => (1, s[1..].parse::<u32>().unwrap_or(u32::MAX), s.to_owned()),
         s => (2, 0, s.to_owned()),
     });
-    for (stage, snapshot) in snapshots {
+    for (stage, snapshot, editorial_notes) in snapshots {
         let dto = player(&snapshot, stats)?;
         result.variants.push(VariantDto {
             stage: if stage == "UNSPECIFIED" {
@@ -604,6 +620,7 @@ pub fn player(content: &Content, stats: &StatCatalogue) -> AppResult<PlayerDto> 
             pieces: dto.pieces,
             bonuses: dto.bonuses,
             effects: dto.effects,
+            editorial_notes,
         });
     }
     Ok(result)

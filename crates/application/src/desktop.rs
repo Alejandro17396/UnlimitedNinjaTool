@@ -202,7 +202,7 @@ pub fn reference_catalogue() -> AppResult<ValidatedCatalogue> {
     ValidatedCatalogue::new(
         PackInfo {
             id: "unlimited-ninja-reference".into(),
-            version: "0.4.0".into(),
+            version: "0.5.0".into(),
         },
         [
             include_str!("../../../data/examples/ninjas/natsu_dragneel.json"),
@@ -214,6 +214,7 @@ pub fn reference_catalogue() -> AppResult<ValidatedCatalogue> {
             include_str!("../../../data/examples/equipment/iron_will.json"),
             include_str!("../../../data/examples/accessories/radiance.json"),
             include_str!("../../../data/examples/accessories/guren.json"),
+            include_str!("../../../data/examples/accessories/izanami.json"),
         ]
         .into_iter()
         .map(str::to_owned)

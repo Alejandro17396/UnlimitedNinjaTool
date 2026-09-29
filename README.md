@@ -18,6 +18,8 @@ This revision freezes the first application architecture before production imple
 
 **Milestone 5B accepted and closed (2026-09-29):** temporary six-slot Equipment Builder, mixed progression resolved in Rust, static summary/full ledger and conditional effects. No build persistence or other builders. See [M5B report](docs/16-milestone-5b-status.md) and [ADR-021](docs/adr/ADR-021-manual-equipment-builder.md).
 
+**Izanami accessories and typed chance scope (accepted 2026-09-29):** BASE/R1 accessory set with corrected R1 piece stats, typed `ChanceScope` (`PER_ACTIVATION`/`PER_TARGET`), aliases and reference pack 0.5.0 with a backed-up upgrade from 0.4.0. See [status](docs/17-izanami-accessories-status.md) and [ADR-022](docs/adr/ADR-022-typed-chance-scope-and-izanami-accessories.md).
+
 **Milestone 5A accepted and closed (2026-09-28):** nine catalogue definitions, Izanami BASE/R1/R2, Iron Will BASE/R2, Radiance/Guren BASE, normalized display with original evidence, confirmed stat aliases, status registry and validated damage/timing contracts. No scenario evaluator or builders. Reference pack 0.4.0. See [M5A status](docs/15-milestone-5a-status.md) and [ADR-020](docs/adr/ADR-020-catalogue-mechanics-and-source-evidence.md).
 
 **Catalogue refinement implemented (2026-09-28):** Equipment/Accessories original bonus text, Yin-Yang BASE/R2 selection, correct Self/ally/enemy target labels and accessible item popovers. Content reader accepts 0.3/0.4; reference pack was 0.3.0 at that milestone. R1 remains absent until supplied. Exact archived reference catalogues upgrade with backup; custom catalogues remain untouched. See [refinement status](docs/14-catalogue-refinement-status.md) and [ADR-019](docs/adr/ADR-019-set-catalogue-variants-and-original-bonuses.md). M4.1 Explorer-context acceptance passed on 2026-09-28, including close/reopen.
@@ -45,7 +47,7 @@ cargo run -p persistence -- list target/catalogue.sqlite
 cargo run -p persistence -- evaluate target/catalogue.sqlite accessory_set:senju data/tests/static/senju_full_set.json
 ```
 
-Import replaces the complete catalogue snapshot transactionally, not a partial merge. Media files stay outside SQLite; the current catalogue imports nine definitions and eleven registered assets. The original Milestone 2 pack had zero assets. Synthetic tests exercise explicit ninja/piece references, GIF and video metadata without inventing actual media files.
+Import replaces the complete catalogue snapshot transactionally, not a partial merge. Media files stay outside SQLite; the current catalogue imports ten definitions and eleven registered assets. The original Milestone 2 pack had zero assets. Synthetic tests exercise explicit ninja/piece references, GIF and video metadata without inventing actual media files.
 
 **Milestone 1 — Rust Core implemented:** workspace with `domain`, `engine` and `application`, JSON Schema validation + Serde loading, awakening resolution, static evaluator and auditable debug CLI. The five agreed cases pass in Rust, including parity with all reference totals and ledger contributions. See [implementation and Windows setup](docs/09-milestone-1-status.md) for scope and limits.
 

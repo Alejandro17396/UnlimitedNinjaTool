@@ -208,6 +208,18 @@ pub struct Condition {
     pub payload: Extensions,
 }
 
+/// Granularity of `Effect::chance`. Structured information for a future scenario evaluator;
+/// nothing here rolls dice. Absent when the effect has no chance, and also absent for legacy
+/// chance effects whose granularity has not been confirmed (no default is invented).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum ChanceScope {
+    /// One roll per activation; on success the effect applies to every selected target.
+    PerActivation,
+    /// One independent roll for each selected (eligible) target.
+    PerTarget,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Effect {
     pub id: EffectId,
@@ -217,6 +229,8 @@ pub struct Effect {
     pub target: TargetSelector,
     pub conditions: Vec<Condition>,
     pub chance: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub chance_scope: Option<ChanceScope>,
     pub actions: Vec<EffectAction>,
     pub calculation_support: CalculationSupport,
     pub source_text: Option<String>,
@@ -387,6 +401,9 @@ pub struct AccessoryVariant {
     pub piece_stats: Vec<PieceStatsVariant>,
     pub pair_bonuses: Vec<PairBonus>,
     pub full_set_bonus: Option<SetBonus>,
+    /// Provenance/corrections for this stage snapshot, e.g. a source image with stale piece stats.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub editorial_notes: Vec<EditorialNote>,
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct EquipmentSetDefinition {

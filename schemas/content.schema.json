@@ -658,6 +658,20 @@
               "type": "null"
             }
           ]
+        },
+        "editorial_notes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["field", "source", "validation", "note"],
+            "properties": {
+              "field": {"type": "string", "pattern": "\\S"},
+              "source": {"type": "string", "pattern": "\\S"},
+              "validation": {"type": "string", "pattern": "\\S"},
+              "note": {"type": "string", "pattern": "\\S"}
+            },
+            "additionalProperties": false
+          }
         }
       },
       "additionalProperties": false

@@ -313,6 +313,7 @@ test(
         ["Equipment", "Iron Will"],
         ["Accessories", "Radiance"],
         ["Accessories", "Guren"],
+        ["Accessories", "Izanami"],
       ]) {
         await page
           .getByRole("navigation")
@@ -324,7 +325,48 @@ test(
         await expect(
           page.locator(".piece-image.media-placeholder"),
         ).toHaveCount(8);
-        if (name === "Izanami") {
+        if (name === "Izanami" && category === "Accessories") {
+          const variant = page.getByRole("combobox", { name: "Variant" });
+          assert.deepEqual(await variant.locator("option").allTextContents(), [
+            "BASE",
+            "R1",
+          ]);
+          const pieceStats = async () =>
+            (await page.locator(".piece-card").allTextContents()).join(" | ");
+          const base = await pieceStats();
+          assert.match(base, /\b68000\b/);
+          assert.match(base, /\b680000\b/);
+          await expect(page.locator(".editorial-notes")).toHaveCount(0);
+          await expect(
+            page
+              .locator(".bonus-card")
+              .first()
+              .locator(":scope > .original-text"),
+          ).toContainText("HP +25%");
+          await variant.selectOption("R1");
+          const r1 = await pieceStats();
+          assert.match(r1, /\b69500\b/);
+          assert.match(r1, /\b695000\b/);
+          assert.doesNotMatch(r1, /\b68000\b|\b680000\b/);
+          await expect(page.locator(".editorial-notes")).toContainText(
+            "BASE piece stats",
+          );
+          await expect(
+            page
+              .locator(".bonus-card")
+              .first()
+              .locator(":scope > .original-text"),
+          ).toContainText("HP +30%");
+          await page.getByRole("tab", { name: "Structured Effects" }).click();
+          await page.getByText("Columns", { exact: true }).click();
+          await page.getByRole("checkbox", { name: "Chance" }).check();
+          await expect(
+            page.getByRole("cell", { name: "40% · per target" }),
+          ).toHaveCount(2);
+          await page.screenshot({
+            path: join(suite, "Izanami-accessories.png"),
+          });
+        } else if (name === "Izanami") {
           const variant = page.getByRole("combobox", { name: "Variant" });
           await expect(variant.locator("option")).toHaveCount(3);
           const bonus = page.locator(".bonus-card").nth(2);

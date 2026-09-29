@@ -282,7 +282,7 @@ mod tests {
         let dir = tempfile::tempdir()?;
         let path = dir.path().join("catalogue.sqlite");
         let first = open_catalogue(&path).unwrap();
-        assert_eq!(first.list()?.len(), 9);
+        assert_eq!(first.list()?.len(), 10);
         let ledger = serde_json::to_value(evaluate_demonstration(&first)?)?;
         drop(first);
         let reopened = open_catalogue(&path).unwrap();
@@ -344,7 +344,7 @@ mod tests {
         for (kind, count) in [
             (ContentKind::NinjaDefinition, 3),
             (ContentKind::EquipmentSetDefinition, 3),
-            (ContentKind::AccessorySetDefinition, 3),
+            (ContentKind::AccessorySetDefinition, 4),
         ] {
             let rows = list(&repo, kind.clone()).unwrap();
             assert_eq!(rows.len(), count);

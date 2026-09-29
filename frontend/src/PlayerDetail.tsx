@@ -156,6 +156,19 @@ export function PlayerDetail({
           </div>
         </section>
       ))}
+      {(player.editorial_notes?.length ?? 0) > 0 && (
+        <section className="editorial-notes" aria-label={t("editorialNotes")}>
+          <h3>{t("editorialNotes")}</h3>
+          {player.editorial_notes?.map((note, index) => (
+            <p key={index}>
+              {note.note}{" "}
+              <small>
+                {note.source} - {note.validation}
+              </small>
+            </p>
+          ))}
+        </section>
+      )}
       {player.bonuses.length > 0 && (
         <section>
           <h3>{t("bonuses")}</h3>

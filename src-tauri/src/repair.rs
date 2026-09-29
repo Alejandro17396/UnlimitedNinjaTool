@@ -34,12 +34,12 @@ pub fn repair_known_legacy(repo: &mut SqliteCatalogue, directory: &Path) -> AppR
                             .to_string(),
                     )?)?
         }
-        "0.2.0" | "0.3.0" => {
+        "0.2.0" | "0.3.0" | "0.4.0" => {
             let frozen: serde_json::Value =
-                serde_json::from_str(if snapshot.info.version == "0.3.0" {
-                    include_str!("../fixtures/reference-0.3.0.json")
-                } else {
-                    include_str!("../fixtures/reference-0.2.0.json")
+                serde_json::from_str(match snapshot.info.version.as_str() {
+                    "0.4.0" => include_str!("../fixtures/reference-0.4.0.json"),
+                    "0.3.0" => include_str!("../fixtures/reference-0.3.0.json"),
+                    _ => include_str!("../fixtures/reference-0.2.0.json"),
                 })?;
             let documents = frozen["documents"]
                 .as_array()
@@ -99,10 +99,10 @@ mod tests {
             drop(repo);
             let repo = SqliteCatalogue::open(&path)?;
             let snapshot = repo.snapshot()?.unwrap();
-            assert_eq!(snapshot.contents.len(), if custom { 5 } else { 9 });
+            assert_eq!(snapshot.contents.len(), if custom { 5 } else { 10 });
             assert_eq!(
                 snapshot.info.version,
-                if custom { "0.3.0" } else { "0.4.0" }
+                if custom { "0.3.0" } else { "0.5.0" }
             );
             let backups = std::fs::read_dir(dir.path())?
                 .filter_map(Result::ok)
@@ -135,6 +135,127 @@ mod tests {
         }
         Ok(())
     }
+    fn frozen_04() -> AppResult<(serde_json::Value, ValidatedCatalogue)> {
+        let frozen: serde_json::Value =
+            serde_json::from_str(include_str!("../fixtures/reference-0.4.0.json"))?;
+        let pack = ValidatedCatalogue::new(
+            PackInfo {
+                id: "unlimited-ninja-reference".into(),
+                version: "0.4.0".into(),
+            },
+            frozen["documents"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|v| v.to_string())
+                .collect(),
+            frozen["stats"].to_string(),
+            parse_assets(&frozen["assets"].to_string())?,
+        )?;
+        Ok((frozen, pack))
+    }
+    fn backups(dir: &Path) -> Vec<std::path::PathBuf> {
+        std::fs::read_dir(dir)
+            .unwrap()
+            .filter_map(Result::ok)
+            .filter(|f| {
+                f.file_name()
+                    .to_string_lossy()
+                    .starts_with("catalogue-before-")
+            })
+            .map(|f| f.path())
+            .collect()
+    }
+    /// The 0.4.0 -> 0.5.0 step follows the earlier upgrades: exact archived pack, consistent
+    /// backup first, full catalogue replacement; anything else is preserved untouched.
+    #[test]
+    fn reference_04_upgrade_adds_izanami_accessories_with_backup_and_is_idempotent() -> AppResult<()>
+    {
+        let dir = tempfile::tempdir()?;
+        let path = dir.path().join("catalogue.sqlite");
+        let (_, pack) = frozen_04()?;
+        assert_eq!(pack.documents().len(), 9);
+        let mut repo = SqliteCatalogue::open(&path)?;
+        import_catalogue(&mut repo, &pack)?;
+        drop(repo);
+        for _ in 0..2 {
+            let repo = crate::open_catalogue(&path).unwrap();
+            let snapshot = repo.snapshot()?.unwrap();
+            assert_eq!(snapshot.info.version, "0.5.0");
+            assert_eq!(snapshot.contents.len(), 10);
+            assert_eq!(snapshot.assets.assets.len(), 11);
+            let detail = application::desktop::catalogue_detail(
+                &repo,
+                ContentKind::AccessorySetDefinition,
+                "accessory_set:izanami",
+            )?
+            .unwrap();
+            assert_eq!(
+                detail
+                    .player
+                    .variants
+                    .iter()
+                    .map(|v| v.stage.as_str())
+                    .collect::<Vec<_>>(),
+                ["BASE", "R1"]
+            );
+            assert!(snapshot.stats.status("status:chaotic_storm").is_some());
+        }
+        let found = backups(dir.path());
+        assert_eq!(found.len(), 1, "exactly one backup, not repeated on reopen");
+        let backup = SqliteCatalogue::open(&found[0])?.snapshot()?.unwrap();
+        assert_eq!(backup.info.version, "0.4.0");
+        assert_eq!(backup.contents.len(), 9);
+        Ok(())
+    }
+    #[test]
+    fn modified_04_content_stats_or_assets_are_preserved_without_backup() -> AppResult<()> {
+        let (frozen, pack) = frozen_04()?;
+        for change in ["document", "stats", "assets"] {
+            let dir = tempfile::tempdir()?;
+            let mut docs = pack.documents().to_vec();
+            let mut stats = frozen["stats"].clone();
+            let mut assets = pack.snapshot().assets.clone();
+            match change {
+                "document" => {
+                    let mut d: serde_json::Value = serde_json::from_str(&docs[3])?;
+                    d["name"] = "Custom Yin-Yang".into();
+                    docs[3] = d.to_string();
+                }
+                "stats" => stats["stats"][0]["display_name"] = "Custom Force".into(),
+                _ => assets.assets[0].media_type = "image/webp".into(),
+            }
+            let custom =
+                ValidatedCatalogue::new(pack.info().clone(), docs, stats.to_string(), assets)?;
+            let mut repo = SqliteCatalogue::in_memory()?;
+            import_catalogue(&mut repo, &custom)?;
+            repair_known_legacy(&mut repo, dir.path())?;
+            let snapshot = repo.snapshot()?.unwrap();
+            assert_eq!(snapshot.info.version, "0.4.0", "{change}");
+            assert_eq!(snapshot.contents.len(), 9, "{change}");
+            assert!(backups(dir.path()).is_empty(), "{change}");
+        }
+        // A newer or unrelated pack is never replaced either.
+        let dir = tempfile::tempdir()?;
+        let mut repo = SqliteCatalogue::in_memory()?;
+        import_catalogue(&mut repo, &reference_catalogue()?)?;
+        repair_known_legacy(&mut repo, dir.path())?;
+        assert_eq!(repo.snapshot()?.unwrap().info.version, "0.5.0");
+        assert!(backups(dir.path()).is_empty());
+        Ok(())
+    }
+    #[test]
+    fn backup_failure_leaves_04_catalogue_untouched() -> AppResult<()> {
+        let dir = tempfile::tempdir()?;
+        let (_, pack) = frozen_04()?;
+        let mut repo = SqliteCatalogue::in_memory()?;
+        import_catalogue(&mut repo, &pack)?;
+        assert!(repair_known_legacy(&mut repo, &dir.path().join("missing")).is_err());
+        let snapshot = repo.snapshot()?.unwrap();
+        assert_eq!(snapshot.info.version, "0.4.0");
+        assert_eq!(snapshot.contents.len(), 9);
+        Ok(())
+    }
     fn previous_pack() -> AppResult<ValidatedCatalogue> {
         let frozen: serde_json::Value =
             serde_json::from_str(include_str!("../fixtures/reference-0.2.0.json"))?;
@@ -164,7 +285,7 @@ mod tests {
         drop(repo);
         for _ in 0..2 {
             let repo = crate::open_catalogue(&path).unwrap();
-            assert_eq!(repo.snapshot()?.unwrap().info.version, "0.4.0");
+            assert_eq!(repo.snapshot()?.unwrap().info.version, "0.5.0");
             let d = application::desktop::catalogue_detail(
                 &repo,
                 ContentKind::EquipmentSetDefinition,

@@ -210,6 +210,95 @@ it("switches stats, originals and structured effects together while retaining Te
   expect(screen.getByText("Raw technical value")).toBeInTheDocument();
 });
 
+const accessory: Detail = {
+  ...detail,
+  id: "accessory_set:izanami",
+  name: "Izanami",
+  player: {
+    ...detail.player,
+    variants: [
+      {
+        stage: "BASE",
+        pieces: [piece],
+        bonuses: [bonus],
+        effects: [
+          { ...row, id: "a", chance: "40% · per target" },
+          { ...row, id: "b", chance: "30% · per activation" },
+          { ...row, id: "c", chance: "Not specified" },
+        ],
+        editorial_notes: [],
+      },
+      {
+        stage: "R1",
+        pieces: [{ ...piece, stats: [{ ...piece.stats[0], value: "69500" }] }],
+        bonuses: [{ ...bonus, stage: "R1" }],
+        effects: [row],
+        editorial_notes: [
+          {
+            field: "piece_stats",
+            source: "R1 Discord screenshot vs in-game verification",
+            validation: "User verified in game, 2026-09-29",
+            note: "The screenshot keeps the BASE piece stats by mistake.",
+          },
+        ],
+      },
+    ],
+  },
+};
+it("shows stage-level editorial corrections only for the variant that has them", async () => {
+  const user = userEvent.setup();
+  vi.mocked(invoke).mockImplementation(async (cmd) =>
+    cmd === "get_accessory_set"
+      ? accessory
+      : cmd === "list_accessory_sets"
+        ? [{ id: accessory.id, name: accessory.name }]
+        : [],
+  );
+  render(<App />);
+  await user.click(screen.getByRole("button", { name: /Accessories$/ }));
+  await user.click(await screen.findByRole("button", { name: /Izanami/ }));
+  expect(await screen.findByText("78500")).toBeInTheDocument();
+  expect(screen.queryByText("Editorial notes")).not.toBeInTheDocument();
+  await user.selectOptions(
+    screen.getByRole("combobox", { name: "Variant" }),
+    "R1",
+  );
+  const notes = within(screen.getByRole("region", { name: "Editorial notes" }));
+  expect(
+    notes.getByText(/keeps the BASE piece stats by mistake/),
+  ).toBeVisible();
+  expect(notes.getByText(/User verified in game/)).toBeInTheDocument();
+  expect(screen.getByText("69500")).toBeInTheDocument();
+  await user.selectOptions(
+    screen.getByRole("combobox", { name: "Variant" }),
+    "BASE",
+  );
+  expect(screen.queryByText("Editorial notes")).not.toBeInTheDocument();
+});
+it("structured effects keep per-target and per-activation chance distinct", async () => {
+  const user = userEvent.setup();
+  vi.mocked(invoke).mockImplementation(async (cmd) =>
+    cmd === "get_accessory_set"
+      ? accessory
+      : cmd === "list_accessory_sets"
+        ? [{ id: accessory.id, name: accessory.name }]
+        : [],
+  );
+  render(<App />);
+  await user.click(screen.getByRole("button", { name: /Accessories$/ }));
+  await user.click(await screen.findByRole("button", { name: /Izanami/ }));
+  await user.click(
+    await screen.findByRole("tab", { name: "Structured Effects" }),
+  );
+  await user.click(screen.getByText("Columns"));
+  await user.click(screen.getByRole("checkbox", { name: "Chance" }));
+  expect(screen.getByRole("cell", { name: "40% · per target" })).toBeVisible();
+  expect(
+    screen.getByRole("cell", { name: "30% · per activation" }),
+  ).toBeVisible();
+  expect(screen.getByRole("cell", { name: "Not specified" })).toBeVisible();
+  expect(screen.queryByRole("cell", { name: "40%" })).not.toBeInTheDocument();
+});
 function Items({ second = true }: { second?: boolean }) {
   return (
     <>

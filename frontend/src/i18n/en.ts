@@ -63,6 +63,7 @@ export const en = {
   slotRemove: "Remove",
   slotRemoveLabel: "Remove {slot}",
   variant: "Variant",
+  editorialNotes: "Editorial notes",
   setDetails: "Set Details",
   itemDetails: "Item details",
   sourceMissing: "Original bonus text not available.",

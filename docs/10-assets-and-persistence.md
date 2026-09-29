@@ -89,3 +89,7 @@ Pack 0.4.0 contains nine definitions and the same eleven asset registrations. Ne
 ## M5B persistence boundary
 
 Manual Equipment builds are temporary session selections only. Builder commands read existing snapshots and explicit AssetId references; no build table, migration, import or startup repair change. Native desktop coverage checks unchanged SQLite bytes after edits and Clear All. Existing images/placeholders use the same media component/protocol.
+
+## Pack 0.5.0
+
+Ten definitions (adds `accessory_set:izanami`) and the same eleven asset registrations; no image is registered for the new pieces. No SQL migration. `src-tauri/fixtures/reference-0.4.0.json` freezes the previous pack; an exact 0.4.0 catalogue upgrades with a consistent backup and full import, anything else is preserved. See ADR-022.

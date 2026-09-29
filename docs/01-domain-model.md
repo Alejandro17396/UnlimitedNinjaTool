@@ -211,3 +211,7 @@ See ADR-020 for typed StatusDefinition/StatusApplication/DamageAction and separa
 ## M5B: temporary manual Equipment loadout
 
 `ManualEquipmentLoadout` has six optional named slots. Each `EquipmentSelection` keeps set_id, piece_id and stage. The referenced catalogue piece determines weapon kind; Rust validates that it belongs to the selected slot and that exact stage data exists. Empty slots are valid while editing. No Ninja or persistence entity is implied. See ADR-021 for the reusable result/provenance and context boundaries.
+
+## Chance granularity (ADR-022)
+
+`Effect.chance_scope` is a typed optional `ChanceScope`: `PER_ACTIVATION` (one roll per activation, then all selected targets) or `PER_TARGET` (one independent roll per selected eligible target). It exists only together with `chance`, is never defaulted, and never inferred from `selection: ALL`. `AccessoryVariant` also carries optional `editorial_notes` for stage-level provenance (e.g. a stale source image).

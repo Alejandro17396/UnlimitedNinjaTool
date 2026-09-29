@@ -14,7 +14,7 @@ fn document(id: &str) -> Value {
 #[test]
 fn four_sets_have_only_recorded_stages_and_complete_piece_snapshots() {
     let pack = reference_catalogue().unwrap();
-    assert_eq!(pack.snapshot().contents.len(), 9);
+    assert_eq!(pack.snapshot().contents.len(), 10);
     for (id, expected) in [
         ("equipment_set:izanami", vec!["R1", "R2"]),
         ("equipment_set:iron_will", vec!["R2"]),
