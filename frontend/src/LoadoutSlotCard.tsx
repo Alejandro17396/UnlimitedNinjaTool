@@ -1,4 +1,6 @@
+import type { ReactNode } from "react";
 import { t, tf } from "./i18n";
+import { DetailsPopover } from "./ItemDetailsPopover";
 import { Media } from "./Media";
 
 export interface SlotPiece {
@@ -16,6 +18,7 @@ export function LoadoutSlotCard({
   onStage,
   onRemove,
   formatStage = (stage) => stage,
+  preview,
 }: {
   label: string;
   piece?: SlotPiece;
@@ -23,6 +26,8 @@ export function LoadoutSlotCard({
   onRemove: () => void;
   /** Display text of a stage value (e.g. an unrecorded stage); the value itself is unchanged. */
   formatStage?: (stage: string) => string;
+  /** Contextual preview opened from the image or placeholder (hover, click to pin). */
+  preview?: ReactNode;
 }) {
   if (!piece) {
     return (
@@ -31,9 +36,24 @@ export function LoadoutSlotCard({
       </div>
     );
   }
+  const image = (
+    <Media id={piece.imageId} name={piece.title} className="piece-image" />
+  );
   return (
     <div role="group" aria-label={label} className="slot-card">
-      <Media id={piece.imageId} name={piece.title} className="piece-image" />
+      {preview ? (
+        <DetailsPopover
+          label={tf("pvLoadoutLabel", { title: piece.title })}
+          className="preview-trigger"
+          panelClassName="builder-preview"
+          panelSize={{ width: 440, height: 480 }}
+          content={preview}
+        >
+          {image}
+        </DetailsPopover>
+      ) : (
+        image
+      )}
       <div className="slot-body">
         <span className="slot-label">{label}</span>
         <strong>{piece.title}</strong>

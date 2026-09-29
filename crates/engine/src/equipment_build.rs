@@ -36,6 +36,55 @@ pub struct ActiveEquipmentBonus {
     pub set_id: ContentId,
     pub bonus: SetBonus,
 }
+/// State of a bonus as seen from one equipped piece (contextual preview). `Blocked` is used
+/// when the current configuration prevents the bonus (accessory pieces of different sets);
+/// Equipment sets are independent and never produce it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum PreviewState {
+    Active,
+    Incomplete,
+    Blocked,
+    Unavailable,
+}
+pub const EQUIPMENT_THRESHOLDS: [usize; 3] = [2, 4, 6];
+pub const EQUIPMENT_SET_PIECES: usize = 6;
+
+/// Progress of one cumulative threshold of the inspected piece's set.
+#[derive(Debug, Clone, Serialize)]
+pub struct ThresholdPreview {
+    pub threshold: usize,
+    /// Pieces of the set equipped, capped at the threshold (shown as `current/threshold`).
+    pub current: usize,
+    pub state: PreviewState,
+    /// Stage of the bonus really granted; present only when active.
+    pub effective_stage: Option<Stage>,
+    pub active: Option<SetBonus>,
+    /// Recorded bonus at the inspected piece's own stage while the threshold is not reached.
+    /// It is a preview only: it is never part of the ledger and its stage is not the build's.
+    pub potential: Option<SetBonus>,
+}
+#[derive(Debug, Clone, Serialize)]
+pub struct EquipmentPiecePreview {
+    pub slot: EquipmentSlot,
+    pub set_id: ContentId,
+    pub piece_id: PieceId,
+    pub stage: Stage,
+    /// Pieces of this piece's set currently equipped.
+    pub set_equipped: usize,
+    pub thresholds: Vec<ThresholdPreview>,
+}
+/// The recorded bonus of a set for exactly this threshold and stage.
+pub fn recorded_set_bonus<'a>(
+    d: &'a EquipmentSetDefinition,
+    threshold: usize,
+    stage: &Stage,
+) -> Option<&'a SetBonus> {
+    d.set_bonuses
+        .iter()
+        .chain(d.variants.iter().flat_map(|v| &v.set_bonuses))
+        .find(|b| b.required_pieces == threshold && &b.stage == stage)
+}
 #[derive(Debug, Clone, Serialize)]
 pub struct EquipmentBuildResult {
     pub loadout: ManualEquipmentLoadout,
@@ -43,6 +92,8 @@ pub struct EquipmentBuildResult {
     pub summary: Vec<BuildSummary>,
     pub ledger: Vec<BuildContribution>,
     pub conditional_effects: Vec<GrantedEffect>,
+    /// One contextual preview per equipped piece, in slot order.
+    pub piece_previews: Vec<EquipmentPiecePreview>,
     pub evaluation: EvaluationResult,
 }
 
@@ -190,6 +241,7 @@ pub fn evaluate_equipment_build(
     let mut out = EvaluationResult::default();
     let mut ledger = vec![];
     let mut groups: BTreeMap<ContentId, Vec<Stage>> = BTreeMap::new();
+    let mut placed: Vec<(EquipmentSlot, ContentId, PieceId, Stage)> = vec![];
     let find = |id: &ContentId| {
         definitions
             .iter()
@@ -243,6 +295,7 @@ pub fn evaluate_equipment_build(
             .entry(d.id.clone())
             .or_default()
             .push(s.stage.clone());
+        placed.push((slot, d.id.clone(), p.id.clone(), s.stage.clone()));
     }
     let mut active_bonuses = vec![];
     let mut conditional_effects = vec![];
@@ -282,6 +335,46 @@ pub fn evaluate_equipment_build(
             });
         }
     }
+    let mut piece_previews = vec![];
+    for (slot, set_id, piece_id, stage) in &placed {
+        let d = find(set_id)?;
+        let set_equipped = placed.iter().filter(|q| &q.1 == set_id).count();
+        let thresholds = EQUIPMENT_THRESHOLDS
+            .iter()
+            .map(|&threshold| {
+                let active = active_bonuses
+                    .iter()
+                    .find(|a| &a.set_id == set_id && a.bonus.required_pieces == threshold)
+                    .map(|a| a.bonus.clone());
+                let (state, potential) = if set_equipped < threshold {
+                    (
+                        PreviewState::Incomplete,
+                        recorded_set_bonus(d, threshold, stage).cloned(),
+                    )
+                } else if active.is_some() {
+                    (PreviewState::Active, None)
+                } else {
+                    (PreviewState::Unavailable, None)
+                };
+                ThresholdPreview {
+                    threshold,
+                    current: set_equipped.min(threshold),
+                    state,
+                    effective_stage: active.as_ref().map(|b| b.stage.clone()),
+                    active,
+                    potential,
+                }
+            })
+            .collect();
+        piece_previews.push(EquipmentPiecePreview {
+            slot: *slot,
+            set_id: set_id.clone(),
+            piece_id: piece_id.clone(),
+            stage: stage.clone(),
+            set_equipped,
+            thresholds,
+        });
+    }
     finish(&mut out, stats)?;
     Ok(EquipmentBuildResult {
         loadout: loadout.clone(),
@@ -289,6 +382,7 @@ pub fn evaluate_equipment_build(
         summary: summarize(&ledger),
         ledger,
         conditional_effects,
+        piece_previews,
         evaluation: out,
     })
 }

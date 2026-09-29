@@ -3,6 +3,7 @@ use crate::{
     AppResult,
     catalogue::*,
     presentation::{self, BonusDto, EffectRowDto, FactDto},
+    preview::*,
 };
 use domain::*;
 use engine::equipment_build::*;
@@ -23,6 +24,8 @@ pub struct EquipmentOptionDto {
 #[derive(Debug, Serialize)]
 pub struct EquipmentOptionsDto {
     pub pieces: Vec<EquipmentOptionDto>,
+    /// Recorded bonuses per set and stage for the Library preview (independent of any build).
+    pub sets: Vec<SetPreviewDto>,
 }
 #[derive(Debug, Serialize)]
 pub struct ActiveBonusDto {
@@ -59,6 +62,8 @@ pub struct EquipmentBuildDto {
     pub summary: Vec<ContributionDto>,
     pub ledger: Vec<ContributionDto>,
     pub conditional_effects: Vec<ConditionalDto>,
+    /// Contextual preview of each equipped piece, resolved by the engine.
+    pub previews: Vec<PiecePreviewDto>,
     pub raw: EquipmentBuildResult,
 }
 pub(crate) fn enum_text(v: &impl Serialize) -> String {
@@ -123,12 +128,159 @@ fn options(snapshot: &CatalogueSnapshot) -> AppResult<Vec<EquipmentOptionDto>> {
     });
     Ok(result)
 }
+fn set_previews(snapshot: &CatalogueSnapshot) -> AppResult<Vec<SetPreviewDto>> {
+    let mut result = vec![];
+    for d in snapshot.contents.iter().filter_map(|c| {
+        if let Content::EquipmentSetDefinition(d) = c {
+            Some(d)
+        } else {
+            None
+        }
+    }) {
+        let mut stages = vec![];
+        for stage in available_stages(d)? {
+            let mut bonuses = vec![];
+            for threshold in EQUIPMENT_THRESHOLDS {
+                if let Some(b) = recorded_set_bonus(d, threshold, &stage) {
+                    bonuses.push(catalogue_bonus(
+                        b.into(),
+                        format!("{threshold}-piece bonus"),
+                        None,
+                        Some(threshold),
+                        &format!("{} {} {threshold}-piece", d.name, stage.0),
+                        vec![],
+                        &snapshot.stats,
+                    )?);
+                }
+            }
+            stages.push(StagePreviewDto {
+                stage: stage.0.clone(),
+                stage_label: stage_label(&stage),
+                bonuses,
+            });
+        }
+        result.push(SetPreviewDto {
+            set_id: d.id.0.clone(),
+            set_name: d.name.clone(),
+            stages,
+        });
+    }
+    Ok(result)
+}
+/// Contextual previews: engine-resolved progress and state of the inspected piece's own set.
+fn piece_previews(
+    raw: &EquipmentBuildResult,
+    name: &dyn Fn(&ContentId) -> String,
+    equipped: &[EquipmentOptionDto],
+    stats: &StatCatalogue,
+) -> AppResult<Vec<PiecePreviewDto>> {
+    raw.piece_previews
+        .iter()
+        .map(|p| {
+            let set_name = name(&p.set_id);
+            let option = equipped
+                .iter()
+                .find(|o| o.set_id == p.set_id && o.piece_id == p.piece_id && o.stage == p.stage)
+                .ok_or("Equipment selection unavailable")?;
+            let bonuses = p
+                .thresholds
+                .iter()
+                .map(|t| {
+                    let label = format!("{}-piece bonus", t.threshold);
+                    let origin = |stage: &Stage, suffix: &str| {
+                        format!(
+                            "{set_name} {} {}-piece{suffix}",
+                            origin_stage(stage),
+                            t.threshold
+                        )
+                    };
+                    let (reason, note) = match t.state {
+                        PreviewState::Incomplete => (
+                            Some(format!(
+                                "Needs {}",
+                                plural(
+                                    t.threshold - p.set_equipped,
+                                    &format!("more {set_name} piece")
+                                )
+                            )),
+                            t.potential.is_none().then(|| {
+                                format!("No {label} is recorded at {}", stage_label(&p.stage))
+                            }),
+                        ),
+                        PreviewState::Unavailable => (
+                            Some(format!(
+                                "No {}-piece bonus is recorded for this stage combination",
+                                t.threshold
+                            )),
+                            None,
+                        ),
+                        _ => (None, None),
+                    };
+                    Ok(BonusProgressDto {
+                        kind: "THRESHOLD",
+                        label: label.clone(),
+                        threshold: Some(t.threshold),
+                        current: t.current,
+                        required: t.threshold,
+                        state: preview_state_code(t.state),
+                        reason,
+                        note,
+                        effective_stage: t.effective_stage.as_ref().map(|s| s.0.clone()),
+                        effective_stage_label: t.effective_stage.as_ref().map(stage_label),
+                        support: t.active.as_ref().map(|b| support_of(&b.effects)),
+                        active: t
+                            .active
+                            .as_ref()
+                            .map(|b| {
+                                bonus_dto(
+                                    b.into(),
+                                    label.clone(),
+                                    &origin(&b.stage, ""),
+                                    vec![],
+                                    stats,
+                                )
+                            })
+                            .transpose()?,
+                        potential: t
+                            .potential
+                            .as_ref()
+                            .map(|b| {
+                                potential_dto(
+                                    b.into(),
+                                    label.clone(),
+                                    &origin(&b.stage, " (potential)"),
+                                    stats,
+                                )
+                            })
+                            .transpose()?,
+                    })
+                })
+                .collect::<AppResult<Vec<_>>>()?;
+            Ok(PiecePreviewDto {
+                slot: enum_text(&p.slot),
+                piece_id: p.piece_id.0.clone(),
+                set_id: p.set_id.0.clone(),
+                set_name: set_name.clone(),
+                name: format!("{set_name} {}", option.name),
+                stage: p.stage.0.clone(),
+                stage_label: stage_label(&p.stage),
+                contribution: option.stats.clone(),
+                set_progress: Some(SetProgressDto {
+                    current: p.set_equipped,
+                    required: EQUIPMENT_SET_PIECES,
+                }),
+                bonuses,
+            })
+        })
+        .collect()
+}
 pub fn equipment_options(repository: &impl CatalogueRepository) -> AppResult<EquipmentOptionsDto> {
     let snapshot = repository
         .snapshot()?
         .ok_or("Catalogue has not been imported")?;
     Ok(EquipmentOptionsDto {
         pieces: options(&snapshot)?,
+        sets: set_previews(&snapshot)?,
     })
 }
 fn contribution(
@@ -333,8 +485,10 @@ pub fn evaluate_build(
         &source,
         &snapshot.stats,
     )?;
+    let previews = piece_previews(&raw, &name, &equipped, &snapshot.stats)?;
     Ok(EquipmentBuildDto {
         complete: equipped.len() == 6,
+        previews,
         equipped,
         active_bonuses,
         summary,

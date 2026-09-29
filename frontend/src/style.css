@@ -1240,3 +1240,171 @@ dialog h2 {
 .bonus-status.active .tag {
   color: #e9a269;
 }
+
+/* Contextual previews (Library and Current Loadout popovers). */
+.preview-trigger {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 0;
+  cursor: help;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.preview-trigger:focus-visible {
+  outline: 2px solid #b76727;
+  outline-offset: 2px;
+}
+.item-popover.builder-preview {
+  width: min(440px, calc(100vw - 24px));
+  max-height: min(480px, calc(100vh - 24px));
+  padding: 14px 16px;
+}
+.preview .eyebrow {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+.preview-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.preview-title strong {
+  font-size: 15px;
+}
+.preview .preview-meta {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #9cacbf;
+}
+.preview .preview-meta b {
+  color: #d4dce8;
+  font-weight: 600;
+}
+.preview h4 {
+  margin: 12px 0 4px;
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #9cacbf;
+}
+.preview h5 {
+  margin: 0 0 4px;
+  font-size: 12px;
+  color: #e9a269;
+}
+.preview .set-progress {
+  margin: 12px 0 2px;
+  font-size: 13px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #e9a269;
+}
+.preview-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 8px;
+}
+.preview-stages button {
+  padding: 3px 10px;
+  font-size: 12px;
+}
+.preview-stages button[aria-pressed="true"] {
+  border-color: #e9a269;
+  color: #e9a269;
+}
+.preview-stats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+}
+.preview .preview-note {
+  margin: 12px 0 0;
+  font-size: 11px;
+}
+.preview .original-text,
+.preview p {
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 4px 0;
+}
+.preview-bonus {
+  margin: 6px 0;
+  padding: 6px 10px;
+  border-left: 3px solid #303845;
+}
+.preview-bonus .kind-label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+.preview-bonus.active {
+  border-left-color: #4ea36a;
+}
+.preview-bonus.active .kind-label {
+  color: #7fcf98;
+}
+.preview-bonus.potential {
+  border-left: 3px dashed #c99a3b;
+  opacity: 0.88;
+}
+.preview-bonus.potential .kind-label {
+  color: #e2b95a;
+}
+.bonus-progress {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #303845;
+}
+.bonus-progress h4 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.6rem;
+  margin: 0 0 4px;
+  color: #d4dce8;
+}
+.bonus-progress .progress-count {
+  color: #9cacbf;
+  font-weight: 400;
+}
+.preview .preview-reason {
+  margin: 2px 0;
+  font-size: 12px;
+  color: #c3ccd9;
+}
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 1px 8px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  font-weight: 700;
+}
+.status-active {
+  color: #7fcf98;
+}
+.status-incomplete {
+  color: #e2b95a;
+}
+.status-blocked {
+  color: #ef7a72;
+}
+.status-unavailable {
+  color: #97a2b1;
+}
+.preview details summary {
+  font-size: 12px;
+  color: #9cacbf;
+  cursor: pointer;
+}

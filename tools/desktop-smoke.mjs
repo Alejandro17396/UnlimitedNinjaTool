@@ -829,3 +829,159 @@ test(
     }
   },
 );
+
+test(
+  "real desktop: contextual builder previews (Library vs Current Loadout) through hover and pin",
+  { timeout: 150_000 },
+  async () => {
+    const data = join(suite, "previews");
+    const app = await start(data, "M5C1-previews");
+    try {
+      const page = app.page;
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      const before = await readFile(join(data, "catalogue.sqlite"));
+      const anyPreview = page.getByRole("region", { name: / preview$/ });
+      const add = async (library, title, stage) => {
+        await library.getByRole("searchbox").fill(title);
+        await library
+          .getByRole("button", { name: new RegExp(`^(Add|Replace) ${title}$`) })
+          .click();
+        if (stage)
+          await library
+            .getByRole("button", { name: `${stage} ${title}`, exact: true })
+            .click();
+      };
+      // ---- Accessories
+      await page
+        .getByRole("button", { name: "Accessory Builder", exact: true })
+        .click();
+      const lib = page.getByRole("region", {
+        name: "Accessory Library",
+        exact: true,
+      });
+      await expect(lib).toBeVisible();
+      await lib.getByRole("searchbox").fill("Izanami Headband");
+      // Library preview: catalogue data with a selectable stage, independent of the build.
+      await page
+        .getByRole("button", { name: "Izanami Headband — Library preview" })
+        .hover();
+      const libraryPanel = page.getByRole("region", {
+        name: "Izanami Headband — Library preview",
+      });
+      await expect(libraryPanel).toContainText("Slot: Headband (Force)");
+      await expect(libraryPanel).toContainText("Force pair");
+      await expect(libraryPanel).toContainText("8-piece bonus");
+      await expect(libraryPanel).not.toContainText("ACTIVE");
+      await libraryPanel
+        .getByRole("button", { name: "R1", exact: true })
+        .click();
+      await expect(libraryPanel).toContainText("HP +30%");
+      await page.screenshot({ path: join(suite, "M5C1-library-preview.png") });
+      // Focus moved into the panel with the stage button, so Escape closes it.
+      await page.keyboard.press("Escape");
+      await expect(anyPreview).toHaveCount(0);
+      // Current Loadout preview: build-aware states resolved by Rust.
+      await add(lib, "Izanami Headband", "R1");
+      const loadoutTrigger = (name) =>
+        page.getByRole("button", { name: `${name} — Loadout preview` });
+      const loadoutPanel = (name) =>
+        page.getByRole("region", { name: `${name} — Loadout preview` });
+      await loadoutTrigger("Izanami Headband").hover();
+      await expect(loadoutPanel("Izanami Headband")).toContainText(
+        "Force pair1/2◐INCOMPLETE",
+      );
+      await expect(loadoutPanel("Izanami Headband")).toContainText(
+        "Potential bonus · R1",
+      );
+      await expect(loadoutPanel("Izanami Headband")).not.toContainText(
+        "Active bonus",
+      );
+      await page.screenshot({
+        path: join(suite, "M5C1-loadout-incomplete.png"),
+      });
+      await page.mouse.move(5, 5);
+      await add(lib, "Izanami Necklace", "BASE");
+      await loadoutTrigger("Izanami Headband").click(); // pin
+      await page.mouse.move(5, 5);
+      await expect(loadoutPanel("Izanami Headband")).toContainText(
+        "Force pair2/2 · BASE✓ACTIVE",
+      );
+      await expect(loadoutPanel("Izanami Headband")).toContainText(
+        "Effective stage limited by Necklace (BASE)",
+      );
+      await expect(loadoutPanel("Izanami Headband")).toContainText(
+        "Active bonus · BASE",
+      );
+      await page.screenshot({
+        path: join(suite, "M5C1-loadout-mixed-active.png"),
+      });
+      // Clicking another trigger changes the pinned preview; Escape closes it.
+      await loadoutTrigger("Izanami Necklace").click();
+      await expect(loadoutPanel("Izanami Necklace")).toBeVisible();
+      await expect(anyPreview).toHaveCount(1);
+      await page.keyboard.press("Escape");
+      await expect(anyPreview).toHaveCount(0);
+      // Sets that differ block the pair.
+      await add(lib, "Radiance Necklace");
+      await loadoutTrigger("Izanami Headband").hover();
+      await expect(loadoutPanel("Izanami Headband")).toContainText("BLOCKED");
+      await expect(loadoutPanel("Izanami Headband")).toContainText(
+        "Incompatible sets: Izanami and Radiance",
+      );
+      await page.screenshot({ path: join(suite, "M5C1-loadout-blocked.png") });
+      await page.mouse.move(5, 5);
+      // ---- Equipment: the preview explains only the inspected piece's set.
+      await page
+        .getByRole("button", { name: "Equipment Builder", exact: true })
+        .click();
+      const elib = page.getByRole("region", {
+        name: "Equipment Library",
+        exact: true,
+      });
+      for (const [title, stage] of [
+        ["Iron Will Kunai", "R2"],
+        ["Iron Will Armor", "R2"],
+        ["Izanami Headband", "R1"],
+        ["Izanami Cloak", "R1"],
+        ["Yin-Yang Boots", "BASE"],
+      ])
+        await add(elib, title, stage);
+      await loadoutTrigger("Iron Will Kunai").hover();
+      const iron = loadoutPanel("Iron Will Kunai");
+      await expect(iron).toContainText("Iron Will · 2/6");
+      await expect(iron).toContainText("2-piece bonus2/2 · R2✓ACTIVE");
+      await expect(iron).toContainText("4-piece bonus2/4◐INCOMPLETE");
+      await expect(iron).toContainText("Potential bonus · R2");
+      await expect(iron).not.toContainText("Izanami");
+      await page.screenshot({
+        path: join(suite, "M5C1-equipment-loadout.png"),
+      });
+      await page.mouse.move(5, 5);
+      await loadoutTrigger("Yin-Yang Boots").hover();
+      await expect(loadoutPanel("Yin-Yang Boots")).toContainText(
+        "Yin-Yang · 1/6",
+      );
+      await expect(loadoutPanel("Yin-Yang Boots")).not.toContainText(
+        "Iron Will",
+      );
+      await page.mouse.move(5, 5);
+      await elib.getByRole("searchbox").fill("Izanami Armor");
+      await page
+        .getByRole("button", { name: "Izanami Armor — Library preview" })
+        .click();
+      await expect(
+        page.getByRole("region", { name: "Izanami Armor — Library preview" }),
+      ).toContainText("Type: Armor");
+      await page.screenshot({
+        path: join(suite, "M5C1-equipment-library.png"),
+      });
+      await page.keyboard.press("Escape");
+      assert.deepEqual(await readFile(join(data, "catalogue.sqlite")), before);
+      assert.deepEqual(app.errors, []);
+    } finally {
+      await app.close();
+    }
+  },
+);

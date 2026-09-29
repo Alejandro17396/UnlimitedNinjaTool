@@ -52,6 +52,7 @@ const options: AccessoryOption[] = Object.entries(sets)
         stage_label: stage === "UNSPECIFIED" ? "Stage not recorded" : stage,
         slot: slot.toUpperCase() as AccessoryOption["slot"],
         attribute_family: familyOf(i),
+        pair_family: familyOf(i),
         name: `${set.name} ${cap(slot)}`,
         stats: [{ label: "Recorded stat", value: "68000", growth: null }],
         asset_id: null,
@@ -120,6 +121,7 @@ const evaluated = (loadout: AccessoryLoadout): AccessoryBuild => {
     });
   });
   return {
+    previews: [],
     equipped: options.slice(0, count),
     complete: count === 8,
     pairs,

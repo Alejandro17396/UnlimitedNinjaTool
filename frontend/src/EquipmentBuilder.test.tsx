@@ -50,6 +50,7 @@ const options: EquipmentOption[] = Object.entries(sets).flatMap(([id, set]) =>
   ),
 );
 const empty: EquipmentBuild = {
+  previews: [],
   equipped: [],
   complete: false,
   active_bonuses: [],

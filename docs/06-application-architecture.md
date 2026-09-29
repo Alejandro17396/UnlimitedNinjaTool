@@ -417,3 +417,6 @@ React selections -> typed Tauri request -> application catalogue snapshot -> eng
 
 ## M5C: manual accessory builder boundary
 React selections -> typed Tauri request -> application snapshot -> engine Accessory build -> DTO with pair and 8-piece statuses -> React rendering. Domain owns the eight-slot loadout and canonical pairs; engine owns stage progression, same-set rules, statuses and contributions; application owns labels, assets and evidence. `get_accessory_builder_options` and `evaluate_accessory_build` are read-only. React never counts pieces or decides activation. See ADR-023.
+
+## M5C.1: contextual previews
+Engine `piece_previews` (state, progress, effective stage, active and potential bonus per equipped piece) -> `application::preview` DTOs -> React `LibraryPreview`/`LoadoutPreview` inside the existing `DetailsPopover`/`PopoverProvider`. React opens, pins and renders; Rust decides. See ADR-024.

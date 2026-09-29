@@ -7,11 +7,17 @@ import { usePopoverController } from "./PopoverProvider";
 export function DetailsPopover({
   label,
   className,
+  panelClassName,
+  panelSize = { width: 392, height: 380 },
   children,
   content,
 }: {
   label: string;
   className?: string;
+  /** Extra class for the floating panel (the shared `item-popover` class always applies). */
+  panelClassName?: string;
+  /** Approximate panel size used to keep it inside the viewport. */
+  panelSize?: { width: number; height: number };
   children: ReactNode;
   content: ReactNode;
 }) {
@@ -34,8 +40,14 @@ export function DetailsPopover({
     const rect = trigger.current?.getBoundingClientRect();
     if (rect)
       setPosition({
-        left: Math.max(12, Math.min(rect.left, window.innerWidth - 392)),
-        top: Math.max(12, Math.min(rect.bottom + 6, window.innerHeight - 380)),
+        left: Math.max(
+          12,
+          Math.min(rect.left, window.innerWidth - panelSize.width),
+        ),
+        top: Math.max(
+          12,
+          Math.min(rect.bottom + 6, window.innerHeight - panelSize.height),
+        ),
       });
     controller.show(id);
   }
@@ -128,7 +140,7 @@ export function DetailsPopover({
             id={id}
             role="region"
             aria-label={label}
-            className="item-popover"
+            className={`item-popover ${panelClassName ?? ""}`.trim()}
             style={position}
             tabIndex={0}
             onMouseEnter={cancelClose}

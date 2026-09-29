@@ -9,6 +9,7 @@ pub mod desktop;
 pub mod equipment_build;
 pub mod mechanics;
 pub mod presentation;
+pub mod preview;
 mod variants;
 use std::{
     error::Error,

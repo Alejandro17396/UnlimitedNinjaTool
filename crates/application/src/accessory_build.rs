@@ -7,10 +7,11 @@ use crate::{
         ConditionalDto, ContributionDto, enum_text, map_build, stat_name, support_of,
     },
     presentation::{self, BonusDto, FactDto},
+    preview::*,
 };
 use domain::*;
 use engine::accessory_build::*;
-use engine::equipment_build::BuildSource;
+use engine::equipment_build::{BuildSource, PreviewState};
 use serde::Serialize;
 
 #[derive(Debug, Clone, Serialize)]
@@ -20,6 +21,8 @@ pub struct AccessoryOptionDto {
     pub piece_id: PieceId,
     pub slot: AccessorySlot,
     pub attribute_family: AttributeFamily,
+    /// Family code of the canonical pair this piece's slot belongs to.
+    pub pair_family: String,
     pub name: String,
     pub stage: Stage,
     pub stage_label: String,
@@ -29,21 +32,8 @@ pub struct AccessoryOptionDto {
 #[derive(Debug, Serialize)]
 pub struct AccessoryOptionsDto {
     pub pieces: Vec<AccessoryOptionDto>,
-}
-/// Presentation only: `UNSPECIFIED` is a distinct, unranked stage and is never shown as BASE.
-fn stage_label(stage: &Stage) -> String {
-    if stage.0 == "UNSPECIFIED" {
-        "Stage not recorded".into()
-    } else {
-        stage.0.clone()
-    }
-}
-fn origin_stage(stage: &Stage) -> String {
-    if stage.0 == "UNSPECIFIED" {
-        "(stage not recorded)".into()
-    } else {
-        stage.0.clone()
-    }
+    /// Recorded bonuses per set and stage for the Library preview (independent of any build).
+    pub sets: Vec<SetPreviewDto>,
 }
 fn slot_label(slot: &AccessorySlot) -> String {
     presentation::label(&enum_text(slot))
@@ -78,6 +68,11 @@ fn options(snapshot: &CatalogueSnapshot) -> AppResult<Vec<AccessoryOptionDto>> {
                     piece_id: p.id.clone(),
                     slot: p.slot,
                     attribute_family: p.attribute_family,
+                    pair_family: ACCESSORY_PAIRS
+                        .iter()
+                        .find(|(_, slots)| slots.contains(&p.slot))
+                        .map(|(family, _)| enum_text(family))
+                        .unwrap_or_default(),
                     name: p.name.clone(),
                     stage: stage.clone(),
                     stage_label: stage_label(&stage),
@@ -105,12 +100,251 @@ fn options(snapshot: &CatalogueSnapshot) -> AppResult<Vec<AccessoryOptionDto>> {
     });
     Ok(result)
 }
+fn set_previews(snapshot: &CatalogueSnapshot) -> AppResult<Vec<SetPreviewDto>> {
+    let mut result = vec![];
+    for d in sets(snapshot) {
+        let mut stages = vec![];
+        for stage in accessory_progression(d)?.stages {
+            let mut bonuses = vec![];
+            for (category, slots) in ACCESSORY_PAIRS {
+                if let Some(b) = recorded_pair_bonus(d, slots, &stage) {
+                    let label = format!("{} pair", family_label(&category));
+                    bonuses.push(catalogue_bonus(
+                        b.into(),
+                        label.clone(),
+                        Some(enum_text(&category)),
+                        None,
+                        &format!("{} {} {label}", d.name, origin_stage(&stage)),
+                        d.pieces
+                            .iter()
+                            .filter(|p| slots.contains(&p.slot))
+                            .map(|p| p.id.0.clone())
+                            .collect(),
+                        &snapshot.stats,
+                    )?);
+                }
+            }
+            if let Some(b) = recorded_full_bonus(d, &stage) {
+                bonuses.push(catalogue_bonus(
+                    b.into(),
+                    format!("{}-piece bonus", b.required_pieces),
+                    None,
+                    Some(b.required_pieces),
+                    &format!("{} {} 8-piece", d.name, origin_stage(&stage)),
+                    d.pieces.iter().map(|p| p.id.0.clone()).collect(),
+                    &snapshot.stats,
+                )?);
+            }
+            stages.push(StagePreviewDto {
+                stage: stage.0.clone(),
+                stage_label: stage_label(&stage),
+                bonuses,
+            });
+        }
+        result.push(SetPreviewDto {
+            set_id: d.id.0.clone(),
+            set_name: d.name.clone(),
+            stages,
+        });
+    }
+    Ok(result)
+}
+/// Contextual previews: engine-resolved state of the inspected piece's pair and set.
+fn piece_previews(
+    raw: &AccessoryBuildResult,
+    name: &dyn Fn(&ContentId) -> String,
+    equipped: &[AccessoryOptionDto],
+    stats: &StatCatalogue,
+) -> AppResult<Vec<PiecePreviewDto>> {
+    let occupied: Vec<AccessorySlot> = raw
+        .loadout
+        .slots()
+        .into_iter()
+        .filter(|(_, s)| s.is_some())
+        .map(|(slot, _)| slot)
+        .collect();
+    let limited_by = |slots: &[AccessorySlot], stage: &Option<Stage>| {
+        (!slots.is_empty()).then(|| {
+            format!(
+                "Effective stage limited by {} ({})",
+                join_labels(slots.iter().map(slot_label).collect()),
+                stage.as_ref().map(stage_label).unwrap_or_default()
+            )
+        })
+    };
+    raw.piece_previews
+        .iter()
+        .map(|p| {
+            let set_name = name(&p.set_id);
+            let option = equipped
+                .iter()
+                .find(|o| o.set_id == p.set_id && o.piece_id == p.piece_id && o.stage == p.stage)
+                .ok_or("Accessory selection unavailable")?;
+            let pair = &p.pair;
+            let pair_label = format!("{} pair", family_label(&pair.category));
+            let pair_origin = |stage: &Stage, suffix: &str| {
+                format!("{set_name} {} {pair_label}{suffix}", origin_stage(stage))
+            };
+            let pair_row = BonusProgressDto {
+                kind: "PAIR",
+                label: pair_label.clone(),
+                threshold: None,
+                current: pair.current,
+                required: pair.required,
+                state: preview_state_code(pair.state),
+                reason: match pair.state {
+                    PreviewState::Incomplete => Some(format!(
+                        "Missing {}",
+                        join_labels(
+                            pair.slots
+                                .iter()
+                                .filter(|s| !occupied.contains(s))
+                                .map(slot_label)
+                                .collect()
+                        )
+                    )),
+                    PreviewState::Blocked => Some(format!(
+                        "Incompatible sets: {}",
+                        join_labels(
+                            std::iter::once(set_name.clone())
+                                .chain(pair.other_sets.iter().map(name))
+                                .collect()
+                        )
+                    )),
+                    PreviewState::Unavailable => {
+                        Some("No bonus is recorded for this stage combination".into())
+                    }
+                    PreviewState::Active => None,
+                },
+                note: match pair.state {
+                    PreviewState::Active => limited_by(&pair.limiting_slots, &pair.effective_stage),
+                    PreviewState::Incomplete if pair.potential.is_none() => Some(format!(
+                        "No {pair_label} bonus is recorded at {}",
+                        stage_label(&p.stage)
+                    )),
+                    _ => None,
+                },
+                effective_stage: pair.effective_stage.as_ref().map(|s| s.0.clone()),
+                effective_stage_label: pair.effective_stage.as_ref().map(stage_label),
+                support: pair.active.as_ref().map(|b| support_of(&b.effects)),
+                active: pair
+                    .active
+                    .as_ref()
+                    .map(|b| {
+                        bonus_dto(
+                            b.into(),
+                            pair_label.clone(),
+                            &pair_origin(&b.stage, ""),
+                            vec![],
+                            stats,
+                        )
+                    })
+                    .transpose()?,
+                potential: pair
+                    .potential
+                    .as_ref()
+                    .map(|b| {
+                        potential_dto(
+                            b.into(),
+                            pair_label.clone(),
+                            &pair_origin(&b.stage, " (potential)"),
+                            stats,
+                        )
+                    })
+                    .transpose()?,
+            };
+            let full = &p.full_set;
+            let full_label = format!("{set_name} full set");
+            let full_origin = |stage: &Stage, suffix: &str| {
+                format!("{set_name} {} 8-piece{suffix}", origin_stage(stage))
+            };
+            let full_row = BonusProgressDto {
+                kind: "FULL_SET",
+                label: full_label.clone(),
+                threshold: Some(full.required),
+                current: full.current,
+                required: full.required,
+                state: preview_state_code(full.state),
+                reason: match full.state {
+                    PreviewState::Incomplete => Some(format!(
+                        "Needs {}",
+                        plural(
+                            full.required - full.current,
+                            &format!("more {set_name} piece")
+                        )
+                    )),
+                    PreviewState::Blocked => Some(format!(
+                        "Requires all eight pieces from {set_name}; other sets equipped: {}",
+                        full.other_sets
+                            .iter()
+                            .map(name)
+                            .collect::<Vec<_>>()
+                            .join(", ")
+                    )),
+                    PreviewState::Unavailable => {
+                        Some("No 8-piece bonus is recorded for this stage combination".into())
+                    }
+                    PreviewState::Active => None,
+                },
+                note: match full.state {
+                    PreviewState::Active => limited_by(&full.limiting_slots, &full.effective_stage),
+                    PreviewState::Incomplete if full.potential.is_none() => Some(format!(
+                        "No 8-piece bonus is recorded at {}",
+                        stage_label(&p.stage)
+                    )),
+                    _ => None,
+                },
+                effective_stage: full.effective_stage.as_ref().map(|s| s.0.clone()),
+                effective_stage_label: full.effective_stage.as_ref().map(stage_label),
+                support: full.active.as_ref().map(|b| support_of(&b.effects)),
+                active: full
+                    .active
+                    .as_ref()
+                    .map(|b| {
+                        bonus_dto(
+                            b.into(),
+                            full_label.clone(),
+                            &full_origin(&b.stage, ""),
+                            vec![],
+                            stats,
+                        )
+                    })
+                    .transpose()?,
+                potential: full
+                    .potential
+                    .as_ref()
+                    .map(|b| {
+                        potential_dto(
+                            b.into(),
+                            full_label.clone(),
+                            &full_origin(&b.stage, " (potential)"),
+                            stats,
+                        )
+                    })
+                    .transpose()?,
+            };
+            Ok(PiecePreviewDto {
+                slot: enum_text(&p.slot),
+                piece_id: p.piece_id.0.clone(),
+                set_id: p.set_id.0.clone(),
+                set_name: set_name.clone(),
+                name: option.name.clone(),
+                stage: p.stage.0.clone(),
+                stage_label: stage_label(&p.stage),
+                contribution: option.stats.clone(),
+                set_progress: None,
+                bonuses: vec![pair_row, full_row],
+            })
+        })
+        .collect()
+}
 pub fn accessory_options(repository: &impl CatalogueRepository) -> AppResult<AccessoryOptionsDto> {
     let snapshot = repository
         .snapshot()?
         .ok_or("Catalogue has not been imported")?;
     Ok(AccessoryOptionsDto {
         pieces: options(&snapshot)?,
+        sets: set_previews(&snapshot)?,
     })
 }
 
@@ -154,6 +388,8 @@ pub struct AccessoryBuildDto {
     pub summary: Vec<ContributionDto>,
     pub ledger: Vec<ContributionDto>,
     pub conditional_effects: Vec<ConditionalDto>,
+    /// Contextual preview of each equipped piece, resolved by the engine.
+    pub previews: Vec<PiecePreviewDto>,
     pub raw: AccessoryBuildResult,
 }
 
@@ -378,8 +614,10 @@ pub fn evaluate_build(
         &source,
         &snapshot.stats,
     )?;
+    let previews = piece_previews(&raw, &name, &equipped, &snapshot.stats)?;
     Ok(AccessoryBuildDto {
         complete: equipped.len() == ACCESSORY_FULL_SET_PIECES,
+        previews,
         equipped,
         pairs,
         full_set,

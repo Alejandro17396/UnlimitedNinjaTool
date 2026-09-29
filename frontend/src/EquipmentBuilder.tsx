@@ -6,15 +6,18 @@ import {
   type EquipmentLoadout,
   type EquipmentOption,
   type EquipmentSelection,
+  type SetPreview,
   type SlotKey,
 } from "./api";
 import { BuildResultTabs } from "./BuildResults";
 import { CatalogueLibrary, StagePicker } from "./CatalogueLibrary";
 import { CollapsibleSection } from "./CollapsibleSection";
 import { t, tf, type MessageKey } from "./i18n";
-import { BonusText } from "./ItemDetailsPopover";
+import { BonusText, DetailsPopover } from "./ItemDetailsPopover";
 import { LoadoutSlotCard } from "./LoadoutSlotCard";
 import { Media } from "./Media";
+import { LibraryPreview, LoadoutPreview, bonusesFor } from "./PiecePreview";
+import { PopoverProvider } from "./PopoverProvider";
 import { useEvaluation } from "./useEvaluation";
 
 /** Pieces shown per Equipment Library page (2 columns x 3 rows on desktop). */
@@ -87,6 +90,7 @@ export function EquipmentBuilder({
   onChange: (next: EquipmentLoadout) => void;
 }) {
   const [options, setOptions] = useState<EquipmentOption[]>();
+  const [sets, setSets] = useState<SetPreview[]>([]);
   const [optionsError, setOptionsError] = useState("");
   const [attempt, setAttempt] = useState(0);
   const [choosing, setChoosing] = useState<string>();
@@ -97,7 +101,10 @@ export function EquipmentBuilder({
     equipmentBuilderApi
       .options()
       .then((r) => {
-        if (current) setOptions(r.pieces);
+        if (current) {
+          setOptions(r.pieces);
+          setSets(r.sets ?? []);
+        }
       })
       .catch((e) => {
         if (current) setOptionsError(errorMessage(e));
@@ -140,148 +147,187 @@ export function EquipmentBuilder({
   const error = optionsError || evaluation.error;
   const result = evaluation.result;
   return (
-    <section className="equipment-builder" aria-label={t("EquipmentBuilder")}>
-      <header className="builder-heading">
-        <div>
-          <span className="eyebrow">{t("ebEyebrow")}</span>
-          <h1>{t("EquipmentBuilder")}</h1>
-          <p className="muted">{t("ebIntro")}</p>
-        </div>
-        <button onClick={() => onChange(emptyLoadout())}>
-          {t("ebClearAll")}
-        </button>
-      </header>
-      <p className="notice">{t("ebNotice")}</p>
-      {error && (
-        <div role="alert" className="error">
-          {error}{" "}
-          <button
-            onClick={() => {
-              if (optionsError) setAttempt((a) => a + 1);
-              else evaluation.retry();
-            }}
-          >
-            {t("retry")}
+    <PopoverProvider scope="equipment-builder">
+      <section className="equipment-builder" aria-label={t("EquipmentBuilder")}>
+        <header className="builder-heading">
+          <div>
+            <span className="eyebrow">{t("ebEyebrow")}</span>
+            <h1>{t("EquipmentBuilder")}</h1>
+            <p className="muted">{t("ebIntro")}</p>
+          </div>
+          <button onClick={() => onChange(emptyLoadout())}>
+            {t("ebClearAll")}
           </button>
-        </div>
-      )}
-      {!options && !error && <p role="status">{t("ebLoading")}</p>}
-      {options && (
-        <>
-          <CatalogueLibrary
-            label={t("ebLibrary")}
-            items={pieces}
-            itemKey={(p) => p.key}
-            searchText={(p) => `${p.title} ${slotLabel(p.slot)}`}
-            searchPlaceholder={t("ebSearchPlaceholder")}
-            filters={filters}
-            pageSize={LIBRARY_PAGE_SIZE}
-            renderItem={(p) => {
-              const occupied = loadout[p.slot];
-              const equipped = p.variants.find((o) => same(o, occupied));
-              const stages = p.variants.map((o) => o.stage);
-              const action = t(occupied ? "libReplace" : "libAdd");
-              return (
-                <article className="library-card">
-                  <Media
-                    id={p.asset_id}
-                    name={p.title}
-                    className="piece-image"
-                  />
-                  <div className="library-card-body">
-                    <strong>{p.title}</strong>
-                    <span className="muted">
-                      {slotLabel(p.slot)} · {stages.join(" / ")}
-                    </span>
-                    {equipped && (
-                      <span className="tag">
-                        {tf("libEquipped", { stage: equipped.stage })}
-                      </span>
-                    )}
-                  </div>
-                  <button
-                    aria-label={tf("libAction", { action, title: p.title })}
-                    aria-expanded={
-                      stages.length > 1 ? choosing === p.key : undefined
-                    }
-                    onClick={() => {
-                      if (stages.length === 1) {
-                        place(p.slot, p.variants[0]);
-                        setChoosing(undefined);
-                      } else setChoosing(p.key);
-                    }}
-                  >
-                    {action}
-                  </button>
-                  {choosing === p.key && (
-                    <StagePicker
-                      title={p.title}
-                      stages={stages}
-                      onCancel={() => setChoosing(undefined)}
-                      onPick={(stage) => {
-                        place(
-                          p.slot,
-                          p.variants.find((o) => o.stage === stage) ?? null,
-                        );
-                        setChoosing(undefined);
-                      }}
-                    />
-                  )}
-                </article>
-              );
-            }}
-          />
-          <CollapsibleSection
-            className="current-loadout"
-            label={t("ebLoadout")}
-            summary={tf("ebEquippedCount", { count: equippedCount })}
-          >
-            <div className="loadout-slots">
-              {slots.map(({ key }) => {
-                const option = equippedOption(key);
-                const variants = option
-                  ? options.filter(
-                      (o) =>
-                        o.set_id === option.set_id &&
-                        o.piece_id === option.piece_id,
-                    )
-                  : [];
+        </header>
+        <p className="notice">{t("ebNotice")}</p>
+        {error && (
+          <div role="alert" className="error">
+            {error}{" "}
+            <button
+              onClick={() => {
+                if (optionsError) setAttempt((a) => a + 1);
+                else evaluation.retry();
+              }}
+            >
+              {t("retry")}
+            </button>
+          </div>
+        )}
+        {!options && !error && <p role="status">{t("ebLoading")}</p>}
+        {options && (
+          <>
+            <CatalogueLibrary
+              label={t("ebLibrary")}
+              items={pieces}
+              itemKey={(p) => p.key}
+              searchText={(p) => `${p.title} ${slotLabel(p.slot)}`}
+              searchPlaceholder={t("ebSearchPlaceholder")}
+              filters={filters}
+              pageSize={LIBRARY_PAGE_SIZE}
+              renderItem={(p) => {
+                const occupied = loadout[p.slot];
+                const equipped = p.variants.find((o) => same(o, occupied));
+                const stages = p.variants.map((o) => o.stage);
+                const action = t(occupied ? "libReplace" : "libAdd");
                 return (
-                  <LoadoutSlotCard
-                    key={key}
-                    label={slotLabel(key)}
-                    piece={
-                      option && {
-                        title: `${option.set_name} ${option.name}`,
-                        imageId: option.asset_id,
-                        stage: option.stage,
-                        stages: variants.map((o) => o.stage),
-                        stats: option.stats,
+                  <article className="library-card">
+                    <DetailsPopover
+                      label={tf("pvLibraryLabel", { title: p.title })}
+                      className="preview-trigger"
+                      panelClassName="builder-preview"
+                      panelSize={{ width: 440, height: 480 }}
+                      content={
+                        <LibraryPreview
+                          title={p.title}
+                          setName={p.set_name}
+                          kindLabel={t("pvType")}
+                          kind={p.kind}
+                          variants={p.variants.map((o) => ({
+                            stage: o.stage,
+                            stageLabel: o.stage,
+                            stats: o.stats,
+                          }))}
+                          bonusesAt={(stage) =>
+                            bonusesFor(sets, p.variants[0].set_id, stage)
+                          }
+                        />
                       }
-                    }
-                    onStage={(stage) =>
-                      place(
-                        key,
-                        variants.find((o) => o.stage === stage) ?? null,
-                      )
-                    }
-                    onRemove={() => place(key, null)}
-                  />
+                    >
+                      <Media
+                        id={p.asset_id}
+                        name={p.title}
+                        className="piece-image"
+                      />
+                    </DetailsPopover>
+                    <div className="library-card-body">
+                      <strong>{p.title}</strong>
+                      <span className="muted">
+                        {slotLabel(p.slot)} · {stages.join(" / ")}
+                      </span>
+                      {equipped && (
+                        <span className="tag">
+                          {tf("libEquipped", { stage: equipped.stage })}
+                        </span>
+                      )}
+                    </div>
+                    <button
+                      aria-label={tf("libAction", { action, title: p.title })}
+                      aria-expanded={
+                        stages.length > 1 ? choosing === p.key : undefined
+                      }
+                      onClick={() => {
+                        if (stages.length === 1) {
+                          place(p.slot, p.variants[0]);
+                          setChoosing(undefined);
+                        } else setChoosing(p.key);
+                      }}
+                    >
+                      {action}
+                    </button>
+                    {choosing === p.key && (
+                      <StagePicker
+                        title={p.title}
+                        stages={stages}
+                        onCancel={() => setChoosing(undefined)}
+                        onPick={(stage) => {
+                          place(
+                            p.slot,
+                            p.variants.find((o) => o.stage === stage) ?? null,
+                          );
+                          setChoosing(undefined);
+                        }}
+                      />
+                    )}
+                  </article>
                 );
-              })}
-            </div>
-          </CollapsibleSection>
-          <section
-            className="builder-results"
-            aria-label={t("ebResults")}
-            aria-busy={evaluation.pending}
-          >
-            {!result && !error && <p role="status">{t("ebEvaluating")}</p>}
-            {result && <Results result={result} stale={evaluation.pending} />}
-          </section>
-        </>
-      )}
-    </section>
+              }}
+            />
+            <CollapsibleSection
+              className="current-loadout"
+              label={t("ebLoadout")}
+              summary={tf("ebEquippedCount", { count: equippedCount })}
+            >
+              <div className="loadout-slots">
+                {slots.map(({ key }) => {
+                  const option = equippedOption(key);
+                  const variants = option
+                    ? options.filter(
+                        (o) =>
+                          o.set_id === option.set_id &&
+                          o.piece_id === option.piece_id,
+                      )
+                    : [];
+                  return (
+                    <LoadoutSlotCard
+                      key={key}
+                      label={slotLabel(key)}
+                      piece={
+                        option && {
+                          title: `${option.set_name} ${option.name}`,
+                          imageId: option.asset_id,
+                          stage: option.stage,
+                          stages: variants.map((o) => o.stage),
+                          stats: option.stats,
+                        }
+                      }
+                      onStage={(stage) =>
+                        place(
+                          key,
+                          variants.find((o) => o.stage === stage) ?? null,
+                        )
+                      }
+                      onRemove={() => place(key, null)}
+                      preview={
+                        option && (
+                          <LoadoutPreview
+                            preview={result?.previews?.find(
+                              (pv) => pv.slot === key.toUpperCase(),
+                            )}
+                            current={{
+                              piece_id: option.piece_id,
+                              stage: option.stage,
+                              title: `${option.set_name} ${option.name}`,
+                            }}
+                          />
+                        )
+                      }
+                    />
+                  );
+                })}
+              </div>
+            </CollapsibleSection>
+            <section
+              className="builder-results"
+              aria-label={t("ebResults")}
+              aria-busy={evaluation.pending}
+            >
+              {!result && !error && <p role="status">{t("ebEvaluating")}</p>}
+              {result && <Results result={result} stale={evaluation.pending} />}
+            </section>
+          </>
+        )}
+      </section>
+    </PopoverProvider>
   );
 }
 

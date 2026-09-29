@@ -160,6 +160,7 @@ export interface EquipmentOption extends EquipmentSelection {
 }
 export interface EquipmentOptions {
   pieces: EquipmentOption[];
+  sets: SetPreview[];
 }
 export interface BuildContribution {
   id: string;
@@ -185,6 +186,7 @@ export interface ConditionalEffect {
 }
 /** Result parts shared by every manual builder; all of it is computed by Rust. */
 export interface BuildCommon {
+  previews: PiecePreview[];
   summary: BuildContribution[];
   ledger: BuildContribution[];
   conditional_effects: ConditionalEffect[];
@@ -235,6 +237,8 @@ export interface AccessoryOption extends AccessorySelection {
   set_name: string;
   slot: AccessorySlot;
   attribute_family: AccessoryFamily;
+  /** Family code of the canonical pair the slot belongs to. */
+  pair_family: string;
   name: string;
   stage_label: string;
   stats: Fact[];
@@ -242,6 +246,7 @@ export interface AccessoryOption extends AccessorySelection {
 }
 export interface AccessoryOptions {
   pieces: AccessoryOption[];
+  sets: SetPreview[];
 }
 export type BonusState =
   "ACTIVE" | "MISSING_PIECES" | "DIFFERENT_SETS" | "NO_BONUS_RECORDED";
@@ -282,3 +287,55 @@ export const accessoryBuilderApi = {
   evaluate: (loadout: AccessoryLoadout) =>
     invoke<AccessoryBuild>("evaluate_accessory_build", { loadout }),
 };
+
+/** Build-aware state of a bonus, resolved by Rust. Presentation never derives it. */
+export type PreviewState = "ACTIVE" | "INCOMPLETE" | "BLOCKED" | "UNAVAILABLE";
+/** A bonus that is not granted; it is labelled with the stage it would have at the piece's stage. */
+export interface PotentialBonus {
+  stage: string;
+  stage_label: string;
+  support: string;
+  bonus: Bonus;
+}
+export interface BonusProgress {
+  kind: "THRESHOLD" | "PAIR" | "FULL_SET";
+  label: string;
+  threshold: number | null;
+  current: number;
+  required: number;
+  state: PreviewState;
+  reason: string | null;
+  note: string | null;
+  effective_stage: string | null;
+  effective_stage_label: string | null;
+  support: string | null;
+  /** The bonus really granted; present only when `state` is ACTIVE. */
+  active: Bonus | null;
+  potential: PotentialBonus | null;
+}
+/** Contextual preview of one equipped piece. */
+export interface PiecePreview {
+  slot: string;
+  piece_id: string;
+  set_id: string;
+  set_name: string;
+  name: string;
+  stage: string;
+  stage_label: string;
+  contribution: Fact[];
+  set_progress: { current: number; required: number } | null;
+  bonuses: BonusProgress[];
+}
+/** A recorded catalogue bonus (Library preview); independent of any build. */
+export interface CatalogueBonus {
+  label: string;
+  family: string | null;
+  threshold: number | null;
+  support: string;
+  text: Bonus;
+}
+export interface SetPreview {
+  set_id: string;
+  set_name: string;
+  stages: { stage: string; stage_label: string; bonuses: CatalogueBonus[] }[];
+}

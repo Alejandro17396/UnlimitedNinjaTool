@@ -2,8 +2,8 @@
 //! progression rule as Equipment (bounded by the lowest required piece); pairs need both
 //! required slots from one set, the 8-piece needs all eight from one set.
 use super::equipment_build::{
-    BuildContribution, BuildSource, BuildSummary, GrantedEffect, equipment_stage_rank,
-    grant_effects, progression_order, summarize, unbound_wearer,
+    BuildContribution, BuildSource, BuildSummary, GrantedEffect, PreviewState,
+    equipment_stage_rank, grant_effects, progression_order, summarize, unbound_wearer,
 };
 use super::*;
 
@@ -77,6 +77,70 @@ pub struct FullSetStatus {
     pub stage: Option<Stage>,
     pub bonus: Option<SetBonus>,
 }
+/// Progress of the pair containing the inspected piece. `potential` is the bonus recorded at the
+/// inspected piece's own stage while the pair is incomplete: a preview, never part of the ledger.
+#[derive(Debug, Clone, Serialize)]
+pub struct PairProgress {
+    pub category: AttributeFamily,
+    pub slots: [AccessorySlot; 2],
+    /// Pieces equipped in the pair's two slots, whatever their set.
+    pub current: usize,
+    pub required: usize,
+    pub state: PreviewState,
+    /// Sets of the other pieces of the pair when blocked (excluding the inspected piece's set).
+    pub other_sets: Vec<ContentId>,
+    /// When active below the inspected piece's own stage: slots of the pieces bounding the stage.
+    pub limiting_slots: Vec<AccessorySlot>,
+    pub effective_stage: Option<Stage>,
+    pub active: Option<PairBonus>,
+    pub potential: Option<PairBonus>,
+}
+/// Progress of the inspected piece's set toward the 8-piece bonus; only pieces of that set count.
+#[derive(Debug, Clone, Serialize)]
+pub struct FullSetProgress {
+    pub current: usize,
+    pub required: usize,
+    pub state: PreviewState,
+    /// Sets of the other equipped pieces; any of them blocks this set's 8-piece bonus.
+    pub other_sets: Vec<ContentId>,
+    pub limiting_slots: Vec<AccessorySlot>,
+    pub effective_stage: Option<Stage>,
+    pub active: Option<SetBonus>,
+    pub potential: Option<SetBonus>,
+}
+#[derive(Debug, Clone, Serialize)]
+pub struct AccessoryPiecePreview {
+    pub slot: AccessorySlot,
+    pub set_id: ContentId,
+    pub piece_id: PieceId,
+    pub stage: Stage,
+    pub pair: PairProgress,
+    pub full_set: FullSetProgress,
+}
+pub fn recorded_pair_bonus<'a>(
+    d: &'a AccessorySetDefinition,
+    key: [AccessorySlot; 2],
+    stage: &Stage,
+) -> Option<&'a PairBonus> {
+    d.pair_bonuses
+        .iter()
+        .chain(d.variants.iter().flat_map(|v| &v.pair_bonuses))
+        .find(|b| {
+            let mut slots = b.required_slots;
+            slots.sort();
+            slots == key && &b.stage == stage
+        })
+}
+pub fn recorded_full_bonus<'a>(
+    d: &'a AccessorySetDefinition,
+    stage: &Stage,
+) -> Option<&'a SetBonus> {
+    d.full_set_bonus
+        .iter()
+        .chain(d.variants.iter().filter_map(|v| v.full_set_bonus.as_ref()))
+        .find(|b| &b.stage == stage)
+}
+
 #[derive(Debug, Clone, Serialize)]
 pub struct AccessoryBuildResult {
     pub loadout: ManualAccessoryLoadout,
@@ -85,6 +149,8 @@ pub struct AccessoryBuildResult {
     pub summary: Vec<BuildSummary>,
     pub ledger: Vec<BuildContribution>,
     pub conditional_effects: Vec<GrantedEffect>,
+    /// One contextual preview per equipped piece, in slot order.
+    pub piece_previews: Vec<AccessoryPiecePreview>,
     pub evaluation: EvaluationResult,
 }
 
@@ -296,6 +362,107 @@ pub fn evaluate_accessory_build(
             full_set.bonus = Some(bonus.clone());
         }
     }
+    let mut piece_previews = vec![];
+    for (slot, selection) in loadout.slots() {
+        let Some(s) = selection else {
+            continue;
+        };
+        let (set_id, stage) = &selected[&slot];
+        let d = find(set_id)?;
+        let (index, (category, pair_slots)) = ACCESSORY_PAIRS
+            .iter()
+            .enumerate()
+            .find(|(_, (_, slots))| slots.contains(&slot))
+            .expect("every accessory slot belongs to a canonical pair");
+        let status = &pairs[index];
+        let mut pair = PairProgress {
+            category: *category,
+            slots: *pair_slots,
+            current: status.pieces.len(),
+            required: 2,
+            state: PreviewState::Unavailable,
+            other_sets: vec![],
+            limiting_slots: vec![],
+            effective_stage: None,
+            active: None,
+            potential: None,
+        };
+        match &status.state {
+            BonusState::Active => {
+                pair.state = PreviewState::Active;
+                pair.effective_stage = status.stage.clone();
+                pair.active = status.bonus.clone();
+                if status.stage.as_ref() != Some(stage) {
+                    pair.limiting_slots = status
+                        .pieces
+                        .iter()
+                        .filter(|p| Some(&p.stage) == status.stage.as_ref())
+                        .map(|p| p.slot)
+                        .collect();
+                }
+            }
+            BonusState::MissingPieces { .. } => {
+                pair.state = PreviewState::Incomplete;
+                pair.potential = recorded_pair_bonus(d, *pair_slots, stage).cloned();
+            }
+            BonusState::DifferentSets { .. } => {
+                pair.state = PreviewState::Blocked;
+                pair.other_sets = status
+                    .pieces
+                    .iter()
+                    .filter(|p| &p.set_id != set_id)
+                    .map(|p| p.set_id.clone())
+                    .collect();
+            }
+            BonusState::NoBonusRecorded => {}
+        }
+        let same_set = selected.values().filter(|(id, _)| id == set_id).count();
+        let other_sets: Vec<ContentId> = selected
+            .values()
+            .map(|(id, _)| id)
+            .filter(|id| *id != set_id)
+            .cloned()
+            .collect::<BTreeSet<_>>()
+            .into_iter()
+            .collect();
+        let mut full = FullSetProgress {
+            current: same_set,
+            required: ACCESSORY_FULL_SET_PIECES,
+            state: PreviewState::Unavailable,
+            other_sets: vec![],
+            limiting_slots: vec![],
+            effective_stage: None,
+            active: None,
+            potential: None,
+        };
+        if matches!(full_set.state, BonusState::Active) && full_set.set_id.as_ref() == Some(set_id)
+        {
+            full.state = PreviewState::Active;
+            full.effective_stage = full_set.stage.clone();
+            full.active = full_set.bonus.clone();
+            if full_set.stage.as_ref() != Some(stage) {
+                full.limiting_slots = selected
+                    .iter()
+                    .filter(|(_, (id, st))| id == set_id && Some(st) == full_set.stage.as_ref())
+                    .map(|(slot, _)| *slot)
+                    .collect();
+            }
+        } else if !other_sets.is_empty() {
+            full.state = PreviewState::Blocked;
+            full.other_sets = other_sets;
+        } else if same_set < ACCESSORY_FULL_SET_PIECES {
+            full.state = PreviewState::Incomplete;
+            full.potential = recorded_full_bonus(d, stage).cloned();
+        }
+        piece_previews.push(AccessoryPiecePreview {
+            slot,
+            set_id: set_id.clone(),
+            piece_id: s.piece_id.clone(),
+            stage: stage.clone(),
+            pair,
+            full_set: full,
+        });
+    }
     finish(&mut out, stats)?;
     Ok(AccessoryBuildResult {
         loadout: loadout.clone(),
@@ -304,6 +471,7 @@ pub fn evaluate_accessory_build(
         summary: summarize(&ledger),
         ledger,
         conditional_effects,
+        piece_previews,
         evaluation: out,
     })
 }

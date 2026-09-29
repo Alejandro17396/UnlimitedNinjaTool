@@ -95,3 +95,6 @@ The IPC request is `{loadout: {weapon, armor, headband, cloak, boots, belt}}`; e
 
 ## M5C: accessory build request/result (not catalogue content)
 The IPC request is `{loadout: {headband, necklace, pendant, amulet, bangle, bracelet, gloves, ring}}`; each field is null or `{set_id, piece_id, stage}`. Unknown fields and invalid references, slots or stages are rejected. The result includes equipped pieces, the four `pairs` and the `full_set` status (state, set, effective stage, chosen bonus, reason), active_bonuses, summary, ledger, conditional_effects and raw engine data. No content schema, pack version or SQL migration changes. See ADR-023.
+
+## M5C.1: preview DTOs (not catalogue content)
+Both options DTOs gain `sets` (recorded bonuses per set and stage for the Library preview) and accessory options gain `pair_family`. Both build DTOs gain `previews`: one entry per equipped piece with `contribution`, an optional `set_progress` (Equipment) and `bonuses` rows carrying `state` (`ACTIVE`, `INCOMPLETE`, `BLOCKED`, `UNAVAILABLE`), `current`/`required`, `effective_stage`, `active` and `potential`. Additive only; the engine result exposes the same data as `piece_previews`. See ADR-024.
