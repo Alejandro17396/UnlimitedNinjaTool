@@ -5,6 +5,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 pub mod catalogue;
 pub mod desktop;
+pub mod equipment_build;
 pub mod mechanics;
 pub mod presentation;
 mod variants;

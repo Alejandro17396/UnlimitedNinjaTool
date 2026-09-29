@@ -3,6 +3,8 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::BTreeMap;
 
+mod equipment_build;
+pub use equipment_build::*;
 mod assets;
 pub use assets::*;
 mod mechanics;

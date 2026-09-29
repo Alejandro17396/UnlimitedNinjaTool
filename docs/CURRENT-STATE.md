@@ -1,6 +1,10 @@
 # Current state — start here
 
-Last reviewed: **2026-09-28**, against the source, tests and Git history. This is the permanent entry point for continuing development without chat history. Follow linked reports/ADRs for detail; historical milestone reports are not necessarily current status.
+Last reviewed: **2026-09-29**, against the source, tests and Git history. This is the permanent entry point for continuing development without chat history. Follow linked reports/ADRs for detail; historical milestone reports are not necessarily current status.
+
+## Milestone 5B — accepted and closed
+
+Manual Equipment Builder v1 is accepted and formally closed (2026-09-29) after the user's final visual review of the revised UX. Baseline `0014717`; the closure commit is titled `feat(builder): close M5B manual Equipment Builder` (resolve its hash with Git). See [M5B report](16-milestone-5b-status.md) and [ADR-021](adr/ADR-021-manual-equipment-builder.md). A catalogue-first, collapsible Equipment Library (search, Add/Replace, stage chooser) feeds six temporary slots (3x2 grid) that read existing Equipment snapshots; results are shown in tabs; Rust resolves mixed-stage 2/4/6 bonuses, static contributions and granted conditional effects. React only maintains selections and renders results. No builds are persisted and no other builder has started.
 
 ## Milestone 5A — accepted and closed
 
@@ -8,7 +12,7 @@ Catalogue Seed Expansion is accepted and formally closed (2026-09-28). The user 
 
 ## Phase and Git anchors
 
-**Milestone 4.1 and Milestone 5A are formally closed.** On 2026-09-28 the release was opened, closed and reopened through Windows Explorer. Its Technical view confirmed the physical user SQLite path and sibling release assets, and catalogue/media checks passed. Catalogue refinement is accepted; no builder has started. See [refinement status](14-catalogue-refinement-status.md) and [M4.1 acceptance](13-milestone-4-1-status.md).
+**Milestones 4.1, 5A and 5B are formally closed.** On 2026-09-28 the release was opened, closed and reopened through Windows Explorer. Its Technical view confirmed the physical user SQLite path and sibling release assets, and catalogue/media checks passed. Catalogue refinement is accepted. M5B was accepted and closed on 2026-09-29; no next milestone is authorized yet, so await the user's next objective. See [refinement status](14-catalogue-refinement-status.md) and [M4.1 acceptance](13-milestone-4-1-status.md).
 
 | Phase | Status |
 | --- | --- |
@@ -18,12 +22,13 @@ Catalogue Seed Expansion is accepted and formally closed (2026-09-28). The user 
 | Milestone 4 | Player catalogue, original prose, explicit media and Structured Effects delivered. Subsequent user-launch defect is tracked in 4.1. |
 | Milestone 4.1 | Repair/backup, runtime diagnostics, presentation fixes and regression tests implemented; Explorer-context acceptance passed; formally closed. |
 | Milestone 5A | Catalogue expansion, independent display/source/editorial data and confirmed mechanics registry accepted and closed; see M5A report. |
+| Milestone 5B | Manual Equipment Builder (catalogue-first, collapsible sections, tabbed results) accepted and formally closed 2026-09-29. |
 | Catalogue refinement | Equipment/Accessories original bonuses, BASE/R2 variants, readable targets and item popovers implemented; accepted and closed. |
 
 - Historical M3/M4 closure baseline: **`81a2c9bbef80e53215b10b042b2e240b10fa7695`** (M3/M4). This historical baseline has the launch-context defect below; “closed” does not mean bug-free.
 - Historical M4.1 implementation checkpoint: **`07f05e16a8e11e9a4e1e54633b84519e19b677b9`** (existing M4.1 work preserved, not a milestone closure).
 - M2 baseline: `4bd3d4cb2c861b4b84edc7dd6bd0d2ff99db9e5e`.
-- Branch at handoff: `feat/milestone-1-rust-core`. Use `git log -3 --oneline` and `git status` for the latest documentation commit/current checkout. No stash or old chat is needed to recover the implementation. The coherent closure commit is titled `feat(catalogue): close M4.1 and M5A with expanded seeds and native acceptance`; resolve its hash with Git. No next milestone is authorized by this handoff.
+- Branch at handoff: `feat/milestone-1-rust-core`. Use `git log -3 --oneline` and `git status` for the latest documentation commit/current checkout. No stash or old chat is needed to recover the implementation. The coherent closure commit is titled `feat(catalogue): close M4.1 and M5A with expanded seeds and native acceptance`; resolve its hash with Git. M5B is closed by its own commit, `feat(builder): close M5B manual Equipment Builder`; resolve its hash with Git. Await the user's next objective.
 
 ## Working capabilities and architecture
 
@@ -35,8 +40,8 @@ Catalogue Seed Expansion is accepted and formally closed (2026-09-28). The user 
 | `crates/engine` | Static contributions, awakening group resolution, targeting, loadout validation, bonuses, immunities and provenance ledger. Exact recorded per-stage piece stats; no storage/UI or named-ninja mechanics. |
 | `crates/application` | JSON Schema + Serde loading, use cases and repository interfaces. `desktop.rs`: list/detail/demo DTOs and embedded pack. `presentation.rs`: player read models. CLI evaluates JSON cases. |
 | `crates/persistence` | SQLite adapter, migration `001_catalogue.sql`, transactional snapshot import/read and consistent backup; import/list/evaluate CLI. No media bytes. |
-| `src-tauri` | `unlimited-ninja-desktop` crate: bootstrap, paths, bounded legacy repair, blocking Rust work, seven catalogue/evaluation commands plus `get_runtime_paths`. `media.rs` resolves registered asset IDs. |
-| `frontend` | React/TypeScript/Vite, English resources, DTO rendering, `DataTable`, `PlayerDetail`, `ItemDetailsPopover`, variant selection, `Media`, Technical diagnostics. No SQL or gameplay calculations. |
+| `src-tauri` | `unlimited-ninja-desktop` crate: bootstrap, paths, bounded legacy repair, blocking Rust work, catalogue/evaluation commands, `get_runtime_paths` and two read-only Equipment Builder commands. `media.rs` resolves registered asset IDs. |
+| `frontend` | React/TypeScript/Vite, English resources, DTO rendering, `DataTable`, `PlayerDetail`, `ItemDetailsPopover`, `EquipmentBuilder` with reusable `CatalogueLibrary`/`CollapsibleSection`/`LoadoutSlotCard`/`Tabs`/`useEvaluation`, variant selection, `Media`, Technical diagnostics. No SQL or gameplay calculations. |
 | `data`, `schemas`, `assets` | Natsu, Nezuko, Shodai, Yin-Yang, Senju, Izanami, Iron Will, Radiance and Guren fixtures; pack 0.4.0, content reader 0.3/0.4 (set fixtures 0.4), eleven explicit registrations in `data/assets.json`. App version 0.1.0 is separate. Unused legacy assets are retained. |
 | `tools/desktop-smoke.mjs` | Real Windows executable/WebView2/SQLite tests; isolated data, unrelated working directory, media checks after reopen. Outputs stay under ignored `target/`. |
 
@@ -68,7 +73,7 @@ All nine entries, supplied equipment variants, normalized/original bonus evidenc
 
 A source-only bonus rendering artifact (a stray `0` for an empty notes array) was found during acceptance and corrected with a frontend regression. No domain/data changes were needed for that correction. The release was rebuilt for final verification.
 
-Wait for the user's next objective. No builder or broader milestone has begun.
+M5B added the independent manual Equipment Builder and is closed. No other builder or milestone has started; await the user's next objective.
 
 ## Limits and deliberately deferred work
 
@@ -76,9 +81,11 @@ Wait for the user's next objective. No builder or broader milestone has begun.
 - Piece fixtures contain only recorded snapshots: Yin-Yang BASE/R2, Izanami BASE/R1/R2, Iron Will BASE/R2, Radiance/Guren BASE and Senju at an unknown stage. Yin-Yang R1, Iron Will R1 and additional accessory stages are absent. Unknown stage is not BASE; absent stats are not extrapolated. Unrecorded Nezuko/Shodai attributes and media retain fallbacks.
 - Only English resources/Rust presentation labels exist. Current media renderer supports PNG/JPEG/GIF/WebP; an EXE copied without resources cannot display bundled assets.
 - WebView2 test startup has timed out under host load; readiness/navigation waits are bounded. Automated tests are separate from the completed Explorer-context acceptance.
-- No Equipment/Accessory/Ninja/Formation builders, profiles, saved builds, drag and drop, optimizers, ScenarioEvaluator, combat simulator, administrative editor, online datapacks, thumbnail generation, media cache/manager or mass import/conversion. Installer/signing distribution is not delivered.
+- No Accessory/Ninja/Formation builders, profiles, saved builds, drag and drop, optimizers, ScenarioEvaluator, combat simulator, administrative editor, online datapacks, thumbnail generation, media cache/manager or mass import/conversion. Installer/signing distribution is not delivered.
 
 ## Validation and commands
+
+M5B closure checks, 2026-09-29: 86 Rust tests, 38 frontend tests, five Python reference cases (run through run_one; the tracked report was not regenerated) and four real desktop tests pass. cargo fmt, warning-free workspace/all-target Clippy, frontend formatting and TypeScript/Vite build pass. Tauri debug and optimized release builds pass. The release executable was launched from an unrelated working directory and exercised through real WebView2/IPC against the user database: media from the sibling assets directory, Equipment Library, mixed progression (2-piece R2 / 4-piece R1 / 6-piece BASE), Static Summary breakdown, conditional effects, Replace, collapse/expand and Clear All; the user SQLite file was byte-identical afterwards. User visual acceptance recorded 2026-09-29. See the M5B report.
 
 M5A: 75 Rust tests, 25 frontend tests and five Python reference cases pass. Rust formatting, warning-free workspace/all-target Clippy, frontend formatting and TypeScript/Vite build pass. Tauri debug build passes. Tauri release build and three real desktop tests pass, including all new sets and original evidence. See the M5A report.
 
@@ -119,7 +126,7 @@ Import replaces the full catalogue transactionally; back up real data first. `UN
 
 ## Reading order and maintenance
 
-1. [Milestone 5A](15-milestone-5a-status.md), [ADR-020](adr/ADR-020-catalogue-mechanics-and-source-evidence.md), then [Catalogue refinement](14-catalogue-refinement-status.md), [ADR-019: variants and originals](adr/ADR-019-set-catalogue-variants-and-original-bonuses.md), [M4.1 diagnosis/acceptance](13-milestone-4-1-status.md), [ADR-018: bounded repair/runtime paths](adr/ADR-018-known-catalogue-repair-and-runtime-paths.md).
+1. [Milestone 5B](16-milestone-5b-status.md), [ADR-021](adr/ADR-021-manual-equipment-builder.md), then [Milestone 5A](15-milestone-5a-status.md), [ADR-020](adr/ADR-020-catalogue-mechanics-and-source-evidence.md), then [Catalogue refinement](14-catalogue-refinement-status.md), [ADR-019: variants and originals](adr/ADR-019-set-catalogue-variants-and-original-bonuses.md), [M4.1 diagnosis/acceptance](13-milestone-4-1-status.md), [ADR-018: bounded repair/runtime paths](adr/ADR-018-known-catalogue-repair-and-runtime-paths.md).
 2. [Architecture](06-application-architecture.md), [ADR-010: Rust](adr/ADR-010-rust-production-core.md), [ADR-011: UI boundary](adr/ADR-011-thin-tauri-react-boundary.md), [ADR-012: SQLite](adr/ADR-012-sqlite-behind-rust.md).
 3. [Assets/persistence](10-assets-and-persistence.md), [ADR-014: explicit assets](adr/ADR-014-explicit-catalogue-assets.md), [ADR-015: transactions](adr/ADR-015-transactional-catalogue-repository.md), [ADR-016: desktop bootstrap](adr/ADR-016-desktop-catalogue-slice.md), [ADR-017: original prose/media](adr/ADR-017-catalogue-presentation-and-local-media.md).
 4. [Core limits](09-milestone-1-status.md), [domain](01-domain-model.md), [schema](03-data-schema.md), [open questions](04-open-questions.md), [static calculation](05-static-calculation.md), [ADR-008: ledger](adr/ADR-008-ledger-before-final-resolution.md), [ADR-009: scenarios](adr/ADR-009-static-vs-scenario-effects.md).

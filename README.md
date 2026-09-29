@@ -16,6 +16,8 @@ This revision freezes the first application architecture before production imple
 
 ## Implementation status
 
+**Milestone 5B accepted and closed (2026-09-29):** temporary six-slot Equipment Builder, mixed progression resolved in Rust, static summary/full ledger and conditional effects. No build persistence or other builders. See [M5B report](docs/16-milestone-5b-status.md) and [ADR-021](docs/adr/ADR-021-manual-equipment-builder.md).
+
 **Milestone 5A accepted and closed (2026-09-28):** nine catalogue definitions, Izanami BASE/R1/R2, Iron Will BASE/R2, Radiance/Guren BASE, normalized display with original evidence, confirmed stat aliases, status registry and validated damage/timing contracts. No scenario evaluator or builders. Reference pack 0.4.0. See [M5A status](docs/15-milestone-5a-status.md) and [ADR-020](docs/adr/ADR-020-catalogue-mechanics-and-source-evidence.md).
 
 **Catalogue refinement implemented (2026-09-28):** Equipment/Accessories original bonus text, Yin-Yang BASE/R2 selection, correct Self/ally/enemy target labels and accessible item popovers. Content reader accepts 0.3/0.4; reference pack was 0.3.0 at that milestone. R1 remains absent until supplied. Exact archived reference catalogues upgrade with backup; custom catalogues remain untouched. See [refinement status](docs/14-catalogue-refinement-status.md) and [ADR-019](docs/adr/ADR-019-set-catalogue-variants-and-original-bonuses.md). M4.1 Explorer-context acceptance passed on 2026-09-28, including close/reopen.
@@ -29,7 +31,7 @@ npm ci
 npm run tauri -- dev
 ```
 
-The workspace includes `src-tauri` (`unlimited-ninja-desktop`) and `frontend/`. Checks on 2026-09-28: 75 Rust tests, 25 frontend tests and five inherited Python cases pass. Three real Windows desktop tests pass; final Explorer-context release acceptance closes M4.1 and M5A. Builders, scenarios, optimizers and media management remain deferred. [Milestone 3](docs/11-milestone-3-status.md) documents the persistent desktop vertical slice.
+The workspace includes `src-tauri` (`unlimited-ninja-desktop`) and `frontend/`. Checks on 2026-09-29: 86 Rust tests, 38 frontend tests and five inherited Python cases pass. Four real Windows desktop tests pass; final Explorer-context release acceptance closes M4.1 and M5A. Other builders, scenarios, optimizers and media management remain deferred. [Milestone 3](docs/11-milestone-3-status.md) documents the persistent desktop vertical slice.
 
 For the optimized executable run `npm run tauri -- build --no-bundle`, then `target/release/unlimited-ninja-desktop.exe`. Keep its sibling `assets/` resources with the executable. Custom catalogues are never automatically replaced. ADR-018/019 permit backed-up upgrades only of exact archived reference packs; see CURRENT-STATE for completed native acceptance and deferred scope.
 

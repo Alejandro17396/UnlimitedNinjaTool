@@ -85,3 +85,7 @@ Content 0.4 variants and original bonus text round-trip through the existing ori
 ## Milestone 5A
 
 Pack 0.4.0 contains nine definitions and the same eleven asset registrations. New sets use placeholders. Status definitions persist in stats_document; display/editorial fields persist in content JSON. No SQL table migration. Matching archived reference packs 0.1/0.2/0.3 upgrade with backup; custom packs remain untouched. Legacy CC Resistance references normalize compatibly on read; source text is never rewritten. See ADR-020.
+
+## M5B persistence boundary
+
+Manual Equipment builds are temporary session selections only. Builder commands read existing snapshots and explicit AssetId references; no build table, migration, import or startup repair change. Native desktop coverage checks unchanged SQLite bytes after edits and Clear All. Existing images/placeholders use the same media component/protocol.

@@ -1,0 +1,329 @@
+//! Read-only catalogue-backed manual builder use cases and presentation DTOs.
+use crate::{
+    AppResult,
+    catalogue::*,
+    presentation::{self, BonusDto, EffectRowDto, FactDto},
+};
+use domain::*;
+use engine::equipment_build::*;
+use serde::Serialize;
+
+#[derive(Debug, Clone, Serialize)]
+pub struct EquipmentOptionDto {
+    pub set_id: ContentId,
+    pub set_name: String,
+    pub piece_id: PieceId,
+    pub slot: EquipmentSlot,
+    pub weapon_kind: Option<WeaponKind>,
+    pub name: String,
+    pub stage: Stage,
+    pub stats: Vec<FactDto>,
+    pub asset_id: Option<String>,
+}
+#[derive(Debug, Serialize)]
+pub struct EquipmentOptionsDto {
+    pub pieces: Vec<EquipmentOptionDto>,
+}
+#[derive(Debug, Serialize)]
+pub struct ActiveBonusDto {
+    pub set_id: ContentId,
+    pub set_name: String,
+    pub threshold: usize,
+    pub support: CalculationSupport,
+    pub text: BonusDto,
+}
+#[derive(Debug, Serialize)]
+pub struct ContributionDto {
+    pub id: String,
+    pub stat: String,
+    pub value: String,
+    pub operation: String,
+    pub cap: String,
+    pub stacking: String,
+    pub source: String,
+}
+#[derive(Debug, Serialize)]
+pub struct ConditionalDto {
+    pub id: String,
+    pub source: String,
+    pub support: CalculationSupport,
+    pub timing: String,
+    pub reason: String,
+    pub rows: Vec<EffectRowDto>,
+}
+#[derive(Debug, Serialize)]
+pub struct EquipmentBuildDto {
+    pub equipped: Vec<EquipmentOptionDto>,
+    pub complete: bool,
+    pub active_bonuses: Vec<ActiveBonusDto>,
+    pub summary: Vec<ContributionDto>,
+    pub ledger: Vec<ContributionDto>,
+    pub conditional_effects: Vec<ConditionalDto>,
+    pub raw: EquipmentBuildResult,
+}
+fn enum_text(v: &impl Serialize) -> String {
+    serde_json::to_value(v).unwrap().as_str().unwrap().into()
+}
+fn stat_name(id: &StatId, stats: &StatCatalogue) -> String {
+    stats
+        .stats
+        .iter()
+        .find(|s| s.id == *id)
+        .map(|s| s.display_name.clone())
+        .unwrap_or_else(|| id.0.clone())
+}
+fn options(snapshot: &CatalogueSnapshot) -> AppResult<Vec<EquipmentOptionDto>> {
+    let mut result = vec![];
+    for d in snapshot.contents.iter().filter_map(|c| {
+        if let Content::EquipmentSetDefinition(d) = c {
+            Some(d)
+        } else {
+            None
+        }
+    }) {
+        for stage in available_stages(d)? {
+            for p in &d.pieces {
+                let name = presentation::label(
+                    &p.weapon_kind
+                        .as_ref()
+                        .map(enum_text)
+                        .unwrap_or_else(|| enum_text(&p.slot)),
+                );
+                let values = d
+                    .piece_stats_at(&p.id, &stage)
+                    .ok_or("Piece stats unavailable")?;
+                result.push(EquipmentOptionDto {
+                    set_id: d.id.clone(),
+                    set_name: d.name.clone(),
+                    piece_id: p.id.clone(),
+                    slot: p.slot,
+                    weapon_kind: p.weapon_kind,
+                    name,
+                    stage: stage.clone(),
+                    stats: values
+                        .iter()
+                        .map(|s| FactDto {
+                            label: stat_name(&s.stat_id, &snapshot.stats),
+                            value: s.value.to_string(),
+                            growth: None,
+                        })
+                        .collect(),
+                    asset_id: snapshot
+                        .assets
+                        .entity_assets
+                        .iter()
+                        .find(|a| a.entity_id.0 == p.id.0 && a.role == AssetRole::ItemImage)
+                        .map(|a| a.asset_id.as_str().to_owned()),
+                });
+            }
+        }
+    }
+    result.sort_by(|a, b| {
+        (&a.set_name, a.slot, &a.piece_id).cmp(&(&b.set_name, b.slot, &b.piece_id))
+    });
+    Ok(result)
+}
+pub fn equipment_options(repository: &impl CatalogueRepository) -> AppResult<EquipmentOptionsDto> {
+    let snapshot = repository
+        .snapshot()?
+        .ok_or("Catalogue has not been imported")?;
+    Ok(EquipmentOptionsDto {
+        pieces: options(&snapshot)?,
+    })
+}
+fn contribution(
+    id: String,
+    stat: &StatId,
+    operation: Operation,
+    value: f64,
+    metadata: (Option<CapPolicy>, &Option<String>),
+    source: String,
+    stats: &StatCatalogue,
+) -> ContributionDto {
+    let formatted = match operation {
+        Operation::AddFlat => format!("{value:+}"),
+        Operation::AddPercentPoints => format!("{value:+}%"),
+        Operation::ReducePercentPoints => format!("Reduce {value}%"),
+        Operation::MultiplyCurrent => format!("×{value}"),
+    };
+    ContributionDto {
+        id,
+        stat: stat_name(stat, stats),
+        value: formatted,
+        operation: presentation::label(&enum_text(&operation)),
+        cap: metadata
+            .0
+            .map(|c| presentation::label(&enum_text(&c)))
+            .unwrap_or_else(|| "Not specified".into()),
+        stacking: metadata
+            .1
+            .as_deref()
+            .map(presentation::label)
+            .unwrap_or_else(|| "Not specified".into()),
+        source,
+    }
+}
+pub fn evaluate_build(
+    repository: &impl CatalogueRepository,
+    loadout: &ManualEquipmentLoadout,
+) -> AppResult<EquipmentBuildDto> {
+    let snapshot = repository
+        .snapshot()?
+        .ok_or("Catalogue has not been imported")?;
+    let definitions: Vec<_> = snapshot
+        .contents
+        .iter()
+        .filter_map(|c| {
+            if let Content::EquipmentSetDefinition(d) = c {
+                Some(d)
+            } else {
+                None
+            }
+        })
+        .collect();
+    let raw = evaluate_equipment_build(loadout, &definitions, &snapshot.stats)?;
+    let available = options(&snapshot)?;
+    let mut equipped = vec![];
+    for (_, s) in loadout.slots() {
+        if let Some(s) = s {
+            equipped.push(
+                available
+                    .iter()
+                    .find(|o| {
+                        o.set_id == s.set_id && o.piece_id == s.piece_id && o.stage == s.stage
+                    })
+                    .ok_or("Equipment selection unavailable")?
+                    .clone(),
+            );
+        }
+    }
+    let name = |id: &ContentId| {
+        definitions
+            .iter()
+            .find(|d| d.id == *id)
+            .unwrap()
+            .name
+            .clone()
+    };
+    let source = |s: &BuildSource| {
+        let part = s
+            .piece_id
+            .as_ref()
+            .and_then(|id| {
+                equipped
+                    .iter()
+                    .find(|p| p.piece_id == *id && p.set_id == s.set_id)
+            })
+            .map(|p| p.name.clone())
+            .unwrap_or_else(|| format!("{}-piece bonus", s.threshold.unwrap_or(0)));
+        format!("{} {} {part}", name(&s.set_id), s.stage.0)
+    };
+    let active_bonuses = raw
+        .active_bonuses
+        .iter()
+        .map(|a| {
+            let b = &a.bonus;
+            let support = if b
+                .effects
+                .iter()
+                .any(|e| e.calculation_support == CalculationSupport::None)
+            {
+                CalculationSupport::None
+            } else if b
+                .effects
+                .iter()
+                .any(|e| e.calculation_support == CalculationSupport::Partial)
+            {
+                CalculationSupport::Partial
+            } else {
+                CalculationSupport::Full
+            };
+            Ok(ActiveBonusDto {
+                set_id: a.set_id.clone(),
+                set_name: name(&a.set_id),
+                threshold: b.required_pieces,
+                support,
+                text: BonusDto {
+                    heading: format!("{}-piece bonus", b.required_pieces),
+                    stage: b.stage.0.clone(),
+                    rows: presentation::rows(
+                        &b.effects,
+                        &format!(
+                            "{} {} {}-piece",
+                            name(&a.set_id),
+                            b.stage.0,
+                            b.required_pieces
+                        ),
+                        &snapshot.stats,
+                    )?,
+                    source_text: b.source_text.clone(),
+                    display_text: b.display_text.clone(),
+                    editorial_notes: b.editorial_notes.clone(),
+                    piece_ids: vec![],
+                },
+            })
+        })
+        .collect::<AppResult<Vec<_>>>()?;
+    let ledger = raw
+        .ledger
+        .iter()
+        .enumerate()
+        .map(|(i, c)| {
+            let e = &c.entry;
+            contribution(
+                i.to_string(),
+                &e.stat_id,
+                e.operation,
+                e.value,
+                (e.cap_policy, &e.stacking_rule),
+                source(&c.source),
+                &snapshot.stats,
+            )
+        })
+        .collect();
+    let summary = raw
+        .summary
+        .iter()
+        .enumerate()
+        .map(|(i, g)| {
+            contribution(
+                i.to_string(),
+                &g.stat_id,
+                g.operation,
+                g.value,
+                (g.cap_policy, &g.stacking_rule),
+                format!("{} contributions", g.ledger_indices.len()),
+                &snapshot.stats,
+            )
+        })
+        .collect();
+    let conditional_effects = raw
+        .conditional_effects
+        .iter()
+        .enumerate()
+        .map(|(i, c)| {
+            let origin = source(&c.source);
+            Ok(ConditionalDto {
+                id: i.to_string(),
+                source: origin.clone(),
+                support: c.effect.calculation_support,
+                timing: c.effect.resolution_timing.clone(),
+                reason: c.reason.clone(),
+                rows: presentation::rows(
+                    std::slice::from_ref(&c.effect),
+                    &origin,
+                    &snapshot.stats,
+                )?,
+            })
+        })
+        .collect::<AppResult<Vec<_>>>()?;
+    Ok(EquipmentBuildDto {
+        complete: equipped.len() == 6,
+        equipped,
+        active_bonuses,
+        summary,
+        ledger,
+        conditional_effects,
+        raw,
+    })
+}

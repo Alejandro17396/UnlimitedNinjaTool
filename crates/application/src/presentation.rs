@@ -192,7 +192,11 @@ fn number(n: f64) -> String {
         n.to_string()
     }
 }
-fn rows(effects: &[Effect], source: &str, stats: &StatCatalogue) -> AppResult<Vec<EffectRowDto>> {
+pub(crate) fn rows(
+    effects: &[Effect],
+    source: &str,
+    stats: &StatCatalogue,
+) -> AppResult<Vec<EffectRowDto>> {
     let mut rows = vec![];
     for e in effects {
         for (i, action) in e.actions.iter().enumerate() {

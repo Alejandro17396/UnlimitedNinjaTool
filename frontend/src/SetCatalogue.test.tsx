@@ -161,7 +161,7 @@ it("switches stats, originals and structured effects together while retaining Te
         : [],
   );
   render(<App />);
-  await user.click(screen.getByRole("button", { name: /Equipment/ }));
+  await user.click(screen.getByRole("button", { name: /Equipment$/ }));
   await user.click(await screen.findByRole("button", { name: /Yin-Yang/ }));
   expect(await screen.findByText("78500")).toBeInTheDocument();
   expect(screen.getByText(bonus.source_text!)).toBeInTheDocument();

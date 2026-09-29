@@ -130,3 +130,66 @@ export function errorMessage(error: unknown): string {
   }
   return t("connectionError");
 }
+
+export type EquipmentSlot =
+  "WEAPON" | "ARMOR" | "HEADBAND" | "CLOAK" | "BOOTS" | "BELT";
+export type SlotKey =
+  "weapon" | "armor" | "headband" | "cloak" | "boots" | "belt";
+export interface EquipmentSelection {
+  set_id: string;
+  piece_id: string;
+  stage: string;
+}
+export type EquipmentLoadout = Record<SlotKey, EquipmentSelection | null>;
+export interface EquipmentOption extends EquipmentSelection {
+  set_name: string;
+  slot: EquipmentSlot;
+  weapon_kind: string | null;
+  name: string;
+  stats: Fact[];
+  asset_id: string | null;
+}
+export interface EquipmentOptions {
+  pieces: EquipmentOption[];
+}
+export interface BuildContribution {
+  id: string;
+  stat: string;
+  value: string;
+  operation: string;
+  cap: string;
+  stacking: string;
+  source: string;
+}
+/** Engine result kept for Technical; summary rows expose the ledger indices they aggregate. */
+export interface EquipmentBuildRaw {
+  summary?: { ledger_indices: number[] }[];
+  [key: string]: unknown;
+}
+export interface EquipmentBuild {
+  equipped: EquipmentOption[];
+  complete: boolean;
+  active_bonuses: {
+    set_id: string;
+    set_name: string;
+    threshold: number;
+    support: string;
+    text: Bonus;
+  }[];
+  summary: BuildContribution[];
+  ledger: BuildContribution[];
+  conditional_effects: {
+    id: string;
+    source: string;
+    support: string;
+    timing: string;
+    reason: string;
+    rows: EffectRow[];
+  }[];
+  raw: EquipmentBuildRaw;
+}
+export const equipmentBuilderApi = {
+  options: () => invoke<EquipmentOptions>("get_equipment_builder_options"),
+  evaluate: (loadout: EquipmentLoadout) =>
+    invoke<EquipmentBuild>("evaluate_equipment_build", { loadout }),
+};

@@ -320,3 +320,7 @@ y estas otras partes todavía no pueden resolverse.
 ```
 
 Esa salida es suficiente para construir el catálogo, los builders manuales y la primera versión del cálculo estático sin inventar fórmulas del juego.
+
+## M5B: unbound Equipment evaluation
+
+Group pieces by set and independently resolve 2/4/6 to the highest recorded stage with at least that many pieces at that rank or higher. Static SELF effects reuse the existing evaluator; Ninja/formation filters remain unresolved without real context. The build summary additionally partitions by stacking and cap policy; multipliers remain individual, flat values never combine with percentages. Granted event effects carry their original actions and provenance but do not execute. ADR-021 and the M5B report contain examples and tested boundaries.

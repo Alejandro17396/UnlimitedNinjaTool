@@ -1,4 +1,5 @@
 //! Deterministic static contribution evaluation; final HUD formulas remain unresolved.
+pub mod equipment_build;
 use domain::*;
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};

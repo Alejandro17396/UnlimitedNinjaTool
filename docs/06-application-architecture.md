@@ -410,3 +410,7 @@ ADR-019 adds content 0.4 set variants while preserving 0.3 loading and stable pi
 ## Milestone 5A catalogue contracts
 
 Domain owns typed damage/status applications and declarative status compositions. Application validates references and confirmed stat-ID compatibility; the existing stat catalogue snapshot carries status definitions through persistence. React displays normalized prose plus expandable original evidence. No event execution was added. See ADR-020.
+
+## M5B: manual builder boundary
+
+React selections -> typed Tauri request -> application catalogue snapshot -> engine Equipment build -> rich application DTO -> React rendering. Domain owns the six-slot transient loadout, engine owns stage/threshold resolution and contributions, application owns labels/assets/evidence DTOs. `get_equipment_builder_options` and `evaluate_equipment_build` use the existing read-only repository boundary. No SQL writes or gameplay rules in React. See ADR-021.

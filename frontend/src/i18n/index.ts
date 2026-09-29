@@ -6,3 +6,13 @@ export const locale: Locale = "en";
 export function t(key: MessageKey, language: Locale = locale): string {
   return resources[language][key];
 }
+/** Fills {name} placeholders, e.g. tf("slotEmpty", { slot: "Armor" }). */
+export function tf(
+  key: MessageKey,
+  values: Record<string, string | number>,
+  language: Locale = locale,
+): string {
+  return t(key, language).replace(/\{(\w+)\}/g, (m, name: string) =>
+    name in values ? String(values[name]) : m,
+  );
+}

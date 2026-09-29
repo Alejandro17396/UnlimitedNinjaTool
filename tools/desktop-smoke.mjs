@@ -190,7 +190,7 @@ test(
       ]) {
         await page
           .getByRole("navigation")
-          .getByRole("button", { name: new RegExp(category) })
+          .getByRole("button", { name: new RegExp(`${category}$`) })
           .click();
         await page.getByRole("button", { name: new RegExp(name) }).click();
         await expect(page.locator(".piece-card")).toHaveCount(8);
@@ -316,7 +316,7 @@ test(
       ]) {
         await page
           .getByRole("navigation")
-          .getByRole("button", { name: new RegExp(category) })
+          .getByRole("button", { name: new RegExp(`${category}$`) })
           .click();
         await page.getByRole("searchbox").fill(name);
         await page.getByRole("button", { name: new RegExp(name) }).click();
@@ -476,6 +476,156 @@ test(
       await expect(app.page.getByRole("alert")).toContainText(
         "Database unavailable",
       );
+      assert.deepEqual(app.errors, []);
+    } finally {
+      await app.close();
+    }
+  },
+);
+
+test(
+  "real desktop: manual Equipment Builder evaluates mixed progression without persistence",
+  { timeout: 120_000 },
+  async () => {
+    const data = join(suite, "builder");
+    const app = await start(data, "M5B-builder");
+    try {
+      const page = app.page;
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      const before = await readFile(join(data, "catalogue.sqlite"));
+      await page
+        .getByRole("button", { name: "Equipment Builder", exact: true })
+        .click();
+      const library = page.getByRole("region", {
+        name: "Equipment Library",
+        exact: true,
+      });
+      await expect(library).toBeVisible();
+      // Catalogue-first flow: search a piece, Add it (or Replace the slot's piece), choose a stage.
+      const addPiece = async (title, stage) => {
+        await library.getByRole("searchbox").fill(title);
+        await library
+          .getByRole("button", { name: new RegExp(`^(Add|Replace) ${title}$`) })
+          .click();
+        await library
+          .getByRole("button", { name: `${stage} ${title}`, exact: true })
+          .click();
+      };
+      for (const [piece, stage] of [
+        ["Kunai", "R2"],
+        ["Armor", "R2"],
+        ["Headband", "R1"],
+        ["Cloak", "R1"],
+        ["Boots", "BASE"],
+        ["Belt", "BASE"],
+      ])
+        await addPiece(`Izanami ${piece}`, stage);
+      const bonuses = page.getByRole("tabpanel", { name: /Active Bonuses/ });
+      await expect(
+        bonuses.getByRole("heading", { name: /Izanami.*2-piece.*R2/ }),
+      ).toBeVisible();
+      await expect(
+        bonuses.getByRole("heading", { name: /Izanami.*4-piece.*R1/ }),
+      ).toBeVisible();
+      await expect(
+        bonuses.getByRole("heading", { name: /Izanami.*6-piece.*BASE/ }),
+      ).toBeVisible();
+      await bonuses
+        .getByText("Original source", { exact: true })
+        .last()
+        .click();
+      await expect(bonuses.getByText(/Screenshot shows Attack/)).toBeVisible();
+      await page
+        .getByRole("heading", { name: "Equipment Builder", exact: true })
+        .scrollIntoViewIfNeeded();
+      await page.screenshot({
+        path: join(suite, "M5B-mixed-progression.png"),
+        fullPage: false,
+      });
+      await page
+        .getByRole("tablist", { name: "Build result views" })
+        .scrollIntoViewIfNeeded();
+      await page.screenshot({
+        path: join(suite, "M5B-result-tabs.png"),
+        fullPage: false,
+      });
+      // A stage can be changed from the equipped card without removing the piece.
+      const armorStage = page
+        .getByRole("group", { name: "Armor", exact: true })
+        .getByRole("combobox", { name: "Armor stage", exact: true });
+      await armorStage.selectOption("R1");
+      await expect(
+        bonuses.getByRole("heading", { name: /Izanami.*2-piece.*R1/ }),
+      ).toBeVisible();
+      await armorStage.selectOption("R2");
+      await expect(
+        bonuses.getByRole("heading", { name: /Izanami.*2-piece.*R2/ }),
+      ).toBeVisible();
+      await page.getByRole("tab", { name: /^Static Summary/ }).click();
+      const summary = page.getByRole("tabpanel", { name: /Static Summary/ });
+      await expect(
+        summary.getByRole("cell", { name: "+164000", exact: true }),
+      ).toBeVisible();
+      // A summary row expands into the ledger contributions Rust aggregated for it.
+      await summary.getByRole("button", { name: "Expand row" }).first().click();
+      await expect(
+        summary.getByText("Contributions forming this total").first(),
+      ).toBeVisible();
+      await expect(summary.getByRole("listitem").first()).toBeVisible();
+      // Sections collapse manually; their headings keep a summary and the results stay reachable.
+      const libraryHeading = page.getByRole("button", {
+        name: /^Equipment Library/,
+      });
+      const loadoutHeading = page.getByRole("button", {
+        name: /^Current Loadout/,
+      });
+      await libraryHeading.click();
+      await loadoutHeading.click();
+      await expect(loadoutHeading).toContainText("6 / 6 equipped");
+      await expect(libraryHeading).toHaveAttribute("aria-expanded", "false");
+      await page
+        .getByRole("tablist", { name: "Build result views" })
+        .scrollIntoViewIfNeeded();
+      await page.screenshot({
+        path: join(suite, "M5B-collapsed.png"),
+        fullPage: false,
+      });
+      await libraryHeading.click();
+      await loadoutHeading.click();
+      await expect(library.getByRole("searchbox")).toHaveValue("Izanami Belt");
+      await page.getByRole("tab", { name: /^Conditional Effects/ }).click();
+      await expect(
+        page
+          .getByRole("tabpanel", { name: /Conditional Effects/ })
+          .getByText(/AFTER_SKILL/),
+      ).toBeVisible();
+      // Replacing the weapon keeps a single weapon and re-evaluates through Rust.
+      await addPiece("Izanami Scroll", "R2");
+      await page.getByRole("tab", { name: /^Static Summary/ }).click();
+      await expect(
+        summary.getByRole("cell", { name: "Strategy Attack", exact: true }),
+      ).toBeVisible();
+      await library.getByRole("searchbox").fill("Iron Will Kunai");
+      await library
+        .getByRole("button", { name: "Replace Iron Will Kunai", exact: true })
+        .click();
+      assert.deepEqual(
+        await library
+          .getByRole("group", { name: "Choose stage for Iron Will Kunai" })
+          .getByRole("button")
+          .allTextContents(),
+        ["BASE", "R2", "✕"],
+      );
+      await page.keyboard.press("Escape");
+      await page
+        .getByRole("button", { name: "Clear All", exact: true })
+        .click();
+      await expect(
+        page.getByText("0 / 6 equipped", { exact: false }),
+      ).toBeVisible();
+      assert.deepEqual(await readFile(join(data, "catalogue.sqlite")), before);
       assert.deepEqual(app.errors, []);
     } finally {
       await app.close();

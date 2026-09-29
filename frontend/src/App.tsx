@@ -9,6 +9,7 @@ import {
   type Summary,
 } from "./api";
 
+import { EquipmentBuilder, emptyLoadout } from "./EquipmentBuilder";
 import { t } from "./i18n";
 import { RuntimeDetails } from "./RuntimeDetails";
 import { Media } from "./Media";
@@ -398,7 +399,10 @@ function Evaluator() {
   );
 }
 export default function App() {
-  const [view, setView] = useState<Category | "Evaluator">("Ninjas");
+  const [view, setView] = useState<Category | "Evaluator" | "EquipmentBuilder">(
+    "Ninjas",
+  );
+  const [loadout, setLoadout] = useState(emptyLoadout);
   return (
     <div className="app">
       <aside className="sidebar">
@@ -422,6 +426,14 @@ export default function App() {
           ))}
         </nav>
         <div className="nav-divider" />
+        <span className="nav-label">{t("builders")}</span>
+        <button
+          aria-current={view === "EquipmentBuilder" ? "page" : undefined}
+          onClick={() => setView("EquipmentBuilder")}
+        >
+          {t("EquipmentBuilder")}
+        </button>
+
         <span className="nav-label">{t("laboratory")}</span>
         <button
           className="eval-nav"
@@ -440,9 +452,13 @@ export default function App() {
           <span>
             {t("workspace")} <b>/</b> {t(view)}
           </span>
-          <span className="tag">{t("readOnly")}</span>
+          <span className="tag">
+            {view === "EquipmentBuilder" ? t("temporaryBuild") : t("readOnly")}
+          </span>
         </header>
-        {view === "Evaluator" ? (
+        {view === "EquipmentBuilder" ? (
+          <EquipmentBuilder loadout={loadout} onChange={setLoadout} />
+        ) : view === "Evaluator" ? (
           <Evaluator />
         ) : (
           <Catalogue key={view} category={view} />

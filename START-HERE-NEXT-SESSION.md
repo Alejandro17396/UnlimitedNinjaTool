@@ -1,6 +1,6 @@
 # Start Here — Next Implementation Session
 
-**Read [docs/CURRENT-STATE.md](docs/CURRENT-STATE.md) first.** It is the maintained handoff entry point. Milestones 4.1 and 5A are formally closed after native Explorer-context acceptance on 2026-09-28. Wait for the next user objective before starting a builder.
+**Read [docs/CURRENT-STATE.md](docs/CURRENT-STATE.md) first.** It is the maintained handoff entry point. Milestones 4.1 and 5A are formally closed after native Explorer-context acceptance on 2026-09-28. M5B Equipment Builder is also accepted and closed (2026-09-29). Do not start M5C or another builder until the user gives the next objective. Read the M5B report and ADR-021 first.
 
 Milestones 1, 2A, 2, 3 and 4 have been implemented and checked on Windows. Start with `docs/15-milestone-5a-status.md` and ADR-020, then `docs/14-catalogue-refinement-status.md` and ADR-019, then `docs/13-milestone-4-1-status.md` and ADR-018, then `docs/12-milestone-4-status.md` and ADR-017 (ADR-016 documents the desktop foundation), then the architecture and assets/persistence documents. `docs/09-milestone-1-status.md` preserves the original core/environment report. Inspect `git status` before proceeding; milestone implementation and a closure commit are separate steps.
 

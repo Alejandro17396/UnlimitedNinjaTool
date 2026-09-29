@@ -59,3 +59,7 @@ No convertir estas preguntas en suposiciones silenciosas.
 Confirmed catalogue registry semantics supersede the older broad status questions above for supplied definitions. Strong State(20%) affects both stats; Radiance ranks absolute current HP and deals NORMAL Strategy damage. Guren group chance is once per activation; Water includes eligible self; reactions wait for the entire attack and require survival. AFTER_SKILL means after complete skill resolution.
 
 Still open: equal-value ranking ties, other unconfirmed timing and chance semantics of future content. None block catalogue storage. Forbid Fury has no supplied full profile. Upwind ALL ENEMIES is accepted from wording without independent empirical verification. Senju stage, Yin-Yang R1 and Iron Will R1 remain unrecorded.
+
+## Before Ninja Builder (M5B follow-up)
+
+Supply real Ninja/formation context before resolving nature/role/character-dependent Equipment effects or weapon compatibility. Define final-stat formulas and cross-source cap/stacking resolution before converting contributions into HUD values. Future progression labels outside BASE/Rn require an explicit ordering policy. Scenario ranking ties, timing and future chance wording remain open; none blocks temporary Equipment contribution evaluation. No saved-build contract is introduced by M5B.

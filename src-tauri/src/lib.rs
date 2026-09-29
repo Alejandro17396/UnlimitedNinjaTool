@@ -163,6 +163,26 @@ async fn evaluate_demo(state: tauri::State<'_, DesktopState>) -> Result<Evaluati
     .await
 }
 
+#[tauri::command]
+async fn get_equipment_builder_options(
+    state: tauri::State<'_, DesktopState>,
+) -> Result<application::equipment_build::EquipmentOptionsDto, ApiError> {
+    blocking(state.inner().clone(), |r| {
+        application::equipment_build::equipment_options(r).map_err(ApiError::from_read)
+    })
+    .await
+}
+#[tauri::command]
+async fn evaluate_equipment_build(
+    state: tauri::State<'_, DesktopState>,
+    loadout: domain::ManualEquipmentLoadout,
+) -> Result<application::equipment_build::EquipmentBuildDto, ApiError> {
+    blocking(state.inner().clone(), move |r| {
+        application::equipment_build::evaluate_build(r, &loadout).map_err(ApiError::from_read)
+    })
+    .await
+}
+
 pub fn run() {
     tauri::Builder::default()
         .register_asynchronous_uri_scheme_protocol("catalogue-asset", |ctx, request, responder| {
@@ -238,6 +258,8 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            get_equipment_builder_options,
+            evaluate_equipment_build,
             list_ninjas,
             get_ninja,
             list_equipment_sets,

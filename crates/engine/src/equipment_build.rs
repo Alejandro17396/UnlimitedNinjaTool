@@ -1,0 +1,259 @@
+//! Manual Equipment evaluation reuses static actions and threshold resolution.
+use super::*;
+
+#[derive(Debug, Clone, Serialize)]
+pub struct BuildSource {
+    pub set_id: ContentId,
+    pub stage: Stage,
+    pub piece_id: Option<PieceId>,
+    pub threshold: Option<usize>,
+}
+#[derive(Debug, Clone, Serialize)]
+pub struct BuildContribution {
+    pub source: BuildSource,
+    pub entry: LedgerEntry,
+}
+#[derive(Debug, Clone, Serialize)]
+pub struct BuildSummary {
+    pub stat_id: StatId,
+    pub operation: Operation,
+    pub value: f64,
+    pub stacking_rule: Option<String>,
+    pub cap_policy: Option<CapPolicy>,
+    pub ledger_indices: Vec<usize>,
+}
+#[derive(Debug, Clone, Serialize)]
+pub struct GrantedEffect {
+    pub source: BuildSource,
+    pub effect: Effect,
+    pub reason: String,
+}
+#[derive(Debug, Clone, Serialize)]
+pub struct ActiveEquipmentBonus {
+    pub set_id: ContentId,
+    pub bonus: SetBonus,
+}
+#[derive(Debug, Clone, Serialize)]
+pub struct EquipmentBuildResult {
+    pub loadout: ManualEquipmentLoadout,
+    pub active_bonuses: Vec<ActiveEquipmentBonus>,
+    pub summary: Vec<BuildSummary>,
+    pub ledger: Vec<BuildContribution>,
+    pub conditional_effects: Vec<GrantedEffect>,
+    pub evaluation: EvaluationResult,
+}
+
+/// Known progression family only; unknown labels require an explicit future policy.
+pub fn equipment_stage_rank(stage: &Stage) -> Result<u32> {
+    if stage.0 == "BASE" {
+        return Ok(0);
+    }
+    stage
+        .0
+        .strip_prefix('R')
+        .and_then(|n| n.parse().ok())
+        .filter(|n| *n > 0)
+        .ok_or_else(|| invalid(format!("Unsupported equipment progression: {}", stage.0)))
+}
+pub fn available_stages(d: &EquipmentSetDefinition) -> Result<Vec<Stage>> {
+    let mut stages = vec![d.progression_stage_of_source.clone()];
+    stages.extend(d.variants.iter().map(|v| v.stage.clone()));
+    let mut ranked = stages
+        .into_iter()
+        .map(|s| Ok((equipment_stage_rank(&s)?, s)))
+        .collect::<Result<Vec<_>>>()?;
+    ranked.sort_by_key(|(r, _)| *r);
+    if ranked.windows(2).any(|w| w[0].0 == w[1].0) {
+        return Err(invalid("Duplicate equipment progression rank"));
+    }
+    Ok(ranked.into_iter().map(|(_, s)| s).collect())
+}
+
+/// Preserve cap/stacking boundaries. Multipliers and unknown stacking remain individual.
+pub fn summarize(ledger: &[BuildContribution]) -> Vec<BuildSummary> {
+    let mut result: Vec<BuildSummary> = vec![];
+    for (index, contribution) in ledger.iter().enumerate() {
+        let e = &contribution.entry;
+        let additive = e.operation != Operation::MultiplyCurrent
+            && e.stacking_rule.as_deref().is_none_or(|s| s == "ADDITIVE");
+        if let Some(group) = result.iter_mut().find(|g| {
+            additive
+                && g.stat_id == e.stat_id
+                && g.operation == e.operation
+                && g.stacking_rule == e.stacking_rule
+                && g.cap_policy == e.cap_policy
+        }) {
+            group.value += e.value;
+            group.ledger_indices.push(index);
+        } else {
+            result.push(BuildSummary {
+                stat_id: e.stat_id.clone(),
+                operation: e.operation,
+                value: e.value,
+                stacking_rule: e.stacking_rule.clone(),
+                cap_policy: e.cap_policy,
+                ledger_indices: vec![index],
+            });
+        }
+    }
+    result
+}
+
+pub fn evaluate_equipment_build(
+    loadout: &ManualEquipmentLoadout,
+    definitions: &[&EquipmentSetDefinition],
+    stats: &StatCatalogue,
+) -> Result<EquipmentBuildResult> {
+    // An internal contribution recipient, never a Ninja definition. Filters are gated below.
+    let owner = Actor {
+        actor_id: "equipment:wearer".into(),
+        team: "wearer".into(),
+        character_id: "equipment:unbound".into(),
+        role: NinjaRole::Support,
+        combat_type: None,
+        nature: Nature::None,
+        character_group_ids: vec![],
+        is_main_character: false,
+        active: true,
+        alive: true,
+    };
+    let mut out = EvaluationResult::default();
+    let mut ledger = vec![];
+    let mut groups: BTreeMap<ContentId, Vec<Stage>> = BTreeMap::new();
+    let find = |id: &ContentId| {
+        definitions
+            .iter()
+            .copied()
+            .find(|d| d.id == *id)
+            .ok_or_else(|| invalid(format!("Unknown equipment set {id}")))
+    };
+    for (slot, selection) in loadout.slots() {
+        let Some(s) = selection else {
+            continue;
+        };
+        let d = find(&s.set_id)?;
+        let p = d
+            .pieces
+            .iter()
+            .find(|p| p.id == s.piece_id)
+            .ok_or_else(|| invalid(format!("Unknown piece {} in {}", s.piece_id, s.set_id)))?;
+        if p.slot != slot {
+            return Err(invalid("Equipment piece does not match selected slot"));
+        }
+        if (slot == EquipmentSlot::Weapon) != p.weapon_kind.is_some() {
+            return Err(invalid(
+                "Weapon kind must be present only in the weapon slot",
+            ));
+        }
+        if !available_stages(d)?.contains(&s.stage) {
+            return Err(invalid("Equipment variant is unavailable"));
+        }
+        let values = d
+            .piece_stats_at(&p.id, &s.stage)
+            .ok_or_else(|| invalid("Piece stats unavailable"))?;
+        let start = out.ledger.len();
+        piece_stats(&d.id, &owner, &p.id, values, &mut out);
+        let source = BuildSource {
+            set_id: d.id.clone(),
+            stage: s.stage.clone(),
+            piece_id: Some(p.id.clone()),
+            threshold: None,
+        };
+        ledger.extend(
+            out.ledger[start..]
+                .iter()
+                .cloned()
+                .map(|entry| BuildContribution {
+                    source: source.clone(),
+                    entry,
+                }),
+        );
+        groups
+            .entry(d.id.clone())
+            .or_default()
+            .push(s.stage.clone());
+    }
+    let mut active_bonuses = vec![];
+    let mut conditional_effects = vec![];
+    for (id, stages) in groups {
+        let d = find(&id)?;
+        let order = available_stages(d)?;
+        let selected = choose_bonus(
+            d.set_bonuses
+                .iter()
+                .chain(d.variants.iter().flat_map(|v| &v.set_bonuses)),
+            &stages,
+            &order,
+        )?;
+        for bonus in selected {
+            if ![2, 4, 6].contains(&bonus.required_pieces) {
+                return Err(invalid("Unsupported equipment threshold"));
+            }
+            let source = BuildSource {
+                set_id: id.clone(),
+                stage: bonus.stage.clone(),
+                piece_id: None,
+                threshold: Some(bonus.required_pieces),
+            };
+            for effect in &bonus.effects {
+                let start = out.ledger.len();
+                let unresolved = out.unresolved_effects.len();
+                let inactive = out.inactive_effects.len();
+                let t = &effect.target;
+                // No fabricated nature, role or ally/enemy context can produce static contributions.
+                let wearer_only = t.side == Side::Self_
+                    && t.roles.is_empty()
+                    && t.natures.is_empty()
+                    && t.combat_types.is_empty()
+                    && t.character_ids.is_empty()
+                    && t.character_group_ids.is_empty()
+                    && t.is_main_character.is_none();
+                if effect.trigger == "ALWAYS" && !wearer_only {
+                    out.active_effect_ids.insert(effect.id.clone());
+                    out.unresolved_effects.push(record(
+                        &id,
+                        &owner,
+                        effect,
+                        "NINJA_OR_FORMATION_CONTEXT_REQUIRED",
+                    ));
+                } else {
+                    apply_effect(&id, &owner, std::slice::from_ref(&owner), effect, &mut out);
+                }
+                ledger.extend(
+                    out.ledger[start..]
+                        .iter()
+                        .cloned()
+                        .map(|entry| BuildContribution {
+                            source: source.clone(),
+                            entry,
+                        }),
+                );
+                let reasons: BTreeSet<_> = out.unresolved_effects[unresolved..]
+                    .iter()
+                    .chain(&out.inactive_effects[inactive..])
+                    .map(|r| r.reason.clone())
+                    .collect();
+                if !reasons.is_empty() {
+                    conditional_effects.push(GrantedEffect {
+                        source: source.clone(),
+                        effect: effect.clone(),
+                        reason: reasons.into_iter().collect::<Vec<_>>().join(", "),
+                    });
+                }
+            }
+            active_bonuses.push(ActiveEquipmentBonus {
+                set_id: id.clone(),
+                bonus: bonus.clone(),
+            });
+        }
+    }
+    finish(&mut out, stats)?;
+    Ok(EquipmentBuildResult {
+        loadout: loadout.clone(),
+        active_bonuses,
+        summary: summarize(&ledger),
+        ledger,
+        conditional_effects,
+        evaluation: out,
+    })
+}
