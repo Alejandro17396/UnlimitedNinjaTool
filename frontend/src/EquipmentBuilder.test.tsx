@@ -491,7 +491,7 @@ it("ignores late results after editing and exposes evaluation errors with retry"
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
 });
 
-it("keeps temporary selections when navigating back, without storage or future builder links", async () => {
+it("keeps temporary selections when navigating back, without storage", async () => {
   const user = userEvent.setup();
   render(<App />);
   await user.click(screen.getByRole("button", { name: "Equipment Builder" }));
@@ -504,9 +504,6 @@ it("keeps temporary selections when navigating back, without storage or future b
   expect(
     within(slot("Weapon")).getByRole("combobox", { name: "Weapon stage" }),
   ).toHaveValue("R2");
-  expect(
-    screen.queryByRole("button", { name: "Accessory Builder" }),
-  ).not.toBeInTheDocument();
 });
 
 const evaluations = () =>

@@ -61,10 +61,10 @@ pub struct EquipmentBuildDto {
     pub conditional_effects: Vec<ConditionalDto>,
     pub raw: EquipmentBuildResult,
 }
-fn enum_text(v: &impl Serialize) -> String {
+pub(crate) fn enum_text(v: &impl Serialize) -> String {
     serde_json::to_value(v).unwrap().as_str().unwrap().into()
 }
-fn stat_name(id: &StatId, stats: &StatCatalogue) -> String {
+pub(crate) fn stat_name(id: &StatId, stats: &StatCatalogue) -> String {
     stats
         .stats
         .iter()
@@ -163,6 +163,82 @@ fn contribution(
         source,
     }
 }
+/// The weakest support declared by any contained effect.
+pub(crate) fn support_of(effects: &[Effect]) -> CalculationSupport {
+    if effects
+        .iter()
+        .any(|e| e.calculation_support == CalculationSupport::None)
+    {
+        CalculationSupport::None
+    } else if effects
+        .iter()
+        .any(|e| e.calculation_support == CalculationSupport::Partial)
+    {
+        CalculationSupport::Partial
+    } else {
+        CalculationSupport::Full
+    }
+}
+/// Ledger, summary and conditional-effect DTOs shared by the Equipment and Accessory builders.
+pub(crate) fn map_build(
+    ledger: &[BuildContribution],
+    summary: &[BuildSummary],
+    conditional: &[GrantedEffect],
+    source: &dyn Fn(&BuildSource) -> String,
+    stats: &StatCatalogue,
+) -> AppResult<(
+    Vec<ContributionDto>,
+    Vec<ContributionDto>,
+    Vec<ConditionalDto>,
+)> {
+    let ledger_rows = ledger
+        .iter()
+        .enumerate()
+        .map(|(i, c)| {
+            let e = &c.entry;
+            contribution(
+                i.to_string(),
+                &e.stat_id,
+                e.operation,
+                e.value,
+                (e.cap_policy, &e.stacking_rule),
+                source(&c.source),
+                stats,
+            )
+        })
+        .collect();
+    let summary_rows = summary
+        .iter()
+        .enumerate()
+        .map(|(i, g)| {
+            contribution(
+                i.to_string(),
+                &g.stat_id,
+                g.operation,
+                g.value,
+                (g.cap_policy, &g.stacking_rule),
+                format!("{} contributions", g.ledger_indices.len()),
+                stats,
+            )
+        })
+        .collect();
+    let conditional_rows = conditional
+        .iter()
+        .enumerate()
+        .map(|(i, c)| {
+            let origin = source(&c.source);
+            Ok(ConditionalDto {
+                id: i.to_string(),
+                source: origin.clone(),
+                support: c.effect.calculation_support,
+                timing: c.effect.resolution_timing.clone(),
+                reason: c.reason.clone(),
+                rows: presentation::rows(std::slice::from_ref(&c.effect), &origin, stats)?,
+            })
+        })
+        .collect::<AppResult<Vec<_>>>()?;
+    Ok((ledger_rows, summary_rows, conditional_rows))
+}
 pub fn evaluate_build(
     repository: &impl CatalogueRepository,
     loadout: &ManualEquipmentLoadout,
@@ -223,21 +299,7 @@ pub fn evaluate_build(
         .iter()
         .map(|a| {
             let b = &a.bonus;
-            let support = if b
-                .effects
-                .iter()
-                .any(|e| e.calculation_support == CalculationSupport::None)
-            {
-                CalculationSupport::None
-            } else if b
-                .effects
-                .iter()
-                .any(|e| e.calculation_support == CalculationSupport::Partial)
-            {
-                CalculationSupport::Partial
-            } else {
-                CalculationSupport::Full
-            };
+            let support = support_of(&b.effects);
             Ok(ActiveBonusDto {
                 set_id: a.set_id.clone(),
                 set_name: name(&a.set_id),
@@ -264,59 +326,13 @@ pub fn evaluate_build(
             })
         })
         .collect::<AppResult<Vec<_>>>()?;
-    let ledger = raw
-        .ledger
-        .iter()
-        .enumerate()
-        .map(|(i, c)| {
-            let e = &c.entry;
-            contribution(
-                i.to_string(),
-                &e.stat_id,
-                e.operation,
-                e.value,
-                (e.cap_policy, &e.stacking_rule),
-                source(&c.source),
-                &snapshot.stats,
-            )
-        })
-        .collect();
-    let summary = raw
-        .summary
-        .iter()
-        .enumerate()
-        .map(|(i, g)| {
-            contribution(
-                i.to_string(),
-                &g.stat_id,
-                g.operation,
-                g.value,
-                (g.cap_policy, &g.stacking_rule),
-                format!("{} contributions", g.ledger_indices.len()),
-                &snapshot.stats,
-            )
-        })
-        .collect();
-    let conditional_effects = raw
-        .conditional_effects
-        .iter()
-        .enumerate()
-        .map(|(i, c)| {
-            let origin = source(&c.source);
-            Ok(ConditionalDto {
-                id: i.to_string(),
-                source: origin.clone(),
-                support: c.effect.calculation_support,
-                timing: c.effect.resolution_timing.clone(),
-                reason: c.reason.clone(),
-                rows: presentation::rows(
-                    std::slice::from_ref(&c.effect),
-                    &origin,
-                    &snapshot.stats,
-                )?,
-            })
-        })
-        .collect::<AppResult<Vec<_>>>()?;
+    let (ledger, summary, conditional_effects) = map_build(
+        &raw.ledger,
+        &raw.summary,
+        &raw.conditional_effects,
+        &source,
+        &snapshot.stats,
+    )?;
     Ok(EquipmentBuildDto {
         complete: equipped.len() == 6,
         equipped,

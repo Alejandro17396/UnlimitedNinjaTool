@@ -16,7 +16,7 @@ This revision freezes the first application architecture before production imple
 
 ## Implementation status
 
-**Next planned step: M5C - Manual Accessory Builder (not started).** M5B (Equipment Builder) is closed; the reference pack is 0.5.0. Start from [docs/CURRENT-STATE.md](docs/CURRENT-STATE.md).
+**M5C - Manual Accessory Builder accepted and closed (2026-09-29).** M5B (Equipment Builder) is closed; the reference pack is 0.5.0. Start from [docs/CURRENT-STATE.md](docs/CURRENT-STATE.md); see the [M5C report](docs/18-milestone-5c-status.md) and [ADR-023](docs/adr/ADR-023-manual-accessory-builder.md).
 
 **Milestone 5B accepted and closed (2026-09-29):** temporary six-slot Equipment Builder, mixed progression resolved in Rust, static summary/full ledger and conditional effects. No build persistence or other builders. See [M5B report](docs/16-milestone-5b-status.md) and [ADR-021](docs/adr/ADR-021-manual-equipment-builder.md).
 

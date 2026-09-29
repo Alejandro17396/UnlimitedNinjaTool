@@ -15,11 +15,14 @@ export function LoadoutSlotCard({
   piece,
   onStage,
   onRemove,
+  formatStage = (stage) => stage,
 }: {
   label: string;
   piece?: SlotPiece;
   onStage: (stage: string) => void;
   onRemove: () => void;
+  /** Display text of a stage value (e.g. an unrecorded stage); the value itself is unchanged. */
+  formatStage?: (stage: string) => string;
 }) {
   if (!piece) {
     return (
@@ -49,7 +52,7 @@ export function LoadoutSlotCard({
         >
           {piece.stages.map((s) => (
             <option key={s} value={s}>
-              {s}
+              {formatStage(s)}
             </option>
           ))}
         </select>

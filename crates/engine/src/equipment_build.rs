@@ -7,6 +7,9 @@ pub struct BuildSource {
     pub stage: Stage,
     pub piece_id: Option<PieceId>,
     pub threshold: Option<usize>,
+    /// Attribute family of an accessory pair bonus; absent for pieces and equipment thresholds.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pair: Option<AttributeFamily>,
 }
 #[derive(Debug, Clone, Serialize)]
 pub struct BuildContribution {
@@ -43,6 +46,81 @@ pub struct EquipmentBuildResult {
     pub evaluation: EvaluationResult,
 }
 
+/// An internal contribution recipient, never a Ninja definition. Filters are gated by `grant_effects`.
+pub(crate) fn unbound_wearer(kind: &str) -> Actor {
+    Actor {
+        actor_id: format!("{kind}:wearer").as_str().into(),
+        team: "wearer".into(),
+        character_id: format!("{kind}:unbound").as_str().into(),
+        role: NinjaRole::Support,
+        combat_type: None,
+        nature: Nature::None,
+        character_group_ids: vec![],
+        is_main_character: false,
+        active: true,
+        alive: true,
+    }
+}
+
+/// Applies the effects of one active bonus for an unbound wearer, extending the provenance
+/// ledger and the granted (conditional or context-dependent) effects.
+pub(crate) fn grant_effects(
+    set_id: &ContentId,
+    owner: &Actor,
+    effects: &[Effect],
+    source: &BuildSource,
+    out: &mut EvaluationResult,
+    ledger: &mut Vec<BuildContribution>,
+    conditional_effects: &mut Vec<GrantedEffect>,
+) {
+    for effect in effects {
+        let start = out.ledger.len();
+        let unresolved = out.unresolved_effects.len();
+        let inactive = out.inactive_effects.len();
+        let t = &effect.target;
+        // No fabricated nature, role or ally/enemy context can produce static contributions.
+        let wearer_only = t.side == Side::Self_
+            && t.roles.is_empty()
+            && t.natures.is_empty()
+            && t.combat_types.is_empty()
+            && t.character_ids.is_empty()
+            && t.character_group_ids.is_empty()
+            && t.is_main_character.is_none();
+        if effect.trigger == "ALWAYS" && !wearer_only {
+            out.active_effect_ids.insert(effect.id.clone());
+            out.unresolved_effects.push(record(
+                set_id,
+                owner,
+                effect,
+                "NINJA_OR_FORMATION_CONTEXT_REQUIRED",
+            ));
+        } else {
+            apply_effect(set_id, owner, std::slice::from_ref(owner), effect, out);
+        }
+        ledger.extend(
+            out.ledger[start..]
+                .iter()
+                .cloned()
+                .map(|entry| BuildContribution {
+                    source: source.clone(),
+                    entry,
+                }),
+        );
+        let reasons: BTreeSet<_> = out.unresolved_effects[unresolved..]
+            .iter()
+            .chain(&out.inactive_effects[inactive..])
+            .map(|r| r.reason.clone())
+            .collect();
+        if !reasons.is_empty() {
+            conditional_effects.push(GrantedEffect {
+                source: source.clone(),
+                effect: effect.clone(),
+                reason: reasons.into_iter().collect::<Vec<_>>().join(", "),
+            });
+        }
+    }
+}
+
 /// Known progression family only; unknown labels require an explicit future policy.
 pub fn equipment_stage_rank(stage: &Stage) -> Result<u32> {
     if stage.0 == "BASE" {
@@ -58,6 +136,10 @@ pub fn equipment_stage_rank(stage: &Stage) -> Result<u32> {
 pub fn available_stages(d: &EquipmentSetDefinition) -> Result<Vec<Stage>> {
     let mut stages = vec![d.progression_stage_of_source.clone()];
     stages.extend(d.variants.iter().map(|v| v.stage.clone()));
+    progression_order(stages)
+}
+/// Orders stages of the BASE < R1 < R2 ... family; unknown labels and duplicate ranks are errors.
+pub fn progression_order(stages: Vec<Stage>) -> Result<Vec<Stage>> {
     let mut ranked = stages
         .into_iter()
         .map(|s| Ok((equipment_stage_rank(&s)?, s)))
@@ -104,19 +186,7 @@ pub fn evaluate_equipment_build(
     definitions: &[&EquipmentSetDefinition],
     stats: &StatCatalogue,
 ) -> Result<EquipmentBuildResult> {
-    // An internal contribution recipient, never a Ninja definition. Filters are gated below.
-    let owner = Actor {
-        actor_id: "equipment:wearer".into(),
-        team: "wearer".into(),
-        character_id: "equipment:unbound".into(),
-        role: NinjaRole::Support,
-        combat_type: None,
-        nature: Nature::None,
-        character_group_ids: vec![],
-        is_main_character: false,
-        active: true,
-        alive: true,
-    };
+    let owner = unbound_wearer("equipment");
     let mut out = EvaluationResult::default();
     let mut ledger = vec![];
     let mut groups: BTreeMap<ContentId, Vec<Stage>> = BTreeMap::new();
@@ -158,6 +228,7 @@ pub fn evaluate_equipment_build(
             stage: s.stage.clone(),
             piece_id: Some(p.id.clone()),
             threshold: None,
+            pair: None,
         };
         ledger.extend(
             out.ledger[start..]
@@ -194,53 +265,17 @@ pub fn evaluate_equipment_build(
                 stage: bonus.stage.clone(),
                 piece_id: None,
                 threshold: Some(bonus.required_pieces),
+                pair: None,
             };
-            for effect in &bonus.effects {
-                let start = out.ledger.len();
-                let unresolved = out.unresolved_effects.len();
-                let inactive = out.inactive_effects.len();
-                let t = &effect.target;
-                // No fabricated nature, role or ally/enemy context can produce static contributions.
-                let wearer_only = t.side == Side::Self_
-                    && t.roles.is_empty()
-                    && t.natures.is_empty()
-                    && t.combat_types.is_empty()
-                    && t.character_ids.is_empty()
-                    && t.character_group_ids.is_empty()
-                    && t.is_main_character.is_none();
-                if effect.trigger == "ALWAYS" && !wearer_only {
-                    out.active_effect_ids.insert(effect.id.clone());
-                    out.unresolved_effects.push(record(
-                        &id,
-                        &owner,
-                        effect,
-                        "NINJA_OR_FORMATION_CONTEXT_REQUIRED",
-                    ));
-                } else {
-                    apply_effect(&id, &owner, std::slice::from_ref(&owner), effect, &mut out);
-                }
-                ledger.extend(
-                    out.ledger[start..]
-                        .iter()
-                        .cloned()
-                        .map(|entry| BuildContribution {
-                            source: source.clone(),
-                            entry,
-                        }),
-                );
-                let reasons: BTreeSet<_> = out.unresolved_effects[unresolved..]
-                    .iter()
-                    .chain(&out.inactive_effects[inactive..])
-                    .map(|r| r.reason.clone())
-                    .collect();
-                if !reasons.is_empty() {
-                    conditional_effects.push(GrantedEffect {
-                        source: source.clone(),
-                        effect: effect.clone(),
-                        reason: reasons.into_iter().collect::<Vec<_>>().join(", "),
-                    });
-                }
-            }
+            grant_effects(
+                &id,
+                &owner,
+                &bonus.effects,
+                &source,
+                &mut out,
+                &mut ledger,
+                &mut conditional_effects,
+            );
             active_bonuses.push(ActiveEquipmentBonus {
                 set_id: id.clone(),
                 bonus: bonus.clone(),

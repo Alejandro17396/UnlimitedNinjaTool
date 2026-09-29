@@ -134,11 +134,13 @@ export function StagePicker({
   stages,
   onPick,
   onCancel,
+  formatStage = (stage) => stage,
 }: {
   title: string;
   stages: string[];
   onPick: (stage: string) => void;
   onCancel: () => void;
+  formatStage?: (stage: string) => string;
 }) {
   return (
     <div
@@ -157,10 +159,13 @@ export function StagePicker({
         <button
           key={stage}
           autoFocus={index === 0}
-          aria-label={tf("libPickStage", { stage, title })}
+          aria-label={tf("libPickStage", {
+            stage: formatStage(stage),
+            title,
+          })}
           onClick={() => onPick(stage)}
         >
-          {stage}
+          {formatStage(stage)}
         </button>
       ))}
       <button aria-label={tf("libCancel", { title })} onClick={onCancel}>

@@ -92,3 +92,6 @@ The IPC request is `{loadout: {weapon, armor, headband, cloak, boots, belt}}`; e
 ## Chance scope and accessory variant notes (pack 0.5.0)
 
 `chance_scope` (`PER_ACTIVATION`/`PER_TARGET`) requires `chance` and now maps to a typed Rust field. Accessory variants accept optional `editorial_notes` (field/source/validation/note). Pack version is 0.5.0; content reader compatibility is unchanged. See ADR-022.
+
+## M5C: accessory build request/result (not catalogue content)
+The IPC request is `{loadout: {headband, necklace, pendant, amulet, bangle, bracelet, gloves, ring}}`; each field is null or `{set_id, piece_id, stage}`. Unknown fields and invalid references, slots or stages are rejected. The result includes equipped pieces, the four `pairs` and the `full_set` status (state, set, effective stage, chosen bonus, reason), active_bonuses, summary, ledger, conditional_effects and raw engine data. No content schema, pack version or SQL migration changes. See ADR-023.

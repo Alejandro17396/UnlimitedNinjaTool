@@ -1137,3 +1137,106 @@ dialog h2 {
   font-size: 14px;
   margin-bottom: 0.4rem;
 }
+
+/* Accessory loadout: each pair is one visible block holding its two slot cards.
+   Blocks flow 2 x 2 on desktop, then 1 column; inside a block the two cards sit side by side
+   (compact layout) and stack only when the block itself is narrow. */
+.loadout-pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+  gap: 0.9rem;
+}
+.pair-block {
+  min-width: 0;
+  container-type: inline-size;
+  border: 1px solid #303845;
+  border-radius: 12px;
+  padding: 0.6rem 0.7rem 0.7rem;
+  background: #161b23;
+}
+.pair-block.active {
+  border-color: #e9a269;
+}
+.pair-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.3rem 0.8rem;
+  margin-bottom: 0.5rem;
+}
+.pair-heading h3 {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #e9a269;
+}
+.pair-status {
+  font-size: 12px;
+  color: #9cacbf;
+}
+.pair-block.active .pair-status {
+  color: #d6dde8;
+}
+.pair-slots {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+}
+@container (min-width: 26rem) {
+  .pair-slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width: 40rem) {
+  .pair-slots .slot-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+  }
+  .pair-slots .slot-actions {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .pair-slots .slot-actions select {
+    min-width: 0;
+    width: 100%;
+    text-overflow: ellipsis;
+  }
+}
+.full-set-status {
+  margin: 0.8rem 0 0;
+  font-size: 13px;
+  color: #9cacbf;
+}
+.full-set-status.active {
+  color: #d6dde8;
+}
+.full-set-status strong {
+  color: #e9a269;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 12px;
+  margin-right: 0.6rem;
+}
+.status-list {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+.bonus-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.7rem;
+  padding: 0.4rem 0;
+  border-top: 1px solid #303744;
+  font-size: 13px;
+}
+.bonus-status strong {
+  min-width: 7rem;
+}
+.bonus-status.active .tag {
+  color: #e9a269;
+}

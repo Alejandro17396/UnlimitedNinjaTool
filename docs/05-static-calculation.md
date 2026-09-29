@@ -328,3 +328,6 @@ Group pieces by set and independently resolve 2/4/6 to the highest recorded stag
 ## Izanami accessories (ADR-022)
 
 The set contributes static SELF percentages (CC Resistance, HP, defenses, Avoid Injury, Final Damage Reduction, Weaken Enemy Attack) and force/chakra/agility/power flats per stage; its Bond, Strong, Position Interchange and Chaotic Storm effects are `ON_SKILL` and stay excluded from static evaluation.
+
+## M5C: unbound Accessory evaluation
+Piece stats use each piece's own recorded stage. A pair needs its two canonical slots from one set and the 8-piece bonus needs all eight from one set. Their stage is the highest recorded bonus stage that every required piece meets (bounded by the lowest-stage required piece, as for Equipment); a set whose only stage is not in the BASE/Rn family (Senju `UNSPECIFIED`) matches by exact stage and is never ranked or mapped to BASE. Static SELF effects contribute, other context-dependent effects are retained as unresolved and event effects are granted without execution. ADR-023 and the M5C report list tested cases.

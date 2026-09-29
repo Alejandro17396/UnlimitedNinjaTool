@@ -674,3 +674,158 @@ test(
     }
   },
 );
+
+test(
+  "real desktop: manual Accessory Builder resolves pairs and 8-piece with mixed stages",
+  { timeout: 150_000 },
+  async () => {
+    const data = join(suite, "accessory-builder");
+    const app = await start(data, "M5C-builder");
+    try {
+      const page = app.page;
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      const before = await readFile(join(data, "catalogue.sqlite"));
+      await page
+        .getByRole("button", { name: "Accessory Builder", exact: true })
+        .click();
+      const library = page.getByRole("region", {
+        name: "Accessory Library",
+        exact: true,
+      });
+      await expect(library).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: /^Accessory Library/ }),
+      ).toContainText("32 results");
+      const addPiece = async (title, stage) => {
+        await library.getByRole("searchbox").fill(title);
+        await library
+          .getByRole("button", { name: new RegExp(`^(Add|Replace) ${title}$`) })
+          .click();
+        if (stage)
+          await library
+            .getByRole("button", { name: `${stage} ${title}`, exact: true })
+            .click();
+      };
+      const pair = (family) =>
+        page.getByRole("group", { name: `${family} pair`, exact: true });
+      // R1 headband + BASE necklace: the Force pair is limited by the lowest piece.
+      await addPiece("Izanami Headband", "R1");
+      await addPiece("Izanami Necklace", "BASE");
+      await expect(pair("Force")).toContainText("Active · Izanami BASE");
+      // Pieces of different sets never form a pair.
+      await addPiece("Radiance Pendant");
+      await addPiece("Izanami Amulet", "BASE");
+      await expect(pair("Chakra")).toContainText("different sets");
+      // Replace with a same-set piece, then complete the loadout: 7 R1 + 1 BASE.
+      await addPiece("Izanami Pendant", "R1");
+      for (const piece of ["Amulet", "Bangle", "Bracelet", "Gloves", "Ring"])
+        await addPiece(`Izanami ${piece}`, "R1");
+      await expect(pair("Chakra")).toContainText("Active · Izanami R1");
+      await expect(pair("Power")).toContainText("Active · Izanami R1");
+      await expect(pair("Force")).toContainText("Active · Izanami BASE");
+      const bonuses = page.getByRole("tabpanel", { name: /Active Bonuses/ });
+      await expect(bonuses.getByText("8-piece bonus").first()).toBeVisible();
+      await expect(
+        bonuses.getByRole("heading", { name: /Izanami · 8-piece.*BASE/ }),
+      ).toBeVisible();
+      await expect(
+        bonuses.getByRole("heading", { name: /Izanami · Force pair.*BASE/ }),
+      ).toBeVisible();
+      await expect(
+        bonuses.getByRole("heading", { name: /Izanami · Chakra pair.*R1/ }),
+      ).toBeVisible();
+      await page
+        .getByRole("heading", { name: "Accessory Builder", exact: true })
+        .scrollIntoViewIfNeeded();
+      await page.screenshot({
+        path: join(suite, "M5C-mixed-stages.png"),
+        fullPage: false,
+      });
+      await page
+        .getByRole("tablist", { name: "Build result views" })
+        .scrollIntoViewIfNeeded();
+      await page.screenshot({
+        path: join(suite, "M5C-result-tabs.png"),
+        fullPage: false,
+      });
+      await page.getByRole("tab", { name: /^Static Summary/ }).click();
+      const summary = page.getByRole("tabpanel", { name: /Static Summary/ });
+      await expect(
+        summary.getByRole("cell", { name: "+1390000", exact: true }),
+      ).toBeVisible();
+      await page.getByRole("tab", { name: /^Conditional Effects/ }).click();
+      await expect(
+        page
+          .getByRole("tabpanel", { name: /Conditional Effects/ })
+          .getByText("40% · per target")
+          .first(),
+      ).toBeVisible();
+      // Changing the stage of a piece re-resolves the bonus in Rust: all R1 gives the R1 8-piece.
+      await page
+        .getByRole("group", { name: "Necklace", exact: true })
+        .getByRole("combobox", { name: "Necklace stage", exact: true })
+        .selectOption("R1");
+      await page.getByRole("tab", { name: /^Active Bonuses/ }).click();
+      await expect(
+        bonuses.getByRole("heading", { name: /Izanami · 8-piece.*R1/ }),
+      ).toBeVisible();
+      // Collapsing is presentation only.
+      const libraryHeading = page.getByRole("button", {
+        name: /^Accessory Library/,
+      });
+      const loadoutHeading = page.getByRole("button", {
+        name: /^Current Loadout/,
+      });
+      await libraryHeading.click();
+      await loadoutHeading.click();
+      await expect(loadoutHeading).toContainText("8 / 8 equipped");
+      await libraryHeading.click();
+      await loadoutHeading.click();
+      await expect(library.getByRole("searchbox")).toHaveValue("Izanami Ring");
+      // Senju has one unrecorded stage: it is never presented or resolved as BASE.
+      await page
+        .getByRole("button", { name: "Clear All", exact: true })
+        .click();
+      for (const piece of [
+        "Headband",
+        "Necklace",
+        "Pendant",
+        "Amulet",
+        "Bangle",
+        "Bracelet",
+        "Gloves",
+        "Ring",
+      ])
+        await addPiece(`Senju ${piece}`);
+      await expect(
+        bonuses.getByRole("heading", {
+          name: /Senju · 8-piece.*Stage not recorded/,
+        }),
+      ).toBeVisible();
+      await expect(
+        page
+          .getByRole("group", { name: "Ring", exact: true })
+          .getByRole("combobox", { name: "Ring stage", exact: true }),
+      ).toHaveValue("UNSPECIFIED");
+      await page
+        .getByRole("heading", { name: "Accessory Builder", exact: true })
+        .scrollIntoViewIfNeeded();
+      await page.screenshot({
+        path: join(suite, "M5C-senju.png"),
+        fullPage: false,
+      });
+      await page
+        .getByRole("button", { name: "Clear All", exact: true })
+        .click();
+      await expect(
+        page.getByText("0 / 8 equipped", { exact: false }).first(),
+      ).toBeVisible();
+      assert.deepEqual(await readFile(join(data, "catalogue.sqlite")), before);
+      assert.deepEqual(app.errors, []);
+    } finally {
+      await app.close();
+    }
+  },
+);

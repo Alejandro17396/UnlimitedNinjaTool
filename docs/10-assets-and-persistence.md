@@ -93,3 +93,6 @@ Manual Equipment builds are temporary session selections only. Builder commands 
 ## Pack 0.5.0
 
 Ten definitions (adds `accessory_set:izanami`) and the same eleven asset registrations; no image is registered for the new pieces. No SQL migration. `src-tauri/fixtures/reference-0.4.0.json` freezes the previous pack; an exact 0.4.0 catalogue upgrades with a consistent backup and full import, anything else is preserved. See ADR-022.
+
+## M5C persistence boundary
+Manual Accessory builds are temporary session selections only. The commands read existing snapshots and AssetId references; there is no build table, migration, import or startup-repair change and the reference pack stays 0.5.0. Native desktop coverage checks unchanged SQLite bytes. Senju's eight registered images are shown; all other accessories use placeholders.

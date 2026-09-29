@@ -64,9 +64,9 @@ Still open: equal-value ranking ties, other unconfirmed timing and chance semant
 
 Supply real Ninja/formation context before resolving nature/role/character-dependent Equipment effects or weapon compatibility. Define final-stat formulas and cross-source cap/stacking resolution before converting contributions into HUD values. Future progression labels outside BASE/Rn require an explicit ordering policy. Scenario ranking ties, timing and future chance wording remain open; none blocks temporary Equipment contribution evaluation. No saved-build contract is introduced by M5B.
 
-## Before the Accessory Builder (M5C, not started)
+## Accessory Builder rules (M5C, confirmed 2026-09-29)
 
-Undefined and not to be invented: how a pair bonus and the 8-piece bonus resolve their stage when pieces have different stages or come from different sets; the ordering of accessory stage labels beyond `BASE`/`Rn` (Senju is `UNSPECIFIED`, never `BASE`); which context (actor/formation) an accessory effect needs. Advanced semantic library filters are deferred until both builders exist.
+Resolved by the user: pair and 8-piece bonuses resolve their stage exactly like Equipment (bounded by the lowest-stage required piece; Headband R1 + Necklace BASE gives the Force pair BASE; 7 R1 + 1 BASE gives the BASE 8-piece); a pair needs both slots from the same set and the 8-piece needs all eight from one set; `UNSPECIFIED` is a separate, unranked stage matched exactly and never treated as BASE. Implemented in M5C (ADR-023). Still open and not needed for M5C: which context (actor/formation) accessory effects need beyond SELF, and how Equipment and Accessory contributions combine. Advanced semantic library filters remain deferred to the milestone after M5C.
 
 ## Izanami accessories (ADR-022)
 

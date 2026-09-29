@@ -175,7 +175,22 @@ export interface EquipmentBuildRaw {
   summary?: { ledger_indices: number[] }[];
   [key: string]: unknown;
 }
-export interface EquipmentBuild {
+export interface ConditionalEffect {
+  id: string;
+  source: string;
+  support: string;
+  timing: string;
+  reason: string;
+  rows: EffectRow[];
+}
+/** Result parts shared by every manual builder; all of it is computed by Rust. */
+export interface BuildCommon {
+  summary: BuildContribution[];
+  ledger: BuildContribution[];
+  conditional_effects: ConditionalEffect[];
+  raw: EquipmentBuildRaw;
+}
+export interface EquipmentBuild extends BuildCommon {
   equipped: EquipmentOption[];
   complete: boolean;
   active_bonuses: {
@@ -185,20 +200,85 @@ export interface EquipmentBuild {
     support: string;
     text: Bonus;
   }[];
-  summary: BuildContribution[];
-  ledger: BuildContribution[];
-  conditional_effects: {
-    id: string;
-    source: string;
-    support: string;
-    timing: string;
-    reason: string;
-    rows: EffectRow[];
-  }[];
-  raw: EquipmentBuildRaw;
 }
 export const equipmentBuilderApi = {
   options: () => invoke<EquipmentOptions>("get_equipment_builder_options"),
   evaluate: (loadout: EquipmentLoadout) =>
     invoke<EquipmentBuild>("evaluate_equipment_build", { loadout }),
+};
+
+export type AccessorySlot =
+  | "HEADBAND"
+  | "NECKLACE"
+  | "PENDANT"
+  | "AMULET"
+  | "BANGLE"
+  | "BRACELET"
+  | "GLOVES"
+  | "RING";
+export type AccessorySlotKey =
+  | "headband"
+  | "necklace"
+  | "pendant"
+  | "amulet"
+  | "bangle"
+  | "bracelet"
+  | "gloves"
+  | "ring";
+export type AccessoryFamily = "FORCE" | "CHAKRA" | "AGILITY" | "POWER";
+export type AccessorySelection = EquipmentSelection;
+export type AccessoryLoadout = Record<
+  AccessorySlotKey,
+  AccessorySelection | null
+>;
+export interface AccessoryOption extends AccessorySelection {
+  set_name: string;
+  slot: AccessorySlot;
+  attribute_family: AccessoryFamily;
+  name: string;
+  stage_label: string;
+  stats: Fact[];
+  asset_id: string | null;
+}
+export interface AccessoryOptions {
+  pieces: AccessoryOption[];
+}
+export type BonusState =
+  "ACTIVE" | "MISSING_PIECES" | "DIFFERENT_SETS" | "NO_BONUS_RECORDED";
+/** Rust-resolved status of a pair (`category` set) or of the 8-piece bonus. */
+export interface BonusStatus {
+  /** Stable family code (FORCE, CHAKRA, ...) of a pair; null for the 8-piece bonus. */
+  family: string | null;
+  category: string | null;
+  slots: string[];
+  state: BonusState;
+  active: boolean;
+  reason: string | null;
+  set_id: string | null;
+  set_name: string | null;
+  stage: string | null;
+  stage_label: string | null;
+  support: string | null;
+  bonus: Bonus | null;
+}
+export interface AccessoryBuild extends BuildCommon {
+  equipped: AccessoryOption[];
+  complete: boolean;
+  pairs: BonusStatus[];
+  full_set: BonusStatus;
+  active_bonuses: {
+    kind: "PAIR" | "FULL_SET";
+    category: string | null;
+    set_id: string;
+    set_name: string;
+    stage: string;
+    stage_label: string;
+    support: string;
+    text: Bonus;
+  }[];
+}
+export const accessoryBuilderApi = {
+  options: () => invoke<AccessoryOptions>("get_accessory_builder_options"),
+  evaluate: (loadout: AccessoryLoadout) =>
+    invoke<AccessoryBuild>("evaluate_accessory_build", { loadout }),
 };

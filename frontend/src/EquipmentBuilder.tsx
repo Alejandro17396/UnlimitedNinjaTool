@@ -2,22 +2,19 @@ import { useEffect, useMemo, useState } from "react";
 import {
   equipmentBuilderApi,
   errorMessage,
-  type BuildContribution,
   type EquipmentBuild,
   type EquipmentLoadout,
   type EquipmentOption,
   type EquipmentSelection,
   type SlotKey,
 } from "./api";
+import { BuildResultTabs } from "./BuildResults";
 import { CatalogueLibrary, StagePicker } from "./CatalogueLibrary";
 import { CollapsibleSection } from "./CollapsibleSection";
-import { DataTable, type Column } from "./DataTable";
 import { t, tf, type MessageKey } from "./i18n";
 import { BonusText } from "./ItemDetailsPopover";
 import { LoadoutSlotCard } from "./LoadoutSlotCard";
 import { Media } from "./Media";
-import { effectColumns } from "./PlayerDetail";
-import { Tabs } from "./Tabs";
 import { useEvaluation } from "./useEvaluation";
 
 /** Pieces shown per Equipment Library page (2 columns x 3 rows on desktop). */
@@ -40,30 +37,6 @@ const slots: { key: SlotKey; label: MessageKey }[] = [
   { key: "belt", label: "ebBelt" },
 ];
 const slotLabel = (key: SlotKey) => t(slots.find((s) => s.key === key)!.label);
-const columns: Column<BuildContribution>[] = [
-  { id: "stat", label: t("ebColStat"), value: (r) => r.stat, visible: true },
-  {
-    id: "value",
-    label: t("ebColContribution"),
-    value: (r) => r.value,
-    visible: true,
-  },
-  {
-    id: "operation",
-    label: t("operation"),
-    value: (r) => r.operation,
-    visible: true,
-  },
-  { id: "source", label: t("source"), value: (r) => r.source, visible: true },
-  { id: "cap", label: t("cap"), value: (r) => r.cap, visible: false },
-  {
-    id: "stacking",
-    label: t("stacking"),
-    value: (r) => r.stacking,
-    visible: false,
-  },
-];
-
 /** One real catalogue piece; its recorded stages are variants, not separate entries. */
 interface PieceEntry {
   key: string;
@@ -312,32 +285,6 @@ export function EquipmentBuilder({
   );
 }
 
-/** The contributions Rust aggregated into one summary row, taken from the existing ledger. */
-function Breakdown({
-  row,
-  result,
-}: {
-  row: BuildContribution;
-  result: EquipmentBuild;
-}) {
-  const indices = result.raw.summary?.[Number(row.id)]?.ledger_indices;
-  const parts = (indices ?? []).flatMap((i) => result.ledger[i] ?? []);
-  if (!parts.length) return <p className="muted">{t("ebBreakdownMissing")}</p>;
-  return (
-    <div className="breakdown">
-      <h4>{t("ebBreakdown")}</h4>
-      <ul>
-        {parts.map((c) => (
-          <li key={c.id}>
-            <span>{c.source}</span>
-            <b>{c.value}</b>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 function Results({
   result,
   stale,
@@ -345,123 +292,40 @@ function Results({
   result: EquipmentBuild;
   stale: boolean;
 }) {
-  const technical = useMemo(
-    () => JSON.stringify(result.raw, null, 2),
-    [result.raw],
-  );
   return (
     <div className={stale ? "results stale" : "results"}>
       <p role="status" className="tag">
         {tf("ebEquippedCount", { count: result.equipped.length })} ·{" "}
         {result.complete ? t("ebComplete") : t("ebIncomplete")}
       </p>
-      <Tabs
-        label={t("ebViews")}
-        tabs={[
-          {
-            id: "bonuses",
-            label: t("ebTabBonuses"),
-            badge: result.active_bonuses.length,
-            content: (
-              <>
-                {!result.active_bonuses.length && (
-                  <p className="muted">{t("ebBonusEmpty")}</p>
-                )}
-                {result.active_bonuses.map((b) => (
-                  <article
-                    className="bonus-card"
-                    key={`${b.set_id}/${b.threshold}`}
-                  >
-                    <h3>
-                      {tf("ebBonusTitle", {
-                        set: b.set_name,
-                        threshold: b.threshold,
-                      })}{" "}
-                      <span className="tag">{b.text.stage}</span>
-                    </h3>
-                    <small>{tf("ebSupport", { support: b.support })}</small>
-                    <BonusText bonus={b.text} />
-                  </article>
-                ))}
-              </>
-            ),
-          },
-          {
-            id: "summary",
-            label: t("ebTabSummary"),
-            badge: result.summary.length,
-            content: (
-              <>
-                <p className="muted">{t("ebSummaryHint")}</p>
-                <DataTable
-                  rows={result.summary}
-                  columns={columns}
-                  rowId={(r) => r.id}
-                  expand={(row) => <Breakdown row={row} result={result} />}
-                />
-              </>
-            ),
-          },
-          {
-            id: "conditional",
-            label: t("ebTabConditional"),
-            badge: result.conditional_effects.length,
-            content: (
-              <>
-                <p className="muted">{t("ebConditionalHint")}</p>
-                {!result.conditional_effects.length && (
-                  <p>{t("ebNoneGranted")}</p>
-                )}
-                {result.conditional_effects.map((e) => (
-                  <article className="bonus-card" key={e.id}>
-                    <h3>{e.source}</h3>
-                    <p>
-                      {tf("ebSupportTiming", {
-                        support: e.support,
-                        timing: e.timing,
-                      })}
-                    </p>
-                    <DataTable
-                      rows={e.rows}
-                      columns={effectColumns.map((c) => ({
-                        ...c,
-                        visible:
-                          c.visible || c.id === "chance" || c.id === "duration",
-                      }))}
-                      rowId={(r) => r.id}
-                    />
-                    <details>
-                      <summary>{t("ebWhyNot")}</summary>
-                      <code>{e.reason}</code>
-                    </details>
-                  </article>
-                ))}
-              </>
-            ),
-          },
-          {
-            id: "ledger",
-            label: t("ebTabLedger"),
-            badge: result.ledger.length,
-            content: (
-              <DataTable
-                rows={result.ledger}
-                columns={columns}
-                rowId={(r) => r.id}
-              />
-            ),
-          },
-          {
-            id: "technical",
-            label: t("ebTabTechnical"),
-            content: (
-              <>
-                <h3>{t("ebTechnicalTitle")}</h3>
-                <pre>{technical}</pre>
-              </>
-            ),
-          },
-        ]}
+      <BuildResultTabs
+        result={result}
+        bonuses={{
+          count: result.active_bonuses.length,
+          content: (
+            <>
+              {!result.active_bonuses.length && (
+                <p className="muted">{t("ebBonusEmpty")}</p>
+              )}
+              {result.active_bonuses.map((b) => (
+                <article
+                  className="bonus-card"
+                  key={`${b.set_id}/${b.threshold}`}
+                >
+                  <h3>
+                    {tf("ebBonusTitle", {
+                      set: b.set_name,
+                      threshold: b.threshold,
+                    })}{" "}
+                    <span className="tag">{b.text.stage}</span>
+                  </h3>
+                  <small>{tf("ebSupport", { support: b.support })}</small>
+                  <BonusText bonus={b.text} />
+                </article>
+              ))}
+            </>
+          ),
+        }}
       />
     </div>
   );

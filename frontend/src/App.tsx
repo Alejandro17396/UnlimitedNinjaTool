@@ -9,6 +9,7 @@ import {
   type Summary,
 } from "./api";
 
+import { AccessoryBuilder, emptyAccessoryLoadout } from "./AccessoryBuilder";
 import { EquipmentBuilder, emptyLoadout } from "./EquipmentBuilder";
 import { t } from "./i18n";
 import { RuntimeDetails } from "./RuntimeDetails";
@@ -399,10 +400,14 @@ function Evaluator() {
   );
 }
 export default function App() {
-  const [view, setView] = useState<Category | "Evaluator" | "EquipmentBuilder">(
-    "Ninjas",
-  );
+  const [view, setView] = useState<
+    Category | "Evaluator" | "EquipmentBuilder" | "AccessoryBuilder"
+  >("Ninjas");
+  // Session drafts: they survive navigation between views, not an application restart.
   const [loadout, setLoadout] = useState(emptyLoadout);
+  const [accessoryLoadout, setAccessoryLoadout] = useState(
+    emptyAccessoryLoadout,
+  );
   return (
     <div className="app">
       <aside className="sidebar">
@@ -433,6 +438,12 @@ export default function App() {
         >
           {t("EquipmentBuilder")}
         </button>
+        <button
+          aria-current={view === "AccessoryBuilder" ? "page" : undefined}
+          onClick={() => setView("AccessoryBuilder")}
+        >
+          {t("AccessoryBuilder")}
+        </button>
 
         <span className="nav-label">{t("laboratory")}</span>
         <button
@@ -453,11 +464,18 @@ export default function App() {
             {t("workspace")} <b>/</b> {t(view)}
           </span>
           <span className="tag">
-            {view === "EquipmentBuilder" ? t("temporaryBuild") : t("readOnly")}
+            {view === "EquipmentBuilder" || view === "AccessoryBuilder"
+              ? t("temporaryBuild")
+              : t("readOnly")}
           </span>
         </header>
         {view === "EquipmentBuilder" ? (
           <EquipmentBuilder loadout={loadout} onChange={setLoadout} />
+        ) : view === "AccessoryBuilder" ? (
+          <AccessoryBuilder
+            loadout={accessoryLoadout}
+            onChange={setAccessoryLoadout}
+          />
         ) : view === "Evaluator" ? (
           <Evaluator />
         ) : (

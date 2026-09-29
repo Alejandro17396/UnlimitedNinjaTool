@@ -182,6 +182,25 @@ async fn evaluate_equipment_build(
     })
     .await
 }
+#[tauri::command]
+async fn get_accessory_builder_options(
+    state: tauri::State<'_, DesktopState>,
+) -> Result<application::accessory_build::AccessoryOptionsDto, ApiError> {
+    blocking(state.inner().clone(), |r| {
+        application::accessory_build::accessory_options(r).map_err(ApiError::from_read)
+    })
+    .await
+}
+#[tauri::command]
+async fn evaluate_accessory_build(
+    state: tauri::State<'_, DesktopState>,
+    loadout: domain::ManualAccessoryLoadout,
+) -> Result<application::accessory_build::AccessoryBuildDto, ApiError> {
+    blocking(state.inner().clone(), move |r| {
+        application::accessory_build::evaluate_build(r, &loadout).map_err(ApiError::from_read)
+    })
+    .await
+}
 
 pub fn run() {
     tauri::Builder::default()
@@ -260,6 +279,8 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             get_equipment_builder_options,
             evaluate_equipment_build,
+            get_accessory_builder_options,
+            evaluate_accessory_build,
             list_ninjas,
             get_ninja,
             list_equipment_sets,

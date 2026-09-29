@@ -215,3 +215,6 @@ See ADR-020 for typed StatusDefinition/StatusApplication/DamageAction and separa
 ## Chance granularity (ADR-022)
 
 `Effect.chance_scope` is a typed optional `ChanceScope`: `PER_ACTIVATION` (one roll per activation, then all selected targets) or `PER_TARGET` (one independent roll per selected eligible target). It exists only together with `chance`, is never defaulted, and never inferred from `selection: ALL`. `AccessoryVariant` also carries optional `editorial_notes` for stage-level provenance (e.g. a stale source image).
+
+## M5C: temporary manual Accessory loadout
+`ManualAccessoryLoadout` has eight optional named slots (Headband, Necklace, Pendant, Amulet, Bangle, Bracelet, Gloves, Ring); each `AccessorySelection` keeps set_id, piece_id and stage. `ACCESSORY_PAIRS` names the four canonical pairs and their family (Force, Chakra, Agility, Power). Rust validates that the piece belongs to the set and slot and that the stage is recorded. Empty slots are valid while editing. No Ninja, Equipment or persistence entity is implied. See ADR-023.

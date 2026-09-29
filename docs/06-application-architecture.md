@@ -414,3 +414,6 @@ Domain owns typed damage/status applications and declarative status compositions
 ## M5B: manual builder boundary
 
 React selections -> typed Tauri request -> application catalogue snapshot -> engine Equipment build -> rich application DTO -> React rendering. Domain owns the six-slot transient loadout, engine owns stage/threshold resolution and contributions, application owns labels/assets/evidence DTOs. `get_equipment_builder_options` and `evaluate_equipment_build` use the existing read-only repository boundary. No SQL writes or gameplay rules in React. See ADR-021.
+
+## M5C: manual accessory builder boundary
+React selections -> typed Tauri request -> application snapshot -> engine Accessory build -> DTO with pair and 8-piece statuses -> React rendering. Domain owns the eight-slot loadout and canonical pairs; engine owns stage progression, same-set rules, statuses and contributions; application owns labels, assets and evidence. `get_accessory_builder_options` and `evaluate_accessory_build` are read-only. React never counts pieces or decides activation. See ADR-023.

@@ -4,10 +4,10 @@
 
 State at handoff (2026-09-29):
 
-- Milestones up to and including 4.1, 5A and **5B (Equipment Builder)** are formally closed. Izanami Accessories BASE/R1, typed `ChanceScope` (`PER_ACTIVATION` / `PER_TARGET`) and reference **pack 0.5.0** are accepted and committed (`caba37d`); they are not a milestone.
-- **Planned next step: M5C — Manual Accessory Builder. It has not started.** Do not begin it, or any other builder, until the user gives the go-ahead and the objective. No Accessory Builder exists yet.
-- New images are still pending and are not part of any closure (see "Assets workflow" in CURRENT-STATE). Advanced semantic filters will be designed only after both the Equipment Builder and the Accessory Builder exist.
-- Read next: [ADR-022](docs/adr/ADR-022-typed-chance-scope-and-izanami-accessories.md) and [docs/17-izanami-accessories-status.md](docs/17-izanami-accessories-status.md), then the M5B report and ADR-021 (the builder pattern M5C should reuse).
+- Milestones up to and including 4.1, 5A, **5B (Equipment Builder)** and **5C (Accessory Builder)** are formally closed. Izanami Accessories BASE/R1, typed `ChanceScope` (`PER_ACTIVATION` / `PER_TARGET`) and reference **pack 0.5.0** are accepted and committed (`caba37d`); they are not a milestone.
+- **M5C — Manual Accessory Builder is accepted and formally closed (2026-09-29)**, commit `feat(builder): close M5C manual Accessory Builder`. Nothing after it has started: do not begin the next roadmap phase (advanced semantic filters, saved combinations, Ninja Builder, build combination/optimization) without the user's go-ahead and objective. Details: [docs/18-milestone-5c-status.md](docs/18-milestone-5c-status.md) and [ADR-023](docs/adr/ADR-023-manual-accessory-builder.md).
+- New images are still pending and are not part of any closure (see "Assets workflow" in CURRENT-STATE). Advanced semantic filters are the next roadmap phase (not started, not yet authorized).
+- Read next: the M5C report and ADR-023, then [ADR-022](docs/adr/ADR-022-typed-chance-scope-and-izanami-accessories.md) and [docs/17-izanami-accessories-status.md](docs/17-izanami-accessories-status.md), then the M5B report and ADR-021 (the builder pattern M5C should reuse).
 
 Milestones 1, 2A, 2, 3 and 4 have been implemented and checked on Windows. Start with `docs/15-milestone-5a-status.md` and ADR-020, then `docs/14-catalogue-refinement-status.md` and ADR-019, then `docs/13-milestone-4-1-status.md` and ADR-018, then `docs/12-milestone-4-status.md` and ADR-017 (ADR-016 documents the desktop foundation), then the architecture and assets/persistence documents. `docs/09-milestone-1-status.md` preserves the original core/environment report. Inspect `git status` before proceeding; milestone implementation and a closure commit are separate steps.
 

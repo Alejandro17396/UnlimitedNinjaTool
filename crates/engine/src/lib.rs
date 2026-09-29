@@ -1,4 +1,5 @@
 //! Deterministic static contribution evaluation; final HUD formulas remain unresolved.
+pub mod accessory_build;
 pub mod equipment_build;
 use domain::*;
 use serde::Serialize;
@@ -443,6 +444,39 @@ fn choose_bonus<'a>(
     Ok(selected.into_values().collect())
 }
 
+/// The highest recorded stage of the pair bonus for `key` that both pieces (`stages`) qualify for.
+fn choose_pair_bonus<'a>(
+    bonuses: impl Iterator<Item = &'a PairBonus>,
+    key: [AccessorySlot; 2],
+    stages: &[Stage],
+    order: &[Stage],
+) -> Result<Option<&'a PairBonus>> {
+    let mut chosen: Option<&PairBonus> = None;
+    for bonus in bonuses {
+        let mut slots = bonus.required_slots;
+        slots.sort();
+        if slots != key || !stage_qualifies(stages, 2, &bonus.stage, order)? {
+            continue;
+        }
+        if let Some(previous) = chosen {
+            if previous.stage == bonus.stage {
+                return Err(invalid("Duplicate pair stage"));
+            }
+            let rank = |s: &Stage| {
+                order
+                    .iter()
+                    .position(|x| x == s)
+                    .ok_or_else(|| invalid("Missing pair progression order"))
+            };
+            if rank(&bonus.stage)? < rank(&previous.stage)? {
+                continue;
+            }
+        }
+        chosen = Some(bonus);
+    }
+    Ok(chosen)
+}
+
 pub struct NinjaSource<'a> {
     pub definition: &'a NinjaDefinition,
     pub actor_id: &'a ActorId,
@@ -630,41 +664,30 @@ pub fn evaluate_static(context: &EvaluationContext<'_>) -> Result<EvaluationResu
             slots.insert(piece.slot, equipped.stage.clone());
             piece_stats(&d.id, owner, &piece.id, values, &mut out);
         }
-        let mut pairs: BTreeMap<[AccessorySlot; 2], &PairBonus> = BTreeMap::new();
-        for bonus in d
+        let bonuses = d
             .pair_bonuses
             .iter()
-            .chain(d.variants.iter().flat_map(|v| &v.pair_bonuses))
-        {
+            .chain(d.variants.iter().flat_map(|v| &v.pair_bonuses));
+        let mut keys = BTreeSet::new();
+        for bonus in bonuses.clone() {
             let mut key = bonus.required_slots;
             key.sort();
             if key[0] == key[1] {
                 return Err(invalid("Pair requires two distinct slots"));
             }
+            keys.insert(key);
+        }
+        for key in keys {
             let stages: Vec<_> = key.iter().filter_map(|s| slots.get(s).cloned()).collect();
-            if stages.len() < 2 || !stage_qualifies(&stages, 2, &bonus.stage, input.stage_order)? {
+            if stages.len() < 2 {
                 continue;
             }
-            if let Some(previous) = pairs.get(&key) {
-                if previous.stage == bonus.stage {
-                    return Err(invalid("Duplicate pair stage"));
+            if let Some(bonus) =
+                choose_pair_bonus(bonuses.clone(), key, &stages, input.stage_order)?
+            {
+                for effect in &bonus.effects {
+                    apply_effect(&d.id, owner, context.actors, effect, &mut out);
                 }
-                let rank = |s: &Stage| {
-                    input
-                        .stage_order
-                        .iter()
-                        .position(|x| x == s)
-                        .ok_or_else(|| invalid("Missing pair progression order"))
-                };
-                if rank(&bonus.stage)? < rank(&previous.stage)? {
-                    continue;
-                }
-            }
-            pairs.insert(key, bonus);
-        }
-        for bonus in pairs.values() {
-            for effect in &bonus.effects {
-                apply_effect(&d.id, owner, context.actors, effect, &mut out);
             }
         }
         let stages: Vec<_> = slots.into_values().collect();
