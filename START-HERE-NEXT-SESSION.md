@@ -1,6 +1,13 @@
 # Start Here — Next Implementation Session
 
-**Read [docs/CURRENT-STATE.md](docs/CURRENT-STATE.md) first.** It is the maintained handoff entry point. Milestones 4.1 and 5A are formally closed after native Explorer-context acceptance on 2026-09-28. M5B Equipment Builder is also accepted and closed (2026-09-29). Do not start M5C or another builder until the user gives the next objective. Read the M5B report and ADR-021 first.
+**Read [docs/CURRENT-STATE.md](docs/CURRENT-STATE.md) first, starting with its "Handoff summary".** It is the maintained handoff entry point.
+
+State at handoff (2026-09-29):
+
+- Milestones up to and including 4.1, 5A and **5B (Equipment Builder)** are formally closed. Izanami Accessories BASE/R1, typed `ChanceScope` (`PER_ACTIVATION` / `PER_TARGET`) and reference **pack 0.5.0** are accepted and committed (`caba37d`); they are not a milestone.
+- **Planned next step: M5C — Manual Accessory Builder. It has not started.** Do not begin it, or any other builder, until the user gives the go-ahead and the objective. No Accessory Builder exists yet.
+- New images are still pending and are not part of any closure (see "Assets workflow" in CURRENT-STATE). Advanced semantic filters will be designed only after both the Equipment Builder and the Accessory Builder exist.
+- Read next: [ADR-022](docs/adr/ADR-022-typed-chance-scope-and-izanami-accessories.md) and [docs/17-izanami-accessories-status.md](docs/17-izanami-accessories-status.md), then the M5B report and ADR-021 (the builder pattern M5C should reuse).
 
 Milestones 1, 2A, 2, 3 and 4 have been implemented and checked on Windows. Start with `docs/15-milestone-5a-status.md` and ADR-020, then `docs/14-catalogue-refinement-status.md` and ADR-019, then `docs/13-milestone-4-1-status.md` and ADR-018, then `docs/12-milestone-4-status.md` and ADR-017 (ADR-016 documents the desktop foundation), then the architecture and assets/persistence documents. `docs/09-milestone-1-status.md` preserves the original core/environment report. Inspect `git status` before proceeding; milestone implementation and a closure commit are separate steps.
 
@@ -10,9 +17,9 @@ Milestones 1, 2A, 2, 3 and 4 have been implemented and checked on Windows. Start
 4. Review the documented boundaries: unrecorded stage stats, scenario conditions, PATCH_SKILL and final HUD formulas remain explicit limitations.
 5. Import a local catalogue using `cargo run -p persistence -- import target/catalogue.sqlite data/catalogue.json`, list with `cargo run -p persistence -- list target/catalogue.sqlite`, and evaluate it using the commands in README.
 6. Milestone 2A/2 was formally reviewed and validated for closure on 2026-09-23; its commit is the historical baseline before the vertical slice. Inspect the current branch and `git status` before new work.
-7. Run the desktop with `npm ci` then `npm run tauri -- dev`. Validate the frontend with `npm test`, `npm run format:check` and `npm run build`; the status document explains the three real executable smoke tests.
-8. Catalogue pack 0.4.0 contains nine definitions, typed damage/status contracts and separate source/display/editorial text. New sets are Izanami BASE/R1/R2, Iron Will BASE/R2 and Radiance/Guren BASE. Eleven explicit local assets remain; new pieces use placeholders. Do not regenerate prose from effects or infer relationships from filenames. Keep the executable with its bundled assets directory. ADR-018/019/020 also permit bounded startup upgrades of exact archived 0.1.0/0.2.0/0.3.0 catalogues, with a consistent backup. Check Technical runtime paths: Codex launches may see package-redirected AppData rather than the user’s normal database.
-9. Continue only with the next requested scope. Thumbnails, asset management, user-profile persistence, builders and optimizers have not been started. Preserve Rust-only game logic and the read-only command boundary.
+7. Run the desktop with `npm ci` then `npm run tauri -- dev`. Validate the frontend with `npm test`, `npm run format:check` and `npm run build`; four real executable smoke tests exist (rebuild the debug executable before `npm run test:desktop`).
+8. Catalogue pack 0.5.0 contains ten definitions, typed damage/status/chance-scope contracts and separate source/display/editorial text (Izanami Equipment BASE/R1/R2, Iron Will BASE/R2, Radiance/Guren BASE, Izanami Accessories BASE/R1). Eleven explicit local assets remain; new pieces use placeholders. Do not regenerate prose from effects or infer relationships from filenames. Keep the executable with its bundled assets directory. ADR-018/019/020/022 also permit bounded startup upgrades of exact archived 0.1.0-0.4.0 catalogues to 0.5.0, with a consistent backup (opening the release with the real profile upgrades the user database). Check Technical runtime paths: Codex launches may see package-redirected AppData rather than the user’s normal database.
+9. Continue only with the next requested scope. Thumbnails, asset management, user-profile persistence, the Accessory/Ninja/Formation builders and optimizers have not been started. Preserve Rust-only game logic and the read-only command boundary.
 
 ## Original bootstrap checklist (completed for current fixtures)
 

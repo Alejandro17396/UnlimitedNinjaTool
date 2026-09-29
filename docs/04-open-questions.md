@@ -64,6 +64,10 @@ Still open: equal-value ranking ties, other unconfirmed timing and chance semant
 
 Supply real Ninja/formation context before resolving nature/role/character-dependent Equipment effects or weapon compatibility. Define final-stat formulas and cross-source cap/stacking resolution before converting contributions into HUD values. Future progression labels outside BASE/Rn require an explicit ordering policy. Scenario ranking ties, timing and future chance wording remain open; none blocks temporary Equipment contribution evaluation. No saved-build contract is introduced by M5B.
 
+## Before the Accessory Builder (M5C, not started)
+
+Undefined and not to be invented: how a pair bonus and the 8-piece bonus resolve their stage when pieces have different stages or come from different sets; the ordering of accessory stage labels beyond `BASE`/`Rn` (Senju is `UNSPECIFIED`, never `BASE`); which context (actor/formation) an accessory effect needs. Advanced semantic library filters are deferred until both builders exist.
+
 ## Izanami accessories (ADR-022)
 
 Whether dead, removed or inactive allies are eligible for the `PER_TARGET` Bond/Strong rolls is unconfirmed and left to ScenarioEvaluator; it does not block the catalogue or the Accessory Builder. R2 for this set is not recorded.

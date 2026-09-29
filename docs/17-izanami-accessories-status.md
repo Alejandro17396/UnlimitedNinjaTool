@@ -1,6 +1,6 @@
 # Izanami accessories, typed chance scope and pack 0.5.0
 
-Implemented 2026-09-29 on top of the closed M5B; **accepted by the user after visual review on 2026-09-29 and committed** as `feat(catalogue): add Izanami accessories, typed ChanceScope and pack 0.5.0`. Not a milestone: M5C and the Accessory Builder have not started. Design and decisions: [ADR-022](adr/ADR-022-typed-chance-scope-and-izanami-accessories.md).
+Implemented 2026-09-29 on top of the closed M5B; **accepted by the user after visual review on 2026-09-29 and committed** as `caba37d feat(catalogue): add Izanami accessories, typed ChanceScope and pack 0.5.0`. Planned next step: M5C, Manual Accessory Builder (not started). Not a milestone: M5C and the Accessory Builder have not started. Design and decisions: [ADR-022](adr/ADR-022-typed-chance-scope-and-izanami-accessories.md).
 
 ## Delivered
 

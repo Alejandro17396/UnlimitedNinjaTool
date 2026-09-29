@@ -2,13 +2,37 @@
 
 Last reviewed: **2026-09-29**, against the source, tests and Git history. This is the permanent entry point for continuing development without chat history. Follow linked reports/ADRs for detail; historical milestone reports are not necessarily current status.
 
-## Izanami accessories, typed chance scope and pack 0.5.0 — accepted
+## Handoff summary — read this first (2026-09-29)
 
-Accepted by the user on 2026-09-29 after visual review (values, bonuses, R1 variant, editorial notes and chance-scope presentation); committed as `feat(catalogue): add Izanami accessories, typed ChanceScope and pack 0.5.0` (resolve the hash with Git). Not a milestone; M5C and the Accessory Builder have not started. `accessory_set:izanami` (BASE + R1, R1 piece stats 69500/695000 corrected against the stale Discord capture and recorded as editorial provenance) joins the reference pack, now **0.5.0** with ten definitions. `Effect.chance_scope` is a typed optional `ChanceScope` (`PER_ACTIVATION` / `PER_TARGET`); Bond and Strong use `PER_TARGET`, the confirmed Guren effects keep `PER_ACTIVATION`, unconfirmed legacy chances stay unscoped, and the Chance cell shows `40% · per target` / `40% · per activation`. Databases that exactly match the archived 0.4.0 pack upgrade with a backup; custom ones are preserved. Nothing executes dice or ScenarioEvaluator. See [status](17-izanami-accessories-status.md) and [ADR-022](adr/ADR-022-typed-chance-scope-and-izanami-accessories.md).
+| Topic | State |
+| --- | --- |
+| Git | Branch `feat/milestone-1-rust-core`, working tree clean. Anchors: `0014717` (M4.1 + M5A closure), `e8fe207` (M5B closure), `caba37d` (Izanami accessories + `ChanceScope` + pack 0.5.0), followed by the documentation handoff commit (`git log -5 --oneline`). |
+| Closed milestones | M1, M2A + M2, M3, M4, M4.1, catalogue refinement, M5A and **M5B (Equipment Builder)**. |
+| Accepted, not a milestone | **Izanami Accessories BASE/R1** in the catalogue, typed **`ChanceScope`** (`PER_ACTIVATION` / `PER_TARGET`) and reference **pack 0.5.0**. |
+| Reference pack | **0.5.0**: ten definitions (three ninjas; three Equipment sets: Yin-Yang, Izanami, Iron Will; four Accessory sets: Senju, Radiance, Guren, Izanami), eleven registered assets. Databases matching the archived 0.1.0-0.4.0 packs upgrade with a backup; anything else is preserved. |
+| Planned next step | **M5C — Manual Accessory Builder. Not started.** Do not begin it until the user gives the go-ahead and the objective. |
+| Does not exist yet | Accessory Builder, Ninja/Formation builders, profiles, saved builds, ScenarioEvaluator, optimizer. |
+| Pending and outside every closure so far | New piece/ninja images (placeholders remain; see "Assets workflow"). Advanced semantic filters (for example `2-piece -> Attack`, several stats): to be designed as reusable functionality only after the Equipment Builder and the Accessory Builder both exist. |
+
+### Notes for the next session
+
+- The user reviews visually before acceptance and asks for commits explicitly. Implementation, acceptance and the closure commit are separate steps. Never commit before acceptance; never start the next milestone unprompted.
+- `docs/CURRENT-STATE.md` (this file) is the handoff entry point. Detail lives in [ADR-022](adr/ADR-022-typed-chance-scope-and-izanami-accessories.md) and [Izanami report](17-izanami-accessories-status.md) (latest), [M5B](16-milestone-5b-status.md) with [ADR-021](adr/ADR-021-manual-equipment-builder.md) (the builder pattern M5C should follow).
+- The user launches the app themself. Opening the optimized release with the real Windows profile upgrades their SQLite catalogue (with a `catalogue-before-m4-1-*.sqlite` backup). Test through the debug executable and its isolated data directory (`npm run test:desktop`) unless the user asks otherwise. Rebuild the debug executable first (`npm run tauri -- build --debug --no-bundle`); if that build fails once without a clear cause, retry it.
+- Windows/PowerShell 5.1 pitfalls seen in practice: `Set-Content -Encoding utf8` writes a BOM (write commit messages and data files with .NET `UTF8Encoding($false)` and pass `git commit -F file`); a helper function named `R` collides with the `r` alias; `node` is not on the Git Bash PATH; use `cargo test --workspace --no-fail-fast` to see every failure. Git reports LF/CRLF normalization warnings because of `core.autocrlf`; they are expected.
+- Do not commit incidental changes to `data/tests/reference-test-report.json`. Run the Python cases through `run_one` (see Validation) rather than the script's `main()`.
+
+### Planned M5C — Manual Accessory Builder (not started; open decisions)
+
+Follow the M5B pattern (temporary session loadout, read-only Tauri commands, Rust-owned rules, ledger provenance, no persistence) and reuse `CatalogueLibrary`/`StagePicker`, `LoadoutSlotCard`, `CollapsibleSection`, `Tabs` and `useEvaluation`. Eight canonical slots and pairs: Headband + Necklace (Force), Pendant + Amulet (Chakra), Bangle + Bracelet (Agility), Gloves + Ring (Power); pair bonuses per pair and one 8-piece bonus. Questions that must be answered before implementation (none is decided or invented here): how stages combine for a pair and for the 8-piece when pieces come from different stages or sets; the ordering policy for accessory stage labels (`equipment_stage_rank` accepts only `BASE`/`Rn` and Senju is `UNSPECIFIED`, which must never be treated as `BASE`); which effects stay conditional (all `ON_SKILL`/`ON_ATTACKED` effects, including `PER_TARGET` Bond/Strong, are granted but not executed); actor/formation context for effects that need it. Missing images use placeholders.
+
+## Izanami accessories, typed chance scope and pack 0.5.0 — accepted and closed
+
+Accepted by the user on 2026-09-29 after visual review (values, bonuses, R1 variant, editorial notes and chance-scope presentation); committed as `caba37d feat(catalogue): add Izanami accessories, typed ChanceScope and pack 0.5.0`. Not a milestone; M5C (Manual Accessory Builder) is the planned next step and has not started. `accessory_set:izanami` (BASE + R1, R1 piece stats 69500/695000 corrected against the stale Discord capture and recorded as editorial provenance) joins the reference pack, now **0.5.0** with ten definitions. `Effect.chance_scope` is a typed optional `ChanceScope` (`PER_ACTIVATION` / `PER_TARGET`); Bond and Strong use `PER_TARGET`, the confirmed Guren effects keep `PER_ACTIVATION`, unconfirmed legacy chances stay unscoped, and the Chance cell shows `40% · per target` / `40% · per activation`. Databases that exactly match the archived 0.4.0 pack upgrade with a backup; custom ones are preserved. Nothing executes dice or ScenarioEvaluator. See [status](17-izanami-accessories-status.md) and [ADR-022](adr/ADR-022-typed-chance-scope-and-izanami-accessories.md).
 
 ## Milestone 5B — accepted and closed
 
-Manual Equipment Builder v1 is accepted and formally closed (2026-09-29) after the user's final visual review of the revised UX. Baseline `0014717`; the closure commit is titled `feat(builder): close M5B manual Equipment Builder` (resolve its hash with Git). See [M5B report](16-milestone-5b-status.md) and [ADR-021](adr/ADR-021-manual-equipment-builder.md). A catalogue-first, collapsible Equipment Library (search, Add/Replace, stage chooser) feeds six temporary slots (3x2 grid) that read existing Equipment snapshots; results are shown in tabs; Rust resolves mixed-stage 2/4/6 bonuses, static contributions and granted conditional effects. React only maintains selections and renders results. No builds are persisted and no other builder has started.
+Manual Equipment Builder v1 is accepted and formally closed (2026-09-29) after the user's final visual review of the revised UX. Baseline `0014717`; the closure commit is `e8fe207 feat(builder): close M5B manual Equipment Builder`. See [M5B report](16-milestone-5b-status.md) and [ADR-021](adr/ADR-021-manual-equipment-builder.md). A catalogue-first, collapsible Equipment Library (search, Add/Replace, stage chooser) feeds six temporary slots (3x2 grid) that read existing Equipment snapshots; results are shown in tabs; Rust resolves mixed-stage 2/4/6 bonuses, static contributions and granted conditional effects. React only maintains selections and renders results. No builds are persisted and no other builder has started.
 
 ## Milestone 5A — accepted and closed
 
@@ -16,7 +40,7 @@ Catalogue Seed Expansion is accepted and formally closed (2026-09-28). The user 
 
 ## Phase and Git anchors
 
-**Milestones 4.1, 5A and 5B are formally closed.** On 2026-09-28 the release was opened, closed and reopened through Windows Explorer. Its Technical view confirmed the physical user SQLite path and sibling release assets, and catalogue/media checks passed. Catalogue refinement is accepted. M5B was accepted and closed on 2026-09-29; no next milestone is authorized yet, so await the user's next objective. See [refinement status](14-catalogue-refinement-status.md) and [M4.1 acceptance](13-milestone-4-1-status.md).
+**Milestones 4.1, 5A and 5B are formally closed.** On 2026-09-28 the release was opened, closed and reopened through Windows Explorer. Its Technical view confirmed the physical user SQLite path and sibling release assets, and catalogue/media checks passed. Catalogue refinement is accepted. M5B was accepted and closed on 2026-09-29. The next planned step is M5C (Manual Accessory Builder), not started and not yet authorized: await the user's go-ahead and objective. See [refinement status](14-catalogue-refinement-status.md) and [M4.1 acceptance](13-milestone-4-1-status.md).
 
 | Phase | Status |
 | --- | --- |
@@ -27,12 +51,14 @@ Catalogue Seed Expansion is accepted and formally closed (2026-09-28). The user 
 | Milestone 4.1 | Repair/backup, runtime diagnostics, presentation fixes and regression tests implemented; Explorer-context acceptance passed; formally closed. |
 | Milestone 5A | Catalogue expansion, independent display/source/editorial data and confirmed mechanics registry accepted and closed; see M5A report. |
 | Milestone 5B | Manual Equipment Builder (catalogue-first, collapsible sections, tabbed results) accepted and formally closed 2026-09-29. |
+| Izanami accessories + `ChanceScope` + pack 0.5.0 | Not a milestone. Accepted and committed (`caba37d`), 2026-09-29. |
+| Milestone 5C | Manual Accessory Builder: planned next step, **not started**. |
 | Catalogue refinement | Equipment/Accessories original bonuses, BASE/R2 variants, readable targets and item popovers implemented; accepted and closed. |
 
 - Historical M3/M4 closure baseline: **`81a2c9bbef80e53215b10b042b2e240b10fa7695`** (M3/M4). This historical baseline has the launch-context defect below; “closed” does not mean bug-free.
 - Historical M4.1 implementation checkpoint: **`07f05e16a8e11e9a4e1e54633b84519e19b677b9`** (existing M4.1 work preserved, not a milestone closure).
 - M2 baseline: `4bd3d4cb2c861b4b84edc7dd6bd0d2ff99db9e5e`.
-- Branch at handoff: `feat/milestone-1-rust-core`. Use `git log -3 --oneline` and `git status` for the latest documentation commit/current checkout. No stash or old chat is needed to recover the implementation. The coherent closure commit is titled `feat(catalogue): close M4.1 and M5A with expanded seeds and native acceptance`; resolve its hash with Git. M5B is closed by its own commit, `feat(builder): close M5B manual Equipment Builder`; resolve its hash with Git. Await the user's next objective.
+- Branch at handoff: `feat/milestone-1-rust-core`. Use `git log -3 --oneline` and `git status` for the latest documentation commit/current checkout. No stash or old chat is needed to recover the implementation. The coherent closure commit is titled `feat(catalogue): close M4.1 and M5A with expanded seeds and native acceptance`; resolve its hash with Git. M5B is closed by `e8fe207` and Izanami accessories by `caba37d`; a documentation handoff commit follows. Await the user's go-ahead for M5C.
 
 ## Working capabilities and architecture
 
@@ -40,7 +66,7 @@ Catalogue Seed Expansion is accepted and formally closed (2026-09-28). The user 
 
 | Component | Current responsibility/state |
 | --- | --- |
-| `crates/domain` | Typed definitions, IDs, actions, awakenings, targets, separate equipment/accessory models, generic assets, original prose/catalogue metadata and typed set variants with stage-specific piece stats. No I/O. |
+| `crates/domain` | Typed definitions, IDs, actions, awakenings, targets, typed `ChanceScope`, separate equipment/accessory models, generic assets, original prose/catalogue metadata and typed set variants with stage-specific piece stats. No I/O. |
 | `crates/engine` | Static contributions, awakening group resolution, targeting, loadout validation, bonuses, immunities and provenance ledger. Exact recorded per-stage piece stats; no storage/UI or named-ninja mechanics. |
 | `crates/application` | JSON Schema + Serde loading, use cases and repository interfaces. `desktop.rs`: list/detail/demo DTOs and embedded pack. `presentation.rs`: player read models. CLI evaluates JSON cases. |
 | `crates/persistence` | SQLite adapter, migration `001_catalogue.sql`, transactional snapshot import/read and consistent backup; import/list/evaluate CLI. No media bytes. |
@@ -67,6 +93,8 @@ Native acceptance now complements automated coverage: the Explorer-launched rele
 - Original descriptions are stored independently per Talent/Skill/Awakening with language/provenance. Equipment and accessory bonuses have independent optional `source_text` and `display_text` for each stage, with typed editorial notes for provenance and corrections. Never synthesize prose from effects or interpret prose as executable rules.
 - Relationships use explicit `AssetId`/`EntityAssetRef` roles, never filename inference. SQLite stores metadata/references only. **Asset root: `Tauri resource_dir()/assets`**, the EXE's sibling `assets` directory on Windows, independent of working directory. Copy those resources with the EXE.
 - Database: `%LOCALAPPDATA%/com.unlimitedninja.catalogue/catalogue.sqlite`, subject to Windows package redirection. Technical shows canonical physical paths; environment variables alone cannot prove which database a process opened.
+- `Effect.chance_scope` is typed (`PER_ACTIVATION` one roll per activation, `PER_TARGET` one independent roll per eligible target). It exists only with `chance`, is never defaulted and never inferred from `selection: ALL`; unconfirmed legacy chances stay unscoped. Do not generalize `PER_TARGET` beyond the sets where it was confirmed (Izanami Bond/Strong). Eligibility of dead, removed or inactive allies is unresolved and belongs to a future ScenarioEvaluator.
+- Source evidence that is known to be wrong is never silently corrected: literal `source_text` stays, the mechanical value is stored, and the correction is documented as editorial provenance (Izanami R1 piece stats 69500/695000 versus the stale 68000/680000 in the Discord capture).
 - Startup seeds absent databases. ADR-018/019/022 permit backed-up upgrades only of matching archived reference packs 0.1.0, 0.2.0, 0.3.0 or 0.4.0 to the current 0.5.0 (definitions, stats and assets checked). Custom/modified/newer packs are preserved. Backups are `catalogue-before-m4-1-*.sqlite` beside the actual database. This is not a general/online updater.
 
 ## Resolved launch-context issue and next work
@@ -77,17 +105,24 @@ All nine entries, supplied equipment variants, normalized/original bonus evidenc
 
 A source-only bonus rendering artifact (a stray `0` for an empty notes array) was found during acceptance and corrected with a frontend regression. No domain/data changes were needed for that correction. The release was rebuilt for final verification.
 
-M5B added the independent manual Equipment Builder and is closed. No other builder or milestone has started; await the user's next objective.
+M5B added the independent manual Equipment Builder and is closed. No other builder or milestone has started; M5C (Manual Accessory Builder) is planned, not started.
+
+## Assets workflow (images pending; not part of any closure)
+
+New images are not registered yet. Findings to respect when that work is authorized: sources live in the repository `assets/images/{ninjas,accessories,equipment}`; `data/assets.json` holds both `assets[]` (`AssetDefinition`: id, relative_path, media_type) and `entity_assets[]` (`EntityAssetRef`: entity_id, role `ITEM_IMAGE` for pieces, asset_id). An image is bound to a piece id (not a set or a stage) explicitly; a file merely placed in `assets/` is neither shown nor packaged. Each file must also be listed in `src-tauri/tauri.conf.json` `bundle.resources` so it is copied next to the executable (`target/debug|release/assets`; never edit `target/`). Relative paths allow only `[A-Za-z0-9_.-]` segments (no spaces); the renderer supports PNG, JPEG, GIF and WebP and the declared `media_type` is not sniffed. About 420 legacy images with spaces in their names sit unregistered under `assets/images`; they belong to other sets. Because the assets are part of the embedded reference pack, registering them changes the pack: bump the version, freeze the previous pack as an archived fixture and extend the bounded repair with backup (the ADR-022 pattern), or agree an assets-only update path first. Suggested naming: `<set>-<piece>.jpg` and ids `asset:<set>:<piece>`.
 
 ## Limits and deliberately deferred work
 
 - `PATCH_SKILL` is preserved, not executed. Scenario triggers, random/ranked choices, nontrivial chance/conditions and unknown mechanics remain unresolved. Unknown final-stat formulas are not invented; see the core report for exact boundaries.
-- Piece fixtures contain only recorded snapshots: Yin-Yang BASE/R2, Izanami BASE/R1/R2, Iron Will BASE/R2, Radiance/Guren BASE and Senju at an unknown stage. Yin-Yang R1, Iron Will R1 and additional accessory stages are absent. Unknown stage is not BASE; absent stats are not extrapolated. Unrecorded Nezuko/Shodai attributes and media retain fallbacks.
+- Piece fixtures contain only recorded snapshots: Yin-Yang BASE/R2, Izanami Equipment BASE/R1/R2, Iron Will BASE/R2, Izanami Accessories BASE/R1 (no R2), Radiance/Guren BASE and Senju at an unknown stage. Yin-Yang R1, Iron Will R1 and additional accessory stages are absent. Unknown stage is not BASE; absent stats are not extrapolated. Unrecorded Nezuko/Shodai attributes and media retain fallbacks.
+- Advanced semantic filters over the library (for example by bonus threshold and stat, or several stats at once) are deferred until both the Equipment Builder and the Accessory Builder exist; they should then be designed as one reusable feature. The current library only searches by set name and piece kind.
 - Only English resources/Rust presentation labels exist. Current media renderer supports PNG/JPEG/GIF/WebP; an EXE copied without resources cannot display bundled assets.
 - WebView2 test startup has timed out under host load; readiness/navigation waits are bounded. Automated tests are separate from the completed Explorer-context acceptance.
-- No Accessory/Ninja/Formation builders, profiles, saved builds, drag and drop, optimizers, ScenarioEvaluator, combat simulator, administrative editor, online datapacks, thumbnail generation, media cache/manager or mass import/conversion. Installer/signing distribution is not delivered.
+- No Accessory Builder (M5C planned, not started), Ninja/Formation builders, profiles, saved builds, drag and drop, optimizers, ScenarioEvaluator, combat simulator, administrative editor, online datapacks, thumbnail generation, media cache/manager or mass import/conversion. Installer/signing distribution is not delivered.
 
 ## Validation and commands
+
+Izanami accessories closure checks, 2026-09-29: 101 Rust tests (workspace, `--no-fail-fast`), 40 frontend tests, five Python reference cases, four real desktop tests (now covering the new set), `cargo fmt --check`, warning-free workspace/all-target Clippy, frontend formatting and TypeScript/Vite build, Tauri debug and release builds. The 0.4.0 to 0.5.0 upgrade was dry-run on a copy of the real user database (9 to 10 definitions, backup created); the original was not touched and the release executable was deliberately not launched against it. User visual acceptance recorded 2026-09-29.
 
 M5B closure checks, 2026-09-29: 86 Rust tests, 38 frontend tests, five Python reference cases (run through run_one; the tracked report was not regenerated) and four real desktop tests pass. cargo fmt, warning-free workspace/all-target Clippy, frontend formatting and TypeScript/Vite build pass. Tauri debug and optimized release builds pass. The release executable was launched from an unrelated working directory and exercised through real WebView2/IPC against the user database: media from the sibling assets directory, Equipment Library, mixed progression (2-piece R2 / 4-piece R1 / 6-piece BASE), Static Summary breakdown, conditional effects, Replace, collapse/expand and Clear All; the user SQLite file was byte-identical afterwards. User visual acceptance recorded 2026-09-29. See the M5B report.
 
@@ -107,7 +142,7 @@ npm run tauri -- dev
 cargo test --workspace
 cargo fmt --check
 cargo clippy --workspace --all-targets -- -D warnings
-python tools/reference_static_evaluator.py
+python tools/reference_static_evaluator.py   # rewrites data/tests/reference-test-report.json; prefer run_one, see below
 cargo run -p application -- data/tests/static/senju_full_set.json
 
 npm test
@@ -125,6 +160,8 @@ cargo run -p persistence -- import target/catalogue.sqlite data/catalogue.json
 cargo run -p persistence -- list target/catalogue.sqlite
 cargo run -p persistence -- evaluate target/catalogue.sqlite accessory_set:senju data/tests/static/senju_full_set.json
 ```
+
+To run the Python reference cases without rewriting the tracked report: `python -c "import sys; sys.path.insert(0,'tools'); import reference_static_evaluator as m; ps=sorted(p for p in (m.ROOT/'data/tests').rglob('*.json') if p.name!='reference-test-report.json'); print(sum(bool(m.run_one(p)[2]) for p in ps), 'failures in', len(ps))"`.
 
 Import replaces the full catalogue transactionally; back up real data first. `UNLIMITED_NINJA_TEST_DATA_DIR` is debug-only. Python rewrites `data/tests/reference-test-report.json` and can reorder ledger entries; do not commit incidental generated differences. SQLite files/sidecars, backups, captures, WebView profiles, `target/`, `node_modules/`, `dist/`, generated Tauri schemas and coverage are ignored, not portable project state.
 

@@ -16,6 +16,8 @@ This revision freezes the first application architecture before production imple
 
 ## Implementation status
 
+**Next planned step: M5C - Manual Accessory Builder (not started).** M5B (Equipment Builder) is closed; the reference pack is 0.5.0. Start from [docs/CURRENT-STATE.md](docs/CURRENT-STATE.md).
+
 **Milestone 5B accepted and closed (2026-09-29):** temporary six-slot Equipment Builder, mixed progression resolved in Rust, static summary/full ledger and conditional effects. No build persistence or other builders. See [M5B report](docs/16-milestone-5b-status.md) and [ADR-021](docs/adr/ADR-021-manual-equipment-builder.md).
 
 **Izanami accessories and typed chance scope (accepted 2026-09-29):** BASE/R1 accessory set with corrected R1 piece stats, typed `ChanceScope` (`PER_ACTIVATION`/`PER_TARGET`), aliases and reference pack 0.5.0 with a backed-up upgrade from 0.4.0. See [status](docs/17-izanami-accessories-status.md) and [ADR-022](docs/adr/ADR-022-typed-chance-scope-and-izanami-accessories.md).
@@ -33,7 +35,7 @@ npm ci
 npm run tauri -- dev
 ```
 
-The workspace includes `src-tauri` (`unlimited-ninja-desktop`) and `frontend/`. Checks on 2026-09-29: 86 Rust tests, 38 frontend tests and five inherited Python cases pass. Four real Windows desktop tests pass; final Explorer-context release acceptance closes M4.1 and M5A. Other builders, scenarios, optimizers and media management remain deferred. [Milestone 3](docs/11-milestone-3-status.md) documents the persistent desktop vertical slice.
+The workspace includes `src-tauri` (`unlimited-ninja-desktop`) and `frontend/`. Checks on 2026-09-29: 101 Rust tests, 40 frontend tests and five inherited Python cases pass. Four real Windows desktop tests pass; final Explorer-context release acceptance closes M4.1 and M5A. Other builders, scenarios, optimizers and media management remain deferred. [Milestone 3](docs/11-milestone-3-status.md) documents the persistent desktop vertical slice.
 
 For the optimized executable run `npm run tauri -- build --no-bundle`, then `target/release/unlimited-ninja-desktop.exe`. Keep its sibling `assets/` resources with the executable. Custom catalogues are never automatically replaced. ADR-018/019 permit backed-up upgrades only of exact archived reference packs; see CURRENT-STATE for completed native acceptance and deferred scope.
 
