@@ -1036,3 +1036,253 @@ test(
     }
   },
 );
+
+test(
+  "real desktop: semantic filters query existing Equipment and Accessory sets through Rust",
+  { timeout: 180_000 },
+  async () => {
+    const data = join(suite, "semantic");
+    const app = await start(data, "M5D-semantic");
+    try {
+      const page = app.page;
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      const before = await readFile(join(data, "catalogue.sqlite"));
+      const drawer = page.getByRole("dialog", { name: "Advanced filters" });
+      const summary = (library) =>
+        library.getByRole("region", { name: "Applied advanced filters" });
+      // ---- Equipment: 6-piece cumulative Attack >= 40% (Yin-Yang 40, Izanami 41/42, Iron Will 28/33)
+      await page
+        .getByRole("button", { name: "Equipment Builder", exact: true })
+        .click();
+      const elib = page.getByRole("region", {
+        name: "Equipment Library",
+        exact: true,
+      });
+      await expect(elib).toContainText("24 results");
+      await elib.getByRole("button", { name: "Advanced Filters" }).click();
+      await expect(drawer).toBeVisible();
+      await drawer.getByLabel("Scope").selectOption({ label: "6-piece" });
+      await expect(drawer.getByLabel("Aggregation")).toBeVisible();
+      await drawer
+        .getByLabel("Aggregation")
+        .selectOption({ label: "Cumulative" });
+      await drawer.getByLabel("Stat 1").selectOption({ label: "Attack" });
+      await drawer.getByLabel("Value 1").fill("40");
+      await page.waitForTimeout(400);
+      await page.screenshot({ path: join(suite, "M5D-equipment-drawer.png") });
+      // The draft has not touched the Library yet.
+      await expect(elib).toContainText("24 results");
+      await drawer.getByRole("button", { name: "Apply" }).click();
+      await expect(drawer).toHaveCount(0);
+      await expect(summary(elib)).toContainText(
+        "6-piece · Cumulative · Any registered stage · Match ALL",
+      );
+      await expect(summary(elib)).toContainText("Attack >= 40%");
+      await expect(summary(elib)).toContainText(
+        "2 matching sets · 16 visible pieces",
+      );
+      await expect(
+        elib.getByRole("article").filter({ hasText: "Iron Will" }),
+      ).toHaveCount(0);
+      await page.screenshot({ path: join(suite, "M5D-equipment-summary.png") });
+      await elib.getByRole("searchbox").fill("Izanami Kunai");
+      const tag = elib.getByRole("button", {
+        name: "Izanami Kunai — semantic match",
+      });
+      await expect(tag).toContainText("MATCH · BASE, R1, R2");
+      await tag.click();
+      const explanation = page.getByRole("region", {
+        name: "Izanami Kunai — semantic match",
+      });
+      await expect(explanation).toContainText("SEMANTIC MATCH");
+      await expect(explanation).toContainText("Attack +42% >= 40%");
+      await expect(explanation).toContainText("2-piece bonus +20%");
+      await expect(explanation).toContainText("6-piece bonus +22%");
+      await page.screenshot({ path: join(suite, "M5D-equipment-match.png") });
+      await page.keyboard.press("Escape");
+      await page.mouse.move(5, 5);
+      // Specific stage that only Izanami records; Iron Will has no R1.
+      await summary(elib).getByRole("button", { name: "Edit filters" }).click();
+      await drawer.getByLabel("Stage").selectOption({ label: "R1" });
+      await drawer.getByRole("button", { name: "Apply" }).click();
+      await expect(summary(elib)).toContainText("1 matching set");
+      await expect(tag).toContainText("MATCH · R1");
+      // Clear all keeps Search.
+      await summary(elib).getByRole("button", { name: "Clear all" }).click();
+      await expect(summary(elib)).toHaveCount(0);
+      await expect(elib.getByRole("searchbox")).toHaveValue("Izanami Kunai");
+      // ---- Accessories: independent filter groups per zone of the loadout
+      await page
+        .getByRole("button", { name: "Accessory Builder", exact: true })
+        .click();
+      const alib = page.getByRole("region", {
+        name: "Accessory Library",
+        exact: true,
+      });
+      await expect(alib).toContainText("32 results");
+      const cards = alib.getByRole("article");
+      const group = (name) =>
+        drawer.getByRole("group", { name: `${name} filter`, exact: true });
+      const openFilters = async () =>
+        alib.getByRole("button", { name: /^Advanced Filters/ }).click();
+      // Case 1: Force pair, CC Resistance >= 25, matching pair (default).
+      await openFilters();
+      await drawer.getByRole("button", { name: "+ Force pair" }).click();
+      await expect(
+        drawer.getByRole("button", { name: "+ Force pair" }),
+      ).toBeDisabled();
+      const force = group("Force pair");
+      await expect(force.getByLabel("Results")).toHaveValue("MATCHING_PAIR");
+      await force
+        .getByLabel("Force Stat 1")
+        .selectOption({ label: "CC Resistance" });
+      await force.getByLabel("Force Value 1").fill("25");
+      await drawer.getByRole("button", { name: "Apply" }).click();
+      await expect(drawer).toHaveCount(0);
+      await expect(summary(alib)).toContainText(
+        "3 matching pairs · 6 visible pieces",
+      );
+      await expect(summary(alib)).toContainText("FORCE");
+      await expect(alib).toContainText("6 results");
+      // Only the two Force slots of each matching set, on the single page.
+      await expect(cards).toHaveCount(6);
+      for (const text of await cards.locator("strong").allTextContents())
+        assert.match(text, /Headband|Necklace/);
+      await page.screenshot({
+        path: join(suite, "M5D-accessory-force-pair.png"),
+      });
+      // Case 2: add Chakra Pair (Attack >= 30) next to Force.
+      await summary(alib).getByRole("button", { name: "Edit filters" }).click();
+      await drawer.getByRole("button", { name: "+ Chakra pair" }).click();
+      const chakra = group("Chakra pair");
+      await chakra
+        .getByLabel("Chakra Stat 1")
+        .selectOption({ label: "Attack" });
+      await chakra.getByLabel("Chakra Value 1").fill("30");
+      await page.waitForTimeout(400);
+      await page.screenshot({ path: join(suite, "M5D-accessory-drawer.png") });
+      await drawer.getByRole("button", { name: "Apply" }).click();
+      await expect(summary(alib)).toContainText(
+        "5 matching pairs · 10 visible pieces",
+      );
+      await expect(summary(alib).getByRole("listitem")).toHaveCount(2);
+      await alib.getByRole("searchbox").fill("Guren");
+      // Guren matches Force and Chakra: four pieces, not its other four.
+      await expect(cards).toHaveCount(4);
+      await expect(
+        alib.getByRole("button", { name: "Guren Pendant — CHAKRA MATCH" }),
+      ).toBeVisible();
+      await expect(
+        alib.getByRole("button", { name: "Guren Headband — FORCE MATCH" }),
+      ).toBeVisible();
+      await alib.getByRole("searchbox").fill("Radiance");
+      await expect(cards).toHaveCount(2);
+      await alib.getByRole("searchbox").fill("");
+      await page.screenshot({
+        path: join(suite, "M5D-accessory-two-scopes.png"),
+      });
+      // Simple filters act after the semantic candidates: only the candidate Necklaces.
+      await alib
+        .getByLabel("Filter by slot")
+        .selectOption({ label: "Necklace" });
+      await expect(cards).toHaveCount(3);
+      await alib
+        .getByLabel("Filter by slot")
+        .selectOption({ label: "All slots" });
+      // Case 3: Force projects the entire matching set (matching itself does not change).
+      await summary(alib).getByRole("button", { name: "Edit filters" }).click();
+      await group("Force pair")
+        .getByLabel("Results")
+        .selectOption({ label: "Entire matching set" });
+      await drawer.getByRole("button", { name: "Apply" }).click();
+      await expect(summary(alib)).toContainText(
+        "5 matching pairs · 26 visible pieces",
+      );
+      await expect(summary(alib)).toContainText("entire set");
+      await alib.getByRole("searchbox").fill("Izanami");
+      await expect(alib).toContainText("8 results"); // two pages of six
+      await alib.getByRole("searchbox").fill("");
+      // A piece that two groups project stays a single card with both reasons.
+      await alib.getByRole("searchbox").fill("Guren Pendant");
+      await expect(cards).toHaveCount(1);
+      await expect(
+        alib.getByRole("button", { name: "Guren Pendant — FORCE MATCH" }),
+      ).toBeVisible();
+      await expect(
+        alib.getByRole("button", { name: "Guren Pendant — CHAKRA MATCH" }),
+      ).toBeVisible();
+      await alib
+        .getByRole("button", { name: "Guren Pendant — CHAKRA MATCH" })
+        .click();
+      const accessoryExplanation = page.getByRole("region", {
+        name: "Guren Pendant — CHAKRA MATCH",
+      });
+      await expect(accessoryExplanation).toContainText("Chakra pair");
+      await expect(accessoryExplanation).toContainText("Attack +30% >= 30%");
+      await page.screenshot({ path: join(suite, "M5D-accessory-match.png") });
+      await page.keyboard.press("Escape");
+      await page.mouse.move(5, 5);
+      await alib.getByRole("searchbox").fill("");
+      // UNSPECIFIED is not BASE: Force at BASE leaves Senju out, Force at "Stage not recorded" is Senju only.
+      await summary(alib).getByRole("button", { name: "Edit filters" }).click();
+      await group("Force pair")
+        .getByLabel("Stage")
+        .selectOption({ label: "Stage not recorded" });
+      await drawer
+        .getByRole("button", { name: "Remove Chakra filter" })
+        .click();
+      await drawer.getByRole("button", { name: "Apply" }).click();
+      await expect(summary(alib)).toContainText(
+        "1 matching pair · 8 visible pieces",
+      );
+      await alib.getByRole("searchbox").fill("Senju Ring");
+      await expect(
+        alib.getByRole("button", { name: "Senju Ring — FORCE MATCH" }),
+      ).toContainText("FORCE MATCH · Stage not recorded");
+      await alib.getByRole("searchbox").fill("");
+      // Case 4: Full Set (cumulative CC Resistance >= 100%) projects the eight pieces of Izanami.
+      await summary(alib).getByRole("button", { name: "Edit filters" }).click();
+      await drawer.getByRole("button", { name: "Remove Force filter" }).click();
+      await drawer
+        .getByRole("button", { name: "+ Full Set / 8-piece" })
+        .click();
+      const full = group("Full Set / 8-piece");
+      await expect(full.getByLabel("Results")).toHaveCount(0);
+      await full
+        .getByLabel("Aggregation")
+        .selectOption({ label: "Cumulative" });
+      await full
+        .getByLabel("Full Set Stat 1")
+        .selectOption({ label: "CC Resistance" });
+      await full.getByLabel("Full Set Value 1").fill("100");
+      await drawer.getByRole("button", { name: "Apply" }).click();
+      await expect(summary(alib)).toContainText(
+        "1 matching full set · 8 visible pieces",
+      );
+      await alib.getByRole("searchbox").fill("Izanami Ring");
+      await expect(
+        alib.getByRole("button", { name: "Izanami Ring — FULL SET MATCH" }),
+      ).toContainText("FULL SET MATCH · BASE, R1");
+      await alib.getByRole("searchbox").fill("");
+      await page.screenshot({
+        path: join(suite, "M5D-accessory-full-set.png"),
+      });
+      // The 8-piece bonus alone gives only 5, so bonus only finds nothing.
+      await summary(alib).getByRole("button", { name: "Edit filters" }).click();
+      await group("Full Set / 8-piece")
+        .getByLabel("Aggregation")
+        .selectOption({ label: "Bonus only" });
+      await drawer.getByRole("button", { name: "Apply" }).click();
+      await expect(summary(alib)).toContainText("0 matching full sets");
+      await summary(alib).getByRole("button", { name: "Clear all" }).click();
+      await expect(summary(alib)).toHaveCount(0);
+      await expect(alib).toContainText("32 results");
+      assert.deepEqual(await readFile(join(data, "catalogue.sqlite")), before);
+      assert.deepEqual(app.errors, []);
+    } finally {
+      await app.close();
+    }
+  },
+);

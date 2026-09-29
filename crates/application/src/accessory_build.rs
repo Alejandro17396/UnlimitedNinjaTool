@@ -34,6 +34,8 @@ pub struct AccessoryOptionsDto {
     pub pieces: Vec<AccessoryOptionDto>,
     /// Recorded bonuses per set and stage for the Library preview (independent of any build).
     pub sets: Vec<SetPreviewDto>,
+    /// Scopes, stages and stats the Advanced Filters drawer may offer.
+    pub semantic: crate::semantic_filter::SemanticOptionsDto,
 }
 fn slot_label(slot: &AccessorySlot) -> String {
     presentation::label(&enum_text(slot))
@@ -345,6 +347,7 @@ pub fn accessory_options(repository: &impl CatalogueRepository) -> AppResult<Acc
     Ok(AccessoryOptionsDto {
         pieces: options(&snapshot)?,
         sets: set_previews(&snapshot)?,
+        semantic: crate::semantic_filter::accessory_semantic_options(&snapshot)?,
     })
 }
 

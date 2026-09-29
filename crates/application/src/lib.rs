@@ -10,6 +10,7 @@ pub mod equipment_build;
 pub mod mechanics;
 pub mod presentation;
 pub mod preview;
+pub mod semantic_filter;
 mod variants;
 use std::{
     error::Error,

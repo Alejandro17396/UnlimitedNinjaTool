@@ -6,6 +6,7 @@ import {
   type EquipmentLoadout,
   type EquipmentOption,
   type EquipmentSelection,
+  type SemanticOptions,
   type SetPreview,
   type SlotKey,
 } from "./api";
@@ -18,6 +19,13 @@ import { LoadoutSlotCard } from "./LoadoutSlotCard";
 import { Media } from "./Media";
 import { LibraryPreview, LoadoutPreview, bonusesFor } from "./PiecePreview";
 import { PopoverProvider } from "./PopoverProvider";
+import {
+  AdvancedFiltersButton,
+  AdvancedFiltersDrawer,
+  MatchBadge,
+  SemanticSummary,
+  useSemanticFilter,
+} from "./SemanticFilters";
 import { useEvaluation } from "./useEvaluation";
 
 /** Pieces shown per Equipment Library page (2 columns x 3 rows on desktop). */
@@ -91,6 +99,7 @@ export function EquipmentBuilder({
 }) {
   const [options, setOptions] = useState<EquipmentOption[]>();
   const [sets, setSets] = useState<SetPreview[]>([]);
+  const [semanticOptions, setSemanticOptions] = useState<SemanticOptions>();
   const [optionsError, setOptionsError] = useState("");
   const [attempt, setAttempt] = useState(0);
   const [choosing, setChoosing] = useState<string>();
@@ -104,6 +113,7 @@ export function EquipmentBuilder({
         if (current) {
           setOptions(r.pieces);
           setSets(r.sets ?? []);
+          setSemanticOptions(r.semantic);
         }
       })
       .catch((e) => {
@@ -116,6 +126,10 @@ export function EquipmentBuilder({
   const evaluation = useEvaluation(
     options ? loadout : undefined,
     equipmentBuilderApi.evaluate,
+  );
+  const semantic = useSemanticFilter(
+    semanticOptions,
+    equipmentBuilderApi.filter,
   );
   const pieces = useMemo(
     () => (options ? groupPieces(options) : []),
@@ -160,6 +174,7 @@ export function EquipmentBuilder({
           </button>
         </header>
         <p className="notice">{t("ebNotice")}</p>
+        <AdvancedFiltersDrawer filter={semantic} />
         {error && (
           <div role="alert" className="error">
             {error}{" "}
@@ -184,8 +199,19 @@ export function EquipmentBuilder({
               searchPlaceholder={t("ebSearchPlaceholder")}
               filters={filters}
               pageSize={LIBRARY_PAGE_SIZE}
+              toolbarExtra={
+                <AdvancedFiltersButton
+                  filter={semantic}
+                  count={semantic.applied?.criteria.length ?? 0}
+                />
+              }
+              prefilter={(p) => semantic.allows(p.variants[0].set_id)}
+              belowControls={(visible) => (
+                <SemanticSummary filter={semantic} visible={visible} />
+              )}
               renderItem={(p) => {
                 const occupied = loadout[p.slot];
+                const match = semantic.matchFor(p.variants[0].set_id);
                 const equipped = p.variants.find((o) => same(o, occupied));
                 const stages = p.variants.map((o) => o.stage);
                 const action = t(occupied ? "libReplace" : "libAdd");
@@ -228,6 +254,13 @@ export function EquipmentBuilder({
                         <span className="tag">
                           {tf("libEquipped", { stage: equipped.stage })}
                         </span>
+                      )}
+                      {match && (
+                        <MatchBadge
+                          filter={semantic}
+                          match={match}
+                          title={p.title}
+                        />
                       )}
                     </div>
                     <button

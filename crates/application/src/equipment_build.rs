@@ -26,6 +26,8 @@ pub struct EquipmentOptionsDto {
     pub pieces: Vec<EquipmentOptionDto>,
     /// Recorded bonuses per set and stage for the Library preview (independent of any build).
     pub sets: Vec<SetPreviewDto>,
+    /// Scopes, stages and stats the Advanced Filters drawer may offer.
+    pub semantic: crate::semantic_filter::SemanticOptionsDto,
 }
 #[derive(Debug, Serialize)]
 pub struct ActiveBonusDto {
@@ -281,6 +283,7 @@ pub fn equipment_options(repository: &impl CatalogueRepository) -> AppResult<Equ
     Ok(EquipmentOptionsDto {
         pieces: options(&snapshot)?,
         sets: set_previews(&snapshot)?,
+        semantic: crate::semantic_filter::equipment_semantic_options(&snapshot)?,
     })
 }
 fn contribution(

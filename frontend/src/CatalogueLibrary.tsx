@@ -13,6 +13,9 @@ export interface LibraryFilter<T> {
  * Searchable, filterable, paged list of catalogue entries. It knows nothing about
  * equipment: callers supply search text, optional filters and the entry rendering.
  * Collapsible; presentation only, selection consequences belong to the caller and to Rust.
+ * The optional slots let a caller add controls to the toolbar, a summary between the toolbar and
+ * the entries (given the number of entries visible after every filter) and one more predicate
+ * that composes with the simple filters (for example the sets Rust reported as matching).
  */
 export function CatalogueLibrary<T>({
   label,
@@ -23,6 +26,9 @@ export function CatalogueLibrary<T>({
   filters = [],
   pageSize = 8,
   renderItem,
+  toolbarExtra,
+  belowControls,
+  prefilter,
 }: {
   label: string;
   items: T[];
@@ -32,6 +38,9 @@ export function CatalogueLibrary<T>({
   filters?: LibraryFilter<T>[];
   pageSize?: number;
   renderItem: (item: T) => ReactNode;
+  toolbarExtra?: ReactNode;
+  belowControls?: (visible: number) => ReactNode;
+  prefilter?: (item: T) => boolean;
 }) {
   const id = useId();
   const [query, setQuery] = useState("");
@@ -50,6 +59,7 @@ export function CatalogueLibrary<T>({
   const tokens = query.toLowerCase().split(/\s+/).filter(Boolean);
   const matches = items.filter(
     (item) =>
+      (prefilter?.(item) ?? true) &&
       filters.every(
         (f) => !selected[f.id] || f.value(item) === selected[f.id],
       ) &&
@@ -93,7 +103,9 @@ export function CatalogueLibrary<T>({
             ))}
           </select>
         ))}
+        {toolbarExtra}
       </div>
+      {belowControls?.(matches.length)}
       {!matches.length ? (
         <p className="muted" role="status">
           {t("libNoMatches")}

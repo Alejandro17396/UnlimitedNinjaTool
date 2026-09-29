@@ -8,6 +8,7 @@ import {
   type AccessorySelection,
   type AccessorySlotKey,
   type BonusStatus,
+  type SemanticOptions,
   type SetPreview,
 } from "./api";
 import { BuildResultTabs } from "./BuildResults";
@@ -19,6 +20,13 @@ import { LoadoutSlotCard } from "./LoadoutSlotCard";
 import { Media } from "./Media";
 import { LibraryPreview, LoadoutPreview, bonusesFor } from "./PiecePreview";
 import { PopoverProvider } from "./PopoverProvider";
+import {
+  AccessoryFilterSummary,
+  AccessoryFiltersDrawer,
+  PieceMatchBadges,
+  useAccessoryFilter,
+} from "./AccessoryFilters";
+import { AdvancedFiltersButton } from "./SemanticFilters";
 import { useEvaluation } from "./useEvaluation";
 
 /** Pieces shown per Accessory Library page (2 columns x 3 rows on desktop). */
@@ -110,6 +118,7 @@ export function AccessoryBuilder({
 }) {
   const [options, setOptions] = useState<AccessoryOption[]>();
   const [sets, setSets] = useState<SetPreview[]>([]);
+  const [semanticOptions, setSemanticOptions] = useState<SemanticOptions>();
   const [optionsError, setOptionsError] = useState("");
   const [attempt, setAttempt] = useState(0);
   const [choosing, setChoosing] = useState<string>();
@@ -123,6 +132,7 @@ export function AccessoryBuilder({
         if (current) {
           setOptions(r.pieces);
           setSets(r.sets ?? []);
+          setSemanticOptions(r.semantic);
         }
       })
       .catch((e) => {
@@ -135,6 +145,10 @@ export function AccessoryBuilder({
   const evaluation = useEvaluation(
     options ? loadout : undefined,
     accessoryBuilderApi.evaluate,
+  );
+  const semantic = useAccessoryFilter(
+    semanticOptions,
+    accessoryBuilderApi.filter,
   );
   const pieces = useMemo(
     () => (options ? groupPieces(options) : []),
@@ -184,6 +198,7 @@ export function AccessoryBuilder({
           </button>
         </header>
         <p className="notice">{t("abNotice")}</p>
+        <AccessoryFiltersDrawer filter={semantic} />
         {error && (
           <div role="alert" className="error">
             {error}{" "}
@@ -212,6 +227,18 @@ export function AccessoryBuilder({
               searchPlaceholder={t("abSearchPlaceholder")}
               filters={filters}
               pageSize={ACCESSORY_PAGE_SIZE}
+              toolbarExtra={
+                <AdvancedFiltersButton
+                  filter={semantic}
+                  count={semantic.applied?.groups.length ?? 0}
+                />
+              }
+              prefilter={(p) =>
+                semantic.allows(p.variants[0].set_id, p.variants[0].piece_id)
+              }
+              belowControls={(visible) => (
+                <AccessoryFilterSummary filter={semantic} visible={visible} />
+              )}
               renderItem={(p) => {
                 const occupied = loadout[p.slot];
                 const equipped = p.variants.find((o) => same(o, occupied));
@@ -268,6 +295,12 @@ export function AccessoryBuilder({
                           })}
                         </span>
                       )}
+                      <PieceMatchBadges
+                        filter={semantic}
+                        setId={p.variants[0].set_id}
+                        pieceId={p.variants[0].piece_id}
+                        title={p.title}
+                      />
                     </div>
                     <button
                       aria-label={tf("libAction", { action, title: p.title })}

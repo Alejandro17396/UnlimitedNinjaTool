@@ -4,7 +4,7 @@ import { errorMessage } from "./api";
 /**
  * Asks Rust to evaluate a loadout whenever it changes. Only the newest request may
  * publish; the previous result stays visible (`pending`) until it is replaced, while an
- * error clears it. Pass `undefined` to defer evaluation. Reusable by other builders.
+ * error clears it. Pass `undefined` to defer evaluation (and to drop the previous result). Reusable by other builders.
  */
 export function useEvaluation<L, R>(
   input: L | undefined,
@@ -19,7 +19,10 @@ export function useEvaluation<L, R>(
   const call = useRef(evaluate);
   call.current = evaluate;
   useEffect(() => {
-    if (input === undefined) return;
+    if (input === undefined) {
+      setState(undefined);
+      return;
+    }
     let current = true;
     call
       .current(input)

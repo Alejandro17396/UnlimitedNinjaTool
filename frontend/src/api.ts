@@ -161,6 +161,7 @@ export interface EquipmentOption extends EquipmentSelection {
 export interface EquipmentOptions {
   pieces: EquipmentOption[];
   sets: SetPreview[];
+  semantic?: SemanticOptions;
 }
 export interface BuildContribution {
   id: string;
@@ -207,6 +208,17 @@ export const equipmentBuilderApi = {
   options: () => invoke<EquipmentOptions>("get_equipment_builder_options"),
   evaluate: (loadout: EquipmentLoadout) =>
     invoke<EquipmentBuild>("evaluate_equipment_build", { loadout }),
+  /** The scope of an Equipment query is its threshold (2, 4 or 6). */
+  filter: (q: SemanticQuery) =>
+    invoke<SemanticResult>("filter_equipment_sets", {
+      query: {
+        threshold: Number(q.scope),
+        aggregation: q.aggregation,
+        stage: q.stage,
+        match_mode: q.match_mode,
+        criteria: q.criteria,
+      },
+    }),
 };
 
 export type AccessorySlot =
@@ -247,6 +259,7 @@ export interface AccessoryOption extends AccessorySelection {
 export interface AccessoryOptions {
   pieces: AccessoryOption[];
   sets: SetPreview[];
+  semantic?: SemanticOptions;
 }
 export type BonusState =
   "ACTIVE" | "MISSING_PIECES" | "DIFFERENT_SETS" | "NO_BONUS_RECORDED";
@@ -286,6 +299,9 @@ export const accessoryBuilderApi = {
   options: () => invoke<AccessoryOptions>("get_accessory_builder_options"),
   evaluate: (loadout: AccessoryLoadout) =>
     invoke<AccessoryBuild>("evaluate_accessory_build", { loadout }),
+  /** One independent filter group per scope (a pair family or `FULL_SET`). */
+  filter: (query: AccessoryQuery) =>
+    invoke<AccessoryFilterResult>("filter_accessory_sets", { query }),
 };
 
 /** Build-aware state of a bonus, resolved by Rust. Presentation never derives it. */
@@ -338,4 +354,137 @@ export interface SetPreview {
   set_id: string;
   set_name: string;
   stages: { stage: string; stage_label: string; bonuses: CatalogueBonus[] }[];
+}
+
+/** Semantic filters (M5D). Rust decides matches, stages and totals; these are only shapes. */
+export type Comparator = "GTE" | "LTE" | "EQ" | "GT" | "LT";
+export type MatchMode = "ALL" | "ANY";
+export type Aggregation = "BONUS_ONLY" | "CUMULATIVE";
+export interface SemanticCriterion {
+  stat_id: string;
+  /** Contribution type id; only sent for stats that have several. */
+  kind: string | null;
+  comparator: Comparator;
+  value: number;
+}
+/** One query, common to both builders; the API layer maps `scope` to each command. */
+export interface SemanticQuery {
+  scope: string;
+  aggregation: Aggregation;
+  /** Exact registered stage; null means any registered stage. */
+  stage: string | null;
+  match_mode: MatchMode;
+  criteria: SemanticCriterion[];
+}
+export interface SemanticKind {
+  id: string;
+  label: string;
+  unit: string;
+}
+export interface SemanticStat {
+  stat_id: string;
+  label: string;
+  kinds: SemanticKind[];
+}
+export interface SemanticScope {
+  id: string;
+  label: string;
+  /** Short name for chips and tags (`Force`, `Full Set`, `6-piece`). */
+  short_label: string;
+  /** What one match is: `set`, `pair` or `full set`. */
+  unit: string;
+  /** Whether bonus-only and cumulative differ for this scope. */
+  aggregation: boolean;
+  /** Whether the user may choose which pieces a match projects (pair scopes). */
+  projection: boolean;
+}
+export interface SemanticOptions {
+  scopes: SemanticScope[];
+  stages: { stage: string; label: string }[];
+  stats: SemanticStat[];
+}
+export interface SemanticContribution {
+  label: string;
+  stage: string;
+  stage_label: string;
+  value: string;
+}
+export interface SemanticCriterionResult {
+  stat_id: string;
+  stat_label: string;
+  kind_id: string | null;
+  kind_label: string | null;
+  comparator: Comparator;
+  comparator_symbol: string;
+  required: number;
+  required_text: string;
+  calculated: number | null;
+  calculated_text: string | null;
+  matched: boolean;
+  contributions: SemanticContribution[];
+}
+export interface SemanticStageMatch {
+  stage: string;
+  stage_label: string;
+  criteria: SemanticCriterionResult[];
+  ignored_effects: number;
+}
+export interface SemanticSetMatch {
+  set_id: string;
+  set_name: string;
+  stages: SemanticStageMatch[];
+}
+export interface SemanticResult {
+  scope: string;
+  /** The aggregation Rust applied (a scope with one bonus is always BONUS_ONLY). */
+  aggregation: Aggregation;
+  evaluated_sets: number;
+  matches: SemanticSetMatch[];
+}
+
+/** Which pieces of a matching set the Library shows; it never changes what matches. */
+export type Projection = "MATCHING_PAIR" | "ENTIRE_MATCHING_SET";
+/** One independent search for candidates of one zone of the Accessory loadout. */
+export interface AccessoryFilterGroup {
+  scope: string;
+  aggregation: Aggregation;
+  stage: string | null;
+  match_mode: MatchMode;
+  criteria: SemanticCriterion[];
+  projection: Projection;
+}
+/** At most one group per scope; groups are searches of their own, not one boolean expression. */
+export interface AccessoryQuery {
+  groups: AccessoryFilterGroup[];
+}
+export interface AccessoryGroupMatch extends SemanticSetMatch {
+  /** Pieces this match projects into the Library, decided by Rust. */
+  piece_ids: string[];
+}
+export interface AccessoryGroupResult {
+  scope: string;
+  scope_label: string;
+  short_label: string;
+  /** `pair` or `full set`. */
+  unit: string;
+  aggregation: Aggregation;
+  projection: Projection;
+  evaluated_sets: number;
+  matches: AccessoryGroupMatch[];
+}
+export interface PieceReason {
+  scope: string;
+  /** `FORCE MATCH`, `FULL SET MATCH`... */
+  tag: string;
+  stages: { stage: string; label: string }[];
+}
+export interface CandidatePiece {
+  set_id: string;
+  piece_id: string;
+  reasons: PieceReason[];
+}
+export interface AccessoryFilterResult {
+  groups: AccessoryGroupResult[];
+  /** Union of every group's pieces; each piece appears once with all its reasons. */
+  candidates: CandidatePiece[];
 }

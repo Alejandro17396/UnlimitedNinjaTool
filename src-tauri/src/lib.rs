@@ -203,6 +203,26 @@ async fn evaluate_accessory_build(
     })
     .await
 }
+#[tauri::command]
+async fn filter_equipment_sets(
+    state: tauri::State<'_, DesktopState>,
+    query: application::semantic_filter::EquipmentSemanticQuery,
+) -> Result<application::semantic_filter::SemanticResultDto, ApiError> {
+    blocking(state.inner().clone(), move |r| {
+        application::semantic_filter::query_equipment_sets(r, &query).map_err(ApiError::from_read)
+    })
+    .await
+}
+#[tauri::command]
+async fn filter_accessory_sets(
+    state: tauri::State<'_, DesktopState>,
+    query: application::semantic_filter::AccessorySemanticQuery,
+) -> Result<application::semantic_filter::AccessorySemanticResultDto, ApiError> {
+    blocking(state.inner().clone(), move |r| {
+        application::semantic_filter::query_accessory_sets(r, &query).map_err(ApiError::from_read)
+    })
+    .await
+}
 
 pub fn run() {
     tauri::Builder::default()
@@ -283,6 +303,8 @@ pub fn run() {
             evaluate_equipment_build,
             get_accessory_builder_options,
             evaluate_accessory_build,
+            filter_equipment_sets,
+            filter_accessory_sets,
             list_ninjas,
             get_ninja,
             list_equipment_sets,
