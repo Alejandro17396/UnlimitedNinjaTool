@@ -16,7 +16,9 @@ This revision freezes the first application architecture before production imple
 
 ## Implementation status
 
-**M5C.1 - Contextual Builder Previews accepted and closed (2026-09-29).** **M5C - Manual Accessory Builder accepted and closed (2026-09-29).** M5B (Equipment Builder) is closed; the reference pack is 0.5.0. Start from [docs/CURRENT-STATE.md](docs/CURRENT-STATE.md); see the [M5C report](docs/18-milestone-5c-status.md) and [ADR-023](docs/adr/ADR-023-manual-accessory-builder.md).
+**Pack 0.6.0 (accepted and closed 2026-09-29):** Otsutsuki Jigen and the structured Normal Attack concept, Stats Card data for Nezuko and Shodai, normalized Control/Reflect resistances (`stat:reflect_resistance`, `stat:attack_reduction_resistance`), DoT `basis`/`timing`, 57 new images (68 registered assets), the Senju WebP correction and a permanent asset integrity test. See the [pack 0.6.0 report](docs/20-pack-0-6-0-status.md) and [ADR-025](docs/adr/ADR-025-normal-attack-resistance-stats-dot-contract-and-pack-0-6-0.md).
+
+**M5C.1 - Contextual Builder Previews accepted and closed (2026-09-29).** **M5C - Manual Accessory Builder accepted and closed (2026-09-29).** M5B (Equipment Builder) is closed; the reference pack is 0.6.0. The next planned milestone is M5D — Semantic Filters for Equipment and Accessories (not started). Start from [docs/CURRENT-STATE.md](docs/CURRENT-STATE.md); see the [M5C report](docs/18-milestone-5c-status.md) and [ADR-023](docs/adr/ADR-023-manual-accessory-builder.md).
 
 **Milestone 5B accepted and closed (2026-09-29):** temporary six-slot Equipment Builder, mixed progression resolved in Rust, static summary/full ledger and conditional effects. No build persistence or other builders. See [M5B report](docs/16-milestone-5b-status.md) and [ADR-021](docs/adr/ADR-021-manual-equipment-builder.md).
 
@@ -49,7 +51,7 @@ cargo run -p persistence -- list target/catalogue.sqlite
 cargo run -p persistence -- evaluate target/catalogue.sqlite accessory_set:senju data/tests/static/senju_full_set.json
 ```
 
-Import replaces the complete catalogue snapshot transactionally, not a partial merge. Media files stay outside SQLite; the current catalogue imports ten definitions and eleven registered assets. The original Milestone 2 pack had zero assets. Synthetic tests exercise explicit ninja/piece references, GIF and video metadata without inventing actual media files.
+Import replaces the complete catalogue snapshot transactionally, not a partial merge. Media files stay outside SQLite; the current catalogue (pack 0.6.0) imports eleven definitions and 68 registered assets. The original Milestone 2 pack had zero assets. Synthetic tests exercise explicit ninja/piece references, GIF and video metadata without inventing actual media files.
 
 **Milestone 1 — Rust Core implemented:** workspace with `domain`, `engine` and `application`, JSON Schema validation + Serde loading, awakening resolution, static evaluator and auditable debug CLI. The five agreed cases pass in Rust, including parity with all reference totals and ledger contributions. See [implementation and Windows setup](docs/09-milestone-1-status.md) for scope and limits.
 

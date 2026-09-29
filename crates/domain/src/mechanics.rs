@@ -60,8 +60,16 @@ pub enum StatusMechanic {
         basis: Option<String>,
         percent: Option<f64>,
     },
+    /// Identity, scaling source and timing of a periodic damage status. The coefficient is the
+    /// application's `magnitude`. Mitigation (Defense, shields, DoT reductions) is not modelled
+    /// here: `bypasses` only lists what is recorded to ignore it, and the resolution formula is
+    /// pending ScenarioEvaluator.
     DamageOverTime {
         bypasses: Vec<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        basis: Option<DamageBasis>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        timing: Option<DotTiming>,
     },
     ConditionalRemoval {
         condition: String,
@@ -79,6 +87,13 @@ pub enum DamageBasis {
     PrimaryAttack,
     PhysicalAttack,
     StrategyAttack,
+}
+/// When a periodic damage status becomes due. Declarative only; nothing resolves it yet.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum DotTiming {
+    /// On the affected ninja's turn, before its action.
+    BeforeAffectedAction,
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]

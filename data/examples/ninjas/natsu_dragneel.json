@@ -181,9 +181,11 @@
         "conditions": [],
         "actions": [
           {
-            "type": "ADD_IMMUNITY",
-            "mechanic_id": "mechanic:damage_reflection",
-            "value": 150
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:reflect_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 150,
+            "stacking_rule": "ADDITIVE"
           },
           {
             "type": "ADD_IMMUNITY",
@@ -661,7 +663,8 @@
     }
   ],
   "notes": [
-    "Catalogue attributes supplied by the user; the Stats Card labels the Power display slot HP. No conversion formula is inferred."
+    "Catalogue attributes supplied by the user; the Stats Card labels the Power display slot HP. No conversion formula is inferred.",
+    "Reflect Resistance normalized in pack 0.6.0: the 150% \"damage reflection\" wording was recorded as an immunity mechanic with a value and is now stat:reflect_resistance."
   ],
   "rating": "SSR",
   "catalog_source": "Other"

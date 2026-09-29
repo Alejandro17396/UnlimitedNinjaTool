@@ -97,7 +97,18 @@ fn unknown_combat_type_and_none_nature_remain_distinct() {
     else {
         panic!()
     };
-    assert_eq!(d.combat_type, None);
+    // Shodai's combat type is recorded from the Stats Card; an unrecorded one must stay `None`.
+    assert_eq!(d.combat_type, Some(domain::CombatType::Taijutsu));
+    let mut unrecorded: serde_json::Value = serde_json::from_str(
+        &std::fs::read_to_string(root().join("data/examples/ninjas/shodai_hokage.json")).unwrap(),
+    )
+    .unwrap();
+    unrecorded["combat_type"] = serde_json::Value::Null;
+    let Content::NinjaDefinition(unrecorded) = parse_content(&unrecorded.to_string()).unwrap()
+    else {
+        panic!()
+    };
+    assert_eq!(unrecorded.combat_type, None);
     let case = load_case(&root().join("data/tests/static/nezuko_nature_targeting.json")).unwrap();
     assert_eq!(case.actors[0].nature, Nature::None);
 }

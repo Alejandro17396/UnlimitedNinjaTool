@@ -412,6 +412,25 @@ pub fn player(content: &Content, stats: &StatCatalogue) -> AppResult<PlayerDto> 
                 .effects
                 .extend(rows(&d.talent.effects, "Talent · Base", stats)?);
             awakenings(&mut result, &d.talent_awakenings, "Talent Awakening", stats)?;
+            if let Some(a) = &d.normal_attack {
+                result.prose.push(prose(
+                    "Normal Attack".into(),
+                    a.name.clone(),
+                    &a.original_text,
+                    &a.extra,
+                ));
+                result.effects.extend(rows(
+                    &a.effects,
+                    &format!("Normal Attack · {} · Base", a.name),
+                    stats,
+                )?);
+                awakenings(
+                    &mut result,
+                    &a.awakenings,
+                    &format!("Normal Attack Awakening · {}", a.name),
+                    stats,
+                )?;
+            }
             for s in &d.skills {
                 result.prose.push(prose(
                     "Skill".into(),

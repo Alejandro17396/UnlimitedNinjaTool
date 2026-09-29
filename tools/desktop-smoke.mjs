@@ -175,14 +175,53 @@ test(
       await expect(
         page.getByText("effect:natsu:self_core", { exact: true }),
       ).toBeVisible();
-      for (const name of ["Kamado Nezuko", "Shodai Hokage"]) {
+      // Pack 0.6.0: Nezuko, Shodai and Jigen have their Stats Card data and real portraits.
+      for (const [name, force, power] of [
+        ["Kamado Nezuko", "22000", "420000"],
+        ["Shodai Hokage", "42000", "500000"],
+        ["Otsutsuki Jigen", "44000", "420000"],
+      ]) {
         await page.getByRole("searchbox").fill(name);
         await page.getByRole("button", { name: new RegExp(name) }).click();
         await expect(
           page.getByRole("heading", { name, exact: true }),
         ).toBeVisible();
-        await expect(page.locator(".portrait.media-placeholder")).toBeVisible();
+        const ninjaPortrait = page.locator("img.portrait");
+        await expect(ninjaPortrait).toBeVisible();
+        await expect(page.locator(".portrait.media-placeholder")).toHaveCount(
+          0,
+        );
+        await expect
+          .poll(() => ninjaPortrait.evaluate((img) => img.naturalWidth))
+          .toBeGreaterThan(0);
         await expect(page.locator(".prose-card")).not.toHaveCount(0);
+        await expect(
+          page.getByText(force, { exact: false }).first(),
+        ).toBeVisible();
+        await expect(
+          page.getByText(power, { exact: false }).first(),
+        ).toBeVisible();
+        await expect(page.getByText("Not recorded")).toHaveCount(0);
+        if (name === "Otsutsuki Jigen") {
+          // The normal attack has its own section, distinct from the skill.
+          await expect(
+            page.locator(".prose-card").filter({ hasText: "Sealed Cauldron" }),
+          ).toContainText("Normal Attack");
+          await expect(
+            page.locator(".prose-card").filter({ hasText: "Wedge·Mahakala" }),
+          ).not.toContainText("Normal Attack");
+          await page.screenshot({ path: join(suite, "jigen-overview.png") });
+          await page.getByRole("button", { name: /Skill Preview/ }).click();
+          const jigenGif = page.getByRole("dialog").getByRole("img");
+          await expect(jigenGif).toBeVisible();
+          await expect
+            .poll(() => jigenGif.evaluate((img) => img.naturalWidth))
+            .toBeGreaterThan(0);
+          await page
+            .getByRole("button", { name: "Close", exact: true })
+            .click();
+          await expect(page.getByRole("dialog")).toHaveCount(0);
+        }
       }
       for (const [category, name] of [
         ["Equipment", "Yin-Yang"],
@@ -236,9 +275,16 @@ test(
             path: join(suite, "Accessories-bonuses.png"),
           });
         } else {
-          await expect(
-            page.locator(".piece-image.media-placeholder"),
-          ).toHaveCount(8);
+          await expect(page.locator(".piece-card img")).toHaveCount(8);
+          await expect
+            .poll(() =>
+              page
+                .locator(".piece-card img")
+                .evaluateAll((imgs) =>
+                  imgs.every((img) => img.naturalWidth > 0),
+                ),
+            )
+            .toBe(true);
           await expect(
             page.getByText("6-piece bonus", { exact: false }).first(),
           ).toBeVisible();
@@ -322,9 +368,14 @@ test(
         await page.getByRole("searchbox").fill(name);
         await page.getByRole("button", { name: new RegExp(name) }).click();
         await expect(page.locator(".piece-card")).toHaveCount(8);
-        await expect(
-          page.locator(".piece-image.media-placeholder"),
-        ).toHaveCount(8);
+        await expect(page.locator(".piece-card img")).toHaveCount(8);
+        await expect
+          .poll(() =>
+            page
+              .locator(".piece-card img")
+              .evaluateAll((imgs) => imgs.every((img) => img.naturalWidth > 0)),
+          )
+          .toBe(true);
         if (name === "Izanami" && category === "Accessories") {
           const variant = page.getByRole("combobox", { name: "Variant" });
           assert.deepEqual(await variant.locator("option").allTextContents(), [

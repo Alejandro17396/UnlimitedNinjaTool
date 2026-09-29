@@ -158,6 +158,12 @@
           },
           {
             "actor_id": "natsu",
+            "stat_id": "stat:reflect_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 150.0
+          },
+          {
+            "actor_id": "natsu",
             "stat_id": "stat:speed",
             "operation": "ADD_PERCENT_POINTS",
             "value": 211.0
@@ -404,6 +410,15 @@
           },
           {
             "actor_id": "natsu",
+            "stat_id": "stat:reflect_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 150,
+            "source_effect_id": "effect:natsu:immunities",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
+          },
+          {
+            "actor_id": "natsu",
             "stat_id": "stat:final_damage_reduction",
             "operation": "ADD_PERCENT_POINTS",
             "value": 25,
@@ -458,12 +473,6 @@
           }
         ],
         "immunities": [
-          {
-            "actor_id": "natsu",
-            "mechanic_id": "mechanic:damage_reflection",
-            "value": 150,
-            "source_effect_id": "effect:natsu:immunities"
-          },
           {
             "actor_id": "natsu",
             "mechanic_id": "mechanic:super_dodge",
@@ -597,6 +606,12 @@
             "stat_id": "stat:hp",
             "operation": "ADD_PERCENT_POINTS",
             "value": 90.0
+          },
+          {
+            "actor_id": "nezuko",
+            "stat_id": "stat:reflect_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 150.0
           },
           {
             "actor_id": "nezuko",
@@ -975,15 +990,18 @@
             "source_effect_id": "effect:nezuko:enemy_attack_down",
             "stacking_rule": "ADDITIVE",
             "cap_policy": null
+          },
+          {
+            "actor_id": "nezuko",
+            "stat_id": "stat:reflect_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 150,
+            "source_effect_id": "effect:nezuko:immunities",
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": null
           }
         ],
         "immunities": [
-          {
-            "actor_id": "nezuko",
-            "mechanic_id": "mechanic:reflect_rate",
-            "value": 150,
-            "source_effect_id": "effect:nezuko:immunities"
-          },
           {
             "actor_id": "nezuko",
             "mechanic_id": "mechanic:s_super_dodge",

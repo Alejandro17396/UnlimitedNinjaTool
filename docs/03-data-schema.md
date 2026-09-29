@@ -98,3 +98,10 @@ The IPC request is `{loadout: {headband, necklace, pendant, amulet, bangle, brac
 
 ## M5C.1: preview DTOs (not catalogue content)
 Both options DTOs gain `sets` (recorded bonuses per set and stage for the Library preview) and accessory options gain `pair_family`. Both build DTOs gain `previews`: one entry per equipped piece with `contribution`, an optional `set_progress` (Equipment) and `bonuses` rows carrying `state` (`ACTIVE`, `INCOMPLETE`, `BLOCKED`, `UNAVAILABLE`), `current`/`required`, `effective_stage`, `active` and `potential`. Additive only; the engine result exposes the same data as `piece_previews`. See ADR-024.
+
+## Pack 0.6.0 additive contracts (ADR-025)
+
+- `ninja_definition.normal_attack`: optional object with `id`, `name`, `effects[]` (at least one; every effect `trigger` must be `ON_NORMAL_ATTACK`, validated by the Effect schema), optional `original_text` and `awakenings`. The content schema version stays 0.3 (additive optional field, like `rating`). It is boxed in the domain and omitted when absent.
+- `DAMAGE_OVER_TIME` status mechanics gain optional `basis` (`PRIMARY_ATTACK`, `PHYSICAL_ATTACK`, `STRATEGY_ATTACK`) and `timing` (`BEFORE_AFFECTED_ACTION`). Only `status:incinerate` declares them; other DoTs are unchanged. An `APPLY_STATUS` of a status whose DoT declares a `basis` must carry an explicit `magnitude` (the coefficient), otherwise validation fails with `Missing coefficient`.
+- New stats `stat:reflect_resistance` and `stat:attack_reduction_resistance` (`RATE_STAT`, no cap) and the alias `Immune to X% control rate` on `stat:control_resistance`.
+- Effect targets may carry `character_ids` (unchanged contract; documented use for a reserved future character).

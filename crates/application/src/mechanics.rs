@@ -112,6 +112,14 @@ pub fn validate_actions(value: &Value, registry: Option<&[StatusDefinition]>) ->
                 {
                     return Err(format!("Missing magnitude for {id}").into());
                 }
+                if definition
+                    .mechanics
+                    .iter()
+                    .any(|m| matches!(m, StatusMechanic::DamageOverTime { basis: Some(_), .. }))
+                    && definition.magnitude(magnitude).is_none()
+                {
+                    return Err(format!("Missing coefficient for {id}").into());
+                }
             }
             for child in fields.values() {
                 validate_actions(child, registry)?;

@@ -304,6 +304,11 @@ pub struct NinjaDefinition {
     pub talent: Talent,
     #[serde(default)]
     pub talent_awakenings: Vec<Awakening>,
+    /// A normal attack that is mechanically a full ability (its own effects, triggered by
+    /// `ON_NORMAL_ATTACK`). Distinct from `skills`; absent for ninjas whose normal attack is plain.
+    /// Boxed so the common ninja-less-normal-attack case keeps `Content` small.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub normal_attack: Option<Box<Skill>>,
     pub skills: Vec<Skill>,
     #[serde(flatten)]
     pub extra: Extensions,

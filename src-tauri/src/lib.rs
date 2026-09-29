@@ -7,6 +7,8 @@ use std::{
     sync::{Arc, Mutex},
 };
 use tauri::Manager;
+#[cfg(test)]
+mod integrity;
 mod media;
 mod repair;
 
@@ -303,7 +305,7 @@ mod tests {
         let dir = tempfile::tempdir()?;
         let path = dir.path().join("catalogue.sqlite");
         let first = open_catalogue(&path).unwrap();
-        assert_eq!(first.list()?.len(), 10);
+        assert_eq!(first.list()?.len(), 11);
         let ledger = serde_json::to_value(evaluate_demonstration(&first)?)?;
         drop(first);
         let reopened = open_catalogue(&path).unwrap();
@@ -363,7 +365,7 @@ mod tests {
         let mut repo = SqliteCatalogue::in_memory()?;
         import_catalogue(&mut repo, &reference_catalogue()?)?;
         for (kind, count) in [
-            (ContentKind::NinjaDefinition, 3),
+            (ContentKind::NinjaDefinition, 4),
             (ContentKind::EquipmentSetDefinition, 3),
             (ContentKind::AccessorySetDefinition, 4),
         ] {

@@ -6,7 +6,24 @@
   "franchise": "DEMON_SLAYER",
   "role": "SUPPORT",
   "combat_type": "GENJUTSU",
-  "base_attributes": null,
+  "base_attributes": {
+    "force": {
+      "value": 22000,
+      "growth": 22
+    },
+    "chakra": {
+      "value": 43000,
+      "growth": 43
+    },
+    "agility": {
+      "value": 43000,
+      "growth": 43
+    },
+    "power": {
+      "value": 420000,
+      "growth": 42
+    }
+  },
   "talent": {
     "name": "Ghostification",
     "effects": [
@@ -371,9 +388,11 @@
         "conditions": [],
         "actions": [
           {
-            "type": "ADD_IMMUNITY",
-            "mechanic_id": "mechanic:reflect_rate",
-            "value": 150
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:reflect_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 150,
+            "stacking_rule": "ADDITIVE"
           },
           {
             "type": "ADD_IMMUNITY",
@@ -751,7 +770,10 @@
     }
   ],
   "notes": [
-    "Base attribute values/growth not supplied.",
-    "Ranking semantics GAME_DAMAGE / AVOID_CONTROL are still open."
-  ]
+    "Base attributes, rating and source come from the user-supplied Stats Card (pack 0.6.0); the Stats Card labels the Power display slot HP. No conversion formula is inferred.",
+    "Ranking semantics GAME_DAMAGE / AVOID_CONTROL are still open.",
+    "Reflect Resistance normalized in pack 0.6.0: the 150% \"reflect rate\" wording was recorded as an immunity mechanic with a value and is now stat:reflect_resistance."
+  ],
+  "rating": "SR",
+  "catalog_source": "Other"
 }

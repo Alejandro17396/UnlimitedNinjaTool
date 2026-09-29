@@ -110,7 +110,7 @@ fn three_ninjas_and_sets_have_complete_player_projection_and_correct_assets() ->
     let mut repo = InMemoryCatalogue::default();
     import_catalogue(&mut repo, &reference_catalogue()?)?;
     let ninjas = list_catalogue(&repo, ContentKind::NinjaDefinition)?;
-    assert_eq!(ninjas.iter().filter(|n| n.portrait_id.is_some()).count(), 1);
+    assert_eq!(ninjas.iter().filter(|n| n.portrait_id.is_some()).count(), 4);
     for n in ninjas {
         let d = catalogue_detail(&repo, ContentKind::NinjaDefinition, &n.id)?.unwrap();
         assert!(d.player.prose.iter().all(|p| p.original.is_some()));
@@ -138,7 +138,17 @@ fn three_ninjas_and_sets_have_complete_player_projection_and_correct_assets() ->
     )?
     .unwrap();
     assert_eq!(eq.player.pieces.len(), 8);
-    assert!(eq.assets.is_empty());
+    // Pack 0.6.0 registers one stable piece image per piece (shared across BASE/R1/R2).
+    assert_eq!(eq.assets.len(), 8);
+    for p in &eq.player.pieces {
+        assert_eq!(
+            eq.assets
+                .iter()
+                .filter(|a| a.entity_id == p.id && a.role == "ITEM_IMAGE")
+                .count(),
+            1
+        );
+    }
     for name in [
         "Kunai", "Shuriken", "Scroll", "Armor", "Boots", "Headband", "Cloak", "Belt",
     ] {

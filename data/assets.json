@@ -18,42 +18,327 @@
     },
     {
       "id": "asset:senju:headband",
-      "relative_path": "images/accessories/senju-headband.jpg",
-      "media_type": "image/jpeg"
+      "relative_path": "images/accessories/senju-headband.webp",
+      "media_type": "image/webp"
     },
     {
       "id": "asset:senju:necklace",
-      "relative_path": "images/accessories/senju-necklace.jpg",
-      "media_type": "image/jpeg"
+      "relative_path": "images/accessories/senju-necklace.webp",
+      "media_type": "image/webp"
     },
     {
       "id": "asset:senju:pendant",
-      "relative_path": "images/accessories/senju-pendant.jpg",
-      "media_type": "image/jpeg"
+      "relative_path": "images/accessories/senju-pendant.webp",
+      "media_type": "image/webp"
     },
     {
       "id": "asset:senju:amulet",
-      "relative_path": "images/accessories/senju-amulet.jpg",
-      "media_type": "image/jpeg"
+      "relative_path": "images/accessories/senju-amulet.webp",
+      "media_type": "image/webp"
     },
     {
       "id": "asset:senju:bangle",
-      "relative_path": "images/accessories/senju-bangle.jpg",
-      "media_type": "image/jpeg"
+      "relative_path": "images/accessories/senju-bangle.webp",
+      "media_type": "image/webp"
     },
     {
       "id": "asset:senju:bracelet",
-      "relative_path": "images/accessories/senju-bracelet.jpg",
-      "media_type": "image/jpeg"
+      "relative_path": "images/accessories/senju-bracelet.webp",
+      "media_type": "image/webp"
     },
     {
       "id": "asset:senju:gloves",
-      "relative_path": "images/accessories/senju-gloves.jpg",
-      "media_type": "image/jpeg"
+      "relative_path": "images/accessories/senju-gloves.webp",
+      "media_type": "image/webp"
     },
     {
       "id": "asset:senju:ring",
-      "relative_path": "images/accessories/senju-ring.jpg",
+      "relative_path": "images/accessories/senju-ring.webp",
+      "media_type": "image/webp"
+    },
+    {
+      "id": "asset:jigen:portrait",
+      "relative_path": "images/ninjas/jigen-face.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:jigen:skill_preview",
+      "relative_path": "images/ninjas/jigen-skill.gif",
+      "media_type": "image/gif"
+    },
+    {
+      "id": "asset:jigen:stats_card",
+      "relative_path": "images/ninjas/jigen.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:nezuko:portrait",
+      "relative_path": "images/ninjas/nezuko-face.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:nezuko:skill_preview",
+      "relative_path": "images/ninjas/nezuko-skill.gif",
+      "media_type": "image/gif"
+    },
+    {
+      "id": "asset:nezuko:stats_card",
+      "relative_path": "images/ninjas/nezuko.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:shodai:portrait",
+      "relative_path": "images/ninjas/shodai-face.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:shodai:skill_preview",
+      "relative_path": "images/ninjas/shodai-skill.gif",
+      "media_type": "image/gif"
+    },
+    {
+      "id": "asset:shodai:stats_card",
+      "relative_path": "images/ninjas/shodai.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:equipment:iron_will:armor",
+      "relative_path": "images/equipment/iron-will-armor.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:iron_will:belt",
+      "relative_path": "images/equipment/iron-will-belt.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:iron_will:boots",
+      "relative_path": "images/equipment/iron-will-boots.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:iron_will:cloak",
+      "relative_path": "images/equipment/iron-will-cloak.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:iron_will:headband",
+      "relative_path": "images/equipment/iron-will-headband.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:iron_will:kunai",
+      "relative_path": "images/equipment/iron-will-kunai.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:iron_will:scroll",
+      "relative_path": "images/equipment/iron-will-scroll.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:iron_will:shuriken",
+      "relative_path": "images/equipment/iron-will-shuriken.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:izanami:armor",
+      "relative_path": "images/equipment/izanami-armor.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:izanami:belt",
+      "relative_path": "images/equipment/izanami-belt.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:izanami:boots",
+      "relative_path": "images/equipment/izanami-boots.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:izanami:cloak",
+      "relative_path": "images/equipment/izanami-cloak.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:izanami:headband",
+      "relative_path": "images/equipment/izanami-headband.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:izanami:kunai",
+      "relative_path": "images/equipment/izanami-kunai.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:izanami:scroll",
+      "relative_path": "images/equipment/izanami-scroll.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:izanami:shuriken",
+      "relative_path": "images/equipment/izanami-shuriken.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:yin_yang:armor",
+      "relative_path": "images/equipment/yin-yang-armor.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:yin_yang:belt",
+      "relative_path": "images/equipment/yin-yang-belt.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:yin_yang:boots",
+      "relative_path": "images/equipment/yin-yang-boots.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:yin_yang:cloak",
+      "relative_path": "images/equipment/yin-yang-cloak.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:yin_yang:headband",
+      "relative_path": "images/equipment/yin-yang-headband.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:yin_yang:kunai",
+      "relative_path": "images/equipment/yin-yang-kunai.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:yin_yang:scroll",
+      "relative_path": "images/equipment/yin-yang-scroll.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:yin_yang:shuriken",
+      "relative_path": "images/equipment/yin-yang-shuriken.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:guren:amulet",
+      "relative_path": "images/accessories/guren-amulet.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:guren:bangle",
+      "relative_path": "images/accessories/guren-bangle.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:guren:bracelet",
+      "relative_path": "images/accessories/guren-bracelet.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:guren:gloves",
+      "relative_path": "images/accessories/guren-gloves.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:guren:headband",
+      "relative_path": "images/accessories/guren-headband.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:guren:necklace",
+      "relative_path": "images/accessories/guren-necklace.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:guren:pendant",
+      "relative_path": "images/accessories/guren-pendant.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:guren:ring",
+      "relative_path": "images/accessories/guren-ring.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:izanami:amulet",
+      "relative_path": "images/accessories/izanami-amulet.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:izanami:bangle",
+      "relative_path": "images/accessories/izanami-bangle.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:izanami:bracelet",
+      "relative_path": "images/accessories/izanami-bracelet.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:izanami:gloves",
+      "relative_path": "images/accessories/izanami-gloves.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:izanami:headband",
+      "relative_path": "images/accessories/izanami-headband.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:izanami:necklace",
+      "relative_path": "images/accessories/izanami-necklace.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:izanami:pendant",
+      "relative_path": "images/accessories/izanami-pendant.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:izanami:ring",
+      "relative_path": "images/accessories/izanami-ring.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:radiance:amulet",
+      "relative_path": "images/accessories/radiance-amulet.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:radiance:bangle",
+      "relative_path": "images/accessories/radiance-bangle.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:radiance:bracelet",
+      "relative_path": "images/accessories/radiance-bracelet.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:radiance:gloves",
+      "relative_path": "images/accessories/radiance-gloves.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:radiance:headband",
+      "relative_path": "images/accessories/radiance-headband.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:radiance:necklace",
+      "relative_path": "images/accessories/radiance-necklace.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:radiance:pendant",
+      "relative_path": "images/accessories/radiance-pendant.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:radiance:ring",
+      "relative_path": "images/accessories/radiance-ring.jpg",
       "media_type": "image/jpeg"
     }
   ],
@@ -112,6 +397,291 @@
       "entity_id": "accessory_piece:senju_ring",
       "role": "ITEM_IMAGE",
       "asset_id": "asset:senju:ring"
+    },
+    {
+      "entity_id": "ninja:otsutsuki_jigen",
+      "role": "PORTRAIT",
+      "asset_id": "asset:jigen:portrait"
+    },
+    {
+      "entity_id": "ninja:otsutsuki_jigen",
+      "role": "SKILL_PREVIEW",
+      "asset_id": "asset:jigen:skill_preview"
+    },
+    {
+      "entity_id": "ninja:otsutsuki_jigen",
+      "role": "STATS_CARD",
+      "asset_id": "asset:jigen:stats_card"
+    },
+    {
+      "entity_id": "ninja:kamado_nezuko",
+      "role": "PORTRAIT",
+      "asset_id": "asset:nezuko:portrait"
+    },
+    {
+      "entity_id": "ninja:kamado_nezuko",
+      "role": "SKILL_PREVIEW",
+      "asset_id": "asset:nezuko:skill_preview"
+    },
+    {
+      "entity_id": "ninja:kamado_nezuko",
+      "role": "STATS_CARD",
+      "asset_id": "asset:nezuko:stats_card"
+    },
+    {
+      "entity_id": "ninja:shodai_hokage",
+      "role": "PORTRAIT",
+      "asset_id": "asset:shodai:portrait"
+    },
+    {
+      "entity_id": "ninja:shodai_hokage",
+      "role": "SKILL_PREVIEW",
+      "asset_id": "asset:shodai:skill_preview"
+    },
+    {
+      "entity_id": "ninja:shodai_hokage",
+      "role": "STATS_CARD",
+      "asset_id": "asset:shodai:stats_card"
+    },
+    {
+      "entity_id": "equipment_piece:iron_will_armor",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:iron_will:armor"
+    },
+    {
+      "entity_id": "equipment_piece:iron_will_belt",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:iron_will:belt"
+    },
+    {
+      "entity_id": "equipment_piece:iron_will_boots",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:iron_will:boots"
+    },
+    {
+      "entity_id": "equipment_piece:iron_will_cloak",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:iron_will:cloak"
+    },
+    {
+      "entity_id": "equipment_piece:iron_will_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:iron_will:headband"
+    },
+    {
+      "entity_id": "equipment_piece:iron_will_kunai",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:iron_will:kunai"
+    },
+    {
+      "entity_id": "equipment_piece:iron_will_scroll",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:iron_will:scroll"
+    },
+    {
+      "entity_id": "equipment_piece:iron_will_shuriken",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:iron_will:shuriken"
+    },
+    {
+      "entity_id": "equipment_piece:izanami_armor",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:izanami:armor"
+    },
+    {
+      "entity_id": "equipment_piece:izanami_belt",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:izanami:belt"
+    },
+    {
+      "entity_id": "equipment_piece:izanami_boots",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:izanami:boots"
+    },
+    {
+      "entity_id": "equipment_piece:izanami_cloak",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:izanami:cloak"
+    },
+    {
+      "entity_id": "equipment_piece:izanami_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:izanami:headband"
+    },
+    {
+      "entity_id": "equipment_piece:izanami_kunai",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:izanami:kunai"
+    },
+    {
+      "entity_id": "equipment_piece:izanami_scroll",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:izanami:scroll"
+    },
+    {
+      "entity_id": "equipment_piece:izanami_shuriken",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:izanami:shuriken"
+    },
+    {
+      "entity_id": "equipment_piece:yin_yang_armor",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:yin_yang:armor"
+    },
+    {
+      "entity_id": "equipment_piece:yin_yang_belt",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:yin_yang:belt"
+    },
+    {
+      "entity_id": "equipment_piece:yin_yang_boots",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:yin_yang:boots"
+    },
+    {
+      "entity_id": "equipment_piece:yin_yang_cloak",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:yin_yang:cloak"
+    },
+    {
+      "entity_id": "equipment_piece:yin_yang_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:yin_yang:headband"
+    },
+    {
+      "entity_id": "equipment_piece:yin_yang_kunai",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:yin_yang:kunai"
+    },
+    {
+      "entity_id": "equipment_piece:yin_yang_scroll",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:yin_yang:scroll"
+    },
+    {
+      "entity_id": "equipment_piece:yin_yang_shuriken",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:yin_yang:shuriken"
+    },
+    {
+      "entity_id": "accessory_piece:guren_amulet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:guren:amulet"
+    },
+    {
+      "entity_id": "accessory_piece:guren_bangle",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:guren:bangle"
+    },
+    {
+      "entity_id": "accessory_piece:guren_bracelet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:guren:bracelet"
+    },
+    {
+      "entity_id": "accessory_piece:guren_gloves",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:guren:gloves"
+    },
+    {
+      "entity_id": "accessory_piece:guren_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:guren:headband"
+    },
+    {
+      "entity_id": "accessory_piece:guren_necklace",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:guren:necklace"
+    },
+    {
+      "entity_id": "accessory_piece:guren_pendant",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:guren:pendant"
+    },
+    {
+      "entity_id": "accessory_piece:guren_ring",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:guren:ring"
+    },
+    {
+      "entity_id": "accessory_piece:izanami_amulet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:izanami:amulet"
+    },
+    {
+      "entity_id": "accessory_piece:izanami_bangle",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:izanami:bangle"
+    },
+    {
+      "entity_id": "accessory_piece:izanami_bracelet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:izanami:bracelet"
+    },
+    {
+      "entity_id": "accessory_piece:izanami_gloves",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:izanami:gloves"
+    },
+    {
+      "entity_id": "accessory_piece:izanami_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:izanami:headband"
+    },
+    {
+      "entity_id": "accessory_piece:izanami_necklace",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:izanami:necklace"
+    },
+    {
+      "entity_id": "accessory_piece:izanami_pendant",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:izanami:pendant"
+    },
+    {
+      "entity_id": "accessory_piece:izanami_ring",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:izanami:ring"
+    },
+    {
+      "entity_id": "accessory_piece:radiance_amulet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:radiance:amulet"
+    },
+    {
+      "entity_id": "accessory_piece:radiance_bangle",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:radiance:bangle"
+    },
+    {
+      "entity_id": "accessory_piece:radiance_bracelet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:radiance:bracelet"
+    },
+    {
+      "entity_id": "accessory_piece:radiance_gloves",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:radiance:gloves"
+    },
+    {
+      "entity_id": "accessory_piece:radiance_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:radiance:headband"
+    },
+    {
+      "entity_id": "accessory_piece:radiance_necklace",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:radiance:necklace"
+    },
+    {
+      "entity_id": "accessory_piece:radiance_pendant",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:radiance:pendant"
+    },
+    {
+      "entity_id": "accessory_piece:radiance_ring",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:radiance:ring"
     }
   ]
 }

@@ -727,6 +727,43 @@
               }
             }
           },
+          "normal_attack": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "effects"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "original_text": {
+                "$ref": "#/$defs/original_text"
+              },
+              "effects": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/effect",
+                  "properties": {
+                    "trigger": {
+                      "const": "ON_NORMAL_ATTACK"
+                    }
+                  }
+                }
+              },
+              "awakenings": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/awakening_presentation"
+                }
+              }
+            }
+          },
           "skills": {
             "type": "array",
             "items": {

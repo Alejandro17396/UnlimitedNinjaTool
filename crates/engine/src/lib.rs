@@ -126,6 +126,7 @@ impl EvaluationResult {
 #[derive(Debug, Clone, Serialize)]
 pub struct ResolvedNinja {
     pub effects: Vec<Effect>,
+    pub normal_attack: Option<Box<Skill>>,
     pub skills: Vec<Skill>,
     pub pending_skill_patches: Vec<Extensions>,
 }
@@ -191,6 +192,7 @@ pub fn resolve_ninja(definition: &NinjaDefinition, stage: &Stage) -> Result<Reso
     effects.extend(groups.into_values().flatten());
     Ok(ResolvedNinja {
         effects,
+        normal_attack: definition.normal_attack.clone(),
         skills: definition.skills.clone(),
         pending_skill_patches: patches,
     })
@@ -564,7 +566,16 @@ pub fn evaluate_static(context: &EvaluationContext<'_>) -> Result<EvaluationResu
                 &mut out,
             );
         }
-        // Skill events remain available, without executing them or changing talent fixture counts.
+        // Normal attack and skill events remain available, without executing them or changing
+        // talent fixture counts.
+        for effect in resolved.normal_attack.iter().flat_map(|a| &a.effects) {
+            out.inactive_effects.push(record(
+                &input.definition.id,
+                source,
+                effect,
+                "NORMAL_ATTACK_SCENARIO",
+            ));
+        }
         for skill in &resolved.skills {
             for effect in &skill.effects {
                 out.inactive_effects.push(record(

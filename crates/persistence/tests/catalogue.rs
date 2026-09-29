@@ -51,7 +51,7 @@ fn disk_import_reopen_and_repeat_preserve_all_five_documents() -> AppResult<()> 
     }
     let mut repo = SqliteCatalogue::open(&path)?;
     let before = snapshot(&repo);
-    assert_eq!(repo.list()?.len(), 10);
+    assert_eq!(repo.list()?.len(), 11);
     for expected in &pack.snapshot().contents {
         let actual = repo.get_content(&entry(expected).id)?.unwrap();
         assert_eq!(
@@ -194,7 +194,7 @@ fn newer_or_modified_migration_history_is_rejected_without_writing() -> AppResul
         assert!(SqliteCatalogue::open(&path).is_err());
         let count: i64 =
             conn.query_row("SELECT count(*) FROM catalogue_content", [], |r| r.get(0))?;
-        assert_eq!(count, 10);
+        assert_eq!(count, 11);
     }
     Ok(())
 }

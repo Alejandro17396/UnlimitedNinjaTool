@@ -218,3 +218,11 @@ See ADR-020 for typed StatusDefinition/StatusApplication/DamageAction and separa
 
 ## M5C: temporary manual Accessory loadout
 `ManualAccessoryLoadout` has eight optional named slots (Headband, Necklace, Pendant, Amulet, Bangle, Bracelet, Gloves, Ring); each `AccessorySelection` keeps set_id, piece_id and stage. `ACCESSORY_PAIRS` names the four canonical pairs and their family (Force, Chakra, Agility, Power). Rust validates that the piece belongs to the set and slot and that the stage is recorded. Empty slots are valid while editing. No Ninja, Equipment or persistence entity is implied. See ADR-023.
+
+## Normal Attack (pack 0.6.0, ADR-025)
+
+A ninja has a `talent`, `talent_awakenings[]`, an optional **`normal_attack`** and `skills[]`. `normal_attack` (`NinjaDefinition.normal_attack: Option<Box<Skill>>`) exists for ninjas whose normal attack is mechanically a full ability with effects of its own (Otsutsuki Jigen's Sealed Cauldron); it reuses the `Skill` shape and is never merged into `skills[]`. Its effects use the trigger `ON_NORMAL_ATTACK` (`resolution_timing` `IMMEDIATE`), enforced by the JSON Schema. The static evaluator does not execute them: like skill effects they are reported inactive, with the reason `NORMAL_ATTACK_SCENARIO`. Ninjas with a plain normal attack simply omit the field; nothing is invented for them. No asset role exists for it.
+
+The five ability concepts are therefore: `TALENT` (`talent`), `TALENT_AWAKENING` (`talent_awakenings[]`), `NORMAL_ATTACK` (`normal_attack`), `SKILL` (`skills[]`) and skill awakenings (`PATCH_SKILL`).
+
+Effect targets may name a single future character with `character_ids: ["ninja:hashirama_madara"]`. `character_ids` is not validated against the catalogue and is never resolved by name; the ID is reserved for a ninja that does not exist yet.

@@ -100,7 +100,8 @@
         "Decrease CC Rate",
         "Decrease success rate of enemy control skills",
         "Decrease the success rate of enemy’s control skills",
-        "Decrease the success rate of enemy's control skills"
+        "Decrease the success rate of enemy's control skills",
+        "Immune to X% control rate"
       ]
     },
     {
@@ -110,6 +111,23 @@
       "aliases": [
         "Immune Weak DEF",
         "Immune Weaken DEF"
+      ]
+    },
+    {
+      "id": "stat:reflect_resistance",
+      "display_name": "Reflect Resistance",
+      "kind": "RATE_STAT",
+      "aliases": [
+        "Immune to X% reflect rate",
+        "Immune to X% damage reflection"
+      ]
+    },
+    {
+      "id": "stat:attack_reduction_resistance",
+      "display_name": "Attack Reduction Resistance",
+      "kind": "RATE_STAT",
+      "aliases": [
+        "Immune to X% attack reduction"
       ]
     },
     {
@@ -416,7 +434,9 @@
       "mechanics": [
         {
           "type": "DAMAGE_OVER_TIME",
-          "bypasses": []
+          "bypasses": [],
+          "basis": "PRIMARY_ATTACK",
+          "timing": "BEFORE_AFFECTED_ACTION"
         }
       ]
     },

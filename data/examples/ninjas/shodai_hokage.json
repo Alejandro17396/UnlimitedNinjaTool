@@ -5,8 +5,25 @@
   "name": "Shodai Hokage",
   "franchise": "NARUTO",
   "role": "ASSAULTER",
-  "combat_type": null,
-  "base_attributes": null,
+  "combat_type": "TAIJUTSU",
+  "base_attributes": {
+    "force": {
+      "value": 42000,
+      "growth": 42
+    },
+    "chakra": {
+      "value": 20000,
+      "growth": 20
+    },
+    "agility": {
+      "value": 38000,
+      "growth": 38
+    },
+    "power": {
+      "value": 500000,
+      "growth": 50
+    }
+  },
   "talent": {
     "name": "Wooden Shield",
     "effects": [
@@ -205,9 +222,11 @@
             "stacking_rule": "ADDITIVE"
           },
           {
-            "type": "ADD_IMMUNITY",
-            "mechanic_id": "mechanic:control_rate",
-            "value": 55
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 55,
+            "stacking_rule": "ADDITIVE"
           },
           {
             "type": "ADD_IMMUNITY",
@@ -671,7 +690,10 @@
     }
   ],
   "notes": [
-    "Combat type and base attributes not supplied.",
-    "ON_ATTACKED ordering remains open."
-  ]
+    "Combat type, base attributes, rating and source come from the user-supplied Stats Card (pack 0.6.0); the Stats Card labels the Power display slot HP. No conversion formula is inferred.",
+    "ON_ATTACKED ordering remains open.",
+    "Control Resistance normalized in pack 0.6.0: \"Immune to 55% control rate\" was recorded as an immunity mechanic with a value and is now stat:control_resistance +55. The separate \"Immune to 10% enemy attack\" (Weaken Enemy Attack) is unchanged."
+  ],
+  "rating": "SR",
+  "catalog_source": "Other"
 }

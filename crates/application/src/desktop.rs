@@ -140,13 +140,19 @@ pub fn catalogue_detail(
     let summary = entry(content);
     let mut entity_ids = vec![id.to_owned()];
     let mut sections = match content {
-        Content::NinjaDefinition(d) => vec![
-            section("Role", &d.role)?,
-            section("Combat type", &d.combat_type)?,
-            section("Talent", &d.talent)?,
-            section("Awakenings", &d.talent_awakenings)?,
-            section("Skills", &d.skills)?,
-        ],
+        Content::NinjaDefinition(d) => {
+            let mut sections = vec![
+                section("Role", &d.role)?,
+                section("Combat type", &d.combat_type)?,
+                section("Talent", &d.talent)?,
+                section("Awakenings", &d.talent_awakenings)?,
+            ];
+            if let Some(attack) = &d.normal_attack {
+                sections.push(section("Normal attack", attack)?);
+            }
+            sections.push(section("Skills", &d.skills)?);
+            sections
+        }
         Content::EquipmentSetDefinition(d) => {
             entity_ids.extend(d.pieces.iter().map(|p| p.id.0.clone()));
             vec![
@@ -202,7 +208,7 @@ pub fn reference_catalogue() -> AppResult<ValidatedCatalogue> {
     ValidatedCatalogue::new(
         PackInfo {
             id: "unlimited-ninja-reference".into(),
-            version: "0.5.0".into(),
+            version: "0.6.0".into(),
         },
         [
             include_str!("../../../data/examples/ninjas/natsu_dragneel.json"),
@@ -215,6 +221,7 @@ pub fn reference_catalogue() -> AppResult<ValidatedCatalogue> {
             include_str!("../../../data/examples/accessories/radiance.json"),
             include_str!("../../../data/examples/accessories/guren.json"),
             include_str!("../../../data/examples/accessories/izanami.json"),
+            include_str!("../../../data/examples/ninjas/otsutsuki_jigen.json"),
         ]
         .into_iter()
         .map(str::to_owned)

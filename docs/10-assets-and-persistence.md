@@ -96,3 +96,7 @@ Ten definitions (adds `accessory_set:izanami`) and the same eleven asset registr
 
 ## M5C persistence boundary
 Manual Accessory builds are temporary session selections only. The commands read existing snapshots and AssetId references; there is no build table, migration, import or startup-repair change and the reference pack stays 0.5.0. Native desktop coverage checks unchanged SQLite bytes. Senju's eight registered images are shown; all other accessories use placeholders.
+
+## Pack 0.6.0 assets (ADR-025)
+
+The reference pack is 0.6.0: eleven definitions and **68 assets / 68 entity references** (was 11/11). 57 files from the user's reviewed batch were added, byte for byte; the eight Senju images, which were WebP data named `.jpg` and declared `image/jpeg`, became `senju-<slot>.webp` / `image/webp` with the same AssetIds and references. New AssetIds: `asset:equipment:<set>:<piece>` (24), `asset:accessory:<set>:<slot>` (24) and short-name ninja assets `asset:nezuko:*`, `asset:shodai:*`, `asset:jigen:*` (portrait, stats_card, skill_preview). Piece images belong to the stable piece, not to BASE/R1/R2. `bundle.resources` remains an explicit list with exactly one entry per registered asset; the permanent test `src-tauri/src/integrity.rs` checks existence, real signature versus `media_type`, the resource list, unique `entity_id + role` pairs and the reviewed SHA-256 of every registered file. The archived `reference-0.5.0.json` lets the existing bounded repair upgrade an exact 0.5.0 catalogue (backup first, transactional import); no asset-only path exists.
