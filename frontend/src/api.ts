@@ -147,6 +147,13 @@ export function errorMessage(error: unknown): string {
       INVALID_LOADOUT: t("savedInvalidLoadout"),
       INVALID_BUILD: t("savedInvalidBuild"),
       NEEDS_ATTENTION: t("savedNeedsAttentionError"),
+      INVALID_CRITERIA: t("egErrCriteria"),
+      INVALID_LIMIT: t("egErrLimit"),
+      INVALID_CURSOR: t("egErrCursor"),
+      INVALID_POOL: t("egErrPool"),
+      INVALID_PROFILE: t("egErrProfile"),
+      INVALID_PAGE: t("egErrPage"),
+      EVALUATION_FAILED: t("egErrEvaluation"),
     };
     return `${labels[String(error.code)] ?? t("error")}: ${String(error.message)}`;
   }
@@ -232,6 +239,155 @@ export const equipmentBuilderApi = {
         criteria: q.criteria,
       },
     }),
+};
+
+/**
+ * Equipment Generator (M8). Rust decides which complete loadouts satisfy the criteria, their
+ * order, totals, composition and the cursor; these are only shapes.
+ */
+export interface GeneratorOptions {
+  /** Stats a criterion can name (piece stats and set bonuses) with their contribution types. */
+  stats: SemanticStat[];
+  /** The compositions the pool allows, derived by Rust from its number of sets. */
+  compositions: { parts: number[]; label: string }[];
+  /** Which candidates the search covers; `CATALOGUE` is the whole catalogue. */
+  pool_scope: string;
+  pool_size: number;
+  search_space: number;
+  max_criteria: number;
+  page_size: number;
+  max_page_size: number;
+  /** Concrete variants shown per page. */
+  variants_page_size: number;
+}
+export interface GeneratorQuery {
+  match_mode: MatchMode;
+  criteria: SemanticCriterion[];
+  /** Pieces per set, largest first (`[2, 2, 2]`); empty means every composition. */
+  compositions: number[][];
+}
+export interface GeneratorRequest {
+  query: GeneratorQuery;
+  /** The `next_cursor` of the previous answer, unchanged. */
+  cursor?: EquipmentLoadout | null;
+  limit?: number;
+}
+export interface GeneratedLoadout {
+  /** Exactly one selection per slot; copying it copies exactly this. */
+  loadout: EquipmentLoadout;
+  key: string;
+  slots: EquipmentOption[];
+  composition: { set_id: string; set_name: string; pieces: number }[];
+  /** `4 + 2`, `2 + 2 + 2`, `6`... */
+  composition_label: string;
+  bonuses: EquipmentBuild["active_bonuses"];
+  criteria: SemanticCriterionResult[];
+  /**
+   * The Equipment Builder's contextual preview of each of the six pieces for THIS loadout (same
+   * engine result, same presentation). Only the concrete variants of a variants page carry it.
+   */
+  previews: PiecePreview[];
+}
+/**
+ * The identity of a Stage Profile for one query: the structural combination (sets and pieces per
+ * set), the bonuses that are really active at their effective stage and the criterion totals.
+ * Opaque: sent back unchanged to list the profile's concrete variants.
+ */
+export interface StageProfileKey {
+  sets: { set_id: string; pieces: number }[];
+  bonuses: { set_id: string; threshold: number; stage: string }[];
+  totals: (number | null)[];
+}
+export interface VariantsSummary {
+  /** Concrete variants of the profile; exact when `complete`, otherwise at least this many. */
+  count: number;
+  complete: boolean;
+  /** No single variant is at least as good as every other in every static contribution. */
+  has_tradeoffs: boolean;
+  /** The representative is at least as good as every other variant everywhere. */
+  representative_is_dominant: boolean;
+}
+/** A Stage Profile: the representative stands for it, its concrete variants are all kept. */
+export interface StageProfile {
+  id: string;
+  key: StageProfileKey;
+  variants: VariantsSummary;
+  representative: GeneratedLoadout;
+}
+/**
+ * A Structural Combination: only which sets take part and how many pieces each gives. Stages and
+ * reincarnations make its stage profiles, never other combinations.
+ */
+export interface GeneratedCombination {
+  id: string;
+  /** Pieces per set, most first. */
+  sets: { set_id: string; set_name: string; pieces: number }[];
+  /** `4 + 2`, `2 + 2 + 2`, `6`... */
+  composition_label: string;
+  profiles: StageProfile[];
+  /** Stage profiles; exact when `complete`, otherwise at least this many. */
+  profile_count: number;
+  /** Concrete variants of all the profiles; exact when `complete`, otherwise at least. */
+  variant_count: number;
+  complete: boolean;
+}
+/** What one page holds at each level, counted by Rust. */
+export interface PageCounts {
+  combinations: number;
+  profiles: number;
+  variants: number;
+  /** Every number is exact; otherwise profiles and variants are "at least". */
+  complete: boolean;
+}
+export interface SearchStatsDto {
+  pool_size: number;
+  search_space: number;
+  steps: number;
+  evaluated: number;
+  pruned: number;
+  empty_slots: string[];
+  elapsed_ms: number;
+}
+export interface GeneratorPage {
+  combinations: GeneratedCombination[];
+  counts: PageCounts;
+  next_cursor: EquipmentLoadout | null;
+  has_more: boolean;
+  /**
+   * The search examined every loadout of the query, so the order covers every combination. When
+   * false it reached its limit: the combinations were ordered among themselves and others may exist.
+   */
+  order_complete: boolean;
+  stats: SearchStatsDto;
+}
+export interface VariantsRequest {
+  query: GeneratorQuery;
+  profile: StageProfileKey;
+  /** Counted from 1 (the first when absent). */
+  page?: number;
+  /** Variants per page. */
+  limit?: number;
+}
+/** One page of the concrete variants of a profile, in the order Rust lists them. */
+export interface VariantsPage {
+  variants: GeneratedLoadout[];
+  /** Concrete variants of the profile; exact when `complete`, otherwise at least this many. */
+  total: number;
+  complete: boolean;
+  page: number;
+  page_size: number;
+  page_count: number;
+  /** Positions (from 1) of the first and last variant of this page; 0 when it holds none. */
+  from: number;
+  to: number;
+  stats: SearchStatsDto;
+}
+export const equipmentGeneratorApi = {
+  options: () => invoke<GeneratorOptions>("get_equipment_generator_options"),
+  generate: (request: GeneratorRequest) =>
+    invoke<GeneratorPage>("generate_equipment_loadouts", { request }),
+  variants: (request: VariantsRequest) =>
+    invoke<VariantsPage>("list_equipment_profile_variants", { request }),
 };
 
 export type AccessorySlot =

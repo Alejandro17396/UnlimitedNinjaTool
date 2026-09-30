@@ -332,6 +332,30 @@ pub fn check_equipment_selection<'a>(
     Ok((d, p))
 }
 
+/// The bonuses one Equipment set grants for the stages of its equipped pieces (one entry per
+/// piece, in any order): for each recorded threshold the highest stage that enough pieces reach,
+/// lower thresholds accumulating. The single rule of the builder, the Ninja Build and the
+/// Equipment generator.
+pub(crate) fn select_set_bonuses<'a>(
+    d: &'a EquipmentSetDefinition,
+    stages: &[Stage],
+) -> Result<Vec<&'a SetBonus>> {
+    let order = available_stages(d)?;
+    let selected = choose_bonus(
+        d.set_bonuses
+            .iter()
+            .chain(d.variants.iter().flat_map(|v| &v.set_bonuses)),
+        stages,
+        &order,
+    )?;
+    for bonus in &selected {
+        if !EQUIPMENT_THRESHOLDS.contains(&bonus.required_pieces) {
+            return Err(invalid("Unsupported equipment threshold"));
+        }
+    }
+    Ok(selected)
+}
+
 pub fn evaluate_equipment_build(
     loadout: &ManualEquipmentLoadout,
     definitions: &[&EquipmentSetDefinition],
@@ -401,18 +425,7 @@ pub fn evaluate_equipment_build_for(
     let mut conditional_effects = vec![];
     for (id, stages) in groups {
         let d = find(&id)?;
-        let order = available_stages(d)?;
-        let selected = choose_bonus(
-            d.set_bonuses
-                .iter()
-                .chain(d.variants.iter().flat_map(|v| &v.set_bonuses)),
-            &stages,
-            &order,
-        )?;
-        for bonus in selected {
-            if ![2, 4, 6].contains(&bonus.required_pieces) {
-                return Err(invalid("Unsupported equipment threshold"));
-            }
+        for bonus in select_set_bonuses(d, &stages)? {
             let source = BuildSource {
                 set_id: id.clone(),
                 stage: bonus.stage.clone(),

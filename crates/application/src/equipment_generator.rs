@@ -1,0 +1,553 @@
+//! Equipment Combination Generator use cases (M8) and their presentation DTOs. Which loadouts
+//! satisfy a query, how they group into Structural Combinations, Stage Profiles and Concrete
+//! Variants, in which order and with which totals and counts is decided by
+//! `engine::equipment_generator`; this module reads the catalogue, builds the candidate pool,
+//! calls the solver and formats the answer. The pool here is the whole catalogue: the solver
+//! itself takes any pool.
+use crate::{
+    AppResult,
+    catalogue::*,
+    equipment_build::{
+        ActiveBonusDto, EquipmentOptionDto, active_bonus_dtos, enum_text, equipment_sets, options,
+        piece_previews, stat_name,
+    },
+    presentation,
+    preview::{PiecePreviewDto, stage_label},
+    semantic_filter::{
+        ContributionPartDto, CriterionResultDto, SemanticStatDto, amount, kind_label, stat_rows,
+    },
+};
+use domain::*;
+pub use engine::equipment_generator::{GeneratorError, GeneratorQuery, StageProfileKey};
+use engine::{
+    equipment_generator::{
+        EquipmentSolver, GeneratedCombination, GeneratedLoadout, GeneratedProfile, MAX_CRITERIA,
+        generator_contribution_kinds, possible_compositions,
+    },
+    equipment_pool::catalogue_pool,
+};
+use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
+
+/// Results a page holds when the request does not say, and the most it may ask for.
+pub const PAGE_SIZE: usize = 20;
+pub const MAX_PAGE_SIZE: usize = 50;
+/// Concrete Variants per page when the request does not say.
+pub const VARIANTS_PAGE_SIZE: usize = 6;
+
+/// A way to divide the six slots between sets that some loadout of the pool can have.
+#[derive(Debug, Serialize)]
+pub struct CompositionOptionDto {
+    /// Pieces per set, largest first: what a query sends back.
+    pub parts: Vec<usize>,
+    /// `4 + 2`
+    pub label: String,
+}
+/// What the generator's form may offer and what the search covers, all read from the catalogue.
+#[derive(Debug, Serialize)]
+pub struct GeneratorOptionsDto {
+    /// Stats a criterion can name (piece stats and set bonuses), with their contribution types.
+    pub stats: Vec<SemanticStatDto>,
+    /// The compositions the pool allows (derived from its number of sets, never a fixed list).
+    pub compositions: Vec<CompositionOptionDto>,
+    /// Which candidates the search covers. Today always the whole catalogue.
+    pub pool_scope: &'static str,
+    pub pool_size: usize,
+    /// Complete loadouts the pool can form, before any pruning.
+    pub search_space: f64,
+    pub max_criteria: usize,
+    pub page_size: usize,
+    pub max_page_size: usize,
+    /// Concrete Variants shown per page.
+    pub variants_page_size: usize,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct GenerateRequest {
+    pub query: GeneratorQuery,
+    /// Where to continue: the `next_cursor` of the previous answer, unchanged (the canonical first
+    /// loadout of the next combination in the listing order).
+    #[serde(default)]
+    pub cursor: Option<ManualEquipmentLoadout>,
+    /// Structural Combinations wanted in this page (1 to `MAX_PAGE_SIZE`).
+    #[serde(default)]
+    pub limit: Option<usize>,
+}
+/// The Concrete Variants of one Stage Profile of a query.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct VariantsRequest {
+    pub query: GeneratorQuery,
+    /// The `key` of a Stage Profile of that query, unchanged.
+    pub profile: StageProfileKey,
+    /// Page of the profile's Concrete Variants, counted from 1 (the first when absent).
+    #[serde(default)]
+    pub page: Option<usize>,
+    /// Variants per page (1 to `MAX_PAGE_SIZE`, `VARIANTS_PAGE_SIZE` when absent).
+    #[serde(default)]
+    pub limit: Option<usize>,
+}
+
+#[derive(Debug, Serialize)]
+pub struct SetCountDto {
+    pub set_id: ContentId,
+    pub set_name: String,
+    pub pieces: usize,
+}
+/// One concrete loadout.
+#[derive(Debug, Serialize)]
+pub struct GeneratedLoadoutDto {
+    /// The complete loadout, exactly one selection per slot. Copying it elsewhere (the Equipment
+    /// Builder, a Saved Loadout) copies exactly this.
+    pub loadout: ManualEquipmentLoadout,
+    /// Stable identity of the six selections, for lists.
+    pub key: String,
+    pub slots: Vec<EquipmentOptionDto>,
+    /// Pieces per set, most first.
+    pub composition: Vec<SetCountDto>,
+    /// `4 + 2`, `2 + 2 + 2`, `6`...
+    pub composition_label: String,
+    pub bonuses: Vec<ActiveBonusDto>,
+    /// One per criterion, in the order asked, with the calculated total and its contributions.
+    pub criteria: Vec<CriterionResultDto>,
+    /// The Equipment Builder's contextual preview of each of the six pieces for THIS loadout
+    /// (the same engine result and the same presentation), one per slot. Only the Concrete
+    /// Variants of a variants page carry it; a Stage Profile's representative does not.
+    pub previews: Vec<PiecePreviewDto>,
+}
+#[derive(Debug, Serialize)]
+pub struct VariantsSummaryDto {
+    /// Concrete Variants of the profile; exact when `complete`, otherwise at least this many.
+    pub count: u64,
+    pub complete: bool,
+    /// No single variant is at least as good as every other in every static contribution. Nothing
+    /// is ranked: every variant stays available.
+    pub has_tradeoffs: bool,
+    /// The representative is at least as good as every other variant in every static
+    /// contribution; otherwise it is just the first in canonical order.
+    pub representative_is_dominant: bool,
+}
+/// A Stage Profile: a mechanically different result of a Structural Combination. The bonuses that
+/// are really active (with the stage the engine's rule gives each) and the totals of the criteria
+/// are the same for all its Concrete Variants; the representative stands for it.
+#[derive(Debug, Serialize)]
+pub struct StageProfileDto {
+    /// Stable identity of the profile, for lists.
+    pub id: String,
+    /// Send it back (with the same query) to list the profile's Concrete Variants.
+    pub key: StageProfileKey,
+    pub variants: VariantsSummaryDto,
+    pub representative: GeneratedLoadoutDto,
+}
+/// A Structural Combination: only which sets take part and how many pieces each gives. Stages and
+/// reincarnations are not part of it; they make its Stage Profiles.
+#[derive(Debug, Serialize)]
+pub struct CombinationDto {
+    /// Stable identity of the combination, for lists.
+    pub id: String,
+    /// Pieces per set, most first.
+    pub sets: Vec<SetCountDto>,
+    /// `4 + 2`, `2 + 2 + 2`, `6`...
+    pub composition_label: String,
+    pub profiles: Vec<StageProfileDto>,
+    /// Stage Profiles found; exact when `complete`, otherwise at least this many.
+    pub profile_count: usize,
+    /// Concrete Variants of all the profiles; exact when `complete`, otherwise at least this many.
+    pub variant_count: u64,
+    pub complete: bool,
+}
+/// How many of each level this page holds (what the application answered, not a recount).
+#[derive(Debug, Serialize)]
+pub struct PageCountsDto {
+    pub combinations: usize,
+    pub profiles: usize,
+    pub variants: u64,
+    /// Every number is exact; otherwise profiles and variants are "at least".
+    pub complete: bool,
+}
+#[derive(Debug, Serialize)]
+pub struct SearchStatsDto {
+    pub pool_size: usize,
+    pub search_space: f64,
+    pub steps: u64,
+    pub evaluated: u64,
+    pub pruned: u64,
+    /// Slots without any candidate; no loadout exists while this is not empty.
+    pub empty_slots: Vec<String>,
+    pub elapsed_ms: u64,
+}
+#[derive(Debug, Serialize)]
+pub struct GeneratorPageDto {
+    pub combinations: Vec<CombinationDto>,
+    pub counts: PageCountsDto,
+    /// Send it back as `cursor` to continue. Absent when every combination has been listed.
+    pub next_cursor: Option<ManualEquipmentLoadout>,
+    pub has_more: bool,
+    /// The search examined every loadout of the query, so the listing order covers every
+    /// combination. When false the search reached its limit: the combinations listed were ordered
+    /// among themselves and others may exist.
+    pub order_complete: bool,
+    pub stats: SearchStatsDto,
+}
+/// One page of the Concrete Variants of a Stage Profile, in their listing order (the query's
+/// criteria in the order asked, then stage advancement, then the canonical key).
+#[derive(Debug, Serialize)]
+pub struct VariantsPageDto {
+    pub variants: Vec<GeneratedLoadoutDto>,
+    /// Concrete Variants of the profile; exact when `complete`, otherwise at least this many.
+    pub total: u64,
+    pub complete: bool,
+    /// The page returned, counted from 1.
+    pub page: usize,
+    pub page_size: usize,
+    /// Pages the total makes (0 when there is no variant). A page beyond it is answered with no
+    /// variants and the same totals.
+    pub page_count: usize,
+    /// Position (from 1) of the first and last variant of this page in the whole listing; both 0
+    /// when the page holds none.
+    pub from: u64,
+    pub to: u64,
+    pub stats: SearchStatsDto,
+}
+
+pub fn generator_options(repository: &impl CatalogueRepository) -> AppResult<GeneratorOptionsDto> {
+    let snapshot = repository
+        .snapshot()?
+        .ok_or("Catalogue has not been imported")?;
+    let sets = equipment_sets(&snapshot);
+    let pool = catalogue_pool(&sets)?;
+    let mut space = 1.0;
+    for slot in EquipmentSlot::ALL {
+        let candidates = pool
+            .iter()
+            .filter(|s| {
+                sets.iter()
+                    .find(|d| d.id == s.set_id)
+                    .and_then(|d| d.pieces.iter().find(|p| p.id == s.piece_id))
+                    .is_some_and(|p| p.slot == *slot)
+            })
+            .count();
+        space *= candidates as f64;
+    }
+    let set_count = sets
+        .iter()
+        .filter(|d| pool.iter().any(|s| s.set_id == d.id))
+        .count();
+    Ok(GeneratorOptionsDto {
+        stats: stat_rows(generator_contribution_kinds(&sets)?, &snapshot.stats),
+        compositions: possible_compositions(set_count)
+            .into_iter()
+            .map(|parts| CompositionOptionDto {
+                label: composition_label(&parts),
+                parts,
+            })
+            .collect(),
+        pool_scope: "CATALOGUE",
+        pool_size: pool.len(),
+        search_space: space,
+        max_criteria: MAX_CRITERIA,
+        page_size: PAGE_SIZE,
+        max_page_size: MAX_PAGE_SIZE,
+        variants_page_size: VARIANTS_PAGE_SIZE,
+    })
+}
+fn composition_label(parts: &[usize]) -> String {
+    parts
+        .iter()
+        .map(usize::to_string)
+        .collect::<Vec<_>>()
+        .join(" + ")
+}
+
+/// One page of the Structural Combinations of the WHOLE catalogue that satisfy the query, in the
+/// listing order of `engine::equipment_generator` (the best query vector each reaches, then a
+/// canonical key), each with its Stage Profiles in their own listing order.
+pub fn generate(
+    repository: &impl CatalogueRepository,
+    request: &GenerateRequest,
+) -> AppResult<GeneratorPageDto> {
+    let snapshot = repository
+        .snapshot()?
+        .ok_or("Catalogue has not been imported")?;
+    let sets = equipment_sets(&snapshot);
+    let pool = catalogue_pool(&sets)?;
+    generate_from_pool(&snapshot, &sets, &pool, request)
+}
+/// One page of the Concrete Variants of a Stage Profile of the whole catalogue.
+pub fn variants(
+    repository: &impl CatalogueRepository,
+    request: &VariantsRequest,
+) -> AppResult<VariantsPageDto> {
+    let snapshot = repository
+        .snapshot()?
+        .ok_or("Catalogue has not been imported")?;
+    let sets = equipment_sets(&snapshot);
+    let pool = catalogue_pool(&sets)?;
+    variants_from_pool(&snapshot, &sets, &pool, request)
+}
+
+fn checked_limit(limit: Option<usize>) -> AppResult<usize> {
+    let limit = limit.unwrap_or(PAGE_SIZE);
+    if limit == 0 || limit > MAX_PAGE_SIZE {
+        return Err(GeneratorError::InvalidLimit(format!(
+            "A page holds between 1 and {MAX_PAGE_SIZE} results"
+        ))
+        .into());
+    }
+    Ok(limit)
+}
+fn stats_dto(
+    stats: &engine::equipment_generator::SearchStats,
+    started: std::time::Instant,
+) -> SearchStatsDto {
+    SearchStatsDto {
+        pool_size: stats.pool_size,
+        search_space: stats.search_space,
+        steps: stats.steps,
+        evaluated: stats.evaluated,
+        pruned: stats.pruned,
+        empty_slots: stats
+            .empty_slots
+            .iter()
+            .map(|s| presentation::label(&enum_text(s)))
+            .collect(),
+        elapsed_ms: started.elapsed().as_millis() as u64,
+    }
+}
+
+/// The same use case over any candidate pool: presenting a page does not depend on how the pool
+/// was chosen.
+pub(crate) fn generate_from_pool(
+    snapshot: &CatalogueSnapshot,
+    sets: &[&EquipmentSetDefinition],
+    pool: &[EquipmentSelection],
+    request: &GenerateRequest,
+) -> AppResult<GeneratorPageDto> {
+    let started = std::time::Instant::now();
+    let limit = checked_limit(request.limit)?;
+    let solver = EquipmentSolver::new(&request.query, pool, sets, &snapshot.stats)?;
+    let page = solver.combinations_page(request.cursor.as_ref(), limit)?;
+    let available = options(snapshot)?;
+    let set_name = set_namer(sets);
+    let combinations = page
+        .combinations
+        .iter()
+        .map(|c| present_combination(c, &available, &set_name, &snapshot.stats))
+        .collect::<AppResult<Vec<_>>>()?;
+    let counts = PageCountsDto {
+        combinations: combinations.len(),
+        profiles: combinations.iter().map(|c| c.profile_count).sum(),
+        variants: combinations.iter().map(|c| c.variant_count).sum(),
+        complete: combinations.iter().all(|c| c.complete),
+    };
+    Ok(GeneratorPageDto {
+        has_more: page.has_more(),
+        combinations,
+        counts,
+        next_cursor: page.next_cursor,
+        order_complete: page.order_complete,
+        stats: stats_dto(&page.stats, started),
+    })
+}
+pub(crate) fn variants_from_pool(
+    snapshot: &CatalogueSnapshot,
+    sets: &[&EquipmentSetDefinition],
+    pool: &[EquipmentSelection],
+    request: &VariantsRequest,
+) -> AppResult<VariantsPageDto> {
+    let started = std::time::Instant::now();
+    let limit = match request.limit {
+        None => VARIANTS_PAGE_SIZE,
+        Some(_) => checked_limit(request.limit)?,
+    };
+    let page = request.page.unwrap_or(1);
+    let offset = page
+        .checked_sub(1)
+        .and_then(|before| before.checked_mul(limit))
+        .ok_or_else(|| GeneratorError::InvalidPage("Pages are counted from 1".into()))?;
+    let solver = EquipmentSolver::new(&request.query, pool, sets, &snapshot.stats)?;
+    let window = solver.variants_window(&request.profile, offset, limit)?;
+    let available = options(snapshot)?;
+    let set_name = set_namer(sets);
+    let variants = window
+        .solutions
+        .iter()
+        .map(|g| present(g, &available, &set_name, &snapshot.stats, true))
+        .collect::<AppResult<Vec<_>>>()?;
+    let shown = variants.len() as u64;
+    Ok(VariantsPageDto {
+        from: if shown == 0 { 0 } else { offset as u64 + 1 },
+        to: if shown == 0 { 0 } else { offset as u64 + shown },
+        variants,
+        total: window.total,
+        complete: window.complete,
+        page,
+        page_size: limit,
+        page_count: window.total.div_ceil(limit as u64) as usize,
+        stats: stats_dto(&window.stats, started),
+    })
+}
+fn set_namer<'a>(sets: &'a [&'a EquipmentSetDefinition]) -> impl Fn(&ContentId) -> String + 'a {
+    move |id| {
+        sets.iter()
+            .find(|d| d.id == *id)
+            .map(|d| d.name.clone())
+            .unwrap_or_else(|| id.0.clone())
+    }
+}
+fn present_combination(
+    combination: &GeneratedCombination,
+    available: &[EquipmentOptionDto],
+    set_name: &dyn Fn(&ContentId) -> String,
+    stats: &StatCatalogue,
+) -> AppResult<CombinationDto> {
+    let mut sets: Vec<SetCountDto> = combination
+        .sets
+        .iter()
+        .map(|s| SetCountDto {
+            set_id: s.set_id.clone(),
+            set_name: set_name(&s.set_id),
+            pieces: s.pieces,
+        })
+        .collect();
+    sets.sort_by(|a, b| {
+        b.pieces
+            .cmp(&a.pieces)
+            .then_with(|| a.set_name.cmp(&b.set_name))
+    });
+    let composition_label = composition_label(&sets.iter().map(|s| s.pieces).collect::<Vec<_>>());
+    let profiles = combination
+        .profiles
+        .iter()
+        .map(|p| present_profile(p, available, set_name, stats))
+        .collect::<AppResult<Vec<_>>>()?;
+    Ok(CombinationDto {
+        id: serde_json::to_string(&combination.sets)?,
+        sets,
+        composition_label,
+        profile_count: profiles.len(),
+        profiles,
+        variant_count: combination.variant_count,
+        complete: combination.complete,
+    })
+}
+fn present_profile(
+    profile: &GeneratedProfile,
+    available: &[EquipmentOptionDto],
+    set_name: &dyn Fn(&ContentId) -> String,
+    stats: &StatCatalogue,
+) -> AppResult<StageProfileDto> {
+    Ok(StageProfileDto {
+        id: serde_json::to_string(&profile.key)?,
+        key: profile.key.clone(),
+        variants: VariantsSummaryDto {
+            count: profile.variants.count,
+            complete: profile.variants.complete,
+            has_tradeoffs: profile.variants.has_tradeoffs,
+            representative_is_dominant: profile.variants.representative_is_dominant,
+        },
+        representative: present(&profile.representative, available, set_name, stats, false)?,
+    })
+}
+
+fn present(
+    generated: &GeneratedLoadout,
+    available: &[EquipmentOptionDto],
+    set_name: &dyn Fn(&ContentId) -> String,
+    stats: &StatCatalogue,
+    with_previews: bool,
+) -> AppResult<GeneratedLoadoutDto> {
+    let piece = |set: &ContentId, id: &PieceId, stage: &Stage| {
+        available
+            .iter()
+            .find(|o| o.set_id == *set && o.piece_id == *id && o.stage == *stage)
+    };
+    let mut slots = vec![];
+    let mut counts: BTreeMap<&ContentId, usize> = BTreeMap::new();
+    let mut key = vec![];
+    for (_, selection) in generated.loadout.slots() {
+        let s = selection.ok_or("A generated loadout has an empty slot")?;
+        slots.push(
+            piece(&s.set_id, &s.piece_id, &s.stage)
+                .ok_or("Equipment selection unavailable")?
+                .clone(),
+        );
+        *counts.entry(&s.set_id).or_default() += 1;
+        key.push(format!("{}|{}|{}", s.set_id, s.piece_id, s.stage.0));
+    }
+    let mut composition: Vec<SetCountDto> = counts
+        .into_iter()
+        .map(|(id, pieces)| SetCountDto {
+            set_id: id.clone(),
+            set_name: set_name(id),
+            pieces,
+        })
+        .collect();
+    composition.sort_by(|a, b| {
+        b.pieces
+            .cmp(&a.pieces)
+            .then_with(|| a.set_name.cmp(&b.set_name))
+    });
+    let composition_label = composition
+        .iter()
+        .map(|c| c.pieces.to_string())
+        .collect::<Vec<_>>()
+        .join(" + ");
+    let bonuses = active_bonus_dtos(&generated.result.active_bonuses, set_name, stats)?;
+    let previews = if with_previews {
+        piece_previews(&generated.result, set_name, &slots, stats)?
+    } else {
+        vec![]
+    };
+    let criteria = generated
+        .outcomes
+        .iter()
+        .map(|c| {
+            let kind = c.kind.as_ref();
+            CriterionResultDto {
+                stat_id: c.criterion.stat_id.0.clone(),
+                stat_label: stat_name(&c.criterion.stat_id, stats),
+                kind_id: kind.map(|k| k.id()),
+                kind_label: kind.map(kind_label),
+                comparator: c.criterion.comparator,
+                comparator_symbol: c.criterion.comparator.symbol(),
+                required: c.criterion.value,
+                required_text: amount(kind, c.criterion.value, false),
+                calculated: c.calculated,
+                calculated_text: c.calculated.map(|v| amount(kind, v, true)),
+                matched: c.matched,
+                contributions: c
+                    .parts
+                    .iter()
+                    .map(|p| {
+                        let set = set_name(&p.source.set_id);
+                        let what = match (&p.source.piece_id, p.source.threshold) {
+                            (Some(id), _) => piece(&p.source.set_id, id, &p.source.stage)
+                                .map(|o| o.name.clone())
+                                .unwrap_or_else(|| id.0.clone()),
+                            (None, Some(threshold)) => format!("{threshold}-piece bonus"),
+                            (None, None) => "bonus".into(),
+                        };
+                        ContributionPartDto {
+                            label: format!("{set} {what}"),
+                            stage: p.source.stage.0.clone(),
+                            stage_label: stage_label(&p.source.stage),
+                            value: amount(kind, p.value, true),
+                        }
+                    })
+                    .collect(),
+            }
+        })
+        .collect();
+    Ok(GeneratedLoadoutDto {
+        loadout: generated.loadout.clone(),
+        key: key.join(";"),
+        slots,
+        composition,
+        composition_label,
+        bonuses,
+        criteria,
+        previews,
+    })
+}

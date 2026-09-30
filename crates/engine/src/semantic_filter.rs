@@ -70,7 +70,7 @@ pub struct ContributionKind {
     pub cap_policy: Option<CapPolicy>,
 }
 impl ContributionKind {
-    fn of(entry: &LedgerEntry) -> Self {
+    pub(crate) fn of(entry: &LedgerEntry) -> Self {
         Self {
             operation: entry.operation,
             stacking_rule: entry.stacking_rule.clone(),
@@ -232,11 +232,17 @@ fn groups(ledger: &[BuildContribution]) -> Vec<Group> {
 
 pub(crate) type Kinds = BTreeMap<StatId, BTreeSet<ContributionKind>>;
 fn collect_kinds(kinds: &mut Kinds, ledger: &[BuildContribution]) {
-    for c in ledger {
+    collect_entry_kinds(kinds, ledger.iter().map(|c| &c.entry));
+}
+pub(crate) fn collect_entry_kinds<'a>(
+    kinds: &mut Kinds,
+    entries: impl Iterator<Item = &'a LedgerEntry>,
+) {
+    for e in entries {
         kinds
-            .entry(c.entry.stat_id.clone())
+            .entry(e.stat_id.clone())
             .or_default()
-            .insert(ContributionKind::of(&c.entry));
+            .insert(ContributionKind::of(e));
     }
 }
 /// Every stat/contribution type that at least one recorded bonus contributes statically.
@@ -302,7 +308,7 @@ pub(crate) fn resolve_kind(
     }
 }
 /// Shared query validation: a query needs criteria with finite values.
-fn validate(criteria: &[Criterion]) -> Result<()> {
+pub(crate) fn validate(criteria: &[Criterion]) -> Result<()> {
     if criteria.is_empty() {
         return Err(invalid("A semantic query needs at least one criterion"));
     }

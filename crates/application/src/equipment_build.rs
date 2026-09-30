@@ -79,7 +79,7 @@ pub(crate) fn stat_name(id: &StatId, stats: &StatCatalogue) -> String {
         .map(|s| s.display_name.clone())
         .unwrap_or_else(|| id.0.clone())
 }
-fn options(snapshot: &CatalogueSnapshot) -> AppResult<Vec<EquipmentOptionDto>> {
+pub(crate) fn options(snapshot: &CatalogueSnapshot) -> AppResult<Vec<EquipmentOptionDto>> {
     let mut result = vec![];
     for d in snapshot.contents.iter().filter_map(|c| {
         if let Content::EquipmentSetDefinition(d) = c {
@@ -170,7 +170,7 @@ fn set_previews(snapshot: &CatalogueSnapshot) -> AppResult<Vec<SetPreviewDto>> {
     Ok(result)
 }
 /// Contextual previews: engine-resolved progress and state of the inspected piece's own set.
-fn piece_previews(
+pub(crate) fn piece_previews(
     raw: &EquipmentBuildResult,
     name: &dyn Fn(&ContentId) -> String,
     equipped: &[EquipmentOptionDto],
@@ -418,6 +418,44 @@ pub fn evaluate_build(
     let raw = evaluate_equipment_build(loadout, &definitions, &snapshot.stats)?;
     build_dto(&snapshot, loadout, raw)
 }
+/// The active bonuses of an evaluation as the builders and the generator present them.
+pub(crate) fn active_bonus_dtos(
+    active: &[ActiveEquipmentBonus],
+    name: &dyn Fn(&ContentId) -> String,
+    stats: &StatCatalogue,
+) -> AppResult<Vec<ActiveBonusDto>> {
+    active
+        .iter()
+        .map(|a| {
+            let b = &a.bonus;
+            let support = support_of(&b.effects);
+            Ok(ActiveBonusDto {
+                set_id: a.set_id.clone(),
+                set_name: name(&a.set_id),
+                threshold: b.required_pieces,
+                support,
+                text: BonusDto {
+                    heading: format!("{}-piece bonus", b.required_pieces),
+                    stage: b.stage.0.clone(),
+                    rows: presentation::rows(
+                        &b.effects,
+                        &format!(
+                            "{} {} {}-piece",
+                            name(&a.set_id),
+                            b.stage.0,
+                            b.required_pieces
+                        ),
+                        stats,
+                    )?,
+                    source_text: b.source_text.clone(),
+                    display_text: b.display_text.clone(),
+                    editorial_notes: b.editorial_notes.clone(),
+                    piece_ids: vec![],
+                },
+            })
+        })
+        .collect()
+}
 /// Presents an already evaluated loadout. The Ninja Build reuses it for the Equipment part, so
 /// both builders read the same engine result the same way.
 pub(crate) fn build_dto(
@@ -462,38 +500,7 @@ pub(crate) fn build_dto(
             .unwrap_or_else(|| format!("{}-piece bonus", s.threshold.unwrap_or(0)));
         format!("{} {} {part}", name(&s.set_id), s.stage.0)
     };
-    let active_bonuses = raw
-        .active_bonuses
-        .iter()
-        .map(|a| {
-            let b = &a.bonus;
-            let support = support_of(&b.effects);
-            Ok(ActiveBonusDto {
-                set_id: a.set_id.clone(),
-                set_name: name(&a.set_id),
-                threshold: b.required_pieces,
-                support,
-                text: BonusDto {
-                    heading: format!("{}-piece bonus", b.required_pieces),
-                    stage: b.stage.0.clone(),
-                    rows: presentation::rows(
-                        &b.effects,
-                        &format!(
-                            "{} {} {}-piece",
-                            name(&a.set_id),
-                            b.stage.0,
-                            b.required_pieces
-                        ),
-                        &snapshot.stats,
-                    )?,
-                    source_text: b.source_text.clone(),
-                    display_text: b.display_text.clone(),
-                    editorial_notes: b.editorial_notes.clone(),
-                    piece_ids: vec![],
-                },
-            })
-        })
-        .collect::<AppResult<Vec<_>>>()?;
+    let active_bonuses = active_bonus_dtos(&raw.active_bonuses, &name, &snapshot.stats)?;
     let (ledger, summary, conditional_effects) = map_build(
         &raw.ledger,
         &raw.summary,

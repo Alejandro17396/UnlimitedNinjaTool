@@ -1,6 +1,8 @@
 //! Deterministic static contribution evaluation; final HUD formulas remain unresolved.
 pub mod accessory_build;
 pub mod equipment_build;
+pub mod equipment_generator;
+pub mod equipment_pool;
 pub mod ninja_build;
 pub mod ninja_filter;
 pub mod semantic_filter;

@@ -2481,3 +2481,405 @@ test(
     }
   },
 );
+
+// ---- M8: Equipment Generator (whole-catalogue pool, exact search, three result levels) ----
+test(
+  "real desktop: the Equipment Generator groups loadouts into structural combinations, stage profiles and concrete variants, filters by composition, opens the chosen variant in the Equipment Builder with the same six selections and saves one as a Saved Loadout without touching the catalogue",
+  { timeout: 300_000 },
+  async () => {
+    const data = join(suite, "equipment-generator");
+    const app = await start(data, "M8-equipment-generator");
+    try {
+      const page = app.page;
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      const catalogueBefore = await readFile(join(data, "catalogue.sqlite"));
+      const nav = page.locator("aside");
+      await nav
+        .getByRole("button", { name: "Equipment Generator", exact: true })
+        .click();
+      await expect(page.getByTestId("pool-scope")).toContainText(
+        "the whole catalogue — 56 pieces",
+      );
+      await expect(page.getByTestId("pool-scope")).toContainText(
+        "352,947 possible loadouts",
+      );
+      // The compositions are derived from the three sets of the pool.
+      const composition = page.getByRole("group", {
+        name: "Composition",
+        exact: true,
+      });
+      await expect(composition.getByRole("checkbox")).toHaveCount(8);
+      await expect(
+        composition.getByRole("checkbox", { name: "All compositions" }),
+      ).toBeChecked();
+
+      // Attack% >= 40 and Damage rate% >= 30: 49,359 concrete loadouts that Rust groups into 41
+      // stage profiles of only 8 structural combinations.
+      await page.getByLabel("Stat 1").selectOption("stat:attack");
+      await page.getByLabel("Comparator 1").selectOption("GTE");
+      await page.getByLabel("Value 1").fill("40");
+      await page.getByRole("button", { name: "Add criterion" }).click();
+      await page.getByLabel("Stat 2").selectOption("stat:damage_rate");
+      await page.getByLabel("Comparator 2").selectOption("GTE");
+      await page.getByLabel("Value 2").fill("30");
+      await page.getByRole("button", { name: "Generate combinations" }).click();
+      const cards = page.getByRole("listitem", { name: /^Combination \d+$/ });
+      await expect(cards).toHaveCount(8);
+      await expect(
+        page.getByText("The whole pool was searched."),
+      ).toBeVisible();
+      await expect(page.getByTestId("result-counts")).toHaveText(
+        "8 structural combinations · 41 stage profiles · 49,359 concrete variants",
+      );
+      const titles = await cards.evaluateAll((items) =>
+        items.map((item) => item.getAttribute("aria-label")),
+      );
+      assert.equal(new Set(titles).size, 8);
+      // Five structures appear, none of them hidden by the frontend, and a combination is one
+      // structure: each appears once under its sets, whatever stages its profiles use.
+      const structures = await cards.evaluateAll((items) => [
+        ...new Set(
+          items.map((item) => item.querySelector(".composition").textContent),
+        ),
+      ]);
+      assert.deepEqual(structures.sort(), [
+        "2 + 2 + 2",
+        "3 + 2 + 1",
+        "3 + 3",
+        "4 + 2",
+        "6",
+      ]);
+      const sets = await cards.evaluateAll((items) =>
+        items.map(
+          (item) => item.querySelector(".combination-sets").textContent,
+        ),
+      );
+      assert.equal(new Set(sets).size, 8);
+      // Listed by the query's criteria in the order defined: the best (Attack, Damage Rate) any
+      // profile of a combination reaches is 50/30, 42/35, 40/50 and then a tie at 40/30 for the
+      // rest, which a fixed key (set ids, then pieces) settles: neither stages nor the number of
+      // profiles or variants order combinations.
+      assert.deepEqual(sets, [
+        "Iron Will ×2 · Izanami ×2 · Yin-Yang ×2",
+        "Izanami ×6",
+        "Yin-Yang ×6",
+        "Yin-Yang ×3 · Izanami ×2 · Iron Will ×1",
+        "Izanami ×3 · Yin-Yang ×2 · Iron Will ×1",
+        "Yin-Yang ×4 · Izanami ×2",
+        "Izanami ×3 · Yin-Yang ×3",
+        "Izanami ×4 · Yin-Yang ×2",
+      ]);
+      await expect(page.getByTestId("combinations-order")).toContainText(
+        "stages and reincarnations never order combinations",
+      );
+      await page.getByTestId("combinations-order").scrollIntoViewIfNeeded();
+      await page.screenshot({ path: join(suite, "M8-generator-ordering.png") });
+      // Nothing concrete is on screen until the user goes deeper.
+      await expect(page.locator(".generated-slots li")).toHaveCount(0);
+      await expect(page.locator(".stage-profile")).toHaveCount(0);
+
+      // The composition filter is part of the search: only 2 + 2 + 2, from the first page.
+      await composition
+        .getByRole("checkbox", { name: "2 + 2 + 2", exact: true })
+        .check();
+      await page.getByRole("button", { name: "Generate combinations" }).click();
+      await expect(cards).toHaveCount(1);
+      await expect(page.getByTestId("result-counts")).toHaveText(
+        "1 structural combination · 6 stage profiles · 9,720 concrete variants",
+      );
+      const only = await cards.evaluateAll((items) =>
+        items.map((item) => item.querySelector(".composition").textContent),
+      );
+      assert.deepEqual(only, ["2 + 2 + 2"]);
+      // Several at once.
+      await composition
+        .getByRole("checkbox", { name: "6", exact: true })
+        .check();
+      await page.getByRole("button", { name: "Generate combinations" }).click();
+      await expect(
+        page.getByText("The whole pool was searched."),
+      ).toBeVisible();
+      const both = await cards.evaluateAll((items) => [
+        ...new Set(
+          items.map((item) => item.querySelector(".composition").textContent),
+        ),
+      ]);
+      assert.deepEqual(both.sort(), ["2 + 2 + 2", "6"]);
+      await composition
+        .getByRole("checkbox", { name: "6", exact: true })
+        .uncheck();
+      await page.getByRole("button", { name: "Generate combinations" }).click();
+      await expect(cards).toHaveCount(1);
+      await expect(page.getByTestId("result-counts")).toHaveText(
+        "1 structural combination · 6 stage profiles · 9,720 concrete variants",
+      );
+
+      // Level 1: the structural combination.
+      const first = cards.first();
+      await expect(first).toContainText("2 + 2 + 2");
+      await expect(first.getByTestId("combination-counts")).toHaveText(
+        "6 stage profiles · 9,720 concrete variants",
+      );
+      await first.scrollIntoViewIfNeeded();
+      await page.screenshot({ path: join(suite, "M8-generator-results.png") });
+
+      // Level 2: its stage profiles, each with its effective bonuses and totals.
+      await first.getByRole("button", { name: "Show stage profiles" }).click();
+      const profiles = first.getByRole("listitem", {
+        name: /^Stage profile \d+$/,
+      });
+      await expect(profiles).toHaveCount(6);
+      const counts = await profiles.evaluateAll((items) =>
+        items.map((item) =>
+          Number(
+            item
+              .querySelector("[data-testid=profile-variants]")
+              .textContent.replace(/[^\d]/g, ""),
+          ),
+        ),
+      );
+      assert.equal(
+        counts.reduce((sum, n) => sum + n, 0),
+        9720,
+      );
+      // Six different profiles: no two share their effective bonuses and totals.
+      const identities = await profiles.evaluateAll((items) =>
+        items.map(
+          (item) =>
+            item.querySelector(".generated-bonuses").textContent +
+            "|" +
+            item.querySelector(".generated-criteria").textContent,
+        ),
+      );
+      assert.equal(new Set(identities).size, 6);
+      // Attack 50 and Damage Rate 30 in all six, so the query cannot tell them apart and the most
+      // advanced effective stages list first: every bonus at R2 is Profile 1 (270 variants) and
+      // the one with only Yin-Yang at R2 is the last (4,050).
+      assert.deepEqual(counts, [270, 810, 810, 1350, 2430, 4050]);
+      const effective = await profiles.evaluateAll((items) =>
+        items.map((item) =>
+          [...item.querySelectorAll(".generated-bonuses li")].map((li) =>
+            li.textContent.replace(/^.*·\s*/, ""),
+          ),
+        ),
+      );
+      assert.deepEqual(effective[0].sort(), ["R2", "R2", "R2"]);
+      assert.deepEqual(effective[5].sort(), ["BASE", "BASE", "R2"]);
+      await expect(first.getByTestId("profiles-order")).toContainText(
+        "Ordered by your criteria; ties use progression",
+      );
+      // Still nothing concrete.
+      await expect(first.locator(".generated-slots li")).toHaveCount(0);
+      await profiles.first().scrollIntoViewIfNeeded();
+      await page.screenshot({ path: join(suite, "M8-generator-profiles.png") });
+
+      // Level 3: the concrete variants of one profile, six per page, in Rust's listing order.
+      const profile = profiles.nth(5);
+      await profile
+        .getByRole("button", { name: "Show concrete variants" })
+        .click();
+      const rows = profile.getByRole("listitem", { name: /^Variant \d+$/ });
+      await expect(rows).toHaveCount(6);
+      await expect(profile.getByTestId("variants-range")).toHaveText(
+        "Showing 1–6 of 4,050",
+      );
+      const pagesNav = profile.getByRole("navigation", {
+        name: "Concrete variants pages",
+      });
+      await expect(pagesNav).toContainText("Page 1 of 675");
+      await expect(
+        page.getByRole("button", { name: /Load more variants/ }),
+      ).toHaveCount(0);
+      // Ordered by stage advancement (nothing in the query separates them): the first variant has
+      // the most pieces at the highest stage the profile allows (four at R2 here).
+      const stagesOf = (row) =>
+        row
+          .locator(".generated-slots li .tag")
+          .evaluateAll((tags) => tags.map((tag) => tag.textContent));
+      const ranks = (stages) =>
+        stages
+          .map((stage) => (stage === "BASE" ? 0 : Number(stage.slice(1))))
+          .sort((a, b) => b - a);
+      const firstPage = [];
+      for (let i = 0; i < 6; i++)
+        firstPage.push(ranks(await stagesOf(rows.nth(i))));
+      assert.deepEqual(firstPage[0], [2, 2, 2, 2, 0, 0]);
+      const atLeastAsAdvanced = (a, b) => {
+        for (let i = 0; i < a.length; i++)
+          if (a[i] !== b[i]) return a[i] > b[i];
+        return true;
+      };
+      for (let i = 1; i < 6; i++)
+        assert.ok(
+          atLeastAsAdvanced(firstPage[i - 1], firstPage[i]),
+          `variant ${i} lists before a more advanced variant`,
+        );
+      await profile.scrollIntoViewIfNeeded();
+      await page.screenshot({ path: join(suite, "M8-generator-variants.png") });
+
+      // Contextual preview of a piece, for exactly this variant (hover, as in the builder).
+      const weapon = rows
+        .first()
+        .getByRole("button", {
+          name: /^Variant 1: .* — contextual preview$/,
+        })
+        .first();
+      await weapon.hover();
+      const preview = page.locator(".item-popover.builder-preview");
+      await expect(preview).toBeVisible();
+      await expect(preview).toContainText("Piece contribution");
+      await expect(
+        preview.getByRole("region", { name: "2-piece bonus" }),
+      ).toHaveClass(/state-active/);
+      await expect(
+        preview.getByRole("region", { name: "4-piece bonus" }),
+      ).toHaveClass(/state-incomplete/);
+      await expect(
+        preview.getByRole("region", { name: "6-piece bonus" }),
+      ).toHaveClass(/state-incomplete/);
+      await expect(preview).toContainText("/6");
+      await page.screenshot({ path: join(suite, "M8-generator-preview.png") });
+      await page.keyboard.press("Escape");
+      await expect(preview).toHaveCount(0);
+
+      // Next replaces the six rows; Last goes to the end without a button per page.
+      await pagesNav.getByRole("button", { name: "Next" }).click();
+      await expect(profile.getByTestId("variants-range")).toHaveText(
+        "Showing 7–12 of 4,050",
+      );
+      await expect(rows).toHaveCount(6);
+      await expect(rows.first()).toHaveAccessibleName("Variant 7");
+      await pagesNav.scrollIntoViewIfNeeded();
+      await page.screenshot({
+        path: join(suite, "M8-generator-pagination.png"),
+      });
+      await expect(pagesNav.getByRole("button")).toHaveCount(4);
+      await pagesNav.getByRole("button", { name: "Last" }).click();
+      await expect(profile.getByTestId("variants-range")).toHaveText(
+        "Showing 4,045–4,050 of 4,050",
+      );
+      await expect(pagesNav).toContainText("Page 675 of 675");
+      await expect(rows).toHaveCount(6);
+      await pagesNav.getByRole("button", { name: "First" }).click();
+      await expect(pagesNav).toContainText("Page 1 of 675");
+      await pagesNav.getByRole("button", { name: "Next" }).click();
+      await expect(rows.first()).toHaveAccessibleName("Variant 7");
+
+      // Open variant 8 (page 2) in the Equipment Builder: exactly its six pieces.
+      const variant = rows.nth(1);
+      await expect(variant).toHaveAccessibleName("Variant 8");
+      const shown = await variant
+        .locator(".generated-slots li")
+        .evaluateAll((items) =>
+          items.map((item) => ({
+            name: item.querySelector("b").textContent,
+            set: item
+              .querySelector("small")
+              .firstChild.textContent.replace(/·\s*$/, "")
+              .trim(),
+            stage: item.querySelector(".tag").textContent,
+          })),
+        );
+      assert.equal(shown.length, 6);
+      await variant
+        .getByRole("button", { name: "Open variant 8 in Equipment Builder" })
+        .click();
+      await expect(
+        page.getByRole("heading", { name: "Equipment Builder", level: 1 }),
+      ).toBeVisible();
+      await expect(page.getByText("6 / 6 equipped")).toBeVisible();
+      const slotNames = [
+        "Weapon",
+        "Armor",
+        "Headband",
+        "Cloak",
+        "Boots",
+        "Belt",
+      ];
+      for (const [index, slot] of slotNames.entries()) {
+        const group = page.getByRole("group", { name: slot, exact: true });
+        await expect(group.locator("strong")).toHaveText(
+          `${shown[index].set} ${shown[index].name}`,
+        );
+        await expect(
+          group.getByRole("combobox", { name: `${slot} stage`, exact: true }),
+        ).toHaveValue(shown[index].stage);
+      }
+      await page.screenshot({ path: join(suite, "M8-opened-in-builder.png") });
+
+      // The search is still there after the round trip, with the combination and the profile
+      // open and on the same page of variants (a session draft, no live link).
+      await nav
+        .getByRole("button", { name: "Equipment Generator", exact: true })
+        .click();
+      await expect(cards).toHaveCount(1);
+      const back = cards
+        .first()
+        .getByRole("listitem", { name: /^Stage profile \d+$/ })
+        .nth(5);
+      await expect(back.getByTestId("variants-range")).toHaveText(
+        "Showing 7–12 of 4,050",
+      );
+      await expect(
+        back.getByRole("listitem", { name: /^Variant \d+$/ }),
+      ).toHaveCount(6);
+
+      // Save as Loadout through the existing Saved Loadouts, from the second stage profile.
+      const second = cards
+        .first()
+        .getByRole("listitem", { name: /^Stage profile \d+$/ })
+        .nth(1);
+      await second
+        .getByRole("button", { name: "Show concrete variants" })
+        .click();
+      await expect(
+        second.getByRole("navigation", { name: "Concrete variants pages" }),
+      ).toContainText("Page 1 of");
+      await second
+        .getByRole("button", { name: "Save variant 1 as Loadout" })
+        .click();
+      const dialog = page.getByRole("dialog", { name: "Save current loadout" });
+      await dialog.getByRole("textbox").fill("M8 combination");
+      await dialog.getByRole("button", { name: "Save", exact: true }).click();
+      await expect(
+        second.getByText("Saved “M8 combination” to Saved Loadouts."),
+      ).toBeVisible();
+      await nav
+        .getByRole("button", { name: "Equipment Builder", exact: true })
+        .click();
+      const drawer = await openSaved(page, "Saved Equipment Loadouts");
+      const card = savedCard(drawer, "M8 combination");
+      await expect(card).toContainText("Complete");
+      await page.keyboard.press("Escape");
+
+      // A criterion nobody reaches is an honest empty answer, not an error.
+      await nav
+        .getByRole("button", { name: "Equipment Generator", exact: true })
+        .click();
+      await page.getByLabel("Value 1").fill("60");
+      await page.getByRole("button", { name: "Generate combinations" }).click();
+      await expect(
+        page.getByText("No combination of the pool satisfies these criteria."),
+      ).toBeVisible();
+      await expect(cards).toHaveCount(0);
+
+      assert.deepEqual(app.errors, []);
+      await app.close();
+      // Nothing was written to the catalogue: only the explicit save reached user data.
+      const catalogueAfter = await readFile(join(data, "catalogue.sqlite"));
+      assert.ok(catalogueBefore.equals(catalogueAfter));
+      const { DatabaseSync } = await import("node:sqlite");
+      const db = new DatabaseSync(join(data, "user-data.sqlite"));
+      assert.equal(
+        db.prepare("SELECT COUNT(*) AS n FROM saved_equipment_loadouts").get()
+          .n,
+        1,
+      );
+      db.close();
+    } finally {
+      await app.close().catch(() => undefined);
+    }
+  },
+);

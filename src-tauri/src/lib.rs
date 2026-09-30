@@ -59,6 +59,17 @@ impl ApiError {
         }
         Self::invalid(error)
     }
+    /// Equipment Generator failures the user can act on (bad criteria, page size or cursor) keep
+    /// their own code; anything else is a storage or data problem.
+    fn from_generator(error: Box<dyn std::error::Error + Send + Sync>) -> Self {
+        match error.downcast_ref::<application::equipment_generator::GeneratorError>() {
+            Some(e) => Self {
+                code: e.code(),
+                message: e.to_string(),
+            },
+            None => Self::from_read(error),
+        }
+    }
     /// Saved Loadout failures the user can act on keep their own code; anything else is a
     /// storage or data problem.
     fn from_saved(error: Box<dyn std::error::Error + Send + Sync>) -> Self {
@@ -317,6 +328,39 @@ async fn filter_accessory_sets(
 ) -> Result<application::semantic_filter::AccessorySemanticResultDto, ApiError> {
     blocking(state.inner().clone(), move |r| {
         application::semantic_filter::query_accessory_sets(r, &query).map_err(ApiError::from_read)
+    })
+    .await
+}
+
+/// Equipment Generator (M8): read-only. The candidate pool is the whole catalogue; results are
+/// paged with a cursor and nothing is stored (Saved Loadouts are the only way to keep one).
+#[tauri::command]
+async fn get_equipment_generator_options(
+    state: tauri::State<'_, DesktopState>,
+) -> Result<application::equipment_generator::GeneratorOptionsDto, ApiError> {
+    blocking(state.inner().clone(), |r| {
+        application::equipment_generator::generator_options(r).map_err(ApiError::from_generator)
+    })
+    .await
+}
+#[tauri::command]
+async fn generate_equipment_loadouts(
+    state: tauri::State<'_, DesktopState>,
+    request: application::equipment_generator::GenerateRequest,
+) -> Result<application::equipment_generator::GeneratorPageDto, ApiError> {
+    blocking(state.inner().clone(), move |r| {
+        application::equipment_generator::generate(r, &request).map_err(ApiError::from_generator)
+    })
+    .await
+}
+
+#[tauri::command]
+async fn list_equipment_profile_variants(
+    state: tauri::State<'_, DesktopState>,
+    request: application::equipment_generator::VariantsRequest,
+) -> Result<application::equipment_generator::VariantsPageDto, ApiError> {
+    blocking(state.inner().clone(), move |r| {
+        application::equipment_generator::variants(r, &request).map_err(ApiError::from_generator)
     })
     .await
 }
@@ -707,6 +751,9 @@ pub fn run() {
             evaluate_accessory_build,
             filter_equipment_sets,
             filter_accessory_sets,
+            get_equipment_generator_options,
+            generate_equipment_loadouts,
+            list_equipment_profile_variants,
             get_ninja_filter_options,
             filter_ninjas,
             get_ninja_options,
@@ -906,6 +953,58 @@ mod tests {
         let missing = domain::ContentId("ninja:missing".into());
         let error = ninja_options(&repo, &missing).unwrap_err();
         assert_eq!(ApiError::from_read(error).code, "INVALID_DATA");
+        Ok(())
+    }
+    #[test]
+    fn equipment_generator_reads_the_catalogue_and_keeps_its_error_codes() -> AppResult<()> {
+        use application::equipment_generator::{GenerateRequest, generate, generator_options};
+        let dir = tempfile::tempdir()?;
+        let path = dir.path().join("catalogue.sqlite");
+        let repo = open_catalogue(&path).unwrap();
+        let before = std::fs::read(&path)?;
+        let request = |value: serde_json::Value| -> GenerateRequest {
+            serde_json::from_value(value).unwrap()
+        };
+        let ask = |criteria: serde_json::Value, limit: usize| {
+            request(serde_json::json!({
+                "query": {"match_mode": "ALL", "criteria": criteria}, "limit": limit
+            }))
+        };
+        let attack = serde_json::json!([
+            {"stat_id": "stat:attack", "comparator": "GTE", "value": 40},
+            {"stat_id": "stat:damage_rate", "comparator": "GTE", "value": 30}
+        ]);
+        assert_eq!(generator_options(&repo)?.pool_size, 56);
+        let page = generate(&repo, &ask(attack.clone(), 3))?;
+        assert_eq!(page.combinations.len(), 3);
+        assert_eq!(page.counts.combinations, 3);
+        assert!(page.counts.profiles > 3 && page.counts.variants > 100);
+        assert!(page.has_more);
+        // Reading never writes, and no user data file appears.
+        assert_eq!(std::fs::read(&path)?, before);
+        assert!(!dir.path().join("user-data.sqlite").exists());
+        // Failures the user can act on keep their code across the boundary.
+        let failure = |criteria, limit| {
+            let error = generate(&repo, &ask(criteria, limit)).unwrap_err();
+            ApiError::from_generator(error).code
+        };
+        assert_eq!(failure(serde_json::json!([]), 3), "INVALID_CRITERIA");
+        assert_eq!(failure(attack.clone(), 0), "INVALID_LIMIT");
+        let mut stale = ask(attack, 3);
+        let mut cursor = page.combinations[0].profiles[0]
+            .representative
+            .loadout
+            .clone();
+        cursor.belt.as_mut().unwrap().stage = domain::Stage("R9".into());
+        stale.cursor = Some(cursor);
+        assert_eq!(
+            ApiError::from_generator(generate(&repo, &stale).unwrap_err()).code,
+            "INVALID_CURSOR"
+        );
+        // Anything that is not a generator failure stays a data or storage problem.
+        let unrelated: Box<dyn std::error::Error + Send + Sync> =
+            "Catalogue has not been imported".into();
+        assert_eq!(ApiError::from_generator(unrelated).code, "INVALID_DATA");
         Ok(())
     }
     #[test]

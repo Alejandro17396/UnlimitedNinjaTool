@@ -203,6 +203,8 @@ Likely future algorithms include exact enumeration, pruning, Pareto-front filter
 
 The optimizer must not duplicate calculation rules.
 
+M8 delivered the first step as a constraint solver rather than an optimizer: `engine::equipment_generator` (ADR-031). It lives in the engine crate, not in a separate `optimizer` crate, because it only reuses engine primitives; a crate can be split out when M9 and the Ninja Build Generator share it.
+
 ## 6. Tauri boundary
 
 `src-tauri` is an adapter, not the game engine.
@@ -438,3 +440,8 @@ Two read-only commands, `get_ninja_filter_options` and `filter_ninjas`, over `ap
 ## M6.1: Saved Ninja Builds boundary
 
 Eight commands over `application::saved_ninja_builds` (`list/get/create/rename/update/duplicate/delete_saved_ninja_build`, `load_saved_ninja_build`), one write per explicit user action. The port is `user_data::SavedNinjaBuildRepository` (`_build`-suffixed methods so `SqliteUserData` and `InMemoryUserData` also implement `SavedLoadoutRepository`); persistence is user migration 002. Validation reuses `SavedKind::describe` for both loadouts, `available_awakening_stages` and `engine::ninja_build::check_weapon` (shared with `evaluate_ninja_build`). `load` returns the stored `ManualNinjaBuild`, which React copies over the session draft and evaluates with the existing `evaluate_ninja_build`. See [ADR-029](adr/ADR-029-saved-ninja-builds.md).
+
+## M8: Equipment Combination Generator boundary
+`criteria + candidate pool -> solver -> loadouts`. `engine::equipment_generator::EquipmentSolver` receives an explicit pool of `EquipmentSelection`s (validated with `check_equipment_selection`) plus the set definitions and never reads a repository; `engine::equipment_pool::catalogue_pool` is the producer the application uses (the whole catalogue) and an Owned Equipment inventory would be another. Contributions come from the builder's own primitives (`piece_stats`, `grant_effects`, `select_set_bonuses`), and every returned loadout is re-evaluated by `evaluate_equipment_build_for`, the oracle. Results have three levels: Structural Combinations (which sets and how many pieces each; the paging unit, in the listing order of the query: the best query vector each reaches, then a canonical structural key, from one ranking walk (`rank_structures`), with an inclusive full-loadout cursor and `order_complete`), their Stage Profiles (the bonuses really active at their effective stage plus the totals of the criteria; counted by one numeric scan that keeps no variant) and the Concrete Variants of one profile (their own paged listing); a composition filter is part of the query. `application::equipment_generator` builds the pool and the DTOs; Tauri exposes `get_equipment_generator_options` and `generate_equipment_loadouts` (read-only); React edits criteria, follows the cursor and copies a result to the Equipment Builder or Saved Loadouts. Nothing is persisted by the generator. See [ADR-031](adr/ADR-031-equipment-combination-generator.md).
+
+Known limitation (accepted at the M8 closure, planned as M8.1): the solver is placement-first (DFS over concrete loadouts to discover, count and group; combinations and profiles are keys derived at the leaves; DTOs and evaluations are lazy), and a capped ranking walk (`order_complete`) is repeated per page of combinations. See the M8 report.

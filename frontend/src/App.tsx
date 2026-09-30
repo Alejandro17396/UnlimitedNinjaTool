@@ -11,6 +11,10 @@ import {
 
 import { AccessoryBuilder, emptyAccessoryLoadout } from "./AccessoryBuilder";
 import { EquipmentBuilder, emptyLoadout } from "./EquipmentBuilder";
+import {
+  EquipmentGenerator,
+  emptyGeneratorSession,
+} from "./EquipmentGenerator";
 import { t } from "./i18n";
 import { NinjaBuilder, emptyNinjaSession } from "./NinjaBuilder";
 import { RuntimeDetails } from "./RuntimeDetails";
@@ -407,6 +411,7 @@ export default function App() {
     | "EquipmentBuilder"
     | "AccessoryBuilder"
     | "NinjaBuilder"
+    | "EquipmentGenerator"
   >("Ninjas");
   // Session drafts: they survive navigation between views, not an application restart. The
   // standalone builders and the Ninja Builder each own their drafts; Saved Loadouts are the
@@ -416,6 +421,11 @@ export default function App() {
     emptyAccessoryLoadout,
   );
   const [ninjaSession, setNinjaSession] = useState(emptyNinjaSession);
+  // The generator keeps its criteria and results for the session too. Opening a result copies it
+  // into the Equipment Builder's draft; nothing stays linked to the search.
+  const [generatorSession, setGeneratorSession] = useState(
+    emptyGeneratorSession,
+  );
   return (
     <div className="app">
       <aside className="sidebar">
@@ -458,6 +468,14 @@ export default function App() {
         >
           {t("AccessoryBuilder")}
         </button>
+        <div className="nav-divider" />
+        <span className="nav-label">{t("generators")}</span>
+        <button
+          aria-current={view === "EquipmentGenerator" ? "page" : undefined}
+          onClick={() => setView("EquipmentGenerator")}
+        >
+          {t("EquipmentGenerator")}
+        </button>
 
         <span className="nav-label">{t("laboratory")}</span>
         <button
@@ -484,7 +502,17 @@ export default function App() {
               : t("readOnly")}
           </span>
         </header>
-        {view === "NinjaBuilder" ? (
+        {view === "EquipmentGenerator" ? (
+          <EquipmentGenerator
+            session={generatorSession}
+            update={setGeneratorSession}
+            builderDraft={loadout}
+            onOpenInBuilder={(next) => {
+              setLoadout(next);
+              setView("EquipmentBuilder");
+            }}
+          />
+        ) : view === "NinjaBuilder" ? (
           <NinjaBuilder session={ninjaSession} update={setNinjaSession} />
         ) : view === "EquipmentBuilder" ? (
           <EquipmentBuilder loadout={loadout} onChange={setLoadout} />

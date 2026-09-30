@@ -2219,3 +2219,285 @@ button.primary:hover:not(:disabled) {
   font-size: 12px;
   color: var(--muted, #9aa6b5);
 }
+
+/* Equipment Generator (M8): criteria, paged results and one card per generated loadout. */
+.equipment-generator {
+  padding: 2rem;
+  overflow: auto;
+  flex: 1;
+}
+.generator-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+.generator-actions .primary {
+  margin: 0;
+}
+.generator-results {
+  margin-top: 1.4rem;
+}
+.generator-results h2 {
+  font-size: 20px;
+  margin-bottom: 0.3rem;
+}
+.generator-status {
+  font-weight: 600;
+}
+.generated-list {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.generated-card {
+  border: 1px solid #303845;
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  background: #1a202a;
+}
+.generated-card header h3 {
+  margin: 0 0 0.2rem;
+  font-size: 15px;
+}
+.generated-card header p {
+  margin: 0;
+  font-size: 12px;
+}
+.tag.composition {
+  color: #e9a269;
+  border-color: #6f5a45;
+  margin-left: 0.4rem;
+}
+.generated-slots {
+  list-style: none;
+  margin: 0.8rem 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.5rem;
+}
+.generated-slots li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid #2b3441;
+  border-radius: 8px;
+  padding: 0.35rem 0.55rem;
+  min-width: 0;
+}
+.generated-slots .piece-image {
+  width: 36px;
+  height: 40px;
+  flex: none;
+}
+.generated-slot-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 12px;
+}
+.generated-slot-text small {
+  color: #9aa6b6;
+  font-size: 11px;
+}
+.generated-slot-text .tag {
+  padding: 1px 5px;
+}
+.generated-details h4,
+.generated-details h5 {
+  margin: 0.7rem 0 0.35rem;
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  color: #a5aebc;
+}
+.generated-bonuses {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.generated-bonuses li {
+  border: 1px solid #35404a;
+  border-radius: 5px;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+.generated-criteria {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.generated-criteria > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.35rem 0;
+  border-top: 1px solid #2b3441;
+  font-size: 13px;
+}
+.generated-criteria > li.unmatched > strong {
+  color: #b59a86;
+}
+.generated-criteria details {
+  flex: 1 1 100%;
+  font-size: 12px;
+  color: #a5aebc;
+}
+.generated-criteria details ul {
+  margin: 0.3rem 0 0;
+  padding-left: 1.1rem;
+}
+.generated-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+.generated-notice {
+  color: #9fd0a6;
+  font-size: 12px;
+}
+
+/* Equipment Generator: composition filter, variants of a combination. */
+.composition-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin: 0.8rem 0;
+}
+.composition-filter h3 {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: 14px;
+}
+.composition-filter p {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: 12px;
+}
+.composition-option {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 13px;
+}
+.generated-variants {
+  margin: 0.6rem 0;
+}
+.variant-list {
+  list-style: none;
+  margin: 0.5rem 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.variant {
+  border: 1px solid #2b3441;
+  border-radius: 8px;
+  padding: 0.5rem 0.7rem;
+  background: #1a202a;
+  font-size: 12px;
+}
+.variant > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.variant > header h5 {
+  margin: 0;
+  font-size: 13px;
+}
+.variant .generated-actions {
+  margin: 0;
+}
+.variant .generated-slots {
+  margin: 0.5rem 0 0;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+.variants-range {
+  margin: 0.4rem 0 0;
+  font-weight: 600;
+  font-size: 13px;
+}
+.variants-pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.6rem 0 0.2rem;
+}
+.page-indicator {
+  min-width: 9rem;
+  text-align: center;
+  font-size: 13px;
+}
+/* Equipment Generator: structural combinations -> stage profiles -> concrete variants. */
+.generator-levels {
+  max-width: 78ch;
+  font-size: 12px;
+  margin: 0 0 0.4rem;
+}
+.generator-counts {
+  margin: 0.2rem 0 0.4rem;
+  font-size: 14px;
+}
+.combination-sets {
+  color: #d5dbe5;
+  font-size: 13px !important;
+}
+.combination-counts {
+  margin-top: 0.15rem !important;
+}
+.combination-card > button {
+  margin-top: 0.7rem;
+}
+.stage-profiles {
+  margin-top: 0.7rem;
+  border-top: 1px solid #2b3441;
+  padding-top: 0.6rem;
+}
+.stage-profiles > p {
+  margin: 0 0 0.5rem;
+  font-size: 12px;
+}
+.profile-list {
+  list-style: none;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.stage-profile {
+  border: 1px solid #2b3441;
+  border-left: 3px solid #6f5a45;
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  background: #171c25;
+}
+.stage-profile > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.stage-profile > header h4 {
+  margin: 0;
+  font-size: 14px;
+}
+.stage-profile > button {
+  margin-top: 0.6rem;
+}
