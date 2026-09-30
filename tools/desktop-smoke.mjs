@@ -2333,3 +2333,151 @@ test(
     }
   },
 );
+
+test(
+  "real desktop: the Ninja selector's Advanced Filters search static effects by target and own stats, combined with the simple filters, without writing anything",
+  { timeout: 300_000 },
+  async () => {
+    const data = join(suite, "ninja-filters");
+    const app = await start(data, "M7-ninja-filters");
+    try {
+      const page = app.page;
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      const catalogueBefore = await readFile(join(data, "catalogue.sqlite"));
+      await page
+        .locator("aside")
+        .getByRole("button", { name: "Ninja Builder", exact: true })
+        .click();
+      await page
+        .getByRole("button", { name: "Select Ninja", exact: true })
+        .click();
+      const drawer = page.getByRole("dialog", { name: "Select a Ninja" });
+      const listed = async () =>
+        (
+          await drawer
+            .getByRole("button", { name: /^Select / })
+            .evaluateAll((buttons) =>
+              buttons.map((b) => b.getAttribute("aria-label").slice(7)),
+            )
+        ).sort();
+      await expect(drawer.getByText("4 results")).toBeVisible();
+
+      // The section is collapsed and the simple filters are untouched.
+      await expect(drawer.getByLabel("Role")).toBeVisible();
+      await drawer.getByText("Advanced filters", { exact: true }).click();
+      await drawer.getByRole("button", { name: "Add static effect" }).click();
+
+      // Self | Control Resistance | >= | 50%: Rust answers from the real catalogue.
+      const row = (n) =>
+        drawer.getByRole("group", { name: `Static effect ${n}`, exact: true });
+      await row(1).getByLabel("Target 1").selectOption("SELF");
+      await row(1).getByLabel("Stat 1").selectOption("stat:control_resistance");
+      await row(1).getByLabel("Comparator 1").selectOption("GTE");
+      await row(1).getByLabel("Value 1").fill("50");
+      const apply = drawer.getByRole("button", { name: "Apply filters" });
+      // Apply collapses the editor so the answer is in view; the summary reopens it.
+      const edit = () =>
+        drawer.getByRole("button", { name: "Edit filters" }).click();
+      await apply.click();
+      await expect(apply).toBeHidden();
+      await expect(drawer.getByText("2 results")).toBeVisible();
+      assert.deepEqual(await listed(), ["Otsutsuki Jigen", "Shodai Hokage"]);
+      await expect(
+        drawer.getByRole("button", { name: "Select Otsutsuki Jigen" }),
+      ).toContainText("Self · CC Resistance +55%");
+
+      // The same stat for ALL allies is a different question: only Natsu gives 25% to everyone.
+      await edit();
+      await row(1).getByLabel("Target 1").selectOption("ALLY");
+      await row(1).getByLabel("Value 1").fill("25");
+      await apply.click();
+      await expect(drawer.getByText("1 results")).toBeVisible();
+      assert.deepEqual(await listed(), ["Natsu Dragneel"]);
+
+      // Enemies: debuffs are negative. Every awakening is searched on its own.
+      await edit();
+      await row(1).getByLabel("Target 1").selectOption("ENEMY");
+      await row(1).getByLabel("Stat 1").selectOption("stat:attack");
+      await row(1).getByLabel("Comparator 1").selectOption("LTE");
+      await row(1).getByLabel("Value 1").fill("-30");
+      await apply.click();
+      await expect(drawer.getByText("4 results")).toBeVisible();
+      await expect(
+        drawer.getByRole("button", { name: "Select Natsu Dragneel" }),
+      ).toContainText("Awakening 2: All enemies · Attack -30%");
+      // Natsu only reaches -30% at Awakening 2 (the group is replaced, not added).
+      await edit();
+      await drawer.getByLabel("Awakening", { exact: true }).selectOption("AW1");
+      await apply.click();
+      await expect(drawer.getByText("3 results")).toBeVisible();
+      assert.deepEqual(await listed(), [
+        "Kamado Nezuko",
+        "Otsutsuki Jigen",
+        "Shodai Hokage",
+      ]);
+
+      // Own stats and effects together, then the simple filters on top of the answer.
+      await edit();
+      await drawer.getByRole("button", { name: "Add own stat" }).click();
+      await page.screenshot({ path: join(suite, "M7-selector-editor.png") });
+      const own = drawer.getByRole("group", {
+        name: "Own stat 1",
+        exact: true,
+      });
+      await own.getByLabel("Attribute 1").selectOption("POWER");
+      await own.getByLabel("Measure 1").selectOption("VALUE");
+      await own.getByLabel("Value 1").fill("450000");
+      await apply.click();
+      await expect(drawer.getByText("1 results")).toBeVisible();
+      assert.deepEqual(await listed(), ["Shodai Hokage"]);
+      await edit();
+      await drawer.getByLabel("Match", { exact: true }).selectOption("ANY");
+      await apply.click();
+      await expect(drawer.getByText("3 results")).toBeVisible();
+      await drawer.getByLabel("Role").selectOption("SUPPORT");
+      assert.deepEqual(await listed(), ["Kamado Nezuko"]);
+      await drawer.getByLabel("Role").selectOption("");
+
+      // A chip removes its criterion; the page reflects what is left.
+      const summary = drawer.getByRole("region", {
+        name: "Applied advanced filters",
+      });
+      await expect(summary).toContainText("3 Ninjas match");
+      await page.screenshot({ path: join(suite, "M7-selector-advanced.png") });
+      await summary
+        .getByRole("button", { name: /^Remove filter Power/ })
+        .click();
+      await expect(drawer.getByText("3 results")).toBeVisible();
+
+      // Choosing from the filtered list sets the Ninja of the build as usual.
+      await drawer
+        .getByRole("button", { name: "Select Kamado Nezuko", exact: true })
+        .click();
+      await expect(drawer).toHaveCount(0);
+      await expect(
+        page
+          .getByRole("region", { name: "Selected Ninja", exact: true })
+          .getByRole("heading", { name: "Kamado Nezuko" }),
+      ).toBeVisible();
+
+      // Reopening the selector starts clean, and nothing was written to the catalogue.
+      await page
+        .getByRole("button", { name: "Change Ninja", exact: true })
+        .click();
+      await expect(
+        page
+          .getByRole("dialog", { name: "Select a Ninja" })
+          .getByText("4 results"),
+      ).toBeVisible();
+      await page.keyboard.press("Escape");
+      assert.deepEqual(app.errors, []);
+      await app.close();
+      const catalogueAfter = await readFile(join(data, "catalogue.sqlite"));
+      assert.ok(catalogueBefore.equals(catalogueAfter));
+    } finally {
+      await app.close().catch(() => undefined);
+    }
+  },
+);

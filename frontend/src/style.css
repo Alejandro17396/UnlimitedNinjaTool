@@ -2075,6 +2075,58 @@ button.primary:hover:not(:disabled) {
 .ninja-selector .entity-list button {
   padding: 10px;
 }
+/* Advanced (static) filters of the Ninja selector: a collapsible section above the list. */
+.ninja-advanced {
+  margin: 0.9rem 0;
+  border: 1px solid #303845;
+  border-radius: 10px;
+  background: #1a202a;
+}
+.ninja-advanced > summary {
+  padding: 0.6rem 0.9rem;
+  cursor: pointer;
+  font-size: 13px;
+}
+.ninja-advanced[open] > summary {
+  border-bottom: 1px solid #303845;
+}
+.ninja-advanced > :not(summary) {
+  margin-left: 0.9rem;
+  margin-right: 0.9rem;
+}
+.ninja-advanced-body {
+  padding-bottom: 0.9rem;
+}
+.ninja-advanced .criterion-row > select:first-child {
+  flex: 1 1 100%;
+}
+.ninja-advanced .criterion-row select.criterion-wide {
+  flex: 1 1 8rem;
+}
+.ninja-advanced .criterion-row input {
+  width: 5.5rem;
+}
+.ninja-advanced .criterion-row > button {
+  margin-left: 0;
+}
+.ninja-advanced-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+.ninja-advanced-actions .spacer {
+  flex: 1;
+}
+.ninja-selector .match-reasons {
+  display: block;
+  margin-top: 4px;
+}
+.ninja-selector .match-reasons small {
+  display: block;
+  color: #7fcf98;
+  overflow-wrap: anywhere;
+}
 .overview-section {
   margin: 0 0 1.3rem;
 }

@@ -9,6 +9,7 @@ pub mod desktop;
 pub mod equipment_build;
 pub mod mechanics;
 pub mod ninja_build;
+pub mod ninja_filter;
 pub mod presentation;
 pub mod preview;
 mod saved_accessory;

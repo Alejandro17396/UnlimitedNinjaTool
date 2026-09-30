@@ -100,7 +100,7 @@ impl ContributionKind {
 }
 /// Only additive contributions have a meaningful sum. Multipliers keep their order in the ledger
 /// and unknown stacking is never assumed additive, so neither is queryable.
-fn aggregable(entry: &LedgerEntry) -> bool {
+pub(crate) fn aggregable(entry: &LedgerEntry) -> bool {
     entry.operation != Operation::MultiplyCurrent
         && entry
             .stacking_rule
@@ -230,7 +230,7 @@ fn groups(ledger: &[BuildContribution]) -> Vec<Group> {
     result
 }
 
-type Kinds = BTreeMap<StatId, BTreeSet<ContributionKind>>;
+pub(crate) type Kinds = BTreeMap<StatId, BTreeSet<ContributionKind>>;
 fn collect_kinds(kinds: &mut Kinds, ledger: &[BuildContribution]) {
     for c in ledger {
         kinds
@@ -277,7 +277,7 @@ pub fn accessory_contribution_kinds(definitions: &[&AccessorySetDefinition]) -> 
     Ok(kinds)
 }
 
-fn resolve_kind(
+pub(crate) fn resolve_kind(
     kinds: &Kinds,
     criterion: &Criterion,
     stats: &StatCatalogue,

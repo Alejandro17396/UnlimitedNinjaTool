@@ -455,6 +455,99 @@ export interface SemanticResult {
   matches: SemanticSetMatch[];
 }
 
+/**
+ * Advanced Filters of the Ninja selector (M7). Static information only: registered attributes and
+ * static talent effects with the target they reach. Rust decides every match; these are shapes.
+ */
+export type TargetSide = "SELF" | "ALLY" | "ENEMY";
+export interface NinjaTarget {
+  side: TargetSide;
+  /** Only for "allies of a Nature". */
+  nature: string | null;
+}
+export interface NinjaAttributeCriterion {
+  attribute: string;
+  measure: "VALUE" | "GROWTH";
+  comparator: Comparator;
+  value: number;
+}
+export interface NinjaEffectCriterion {
+  target: NinjaTarget;
+  stat_id: string;
+  kind: string | null;
+  comparator: Comparator;
+  value: number;
+}
+export interface NinjaQuery {
+  /** Exact awakening stage the effects are resolved at; null means every stage. */
+  stage: string | null;
+  match_mode: MatchMode;
+  attributes: NinjaAttributeCriterion[];
+  effects: NinjaEffectCriterion[];
+}
+export interface NinjaFilterTarget {
+  id: string;
+  side: TargetSide;
+  nature: string | null;
+  label: string;
+  /** The stats some Ninja gives this target statically. */
+  stat_ids: string[];
+}
+export interface NinjaFilterOptions {
+  attributes: { code: string; label: string }[];
+  targets: NinjaFilterTarget[];
+  stages: { stage: string; label: string }[];
+  stats: SemanticStat[];
+}
+export interface NinjaAttributeResult {
+  attribute: string;
+  attribute_label: string;
+  measure: "VALUE" | "GROWTH";
+  measure_label: string;
+  comparator: Comparator;
+  comparator_symbol: string;
+  required_text: string;
+  recorded_text: string | null;
+  matched: boolean;
+}
+export interface NinjaEffectResult {
+  target_id: string;
+  target_label: string;
+  stat_id: string;
+  stat_label: string;
+  kind_id: string | null;
+  kind_label: string | null;
+  comparator: Comparator;
+  comparator_symbol: string;
+  required_text: string;
+  calculated_text: string | null;
+  matched: boolean;
+  contributions: { label: string; value: string }[];
+}
+export interface NinjaStageMatch {
+  stage: string;
+  stage_label: string;
+  effects: NinjaEffectResult[];
+  unexpressed_effects: number;
+}
+export interface NinjaMatch {
+  ninja_id: string;
+  ninja_name: string;
+  attributes: NinjaAttributeResult[];
+  /** Only the awakenings that satisfy the whole query; empty without effect criteria. */
+  stages: NinjaStageMatch[];
+}
+export interface NinjaFilterResult {
+  evaluated_ninjas: number;
+  unevaluable_ninjas: number;
+  matches: NinjaMatch[];
+}
+export const ninjaFilterApi = {
+  options: () => invoke<NinjaFilterOptions>("get_ninja_filter_options"),
+  filter: (query: NinjaQuery) =>
+    invoke<NinjaFilterResult>("filter_ninjas", { query }),
+};
+
 /** Which pieces of a matching set the Library shows; it never changes what matches. */
 export type Projection = "MATCHING_PAIR" | "ENTIRE_MATCHING_SET";
 /** One independent search for candidates of one zone of the Accessory loadout. */

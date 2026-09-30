@@ -203,7 +203,7 @@ pub fn ninja_options(
     })
 }
 
-fn ability_label(ability: &NinjaAbility, ninja: &NinjaDefinition) -> String {
+pub(crate) fn ability_label(ability: &NinjaAbility, ninja: &NinjaDefinition) -> String {
     let skill_name = |id: &str| {
         ninja
             .normal_attack

@@ -321,6 +321,27 @@ async fn filter_accessory_sets(
     .await
 }
 
+/// Advanced Filters of the Ninja selector (M7): read-only, static information only.
+#[tauri::command]
+async fn get_ninja_filter_options(
+    state: tauri::State<'_, DesktopState>,
+) -> Result<application::ninja_filter::NinjaFilterOptionsDto, ApiError> {
+    blocking(state.inner().clone(), |r| {
+        application::ninja_filter::ninja_filter_options(r).map_err(ApiError::from_read)
+    })
+    .await
+}
+#[tauri::command]
+async fn filter_ninjas(
+    state: tauri::State<'_, DesktopState>,
+    query: application::ninja_filter::NinjaSemanticQuery,
+) -> Result<application::ninja_filter::NinjaFilterResultDto, ApiError> {
+    blocking(state.inner().clone(), move |r| {
+        application::ninja_filter::query_ninjas(r, &query).map_err(ApiError::from_read)
+    })
+    .await
+}
+
 /// Work that reads the catalogue (to validate references) and reads or writes user data. The lock
 /// order is always catalogue first, user data second; the catalogue is only ever read.
 async fn saved<T: Send + 'static>(
@@ -686,6 +707,8 @@ pub fn run() {
             evaluate_accessory_build,
             filter_equipment_sets,
             filter_accessory_sets,
+            get_ninja_filter_options,
+            filter_ninjas,
             get_ninja_options,
             get_resolved_ninja,
             evaluate_ninja_build,

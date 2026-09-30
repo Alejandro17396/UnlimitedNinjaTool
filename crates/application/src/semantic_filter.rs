@@ -105,13 +105,13 @@ pub struct SemanticResultDto {
     pub matches: Vec<SetMatchDto>,
 }
 
-fn kind_unit(kind: &ContributionKind) -> &'static str {
+pub(crate) fn kind_unit(kind: &ContributionKind) -> &'static str {
     match kind.operation {
         Operation::AddPercentPoints | Operation::ReducePercentPoints => "%",
         Operation::AddFlat | Operation::MultiplyCurrent => "",
     }
 }
-fn kind_label(kind: &ContributionKind) -> String {
+pub(crate) fn kind_label(kind: &ContributionKind) -> String {
     let mut label = match kind.operation {
         Operation::AddFlat => "Flat",
         Operation::AddPercentPoints => "Percentage points",
@@ -130,7 +130,7 @@ fn kind_label(kind: &ContributionKind) -> String {
     label
 }
 /// The same notation the builders' ledger uses; `signed` is for contribution values.
-fn amount(kind: Option<&ContributionKind>, value: f64, signed: bool) -> String {
+pub(crate) fn amount(kind: Option<&ContributionKind>, value: f64, signed: bool) -> String {
     match (kind.map(|k| k.operation), signed) {
         (Some(Operation::AddPercentPoints), true) => format!("{value:+}%"),
         (Some(Operation::AddPercentPoints), false) => format!("{value}%"),
@@ -147,12 +147,11 @@ fn source_label(source: &BuildSource) -> String {
         (None, None) => "bonus".into(),
     }
 }
-fn options_from(
+/// The stats a criterion can name, with their contribution types, sorted by label.
+pub(crate) fn stat_rows(
     kinds: std::collections::BTreeMap<StatId, BTreeSet<ContributionKind>>,
-    stages: BTreeSet<Stage>,
-    scopes: Vec<SemanticScopeDto>,
     stats: &StatCatalogue,
-) -> SemanticOptionsDto {
+) -> Vec<SemanticStatDto> {
     let mut stat_rows: Vec<SemanticStatDto> = kinds
         .into_iter()
         .map(|(stat, kinds)| SemanticStatDto {
@@ -169,6 +168,15 @@ fn options_from(
         })
         .collect();
     stat_rows.sort_by(|a, b| a.label.cmp(&b.label));
+    stat_rows
+}
+fn options_from(
+    kinds: std::collections::BTreeMap<StatId, BTreeSet<ContributionKind>>,
+    stages: BTreeSet<Stage>,
+    scopes: Vec<SemanticScopeDto>,
+    stats: &StatCatalogue,
+) -> SemanticOptionsDto {
+    let stat_rows = stat_rows(kinds, stats);
     // BASE < R1 < R2 ... first; a stage outside that family (UNSPECIFIED) follows, unranked.
     let mut stages: Vec<Stage> = stages.into_iter().collect();
     stages.sort_by_key(|s| (equipment_stage_rank(s).unwrap_or(u32::MAX), s.0.clone()));

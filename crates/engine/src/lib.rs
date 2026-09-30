@@ -2,6 +2,7 @@
 pub mod accessory_build;
 pub mod equipment_build;
 pub mod ninja_build;
+pub mod ninja_filter;
 pub mod semantic_filter;
 use domain::*;
 use serde::Serialize;
@@ -340,6 +341,30 @@ fn record(id: &ContentId, source: &Actor, effect: &Effect, reason: &str) -> Effe
         reason: reason.into(),
     }
 }
+/// Why an effect that fires `ALWAYS` still cannot be counted as a plain static contribution
+/// (unsupported, timed, conditional, chance-based or a random/ranked selection). The one rule
+/// `apply_effect` and the Ninja static filters share; `None` means the effect is static.
+pub(crate) fn static_blocker(effect: &Effect) -> Option<&'static str> {
+    if effect.calculation_support == CalculationSupport::None {
+        Some("CALCULATION_SUPPORT_NONE")
+    } else if !effect.extra.is_empty() || !effect.target.extra.is_empty() {
+        Some("UNSUPPORTED_EXTENSION")
+    } else if effect.resolution_timing != "IMMEDIATE" {
+        Some("RESOLUTION_TIMING")
+    } else if !matches!(effect.lifetime, Lifetime::WhileSourceActive) {
+        Some("SCENARIO_LIFETIME")
+    } else if !effect.conditions.is_empty() {
+        Some("SCENARIO_OR_UNSUPPORTED_CONDITION")
+    } else if effect.chance.is_some_and(|v| v < 100.0) {
+        Some("CHANCE")
+    } else {
+        match effect.target.selection {
+            Selection::Random => Some("RANDOM_SELECTOR"),
+            Selection::Highest | Selection::Lowest => Some("RANKING_SELECTOR"),
+            Selection::All => None,
+        }
+    }
+}
 fn apply_effect(
     id: &ContentId,
     source: &Actor,
@@ -361,26 +386,7 @@ fn apply_effect(
             .push(record(id, source, effect, "SCENARIO_TRIGGER"));
         return;
     }
-    let reason = if effect.calculation_support == CalculationSupport::None {
-        Some("CALCULATION_SUPPORT_NONE")
-    } else if !effect.extra.is_empty() || !effect.target.extra.is_empty() {
-        Some("UNSUPPORTED_EXTENSION")
-    } else if effect.resolution_timing != "IMMEDIATE" {
-        Some("RESOLUTION_TIMING")
-    } else if !matches!(effect.lifetime, Lifetime::WhileSourceActive) {
-        Some("SCENARIO_LIFETIME")
-    } else if !effect.conditions.is_empty() {
-        Some("SCENARIO_OR_UNSUPPORTED_CONDITION")
-    } else if effect.chance.is_some_and(|v| v < 100.0) {
-        Some("CHANCE")
-    } else {
-        match effect.target.selection {
-            Selection::Random => Some("RANDOM_SELECTOR"),
-            Selection::Highest | Selection::Lowest => Some("RANKING_SELECTOR"),
-            Selection::All => None,
-        }
-    };
-    if let Some(reason) = reason {
+    if let Some(reason) = static_blocker(effect) {
         out.unresolved_effects
             .push(record(id, source, effect, reason));
         return;

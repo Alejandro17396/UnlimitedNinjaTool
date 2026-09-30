@@ -31,14 +31,14 @@ import { useEvaluation } from "./useEvaluation";
  */
 
 const NO_OPTIONS: SemanticOptions = { scopes: [], stages: [], stats: [] };
-const SYMBOL: Record<Comparator, string> = {
+export const SYMBOL: Record<Comparator, string> = {
   GTE: ">=",
   LTE: "<=",
   EQ: "=",
   GT: ">",
   LT: "<",
 };
-const COMPARATORS = Object.keys(SYMBOL) as Comparator[];
+export const COMPARATORS = Object.keys(SYMBOL) as Comparator[];
 /** Chips shown before the rest collapse into "+N more". */
 export const MAX_CHIPS = 3;
 
