@@ -1,14 +1,4 @@
-import {
-  useEffect,
-  useId,
-  useMemo,
-  useRef,
-  useState,
-  type FormEvent,
-  type KeyboardEvent,
-  type ReactNode,
-  type RefObject,
-} from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   errorMessage,
@@ -17,6 +7,14 @@ import {
   type SavedSlot,
 } from "./api";
 import { t, tf } from "./i18n";
+import {
+  ConfirmDialog,
+  NameDialog,
+  SavedCardActions,
+  copyName,
+  when,
+  type CardAction,
+} from "./SavedDialogs";
 import { DrawerFrame } from "./SemanticFilters";
 import { useEvaluation } from "./useEvaluation";
 
@@ -35,7 +33,7 @@ type Selections = Record<
 export const occupiedCount = (loadout: Selections) =>
   Object.values(loadout).filter(Boolean).length;
 /** Same selections slot by slot (a replacement would lose nothing). */
-function sameSelections(a: Selections, b: Selections) {
+export function sameSelections(a: Selections, b: Selections) {
   return [...new Set([...Object.keys(a), ...Object.keys(b)])].every((slot) => {
     const x = a[slot] ?? null;
     const y = b[slot] ?? null;
@@ -49,12 +47,6 @@ function sameSelections(a: Selections, b: Selections) {
     );
   });
 }
-const when = (iso: string) => {
-  const date = new Date(iso);
-  return Number.isNaN(date.getTime()) ? iso : date.toLocaleString();
-};
-const copyName = (name: string) => `${name.slice(0, 72).trimEnd()} (copy)`;
-
 type Kind = "equipment" | "accessory";
 type Dialog =
   | { type: "save" }
@@ -403,26 +395,10 @@ function SavedCard({
   busy: boolean;
   canUpdate: boolean;
   onApply: () => void;
-  onAction: (
-    type: "rename" | "update" | "duplicate" | "delete",
-    opener: HTMLElement | null,
-  ) => void;
+  onAction: (type: CardAction, opener: HTMLElement | null) => void;
 }) {
-  const [menu, setMenu] = useState(false);
-  const more = useRef<HTMLButtonElement>(null);
   const nameId = useId();
   const needs = item.status === "NEEDS_ATTENTION";
-  const choose = (type: "rename" | "update" | "duplicate" | "delete") => {
-    setMenu(false);
-    onAction(type, more.current);
-  };
-  function keys(e: KeyboardEvent) {
-    if (menu && e.key === "Escape") {
-      // Closes the menu only, not the drawer around it.
-      e.stopPropagation();
-      setMenu(false);
-    }
-  }
   return (
     <li>
       <article
@@ -474,85 +450,23 @@ function SavedCard({
             ))}
           </ul>
         </details>
-        <div className="saved-actions" onKeyDown={keys}>
-          <button
-            type="button"
-            className="apply"
-            aria-label={tf("svApplyLabel", { name: label })}
-            title={item.can_apply ? undefined : t("svNeedsAttentionNote")}
-            disabled={busy || !item.can_apply}
-            onClick={onApply}
-          >
-            {t("svApply")}
-          </button>
-          <div
-            className="row-menu"
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget)) setMenu(false);
-            }}
-          >
-            <button
-              ref={more}
-              type="button"
-              aria-haspopup="menu"
-              aria-expanded={menu}
-              aria-label={tf("svMoreLabel", { name: label })}
-              onClick={() => setMenu((open) => !open)}
-            >
-              ⋯
-            </button>
-            {menu && (
-              <ul role="menu" aria-label={t("svMore")}>
-                <MenuItem onClick={() => choose("rename")}>
-                  {t("svRename")}
-                </MenuItem>
-                <MenuItem
-                  disabled={!canUpdate}
-                  title={canUpdate ? undefined : t("svUpdateHint")}
-                  onClick={() => choose("update")}
-                >
-                  {t("svUpdate")}
-                </MenuItem>
-                <MenuItem onClick={() => choose("duplicate")}>
-                  {t("svDuplicate")}
-                </MenuItem>
-                <MenuItem onClick={() => choose("delete")}>
-                  {t("svDelete")}
-                </MenuItem>
-              </ul>
-            )}
-          </div>
-        </div>
+        <SavedCardActions
+          label={label}
+          busy={busy}
+          canApply={item.can_apply}
+          canUpdate={canUpdate}
+          applyText={t("svApply")}
+          applyAria={tf("svApplyLabel", { name: label })}
+          blockedTitle={t("svNeedsAttentionNote")}
+          updateHint={t("svUpdateHint")}
+          onApply={onApply}
+          onAction={onAction}
+        />
       </article>
     </li>
   );
 }
-function MenuItem({
-  children,
-  disabled,
-  title,
-  onClick,
-}: {
-  children: ReactNode;
-  disabled?: boolean;
-  title?: string;
-  onClick: () => void;
-}) {
-  return (
-    <li role="none">
-      <button
-        type="button"
-        role="menuitem"
-        disabled={disabled}
-        title={title}
-        onClick={onClick}
-      >
-        {children}
-      </button>
-    </li>
-  );
-}
-function SlotRow({ slot }: { slot: SavedSlot }) {
+export function SlotRow({ slot }: { slot: SavedSlot }) {
   const s = slot.selection;
   return (
     <li className={slot.issue ? "slot-issue" : undefined}>
@@ -569,188 +483,5 @@ function SlotRow({ slot }: { slot: SavedSlot }) {
         <small title={slot.issue.message}>⚠ {t("svUnavailable")}</small>
       )}
     </li>
-  );
-}
-
-/** Shared frame of the small modal dialogs: scrim, Escape, Tab kept inside, focus restored. */
-function Modal({
-  title,
-  role,
-  restore,
-  onCancel,
-  children,
-}: {
-  title: string;
-  role: "dialog" | "alertdialog";
-  /** Where focus goes back if the element that opened the dialog is gone (a closed menu). */
-  restore?: RefObject<HTMLElement | null>;
-  onCancel: () => void;
-  children: ReactNode;
-}) {
-  const panel = useRef<HTMLDivElement>(null);
-  const titleId = useId();
-  useEffect(() => {
-    const opener = document.activeElement as HTMLElement | null;
-    panel.current
-      ?.querySelector<HTMLElement>("input, button:not(:disabled)")
-      ?.focus();
-    return () => {
-      const back = opener?.isConnected ? opener : restore?.current;
-      back?.focus();
-    };
-    // Focus moves once, when the dialog opens.
-  }, []);
-  function keys(e: KeyboardEvent) {
-    if (e.key === "Escape") {
-      e.stopPropagation();
-      onCancel();
-      return;
-    }
-    if (e.key !== "Tab") return;
-    const items = [
-      ...(panel.current?.querySelectorAll<HTMLElement>(
-        "input, button:not(:disabled)",
-      ) ?? []),
-    ];
-    if (!items.length) return;
-    const first = items[0];
-    const last = items[items.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
-  }
-  return createPortal(
-    <>
-      <div className="modal-scrim" onClick={onCancel} aria-hidden="true" />
-      <div
-        ref={panel}
-        className="modal"
-        role={role}
-        aria-modal="true"
-        aria-labelledby={titleId}
-        onKeyDown={keys}
-      >
-        <h2 id={titleId}>{title}</h2>
-        {children}
-      </div>
-    </>,
-    document.body,
-  );
-}
-function NameDialog({
-  title,
-  intro,
-  initial,
-  confirm,
-  busy,
-  error,
-  restore,
-  onCancel,
-  onSubmit,
-}: {
-  title: string;
-  intro?: string;
-  initial: string;
-  confirm: string;
-  busy: boolean;
-  error: string;
-  restore: RefObject<HTMLElement | null>;
-  onCancel: () => void;
-  onSubmit: (name: string) => void;
-}) {
-  const [name, setName] = useState(initial);
-  const [touched, setTouched] = useState(false);
-  const id = useId();
-  const trimmed = name.trim();
-  function submit(e: FormEvent) {
-    e.preventDefault();
-    setTouched(true);
-    if (trimmed) onSubmit(trimmed);
-  }
-  return (
-    <Modal title={title} role="dialog" restore={restore} onCancel={onCancel}>
-      <form onSubmit={submit}>
-        {intro && <p className="muted">{intro}</p>}
-        <label htmlFor={id}>{t("svName")}</label>
-        <input
-          id={id}
-          value={name}
-          maxLength={80}
-          aria-invalid={touched && !trimmed}
-          onChange={(e) => {
-            setName(e.target.value);
-            setTouched(true);
-          }}
-        />
-        {touched && !trimmed && <p role="alert">{t("svNameRequired")}</p>}
-        {error && (
-          <p role="alert" className="error">
-            {error}
-          </p>
-        )}
-        <div className="modal-actions">
-          <button type="button" onClick={onCancel}>
-            {t("svCancel")}
-          </button>
-          <button type="submit" className="primary" disabled={busy || !trimmed}>
-            {confirm}
-          </button>
-        </div>
-      </form>
-    </Modal>
-  );
-}
-function ConfirmDialog({
-  title,
-  body,
-  confirm,
-  danger,
-  busy,
-  error,
-  restore,
-  onCancel,
-  onConfirm,
-}: {
-  title: string;
-  body: string;
-  confirm: string;
-  danger?: boolean;
-  busy: boolean;
-  error: string;
-  restore: RefObject<HTMLElement | null>;
-  onCancel: () => void;
-  onConfirm: () => void;
-}) {
-  return (
-    <Modal
-      title={title}
-      role="alertdialog"
-      restore={restore}
-      onCancel={onCancel}
-    >
-      <p>{body}</p>
-      {error && (
-        <p role="alert" className="error">
-          {error}
-        </p>
-      )}
-      <div className="modal-actions">
-        <button type="button" onClick={onCancel}>
-          {t("svCancel")}
-        </button>
-        <button
-          type="button"
-          className={danger ? "primary danger" : "primary"}
-          disabled={busy}
-          onClick={onConfirm}
-        >
-          {confirm}
-        </button>
-      </div>
-    </Modal>
   );
 }

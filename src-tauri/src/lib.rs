@@ -5,9 +5,10 @@ use application::{
     desktop::*,
     saved_loadouts,
     saved_loadouts::SavedLoadoutDto,
+    saved_ninja_builds::{self, SavedNinjaBuildDto},
     user_data::{UserDataError, now_utc},
 };
-use domain::SavedLoadoutId;
+use domain::{ManualNinjaBuild, SavedLoadoutId, SavedNinjaBuildId};
 use persistence::{SqliteCatalogue, SqliteUserData};
 use serde::Serialize;
 use std::{
@@ -67,6 +68,9 @@ impl ApiError {
             Some(UserDataError::EmptyLoadout) => "EMPTY_LOADOUT",
             Some(UserDataError::InvalidLoadout(_)) => "INVALID_LOADOUT",
             Some(UserDataError::NeedsAttention(_)) => "NEEDS_ATTENTION",
+            Some(UserDataError::BuildNotFound(_)) => "NOT_FOUND",
+            Some(UserDataError::InvalidBuild(_)) => "INVALID_BUILD",
+            Some(UserDataError::BuildNeedsAttention(_)) => "NEEDS_ATTENTION",
             None => return Self::from_read(error),
         };
         Self {
@@ -257,6 +261,45 @@ async fn evaluate_accessory_build(
     })
     .await
 }
+/// Ninja Builder (M6): read-only like the other builder commands. The Ninja Build itself is a
+/// session draft held by the frontend; nothing here persists it.
+#[tauri::command]
+async fn get_ninja_options(
+    state: tauri::State<'_, DesktopState>,
+    character_id: String,
+) -> Result<application::ninja_build::NinjaOptionsDto, ApiError> {
+    blocking(state.inner().clone(), move |r| {
+        application::ninja_build::ninja_options(r, &domain::ContentId(character_id))
+            .map_err(ApiError::from_read)
+    })
+    .await
+}
+#[tauri::command]
+async fn get_resolved_ninja(
+    state: tauri::State<'_, DesktopState>,
+    character_id: String,
+    awakening_stage: String,
+) -> Result<application::ninja_build::ResolvedNinjaDto, ApiError> {
+    blocking(state.inner().clone(), move |r| {
+        application::ninja_build::resolved_ninja(
+            r,
+            &domain::ContentId(character_id),
+            &domain::Stage(awakening_stage),
+        )
+        .map_err(ApiError::from_read)
+    })
+    .await
+}
+#[tauri::command]
+async fn evaluate_ninja_build(
+    state: tauri::State<'_, DesktopState>,
+    build: domain::ManualNinjaBuild,
+) -> Result<application::ninja_build::NinjaBuildDto, ApiError> {
+    blocking(state.inner().clone(), move |r| {
+        application::ninja_build::evaluate_build(r, &build).map_err(ApiError::from_read)
+    })
+    .await
+}
 #[tauri::command]
 async fn filter_equipment_sets(
     state: tauri::State<'_, DesktopState>,
@@ -441,6 +484,118 @@ saved_loadout_commands!(
     apply_saved_accessory_loadout
 );
 
+/// The Saved Ninja Build commands (M6.1): the same eight actions as a Saved Loadout, for the
+/// Ninja Builder's whole draft. Each write is one explicit user action and one transaction;
+/// listing, getting and loading never write, and none of them touches the catalogue.
+#[tauri::command]
+async fn list_saved_ninja_builds(
+    catalogue: tauri::State<'_, DesktopState>,
+    user: tauri::State<'_, UserDataState>,
+    query: Option<String>,
+) -> Result<Vec<SavedNinjaBuildDto>, ApiError> {
+    saved(
+        catalogue.inner().clone(),
+        user.inner().clone(),
+        move |c, u| saved_ninja_builds::list(&*u, c, query.as_deref()),
+    )
+    .await
+}
+#[tauri::command]
+async fn get_saved_ninja_build(
+    catalogue: tauri::State<'_, DesktopState>,
+    user: tauri::State<'_, UserDataState>,
+    id: SavedNinjaBuildId,
+) -> Result<SavedNinjaBuildDto, ApiError> {
+    saved(
+        catalogue.inner().clone(),
+        user.inner().clone(),
+        move |c, u| saved_ninja_builds::get(&*u, c, id),
+    )
+    .await
+}
+/// "Save Ninja": always a new saved build.
+#[tauri::command]
+async fn create_saved_ninja_build(
+    catalogue: tauri::State<'_, DesktopState>,
+    user: tauri::State<'_, UserDataState>,
+    name: String,
+    build: ManualNinjaBuild,
+) -> Result<SavedNinjaBuildDto, ApiError> {
+    saved(
+        catalogue.inner().clone(),
+        user.inner().clone(),
+        move |c, u| saved_ninja_builds::create(u, c, &name, &build, &now_utc()),
+    )
+    .await
+}
+#[tauri::command]
+async fn rename_saved_ninja_build(
+    catalogue: tauri::State<'_, DesktopState>,
+    user: tauri::State<'_, UserDataState>,
+    id: SavedNinjaBuildId,
+    name: String,
+) -> Result<SavedNinjaBuildDto, ApiError> {
+    saved(
+        catalogue.inner().clone(),
+        user.inner().clone(),
+        move |c, u| saved_ninja_builds::rename(u, c, id, &name, &now_utc()),
+    )
+    .await
+}
+/// "Update from current": replaces the stored build with the draft.
+#[tauri::command]
+async fn update_saved_ninja_build(
+    catalogue: tauri::State<'_, DesktopState>,
+    user: tauri::State<'_, UserDataState>,
+    id: SavedNinjaBuildId,
+    build: ManualNinjaBuild,
+) -> Result<SavedNinjaBuildDto, ApiError> {
+    saved(
+        catalogue.inner().clone(),
+        user.inner().clone(),
+        move |c, u| saved_ninja_builds::update_from_current(u, c, id, &build, &now_utc()),
+    )
+    .await
+}
+#[tauri::command]
+async fn duplicate_saved_ninja_build(
+    catalogue: tauri::State<'_, DesktopState>,
+    user: tauri::State<'_, UserDataState>,
+    id: SavedNinjaBuildId,
+    name: Option<String>,
+) -> Result<SavedNinjaBuildDto, ApiError> {
+    saved(
+        catalogue.inner().clone(),
+        user.inner().clone(),
+        move |c, u| saved_ninja_builds::duplicate(u, c, id, name.as_deref(), &now_utc()),
+    )
+    .await
+}
+#[tauri::command]
+async fn delete_saved_ninja_build(
+    user: tauri::State<'_, UserDataState>,
+    id: SavedNinjaBuildId,
+) -> Result<(), ApiError> {
+    saved_only(user.inner().clone(), move |u| {
+        saved_ninja_builds::delete(u, id)
+    })
+    .await
+}
+/// The stored build to copy into the Ninja Builder's draft, or `NEEDS_ATTENTION`. Never writes.
+#[tauri::command]
+async fn load_saved_ninja_build(
+    catalogue: tauri::State<'_, DesktopState>,
+    user: tauri::State<'_, UserDataState>,
+    id: SavedNinjaBuildId,
+) -> Result<ManualNinjaBuild, ApiError> {
+    saved(
+        catalogue.inner().clone(),
+        user.inner().clone(),
+        move |c, u| saved_ninja_builds::load(&*u, c, id),
+    )
+    .await
+}
+
 pub fn run() {
     tauri::Builder::default()
         .register_asynchronous_uri_scheme_protocol("catalogue-asset", |ctx, request, responder| {
@@ -531,6 +686,9 @@ pub fn run() {
             evaluate_accessory_build,
             filter_equipment_sets,
             filter_accessory_sets,
+            get_ninja_options,
+            get_resolved_ninja,
+            evaluate_ninja_build,
             list_saved_equipment_loadouts,
             get_saved_equipment_loadout,
             create_saved_equipment_loadout,
@@ -547,6 +705,14 @@ pub fn run() {
             duplicate_saved_accessory_loadout,
             delete_saved_accessory_loadout,
             apply_saved_accessory_loadout,
+            list_saved_ninja_builds,
+            get_saved_ninja_build,
+            create_saved_ninja_build,
+            rename_saved_ninja_build,
+            update_saved_ninja_build,
+            duplicate_saved_ninja_build,
+            delete_saved_ninja_build,
+            load_saved_ninja_build,
             list_ninjas,
             get_ninja,
             list_equipment_sets,
@@ -682,6 +848,41 @@ mod tests {
             list(&repo, ContentKind::NinjaDefinition).unwrap_err().code,
             "INVALID_DATA"
         );
+        Ok(())
+    }
+    #[test]
+    fn ninja_builder_reads_the_catalogue_and_creates_nothing() -> AppResult<()> {
+        use application::ninja_build::{evaluate_build, ninja_options, resolved_ninja};
+        let dir = tempfile::tempdir()?;
+        let path = dir.path().join("catalogue.sqlite");
+        let repo = open_catalogue(&path).unwrap();
+        let before = std::fs::read(&path)?;
+        let natsu = domain::ContentId("ninja:natsu_dragneel".into());
+        let options = ninja_options(&repo, &natsu)?;
+        assert_eq!(options.role.code, "SUPPORT");
+        assert_eq!(options.awakening_stages.len(), 3);
+        let resolved = resolved_ninja(&repo, &natsu, &domain::Stage("AW2".into()))?;
+        assert_eq!(resolved.stage, "AW2");
+        let build: domain::ManualNinjaBuild = serde_json::from_value(serde_json::json!({
+            "profile": {
+                "character_id": "ninja:natsu_dragneel", "nature": "FIRE", "awakening_stage": "AW2"
+            },
+            "equipment": {"weapon": {
+                "set_id": "equipment_set:izanami",
+                "piece_id": "equipment_piece:izanami_kunai", "stage": "R2"
+            }}
+        }))?;
+        let dto = evaluate_build(&repo, &build)?;
+        // A Kunai for a Genjutsu Ninja is reported through the same boundary, not refused.
+        assert_eq!(dto.status, "NEEDS_ATTENTION");
+        assert_eq!(dto.issues[0].code, "INCOMPATIBLE_WEAPON");
+        // Reading never writes: the catalogue is unchanged and no user data file appears.
+        assert_eq!(std::fs::read(&path)?, before);
+        assert!(!dir.path().join("user-data.sqlite").exists());
+        // An unknown Ninja is a renderable error, not a crash.
+        let missing = domain::ContentId("ninja:missing".into());
+        let error = ninja_options(&repo, &missing).unwrap_err();
+        assert_eq!(ApiError::from_read(error).code, "INVALID_DATA");
         Ok(())
     }
     #[test]

@@ -1,17 +1,16 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import {
   accessoryBuilderApi,
-  errorMessage,
   savedAccessoryApi,
   type AccessoryBuild,
   type AccessoryLoadout,
   type AccessoryOption,
-  type AccessorySelection,
+  type AccessoryOptions,
   type AccessorySlotKey,
   type BonusStatus,
-  type SemanticOptions,
-  type SetPreview,
+  type PiecePreview,
 } from "./api";
+import { BuilderActions } from "./BuilderActions";
 import { BuildResultTabs } from "./BuildResults";
 import { CatalogueLibrary, StagePicker } from "./CatalogueLibrary";
 import { CollapsibleSection } from "./CollapsibleSection";
@@ -21,7 +20,7 @@ import { LoadoutSlotCard } from "./LoadoutSlotCard";
 import { Media } from "./Media";
 import { LibraryPreview, LoadoutPreview, bonusesFor } from "./PiecePreview";
 import { PopoverProvider } from "./PopoverProvider";
-import { SavedLoadoutsControls } from "./SavedLoadouts";
+import { sameSelection, selectionOf } from "./selections";
 import {
   AccessoryFilterSummary,
   AccessoryFiltersDrawer,
@@ -29,6 +28,7 @@ import {
   useAccessoryFilter,
 } from "./AccessoryFilters";
 import { AdvancedFiltersButton } from "./SemanticFilters";
+import { useBuilderOptions } from "./useBuilderOptions";
 import { useEvaluation } from "./useEvaluation";
 
 /** Pieces shown per Accessory Library page (2 columns x 3 rows on desktop). */
@@ -81,16 +81,6 @@ interface PieceEntry {
   variants: AccessoryOption[];
 }
 const slotOf = (o: AccessoryOption) => o.slot.toLowerCase() as AccessorySlotKey;
-const selectionOf = (o: AccessoryOption): AccessorySelection => ({
-  set_id: o.set_id,
-  piece_id: o.piece_id,
-  stage: o.stage,
-});
-const same = (o: AccessoryOption, s: AccessorySelection | null) =>
-  !!s &&
-  o.set_id === s.set_id &&
-  o.piece_id === s.piece_id &&
-  o.stage === s.stage;
 // Rust supplies stages already ordered per piece; grouping preserves that order.
 function groupPieces(options: AccessoryOption[]): PieceEntry[] {
   const entries = new Map<string, PieceEntry>();
@@ -111,54 +101,44 @@ function groupPieces(options: AccessoryOption[]): PieceEntry[] {
   return [...entries.values()];
 }
 
-export function AccessoryBuilder({
+/** What the editor reads from an evaluation: the engine's pair states and contextual previews. */
+export interface AccessoryEditorStatus {
+  pairs: BonusStatus[];
+  full_set: BonusStatus | null;
+  previews: PiecePreview[];
+}
+
+/**
+ * The Accessory editor: Advanced Filters, Library and Current Loadout (four pairs and the
+ * 8-piece state) over a controlled loadout. Both the standalone builder and the Ninja Builder
+ * mount it; it holds only UI state and never evaluates anything itself. `status` is the
+ * engine's answer for the current loadout (pair and full-set states, contextual previews).
+ */
+export function AccessoryEditor({
+  data,
   loadout,
   onChange,
+  status,
+  actions,
 }: {
+  data: AccessoryOptions;
   loadout: AccessoryLoadout;
   onChange: (next: AccessoryLoadout) => void;
+  status?: AccessoryEditorStatus;
+  /** Toolbar shown above the editor (the standalone builder puts these in its header). */
+  actions?: ReactNode;
 }) {
-  const [options, setOptions] = useState<AccessoryOption[]>();
-  const [sets, setSets] = useState<SetPreview[]>([]);
-  const [semanticOptions, setSemanticOptions] = useState<SemanticOptions>();
-  const [optionsError, setOptionsError] = useState("");
-  const [attempt, setAttempt] = useState(0);
+  const options = data.pieces;
+  const sets = data.sets ?? [];
   const [choosing, setChoosing] = useState<string>();
-  useEffect(() => {
-    let current = true;
-    setOptionsError("");
-    setOptions(undefined);
-    accessoryBuilderApi
-      .options()
-      .then((r) => {
-        if (current) {
-          setOptions(r.pieces);
-          setSets(r.sets ?? []);
-          setSemanticOptions(r.semantic);
-        }
-      })
-      .catch((e) => {
-        if (current) setOptionsError(errorMessage(e));
-      });
-    return () => {
-      current = false;
-    };
-  }, [attempt]);
-  const evaluation = useEvaluation(
-    options ? loadout : undefined,
-    accessoryBuilderApi.evaluate,
-  );
   const semantic = useAccessoryFilter(
-    semanticOptions,
+    data.semantic,
     accessoryBuilderApi.filter,
   );
-  const pieces = useMemo(
-    () => (options ? groupPieces(options) : []),
-    [options],
-  );
+  const pieces = useMemo(() => groupPieces(options), [options]);
   // Stage texts come from Rust (an unrecorded stage is never shown as BASE).
   const stageText = useMemo(() => {
-    const labels = new Map(options?.map((o) => [o.stage, o.stage_label]));
+    const labels = new Map(options.map((o) => [o.stage, o.stage_label]));
     return (stage: string) => labels.get(stage) ?? stage;
   }, [options]);
   const filters = useMemo(
@@ -182,9 +162,263 @@ export function AccessoryBuilder({
   const place = (slot: AccessorySlotKey, option: AccessoryOption | null) =>
     onChange({ ...loadout, [slot]: option ? selectionOf(option) : null });
   const equippedOption = (slot: AccessorySlotKey) =>
-    options?.find((o) => same(o, loadout[slot]));
+    options.find((o) => sameSelection(o, loadout[slot]));
   const equippedCount = Object.values(loadout).filter(Boolean).length;
-  const error = optionsError || evaluation.error;
+  return (
+    <>
+      {actions && <div className="editor-toolbar">{actions}</div>}
+      <AccessoryFiltersDrawer filter={semantic} />
+      <CatalogueLibrary
+        label={t("abLibrary")}
+        items={pieces}
+        itemKey={(p) => p.key}
+        searchText={(p) =>
+          `${p.title} ${slotLabel(p.slot)} ${familyLabel(
+            families.find((f) => f.slots.includes(p.slot))?.code ?? null,
+          )}`
+        }
+        searchPlaceholder={t("abSearchPlaceholder")}
+        filters={filters}
+        pageSize={ACCESSORY_PAGE_SIZE}
+        toolbarExtra={
+          <AdvancedFiltersButton
+            filter={semantic}
+            count={semantic.applied?.groups.length ?? 0}
+          />
+        }
+        prefilter={(p) =>
+          semantic.allows(p.variants[0].set_id, p.variants[0].piece_id)
+        }
+        belowControls={(visible) => (
+          <AccessoryFilterSummary filter={semantic} visible={visible} />
+        )}
+        renderItem={(p) => {
+          const occupied = loadout[p.slot];
+          const equipped = p.variants.find((o) => sameSelection(o, occupied));
+          const stages = p.variants.map((o) => o.stage);
+          const action = t(occupied ? "libReplace" : "libAdd");
+          return (
+            <article className="library-card">
+              <DetailsPopover
+                label={tf("pvLibraryLabel", { title: p.title })}
+                className="preview-trigger"
+                panelClassName="builder-preview"
+                panelSize={{ width: 440, height: 480 }}
+                content={
+                  <LibraryPreview
+                    title={p.title}
+                    setName={p.set_name}
+                    kindLabel={t("pvSlot")}
+                    kind={`${slotLabel(p.slot)} (${familyLabel(p.variants[0].pair_family)})`}
+                    variants={p.variants.map((o) => ({
+                      stage: o.stage,
+                      stageLabel: o.stage_label,
+                      stats: o.stats,
+                    }))}
+                    bonusesAt={(stage) =>
+                      bonusesFor(sets, p.variants[0].set_id, stage).filter(
+                        (b) =>
+                          b.family === null ||
+                          b.family === p.variants[0].pair_family,
+                      )
+                    }
+                  />
+                }
+              >
+                <Media id={p.asset_id} name={p.title} className="piece-image" />
+              </DetailsPopover>
+              <div className="library-card-body">
+                <strong>{p.title}</strong>
+                <span className="muted">
+                  {slotLabel(p.slot)} · {stages.map(stageText).join(" / ")}
+                </span>
+                {equipped && (
+                  <span className="tag">
+                    {tf("libEquipped", {
+                      stage: stageText(equipped.stage),
+                    })}
+                  </span>
+                )}
+                <PieceMatchBadges
+                  filter={semantic}
+                  setId={p.variants[0].set_id}
+                  pieceId={p.variants[0].piece_id}
+                  title={p.title}
+                />
+              </div>
+              <button
+                aria-label={tf("libAction", { action, title: p.title })}
+                aria-expanded={
+                  stages.length > 1 ? choosing === p.key : undefined
+                }
+                onClick={() => {
+                  if (stages.length === 1) {
+                    place(p.slot, p.variants[0]);
+                    setChoosing(undefined);
+                  } else setChoosing(p.key);
+                }}
+              >
+                {action}
+              </button>
+              {choosing === p.key && (
+                <StagePicker
+                  title={p.title}
+                  stages={stages}
+                  formatStage={stageText}
+                  onCancel={() => setChoosing(undefined)}
+                  onPick={(stage) => {
+                    place(
+                      p.slot,
+                      p.variants.find((o) => o.stage === stage) ?? null,
+                    );
+                    setChoosing(undefined);
+                  }}
+                />
+              )}
+            </article>
+          );
+        }}
+      />
+      <CollapsibleSection
+        className="current-loadout"
+        label={t("ebLoadout")}
+        summary={tf("abEquippedCount", { count: equippedCount })}
+      >
+        <div className="loadout-pairs">
+          {families.map((family) => {
+            const pair = status?.pairs.find((p) => p.family === family.code);
+            return (
+              <div
+                key={family.code}
+                role="group"
+                aria-label={tf("abPairGroup", {
+                  family: t(family.label),
+                })}
+                className={pair?.active ? "pair-block active" : "pair-block"}
+              >
+                <header className="pair-heading">
+                  <h3>{t(family.label)}</h3>
+                  {pair && (
+                    <span className="pair-status">
+                      {pair.active
+                        ? tf("abPairActive", {
+                            set: pair.set_name ?? "",
+                            stage: pair.stage_label ?? "",
+                          })
+                        : tf("abPairInactive", {
+                            reason: pair.reason ?? "",
+                          })}
+                    </span>
+                  )}
+                </header>
+                <div className="pair-slots">
+                  {family.slots.map((key) => {
+                    const option = equippedOption(key);
+                    const variants = option
+                      ? options.filter(
+                          (o) =>
+                            o.set_id === option.set_id &&
+                            o.piece_id === option.piece_id,
+                        )
+                      : [];
+                    return (
+                      <LoadoutSlotCard
+                        key={key}
+                        label={slotLabel(key)}
+                        piece={
+                          option && {
+                            title: option.name,
+                            imageId: option.asset_id,
+                            stage: option.stage,
+                            stages: variants.map((o) => o.stage),
+                            stats: option.stats,
+                          }
+                        }
+                        formatStage={stageText}
+                        onStage={(stage) =>
+                          place(
+                            key,
+                            variants.find((o) => o.stage === stage) ?? null,
+                          )
+                        }
+                        onRemove={() => place(key, null)}
+                        preview={
+                          option && (
+                            <LoadoutPreview
+                              preview={status?.previews?.find(
+                                (pv) => pv.slot === key.toUpperCase(),
+                              )}
+                              current={{
+                                piece_id: option.piece_id,
+                                stage: option.stage,
+                                title: option.name,
+                              }}
+                            />
+                          )
+                        }
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        {status?.full_set && (
+          <p
+            className={
+              status.full_set.active
+                ? "full-set-status active"
+                : "full-set-status"
+            }
+          >
+            <strong>{t("abFullSetTitle")}</strong>
+            {status.full_set.active
+              ? tf("abPairActive", {
+                  set: status.full_set.set_name ?? "",
+                  stage: status.full_set.stage_label ?? "",
+                })
+              : tf("abPairInactive", {
+                  reason: status.full_set.reason ?? "",
+                })}
+          </p>
+        )}
+      </CollapsibleSection>
+    </>
+  );
+}
+
+/** The editor with its own Library data, for hosts that have no other use for the options. */
+export function AccessoryPane(props: {
+  loadout: AccessoryLoadout;
+  onChange: (next: AccessoryLoadout) => void;
+  status?: AccessoryEditorStatus;
+  actions?: ReactNode;
+}) {
+  const options = useBuilderOptions(accessoryBuilderApi.options);
+  if (options.error)
+    return (
+      <div role="alert" className="error">
+        {options.error} <button onClick={options.retry}>{t("retry")}</button>
+      </div>
+    );
+  if (!options.data) return <p role="status">{t("abLoading")}</p>;
+  return <AccessoryEditor data={options.data} {...props} />;
+}
+
+export function AccessoryBuilder({
+  loadout,
+  onChange,
+}: {
+  loadout: AccessoryLoadout;
+  onChange: (next: AccessoryLoadout) => void;
+}) {
+  const options = useBuilderOptions(accessoryBuilderApi.options);
+  const evaluation = useEvaluation(
+    options.data ? loadout : undefined,
+    accessoryBuilderApi.evaluate,
+  );
+  const error = options.error || evaluation.error;
   const result = evaluation.result;
   return (
     <PopoverProvider scope="accessory-builder">
@@ -195,26 +429,21 @@ export function AccessoryBuilder({
             <h1>{t("AccessoryBuilder")}</h1>
             <p className="muted">{t("abIntro")}</p>
           </div>
-          <div className="builder-actions">
-            <SavedLoadoutsControls
-              kind="accessory"
-              api={savedAccessoryApi}
-              loadout={loadout}
-              onApply={onChange}
-            />
-            <button onClick={() => onChange(emptyAccessoryLoadout())}>
-              {t("ebClearAll")}
-            </button>
-          </div>
+          <BuilderActions
+            kind="accessory"
+            api={savedAccessoryApi}
+            loadout={loadout}
+            onChange={onChange}
+            empty={emptyAccessoryLoadout}
+          />
         </header>
         <p className="notice">{t("abNotice")}</p>
-        <AccessoryFiltersDrawer filter={semantic} />
         {error && (
           <div role="alert" className="error">
             {error}{" "}
             <button
               onClick={() => {
-                if (optionsError) setAttempt((a) => a + 1);
+                if (options.error) options.retry();
                 else evaluation.retry();
               }}
             >
@@ -222,239 +451,15 @@ export function AccessoryBuilder({
             </button>
           </div>
         )}
-        {!options && !error && <p role="status">{t("abLoading")}</p>}
-        {options && (
+        {!options.data && !error && <p role="status">{t("abLoading")}</p>}
+        {options.data && (
           <>
-            <CatalogueLibrary
-              label={t("abLibrary")}
-              items={pieces}
-              itemKey={(p) => p.key}
-              searchText={(p) =>
-                `${p.title} ${slotLabel(p.slot)} ${familyLabel(
-                  families.find((f) => f.slots.includes(p.slot))?.code ?? null,
-                )}`
-              }
-              searchPlaceholder={t("abSearchPlaceholder")}
-              filters={filters}
-              pageSize={ACCESSORY_PAGE_SIZE}
-              toolbarExtra={
-                <AdvancedFiltersButton
-                  filter={semantic}
-                  count={semantic.applied?.groups.length ?? 0}
-                />
-              }
-              prefilter={(p) =>
-                semantic.allows(p.variants[0].set_id, p.variants[0].piece_id)
-              }
-              belowControls={(visible) => (
-                <AccessoryFilterSummary filter={semantic} visible={visible} />
-              )}
-              renderItem={(p) => {
-                const occupied = loadout[p.slot];
-                const equipped = p.variants.find((o) => same(o, occupied));
-                const stages = p.variants.map((o) => o.stage);
-                const action = t(occupied ? "libReplace" : "libAdd");
-                return (
-                  <article className="library-card">
-                    <DetailsPopover
-                      label={tf("pvLibraryLabel", { title: p.title })}
-                      className="preview-trigger"
-                      panelClassName="builder-preview"
-                      panelSize={{ width: 440, height: 480 }}
-                      content={
-                        <LibraryPreview
-                          title={p.title}
-                          setName={p.set_name}
-                          kindLabel={t("pvSlot")}
-                          kind={`${slotLabel(p.slot)} (${familyLabel(p.variants[0].pair_family)})`}
-                          variants={p.variants.map((o) => ({
-                            stage: o.stage,
-                            stageLabel: o.stage_label,
-                            stats: o.stats,
-                          }))}
-                          bonusesAt={(stage) =>
-                            bonusesFor(
-                              sets,
-                              p.variants[0].set_id,
-                              stage,
-                            ).filter(
-                              (b) =>
-                                b.family === null ||
-                                b.family === p.variants[0].pair_family,
-                            )
-                          }
-                        />
-                      }
-                    >
-                      <Media
-                        id={p.asset_id}
-                        name={p.title}
-                        className="piece-image"
-                      />
-                    </DetailsPopover>
-                    <div className="library-card-body">
-                      <strong>{p.title}</strong>
-                      <span className="muted">
-                        {slotLabel(p.slot)} ·{" "}
-                        {stages.map(stageText).join(" / ")}
-                      </span>
-                      {equipped && (
-                        <span className="tag">
-                          {tf("libEquipped", {
-                            stage: stageText(equipped.stage),
-                          })}
-                        </span>
-                      )}
-                      <PieceMatchBadges
-                        filter={semantic}
-                        setId={p.variants[0].set_id}
-                        pieceId={p.variants[0].piece_id}
-                        title={p.title}
-                      />
-                    </div>
-                    <button
-                      aria-label={tf("libAction", { action, title: p.title })}
-                      aria-expanded={
-                        stages.length > 1 ? choosing === p.key : undefined
-                      }
-                      onClick={() => {
-                        if (stages.length === 1) {
-                          place(p.slot, p.variants[0]);
-                          setChoosing(undefined);
-                        } else setChoosing(p.key);
-                      }}
-                    >
-                      {action}
-                    </button>
-                    {choosing === p.key && (
-                      <StagePicker
-                        title={p.title}
-                        stages={stages}
-                        formatStage={stageText}
-                        onCancel={() => setChoosing(undefined)}
-                        onPick={(stage) => {
-                          place(
-                            p.slot,
-                            p.variants.find((o) => o.stage === stage) ?? null,
-                          );
-                          setChoosing(undefined);
-                        }}
-                      />
-                    )}
-                  </article>
-                );
-              }}
+            <AccessoryEditor
+              data={options.data}
+              loadout={loadout}
+              onChange={onChange}
+              status={result}
             />
-            <CollapsibleSection
-              className="current-loadout"
-              label={t("ebLoadout")}
-              summary={tf("abEquippedCount", { count: equippedCount })}
-            >
-              <div className="loadout-pairs">
-                {families.map((family) => {
-                  const status = result?.pairs.find(
-                    (p) => p.family === family.code,
-                  );
-                  return (
-                    <div
-                      key={family.code}
-                      role="group"
-                      aria-label={tf("abPairGroup", {
-                        family: t(family.label),
-                      })}
-                      className={
-                        status?.active ? "pair-block active" : "pair-block"
-                      }
-                    >
-                      <header className="pair-heading">
-                        <h3>{t(family.label)}</h3>
-                        {status && (
-                          <span className="pair-status">
-                            {status.active
-                              ? tf("abPairActive", {
-                                  set: status.set_name ?? "",
-                                  stage: status.stage_label ?? "",
-                                })
-                              : tf("abPairInactive", {
-                                  reason: status.reason ?? "",
-                                })}
-                          </span>
-                        )}
-                      </header>
-                      <div className="pair-slots">
-                        {family.slots.map((key) => {
-                          const option = equippedOption(key);
-                          const variants = option
-                            ? options.filter(
-                                (o) =>
-                                  o.set_id === option.set_id &&
-                                  o.piece_id === option.piece_id,
-                              )
-                            : [];
-                          return (
-                            <LoadoutSlotCard
-                              key={key}
-                              label={slotLabel(key)}
-                              piece={
-                                option && {
-                                  title: option.name,
-                                  imageId: option.asset_id,
-                                  stage: option.stage,
-                                  stages: variants.map((o) => o.stage),
-                                  stats: option.stats,
-                                }
-                              }
-                              formatStage={stageText}
-                              onStage={(stage) =>
-                                place(
-                                  key,
-                                  variants.find((o) => o.stage === stage) ??
-                                    null,
-                                )
-                              }
-                              onRemove={() => place(key, null)}
-                              preview={
-                                option && (
-                                  <LoadoutPreview
-                                    preview={result?.previews?.find(
-                                      (pv) => pv.slot === key.toUpperCase(),
-                                    )}
-                                    current={{
-                                      piece_id: option.piece_id,
-                                      stage: option.stage,
-                                      title: option.name,
-                                    }}
-                                  />
-                                )
-                              }
-                            />
-                          );
-                        })}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-              {result && (
-                <p
-                  className={
-                    result.full_set.active
-                      ? "full-set-status active"
-                      : "full-set-status"
-                  }
-                >
-                  <strong>{t("abFullSetTitle")}</strong>
-                  {result.full_set.active
-                    ? tf("abPairActive", {
-                        set: result.full_set.set_name ?? "",
-                        stage: result.full_set.stage_label ?? "",
-                      })
-                    : tf("abPairInactive", {
-                        reason: result.full_set.reason ?? "",
-                      })}
-                </p>
-              )}
-            </CollapsibleSection>
             <section
               className="builder-results"
               aria-label={t("ebResults")}

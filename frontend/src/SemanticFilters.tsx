@@ -226,6 +226,7 @@ export function DrawerFrame({
   title = t("sfDrawerTitle"),
   closeLabel = t("sfCloseDrawer"),
   initialFocus = "select",
+  className,
 }: {
   onClose: () => void;
   trigger: RefObject<HTMLButtonElement | null>;
@@ -236,6 +237,8 @@ export function DrawerFrame({
   closeLabel?: string;
   /** Selector of the control that receives focus when the drawer opens. */
   initialFocus?: string;
+  /** Extra class of the panel (a wider drawer, for example). */
+  className?: string;
 }) {
   const panel = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -272,7 +275,9 @@ export function DrawerFrame({
       <div className="drawer-scrim" onClick={onClose} aria-hidden="true" />
       <aside
         ref={panel}
-        className="advanced-drawer"
+        className={
+          className ? `advanced-drawer ${className}` : "advanced-drawer"
+        }
         role="dialog"
         aria-modal="true"
         aria-label={title}

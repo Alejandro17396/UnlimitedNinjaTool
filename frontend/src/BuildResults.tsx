@@ -5,7 +5,7 @@ import { t, tf } from "./i18n";
 import { effectColumns } from "./PlayerDetail";
 import { Tabs } from "./Tabs";
 
-const columns: Column<BuildContribution>[] = [
+export const contributionColumns: Column<BuildContribution>[] = [
   { id: "stat", label: t("ebColStat"), value: (r) => r.stat, visible: true },
   {
     id: "value",
@@ -30,12 +30,12 @@ const columns: Column<BuildContribution>[] = [
 ];
 
 /** The contributions Rust aggregated into one summary row, taken from the existing ledger. */
-function Breakdown({
+export function Breakdown({
   row,
   result,
 }: {
   row: BuildContribution;
-  result: BuildCommon;
+  result: Pick<BuildCommon, "raw" | "ledger">;
 }) {
   const indices = result.raw.summary?.[Number(row.id)]?.ledger_indices;
   const parts = (indices ?? []).flatMap((i) => result.ledger[i] ?? []);
@@ -89,7 +89,7 @@ export function BuildResultTabs({
               <p className="muted">{t("ebSummaryHint")}</p>
               <DataTable
                 rows={result.summary}
-                columns={columns}
+                columns={contributionColumns}
                 rowId={(r) => r.id}
                 expand={(row) => <Breakdown row={row} result={result} />}
               />
@@ -140,7 +140,7 @@ export function BuildResultTabs({
           content: (
             <DataTable
               rows={result.ledger}
-              columns={columns}
+              columns={contributionColumns}
               rowId={(r) => r.id}
             />
           ),

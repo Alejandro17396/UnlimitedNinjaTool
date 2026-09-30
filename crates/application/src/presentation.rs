@@ -95,7 +95,7 @@ fn enum_label(v: &impl Serialize) -> String {
             .unwrap_or("Unknown"),
     )
 }
-fn stat_label(id: &StatId, stats: &StatCatalogue) -> String {
+pub(crate) fn stat_label(id: &StatId, stats: &StatCatalogue) -> String {
     stats
         .stats
         .iter()
@@ -110,7 +110,7 @@ fn fact(label: impl Into<String>, value: impl ToString) -> FactDto {
         growth: None,
     }
 }
-fn target(t: &TargetSelector) -> String {
+pub(crate) fn target(t: &TargetSelector) -> String {
     let noun = match t.side {
         Side::Self_ => "self",
         Side::Ally => "allies",

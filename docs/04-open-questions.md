@@ -60,6 +60,10 @@ Confirmed catalogue registry semantics supersede the older broad status question
 
 Still open: equal-value ranking ties, other unconfirmed timing and chance semantics of future content. None block catalogue storage. Forbid Fury has no supplied full profile. Upwind ALL ENEMIES is accepted from wording without independent empirical verification. Senju stage, Yin-Yang R1 and Iron Will R1 remain unrecorded.
 
+## M6 Ninja Builder (2026-09-30)
+
+Resolved by M6 (ADR-028): a real `Actor` with Nature, role and combat type now exists for a single Ninja, so weapon compatibility is applied in the Ninja Builder and Nature-selecting effects are evaluated for that Ninja. Not resolved and deliberately not invented: the attribute-to-combat-stat formulas (questions 1-4, 29), Growth (5), flat/percentage order (6, 30), cross-source cap and stacking rules (8, 32) and final HUD values, so the Ninja Builder reports contributions and never final stats. Newly visible: whether skill awakenings should add selectable stages (today only talent awakenings do, and skill awakenings are not applied); whether an effect that aims at allies including the Ninja should contribute to it when no formation exists (today it does and is marked `shared_scope`); and the group membership of the Ninja (the catalogue records none). Formation context (allies, enemies, positions, the Main Character) stays out of scope.
+
 ## Before Ninja Builder (M5B follow-up)
 
 Supply real Ninja/formation context before resolving nature/role/character-dependent Equipment effects or weapon compatibility. Define final-stat formulas and cross-source cap/stacking resolution before converting contributions into HUD values. Future progression labels outside BASE/Rn require an explicit ordering policy. Scenario ranking ties, timing and future chance wording remain open; none blocks temporary Equipment contribution evaluation. No saved-build contract is introduced by M5B.

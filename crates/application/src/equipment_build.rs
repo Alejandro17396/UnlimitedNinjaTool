@@ -37,7 +37,7 @@ pub struct ActiveBonusDto {
     pub support: CalculationSupport,
     pub text: BonusDto,
 }
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Serialize)]
 pub struct ContributionDto {
     pub id: String,
     pub stat: String,
@@ -286,7 +286,7 @@ pub fn equipment_options(repository: &impl CatalogueRepository) -> AppResult<Equ
         semantic: crate::semantic_filter::equipment_semantic_options(&snapshot)?,
     })
 }
-fn contribution(
+pub(crate) fn contribution(
     id: String,
     stat: &StatId,
     operation: Operation,
@@ -394,14 +394,8 @@ pub(crate) fn map_build(
         .collect::<AppResult<Vec<_>>>()?;
     Ok((ledger_rows, summary_rows, conditional_rows))
 }
-pub fn evaluate_build(
-    repository: &impl CatalogueRepository,
-    loadout: &ManualEquipmentLoadout,
-) -> AppResult<EquipmentBuildDto> {
-    let snapshot = repository
-        .snapshot()?
-        .ok_or("Catalogue has not been imported")?;
-    let definitions: Vec<_> = snapshot
+pub(crate) fn equipment_sets(snapshot: &CatalogueSnapshot) -> Vec<&EquipmentSetDefinition> {
+    snapshot
         .contents
         .iter()
         .filter_map(|c| {
@@ -411,9 +405,28 @@ pub fn evaluate_build(
                 None
             }
         })
-        .collect();
+        .collect()
+}
+pub fn evaluate_build(
+    repository: &impl CatalogueRepository,
+    loadout: &ManualEquipmentLoadout,
+) -> AppResult<EquipmentBuildDto> {
+    let snapshot = repository
+        .snapshot()?
+        .ok_or("Catalogue has not been imported")?;
+    let definitions = equipment_sets(&snapshot);
     let raw = evaluate_equipment_build(loadout, &definitions, &snapshot.stats)?;
-    let available = options(&snapshot)?;
+    build_dto(&snapshot, loadout, raw)
+}
+/// Presents an already evaluated loadout. The Ninja Build reuses it for the Equipment part, so
+/// both builders read the same engine result the same way.
+pub(crate) fn build_dto(
+    snapshot: &CatalogueSnapshot,
+    loadout: &ManualEquipmentLoadout,
+    raw: EquipmentBuildResult,
+) -> AppResult<EquipmentBuildDto> {
+    let definitions = equipment_sets(snapshot);
+    let available = options(snapshot)?;
     let mut equipped = vec![];
     for (_, s) in loadout.slots() {
         if let Some(s) = s {

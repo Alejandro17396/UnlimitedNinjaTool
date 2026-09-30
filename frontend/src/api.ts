@@ -6,8 +6,16 @@ export interface Summary {
   id: string;
   name: string;
   portrait_id?: string | null;
+  /** Display label; mechanics use `role_code`. */
   role?: string | null;
+  /** Display label; mechanics use `combat_type_code`. */
   combat_type?: string | null;
+  /** Typed values of a Ninja (`SUPPORT`, `GENJUTSU`...); absent for sets. */
+  role_code?: string | null;
+  combat_type_code?: string | null;
+  rating?: string | null;
+  /** Awakening stages the Ninja can be resolved at, `BASE` first. */
+  awakening_stages?: string[];
 }
 export interface Field {
   label: string;
@@ -137,6 +145,7 @@ export function errorMessage(error: unknown): string {
       INVALID_NAME: t("savedInvalidName"),
       EMPTY_LOADOUT: t("savedEmptyLoadout"),
       INVALID_LOADOUT: t("savedInvalidLoadout"),
+      INVALID_BUILD: t("savedInvalidBuild"),
       NEEDS_ATTENTION: t("savedNeedsAttentionError"),
     };
     return `${labels[String(error.code)] ?? t("error")}: ${String(error.message)}`;
@@ -568,3 +577,241 @@ const savedApi = <L>(kind: "equipment" | "accessory"): SavedLoadoutApi<L> => ({
 });
 export const savedEquipmentApi = savedApi<EquipmentLoadout>("equipment");
 export const savedAccessoryApi = savedApi<AccessoryLoadout>("accessory");
+
+/**
+ * Ninja Builder (M6). The draft is a session object held by the app (`ManualNinjaBuild` on the
+ * wire); Rust builds the Actor, resolves the awakening, checks weapons and evaluates. These are
+ * only shapes: nothing here is a final stat and React derives no mechanic from a label.
+ */
+export type NatureCode =
+  "NONE" | "FIRE" | "WATER" | "EARTH" | "WIND" | "THUNDER";
+export interface NinjaProfile {
+  character_id: string;
+  nature: NatureCode;
+  /** `BASE` is the Ninja without any awakening. */
+  awakening_stage: string;
+}
+export interface NinjaBuildDraft {
+  profile: NinjaProfile;
+  equipment: EquipmentLoadout;
+  accessories: AccessoryLoadout;
+}
+export interface CodeLabel {
+  code: string;
+  label: string;
+}
+export interface NinjaAttribute {
+  code: "FORCE" | "CHAKRA" | "AGILITY" | "POWER";
+  label: string;
+  stat_id: string;
+  /** The recorded value; null when the catalogue has none. */
+  value: number | null;
+  growth: number | null;
+  /** Static contributions to this same stat, kept apart from `value` (evaluation only). */
+  contributions?: BuildContribution[];
+}
+export interface WeaponRule {
+  kind: string;
+  label: string;
+  compatibility: "COMPATIBLE" | "INCOMPATIBLE" | "UNKNOWN";
+  reason: string | null;
+}
+export interface NinjaOptions {
+  character_id: string;
+  name: string;
+  portrait_id: string | null;
+  role: CodeLabel;
+  combat_type: CodeLabel | null;
+  rating: string | null;
+  attributes: NinjaAttribute[];
+  awakening_stages: { stage: string; label: string }[];
+  natures: CodeLabel[];
+  weapon_rules: WeaponRule[];
+}
+export interface ResolvedGroup {
+  ability: { kind: string; stage?: string; group_id?: string };
+  label: string;
+  rows: EffectRow[];
+}
+export interface AbilityEffects {
+  skill_id: string;
+  name: string;
+  label: string;
+  rows: EffectRow[];
+}
+export interface ResolvedNinja {
+  character_id: string;
+  name: string;
+  stage: string;
+  stage_label: string;
+  talent: ResolvedGroup[];
+  normal_attack: AbilityEffects | null;
+  skills: AbilityEffects[];
+  removed_groups: { group_id: string; stage: string; label: string }[];
+  pending_patches: number;
+}
+export interface NinjaBuildIssue {
+  scope: "NINJA" | "EQUIPMENT" | "ACCESSORY";
+  /** Slot code (`WEAPON`...) when the issue belongs to one slot. */
+  slot: string | null;
+  code: string;
+  message: string;
+}
+export type ContributionOrigin = "NINJA" | "EQUIPMENT" | "ACCESSORY";
+/** The engine's provenance, unchanged; React shows it and never rebuilds it. */
+export type Provenance = { origin: ContributionOrigin } & Record<
+  string,
+  unknown
+>;
+export interface ComposedContribution extends BuildContribution {
+  origin: ContributionOrigin;
+  provenance: Provenance;
+  /** The effect also aims at other recipients; only this Ninja's part is counted. */
+  shared_scope?: boolean;
+  /** The piece behind this row has an issue (for example an incompatible weapon). */
+  flagged: boolean;
+}
+export interface ContextReason {
+  code: string;
+  category: string;
+  explanation: string;
+}
+export interface ComposedConditional {
+  id: string;
+  origin: ContributionOrigin;
+  provenance: Provenance;
+  source: string;
+  support: string;
+  timing: string;
+  reasons: ContextReason[];
+  rows: EffectRow[];
+}
+export interface NinjaSection {
+  character_id: string;
+  name: string;
+  portrait_id: string | null;
+  role: CodeLabel;
+  combat_type: CodeLabel | null;
+  rating: string | null;
+  nature: CodeLabel;
+  awakening: { stage: string; label: string };
+  awakening_available: boolean;
+  attributes: NinjaAttribute[];
+  evaluated: boolean;
+  /** Resolved effects selecting targets by Nature; zero means Nature changes nothing here. */
+  nature_selector_effects: number;
+  static_contributions: number;
+}
+interface BuildPart {
+  equipped: number;
+  total: number;
+  complete: boolean;
+  /** False when the loadout could not be reproduced against the catalogue. */
+  evaluated: boolean;
+  slots: SavedSlot[];
+  summary: SavedSummaryLine[];
+  previews: PiecePreview[];
+}
+export interface EquipmentPart extends BuildPart {
+  active_bonuses: EquipmentBuild["active_bonuses"];
+}
+export interface AccessoryPart extends BuildPart {
+  pairs: BonusStatus[];
+  full_set: BonusStatus | null;
+  active_bonuses: AccessoryBuild["active_bonuses"];
+}
+export interface NinjaBuild {
+  /** `NEEDS_ATTENTION` is about an issue; a partial loadout is still `VALID`. */
+  status: "VALID" | "NEEDS_ATTENTION";
+  issues: NinjaBuildIssue[];
+  ninja: NinjaSection;
+  equipment: EquipmentPart;
+  accessories: AccessoryPart;
+  summary: BuildContribution[];
+  ledger: ComposedContribution[];
+  conditional_effects: ComposedConditional[];
+  immunities: {
+    mechanic_id: string;
+    mechanic: string;
+    value: number | null;
+    source: string;
+  }[];
+  /** Stats the ledger touches whose final value is not calculated, and why. */
+  unresolved_stats: {
+    stat_id: string;
+    stat: string;
+    reason: string;
+    explanation: string;
+  }[];
+  warnings: string[];
+  raw: EquipmentBuildRaw;
+}
+export const ninjaBuilderApi = {
+  options: (characterId: string) =>
+    invoke<NinjaOptions>("get_ninja_options", { characterId }),
+  resolved: (characterId: string, awakeningStage: string) =>
+    invoke<ResolvedNinja>("get_resolved_ninja", {
+      characterId,
+      awakeningStage,
+    }),
+  evaluate: (build: NinjaBuildDraft) =>
+    invoke<NinjaBuild>("evaluate_ninja_build", { build }),
+};
+
+/**
+ * Saved Ninja Builds (M6.1): a user-owned copy of the whole Ninja Builder draft, stored by value
+ * apart from the catalogue. Rust resolves the stored Ninja, awakening and pieces against the
+ * current catalogue and decides whether the build can be loaded; these are only shapes.
+ */
+export interface SavedNinjaPart {
+  equipped: number;
+  total: number;
+  complete: boolean;
+  slots: SavedSlot[];
+  summary: SavedSummaryLine[];
+}
+export interface SavedNinjaBuild {
+  /** Opaque local identity, independent of the name. */
+  id: number;
+  kind: "ninja";
+  name: string;
+  created_at: string;
+  updated_at: string;
+  status: SavedLoadoutStatus;
+  /** False when a stored reference is gone; an incompatible weapon does not block loading. */
+  can_apply: boolean;
+  issue_count: number;
+  issues: NinjaBuildIssue[];
+  ninja: {
+    character_id: string;
+    /** Absent when the catalogue no longer knows this Ninja. */
+    name: string | null;
+    portrait_id: string | null;
+    role: CodeLabel | null;
+    combat_type: CodeLabel | null;
+    nature: CodeLabel;
+    awakening_stage: string;
+    awakening_label: string;
+  };
+  equipment: SavedNinjaPart;
+  accessories: SavedNinjaPart;
+}
+export const savedNinjaApi = {
+  list: (query?: string) =>
+    invoke<SavedNinjaBuild[]>("list_saved_ninja_builds", { query }),
+  /** "Save Ninja": always a new saved build. */
+  create: (name: string, build: NinjaBuildDraft) =>
+    invoke<SavedNinjaBuild>("create_saved_ninja_build", { name, build }),
+  rename: (id: number, name: string) =>
+    invoke<SavedNinjaBuild>("rename_saved_ninja_build", { id, name }),
+  /** "Update from current". */
+  update: (id: number, build: NinjaBuildDraft) =>
+    invoke<SavedNinjaBuild>("update_saved_ninja_build", { id, build }),
+  duplicate: (id: number, name?: string) =>
+    invoke<SavedNinjaBuild>("duplicate_saved_ninja_build", { id, name }),
+  remove: (id: number) => invoke<void>("delete_saved_ninja_build", { id }),
+  /** The stored build to copy into the draft; Rust refuses one that needs attention. */
+  load: (id: number) =>
+    invoke<NinjaBuildDraft>("load_saved_ninja_build", { id }),
+};
+export type SavedNinjaApi = typeof savedNinjaApi;

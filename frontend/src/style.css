@@ -1915,3 +1915,255 @@ button.primary:hover:not(:disabled) {
   padding: 3px 10px;
   font-size: 12px;
 }
+
+/* ---- Ninja Builder (M6) ------------------------------------------------------------------- */
+.editor-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.8rem;
+}
+.ninja-empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  margin: 2rem auto;
+  padding: 2.4rem 1rem;
+  max-width: 560px;
+  text-align: center;
+  border: 1px dashed #303845;
+  border-radius: 14px;
+}
+.ninja-empty .seal {
+  margin-bottom: 0.4rem;
+}
+.ninja-empty h2,
+.ninja-empty p {
+  margin: 0;
+}
+.ninja-card {
+  display: grid;
+  grid-template-columns: auto minmax(180px, 1fr) minmax(260px, 1.4fr) minmax(
+      200px,
+      1fr
+    );
+  align-items: start;
+  gap: 1.1rem;
+  margin: 1.2rem 0;
+  padding: 1rem 1.2rem;
+  border: 1px solid #303845;
+  border-radius: 12px;
+  background: #171d26;
+}
+.ninja-portrait {
+  width: 84px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #303845;
+  background: #2a3340;
+  display: grid;
+  place-items: center;
+}
+.ninja-identity h2 {
+  margin: 0 0 0.2rem;
+  font-size: 20px;
+}
+.ninja-identity .eyebrow {
+  margin-bottom: 4px;
+}
+.ninja-identity p {
+  margin: 0 0 0.6rem;
+}
+.ninja-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.ninja-actions button {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+.ninja-attributes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem 1rem;
+  margin: 0;
+}
+.ninja-attributes div {
+  min-width: 0;
+}
+.ninja-attributes dt {
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #9cacbf;
+}
+.ninja-attributes dd {
+  margin: 0;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.ninja-attributes small {
+  display: block;
+  font-size: 10px;
+  color: #8592a4;
+}
+.ninja-choices {
+  display: grid;
+  gap: 0.5rem;
+}
+.ninja-choices label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 11px;
+  color: #a5aebc;
+}
+.ninja-choices select {
+  padding: 7px 8px;
+  color: inherit;
+  background: #202631;
+  border: 1px solid #303845;
+  border-radius: 7px;
+}
+.ninja-choices small {
+  font-size: 11px;
+}
+.build-issues {
+  margin: 0 0 1.2rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid #8a5a2b;
+  border-radius: 10px;
+  background: #2a2117;
+}
+.build-issues h2 {
+  margin: 0 0 0.3rem;
+  font-size: 15px;
+  color: #f0b36c;
+}
+.build-issues p {
+  margin: 0 0 0.4rem;
+  font-size: 12px;
+}
+.build-issues ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+.library-card.incompatible {
+  border-color: #8a5a2b;
+  background: #221c17;
+}
+.library-card.incompatible .piece-image {
+  opacity: 0.6;
+}
+.tag.warning-tag {
+  border-color: #8a5a2b;
+  color: #f0b36c;
+}
+.slot-card.needs-attention {
+  border-color: #8a5a2b;
+}
+.slot-warning {
+  color: #f0b36c;
+  font-size: 11px;
+}
+.advanced-drawer.ninja-selector {
+  width: min(520px, 100vw);
+}
+.advanced-drawer.ninja-details {
+  width: min(760px, 100vw);
+}
+.ninja-selector .entity-list button {
+  padding: 10px;
+}
+.overview-section {
+  margin: 0 0 1.3rem;
+}
+.overview-section h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0 0 0.5rem;
+  font-size: 13px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+.overview-section p {
+  margin: 0.25rem 0;
+}
+.plain-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.plain-list li {
+  margin: 0.2rem 0;
+}
+.conditional-card .reasons li {
+  font-size: 12px;
+}
+.conditional-card .reasons .tag {
+  font-size: 9px;
+  padding: 2px 6px;
+}
+.resolved-group {
+  margin: 0 0 1rem;
+}
+.resolved-group h4 {
+  margin: 0 0 0.4rem;
+}
+@media (max-width: 1050px) {
+  .ninja-card {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .ninja-attributes,
+  .ninja-choices {
+    grid-column: 1 / -1;
+  }
+  .ninja-attributes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .ninja-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ninja-attributes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .editor-toolbar {
+    justify-content: flex-start;
+  }
+}
+
+.ninja-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0.6rem 0 0;
+}
+.saved-ninja-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.saved-ninja-identity > div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.saved-ninja-portrait {
+  flex: none;
+  width: 44px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #303845;
+  background: #2a3340;
+  display: grid;
+  place-items: center;
+}
+.saved-ninja details section h4 {
+  margin: 0.5rem 0 0.2rem;
+  font-size: 12px;
+  color: var(--muted, #9aa6b5);
+}

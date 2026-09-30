@@ -15,6 +15,10 @@ pub struct BuildSource {
 pub struct BuildContribution {
     pub source: BuildSource,
     pub entry: LedgerEntry,
+    /// The effect also aims at recipients other than the wearer (for example allies including
+    /// self); only the wearer's part is a contribution here. Always false without a Ninja.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub shared_scope: bool,
 }
 #[derive(Debug, Clone, Serialize)]
 pub struct BuildSummary {
@@ -113,17 +117,41 @@ pub(crate) fn unbound_wearer(kind: &str) -> Actor {
     }
 }
 
-/// Applies the effects of one active bonus for an unbound wearer, extending the provenance
-/// ledger and the granted (conditional or context-dependent) effects.
+/// Who receives a bonus's contributions. `bound` is false for the internal recipient of a
+/// standalone builder and true for the real Ninja of a Ninja Build.
+#[derive(Clone, Copy)]
+pub(crate) struct Wearer<'a> {
+    pub actor: &'a Actor,
+    pub bound: bool,
+}
+impl<'a> Wearer<'a> {
+    pub(crate) fn unbound(actor: &'a Actor) -> Self {
+        Self {
+            actor,
+            bound: false,
+        }
+    }
+}
+
+/// Applies the effects of one active bonus for the wearer, extending the provenance ledger and
+/// the granted (conditional or context-dependent) effects. An unbound wearer (`bound` false) is
+/// an internal recipient: only effects aimed at the wearer alone can contribute. A bound wearer is
+/// a real Ninja (M6): its role, combat type and Nature are real context, so selectors are
+/// evaluated against it by the same `apply_effect` as Ninja effects; an effect that needs other
+/// actors keeps reporting that it needs a formation.
 pub(crate) fn grant_effects(
     set_id: &ContentId,
-    owner: &Actor,
+    wearer: Wearer<'_>,
     effects: &[Effect],
     source: &BuildSource,
     out: &mut EvaluationResult,
     ledger: &mut Vec<BuildContribution>,
     conditional_effects: &mut Vec<GrantedEffect>,
 ) {
+    let Wearer {
+        actor: owner,
+        bound,
+    } = wearer;
     for effect in effects {
         let start = out.ledger.len();
         let unresolved = out.unresolved_effects.len();
@@ -137,7 +165,7 @@ pub(crate) fn grant_effects(
             && t.character_ids.is_empty()
             && t.character_group_ids.is_empty()
             && t.is_main_character.is_none();
-        if effect.trigger == "ALWAYS" && !wearer_only {
+        if effect.trigger == "ALWAYS" && !wearer_only && !bound {
             out.active_effect_ids.insert(effect.id.clone());
             out.unresolved_effects.push(record(
                 set_id,
@@ -147,6 +175,9 @@ pub(crate) fn grant_effects(
             ));
         } else {
             apply_effect(set_id, owner, std::slice::from_ref(owner), effect, out);
+            if bound {
+                relabel_formation_context(&mut out.inactive_effects[inactive..]);
+            }
         }
         ledger.extend(
             out.ledger[start..]
@@ -155,6 +186,7 @@ pub(crate) fn grant_effects(
                 .map(|entry| BuildContribution {
                     source: source.clone(),
                     entry,
+                    shared_scope: t.side != Side::Self_,
                 }),
         );
         let reasons: BTreeSet<_> = out.unresolved_effects[unresolved..]
@@ -204,9 +236,13 @@ pub fn progression_order(stages: Vec<Stage>) -> Result<Vec<Stage>> {
 
 /// Preserve cap/stacking boundaries. Multipliers and unknown stacking remain individual.
 pub fn summarize(ledger: &[BuildContribution]) -> Vec<BuildSummary> {
+    summarize_entries(ledger.iter().map(|c| &c.entry))
+}
+/// The same grouping rule over bare ledger entries, for ledgers that carry other provenance
+/// types (the Ninja Build's composed ledger). `ledger_indices` index the iterated sequence.
+pub fn summarize_entries<'a>(entries: impl Iterator<Item = &'a LedgerEntry>) -> Vec<BuildSummary> {
     let mut result: Vec<BuildSummary> = vec![];
-    for (index, contribution) in ledger.iter().enumerate() {
-        let e = &contribution.entry;
+    for (index, e) in entries.enumerate() {
         let additive = e.operation != Operation::MultiplyCurrent
             && e.stacking_rule.as_deref().is_none_or(|s| s == "ADDITIVE");
         if let Some(group) = result.iter_mut().find(|g| {
@@ -301,7 +337,20 @@ pub fn evaluate_equipment_build(
     definitions: &[&EquipmentSetDefinition],
     stats: &StatCatalogue,
 ) -> Result<EquipmentBuildResult> {
-    let owner = unbound_wearer("equipment");
+    evaluate_equipment_build_for(loadout, definitions, stats, None)
+}
+/// `wearer` is the real Ninja of a Ninja Build; without one the contributions go to an internal
+/// unbound recipient (the standalone builder).
+pub fn evaluate_equipment_build_for(
+    loadout: &ManualEquipmentLoadout,
+    definitions: &[&EquipmentSetDefinition],
+    stats: &StatCatalogue,
+    wearer: Option<&Actor>,
+) -> Result<EquipmentBuildResult> {
+    let owner = wearer
+        .cloned()
+        .unwrap_or_else(|| unbound_wearer("equipment"));
+    let bound = wearer.is_some();
     let mut out = EvaluationResult::default();
     let mut ledger = vec![];
     let mut groups: BTreeMap<ContentId, Vec<Stage>> = BTreeMap::new();
@@ -339,6 +388,7 @@ pub fn evaluate_equipment_build(
                 .map(|entry| BuildContribution {
                     source: source.clone(),
                     entry,
+                    shared_scope: false,
                 }),
         );
         groups
@@ -372,7 +422,10 @@ pub fn evaluate_equipment_build(
             };
             grant_effects(
                 &id,
-                &owner,
+                Wearer {
+                    actor: &owner,
+                    bound,
+                },
                 &bonus.effects,
                 &source,
                 &mut out,

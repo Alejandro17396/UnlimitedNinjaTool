@@ -9,8 +9,20 @@ pub struct SummaryDto {
     pub id: String,
     pub name: String,
     pub portrait_id: Option<String>,
+    /// Display label; mechanics use `role_code`.
     pub role: Option<String>,
+    /// Display label; mechanics use `combat_type_code`.
     pub combat_type: Option<String>,
+    /// Typed values of a Ninja (`SUPPORT`, `GENJUTSU`, ...); absent for sets.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub role_code: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub combat_type_code: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rating: Option<String>,
+    /// Awakening stages the Ninja can be resolved at, in order, starting with `BASE`.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub awakening_stages: Vec<String>,
 }
 #[derive(Debug, Clone, Serialize)]
 pub struct FieldDto {
@@ -115,6 +127,19 @@ pub fn list_catalogue(
                     n.combat_type
                         .map(|c| crate::presentation::label(&format!("{c:?}")))
                 }),
+                role_code: ninja.map(|n| crate::equipment_build::enum_text(&n.role)),
+                combat_type_code: ninja.and_then(|n| {
+                    n.combat_type
+                        .as_ref()
+                        .map(crate::equipment_build::enum_text)
+                }),
+                rating: ninja.and_then(|n| n.rating.clone()),
+                // A Ninja with an awakening label the engine does not know still lists; the
+                // Ninja Builder reports the problem for that Ninja when it is selected.
+                awakening_stages: ninja
+                    .and_then(|n| engine::available_awakening_stages(n).ok())
+                    .map(|stages| stages.into_iter().map(|s| s.0).collect())
+                    .unwrap_or_default(),
                 id: e.id.0,
                 name: e.name,
             }

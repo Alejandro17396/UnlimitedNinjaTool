@@ -11,7 +11,7 @@
 //! and cap policy). Piece stats are never part of a set query.
 use super::accessory_build::{accessory_progression, recorded_full_bonus, recorded_pair_bonus};
 use super::equipment_build::{
-    BuildContribution, BuildSource, EQUIPMENT_THRESHOLDS, available_stages, grant_effects,
+    BuildContribution, BuildSource, EQUIPMENT_THRESHOLDS, Wearer, available_stages, grant_effects,
     recorded_set_bonus, summarize, unbound_wearer,
 };
 use super::*;
@@ -185,7 +185,7 @@ fn static_contributions(
     for bonus in bonuses {
         grant_effects(
             set_id,
-            &owner,
+            Wearer::unbound(&owner),
             bonus.effects,
             &bonus.source,
             &mut out,

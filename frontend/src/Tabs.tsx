@@ -10,15 +10,26 @@ export interface TabDefinition {
 /**
  * Accessible tab set. Every panel stays mounted (inactive ones are hidden), so
  * table sorting/paging and open disclosures survive switching tabs and refreshed data.
+ * The active tab is the caller's when `active` is given (so a host can keep it across
+ * navigation), and the component's own otherwise.
  */
 export function Tabs({
   label,
   tabs,
+  active: controlled,
+  onActive,
 }: {
   label: string;
   tabs: TabDefinition[];
+  active?: string;
+  onActive?: (id: string) => void;
 }) {
-  const [active, setActive] = useState(tabs[0]?.id);
+  const [own, setOwn] = useState(tabs[0]?.id);
+  const active = controlled ?? own;
+  const setActive = (id: string) => {
+    setOwn(id);
+    onActive?.(id);
+  };
   const prefix = useId();
   const move = (event: KeyboardEvent, index: number) => {
     const step =

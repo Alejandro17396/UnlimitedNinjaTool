@@ -19,6 +19,7 @@ export function LoadoutSlotCard({
   onRemove,
   formatStage = (stage) => stage,
   preview,
+  warning,
 }: {
   label: string;
   piece?: SlotPiece;
@@ -28,6 +29,8 @@ export function LoadoutSlotCard({
   formatStage?: (stage: string) => string;
   /** Contextual preview opened from the image or placeholder (hover, click to pin). */
   preview?: ReactNode;
+  /** Why this piece needs attention (for example an incompatible weapon); the piece is kept. */
+  warning?: string;
 }) {
   if (!piece) {
     return (
@@ -40,7 +43,11 @@ export function LoadoutSlotCard({
     <Media id={piece.imageId} name={piece.title} className="piece-image" />
   );
   return (
-    <div role="group" aria-label={label} className="slot-card">
+    <div
+      role="group"
+      aria-label={label}
+      className={warning ? "slot-card needs-attention" : "slot-card"}
+    >
       {preview ? (
         <DetailsPopover
           label={tf("pvLoadoutLabel", { title: piece.title })}
@@ -57,6 +64,7 @@ export function LoadoutSlotCard({
       <div className="slot-body">
         <span className="slot-label">{label}</span>
         <strong>{piece.title}</strong>
+        {warning && <span className="slot-warning">{warning}</span>}
         {piece.stats.map((s) => (
           <span key={s.label} className="slot-stat">
             {s.label} <b>{s.value.startsWith("-") ? s.value : `+${s.value}`}</b>

@@ -1695,3 +1695,641 @@ test(
     }
   },
 );
+
+// ---- M6: the Ninja Builder (one Ninja with its own Equipment and Accessories) ---------------------
+test(
+  "real desktop: Ninja Builder selects a Ninja, keeps two tabs, applies Saved Loadouts, flags weapons and keeps its draft",
+  { timeout: 420_000 },
+  async () => {
+    const data = join(suite, "ninja-builder");
+    let app = await start(data, "M6-ninja-builder");
+    try {
+      let page = app.page;
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      const catalogueBefore = await readFile(join(data, "catalogue.sqlite"));
+      const builders = page.locator("aside");
+      const goTo = (name) =>
+        builders.getByRole("button", { name, exact: true }).click();
+      const pieceAdder = (region) => async (title, stage) => {
+        const library = page.getByRole("region", { name: region, exact: true });
+        await library.getByRole("searchbox").fill(title);
+        await library
+          .getByRole("button", { name: new RegExp(`^(Add|Replace) ${title}$`) })
+          .click();
+        if (stage)
+          await library
+            .getByRole("button", { name: `${stage} ${title}`, exact: true })
+            .click();
+      };
+      const addEquipment = pieceAdder("Equipment Library");
+      const addAccessory = pieceAdder("Accessory Library");
+
+      // Saved Loadouts made in the standalone builders are the bridge to the Ninja Builder.
+      await goTo("Equipment Builder");
+      await expect(
+        page.getByRole("region", { name: "Equipment Library", exact: true }),
+      ).toBeVisible();
+      await addEquipment("Izanami Kunai", "R2");
+      await addEquipment("Izanami Armor", "R2");
+      await saveCurrent(page, "Kunai test");
+      await goTo("Accessory Builder");
+      await expect(
+        page.getByRole("region", { name: "Accessory Library", exact: true }),
+      ).toBeVisible();
+      await addAccessory("Senju Gloves");
+      await addAccessory("Senju Ring");
+      await saveCurrent(page, "Power pair");
+
+      // 1-2. Open the Ninja Builder: nothing is selected until a Ninja is chosen.
+      await goTo("Ninja Builder");
+      await expect(
+        page.getByRole("heading", { name: "No Ninja selected" }),
+      ).toBeVisible();
+      await expect(page.getByRole("tablist")).toHaveCount(0);
+      await page
+        .getByRole("button", { name: "Select Ninja", exact: true })
+        .click();
+      const selector = page.getByRole("dialog", { name: "Select a Ninja" });
+      await expect(
+        selector.getByRole("button", { name: /^Select / }),
+      ).toHaveCount(4);
+      await selector.getByRole("searchbox").fill("natsu");
+      await expect(selector.getByText("1 results")).toBeVisible();
+      await selector
+        .getByRole("button", { name: "Select Natsu Dragneel", exact: true })
+        .click();
+      const card = page.getByRole("region", {
+        name: "Selected Ninja",
+        exact: true,
+      });
+      await expect(
+        card.getByRole("heading", { name: "Natsu Dragneel" }),
+      ).toBeVisible();
+      await expect(card).toContainText("Support · Genjutsu · SSR");
+      await expect(card).toContainText("24,500");
+      await expect(card).toContainText("growth 24.5");
+      await expect(card).toContainText("Power");
+      // 3-4. Nature and Awakening: only the stages of this Ninja.
+      const nature = card
+        .locator("label", { hasText: "Nature" })
+        .locator("select");
+      const awakening = card
+        .locator("label", { hasText: "Awakening" })
+        .locator("select");
+      await expect(awakening.locator("option")).toHaveText([
+        "No awakening",
+        "Awakening 1",
+        "Awakening 2",
+      ]);
+      await expect(card).toContainText(
+        "No effect of this Ninja selects targets by Nature",
+      );
+      await nature.selectOption("FIRE");
+      await awakening.selectOption("AW2");
+      await expect(card).toContainText(
+        "1 effect of this Ninja selects targets by Nature.",
+      );
+      // The details drawer shows what is in force at Awakening 2 (resolved by Rust).
+      await card
+        .getByRole("button", { name: "Ninja details", exact: true })
+        .click();
+      const details = page.getByRole("dialog", { name: "Ninja details" });
+      await expect(
+        details.getByRole("heading", { name: /Talent Awakening AW2/ }),
+      ).toBeVisible();
+      await expect(details).not.toContainText("effect:natsu:aw1");
+      await page.keyboard.press("Escape");
+      await expect(details).toHaveCount(0);
+
+      // 5. Equipment by hand: a Scroll (Genjutsu) and two more pieces.
+      const equipmentTab = page.getByRole("tab", { name: /^Equipment/ });
+      const accessoriesTab = page.getByRole("tab", { name: /^Accessories/ });
+      await expect(
+        page.getByRole("region", { name: "Equipment Library", exact: true }),
+      ).toBeVisible();
+      // A Kunai cannot be added for a Genjutsu Ninja: it stays visible and labelled.
+      const library = page.getByRole("region", {
+        name: "Equipment Library",
+        exact: true,
+      });
+      await library.getByRole("searchbox").fill("Izanami Kunai");
+      await expect(
+        library.getByRole("button", { name: "Add Izanami Kunai", exact: true }),
+      ).toBeDisabled();
+      await expect(library).toContainText(
+        "Kunai is incompatible with this Genjutsu Ninja",
+      );
+      await addEquipment("Izanami Scroll", "R2");
+      await addEquipment("Izanami Armor", "R2");
+      await addEquipment("Izanami Headband", "R1");
+      await expect(equipmentTab).toContainText("3/6");
+      await expect(stageOf(page, "Weapon")).toHaveValue("R2");
+      await expect(stageOf(page, "Headband")).toHaveValue("R1");
+      await expect(
+        page.getByRole("region", { name: "Build issues" }),
+      ).toHaveCount(0);
+
+      // 6-7. Accessories tab: only its editor is visible.
+      await accessoriesTab.click();
+      await expect(
+        page.getByRole("region", { name: "Accessory Library", exact: true }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("region", { name: "Equipment Library", exact: true }),
+      ).toHaveCount(0);
+      await addAccessory("Senju Headband");
+      await addAccessory("Senju Necklace");
+      await expect(accessoriesTab).toContainText("2/8");
+      await expect(
+        page.getByRole("group", { name: "Force pair", exact: true }),
+      ).toContainText("Active · Senju");
+      // 8. Back to Equipment: untouched, search text included.
+      await equipmentTab.click();
+      await expect(equipmentTab).toContainText("3/6");
+      await expect(stageOf(page, "Weapon")).toHaveValue("R2");
+      await expect(library.getByRole("searchbox")).toHaveValue(
+        "Izanami Headband",
+      );
+      await expect(
+        page.getByRole("tab", { name: /^Accessories/ }),
+      ).toContainText("2/8");
+
+      // 11. The composed result: Ninja + Equipment + Accessories, no final stats.
+      const results = page.getByRole("region", {
+        name: "Ninja Build results",
+        exact: true,
+      });
+      const overview = results.getByRole("tabpanel", { name: /Overview/ });
+      await expect(overview).toContainText("Valid");
+      await expect(
+        overview.getByRole("region", { name: "Equipment", exact: true }),
+      ).toContainText("3 / 6 equipped · Partial");
+      await expect(
+        overview.getByRole("region", { name: "Accessories", exact: true }),
+      ).toContainText("2 / 8 equipped · Partial");
+      const force = overview.getByRole("row", { name: /^Force/ });
+      await expect(force).toContainText("24,500");
+      await expect(force).toContainText("+");
+      await expect(overview).not.toContainText(
+        /Final (Physical|Strategy) Attack/,
+      );
+      await overview.getByText("Final values not calculated").click();
+      await expect(overview).toContainText("Physical Attack");
+      await results.getByRole("tab", { name: /^Static Contributions/ }).click();
+      await expect(
+        results
+          .getByRole("tabpanel", { name: /Static Contributions/ })
+          .getByRole("row"),
+      ).not.toHaveCount(1);
+      await results.getByRole("tab", { name: /^Conditional/ }).click();
+      const context = results.getByRole("tabpanel", { name: /Conditional/ });
+      await expect(context).toContainText("FORMATION_CONTEXT_REQUIRED");
+      await expect(context).toContainText(
+        "Needs allies, enemies or a formation; a single-Ninja build has none.",
+      );
+      await results.getByRole("tab", { name: /^Detailed Ledger/ }).click();
+      const ledger = results.getByRole("tabpanel", { name: /Detailed Ledger/ });
+      await ledger.getByLabel("Rows per page").selectOption("50");
+      const origins = await ledger
+        .getByRole("row")
+        .locator("td:first-child")
+        .allTextContents();
+      for (const origin of ["Ninja", "Equipment", "Accessories"])
+        assert.ok(origins.includes(origin), `${origin} in ${origins}`);
+      await expect(ledger).toContainText(
+        "Natsu Dragneel · Talent Awakening AW2",
+      );
+      await page.screenshot({ path: join(suite, "M6-ninja-overview.png") });
+
+      // 9-10, 12. Saved Loadouts are applied by copy. A Kunai for a Genjutsu Ninja is copied, kept
+      // exactly and flagged: Needs attention, never corrected.
+      await page
+        .getByRole("button", { name: "Saved loadouts", exact: true })
+        .click();
+      let drawer = page.getByRole("dialog", {
+        name: "Saved Equipment Loadouts",
+        exact: true,
+      });
+      await savedCard(drawer, "Kunai test")
+        .getByRole("button", { name: "Apply Kunai test", exact: true })
+        .click();
+      await page
+        .getByRole("alertdialog", { name: "Replace current loadout?" })
+        .getByRole("button", { name: "Replace", exact: true })
+        .click();
+      await expect(equipmentTab).toContainText("2/6");
+      const issues = page.getByRole("region", { name: "Build issues" });
+      await expect(issues).toContainText("Needs attention");
+      await expect(issues).toContainText(
+        "Kunai is incompatible with this Genjutsu Ninja",
+      );
+      await expect(
+        page.getByRole("group", { name: "Weapon", exact: true }),
+      ).toContainText("Izanami Kunai");
+      await expect(stageOf(page, "Weapon")).toHaveValue("R2");
+      // The Accessories were not touched by applying an Equipment loadout.
+      await expect(accessoriesTab).toContainText("2/8");
+      await page.screenshot({
+        path: join(suite, "M6-ninja-needs-attention.png"),
+      });
+      // 13. Correct it by hand: replace the Kunai with a Scroll.
+      await addEquipment("Izanami Scroll", "R2");
+      await expect(
+        page.getByRole("region", { name: "Build issues" }),
+      ).toHaveCount(0);
+      // The Accessory Saved Loadout replaces the Accessory draft only.
+      await accessoriesTab.click();
+      await page
+        .getByRole("button", { name: "Saved loadouts", exact: true })
+        .click();
+      drawer = page.getByRole("dialog", {
+        name: "Saved Accessory Loadouts",
+        exact: true,
+      });
+      await savedCard(drawer, "Power pair")
+        .getByRole("button", { name: "Apply Power pair", exact: true })
+        .click();
+      await page
+        .getByRole("alertdialog", { name: "Replace current loadout?" })
+        .getByRole("button", { name: "Replace", exact: true })
+        .click();
+      await expect(accessoriesTab).toContainText("2/8");
+      await expect(
+        page.getByRole("group", { name: "Power pair", exact: true }),
+      ).toContainText("Active · Senju");
+      await expect(
+        page.getByRole("group", { name: "Force pair", exact: true }),
+      ).not.toContainText("Active");
+      await equipmentTab.click();
+      await expect(equipmentTab).toContainText("2/6");
+
+      // A second way to get an incompatible weapon: change the Ninja. Nothing is converted.
+      await card
+        .getByRole("button", { name: "Change Ninja", exact: true })
+        .click();
+      await page
+        .getByRole("dialog", { name: "Select a Ninja" })
+        .getByRole("button", { name: "Select Shodai Hokage", exact: true })
+        .click();
+      await expect(
+        card.getByRole("heading", { name: "Shodai Hokage" }),
+      ).toBeVisible();
+      await expect(nature).toHaveValue("NONE");
+      await expect(awakening).toHaveValue("BASE");
+      await expect(
+        page.getByRole("region", { name: "Build issues" }),
+      ).toContainText("Scroll is incompatible with this Taijutsu Ninja");
+      await expect(stageOf(page, "Weapon")).toHaveValue("R2");
+      await expect(equipmentTab).toContainText("2/6");
+      await expect(accessoriesTab).toContainText("2/8");
+      await addEquipment("Izanami Shuriken", "R2");
+      await expect(
+        page.getByRole("region", { name: "Build issues" }),
+      ).toHaveCount(0);
+
+      // 14-15. Leave the Ninja Builder and come back: the draft is there.
+      await nature.selectOption("WATER");
+      await page
+        .getByRole("navigation")
+        .getByRole("button", { name: /Ninjas$/ })
+        .click();
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      await goTo("Ninja Builder");
+      await expect(
+        card.getByRole("heading", { name: "Shodai Hokage" }),
+      ).toBeVisible();
+      await expect(nature).toHaveValue("WATER");
+      await expect(equipmentTab).toContainText("2/6");
+      await expect(accessoriesTab).toContainText("2/8");
+      // The standalone builders have drafts of their own, untouched by the Ninja Build.
+      await goTo("Equipment Builder");
+      await expect(page.getByText("2 / 6 equipped").first()).toBeVisible();
+      await goTo("Accessory Builder");
+      await expect(page.getByText("2 / 8 equipped").first()).toBeVisible();
+
+      // Nothing of the Ninja Build was written anywhere.
+      assert.deepEqual(
+        await readFile(join(data, "catalogue.sqlite")),
+        catalogueBefore,
+      );
+      const { DatabaseSync } = await import("node:sqlite");
+      const db = new DatabaseSync(join(data, "user-data.sqlite"));
+      const tables = db
+        .prepare("SELECT name FROM sqlite_master WHERE type = 'table'")
+        .all()
+        .map((r) => r.name);
+      // Saved Ninja Builds exist since M6.1, but the draft itself is never written.
+      const savedBuilds = db
+        .prepare("SELECT count(*) AS n FROM saved_ninja_builds")
+        .get().n;
+      db.close();
+      assert.ok(tables.includes("saved_ninja_builds"), tables.join());
+      assert.equal(savedBuilds, 0, "an unsaved Ninja Build is never written");
+      assert.deepEqual(app.errors, []);
+      await app.close();
+      // A restart starts a new session: the build was temporary.
+      app = await start(data, "M6-ninja-builder-reopened");
+      page = app.page;
+      await page
+        .locator("aside")
+        .getByRole("button", { name: "Ninja Builder", exact: true })
+        .click();
+      await expect(
+        page.getByRole("heading", { name: "No Ninja selected" }),
+      ).toBeVisible();
+      assert.deepEqual(app.errors, []);
+    } finally {
+      await app.close();
+    }
+  },
+);
+
+// ---- M6.1: Save Ninja ---------------------------------------------------------------------------
+test(
+  "real desktop: Save Ninja stores a copy of the whole Ninja Build, loads it back after a restart and touches neither the catalogue nor Saved Loadouts",
+  { timeout: 420_000 },
+  async () => {
+    const data = join(suite, "save-ninja");
+    let app = await start(data, "M6-1-save-ninja");
+    try {
+      let page = app.page;
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      const catalogueBefore = await readFile(join(data, "catalogue.sqlite"));
+      const goTo = (name) =>
+        page
+          .locator("aside")
+          .getByRole("button", { name, exact: true })
+          .click();
+      const pieceAdder = (region) => async (title, stage) => {
+        const library = page.getByRole("region", { name: region, exact: true });
+        await library.getByRole("searchbox").fill(title);
+        await library
+          .getByRole("button", { name: new RegExp(`^(Add|Replace) ${title}$`) })
+          .click();
+        if (stage)
+          await library
+            .getByRole("button", { name: `${stage} ${title}`, exact: true })
+            .click();
+      };
+      const addEquipment = pieceAdder("Equipment Library");
+      const addAccessory = pieceAdder("Accessory Library");
+      // Locators belong to one page: they are bound again after the app restarts.
+      let card, nature, awakening, equipmentTab, accessoriesTab;
+      const bind = () => {
+        card = page.getByRole("region", {
+          name: "Selected Ninja",
+          exact: true,
+        });
+        nature = card.locator("label", { hasText: "Nature" }).locator("select");
+        awakening = card
+          .locator("label", { hasText: "Awakening" })
+          .locator("select");
+        equipmentTab = page.getByRole("tab", { name: /^Equipment/ });
+        accessoriesTab = page.getByRole("tab", { name: /^Accessories/ });
+      };
+      bind();
+      const pick = async (name) => {
+        const selector = page.getByRole("dialog", { name: "Select a Ninja" });
+        await selector.getByRole("searchbox").fill(name);
+        await selector
+          .getByRole("button", { name: `Select ${name}`, exact: true })
+          .click();
+      };
+      const openSaved = async () => {
+        await page
+          .getByRole("button", { name: "Saved Ninjas", exact: true })
+          .click();
+        return page.getByRole("dialog", { name: "Saved Ninja Builds" });
+      };
+      const menu = async (drawer, name, action) => {
+        await drawer
+          .getByRole("button", {
+            name: `More actions for ${name}`,
+            exact: true,
+          })
+          .click();
+        await drawer.getByRole("menuitem", { name: action }).click();
+      };
+
+      // Nothing to save before a Ninja is selected.
+      await goTo("Ninja Builder");
+      await expect(
+        page.getByRole("button", { name: "Save Ninja", exact: true }),
+      ).toBeDisabled();
+      await page
+        .getByRole("button", { name: "Select Ninja", exact: true })
+        .click();
+      await pick("Natsu Dragneel");
+      await expect(
+        card.getByRole("heading", { name: "Natsu Dragneel" }),
+      ).toBeVisible();
+
+      // A configured Ninja: Nature, Awakening, Equipment and Accessories.
+      await nature.selectOption("FIRE");
+      await awakening.selectOption("AW2");
+      await addEquipment("Izanami Scroll", "R2");
+      await addEquipment("Izanami Armor", "R2");
+      await accessoriesTab.click();
+      await addAccessory("Senju Headband");
+      await addAccessory("Senju Necklace");
+      await expect(accessoriesTab).toContainText("2/8");
+      await equipmentTab.click();
+      await expect(equipmentTab).toContainText("2/6");
+
+      // Save Ninja: an explicit name, then it is listed with everything it keeps.
+      await page
+        .getByRole("button", { name: "Save Ninja", exact: true })
+        .click();
+      const saveDialog = page.getByRole("dialog", { name: "Save Ninja" });
+      await expect(saveDialog).toContainText("Equipment (2/6)");
+      await expect(saveDialog).toContainText("Accessories (2/8)");
+      await saveDialog.getByLabel("Name").fill("Fire Natsu");
+      await saveDialog
+        .getByRole("button", { name: "Save", exact: true })
+        .click();
+      await expect(page.getByText("Saved Ninja “Fire Natsu”.")).toBeVisible();
+      let drawer = await openSaved();
+      const saved = drawer.getByRole("article", {
+        name: "Fire Natsu",
+        exact: true,
+      });
+      await expect(saved).toContainText("Natsu Dragneel");
+      await expect(saved).toContainText("Support · Genjutsu");
+      await expect(saved).toContainText("Nature Fire · Awakening 2");
+      await expect(saved).toContainText("Equipment 2/6");
+      await expect(saved).toContainText("Accessories 2/8");
+      await page.screenshot({ path: join(suite, "M6-1-saved-ninjas.png") });
+      await page.keyboard.press("Escape");
+      await expect(drawer).toHaveCount(0);
+
+      // Change the draft completely: another Ninja (Nature and Awakening reset), then load it back.
+      await card.getByRole("button", { name: "Change Ninja" }).click();
+      await pick("Shodai Hokage");
+      await expect(
+        card.getByRole("heading", { name: "Shodai Hokage" }),
+      ).toBeVisible();
+      await expect(nature).toHaveValue("NONE");
+      drawer = await openSaved();
+      await drawer
+        .getByRole("button", { name: "Load Fire Natsu", exact: true })
+        .click();
+      await page
+        .getByRole("alertdialog", { name: "Replace the current Ninja Build?" })
+        .getByRole("button", { name: "Replace" })
+        .click();
+      await expect(
+        card.getByRole("heading", { name: "Natsu Dragneel" }),
+      ).toBeVisible();
+      await expect(nature).toHaveValue("FIRE");
+      await expect(awakening).toHaveValue("AW2");
+      await expect(equipmentTab).toContainText("2/6");
+      await expect(accessoriesTab).toContainText("2/8");
+      await expect(stageOf(page, "Weapon")).toHaveValue("R2");
+      await expect(
+        page.getByRole("region", { name: "Build issues" }),
+      ).toHaveCount(0);
+
+      // Update from current (Nature changed) and Duplicate, both explicit.
+      await nature.selectOption("WATER");
+      drawer = await openSaved();
+      await menu(drawer, "Fire Natsu", "Update from current");
+      await page
+        .getByRole("alertdialog", { name: "Update “Fire Natsu”?" })
+        .getByRole("button", { name: "Update" })
+        .click();
+      await expect(
+        page.getByText("Updated “Fire Natsu” from the current Ninja Build."),
+      ).toBeVisible();
+      await menu(drawer, "Fire Natsu", "Duplicate");
+      await page
+        .getByRole("dialog", { name: "Duplicate saved Ninja" })
+        .getByRole("button", { name: "Duplicate" })
+        .click();
+      await expect(
+        page.getByText("Duplicated as “Fire Natsu (copy)”."),
+      ).toBeVisible();
+      await page.keyboard.press("Escape");
+
+      // The standalone builders and their Saved Loadouts were never involved.
+      await goTo("Equipment Builder");
+      await expect(page.getByText("0 / 6 equipped").first()).toBeVisible();
+      await goTo("Accessory Builder");
+      await expect(page.getByText("0 / 8 equipped").first()).toBeVisible();
+
+      const { DatabaseSync } = await import("node:sqlite");
+      const readUser = () => {
+        const db = new DatabaseSync(join(data, "user-data.sqlite"));
+        const count = (table) =>
+          db.prepare(`SELECT count(*) AS n FROM ${table}`).get().n;
+        const result = {
+          builds: db
+            .prepare(
+              "SELECT name, character_id, nature, awakening_stage FROM saved_ninja_builds ORDER BY id",
+            )
+            .all()
+            .map((r) => ({ ...r })),
+          equipmentSlots: count("saved_ninja_build_equipment_slots"),
+          accessorySlots: count("saved_ninja_build_accessory_slots"),
+          loadouts:
+            count("saved_equipment_loadouts") +
+            count("saved_accessory_loadouts"),
+          history: db
+            .prepare("SELECT version FROM user_migrations ORDER BY version")
+            .all()
+            .map((r) => r.version),
+        };
+        db.close();
+        return result;
+      };
+      assert.deepEqual(app.errors, []);
+      await app.close();
+      let stored = readUser();
+      assert.deepEqual(stored.builds, [
+        {
+          name: "Fire Natsu",
+          character_id: "ninja:natsu_dragneel",
+          nature: "WATER",
+          awakening_stage: "AW2",
+        },
+        {
+          name: "Fire Natsu (copy)",
+          character_id: "ninja:natsu_dragneel",
+          nature: "WATER",
+          awakening_stage: "AW2",
+        },
+      ]);
+      assert.equal(stored.equipmentSlots, 4, "two pieces per saved build");
+      assert.equal(stored.accessorySlots, 4);
+      assert.equal(stored.loadouts, 0, "no Saved Loadout was created");
+      assert.deepEqual(stored.history, [1, 2]);
+      // The catalogue is exactly as it was: a saved Ninja is user data, not a definition.
+      assert.deepEqual(
+        await readFile(join(data, "catalogue.sqlite")),
+        catalogueBefore,
+      );
+
+      // A restart: the session draft is gone, the saved Ninjas are not.
+      app = await start(data, "M6-1-save-ninja-reopened");
+      page = app.page;
+      bind();
+      await goTo("Ninja Builder");
+      await expect(
+        page.getByRole("heading", { name: "No Ninja selected" }),
+      ).toBeVisible();
+      drawer = await openSaved();
+      await expect(drawer.getByRole("article")).toHaveCount(2);
+      await drawer
+        .getByRole("button", { name: "Load Fire Natsu", exact: true })
+        .click();
+      // No Ninja was selected, so nothing needed to be replaced.
+      await expect(
+        card.getByRole("heading", { name: "Natsu Dragneel" }),
+      ).toBeVisible();
+      await expect(nature).toHaveValue("WATER");
+      await expect(awakening).toHaveValue("AW2");
+      await expect(equipmentTab).toContainText("2/6");
+      await expect(accessoriesTab).toContainText("2/8");
+      await expect(stageOf(page, "Weapon")).toHaveValue("R2");
+      await accessoriesTab.click();
+      await expect(
+        page.getByRole("group", { name: "Force pair", exact: true }),
+      ).toContainText("Active · Senju");
+      await expect(
+        page.getByRole("region", { name: "Build issues" }),
+      ).toHaveCount(0);
+      // Delete the copy; the original stays.
+      drawer = await openSaved();
+      await menu(drawer, "Fire Natsu (copy)", "Delete");
+      await page
+        .getByRole("alertdialog", { name: "Delete “Fire Natsu (copy)”?" })
+        .getByRole("button", { name: "Delete" })
+        .click();
+      await expect(
+        page.getByText("Deleted “Fire Natsu (copy)”."),
+      ).toBeVisible();
+      await expect(drawer.getByRole("article")).toHaveCount(1);
+      assert.deepEqual(app.errors, []);
+      await app.close();
+      stored = readUser();
+      assert.deepEqual(
+        stored.builds.map((b) => b.name),
+        ["Fire Natsu"],
+      );
+      assert.equal(stored.equipmentSlots, 2);
+      assert.equal(stored.accessorySlots, 2, "deleting removes its slots too");
+      assert.deepEqual(
+        await readFile(join(data, "catalogue.sqlite")),
+        catalogueBefore,
+      );
+    } finally {
+      // The last run was already closed to read its database; closing twice only has to be safe.
+      await app.close().catch(() => undefined);
+    }
+  },
+);

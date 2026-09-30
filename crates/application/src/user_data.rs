@@ -22,6 +22,12 @@ pub enum UserDataError {
     InvalidLoadout(Vec<String>),
     /// The saved loadout contains selections the current catalogue cannot reproduce; it is kept.
     NeedsAttention(Vec<String>),
+    /// Saved Ninja Builds: no build has this identity.
+    BuildNotFound(SavedNinjaBuildId),
+    /// Saving refuses a Ninja Build the current catalogue cannot reproduce.
+    InvalidBuild(Vec<String>),
+    /// The saved Ninja Build refers to something the catalogue no longer has; it is kept.
+    BuildNeedsAttention(Vec<String>),
 }
 impl std::fmt::Display for UserDataError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -35,6 +41,15 @@ impl std::fmt::Display for UserDataError {
             Self::NeedsAttention(issues) => write!(
                 f,
                 "This saved loadout needs attention and cannot be applied: {}",
+                issues.join("; ")
+            ),
+            Self::BuildNotFound(id) => write!(f, "Saved Ninja Build {id} does not exist"),
+            Self::InvalidBuild(issues) => {
+                write!(f, "The Ninja Build cannot be saved: {}", issues.join("; "))
+            }
+            Self::BuildNeedsAttention(issues) => write!(
+                f,
+                "This saved Ninja Build needs attention and cannot be loaded: {}",
                 issues.join("; ")
             ),
         }
@@ -120,6 +135,44 @@ pub trait SavedLoadoutRepository<L: SavedLoadoutKind> {
     fn delete(&mut self, id: SavedLoadoutId) -> AppResult<()>;
 }
 
+/// Storage of Saved Ninja Builds (M6.1), the same contract as `SavedLoadoutRepository` for a
+/// different kind of configuration: one build is the Ninja profile plus both loadouts. A build is
+/// always saveable with its Ninja alone (a partial build is valid); the name rules and the
+/// timestamps follow Saved Loadouts. The methods carry a `_build` suffix so that a repository can
+/// implement both contracts without ambiguity.
+pub trait SavedNinjaBuildRepository {
+    fn create_build(
+        &mut self,
+        name: &str,
+        build: &ManualNinjaBuild,
+        at: &str,
+    ) -> AppResult<SavedNinjaBuild>;
+    /// Most recently updated first, then newest identity first.
+    fn list_builds(&self) -> AppResult<Vec<SavedNinjaBuild>>;
+    fn get_build(&self, id: SavedNinjaBuildId) -> AppResult<Option<SavedNinjaBuild>>;
+    fn rename_build(
+        &mut self,
+        id: SavedNinjaBuildId,
+        name: &str,
+        at: &str,
+    ) -> AppResult<SavedNinjaBuild>;
+    /// Replaces the stored build ("Update from current"); the name and `created_at` stay.
+    fn replace_build(
+        &mut self,
+        id: SavedNinjaBuildId,
+        build: &ManualNinjaBuild,
+        at: &str,
+    ) -> AppResult<SavedNinjaBuild>;
+    /// A new identity with the same build; no link to the original remains.
+    fn duplicate_build(
+        &mut self,
+        id: SavedNinjaBuildId,
+        name: &str,
+        at: &str,
+    ) -> AppResult<SavedNinjaBuild>;
+    fn delete_build(&mut self, id: SavedNinjaBuildId) -> AppResult<()>;
+}
+
 #[derive(Debug, Clone)]
 struct Row {
     name: String,
@@ -133,6 +186,8 @@ struct Row {
 pub struct InMemoryUserData {
     rows: BTreeMap<(&'static str, i64), Row>,
     last_id: BTreeMap<&'static str, i64>,
+    builds: BTreeMap<i64, SavedNinjaBuild>,
+    last_build_id: i64,
 }
 impl InMemoryUserData {
     fn saved<L: SavedLoadoutKind>(id: i64, row: &Row) -> AppResult<SavedLoadout<L>> {
@@ -227,6 +282,93 @@ impl<L: SavedLoadoutKind> SavedLoadoutRepository<L> for InMemoryUserData {
             .remove(&(L::KIND, id.0))
             .map(|_| ())
             .ok_or_else(|| UserDataError::NotFound(id).into())
+    }
+}
+
+impl InMemoryUserData {
+    fn build_mut(&mut self, id: SavedNinjaBuildId) -> AppResult<&mut SavedNinjaBuild> {
+        Ok(self
+            .builds
+            .get_mut(&id.0)
+            .ok_or(UserDataError::BuildNotFound(id))?)
+    }
+    fn insert_build(
+        &mut self,
+        name: String,
+        build: &ManualNinjaBuild,
+        at: &str,
+    ) -> SavedNinjaBuild {
+        self.last_build_id += 1;
+        let saved = SavedNinjaBuild {
+            id: SavedNinjaBuildId(self.last_build_id),
+            name,
+            created_at: at.into(),
+            updated_at: at.into(),
+            build: build.clone(),
+        };
+        self.builds.insert(self.last_build_id, saved.clone());
+        saved
+    }
+}
+impl SavedNinjaBuildRepository for InMemoryUserData {
+    fn create_build(
+        &mut self,
+        name: &str,
+        build: &ManualNinjaBuild,
+        at: &str,
+    ) -> AppResult<SavedNinjaBuild> {
+        Ok(self.insert_build(normalize_name(name)?, build, at))
+    }
+    fn list_builds(&self) -> AppResult<Vec<SavedNinjaBuild>> {
+        let mut all: Vec<_> = self.builds.values().cloned().collect();
+        all.sort_by(|a, b| (&b.updated_at, b.id).cmp(&(&a.updated_at, a.id)));
+        Ok(all)
+    }
+    fn get_build(&self, id: SavedNinjaBuildId) -> AppResult<Option<SavedNinjaBuild>> {
+        Ok(self.builds.get(&id.0).cloned())
+    }
+    fn rename_build(
+        &mut self,
+        id: SavedNinjaBuildId,
+        name: &str,
+        at: &str,
+    ) -> AppResult<SavedNinjaBuild> {
+        let name = normalize_name(name)?;
+        let saved = self.build_mut(id)?;
+        saved.name = name;
+        saved.updated_at = at.into();
+        Ok(saved.clone())
+    }
+    fn replace_build(
+        &mut self,
+        id: SavedNinjaBuildId,
+        build: &ManualNinjaBuild,
+        at: &str,
+    ) -> AppResult<SavedNinjaBuild> {
+        let saved = self.build_mut(id)?;
+        saved.build = build.clone();
+        saved.updated_at = at.into();
+        Ok(saved.clone())
+    }
+    fn duplicate_build(
+        &mut self,
+        id: SavedNinjaBuildId,
+        name: &str,
+        at: &str,
+    ) -> AppResult<SavedNinjaBuild> {
+        let name = normalize_name(name)?;
+        let source = self
+            .builds
+            .get(&id.0)
+            .cloned()
+            .ok_or(UserDataError::BuildNotFound(id))?;
+        Ok(self.insert_build(name, &source.build, at))
+    }
+    fn delete_build(&mut self, id: SavedNinjaBuildId) -> AppResult<()> {
+        self.builds
+            .remove(&id.0)
+            .map(|_| ())
+            .ok_or_else(|| UserDataError::BuildNotFound(id).into())
     }
 }
 

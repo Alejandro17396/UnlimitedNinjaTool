@@ -28,6 +28,8 @@ Es un alias confirmado de `FINAL_DAMAGE`. La equivalencia se registra explícita
 ## Nature
 `NONE`, `FIRE`, `WATER`, `EARTH`, `WIND`, `THUNDER`.
 
+Ningún ninja tiene Nature intrínseca: es una elección de la build (`ProfileNinja`, ADR-002). Sólo cambia un resultado a través de efectos cuyo selector usa `natures`; el Ninja Builder (M6) informa cuántos efectos resueltos del ninja lo hacen y no finge efecto cuando son cero.
+
 `NONE`/chakra inactivo es mecánico.
 
 ## Surpass limit

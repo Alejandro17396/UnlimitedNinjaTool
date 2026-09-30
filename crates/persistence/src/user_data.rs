@@ -7,7 +7,10 @@ use domain::*;
 use rusqlite::{Connection, OptionalExtension, Transaction, TransactionBehavior, params};
 use std::{collections::HashMap, path::Path, time::Duration};
 
-const MIGRATIONS: &[&str] = &[include_str!("../migrations/user/001_saved_loadouts.sql")];
+const MIGRATIONS: &[&str] = &[
+    include_str!("../migrations/user/001_saved_loadouts.sql"),
+    include_str!("../migrations/user/002_saved_ninja_builds.sql"),
+];
 
 pub struct SqliteUserData {
     connection: Connection,
@@ -280,6 +283,247 @@ impl<L: SavedLoadoutKind> SavedLoadoutRepository<L> for SqliteUserData {
         let changed = tx.execute(&format!("DELETE FROM {loadouts} WHERE id = ?1"), [id.0])?;
         if changed == 0 {
             return Err(UserDataError::NotFound(id).into());
+        }
+        tx.commit()?;
+        Ok(())
+    }
+}
+
+// ---- Saved Ninja Builds (M6.1): one head row plus the two loadouts' selections, all by value.
+const BUILD_EQUIPMENT_SLOTS: &str = "saved_ninja_build_equipment_slots";
+const BUILD_ACCESSORY_SLOTS: &str = "saved_ninja_build_accessory_slots";
+
+fn insert_build_slots<L: SavedLoadoutKind>(
+    tx: &Transaction,
+    table: &str,
+    id: i64,
+    loadout: &L,
+) -> AppResult<()> {
+    for [slot, set_id, piece_id, stage] in selection_rows(loadout)? {
+        tx.execute(
+            &format!(
+                "INSERT INTO {table}(build_id, slot, set_id, piece_id, stage) VALUES (?1,?2,?3,?4,?5)"
+            ),
+            params![id, slot, set_id, piece_id, stage],
+        )?;
+    }
+    Ok(())
+}
+fn insert_build_parts(tx: &Transaction, id: i64, build: &ManualNinjaBuild) -> AppResult<()> {
+    insert_build_slots(tx, BUILD_EQUIPMENT_SLOTS, id, &build.equipment)?;
+    insert_build_slots(tx, BUILD_ACCESSORY_SLOTS, id, &build.accessories)
+}
+fn build_slots(
+    connection: &Connection,
+    table: &str,
+    id: i64,
+) -> AppResult<serde_json::Map<String, serde_json::Value>> {
+    let mut stmt = connection.prepare(&format!(
+        "SELECT slot, set_id, piece_id, stage FROM {table} WHERE build_id = ?1"
+    ))?;
+    let mut map = serde_json::Map::new();
+    for row in stmt.query_map([id], |r| {
+        Ok((
+            r.get::<_, String>(0)?,
+            r.get::<_, String>(1)?,
+            r.get::<_, String>(2)?,
+            r.get::<_, String>(3)?,
+        ))
+    })? {
+        let (slot, set_id, piece_id, stage) = row?;
+        map.insert(
+            slot,
+            serde_json::json!({"set_id": set_id, "piece_id": piece_id, "stage": stage}),
+        );
+    }
+    Ok(map)
+}
+fn read_build(
+    connection: &Connection,
+    id: SavedNinjaBuildId,
+) -> AppResult<Option<SavedNinjaBuild>> {
+    let head: Option<(String, String, String, String, String, String)> = connection
+        .query_row(
+            "SELECT name, created_at, updated_at, character_id, nature, awakening_stage
+             FROM saved_ninja_builds WHERE id = ?1",
+            [id.0],
+            |r| {
+                Ok((
+                    r.get(0)?,
+                    r.get(1)?,
+                    r.get(2)?,
+                    r.get(3)?,
+                    r.get(4)?,
+                    r.get(5)?,
+                ))
+            },
+        )
+        .optional()?;
+    let Some((name, created_at, updated_at, character_id, nature, awakening_stage)) = head else {
+        return Ok(None);
+    };
+    let build = serde_json::from_value(serde_json::json!({
+        "profile": {
+            "character_id": character_id,
+            "nature": nature,
+            "awakening_stage": awakening_stage,
+        },
+        "equipment": build_slots(connection, BUILD_EQUIPMENT_SLOTS, id.0)?,
+        "accessories": build_slots(connection, BUILD_ACCESSORY_SLOTS, id.0)?,
+    }))?;
+    Ok(Some(SavedNinjaBuild {
+        id,
+        name,
+        created_at,
+        updated_at,
+        build,
+    }))
+}
+fn required_build(connection: &Connection, id: SavedNinjaBuildId) -> AppResult<SavedNinjaBuild> {
+    Ok(read_build(connection, id)?.ok_or(UserDataError::BuildNotFound(id))?)
+}
+fn nature_text(nature: &Nature) -> AppResult<String> {
+    crate::enum_text(nature)
+}
+fn insert_build_head(
+    tx: &Transaction,
+    name: &str,
+    build: &ManualNinjaBuild,
+    at: &str,
+) -> AppResult<i64> {
+    tx.execute(
+        "INSERT INTO saved_ninja_builds(name, created_at, updated_at, character_id, nature, awakening_stage)
+         VALUES (?1,?2,?2,?3,?4,?5)",
+        params![
+            name,
+            at,
+            build.profile.character_id.0,
+            nature_text(&build.profile.nature)?,
+            build.profile.awakening_stage.0
+        ],
+    )?;
+    Ok(tx.last_insert_rowid())
+}
+
+impl SavedNinjaBuildRepository for SqliteUserData {
+    fn create_build(
+        &mut self,
+        name: &str,
+        build: &ManualNinjaBuild,
+        at: &str,
+    ) -> AppResult<SavedNinjaBuild> {
+        let name = normalize_name(name)?;
+        let tx = self
+            .connection
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let id = insert_build_head(&tx, &name, build, at)?;
+        insert_build_parts(&tx, id, build)?;
+        let saved = required_build(&tx, SavedNinjaBuildId(id))?;
+        tx.commit()?;
+        Ok(saved)
+    }
+    fn list_builds(&self) -> AppResult<Vec<SavedNinjaBuild>> {
+        // One read transaction: every build comes from the same state.
+        let tx = self.connection.unchecked_transaction()?;
+        let ids = {
+            let mut stmt =
+                tx.prepare("SELECT id FROM saved_ninja_builds ORDER BY updated_at DESC, id DESC")?;
+            stmt.query_map([], |r| r.get::<_, i64>(0))?
+                .collect::<rusqlite::Result<Vec<_>>>()?
+        };
+        let builds = ids
+            .into_iter()
+            .map(|id| required_build(&tx, SavedNinjaBuildId(id)))
+            .collect::<AppResult<Vec<_>>>()?;
+        tx.commit()?;
+        Ok(builds)
+    }
+    fn get_build(&self, id: SavedNinjaBuildId) -> AppResult<Option<SavedNinjaBuild>> {
+        let tx = self.connection.unchecked_transaction()?;
+        let saved = read_build(&tx, id)?;
+        tx.commit()?;
+        Ok(saved)
+    }
+    fn rename_build(
+        &mut self,
+        id: SavedNinjaBuildId,
+        name: &str,
+        at: &str,
+    ) -> AppResult<SavedNinjaBuild> {
+        let name = normalize_name(name)?;
+        let tx = self
+            .connection
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let changed = tx.execute(
+            "UPDATE saved_ninja_builds SET name = ?1, updated_at = ?2 WHERE id = ?3",
+            params![name, at, id.0],
+        )?;
+        if changed == 0 {
+            return Err(UserDataError::BuildNotFound(id).into());
+        }
+        let saved = required_build(&tx, id)?;
+        tx.commit()?;
+        Ok(saved)
+    }
+    fn replace_build(
+        &mut self,
+        id: SavedNinjaBuildId,
+        build: &ManualNinjaBuild,
+        at: &str,
+    ) -> AppResult<SavedNinjaBuild> {
+        let tx = self
+            .connection
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let changed = tx.execute(
+            "UPDATE saved_ninja_builds
+             SET updated_at = ?1, character_id = ?2, nature = ?3, awakening_stage = ?4
+             WHERE id = ?5",
+            params![
+                at,
+                build.profile.character_id.0,
+                nature_text(&build.profile.nature)?,
+                build.profile.awakening_stage.0,
+                id.0
+            ],
+        )?;
+        if changed == 0 {
+            return Err(UserDataError::BuildNotFound(id).into());
+        }
+        for table in [BUILD_EQUIPMENT_SLOTS, BUILD_ACCESSORY_SLOTS] {
+            tx.execute(&format!("DELETE FROM {table} WHERE build_id = ?1"), [id.0])?;
+        }
+        insert_build_parts(&tx, id.0, build)?;
+        let saved = required_build(&tx, id)?;
+        tx.commit()?;
+        Ok(saved)
+    }
+    fn duplicate_build(
+        &mut self,
+        id: SavedNinjaBuildId,
+        name: &str,
+        at: &str,
+    ) -> AppResult<SavedNinjaBuild> {
+        let name = normalize_name(name)?;
+        let tx = self
+            .connection
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let source = required_build(&tx, id)?;
+        let copy = insert_build_head(&tx, &name, &source.build, at)?;
+        insert_build_parts(&tx, copy, &source.build)?;
+        let saved = required_build(&tx, SavedNinjaBuildId(copy))?;
+        tx.commit()?;
+        Ok(saved)
+    }
+    fn delete_build(&mut self, id: SavedNinjaBuildId) -> AppResult<()> {
+        let tx = self
+            .connection
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        for table in [BUILD_EQUIPMENT_SLOTS, BUILD_ACCESSORY_SLOTS] {
+            tx.execute(&format!("DELETE FROM {table} WHERE build_id = ?1"), [id.0])?;
+        }
+        let changed = tx.execute("DELETE FROM saved_ninja_builds WHERE id = ?1", [id.0])?;
+        if changed == 0 {
+            return Err(UserDataError::BuildNotFound(id).into());
         }
         tx.commit()?;
         Ok(())

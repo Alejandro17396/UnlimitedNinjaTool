@@ -5,9 +5,11 @@ use std::collections::BTreeMap;
 
 mod accessory_build;
 mod equipment_build;
+mod ninja_build;
 mod saved_loadout;
 pub use accessory_build::*;
 pub use equipment_build::*;
+pub use ninja_build::*;
 pub use saved_loadout::*;
 mod assets;
 pub use assets::*;
@@ -35,6 +37,10 @@ macro_rules! enumeration {
         #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
         #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
         pub enum $name { $($variant),+ }
+        impl $name {
+            /// Every value, in declaration order.
+            pub const ALL: &'static [$name] = &[$($name::$variant),+];
+        }
     };
 }
 enumeration!(NinjaRole {
@@ -485,7 +491,11 @@ pub enum Content {
     AccessorySetDefinition(AccessorySetDefinition),
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+/// The user's choices for one Ninja: which Ninja (`character_id`, the same identity that an
+/// `Actor` and an effect's `character_ids` use), the Nature the build assigns to it and its
+/// awakening stage (`BASE` means no awakening). Definition data never lives here (ADR-001/002).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct ProfileNinja {
     pub character_id: ContentId,
     pub nature: Nature,

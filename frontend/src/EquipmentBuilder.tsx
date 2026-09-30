@@ -1,16 +1,16 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import {
   equipmentBuilderApi,
-  errorMessage,
   savedEquipmentApi,
   type EquipmentBuild,
   type EquipmentLoadout,
   type EquipmentOption,
-  type EquipmentSelection,
-  type SemanticOptions,
-  type SetPreview,
+  type EquipmentOptions,
+  type PiecePreview,
   type SlotKey,
+  type WeaponRule,
 } from "./api";
+import { BuilderActions } from "./BuilderActions";
 import { BuildResultTabs } from "./BuildResults";
 import { CatalogueLibrary, StagePicker } from "./CatalogueLibrary";
 import { CollapsibleSection } from "./CollapsibleSection";
@@ -20,7 +20,7 @@ import { LoadoutSlotCard } from "./LoadoutSlotCard";
 import { Media } from "./Media";
 import { LibraryPreview, LoadoutPreview, bonusesFor } from "./PiecePreview";
 import { PopoverProvider } from "./PopoverProvider";
-import { SavedLoadoutsControls } from "./SavedLoadouts";
+import { sameSelection, selectionOf } from "./selections";
 import {
   AdvancedFiltersButton,
   AdvancedFiltersDrawer,
@@ -28,6 +28,7 @@ import {
   SemanticSummary,
   useSemanticFilter,
 } from "./SemanticFilters";
+import { useBuilderOptions } from "./useBuilderOptions";
 import { useEvaluation } from "./useEvaluation";
 
 /** Pieces shown per Equipment Library page (2 columns x 3 rows on desktop). */
@@ -61,16 +62,6 @@ interface PieceEntry {
   variants: EquipmentOption[];
 }
 const slotOf = (o: EquipmentOption) => o.slot.toLowerCase() as SlotKey;
-const selectionOf = (o: EquipmentOption): EquipmentSelection => ({
-  set_id: o.set_id,
-  piece_id: o.piece_id,
-  stage: o.stage,
-});
-const same = (o: EquipmentOption, s: EquipmentSelection | null) =>
-  !!s &&
-  o.set_id === s.set_id &&
-  o.piece_id === s.piece_id &&
-  o.stage === s.stage;
 // Rust supplies stages already ordered per piece; grouping preserves that order.
 function groupPieces(options: EquipmentOption[]): PieceEntry[] {
   const entries = new Map<string, PieceEntry>();
@@ -92,51 +83,36 @@ function groupPieces(options: EquipmentOption[]): PieceEntry[] {
   return [...entries.values()];
 }
 
-export function EquipmentBuilder({
+/**
+ * The Equipment editor: Advanced Filters, Library and Current Loadout over a controlled loadout.
+ * It is the body that both the standalone builder and the Ninja Builder mount; it holds only UI
+ * state (search, filters, pages, the stage chooser) and never evaluates anything itself.
+ *
+ * `previews` are the engine's contextual previews of the equipped pieces. `weaponRules` exist
+ * only inside a Ninja Build: a weapon Rust calls incompatible stays visible and labelled, and
+ * cannot be added or replaced by hand.
+ */
+export function EquipmentEditor({
+  data,
   loadout,
   onChange,
+  previews,
+  weaponRules,
+  actions,
 }: {
+  data: EquipmentOptions;
   loadout: EquipmentLoadout;
   onChange: (next: EquipmentLoadout) => void;
+  previews?: PiecePreview[];
+  weaponRules?: WeaponRule[];
+  /** Toolbar shown above the editor (the standalone builder puts these in its header). */
+  actions?: ReactNode;
 }) {
-  const [options, setOptions] = useState<EquipmentOption[]>();
-  const [sets, setSets] = useState<SetPreview[]>([]);
-  const [semanticOptions, setSemanticOptions] = useState<SemanticOptions>();
-  const [optionsError, setOptionsError] = useState("");
-  const [attempt, setAttempt] = useState(0);
+  const options = data.pieces;
+  const sets = data.sets ?? [];
   const [choosing, setChoosing] = useState<string>();
-  useEffect(() => {
-    let current = true;
-    setOptionsError("");
-    setOptions(undefined);
-    equipmentBuilderApi
-      .options()
-      .then((r) => {
-        if (current) {
-          setOptions(r.pieces);
-          setSets(r.sets ?? []);
-          setSemanticOptions(r.semantic);
-        }
-      })
-      .catch((e) => {
-        if (current) setOptionsError(errorMessage(e));
-      });
-    return () => {
-      current = false;
-    };
-  }, [attempt]);
-  const evaluation = useEvaluation(
-    options ? loadout : undefined,
-    equipmentBuilderApi.evaluate,
-  );
-  const semantic = useSemanticFilter(
-    semanticOptions,
-    equipmentBuilderApi.filter,
-  );
-  const pieces = useMemo(
-    () => (options ? groupPieces(options) : []),
-    [options],
-  );
+  const semantic = useSemanticFilter(data.semantic, equipmentBuilderApi.filter);
+  const pieces = useMemo(() => groupPieces(options), [options]);
   const filters = useMemo(
     () => [
       {
@@ -154,13 +130,229 @@ export function EquipmentBuilder({
     ],
     [],
   );
+  const ruleFor = (kind: string | null) =>
+    kind ? weaponRules?.find((r) => r.kind === kind) : undefined;
+  const blocked = (option: EquipmentOption) =>
+    option.slot === "WEAPON" &&
+    ruleFor(option.weapon_kind)?.compatibility === "INCOMPATIBLE";
   // A slot holds one piece: placing into an occupied slot replaces its content.
-  const place = (slot: SlotKey, option: EquipmentOption | null) =>
+  const place = (slot: SlotKey, option: EquipmentOption | null) => {
+    if (option && blocked(option)) return;
     onChange({ ...loadout, [slot]: option ? selectionOf(option) : null });
+  };
   const equippedOption = (slot: SlotKey) =>
-    options?.find((o) => same(o, loadout[slot]));
+    options.find((o) => sameSelection(o, loadout[slot]));
   const equippedCount = Object.values(loadout).filter(Boolean).length;
-  const error = optionsError || evaluation.error;
+  return (
+    <>
+      {actions && <div className="editor-toolbar">{actions}</div>}
+      <AdvancedFiltersDrawer filter={semantic} />
+      <CatalogueLibrary
+        label={t("ebLibrary")}
+        items={pieces}
+        itemKey={(p) => p.key}
+        searchText={(p) => `${p.title} ${slotLabel(p.slot)}`}
+        searchPlaceholder={t("ebSearchPlaceholder")}
+        filters={filters}
+        pageSize={LIBRARY_PAGE_SIZE}
+        toolbarExtra={
+          <AdvancedFiltersButton
+            filter={semantic}
+            count={semantic.applied?.criteria.length ?? 0}
+          />
+        }
+        prefilter={(p) => semantic.allows(p.variants[0].set_id)}
+        belowControls={(visible) => (
+          <SemanticSummary filter={semantic} visible={visible} />
+        )}
+        renderItem={(p) => {
+          const occupied = loadout[p.slot];
+          const match = semantic.matchFor(p.variants[0].set_id);
+          const equipped = p.variants.find((o) => sameSelection(o, occupied));
+          const stages = p.variants.map((o) => o.stage);
+          const action = t(occupied ? "libReplace" : "libAdd");
+          const rule = blocked(p.variants[0])
+            ? ruleFor(p.variants[0].weapon_kind)
+            : undefined;
+          const reasonId = `reason-${p.key}`;
+          return (
+            <article
+              className={rule ? "library-card incompatible" : "library-card"}
+            >
+              <DetailsPopover
+                label={tf("pvLibraryLabel", { title: p.title })}
+                className="preview-trigger"
+                panelClassName="builder-preview"
+                panelSize={{ width: 440, height: 480 }}
+                content={
+                  <LibraryPreview
+                    title={p.title}
+                    setName={p.set_name}
+                    kindLabel={t("pvType")}
+                    kind={p.kind}
+                    variants={p.variants.map((o) => ({
+                      stage: o.stage,
+                      stageLabel: o.stage,
+                      stats: o.stats,
+                    }))}
+                    bonusesAt={(stage) =>
+                      bonusesFor(sets, p.variants[0].set_id, stage)
+                    }
+                  />
+                }
+              >
+                <Media id={p.asset_id} name={p.title} className="piece-image" />
+              </DetailsPopover>
+              <div className="library-card-body">
+                <strong>{p.title}</strong>
+                <span className="muted">
+                  {slotLabel(p.slot)} · {stages.join(" / ")}
+                </span>
+                {equipped && (
+                  <span className="tag">
+                    {tf("libEquipped", { stage: equipped.stage })}
+                  </span>
+                )}
+                {rule && (
+                  <>
+                    <span className="tag warning-tag">
+                      {t("nbIncompatible")}
+                    </span>
+                    <small id={reasonId} className="muted">
+                      {rule.reason}
+                    </small>
+                  </>
+                )}
+                {match && (
+                  <MatchBadge filter={semantic} match={match} title={p.title} />
+                )}
+              </div>
+              <button
+                aria-label={tf("libAction", { action, title: p.title })}
+                aria-describedby={rule ? reasonId : undefined}
+                aria-expanded={
+                  stages.length > 1 && !rule ? choosing === p.key : undefined
+                }
+                disabled={!!rule}
+                onClick={() => {
+                  if (stages.length === 1) {
+                    place(p.slot, p.variants[0]);
+                    setChoosing(undefined);
+                  } else setChoosing(p.key);
+                }}
+              >
+                {action}
+              </button>
+              {choosing === p.key && !rule && (
+                <StagePicker
+                  title={p.title}
+                  stages={stages}
+                  onCancel={() => setChoosing(undefined)}
+                  onPick={(stage) => {
+                    place(
+                      p.slot,
+                      p.variants.find((o) => o.stage === stage) ?? null,
+                    );
+                    setChoosing(undefined);
+                  }}
+                />
+              )}
+            </article>
+          );
+        }}
+      />
+      <CollapsibleSection
+        className="current-loadout"
+        label={t("ebLoadout")}
+        summary={tf("ebEquippedCount", { count: equippedCount })}
+      >
+        <div className="loadout-slots">
+          {slots.map(({ key }) => {
+            const option = equippedOption(key);
+            const variants = option
+              ? options.filter(
+                  (o) =>
+                    o.set_id === option.set_id &&
+                    o.piece_id === option.piece_id,
+                )
+              : [];
+            const rule =
+              option && blocked(option)
+                ? ruleFor(option.weapon_kind)
+                : undefined;
+            return (
+              <LoadoutSlotCard
+                key={key}
+                label={slotLabel(key)}
+                piece={
+                  option && {
+                    title: `${option.set_name} ${option.name}`,
+                    imageId: option.asset_id,
+                    stage: option.stage,
+                    stages: variants.map((o) => o.stage),
+                    stats: option.stats,
+                  }
+                }
+                warning={rule?.reason ?? undefined}
+                onStage={(stage) =>
+                  place(key, variants.find((o) => o.stage === stage) ?? null)
+                }
+                onRemove={() => place(key, null)}
+                preview={
+                  option && (
+                    <LoadoutPreview
+                      preview={previews?.find(
+                        (pv) => pv.slot === key.toUpperCase(),
+                      )}
+                      current={{
+                        piece_id: option.piece_id,
+                        stage: option.stage,
+                        title: `${option.set_name} ${option.name}`,
+                      }}
+                    />
+                  )
+                }
+              />
+            );
+          })}
+        </div>
+      </CollapsibleSection>
+    </>
+  );
+}
+
+/** The editor with its own Library data, for hosts that have no other use for the options. */
+export function EquipmentPane(props: {
+  loadout: EquipmentLoadout;
+  onChange: (next: EquipmentLoadout) => void;
+  previews?: PiecePreview[];
+  weaponRules?: WeaponRule[];
+  actions?: ReactNode;
+}) {
+  const options = useBuilderOptions(equipmentBuilderApi.options);
+  if (options.error)
+    return (
+      <div role="alert" className="error">
+        {options.error} <button onClick={options.retry}>{t("retry")}</button>
+      </div>
+    );
+  if (!options.data) return <p role="status">{t("ebLoading")}</p>;
+  return <EquipmentEditor data={options.data} {...props} />;
+}
+
+export function EquipmentBuilder({
+  loadout,
+  onChange,
+}: {
+  loadout: EquipmentLoadout;
+  onChange: (next: EquipmentLoadout) => void;
+}) {
+  const options = useBuilderOptions(equipmentBuilderApi.options);
+  const evaluation = useEvaluation(
+    options.data ? loadout : undefined,
+    equipmentBuilderApi.evaluate,
+  );
+  const error = options.error || evaluation.error;
   const result = evaluation.result;
   return (
     <PopoverProvider scope="equipment-builder">
@@ -171,26 +363,21 @@ export function EquipmentBuilder({
             <h1>{t("EquipmentBuilder")}</h1>
             <p className="muted">{t("ebIntro")}</p>
           </div>
-          <div className="builder-actions">
-            <SavedLoadoutsControls
-              kind="equipment"
-              api={savedEquipmentApi}
-              loadout={loadout}
-              onApply={onChange}
-            />
-            <button onClick={() => onChange(emptyLoadout())}>
-              {t("ebClearAll")}
-            </button>
-          </div>
+          <BuilderActions
+            kind="equipment"
+            api={savedEquipmentApi}
+            loadout={loadout}
+            onChange={onChange}
+            empty={emptyLoadout}
+          />
         </header>
         <p className="notice">{t("ebNotice")}</p>
-        <AdvancedFiltersDrawer filter={semantic} />
         {error && (
           <div role="alert" className="error">
             {error}{" "}
             <button
               onClick={() => {
-                if (optionsError) setAttempt((a) => a + 1);
+                if (options.error) options.retry();
                 else evaluation.retry();
               }}
             >
@@ -198,167 +385,15 @@ export function EquipmentBuilder({
             </button>
           </div>
         )}
-        {!options && !error && <p role="status">{t("ebLoading")}</p>}
-        {options && (
+        {!options.data && !error && <p role="status">{t("ebLoading")}</p>}
+        {options.data && (
           <>
-            <CatalogueLibrary
-              label={t("ebLibrary")}
-              items={pieces}
-              itemKey={(p) => p.key}
-              searchText={(p) => `${p.title} ${slotLabel(p.slot)}`}
-              searchPlaceholder={t("ebSearchPlaceholder")}
-              filters={filters}
-              pageSize={LIBRARY_PAGE_SIZE}
-              toolbarExtra={
-                <AdvancedFiltersButton
-                  filter={semantic}
-                  count={semantic.applied?.criteria.length ?? 0}
-                />
-              }
-              prefilter={(p) => semantic.allows(p.variants[0].set_id)}
-              belowControls={(visible) => (
-                <SemanticSummary filter={semantic} visible={visible} />
-              )}
-              renderItem={(p) => {
-                const occupied = loadout[p.slot];
-                const match = semantic.matchFor(p.variants[0].set_id);
-                const equipped = p.variants.find((o) => same(o, occupied));
-                const stages = p.variants.map((o) => o.stage);
-                const action = t(occupied ? "libReplace" : "libAdd");
-                return (
-                  <article className="library-card">
-                    <DetailsPopover
-                      label={tf("pvLibraryLabel", { title: p.title })}
-                      className="preview-trigger"
-                      panelClassName="builder-preview"
-                      panelSize={{ width: 440, height: 480 }}
-                      content={
-                        <LibraryPreview
-                          title={p.title}
-                          setName={p.set_name}
-                          kindLabel={t("pvType")}
-                          kind={p.kind}
-                          variants={p.variants.map((o) => ({
-                            stage: o.stage,
-                            stageLabel: o.stage,
-                            stats: o.stats,
-                          }))}
-                          bonusesAt={(stage) =>
-                            bonusesFor(sets, p.variants[0].set_id, stage)
-                          }
-                        />
-                      }
-                    >
-                      <Media
-                        id={p.asset_id}
-                        name={p.title}
-                        className="piece-image"
-                      />
-                    </DetailsPopover>
-                    <div className="library-card-body">
-                      <strong>{p.title}</strong>
-                      <span className="muted">
-                        {slotLabel(p.slot)} · {stages.join(" / ")}
-                      </span>
-                      {equipped && (
-                        <span className="tag">
-                          {tf("libEquipped", { stage: equipped.stage })}
-                        </span>
-                      )}
-                      {match && (
-                        <MatchBadge
-                          filter={semantic}
-                          match={match}
-                          title={p.title}
-                        />
-                      )}
-                    </div>
-                    <button
-                      aria-label={tf("libAction", { action, title: p.title })}
-                      aria-expanded={
-                        stages.length > 1 ? choosing === p.key : undefined
-                      }
-                      onClick={() => {
-                        if (stages.length === 1) {
-                          place(p.slot, p.variants[0]);
-                          setChoosing(undefined);
-                        } else setChoosing(p.key);
-                      }}
-                    >
-                      {action}
-                    </button>
-                    {choosing === p.key && (
-                      <StagePicker
-                        title={p.title}
-                        stages={stages}
-                        onCancel={() => setChoosing(undefined)}
-                        onPick={(stage) => {
-                          place(
-                            p.slot,
-                            p.variants.find((o) => o.stage === stage) ?? null,
-                          );
-                          setChoosing(undefined);
-                        }}
-                      />
-                    )}
-                  </article>
-                );
-              }}
+            <EquipmentEditor
+              data={options.data}
+              loadout={loadout}
+              onChange={onChange}
+              previews={result?.previews}
             />
-            <CollapsibleSection
-              className="current-loadout"
-              label={t("ebLoadout")}
-              summary={tf("ebEquippedCount", { count: equippedCount })}
-            >
-              <div className="loadout-slots">
-                {slots.map(({ key }) => {
-                  const option = equippedOption(key);
-                  const variants = option
-                    ? options.filter(
-                        (o) =>
-                          o.set_id === option.set_id &&
-                          o.piece_id === option.piece_id,
-                      )
-                    : [];
-                  return (
-                    <LoadoutSlotCard
-                      key={key}
-                      label={slotLabel(key)}
-                      piece={
-                        option && {
-                          title: `${option.set_name} ${option.name}`,
-                          imageId: option.asset_id,
-                          stage: option.stage,
-                          stages: variants.map((o) => o.stage),
-                          stats: option.stats,
-                        }
-                      }
-                      onStage={(stage) =>
-                        place(
-                          key,
-                          variants.find((o) => o.stage === stage) ?? null,
-                        )
-                      }
-                      onRemove={() => place(key, null)}
-                      preview={
-                        option && (
-                          <LoadoutPreview
-                            preview={result?.previews?.find(
-                              (pv) => pv.slot === key.toUpperCase(),
-                            )}
-                            current={{
-                              piece_id: option.piece_id,
-                              stage: option.stage,
-                              title: `${option.set_name} ${option.name}`,
-                            }}
-                          />
-                        )
-                      }
-                    />
-                  );
-                })}
-              </div>
-            </CollapsibleSection>
             <section
               className="builder-results"
               aria-label={t("ebResults")}

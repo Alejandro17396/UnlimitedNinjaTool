@@ -1,0 +1,147 @@
+import type { RefObject } from "react";
+import type {
+  NatureCode,
+  NinjaAttribute,
+  NinjaOptions,
+  NinjaProfile,
+} from "./api";
+import { t, tf } from "./i18n";
+import { Media } from "./Media";
+
+const number = new Intl.NumberFormat("en-US");
+export const attributeText = (a: Pick<NinjaAttribute, "value">) =>
+  a.value === null ? t("nbNotRecorded") : number.format(a.value);
+
+/**
+ * The selected Ninja, always recognisable: portrait, identity, registered attributes with their
+ * growth, and the two choices that belong to the build (Nature and Awakening). Everything shown
+ * is what the catalogue records or what Rust answered; no attribute is combined with anything.
+ */
+export function NinjaCard({
+  profile,
+  options,
+  natureSelectors,
+  changeRef,
+  detailsRef,
+  onNature,
+  onAwakening,
+  onChange,
+  onDetails,
+}: {
+  profile: NinjaProfile;
+  /** Absent while Rust is still answering for this Ninja. */
+  options: NinjaOptions | undefined;
+  /** Resolved effects that select by Nature, from the last evaluation (unknown before it). */
+  natureSelectors: number | undefined;
+  changeRef: RefObject<HTMLButtonElement | null>;
+  detailsRef: RefObject<HTMLButtonElement | null>;
+  onNature: (nature: NatureCode) => void;
+  onAwakening: (stage: string) => void;
+  onChange: () => void;
+  onDetails: () => void;
+}) {
+  const known = options?.awakening_stages.some(
+    (s) => s.stage === profile.awakening_stage,
+  );
+  return (
+    <section className="ninja-card" aria-label={t("nbSelected")}>
+      <Media
+        id={options?.portrait_id}
+        name={options?.name ?? profile.character_id}
+        className="ninja-portrait"
+      />
+      <div className="ninja-identity">
+        <span className="eyebrow">{t("nbNinja")}</span>
+        <h2>{options?.name ?? t("nbLoadingNinja")}</h2>
+        {options && (
+          <p className="muted">
+            {[options.role.label, options.combat_type?.label, options.rating]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
+        )}
+        <div className="ninja-actions">
+          <button ref={changeRef} onClick={onChange}>
+            {t("nbChangeNinja")}
+          </button>
+          <button ref={detailsRef} disabled={!options} onClick={onDetails}>
+            {t("nbDetails")}
+          </button>
+        </div>
+      </div>
+      <dl className="ninja-attributes" aria-label={t("nbAttributes")}>
+        {(options?.attributes ?? []).map((a) => (
+          <div key={a.code}>
+            <dt>{a.label}</dt>
+            <dd>
+              {attributeText(a)}
+              {a.growth !== null && (
+                <small>{tf("nbGrowth", { value: a.growth })}</small>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <div className="ninja-choices">
+        <label>
+          {t("nbNature")}
+          <select
+            value={profile.nature}
+            disabled={!options}
+            onChange={(e) => onNature(e.target.value as NatureCode)}
+          >
+            {(
+              options?.natures ?? [
+                { code: profile.nature, label: profile.nature },
+              ]
+            ).map((n) => (
+              <option key={n.code} value={n.code}>
+                {n.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        {natureSelectors !== undefined && (
+          <small className="muted">
+            {natureSelectors === 0
+              ? t("nbNatureNoEffect")
+              : tf(
+                  natureSelectors === 1
+                    ? "nbNatureEffectsOne"
+                    : "nbNatureEffects",
+                  {
+                    count: natureSelectors,
+                  },
+                )}
+          </small>
+        )}
+        <label>
+          {t("nbAwakening")}
+          <select
+            value={profile.awakening_stage}
+            disabled={!options}
+            onChange={(e) => onAwakening(e.target.value)}
+          >
+            {(options?.awakening_stages ?? []).map((s) => (
+              <option key={s.stage} value={s.stage}>
+                {s.label}
+              </option>
+            ))}
+            {options && !known && (
+              <option value={profile.awakening_stage}>
+                {tf("nbAwakeningUnavailable", {
+                  stage: profile.awakening_stage,
+                })}
+              </option>
+            )}
+            {!options && (
+              <option value={profile.awakening_stage}>
+                {profile.awakening_stage}
+              </option>
+            )}
+          </select>
+        </label>
+      </div>
+    </section>
+  );
+}

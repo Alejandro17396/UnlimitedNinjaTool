@@ -12,6 +12,7 @@ import {
 import { AccessoryBuilder, emptyAccessoryLoadout } from "./AccessoryBuilder";
 import { EquipmentBuilder, emptyLoadout } from "./EquipmentBuilder";
 import { t } from "./i18n";
+import { NinjaBuilder, emptyNinjaSession } from "./NinjaBuilder";
 import { RuntimeDetails } from "./RuntimeDetails";
 import { Media } from "./Media";
 import { PopoverProvider } from "./PopoverProvider";
@@ -401,13 +402,20 @@ function Evaluator() {
 }
 export default function App() {
   const [view, setView] = useState<
-    Category | "Evaluator" | "EquipmentBuilder" | "AccessoryBuilder"
+    | Category
+    | "Evaluator"
+    | "EquipmentBuilder"
+    | "AccessoryBuilder"
+    | "NinjaBuilder"
   >("Ninjas");
-  // Session drafts: they survive navigation between views, not an application restart.
+  // Session drafts: they survive navigation between views, not an application restart. The
+  // standalone builders and the Ninja Builder each own their drafts; Saved Loadouts are the
+  // explicit, copying bridge between them.
   const [loadout, setLoadout] = useState(emptyLoadout);
   const [accessoryLoadout, setAccessoryLoadout] = useState(
     emptyAccessoryLoadout,
   );
+  const [ninjaSession, setNinjaSession] = useState(emptyNinjaSession);
   return (
     <div className="app">
       <aside className="sidebar">
@@ -432,6 +440,12 @@ export default function App() {
         </nav>
         <div className="nav-divider" />
         <span className="nav-label">{t("builders")}</span>
+        <button
+          aria-current={view === "NinjaBuilder" ? "page" : undefined}
+          onClick={() => setView("NinjaBuilder")}
+        >
+          {t("NinjaBuilder")}
+        </button>
         <button
           aria-current={view === "EquipmentBuilder" ? "page" : undefined}
           onClick={() => setView("EquipmentBuilder")}
@@ -463,12 +477,16 @@ export default function App() {
             {t("workspace")} <b>/</b> {t(view)}
           </span>
           <span className="tag">
-            {view === "EquipmentBuilder" || view === "AccessoryBuilder"
+            {view === "EquipmentBuilder" ||
+            view === "AccessoryBuilder" ||
+            view === "NinjaBuilder"
               ? t("temporaryBuild")
               : t("readOnly")}
           </span>
         </header>
-        {view === "EquipmentBuilder" ? (
+        {view === "NinjaBuilder" ? (
+          <NinjaBuilder session={ninjaSession} update={setNinjaSession} />
+        ) : view === "EquipmentBuilder" ? (
           <EquipmentBuilder loadout={loadout} onChange={setLoadout} />
         ) : view === "AccessoryBuilder" ? (
           <AccessoryBuilder

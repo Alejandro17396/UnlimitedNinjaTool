@@ -3,7 +3,7 @@
 //! required slots from one set, the 8-piece needs all eight from one set.
 use super::equipment_build::{
     BuildContribution, BuildSource, BuildSummary, GrantedEffect, PreviewState, SelectionIssue,
-    equipment_stage_rank, grant_effects, progression_order, summarize, unbound_wearer,
+    Wearer, equipment_stage_rank, grant_effects, progression_order, summarize, unbound_wearer,
 };
 use super::*;
 
@@ -187,7 +187,20 @@ pub fn evaluate_accessory_build(
     definitions: &[&AccessorySetDefinition],
     stats: &StatCatalogue,
 ) -> Result<AccessoryBuildResult> {
-    let owner = unbound_wearer("accessory");
+    evaluate_accessory_build_for(loadout, definitions, stats, None)
+}
+/// `wearer` is the real Ninja of a Ninja Build; without one the contributions go to an internal
+/// unbound recipient (the standalone builder).
+pub fn evaluate_accessory_build_for(
+    loadout: &ManualAccessoryLoadout,
+    definitions: &[&AccessorySetDefinition],
+    stats: &StatCatalogue,
+    wearer: Option<&Actor>,
+) -> Result<AccessoryBuildResult> {
+    let owner = wearer
+        .cloned()
+        .unwrap_or_else(|| unbound_wearer("accessory"));
+    let bound = wearer.is_some();
     let mut out = EvaluationResult::default();
     let mut ledger = vec![];
     let mut conditional_effects = vec![];
@@ -225,6 +238,7 @@ pub fn evaluate_accessory_build(
                 .map(|entry| BuildContribution {
                     source: source.clone(),
                     entry,
+                    shared_scope: false,
                 }),
         );
         selected.insert(slot, (d.id.clone(), s.stage.clone()));
@@ -295,7 +309,10 @@ pub fn evaluate_accessory_build(
             if let Some(bonus) = chosen {
                 grant_effects(
                     &d.id,
-                    &owner,
+                    Wearer {
+                        actor: &owner,
+                        bound,
+                    },
                     &bonus.effects,
                     &BuildSource {
                         set_id: d.id.clone(),
@@ -362,7 +379,10 @@ pub fn evaluate_accessory_build(
         if let Some(bonus) = chosen.into_iter().next() {
             grant_effects(
                 &d.id,
-                &owner,
+                Wearer {
+                    actor: &owner,
+                    bound,
+                },
                 &bonus.effects,
                 &BuildSource {
                     set_id: d.id.clone(),

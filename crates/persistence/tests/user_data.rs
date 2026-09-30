@@ -468,6 +468,9 @@ fn user_database_is_independent_of_the_catalogue() -> AppResult<()> {
             "saved_accessory_loadouts",
             "saved_equipment_loadout_slots",
             "saved_equipment_loadouts",
+            "saved_ninja_build_accessory_slots",
+            "saved_ninja_build_equipment_slots",
+            "saved_ninja_builds",
             "user_migrations",
         ],
         "no catalogue table and no catalogue migration history"
@@ -499,7 +502,7 @@ fn user_database_is_independent_of_the_catalogue() -> AppResult<()> {
     let version: i64 =
         raw.query_row("SELECT max(version) FROM user_migrations", [], |r| r.get(0))?;
     assert_eq!(
-        version, 1,
+        version, 2,
         "user data has its own schema version, unrelated to the pack version"
     );
     Ok(())
@@ -515,7 +518,7 @@ fn modified_or_newer_migration_history_is_rejected_without_writing() -> AppResul
         }
         let raw = Connection::open(&path)?;
         if newer {
-            raw.execute("INSERT INTO user_migrations VALUES (2,'future')", [])?;
+            raw.execute("INSERT INTO user_migrations VALUES (3,'future')", [])?;
         } else {
             raw.execute(
                 "UPDATE user_migrations SET sql='modified' WHERE version=1",
@@ -546,6 +549,398 @@ fn contract_matches_the_in_memory_reference_implementation() -> AppResult<()> {
         seen.push(serde_json::to_value(repo.get(c.id).unwrap()).unwrap());
         seen.push(serde_json::to_value(repo.get(b.id).unwrap()).unwrap());
         seen
+    }
+    assert_eq!(
+        script(&mut InMemoryUserData::default()),
+        script(&mut SqliteUserData::in_memory()?)
+    );
+    Ok(())
+}
+
+// ---- Saved Ninja Builds (M6.1) ---------------------------------------------------------------
+
+fn profile(ninja: &str, nature: &str, stage: &str) -> ProfileNinja {
+    serde_json::from_value(json!({
+        "character_id": format!("ninja:{ninja}"), "nature": nature, "awakening_stage": stage
+    }))
+    .unwrap()
+}
+fn ninja_build(
+    ninja: &str,
+    nature: &str,
+    stage: &str,
+    equipment: ManualEquipmentLoadout,
+    accessories: ManualAccessoryLoadout,
+) -> ManualNinjaBuild {
+    ManualNinjaBuild {
+        profile: profile(ninja, nature, stage),
+        equipment,
+        accessories,
+    }
+}
+fn full_build() -> ManualNinjaBuild {
+    ninja_build("natsu_dragneel", "FIRE", "AW2", six(), eight())
+}
+fn builds(db: &SqliteUserData) -> Vec<SavedNinjaBuild> {
+    db.list_builds().unwrap()
+}
+
+#[test]
+fn a_saved_ninja_build_round_trips_exactly_and_survives_reopening() -> AppResult<()> {
+    let dir = tempfile::tempdir()?;
+    let path = dir.path().join("user-data.sqlite");
+    let partial = ninja_build(
+        "shodai_hokage",
+        "NONE",
+        "BASE",
+        equipment(&[("armor", "izanami", "R1")]),
+        Default::default(),
+    );
+    let (full, bare, small) = {
+        let mut db = SqliteUserData::open(&path)?;
+        (
+            db.create_build("Full", &full_build(), T0)?,
+            db.create_build(
+                "Ninja only",
+                &ninja_build(
+                    "otsutsuki_jigen",
+                    "THUNDER",
+                    "BASE",
+                    Default::default(),
+                    Default::default(),
+                ),
+                T1,
+            )?,
+            db.create_build("Partial", &partial, T2)?,
+        )
+    };
+    assert_eq!(
+        full.build,
+        full_build(),
+        "six, eight, nature and awakening by value"
+    );
+    assert_eq!(small.build, partial);
+    for _ in 0..2 {
+        let db = SqliteUserData::open(&path)?;
+        assert_eq!(db.get_build(full.id)?.unwrap(), full);
+        assert_eq!(
+            builds(&db),
+            [small.clone(), bare.clone(), full.clone()],
+            "newest update first"
+        );
+        assert_eq!(
+            (full.created_at.as_str(), full.updated_at.as_str()),
+            (T0, T0)
+        );
+    }
+    Ok(())
+}
+#[test]
+fn every_nature_is_stored_and_read_back() -> AppResult<()> {
+    let mut db = SqliteUserData::in_memory()?;
+    for nature in ["NONE", "FIRE", "WATER", "EARTH", "WIND", "THUNDER"] {
+        let draft = ninja_build(
+            "natsu_dragneel",
+            nature,
+            "AW1",
+            Default::default(),
+            Default::default(),
+        );
+        let saved = db.create_build("n", &draft, T0)?;
+        assert_eq!(db.get_build(saved.id)?.unwrap().build, draft);
+    }
+    Ok(())
+}
+#[test]
+fn rename_replace_duplicate_and_delete_keep_the_loadout_rules_and_are_atomic() -> AppResult<()> {
+    let dir = tempfile::tempdir()?;
+    let path = dir.path().join("user-data.sqlite");
+    let mut db = SqliteUserData::open(&path)?;
+    let a = db.create_build("A", &full_build(), T0)?;
+    let renamed = db.rename_build(a.id, "  A2 ", T1)?;
+    assert_eq!(
+        (
+            renamed.name.as_str(),
+            renamed.created_at.as_str(),
+            renamed.updated_at.as_str()
+        ),
+        ("A2", T0, T1)
+    );
+    assert_eq!(renamed.build, full_build());
+
+    // Replace swaps the profile and every selection, removing slots that became empty.
+    let other = ninja_build(
+        "shodai_hokage",
+        "EARTH",
+        "BASE",
+        equipment(&[("weapon", "izanami", "R2")]),
+        accessory(&[("ring", "guren", "BASE")]),
+    );
+    let replaced = db.replace_build(a.id, &other, T2)?;
+    assert_eq!(replaced.build, other);
+    assert_eq!(
+        (
+            replaced.name.as_str(),
+            replaced.created_at.as_str(),
+            replaced.updated_at.as_str()
+        ),
+        ("A2", T0, T2)
+    );
+    let raw = Connection::open(&path)?;
+    assert_eq!(count(&raw, "saved_ninja_build_equipment_slots"), 1);
+    assert_eq!(count(&raw, "saved_ninja_build_accessory_slots"), 1);
+
+    let copy = db.duplicate_build(a.id, "Copy", T2)?;
+    assert_ne!(copy.id, a.id);
+    assert_eq!(copy.build, other);
+    db.replace_build(a.id, &full_build(), T2)?;
+    assert_eq!(
+        db.get_build(copy.id)?.unwrap().build,
+        other,
+        "no link to the original"
+    );
+
+    // Deleting removes the head and its slots only.
+    db.delete_build(a.id)?;
+    assert_eq!(builds(&db), std::slice::from_ref(&copy));
+    assert_eq!(count(&raw, "saved_ninja_builds"), 1);
+    assert_eq!(count(&raw, "saved_ninja_build_equipment_slots"), 1);
+    assert_eq!(count(&raw, "saved_ninja_build_accessory_slots"), 1);
+    let gone = SavedNinjaBuildId(a.id.0);
+    assert!(matches!(
+        error_of(db.delete_build(gone)),
+        UserDataError::BuildNotFound(_)
+    ));
+    assert!(matches!(
+        error_of(db.rename_build(gone, "x", T2)),
+        UserDataError::BuildNotFound(_)
+    ));
+    assert!(matches!(
+        error_of(db.replace_build(gone, &other, T2)),
+        UserDataError::BuildNotFound(_)
+    ));
+    assert!(matches!(
+        error_of(db.duplicate_build(gone, "x", T2)),
+        UserDataError::BuildNotFound(_)
+    ));
+    assert!(db.get_build(gone)?.is_none());
+    let next = db.create_build("Next", &other, T2)?;
+    assert!(
+        next.id > copy.id && next.id.0 > a.id.0,
+        "identities are never reused"
+    );
+    Ok(())
+}
+#[test]
+fn names_follow_the_loadout_rules_on_every_ninja_build_write() -> AppResult<()> {
+    let mut db = SqliteUserData::in_memory()?;
+    let ok = db.create_build(&"x".repeat(80), &full_build(), T0)?;
+    for bad in ["", "   ", &"x".repeat(81)] {
+        assert!(matches!(
+            error_of(db.create_build(bad, &full_build(), T1)),
+            UserDataError::InvalidName(_)
+        ));
+        assert!(matches!(
+            error_of(db.rename_build(ok.id, bad, T1)),
+            UserDataError::InvalidName(_)
+        ));
+        assert!(matches!(
+            error_of(db.duplicate_build(ok.id, bad, T1)),
+            UserDataError::InvalidName(_)
+        ));
+    }
+    assert_eq!(builds(&db), std::slice::from_ref(&ok), "nothing changed");
+    let twin = db.create_build(&ok.name, &full_build(), T1)?;
+    assert_ne!(twin.id, ok.id, "names may repeat");
+    Ok(())
+}
+#[test]
+fn a_failed_ninja_build_write_rolls_back_completely() -> AppResult<()> {
+    let dir = tempfile::tempdir()?;
+    let path = dir.path().join("user-data.sqlite");
+    let mut db = SqliteUserData::open(&path)?;
+    let keep = db.create_build(
+        "Keep",
+        &ninja_build(
+            "natsu_dragneel",
+            "FIRE",
+            "BASE",
+            equipment(&[("armor", "izanami", "BASE")]),
+            Default::default(),
+        ),
+        T0,
+    )?;
+    let raw = Connection::open(&path)?;
+    raw.execute_batch(
+        "CREATE TRIGGER fail_ring BEFORE INSERT ON saved_ninja_build_accessory_slots
+         WHEN NEW.slot = 'ring' BEGIN SELECT RAISE(ABORT, 'injected failure'); END;",
+    )?;
+    // The accessory insert fails after the head and the equipment rows were written.
+    assert!(db.create_build("Broken", &full_build(), T1).is_err());
+    assert_eq!(count(&raw, "saved_ninja_builds"), 1);
+    assert_eq!(count(&raw, "saved_ninja_build_equipment_slots"), 1);
+    assert!(db.replace_build(keep.id, &full_build(), T2).is_err());
+    assert_eq!(
+        db.get_build(keep.id)?.unwrap(),
+        keep,
+        "profile, slots and timestamps intact"
+    );
+    Ok(())
+}
+#[test]
+fn storage_enforces_the_ninja_build_invariants_and_keeps_no_reference_out() -> AppResult<()> {
+    let dir = tempfile::tempdir()?;
+    let path = dir.path().join("user-data.sqlite");
+    drop(SqliteUserData::open(&path)?);
+    let raw = Connection::open(&path)?;
+    raw.pragma_update(None, "foreign_keys", true)?;
+    let head = |name: &str, nature: &str, stage: &str| {
+        raw.execute(
+            "INSERT INTO saved_ninja_builds(name,created_at,updated_at,character_id,nature,awakening_stage)
+             VALUES (?1,'a','a','ninja:x',?2,?3)",
+            [name, nature, stage],
+        )
+    };
+    assert!(head("", "NONE", "BASE").is_err());
+    assert!(head(" padded ", "NONE", "BASE").is_err());
+    assert!(
+        head("ok", "PLASMA", "BASE").is_err(),
+        "only the six Natures"
+    );
+    assert!(head("ok", "NONE", "").is_err());
+    assert!(head("ok", "FIRE", "BASE").is_ok());
+    assert!(
+        raw.execute(
+            "INSERT INTO saved_ninja_build_equipment_slots VALUES (1,'necklace','s','p','BASE')",
+            []
+        )
+        .is_err(),
+        "an accessory slot is not an equipment slot"
+    );
+    assert!(
+        raw.execute(
+            "INSERT INTO saved_ninja_build_accessory_slots VALUES (1,'weapon','s','p','BASE')",
+            []
+        )
+        .is_err()
+    );
+    assert!(
+        raw.execute(
+            "INSERT INTO saved_ninja_build_equipment_slots VALUES (99,'belt','s','p','BASE')",
+            []
+        )
+        .is_err(),
+        "no orphan slots"
+    );
+    // The only foreign keys are slot -> its own build: nothing leaves toward the catalogue or
+    // toward the Saved Loadouts, so a build is a copy.
+    let targets = |table: &str| -> Vec<String> {
+        raw.prepare(&format!(
+            "SELECT \"table\" FROM pragma_foreign_key_list('{table}')"
+        ))
+        .unwrap()
+        .query_map([], |r| r.get(0))
+        .unwrap()
+        .map(Result::unwrap)
+        .collect()
+    };
+    assert!(targets("saved_ninja_builds").is_empty());
+    assert_eq!(
+        targets("saved_ninja_build_equipment_slots"),
+        ["saved_ninja_builds"]
+    );
+    assert_eq!(
+        targets("saved_ninja_build_accessory_slots"),
+        ["saved_ninja_builds"]
+    );
+    Ok(())
+}
+#[test]
+fn migration_002_upgrades_an_existing_m5e_database_without_touching_its_loadouts() -> AppResult<()>
+{
+    let dir = tempfile::tempdir()?;
+    let path = dir.path().join("user-data.sqlite");
+    // A database exactly as M5E left it: migration 001 only, with a saved loadout.
+    let migration_one = include_str!("../migrations/user/001_saved_loadouts.sql");
+    {
+        let raw = Connection::open(&path)?;
+        raw.execute_batch(
+            "CREATE TABLE user_migrations (version INTEGER PRIMARY KEY, sql TEXT NOT NULL)",
+        )?;
+        raw.execute_batch(migration_one)?;
+        raw.execute(
+            "INSERT INTO user_migrations VALUES (1, ?1)",
+            [migration_one],
+        )?;
+        raw.execute("INSERT INTO saved_equipment_loadouts(name,created_at,updated_at) VALUES ('Old','a','a')", [])?;
+        raw.execute("INSERT INTO saved_equipment_loadout_slots VALUES (1,'armor','equipment_set:izanami','equipment_piece:izanami_armor','R1')", [])?;
+    }
+    let mut db = SqliteUserData::open(&path)?;
+    let old = SavedLoadoutRepository::<ManualEquipmentLoadout>::list(&db)?;
+    assert_eq!(old.len(), 1);
+    assert_eq!(old[0].name, "Old");
+    assert!(old[0].loadout.armor.is_some());
+    assert!(builds(&db).is_empty());
+    db.create_build("New", &full_build(), T0)?;
+    drop(db);
+    let raw = Connection::open(&path)?;
+    let history: Vec<i64> = raw
+        .prepare("SELECT version FROM user_migrations ORDER BY version")?
+        .query_map([], |r| r.get(0))?
+        .collect::<rusqlite::Result<_>>()?;
+    assert_eq!(history, [1, 2]);
+    assert_eq!(count(&raw, "saved_equipment_loadouts"), 1);
+    // Reopening applies nothing twice.
+    drop(SqliteUserData::open(&path)?);
+    assert_eq!(count(&raw, "user_migrations"), 2);
+    Ok(())
+}
+#[test]
+fn ninja_builds_and_saved_loadouts_do_not_interfere() -> AppResult<()> {
+    let mut db = SqliteUserData::in_memory()?;
+    let loadout = create_equipment(&mut db, "Six", &six(), T0);
+    let saved = db.create_build("Build", &full_build(), T0)?;
+    assert_eq!(equipment_list(&db).len(), 1);
+    assert!(accessory_list(&db).is_empty());
+    // Editing or deleting the loadout leaves the build as it was, and the other way round.
+    SavedLoadoutRepository::<ManualEquipmentLoadout>::replace_selections(
+        &mut db,
+        loadout.id,
+        &equipment(&[("belt", "izanami", "BASE")]),
+        T1,
+    )?;
+    SavedLoadoutRepository::<ManualEquipmentLoadout>::delete(&mut db, loadout.id)?;
+    assert_eq!(db.get_build(saved.id)?.unwrap().build, full_build());
+    let again = create_equipment(&mut db, "Again", &six(), T1);
+    db.delete_build(saved.id)?;
+    assert_eq!(equipment_list(&db), [again]);
+    Ok(())
+}
+#[test]
+fn ninja_build_contract_matches_the_in_memory_reference_implementation() -> AppResult<()> {
+    fn script<R: SavedNinjaBuildRepository>(repo: &mut R) -> Vec<serde_json::Value> {
+        let a = repo.create_build("A", &full_build(), T0).unwrap();
+        let b = repo
+            .create_build(
+                "B",
+                &ninja_build("shodai_hokage", "WIND", "BASE", Default::default(), eight()),
+                T1,
+            )
+            .unwrap();
+        repo.rename_build(a.id, "A2", T2).unwrap();
+        repo.replace_build(
+            b.id,
+            &ninja_build("shodai_hokage", "EARTH", "BASE", six(), Default::default()),
+            T2,
+        )
+        .unwrap();
+        let c = repo.duplicate_build(a.id, "C", T2).unwrap();
+        repo.delete_build(b.id).unwrap();
+        vec![
+            serde_json::to_value(repo.list_builds().unwrap()).unwrap(),
+            serde_json::to_value(repo.get_build(c.id).unwrap()).unwrap(),
+            serde_json::to_value(repo.get_build(b.id).unwrap()).unwrap(),
+        ]
     }
     assert_eq!(
         script(&mut InMemoryUserData::default()),

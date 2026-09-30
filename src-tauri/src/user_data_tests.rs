@@ -5,9 +5,10 @@ use super::*;
 use application::{
     desktop::reference_catalogue,
     saved_loadouts::{self, SavedLoadoutDto},
-    user_data::SavedLoadoutRepository,
+    saved_ninja_builds,
+    user_data::{SavedLoadoutRepository, SavedNinjaBuildRepository},
 };
-use domain::{ManualAccessoryLoadout, ManualEquipmentLoadout};
+use domain::{ManualAccessoryLoadout, ManualEquipmentLoadout, ManualNinjaBuild, SavedNinjaBuildId};
 use serde_json::json;
 
 const T0: &str = "2026-09-30T10:00:00Z";
@@ -320,5 +321,134 @@ fn saved_loadout_failures_keep_their_own_codes_across_the_command_boundary() -> 
         }))
         .unwrap_err();
     assert_eq!(code.code, "NEEDS_ATTENTION");
+    Ok(())
+}
+
+fn ninja_build(ninja: &str, stage: &str, equipment: ManualEquipmentLoadout) -> ManualNinjaBuild {
+    ManualNinjaBuild {
+        profile: serde_json::from_value(json!({
+            "character_id": format!("ninja:{ninja}"), "nature": "FIRE", "awakening_stage": stage
+        }))
+        .unwrap(),
+        equipment,
+        accessories: accessory("guren", "BASE"),
+    }
+}
+fn good() -> ManualNinjaBuild {
+    ninja_build("shodai_hokage", "BASE", equipment("izanami", "BASE"))
+}
+/// Saved Ninja Builds (M6.1) cross the command boundary with their own actionable codes, and the
+/// catalogue replacement and the real repair never reach them (same guarantee as the loadouts).
+#[test]
+fn saved_ninja_build_failures_keep_their_own_codes_across_the_command_boundary() -> AppResult<()> {
+    let dir = tempfile::tempdir()?;
+    let catalogue = DesktopState::new(Ok(
+        open_catalogue(&dir.path().join("catalogue.sqlite")).unwrap()
+    ));
+    let user = UserDataState::new(Ok(
+        open_user_data(&dir.path().join("user-data.sqlite")).unwrap()
+    ));
+    let run = |work: fn(&SqliteCatalogue, &mut SqliteUserData) -> AppResult<()>| {
+        tauri::async_runtime::block_on(saved(catalogue.clone(), user.clone(), work))
+            .unwrap_err()
+            .code
+    };
+    assert_eq!(
+        run(|c, u| saved_ninja_builds::create(u, c, "  ", &good(), T0).map(|_| ())),
+        "INVALID_NAME"
+    );
+    assert_eq!(
+        run(|c, u| saved_ninja_builds::create(
+            u,
+            c,
+            "Gone",
+            &ninja_build("nobody", "BASE", Default::default()),
+            T0
+        )
+        .map(|_| ())),
+        "INVALID_BUILD"
+    );
+    assert_eq!(
+        run(|c, u| saved_ninja_builds::create(
+            u,
+            c,
+            "Stale",
+            &ninja_build("shodai_hokage", "AW9", Default::default()),
+            T0
+        )
+        .map(|_| ())),
+        "INVALID_BUILD"
+    );
+    assert_eq!(
+        run(|c, u| saved_ninja_builds::get(u, c, SavedNinjaBuildId(7)).map(|_| ())),
+        "NOT_FOUND"
+    );
+    // A stored build that references a missing Ninja reports NEEDS_ATTENTION when loaded.
+    let id = tauri::async_runtime::block_on(saved(catalogue.clone(), user.clone(), |_, u| {
+        u.create_build(
+            "Stale",
+            &ninja_build("nobody", "BASE", Default::default()),
+            T0,
+        )
+    }))
+    .unwrap()
+    .id;
+    let error =
+        tauri::async_runtime::block_on(saved(catalogue.clone(), user.clone(), move |c, u| {
+            saved_ninja_builds::load(&*u, c, id).map(|_| ())
+        }))
+        .unwrap_err();
+    assert_eq!(error.code, "NEEDS_ATTENTION");
+    Ok(())
+}
+#[test]
+fn saved_ninja_builds_survive_the_real_repair_and_a_replaced_catalogue() -> AppResult<()> {
+    let dir = tempfile::tempdir()?;
+    let catalogue_path = dir.path().join("catalogue.sqlite");
+    let user_path = dir.path().join("user-data.sqlite");
+    let mut old = SqliteCatalogue::open(&catalogue_path)?;
+    import_catalogue(&mut old, &frozen_05_pack())?;
+    drop(old);
+    {
+        let mut db = open_user_data(&user_path).unwrap();
+        db.create_build(
+            "Shodai",
+            &ninja_build("shodai_hokage", "BASE", equipment("izanami", "R1")),
+            T0,
+        )?;
+    }
+    let before = std::fs::read(&user_path)?;
+    // The 0.5.0 -> 0.6.0 upgrade with its backup never opens the user file.
+    let catalogue = open_catalogue(&catalogue_path).unwrap();
+    assert_eq!(std::fs::read(&user_path)?, before);
+    let user = open_user_data(&user_path).unwrap();
+    let listed = saved_ninja_builds::list(&user, &catalogue, None)?;
+    assert_eq!((listed.len(), listed[0].status), (1, "READY"));
+    // A catalogue without that Ninja keeps the build, flagged, and it recovers with the pack.
+    let mut replaced = SqliteCatalogue::in_memory()?;
+    let reference = reference_catalogue()?;
+    import_catalogue(&mut replaced, &reference)?;
+    let custom = ValidatedCatalogue::new(
+        PackInfo {
+            id: "custom".into(),
+            version: "1".into(),
+        },
+        reference.documents()[..1].to_vec(),
+        reference.stats_json().into(),
+        Default::default(),
+    )?;
+    import_catalogue(&mut replaced, &custom)?;
+    let flagged = saved_ninja_builds::list(&user, &replaced, None)?;
+    assert_eq!(
+        (flagged[0].status, flagged[0].can_apply),
+        ("NEEDS_ATTENTION", false)
+    );
+    import_catalogue(&mut replaced, &reference)?;
+    assert_eq!(
+        saved_ninja_builds::list(&user, &replaced, None)?[0].status,
+        "READY"
+    );
+    drop(user);
+    assert_eq!(std::fs::read(&user_path)?, before, "listing never rewrites");
     Ok(())
 }

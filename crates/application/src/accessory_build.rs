@@ -43,7 +43,7 @@ fn slot_label(slot: &AccessorySlot) -> String {
 fn family_label(family: &AttributeFamily) -> String {
     presentation::label(&enum_text(family))
 }
-fn sets(snapshot: &CatalogueSnapshot) -> Vec<&AccessorySetDefinition> {
+pub(crate) fn sets(snapshot: &CatalogueSnapshot) -> Vec<&AccessorySetDefinition> {
     snapshot
         .contents
         .iter()
@@ -417,7 +417,17 @@ pub fn evaluate_build(
         .ok_or("Catalogue has not been imported")?;
     let definitions = sets(&snapshot);
     let raw = evaluate_accessory_build(loadout, &definitions, &snapshot.stats)?;
-    let available = options(&snapshot)?;
+    build_dto(&snapshot, loadout, raw)
+}
+/// Presents an already evaluated loadout. The Ninja Build reuses it for the Accessories part, so
+/// both builders read the same engine result the same way.
+pub(crate) fn build_dto(
+    snapshot: &CatalogueSnapshot,
+    loadout: &ManualAccessoryLoadout,
+    raw: AccessoryBuildResult,
+) -> AppResult<AccessoryBuildDto> {
+    let definitions = sets(snapshot);
+    let available = options(snapshot)?;
     let mut equipped = vec![];
     for (_, s) in loadout.slots() {
         if let Some(s) = s {

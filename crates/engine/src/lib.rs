@@ -1,6 +1,7 @@
 //! Deterministic static contribution evaluation; final HUD formulas remain unresolved.
 pub mod accessory_build;
 pub mod equipment_build;
+pub mod ninja_build;
 pub mod semantic_filter;
 use domain::*;
 use serde::Serialize;
@@ -124,9 +125,37 @@ impl EvaluationResult {
     }
 }
 
+/// Where an effect of a resolved Ninja comes from. Resolution is the only place that knows which
+/// awakening group an effect belongs to, so provenance is recorded here and never rebuilt later.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(tag = "kind", rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum NinjaAbility {
+    Talent,
+    /// An effect of an awakening group; `stage` is the awakening whose ADD/REPLACE defined the
+    /// group content that is in force.
+    TalentAwakening {
+        stage: Stage,
+        group_id: GroupId,
+    },
+    NormalAttack {
+        skill_id: String,
+    },
+    Skill {
+        skill_id: String,
+    },
+}
+/// An effect group that an awakening removed; nothing of it stays in `effects`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct RemovedGroup {
+    pub group_id: GroupId,
+    pub stage: Stage,
+}
 #[derive(Debug, Clone, Serialize)]
 pub struct ResolvedNinja {
     pub effects: Vec<Effect>,
+    /// `NinjaAbility` of each entry of `effects`, in the same order (same length).
+    pub effect_origins: Vec<NinjaAbility>,
+    pub removed_groups: Vec<RemovedGroup>,
     pub normal_attack: Option<Box<Skill>>,
     pub skills: Vec<Skill>,
     pub pending_skill_patches: Vec<Extensions>,
@@ -141,6 +170,53 @@ fn awakening_rank(stage: &Stage) -> Result<u32> {
         .and_then(|n| n.parse().ok())
         .filter(|n| *n > 0)
         .ok_or_else(|| invalid(format!("Unknown awakening stage: {}", stage.0)))
+}
+/// The stages `resolve_ninja` accepts for a Ninja, in awakening order: `BASE` (no awakening)
+/// followed by every recorded talent awakening. Skill awakenings do not add stages.
+pub fn available_awakening_stages(definition: &NinjaDefinition) -> Result<Vec<Stage>> {
+    let mut ranked = vec![(0, Stage::default())];
+    for awakening in &definition.talent_awakenings {
+        ranked.push((awakening_rank(&awakening.stage)?, awakening.stage.clone()));
+    }
+    ranked.sort_by_key(|(rank, _)| *rank);
+    if ranked.windows(2).any(|w| w[0].0 == w[1].0) {
+        return Err(invalid("Duplicate awakening stage"));
+    }
+    Ok(ranked.into_iter().map(|(_, stage)| stage).collect())
+}
+
+/// Whether a weapon kind can be used by a combat type. Genjutsu uses Scrolls; Taijutsu and
+/// Ninjutsu use Kunai or Shuriken. An unknown combat type resolves nothing.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum WeaponCompatibility {
+    Compatible,
+    Incompatible,
+    Unknown,
+}
+pub fn weapon_compatibility(
+    combat_type: Option<CombatType>,
+    kind: WeaponKind,
+) -> WeaponCompatibility {
+    match (combat_type, kind) {
+        (Some(CombatType::Genjutsu), WeaponKind::Scroll) => WeaponCompatibility::Compatible,
+        (
+            Some(CombatType::Taijutsu | CombatType::Ninjutsu),
+            WeaponKind::Kunai | WeaponKind::Shuriken,
+        ) => WeaponCompatibility::Compatible,
+        (None, _) => WeaponCompatibility::Unknown,
+        _ => WeaponCompatibility::Incompatible,
+    }
+}
+/// With a single Ninja there is nobody else to receive an effect aimed at allies or enemies:
+/// an empty candidate list on such a side means the effect needs a formation, not that it is
+/// inapplicable. Effects that select the Ninja itself keep `NO_TARGETS`.
+pub(crate) fn relabel_formation_context(records: &mut [EffectRecord]) {
+    for record in records {
+        if record.reason == "NO_TARGETS" && record.effect.target.side != Side::Self_ {
+            record.reason = "FORMATION_CONTEXT_REQUIRED".into();
+        }
+    }
 }
 pub fn resolve_ninja(definition: &NinjaDefinition, stage: &Stage) -> Result<ResolvedNinja> {
     let limit = awakening_rank(stage)?;
@@ -164,13 +240,17 @@ pub fn resolve_ninja(definition: &NinjaDefinition, stage: &Stage) -> Result<Reso
     if awakenings.windows(2).any(|w| w[0].0 == w[1].0) {
         return Err(invalid("Duplicate awakening stage"));
     }
-    let mut groups: BTreeMap<GroupId, Vec<Effect>> = BTreeMap::new();
+    let mut groups: BTreeMap<GroupId, (Stage, Vec<Effect>)> = BTreeMap::new();
+    let mut removed_groups = Vec::new();
     let mut patches = Vec::new();
     for (_, awakening) in awakenings.into_iter().filter(|(rank, _)| *rank <= limit) {
         for op in &awakening.operations {
             match op {
                 AwakeningOperation::AddEffectGroup { group_id, effects } => {
-                    if groups.insert(group_id.clone(), effects.clone()).is_some() {
+                    if groups
+                        .insert(group_id.clone(), (awakening.stage.clone(), effects.clone()))
+                        .is_some()
+                    {
                         return Err(invalid(format!("Duplicate group {group_id}")));
                     }
                 }
@@ -178,21 +258,36 @@ pub fn resolve_ninja(definition: &NinjaDefinition, stage: &Stage) -> Result<Reso
                     let group = groups.get_mut(group_id).ok_or_else(|| {
                         invalid(format!("Cannot replace missing group {group_id}"))
                     })?;
-                    *group = effects.clone();
+                    *group = (awakening.stage.clone(), effects.clone());
                 }
                 AwakeningOperation::RemoveEffectGroup { group_id } => {
                     if groups.remove(group_id).is_none() {
                         return Err(invalid(format!("Cannot remove missing group {group_id}")));
                     }
+                    removed_groups.push(RemovedGroup {
+                        group_id: group_id.clone(),
+                        stage: awakening.stage.clone(),
+                    });
                 }
                 AwakeningOperation::PatchSkill { payload } => patches.push(payload.clone()),
             }
         }
     }
     let mut effects = definition.talent.effects.clone();
-    effects.extend(groups.into_values().flatten());
+    let mut effect_origins = vec![NinjaAbility::Talent; effects.len()];
+    for (group_id, (stage, group_effects)) in groups {
+        for effect in group_effects {
+            effects.push(effect);
+            effect_origins.push(NinjaAbility::TalentAwakening {
+                stage: stage.clone(),
+                group_id: group_id.clone(),
+            });
+        }
+    }
     Ok(ResolvedNinja {
         effects,
+        effect_origins,
+        removed_groups,
         normal_attack: definition.normal_attack.clone(),
         skills: definition.skills.clone(),
         pending_skill_patches: patches,
@@ -618,13 +713,12 @@ pub fn evaluate_static(context: &EvaluationContext<'_>) -> Result<EvaluationResu
                 .piece_stats_at(&piece.id, &equipped.stage)
                 .ok_or_else(|| invalid("Piece stats unavailable for requested stage"))?;
             if piece.slot == EquipmentSlot::Weapon {
-                let compatible = match (owner.combat_type, piece.weapon_kind) {
-                    (Some(CombatType::Genjutsu), Some(WeaponKind::Scroll)) => true,
-                    (
-                        Some(CombatType::Taijutsu | CombatType::Ninjutsu),
-                        Some(WeaponKind::Kunai | WeaponKind::Shuriken),
-                    ) => true,
-                    (None, Some(_)) => {
+                let compatible = match piece
+                    .weapon_kind
+                    .map(|kind| weapon_compatibility(owner.combat_type, kind))
+                {
+                    Some(WeaponCompatibility::Compatible) => true,
+                    Some(WeaponCompatibility::Unknown) => {
                         out.warnings
                             .push("Weapon compatibility unresolved: combat type unknown".into());
                         true
