@@ -96,6 +96,13 @@ describe("catalogue UI and Tauri boundary", () => {
       expect(mockInvoke).toHaveBeenCalledWith(command, { id });
     }
   });
+  it("keeps a neutral footer without a milestone label", async () => {
+    render(<App />);
+    await screen.findByRole("button", { name: /Natsu Dragneel/ });
+    expect(document.querySelector("aside footer")).toHaveTextContent(
+      /^Persistent catalogue$/,
+    );
+  });
   it("shows empty search results", async () => {
     const user = userEvent.setup();
     render(<App />);

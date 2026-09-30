@@ -232,6 +232,70 @@ pub fn summarize(ledger: &[BuildContribution]) -> Vec<BuildSummary> {
     result
 }
 
+/// Why a stored selection cannot be reproduced against the current catalogue. The builders'
+/// evaluation and the Saved Loadouts share this single check so that both refuse exactly the same
+/// selections; nothing is ever coerced to another stage or piece.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum SelectionIssue {
+    UnknownSet,
+    UnknownPiece,
+    SlotMismatch,
+    WeaponKindMismatch,
+    StageUnavailable,
+    StatsUnavailable,
+}
+impl SelectionIssue {
+    /// The evaluation error text; `noun` is `Equipment` or `Accessory`.
+    pub(crate) fn evaluation_message(
+        self,
+        noun: &str,
+        set_id: &ContentId,
+        piece_id: &PieceId,
+    ) -> String {
+        match self {
+            Self::UnknownSet => format!("Unknown {} set {set_id}", noun.to_lowercase()),
+            Self::UnknownPiece => format!("Unknown piece {piece_id} in {set_id}"),
+            Self::SlotMismatch => format!("{noun} piece does not match selected slot"),
+            Self::WeaponKindMismatch => {
+                "Weapon kind must be present only in the weapon slot".into()
+            }
+            Self::StageUnavailable => format!("{noun} variant is unavailable"),
+            Self::StatsUnavailable => "Piece stats unavailable".into(),
+        }
+    }
+}
+/// The set and piece a selection refers to, if the current catalogue can reproduce it exactly.
+pub fn check_equipment_selection<'a>(
+    slot: EquipmentSlot,
+    selection: &EquipmentSelection,
+    definitions: &[&'a EquipmentSetDefinition],
+) -> std::result::Result<(&'a EquipmentSetDefinition, &'a EquipmentPiece), SelectionIssue> {
+    let d = definitions
+        .iter()
+        .copied()
+        .find(|d| d.id == selection.set_id)
+        .ok_or(SelectionIssue::UnknownSet)?;
+    let p = d
+        .pieces
+        .iter()
+        .find(|p| p.id == selection.piece_id)
+        .ok_or(SelectionIssue::UnknownPiece)?;
+    if p.slot != slot {
+        return Err(SelectionIssue::SlotMismatch);
+    }
+    if (slot == EquipmentSlot::Weapon) != p.weapon_kind.is_some() {
+        return Err(SelectionIssue::WeaponKindMismatch);
+    }
+    let stages = available_stages(d).map_err(|_| SelectionIssue::StageUnavailable)?;
+    if !stages.contains(&selection.stage) {
+        return Err(SelectionIssue::StageUnavailable);
+    }
+    d.piece_stats_at(&p.id, &selection.stage)
+        .ok_or(SelectionIssue::StatsUnavailable)?;
+    Ok((d, p))
+}
+
 pub fn evaluate_equipment_build(
     loadout: &ManualEquipmentLoadout,
     definitions: &[&EquipmentSetDefinition],
@@ -253,23 +317,9 @@ pub fn evaluate_equipment_build(
         let Some(s) = selection else {
             continue;
         };
-        let d = find(&s.set_id)?;
-        let p = d
-            .pieces
-            .iter()
-            .find(|p| p.id == s.piece_id)
-            .ok_or_else(|| invalid(format!("Unknown piece {} in {}", s.piece_id, s.set_id)))?;
-        if p.slot != slot {
-            return Err(invalid("Equipment piece does not match selected slot"));
-        }
-        if (slot == EquipmentSlot::Weapon) != p.weapon_kind.is_some() {
-            return Err(invalid(
-                "Weapon kind must be present only in the weapon slot",
-            ));
-        }
-        if !available_stages(d)?.contains(&s.stage) {
-            return Err(invalid("Equipment variant is unavailable"));
-        }
+        let (d, p) = check_equipment_selection(slot, s, definitions).map_err(|issue| {
+            invalid(issue.evaluation_message("Equipment", &s.set_id, &s.piece_id))
+        })?;
         let values = d
             .piece_stats_at(&p.id, &s.stage)
             .ok_or_else(|| invalid("Piece stats unavailable"))?;

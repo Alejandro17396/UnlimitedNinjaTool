@@ -134,6 +134,10 @@ export function errorMessage(error: unknown): string {
       NOT_FOUND: t("notFound"),
       DATABASE_UNAVAILABLE: t("unavailable"),
       INVALID_DATA: t("invalid"),
+      INVALID_NAME: t("savedInvalidName"),
+      EMPTY_LOADOUT: t("savedEmptyLoadout"),
+      INVALID_LOADOUT: t("savedInvalidLoadout"),
+      NEEDS_ATTENTION: t("savedNeedsAttentionError"),
     };
     return `${labels[String(error.code)] ?? t("error")}: ${String(error.message)}`;
   }
@@ -488,3 +492,79 @@ export interface AccessoryFilterResult {
   /** Union of every group's pieces; each piece appears once with all its reasons. */
   candidates: CandidatePiece[];
 }
+
+/**
+ * Saved Loadouts (M5E): user data, apart from the catalogue. Rust resolves every stored selection
+ * against the current catalogue, decides Complete/Partial and whether it can be applied, and builds
+ * the card summary; these are only shapes. Nothing here is a catalogue object.
+ */
+export type SavedLoadoutStatus = "READY" | "NEEDS_ATTENTION";
+export interface SavedSelection {
+  set_id: string;
+  set_name: string | null;
+  piece_id: string;
+  piece_name: string | null;
+  stage: string;
+  stage_label: string;
+}
+export interface SavedIssue {
+  code: string;
+  message: string;
+}
+export interface SavedSlot {
+  slot: string;
+  slot_label: string;
+  selection: SavedSelection | null;
+  issue: SavedIssue | null;
+}
+export interface SavedSummaryLine {
+  /** `FORCE`... for an Accessory pair; null for an Equipment set line. */
+  label: string | null;
+  text: string;
+  detail: string | null;
+  state: "SET" | "SAME_SET" | "MIXED_SETS" | "INCOMPLETE" | "EMPTY";
+}
+export interface SavedLoadout {
+  /** Opaque local identity, independent of the name. */
+  id: number;
+  kind: "equipment" | "accessory";
+  name: string;
+  created_at: string;
+  updated_at: string;
+  equipped: number;
+  total: number;
+  complete: boolean;
+  status: SavedLoadoutStatus;
+  can_apply: boolean;
+  issue_count: number;
+  slots: SavedSlot[];
+  summary: SavedSummaryLine[];
+}
+/** The commands of one kind of Saved Loadout; every write is one explicit user action. */
+export interface SavedLoadoutApi<L> {
+  list: (query?: string) => Promise<SavedLoadout[]>;
+  create: (name: string, loadout: L) => Promise<SavedLoadout>;
+  rename: (id: number, name: string) => Promise<SavedLoadout>;
+  /** "Update from current". */
+  update: (id: number, loadout: L) => Promise<SavedLoadout>;
+  duplicate: (id: number, name?: string) => Promise<SavedLoadout>;
+  remove: (id: number) => Promise<void>;
+  /** The stored selections to copy into a draft; Rust refuses one that needs attention. */
+  apply: (id: number) => Promise<L>;
+}
+const savedApi = <L>(kind: "equipment" | "accessory"): SavedLoadoutApi<L> => ({
+  list: (query) =>
+    invoke<SavedLoadout[]>(`list_saved_${kind}_loadouts`, { query }),
+  create: (name, loadout) =>
+    invoke<SavedLoadout>(`create_saved_${kind}_loadout`, { name, loadout }),
+  rename: (id, name) =>
+    invoke<SavedLoadout>(`rename_saved_${kind}_loadout`, { id, name }),
+  update: (id, loadout) =>
+    invoke<SavedLoadout>(`update_saved_${kind}_loadout`, { id, loadout }),
+  duplicate: (id, name) =>
+    invoke<SavedLoadout>(`duplicate_saved_${kind}_loadout`, { id, name }),
+  remove: (id) => invoke<void>(`delete_saved_${kind}_loadout`, { id }),
+  apply: (id) => invoke<L>(`apply_saved_${kind}_loadout`, { id }),
+});
+export const savedEquipmentApi = savedApi<EquipmentLoadout>("equipment");
+export const savedAccessoryApi = savedApi<AccessoryLoadout>("accessory");

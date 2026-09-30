@@ -2,7 +2,7 @@
 //! progression rule as Equipment (bounded by the lowest required piece); pairs need both
 //! required slots from one set, the 8-piece needs all eight from one set.
 use super::equipment_build::{
-    BuildContribution, BuildSource, BuildSummary, GrantedEffect, PreviewState,
+    BuildContribution, BuildSource, BuildSummary, GrantedEffect, PreviewState, SelectionIssue,
     equipment_stage_rank, grant_effects, progression_order, summarize, unbound_wearer,
 };
 use super::*;
@@ -154,6 +154,34 @@ pub struct AccessoryBuildResult {
     pub evaluation: EvaluationResult,
 }
 
+/// Accessory counterpart of `check_equipment_selection`: exact set, piece, slot and stage or an issue.
+pub fn check_accessory_selection<'a>(
+    slot: AccessorySlot,
+    selection: &AccessorySelection,
+    definitions: &[&'a AccessorySetDefinition],
+) -> std::result::Result<(&'a AccessorySetDefinition, &'a AccessoryPiece), SelectionIssue> {
+    let d = definitions
+        .iter()
+        .copied()
+        .find(|d| d.id == selection.set_id)
+        .ok_or(SelectionIssue::UnknownSet)?;
+    let p = d
+        .pieces
+        .iter()
+        .find(|p| p.id == selection.piece_id)
+        .ok_or(SelectionIssue::UnknownPiece)?;
+    if p.slot != slot {
+        return Err(SelectionIssue::SlotMismatch);
+    }
+    let progression = accessory_progression(d).map_err(|_| SelectionIssue::StageUnavailable)?;
+    if !progression.stages.contains(&selection.stage) {
+        return Err(SelectionIssue::StageUnavailable);
+    }
+    d.piece_stats_at(&p.id, &selection.stage)
+        .ok_or(SelectionIssue::StatsUnavailable)?;
+    Ok((d, p))
+}
+
 pub fn evaluate_accessory_build(
     loadout: &ManualAccessoryLoadout,
     definitions: &[&AccessorySetDefinition],
@@ -175,18 +203,9 @@ pub fn evaluate_accessory_build(
         let Some(s) = selection else {
             continue;
         };
-        let d = find(&s.set_id)?;
-        let p = d
-            .pieces
-            .iter()
-            .find(|p| p.id == s.piece_id)
-            .ok_or_else(|| invalid(format!("Unknown piece {} in {}", s.piece_id, s.set_id)))?;
-        if p.slot != slot {
-            return Err(invalid("Accessory piece does not match selected slot"));
-        }
-        if !accessory_progression(d)?.stages.contains(&s.stage) {
-            return Err(invalid("Accessory variant is unavailable"));
-        }
+        let (d, p) = check_accessory_selection(slot, s, definitions).map_err(|issue| {
+            invalid(issue.evaluation_message("Accessory", &s.set_id, &s.piece_id))
+        })?;
         let values = d
             .piece_stats_at(&p.id, &s.stage)
             .ok_or_else(|| invalid("Piece stats unavailable"))?;

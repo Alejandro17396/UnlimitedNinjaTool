@@ -1,0 +1,258 @@
+//! User data ports (M5E): everything the user creates lives behind these contracts, apart from the
+//! reference catalogue. Nothing here can read or write catalogue tables and no catalogue type is
+//! stored: a saved loadout keeps `set_id`, `piece_id` and `stage` by value.
+use crate::AppResult;
+use domain::*;
+use std::{
+    collections::BTreeMap,
+    time::{SystemTime, UNIX_EPOCH},
+};
+
+/// Longest visible name, in characters.
+pub const MAX_NAME_CHARS: usize = 80;
+
+/// Failures a caller can act on. They travel inside `AppResult` and the desktop maps each to a code.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum UserDataError {
+    NotFound(SavedLoadoutId),
+    InvalidName(String),
+    /// A loadout with no equipped piece is never saved.
+    EmptyLoadout,
+    /// Saving refuses selections the current catalogue cannot reproduce.
+    InvalidLoadout(Vec<String>),
+    /// The saved loadout contains selections the current catalogue cannot reproduce; it is kept.
+    NeedsAttention(Vec<String>),
+}
+impl std::fmt::Display for UserDataError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::NotFound(id) => write!(f, "Saved loadout {id} does not exist"),
+            Self::InvalidName(reason) => f.write_str(reason),
+            Self::EmptyLoadout => f.write_str("Equip at least one piece before saving"),
+            Self::InvalidLoadout(issues) => {
+                write!(f, "The loadout cannot be saved: {}", issues.join("; "))
+            }
+            Self::NeedsAttention(issues) => write!(
+                f,
+                "This saved loadout needs attention and cannot be applied: {}",
+                issues.join("; ")
+            ),
+        }
+    }
+}
+impl std::error::Error for UserDataError {}
+
+/// Visible names are trimmed, never empty and may repeat.
+pub fn normalize_name(raw: &str) -> Result<String, UserDataError> {
+    let name = raw.trim();
+    if name.is_empty() {
+        return Err(UserDataError::InvalidName("Name cannot be empty".into()));
+    }
+    if name.chars().count() > MAX_NAME_CHARS {
+        return Err(UserDataError::InvalidName(format!(
+            "Name cannot exceed {MAX_NAME_CHARS} characters"
+        )));
+    }
+    Ok(name.to_owned())
+}
+pub fn ensure_not_empty<L: SavedLoadoutKind>(loadout: &L) -> Result<(), UserDataError> {
+    if loadout.occupied() == 0 {
+        Err(UserDataError::EmptyLoadout)
+    } else {
+        Ok(())
+    }
+}
+
+/// `2026-09-30T12:34:56Z`: RFC 3339, UTC, second resolution, sortable as text.
+pub fn format_rfc3339(unix_seconds: i64) -> String {
+    let days = unix_seconds.div_euclid(86_400);
+    let seconds = unix_seconds.rem_euclid(86_400);
+    // Civil-from-days (proleptic Gregorian calendar).
+    let z = days + 719_468;
+    let era = z.div_euclid(146_097);
+    let day_of_era = z.rem_euclid(146_097);
+    let year_of_era =
+        (day_of_era - day_of_era / 1_460 + day_of_era / 36_524 - day_of_era / 146_096) / 365;
+    let day_of_year = day_of_era - (365 * year_of_era + year_of_era / 4 - year_of_era / 100);
+    let shifted_month = (5 * day_of_year + 2) / 153;
+    let day = day_of_year - (153 * shifted_month + 2) / 5 + 1;
+    let month = if shifted_month < 10 {
+        shifted_month + 3
+    } else {
+        shifted_month - 9
+    };
+    let year = year_of_era + era * 400 + i64::from(month <= 2);
+    format!(
+        "{year:04}-{month:02}-{day:02}T{:02}:{:02}:{:02}Z",
+        seconds / 3_600,
+        seconds % 3_600 / 60,
+        seconds % 60
+    )
+}
+pub fn now_utc() -> String {
+    let seconds = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_secs() as i64)
+        .unwrap_or(0);
+    format_rfc3339(seconds)
+}
+
+/// Storage of one kind of Saved Loadout. Timestamps are supplied by the caller (`at`) so that the
+/// rules are deterministic: create sets both, rename and replace change only `updated_at`,
+/// duplicate stamps a new loadout, and reads never change anything. Implementations validate the
+/// name and refuse an empty loadout, and every write is atomic.
+pub trait SavedLoadoutRepository<L: SavedLoadoutKind> {
+    fn create(&mut self, name: &str, loadout: &L, at: &str) -> AppResult<SavedLoadout<L>>;
+    /// Most recently updated first, then newest identity first.
+    fn list(&self) -> AppResult<Vec<SavedLoadout<L>>>;
+    fn get(&self, id: SavedLoadoutId) -> AppResult<Option<SavedLoadout<L>>>;
+    fn rename(&mut self, id: SavedLoadoutId, name: &str, at: &str) -> AppResult<SavedLoadout<L>>;
+    /// Replaces the stored selections ("Update from current"); the name and `created_at` stay.
+    fn replace_selections(
+        &mut self,
+        id: SavedLoadoutId,
+        loadout: &L,
+        at: &str,
+    ) -> AppResult<SavedLoadout<L>>;
+    /// A new identity with the same selections; no link to the original remains.
+    fn duplicate(&mut self, id: SavedLoadoutId, name: &str, at: &str)
+    -> AppResult<SavedLoadout<L>>;
+    fn delete(&mut self, id: SavedLoadoutId) -> AppResult<()>;
+}
+
+#[derive(Debug, Clone)]
+struct Row {
+    name: String,
+    created_at: String,
+    updated_at: String,
+    loadout: serde_json::Value,
+}
+/// Storage-independent implementation for application tests; the SQLite adapter follows the same
+/// contract. Each kind numbers its own loadouts and identities are never reused.
+#[derive(Debug, Default)]
+pub struct InMemoryUserData {
+    rows: BTreeMap<(&'static str, i64), Row>,
+    last_id: BTreeMap<&'static str, i64>,
+}
+impl InMemoryUserData {
+    fn saved<L: SavedLoadoutKind>(id: i64, row: &Row) -> AppResult<SavedLoadout<L>> {
+        Ok(SavedLoadout {
+            id: SavedLoadoutId(id),
+            name: row.name.clone(),
+            created_at: row.created_at.clone(),
+            updated_at: row.updated_at.clone(),
+            loadout: serde_json::from_value(row.loadout.clone())?,
+        })
+    }
+    fn insert<L: SavedLoadoutKind>(
+        &mut self,
+        name: String,
+        loadout: &L,
+        at: &str,
+    ) -> AppResult<SavedLoadout<L>> {
+        let id = self.last_id.entry(L::KIND).or_insert(0);
+        *id += 1;
+        let id = *id;
+        let row = Row {
+            name,
+            created_at: at.into(),
+            updated_at: at.into(),
+            loadout: serde_json::to_value(loadout)?,
+        };
+        let saved = Self::saved(id, &row)?;
+        self.rows.insert((L::KIND, id), row);
+        Ok(saved)
+    }
+    fn row<L: SavedLoadoutKind>(&mut self, id: SavedLoadoutId) -> AppResult<&mut Row> {
+        Ok(self
+            .rows
+            .get_mut(&(L::KIND, id.0))
+            .ok_or(UserDataError::NotFound(id))?)
+    }
+}
+impl<L: SavedLoadoutKind> SavedLoadoutRepository<L> for InMemoryUserData {
+    fn create(&mut self, name: &str, loadout: &L, at: &str) -> AppResult<SavedLoadout<L>> {
+        let name = normalize_name(name)?;
+        ensure_not_empty(loadout)?;
+        self.insert(name, loadout, at)
+    }
+    fn list(&self) -> AppResult<Vec<SavedLoadout<L>>> {
+        let mut all = self
+            .rows
+            .iter()
+            .filter(|((kind, _), _)| *kind == L::KIND)
+            .map(|((_, id), row)| Self::saved::<L>(*id, row))
+            .collect::<AppResult<Vec<_>>>()?;
+        all.sort_by(|a, b| (&b.updated_at, b.id).cmp(&(&a.updated_at, a.id)));
+        Ok(all)
+    }
+    fn get(&self, id: SavedLoadoutId) -> AppResult<Option<SavedLoadout<L>>> {
+        self.rows
+            .get(&(L::KIND, id.0))
+            .map(|row| Self::saved(id.0, row))
+            .transpose()
+    }
+    fn rename(&mut self, id: SavedLoadoutId, name: &str, at: &str) -> AppResult<SavedLoadout<L>> {
+        let name = normalize_name(name)?;
+        let row = self.row::<L>(id)?;
+        row.name = name;
+        row.updated_at = at.into();
+        Self::saved(id.0, row)
+    }
+    fn replace_selections(
+        &mut self,
+        id: SavedLoadoutId,
+        loadout: &L,
+        at: &str,
+    ) -> AppResult<SavedLoadout<L>> {
+        ensure_not_empty(loadout)?;
+        let value = serde_json::to_value(loadout)?;
+        let row = self.row::<L>(id)?;
+        row.loadout = value;
+        row.updated_at = at.into();
+        Self::saved(id.0, row)
+    }
+    fn duplicate(
+        &mut self,
+        id: SavedLoadoutId,
+        name: &str,
+        at: &str,
+    ) -> AppResult<SavedLoadout<L>> {
+        let name = normalize_name(name)?;
+        let source: SavedLoadout<L> = self.get(id)?.ok_or(UserDataError::NotFound(id))?;
+        self.insert(name, &source.loadout, at)
+    }
+    fn delete(&mut self, id: SavedLoadoutId) -> AppResult<()> {
+        self.rows
+            .remove(&(L::KIND, id.0))
+            .map(|_| ())
+            .ok_or_else(|| UserDataError::NotFound(id).into())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn timestamps_are_rfc3339_utc() {
+        assert_eq!(format_rfc3339(0), "1970-01-01T00:00:00Z");
+        assert_eq!(format_rfc3339(951_782_400), "2000-02-29T00:00:00Z");
+        assert_eq!(format_rfc3339(1_000_000_000), "2001-09-09T01:46:40Z");
+        assert_eq!(format_rfc3339(1_798_761_599), "2026-12-31T23:59:59Z");
+        assert_eq!(format_rfc3339(-1), "1969-12-31T23:59:59Z");
+        let now = now_utc();
+        assert_eq!(now.len(), 20);
+        assert!(now.ends_with('Z') && now.as_bytes()[10] == b'T');
+    }
+    #[test]
+    fn names_are_trimmed_nonempty_and_bounded() {
+        assert_eq!(
+            normalize_name("  Iron Will 4+2 \t").unwrap(),
+            "Iron Will 4+2"
+        );
+        assert!(normalize_name("   ").is_err());
+        assert!(normalize_name("").is_err());
+        assert!(normalize_name(&"x".repeat(MAX_NAME_CHARS)).is_ok());
+        assert!(normalize_name(&"x".repeat(MAX_NAME_CHARS + 1)).is_err());
+    }
+}

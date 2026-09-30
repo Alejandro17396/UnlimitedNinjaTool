@@ -2,7 +2,11 @@
 
 **Read [docs/CURRENT-STATE.md](docs/CURRENT-STATE.md) first, starting with its "Handoff summary".** It is the maintained handoff entry point.
 
-State at handoff (2026-09-29):
+State at handoff (2026-09-30):
+
+- **M5E — Saved Equipment & Accessory Loadouts is accepted and formally closed (2026-09-30)**, commit `feat(builder): close M5E saved Equipment and Accessory loadouts`; the working tree is clean after it. The next planned milestone is **M6 — Ninja Builder**: it is NOT started, so wait for the user's go-ahead and objective. It persists the builders' drafts as user data in a separate `user-data.sqlite` (own migrations, connection and repository; no foreign keys to the catalogue; pack stays 0.6.0). Read [docs/22-milestone-5e-status.md](docs/22-milestone-5e-status.md) and [ADR-027](docs/adr/ADR-027-saved-loadouts-and-user-data.md) first. Reusable by a future Ninja Builder through `application::saved_loadouts` (list/search/get/validate/apply, copy on apply). Recorded future direction, not implemented: in the Ninja Builder, Equipment and Accessories will be alternative tabs, and switching tabs never discards the other configuration. Test only through the debug executable and its isolated data directory (`npm run test:desktop`); never open the user's real profile, which now also contains `user-data.sqlite` once the app has run.
+
+State before M5E (2026-09-29):
 
 - **Pack 0.6.0 is accepted and closed (2026-09-29)**, commit `feat(catalogue): close pack 0.6.0 with Jigen, Normal Attack and real assets`. It added Otsutsuki Jigen, the structured Normal Attack concept (`NinjaDefinition.normal_attack`), Nezuko/Shodai Stats Card data, the Control/Reflect resistance normalization, DoT `basis`/`timing`, 57 approved images (68 registered assets), the Senju WebP correction and the permanent asset integrity test. Read [docs/20-pack-0-6-0-status.md](docs/20-pack-0-6-0-status.md) and [ADR-025](docs/adr/ADR-025-normal-attack-resistance-stats-dot-contract-and-pack-0-6-0.md) first; The working tree is clean after the closure commit. **M5D — Semantic Filters for Equipment and Accessories is accepted and formally closed (2026-09-30)**, commit `feat(builder): close M5D semantic filters for Equipment and Accessories`. The working tree is clean after it. Nothing after M5D has started or been decided: wait for the user's go-ahead and objective.
 

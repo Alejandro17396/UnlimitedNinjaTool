@@ -191,6 +191,8 @@ Conceptual split:
 
 Updating game data must not delete user data.
 
+M5E implements the first user data: Saved Equipment and Accessory Loadouts, in a separate SQLite file (`user-data.sqlite`) with its own migrations (`user_migrations`), connection (`UserDataState`) and repository contract (`SavedLoadoutRepository`). The split above is therefore physical, not only conceptual: catalogue import/repair/backup never open the user file and the user tables hold no foreign key to the catalogue. See ADR-027.
+
 Milestone 2 stores validated original content JSON with indexed IDs/types/names, a registered ninja/piece entity table, asset metadata and explicit associations, plus the stat catalogue and pack metadata. Full catalogue replacement and schema migrations are transactional. Only catalogue-owned tables are replaced; no user persistence feature is implemented yet. See ADR-015 for the snapshot contract.
 
 ### 5.5 `optimizer` — future
@@ -420,3 +422,7 @@ React selections -> typed Tauri request -> application snapshot -> engine Access
 
 ## M5C.1: contextual previews
 Engine `piece_previews` (state, progress, effective stage, active and potential bonus per equipped piece) -> `application::preview` DTOs -> React `LibraryPreview`/`LoadoutPreview` inside the existing `DetailsPopover`/`PopoverProvider`. React opens, pins and renders; Rust decides. See ADR-024.
+
+### M5E Saved Loadouts
+
+React actions (Save current, Apply, Rename, Update from current, Duplicate, Delete, search) -> typed Tauri commands (`*_saved_{equipment,accessory}_loadout*`) -> `application::saved_loadouts` (generic over the loadout kind; validates against the catalogue snapshot) -> `SavedLoadoutRepository` (`persistence::SqliteUserData`, separate database). Apply returns the stored selections, which React copies into the builder draft and sends to the existing `evaluate_*_build`; there is no second calculation path and no persisted result. Domain owns `SavedLoadout`/`SavedLoadoutId`, engine owns the shared `check_*_selection`, application owns DTOs, summaries and error semantics, React only presents. The commands are the first writes of the application and only touch `user-data.sqlite`. See ADR-027.

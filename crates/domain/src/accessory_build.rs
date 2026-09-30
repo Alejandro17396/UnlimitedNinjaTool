@@ -1,7 +1,7 @@
 //! Temporary eight-slot Accessory selection, independent of any ninja or persistence model.
 use crate::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct AccessorySelection {
     pub set_id: ContentId,
@@ -10,7 +10,7 @@ pub struct AccessorySelection {
 }
 
 /// A missing slot is legal while editing. Each slot appears once by construction.
-#[derive(Debug, Default, Clone, Serialize, Deserialize)]
+#[derive(Debug, Default, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct ManualAccessoryLoadout {
     pub headband: Option<AccessorySelection>,

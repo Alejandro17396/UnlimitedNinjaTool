@@ -226,3 +226,7 @@ A ninja has a `talent`, `talent_awakenings[]`, an optional **`normal_attack`** a
 The five ability concepts are therefore: `TALENT` (`talent`), `TALENT_AWAKENING` (`talent_awakenings[]`), `NORMAL_ATTACK` (`normal_attack`), `SKILL` (`skills[]`) and skill awakenings (`PATCH_SKILL`).
 
 Effect targets may name a single future character with `character_ids: ["ninja:hashirama_madara"]`. `character_ids` is not validated against the catalogue and is never resolved by name; the ID is reserved for a ninja that does not exist yet.
+
+## M5E: Saved Equipment and Accessory Loadouts
+
+`SavedEquipmentLoadout` (`SavedLoadout<ManualEquipmentLoadout>`) and `SavedAccessoryLoadout` (`SavedLoadout<ManualAccessoryLoadout>`) are user-owned configuration, two distinct concepts that share infrastructure. A saved loadout has an opaque local `SavedLoadoutId`, a trimmed non-empty (repeatable) name, `created_at`/`updated_at` (RFC 3339 UTC) and the manual selections: `set_id`, `piece_id` and `stage` per occupied slot, by value. It stores no stats, bonuses, images or text, and it is never catalogue content, an `EntityAssetRef` or pack data. At least one slot must be occupied; complete means all slots, partial means some (derived, not stored). Applying copies the selections into a draft (no live link, whole draft replaced, empty slots stay empty); a stored selection the catalogue cannot reproduce keeps the loadout intact and flagged, and blocks Apply. A future `SavedNinjaBuild` is a different concept and will copy, not reference, these loadouts. See ADR-027.

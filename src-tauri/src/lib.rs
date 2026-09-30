@@ -1,6 +1,14 @@
 //! Thin desktop composition and IPC; game rules remain in application/engine.
-use application::{catalogue::*, desktop::*};
-use persistence::SqliteCatalogue;
+use application::{
+    AppResult,
+    catalogue::*,
+    desktop::*,
+    saved_loadouts,
+    saved_loadouts::SavedLoadoutDto,
+    user_data::{UserDataError, now_utc},
+};
+use domain::SavedLoadoutId;
+use persistence::{SqliteCatalogue, SqliteUserData};
 use serde::Serialize;
 use std::{
     path::Path,
@@ -11,6 +19,8 @@ use tauri::Manager;
 mod integrity;
 mod media;
 mod repair;
+#[cfg(test)]
+mod user_data_tests;
 
 #[derive(Debug, Clone, Serialize)]
 pub struct ApiError {
@@ -48,6 +58,32 @@ impl ApiError {
         }
         Self::invalid(error)
     }
+    /// Saved Loadout failures the user can act on keep their own code; anything else is a
+    /// storage or data problem.
+    fn from_saved(error: Box<dyn std::error::Error + Send + Sync>) -> Self {
+        let code = match error.downcast_ref::<UserDataError>() {
+            Some(UserDataError::NotFound(_)) => "NOT_FOUND",
+            Some(UserDataError::InvalidName(_)) => "INVALID_NAME",
+            Some(UserDataError::EmptyLoadout) => "EMPTY_LOADOUT",
+            Some(UserDataError::InvalidLoadout(_)) => "INVALID_LOADOUT",
+            Some(UserDataError::NeedsAttention(_)) => "NEEDS_ATTENTION",
+            None => return Self::from_read(error),
+        };
+        Self {
+            code,
+            message: error.to_string(),
+        }
+    }
+}
+
+/// User data lives in its own file beside the catalogue and is never seeded, repaired, replaced
+/// or backed up with it. A failure here leaves the catalogue fully usable.
+fn open_user_data(path: &Path) -> Result<SqliteUserData, ApiError> {
+    let parent = path
+        .parent()
+        .ok_or_else(|| ApiError::unavailable("Missing data directory"))?;
+    std::fs::create_dir_all(parent).map_err(ApiError::unavailable)?;
+    SqliteUserData::open(path).map_err(ApiError::from_read)
 }
 
 /// Publish a complete first-run catalogue atomically; never overwrite existing data.
@@ -82,10 +118,28 @@ fn open_catalogue(path: &Path) -> Result<SqliteCatalogue, ApiError> {
 }
 #[derive(Clone)]
 pub struct DesktopState(Arc<Mutex<Result<SqliteCatalogue, ApiError>>>);
+/// The user-data connection: independent of `DesktopState`, so one can fail without the other.
+#[derive(Clone)]
+pub struct UserDataState(Arc<Mutex<Result<SqliteUserData, ApiError>>>);
+impl UserDataState {
+    fn new(repository: Result<SqliteUserData, ApiError>) -> Self {
+        Self(Arc::new(Mutex::new(repository)))
+    }
+    fn with<T>(
+        &self,
+        work: impl FnOnce(&mut SqliteUserData) -> Result<T, ApiError>,
+    ) -> Result<T, ApiError> {
+        let mut guard = self.0.lock().map_err(|_| {
+            ApiError::unavailable("User data connection is unavailable; restart the application")
+        })?;
+        work(guard.as_mut().map_err(|e| e.clone())?)
+    }
+}
 #[derive(Clone, Serialize)]
 struct RuntimePaths {
     database: String,
     asset_root: String,
+    user_data: String,
 }
 #[tauri::command]
 fn get_runtime_paths(paths: tauri::State<'_, RuntimePaths>) -> RuntimePaths {
@@ -224,6 +278,169 @@ async fn filter_accessory_sets(
     .await
 }
 
+/// Work that reads the catalogue (to validate references) and reads or writes user data. The lock
+/// order is always catalogue first, user data second; the catalogue is only ever read.
+async fn saved<T: Send + 'static>(
+    catalogue: DesktopState,
+    user: UserDataState,
+    work: impl FnOnce(&SqliteCatalogue, &mut SqliteUserData) -> AppResult<T> + Send + 'static,
+) -> Result<T, ApiError> {
+    tauri::async_runtime::spawn_blocking(move || {
+        catalogue.with(|c| user.with(|u| work(c, u).map_err(ApiError::from_saved)))
+    })
+    .await
+    .map_err(ApiError::unavailable)?
+}
+async fn saved_only<T: Send + 'static>(
+    user: UserDataState,
+    work: impl FnOnce(&mut SqliteUserData) -> AppResult<T> + Send + 'static,
+) -> Result<T, ApiError> {
+    tauri::async_runtime::spawn_blocking(move || {
+        user.with(|u| work(u).map_err(ApiError::from_saved))
+    })
+    .await
+    .map_err(ApiError::unavailable)?
+}
+/// The eight Saved Loadout commands of one kind. Each write is one explicit user action and one
+/// transaction; nothing is written by reading, listing or applying.
+macro_rules! saved_loadout_commands {
+    ($ty:ty, $list:ident, $get:ident, $create:ident, $rename:ident, $update:ident,
+     $duplicate:ident, $delete:ident, $apply:ident) => {
+        #[tauri::command]
+        async fn $list(
+            catalogue: tauri::State<'_, DesktopState>,
+            user: tauri::State<'_, UserDataState>,
+            query: Option<String>,
+        ) -> Result<Vec<SavedLoadoutDto>, ApiError> {
+            saved(
+                catalogue.inner().clone(),
+                user.inner().clone(),
+                move |c, u| saved_loadouts::list::<$ty>(&*u, c, query.as_deref()),
+            )
+            .await
+        }
+        #[tauri::command]
+        async fn $get(
+            catalogue: tauri::State<'_, DesktopState>,
+            user: tauri::State<'_, UserDataState>,
+            id: SavedLoadoutId,
+        ) -> Result<SavedLoadoutDto, ApiError> {
+            saved(
+                catalogue.inner().clone(),
+                user.inner().clone(),
+                move |c, u| saved_loadouts::get::<$ty>(&*u, c, id),
+            )
+            .await
+        }
+        /// "Save current": always a new saved loadout.
+        #[tauri::command]
+        async fn $create(
+            catalogue: tauri::State<'_, DesktopState>,
+            user: tauri::State<'_, UserDataState>,
+            name: String,
+            loadout: $ty,
+        ) -> Result<SavedLoadoutDto, ApiError> {
+            saved(
+                catalogue.inner().clone(),
+                user.inner().clone(),
+                move |c, u| saved_loadouts::create::<$ty>(u, c, &name, &loadout, &now_utc()),
+            )
+            .await
+        }
+        #[tauri::command]
+        async fn $rename(
+            catalogue: tauri::State<'_, DesktopState>,
+            user: tauri::State<'_, UserDataState>,
+            id: SavedLoadoutId,
+            name: String,
+        ) -> Result<SavedLoadoutDto, ApiError> {
+            saved(
+                catalogue.inner().clone(),
+                user.inner().clone(),
+                move |c, u| saved_loadouts::rename::<$ty>(u, c, id, &name, &now_utc()),
+            )
+            .await
+        }
+        /// "Update from current": explicitly replaces the stored selections.
+        #[tauri::command]
+        async fn $update(
+            catalogue: tauri::State<'_, DesktopState>,
+            user: tauri::State<'_, UserDataState>,
+            id: SavedLoadoutId,
+            loadout: $ty,
+        ) -> Result<SavedLoadoutDto, ApiError> {
+            saved(
+                catalogue.inner().clone(),
+                user.inner().clone(),
+                move |c, u| {
+                    saved_loadouts::update_from_current::<$ty>(u, c, id, &loadout, &now_utc())
+                },
+            )
+            .await
+        }
+        #[tauri::command]
+        async fn $duplicate(
+            catalogue: tauri::State<'_, DesktopState>,
+            user: tauri::State<'_, UserDataState>,
+            id: SavedLoadoutId,
+            name: Option<String>,
+        ) -> Result<SavedLoadoutDto, ApiError> {
+            saved(
+                catalogue.inner().clone(),
+                user.inner().clone(),
+                move |c, u| saved_loadouts::duplicate::<$ty>(u, c, id, name.as_deref(), &now_utc()),
+            )
+            .await
+        }
+        #[tauri::command]
+        async fn $delete(
+            user: tauri::State<'_, UserDataState>,
+            id: SavedLoadoutId,
+        ) -> Result<(), ApiError> {
+            saved_only(user.inner().clone(), move |u| {
+                saved_loadouts::delete::<$ty>(u, id)
+            })
+            .await
+        }
+        /// The stored selections to copy into a draft, or `NEEDS_ATTENTION`. Never writes.
+        #[tauri::command]
+        async fn $apply(
+            catalogue: tauri::State<'_, DesktopState>,
+            user: tauri::State<'_, UserDataState>,
+            id: SavedLoadoutId,
+        ) -> Result<$ty, ApiError> {
+            saved(
+                catalogue.inner().clone(),
+                user.inner().clone(),
+                move |c, u| saved_loadouts::apply::<$ty>(&*u, c, id),
+            )
+            .await
+        }
+    };
+}
+saved_loadout_commands!(
+    domain::ManualEquipmentLoadout,
+    list_saved_equipment_loadouts,
+    get_saved_equipment_loadout,
+    create_saved_equipment_loadout,
+    rename_saved_equipment_loadout,
+    update_saved_equipment_loadout,
+    duplicate_saved_equipment_loadout,
+    delete_saved_equipment_loadout,
+    apply_saved_equipment_loadout
+);
+saved_loadout_commands!(
+    domain::ManualAccessoryLoadout,
+    list_saved_accessory_loadouts,
+    get_saved_accessory_loadout,
+    create_saved_accessory_loadout,
+    rename_saved_accessory_loadout,
+    update_saved_accessory_loadout,
+    duplicate_saved_accessory_loadout,
+    delete_saved_accessory_loadout,
+    apply_saved_accessory_loadout
+);
+
 pub fn run() {
     tauri::Builder::default()
         .register_asynchronous_uri_scheme_protocol("catalogue-asset", |ctx, request, responder| {
@@ -281,21 +498,30 @@ pub fn run() {
             let directory = std::env::var_os("UNLIMITED_NINJA_TEST_DATA_DIR")
                 .map(|path| Ok(std::path::PathBuf::from(path)))
                 .unwrap_or(directory);
-            let path = directory.map(|p| p.join("catalogue.sqlite"));
+            let path = directory.clone().map(|p| p.join("catalogue.sqlite"));
+            let user_path = directory.map(|p| p.join("user-data.sqlite"));
             let repository = path
                 .as_ref()
                 .map_err(Clone::clone)
                 .and_then(|p| open_catalogue(p));
+            let user_data = user_path
+                .as_ref()
+                .map_err(Clone::clone)
+                .and_then(|p| open_user_data(p));
             // canonicalize reports the physical path, including Windows package redirection.
+            let physical = |path: Result<std::path::PathBuf, ApiError>| {
+                path.map(|p| p.canonicalize().unwrap_or(p).display().to_string())
+                    .unwrap_or_else(|e| e.message)
+            };
             app.manage(RuntimePaths {
-                database: path
-                    .map(|p| p.canonicalize().unwrap_or(p).display().to_string())
-                    .unwrap_or_else(|e| e.message),
+                database: physical(path),
                 asset_root: asset_root
                     .map(|p| p.canonicalize().unwrap_or(p).display().to_string())
                     .unwrap_or_else(|e| e),
+                user_data: physical(user_path),
             });
             app.manage(DesktopState::new(repository));
+            app.manage(UserDataState::new(user_data));
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -305,6 +531,22 @@ pub fn run() {
             evaluate_accessory_build,
             filter_equipment_sets,
             filter_accessory_sets,
+            list_saved_equipment_loadouts,
+            get_saved_equipment_loadout,
+            create_saved_equipment_loadout,
+            rename_saved_equipment_loadout,
+            update_saved_equipment_loadout,
+            duplicate_saved_equipment_loadout,
+            delete_saved_equipment_loadout,
+            apply_saved_equipment_loadout,
+            list_saved_accessory_loadouts,
+            get_saved_accessory_loadout,
+            create_saved_accessory_loadout,
+            rename_saved_accessory_loadout,
+            update_saved_accessory_loadout,
+            duplicate_saved_accessory_loadout,
+            delete_saved_accessory_loadout,
+            apply_saved_accessory_loadout,
             list_ninjas,
             get_ninja,
             list_equipment_sets,

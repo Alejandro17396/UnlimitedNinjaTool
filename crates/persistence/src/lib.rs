@@ -1,10 +1,14 @@
 //! SQLite adapter. No game rules and no media bytes.
 use application::catalogue::*;
 use application::{AppResult, parse_content};
+// The catalogue adapter never touches user data: see `user_data` for the separate database.
 use domain::*;
 use rusqlite::{Connection, OptionalExtension, TransactionBehavior, params};
 use serde::{Serialize, de::DeserializeOwned};
 use std::{path::Path, time::Duration};
+
+pub mod user_data;
+pub use user_data::SqliteUserData;
 
 const MIGRATIONS: &[&str] = &[include_str!("../migrations/001_catalogue.sql")];
 
@@ -26,33 +30,51 @@ impl SqliteCatalogue {
     fn from_connection(mut connection: Connection) -> AppResult<Self> {
         connection.busy_timeout(Duration::from_secs(5))?;
         connection.pragma_update(None, "foreign_keys", true)?;
-        let tx = connection.transaction_with_behavior(TransactionBehavior::Immediate)?;
-        tx.execute_batch("CREATE TABLE IF NOT EXISTS catalogue_migrations (version INTEGER PRIMARY KEY, sql TEXT NOT NULL)")?;
-        let history = {
-            let mut stmt =
-                tx.prepare("SELECT version, sql FROM catalogue_migrations ORDER BY version")?;
-            stmt.query_map([], |row| {
-                Ok((row.get::<_, i64>(0)?, row.get::<_, String>(1)?))
-            })?
-            .collect::<rusqlite::Result<Vec<_>>>()?
-        };
-        for (index, (version, sql)) in history.iter().enumerate() {
-            if *version != (index + 1) as i64
-                || MIGRATIONS.get(index).copied() != Some(sql.as_str())
-            {
-                return Err("Unsupported or inconsistent catalogue migration history".into());
-            }
-        }
-        for (index, sql) in MIGRATIONS.iter().enumerate().skip(history.len()) {
-            tx.execute_batch(sql)?;
-            tx.execute(
-                "INSERT INTO catalogue_migrations(version, sql) VALUES (?1, ?2)",
-                params![(index + 1) as i64, sql],
-            )?;
-        }
-        tx.commit()?;
+        migrate(
+            &mut connection,
+            "catalogue_migrations",
+            "catalogue",
+            MIGRATIONS,
+        )?;
         Ok(Self { connection })
     }
+}
+/// Applies the pending migrations of one database inside a single transaction. Each database
+/// keeps its own history table: the reference catalogue and the user data are versioned
+/// independently and never share a sequence. A modified or newer history is refused untouched.
+pub(crate) fn migrate(
+    connection: &mut Connection,
+    table: &str,
+    what: &str,
+    migrations: &[&str],
+) -> AppResult<()> {
+    let tx = connection.transaction_with_behavior(TransactionBehavior::Immediate)?;
+    tx.execute_batch(&format!(
+        "CREATE TABLE IF NOT EXISTS {table} (version INTEGER PRIMARY KEY, sql TEXT NOT NULL)"
+    ))?;
+    let history = {
+        let mut stmt = tx.prepare(&format!(
+            "SELECT version, sql FROM {table} ORDER BY version"
+        ))?;
+        stmt.query_map([], |row| {
+            Ok((row.get::<_, i64>(0)?, row.get::<_, String>(1)?))
+        })?
+        .collect::<rusqlite::Result<Vec<_>>>()?
+    };
+    for (index, (version, sql)) in history.iter().enumerate() {
+        if *version != (index + 1) as i64 || migrations.get(index).copied() != Some(sql.as_str()) {
+            return Err(format!("Unsupported or inconsistent {what} migration history").into());
+        }
+    }
+    for (index, sql) in migrations.iter().enumerate().skip(history.len()) {
+        tx.execute_batch(sql)?;
+        tx.execute(
+            &format!("INSERT INTO {table}(version, sql) VALUES (?1, ?2)"),
+            params![(index + 1) as i64, sql],
+        )?;
+    }
+    tx.commit()?;
+    Ok(())
 }
 fn enum_text(value: &impl Serialize) -> AppResult<String> {
     serde_json::to_value(value)?

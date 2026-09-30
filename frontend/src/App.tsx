@@ -455,7 +455,6 @@ export default function App() {
         </button>
         <footer>
           <span className="status-dot" /> {t("persistent")}
-          <small>{t("milestone")}</small>
         </footer>
       </aside>
       <main>

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   equipmentBuilderApi,
   errorMessage,
+  savedEquipmentApi,
   type EquipmentBuild,
   type EquipmentLoadout,
   type EquipmentOption,
@@ -19,6 +20,7 @@ import { LoadoutSlotCard } from "./LoadoutSlotCard";
 import { Media } from "./Media";
 import { LibraryPreview, LoadoutPreview, bonusesFor } from "./PiecePreview";
 import { PopoverProvider } from "./PopoverProvider";
+import { SavedLoadoutsControls } from "./SavedLoadouts";
 import {
   AdvancedFiltersButton,
   AdvancedFiltersDrawer,
@@ -169,9 +171,17 @@ export function EquipmentBuilder({
             <h1>{t("EquipmentBuilder")}</h1>
             <p className="muted">{t("ebIntro")}</p>
           </div>
-          <button onClick={() => onChange(emptyLoadout())}>
-            {t("ebClearAll")}
-          </button>
+          <div className="builder-actions">
+            <SavedLoadoutsControls
+              kind="equipment"
+              api={savedEquipmentApi}
+              loadout={loadout}
+              onApply={onChange}
+            />
+            <button onClick={() => onChange(emptyLoadout())}>
+              {t("ebClearAll")}
+            </button>
+          </div>
         </header>
         <p className="notice">{t("ebNotice")}</p>
         <AdvancedFiltersDrawer filter={semantic} />

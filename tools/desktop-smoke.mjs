@@ -1286,3 +1286,412 @@ test(
     }
   },
 );
+
+// ---- M5E: Saved Equipment and Accessory Loadouts (user-data.sqlite, apart from the catalogue) ----
+const openSaved = async (page, title) => {
+  await page
+    .getByRole("button", { name: "Saved loadouts", exact: true })
+    .click();
+  const drawer = page.getByRole("dialog", { name: title, exact: true });
+  await expect(drawer).toBeVisible();
+  return drawer;
+};
+const savedCard = (drawer, name) =>
+  drawer.getByRole("article", { name, exact: true });
+const cardMenu = async (page, card, item) => {
+  await card.getByRole("button", { name: /^More actions for / }).click();
+  await page.getByRole("menuitem", { name: item, exact: true }).click();
+};
+const saveCurrent = async (page, name) => {
+  await page.getByRole("button", { name: "Save current", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "Save current loadout" });
+  await dialog.getByRole("textbox").fill(name);
+  await dialog.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.getByText(`Saved “${name}”.`)).toBeVisible();
+};
+const stageOf = (page, slot) =>
+  page
+    .getByRole("group", { name: slot, exact: true })
+    .getByRole("combobox", { name: `${slot} stage`, exact: true });
+
+test(
+  "real desktop: Saved Equipment Loadouts are created, applied, edited, duplicated, deleted and survive a restart",
+  { timeout: 300_000 },
+  async () => {
+    const data = join(suite, "saved-equipment");
+    let app = await start(data, "M5E-equipment");
+    const catalogueBefore = await readFile(join(data, "catalogue.sqlite"));
+    try {
+      let page = app.page;
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      await page
+        .getByRole("button", { name: "Equipment Builder", exact: true })
+        .click();
+      const library = page.getByRole("region", {
+        name: "Equipment Library",
+        exact: true,
+      });
+      await expect(library).toBeVisible();
+      const addPiece = async (title, stage) => {
+        await library.getByRole("searchbox").fill(title);
+        await library
+          .getByRole("button", { name: new RegExp(`^(Add|Replace) ${title}$`) })
+          .click();
+        await library
+          .getByRole("button", { name: `${stage} ${title}`, exact: true })
+          .click();
+      };
+      // Nothing to save yet.
+      await expect(
+        page.getByRole("button", { name: "Save current", exact: true }),
+      ).toBeDisabled();
+      for (const [piece, stage] of [
+        ["Kunai", "R2"],
+        ["Armor", "R1"],
+        ["Headband", "BASE"],
+        ["Cloak", "BASE"],
+      ])
+        await addPiece(`Izanami ${piece}`, stage);
+      await expect(page.getByText("4 / 6 equipped").first()).toBeVisible();
+      // Save current: a NEW saved loadout, partial 4/6.
+      await page
+        .getByRole("button", { name: "Save current", exact: true })
+        .click();
+      await page.screenshot({
+        path: join(suite, "M5E-equipment-save-dialog.png"),
+      });
+      const dialog = page.getByRole("dialog", { name: "Save current loadout" });
+      await expect(
+        dialog.getByRole("button", { name: "Save", exact: true }),
+      ).toBeDisabled();
+      await dialog.getByRole("textbox").fill("  Iron Will Test ");
+      await dialog.getByRole("button", { name: "Save", exact: true }).click();
+      await expect(page.getByText("Saved “Iron Will Test”.")).toBeVisible();
+      let drawer = await openSaved(page, "Saved Equipment Loadouts");
+      let card = savedCard(drawer, "Iron Will Test");
+      await expect(card).toContainText("4/6 · Partial");
+      await expect(card).toContainText("Izanami ×4");
+      await page.screenshot({ path: join(suite, "M5E-equipment-drawer.png") });
+      await page.keyboard.press("Escape");
+      // Clear the draft, apply the saved loadout: exactly its pieces and stages, nothing merged.
+      await page
+        .getByRole("button", { name: "Clear All", exact: true })
+        .click();
+      await expect(page.getByText("0 / 6 equipped").first()).toBeVisible();
+      drawer = await openSaved(page, "Saved Equipment Loadouts");
+      await savedCard(drawer, "Iron Will Test")
+        .getByRole("button", { name: "Apply Iron Will Test", exact: true })
+        .click();
+      await expect(drawer).toHaveCount(0);
+      await expect(page.getByText("4 / 6 equipped").first()).toBeVisible();
+      await expect(stageOf(page, "Weapon")).toHaveValue("R2");
+      await expect(stageOf(page, "Armor")).toHaveValue("R1");
+      await expect(stageOf(page, "Headband")).toHaveValue("BASE");
+      await expect(stageOf(page, "Cloak")).toHaveValue("BASE");
+      await expect(
+        page.getByRole("group", { name: "Boots", exact: true }),
+      ).toContainText("Empty");
+      await expect(
+        page.getByRole("group", { name: "Belt", exact: true }),
+      ).toContainText("Empty");
+      // The result is the same evaluation as a hand-built loadout.
+      await expect(
+        page
+          .getByRole("tabpanel", { name: /Active Bonuses/ })
+          .getByRole("heading", { name: /Izanami.*2-piece/ }),
+      ).toBeVisible();
+      // No live link: changing the draft never changes the saved loadout.
+      await stageOf(page, "Armor").selectOption("BASE");
+      drawer = await openSaved(page, "Saved Equipment Loadouts");
+      card = savedCard(drawer, "Iron Will Test");
+      await card.getByText("Saved pieces").click();
+      await expect(card).toContainText(/Armor.*Izanami Armor · R1/);
+      // Applying over a different draft asks first, and Cancel changes nothing.
+      await card
+        .getByRole("button", { name: "Apply Iron Will Test", exact: true })
+        .click();
+      const replace = page.getByRole("alertdialog", {
+        name: "Replace current loadout?",
+      });
+      await expect(replace).toContainText(
+        "Applying “Iron Will Test” will replace your current Equipment selections.",
+      );
+      await replace.getByRole("button", { name: "Cancel" }).click();
+      await expect(stageOf(page, "Armor")).toHaveValue("BASE");
+      // Explicit update from current (confirmed) is the only way the saved loadout changes.
+      await cardMenu(page, card, "Update from current");
+      await page
+        .getByRole("alertdialog", { name: "Update “Iron Will Test”?" })
+        .getByRole("button", { name: "Update", exact: true })
+        .click();
+      await expect(
+        page.getByText("Updated “Iron Will Test” from the current loadout."),
+      ).toBeVisible();
+      await expect(card).toContainText(/Armor.*Izanami Armor · BASE/);
+      // Rename, duplicate (new identity, proposed name) and delete (confirmed).
+      await cardMenu(page, card, "Rename");
+      const rename = page.getByRole("dialog", { name: "Rename loadout" });
+      await rename.getByRole("textbox").fill("Speed Test");
+      await rename.getByRole("button", { name: "Rename", exact: true }).click();
+      card = savedCard(drawer, "Speed Test");
+      await expect(card).toBeVisible();
+      await cardMenu(page, card, "Duplicate");
+      const duplicate = page.getByRole("dialog", { name: "Duplicate loadout" });
+      await expect(duplicate.getByRole("textbox")).toHaveValue(
+        "Speed Test (copy)",
+      );
+      await duplicate
+        .getByRole("button", { name: "Duplicate", exact: true })
+        .click();
+      await expect(savedCard(drawer, "Speed Test (copy)")).toBeVisible();
+      await cardMenu(page, savedCard(drawer, "Speed Test (copy)"), "Delete");
+      const confirm = page.getByRole("alertdialog", {
+        name: "Delete “Speed Test (copy)”?",
+      });
+      await confirm.getByRole("button", { name: "Cancel" }).click();
+      await expect(savedCard(drawer, "Speed Test (copy)")).toBeVisible();
+      await cardMenu(page, savedCard(drawer, "Speed Test (copy)"), "Delete");
+      await page
+        .getByRole("alertdialog", { name: "Delete “Speed Test (copy)”?" })
+        .getByRole("button", { name: "Delete", exact: true })
+        .click();
+      await expect(savedCard(drawer, "Speed Test (copy)")).toHaveCount(0);
+      // Deleting never touched the current loadout.
+      await expect(page.getByText("4 / 6 equipped").first()).toBeVisible();
+      await page.keyboard.press("Escape");
+      // A complete loadout reads 6/6 · Complete.
+      for (const [piece, stage] of [
+        ["Boots", "BASE"],
+        ["Belt", "R2"],
+      ])
+        await addPiece(`Iron Will ${piece}`, stage);
+      await saveCurrent(page, "Mixed six");
+      drawer = await openSaved(page, "Saved Equipment Loadouts");
+      await expect(savedCard(drawer, "Mixed six")).toContainText(
+        "6/6 · Complete",
+      );
+      await expect(savedCard(drawer, "Mixed six")).toContainText("Izanami ×4");
+      await expect(savedCard(drawer, "Mixed six")).toContainText(
+        "Iron Will ×2",
+      );
+      await page.keyboard.press("Escape");
+      // The catalogue was never touched by any of this; user data has its own file.
+      assert.deepEqual(
+        await readFile(join(data, "catalogue.sqlite")),
+        catalogueBefore,
+      );
+      assert.ok((await readFile(join(data, "user-data.sqlite"))).length > 0);
+      assert.deepEqual(app.errors, []);
+      await app.close();
+      // Restart in isolation: the loadouts persisted.
+      app = await start(data, "M5E-equipment-reopened");
+      page = app.page;
+      await page
+        .getByRole("button", { name: "Equipment Builder", exact: true })
+        .click();
+      await expect(page.getByText("0 / 6 equipped").first()).toBeVisible();
+      drawer = await openSaved(page, "Saved Equipment Loadouts");
+      await expect(drawer.getByRole("article")).toHaveCount(2);
+      card = savedCard(drawer, "Speed Test");
+      await expect(card).toContainText("4/6 · Partial");
+      await expect(savedCard(drawer, "Mixed six")).toContainText(
+        "6/6 · Complete",
+      );
+      await card.getByText("Saved pieces").click();
+      await expect(card).toContainText(/Armor.*Izanami Armor · BASE/);
+      await card
+        .getByRole("button", { name: "Apply Speed Test", exact: true })
+        .click();
+      await expect(stageOf(page, "Weapon")).toHaveValue("R2");
+      await expect(stageOf(page, "Armor")).toHaveValue("BASE");
+      await app.close();
+      // A stale saved loadout (a stage the catalogue no longer records) is kept and flagged.
+      const { DatabaseSync } = await import("node:sqlite");
+      const db = new DatabaseSync(join(data, "user-data.sqlite"));
+      db.exec(
+        `INSERT INTO saved_equipment_loadouts(name, created_at, updated_at) VALUES ('Stale', '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z');
+         INSERT INTO saved_equipment_loadout_slots SELECT last_insert_rowid(), 'armor', 'equipment_set:iron_will', 'equipment_piece:iron_will_armor', 'R1';`,
+      );
+      db.close();
+      app = await start(data, "M5E-needs-attention");
+      page = app.page;
+      await page
+        .getByRole("button", { name: "Equipment Builder", exact: true })
+        .click();
+      drawer = await openSaved(page, "Saved Equipment Loadouts");
+      card = savedCard(drawer, "Stale");
+      await expect(card).toContainText("Needs attention");
+      await expect(card).toContainText(/stage R1 is no longer recorded/);
+      await expect(
+        card.getByRole("button", { name: "Apply Stale", exact: true }),
+      ).toBeDisabled();
+      await page.screenshot({
+        path: join(suite, "M5E-equipment-needs-attention.png"),
+      });
+      await cardMenu(page, card, "Delete");
+      await page
+        .getByRole("alertdialog", { name: "Delete “Stale”?" })
+        .getByRole("button", { name: "Delete", exact: true })
+        .click();
+      await expect(savedCard(drawer, "Stale")).toHaveCount(0);
+      assert.deepEqual(
+        await readFile(join(data, "catalogue.sqlite")),
+        catalogueBefore,
+      );
+      assert.deepEqual(app.errors, []);
+    } finally {
+      await app.close();
+    }
+  },
+);
+
+test(
+  "real desktop: Saved Accessory Loadouts keep mixed sets, stages and UNSPECIFIED through a restart",
+  { timeout: 300_000 },
+  async () => {
+    const data = join(suite, "saved-accessories");
+    let app = await start(data, "M5E-accessory");
+    try {
+      let page = app.page;
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      const catalogueBefore = await readFile(join(data, "catalogue.sqlite"));
+      await page
+        .getByRole("button", { name: "Accessory Builder", exact: true })
+        .click();
+      const library = page.getByRole("region", {
+        name: "Accessory Library",
+        exact: true,
+      });
+      await expect(library).toBeVisible();
+      const addPiece = async (title, stage) => {
+        await library.getByRole("searchbox").fill(title);
+        await library
+          .getByRole("button", { name: new RegExp(`^(Add|Replace) ${title}$`) })
+          .click();
+        if (stage)
+          await library
+            .getByRole("button", { name: `${stage} ${title}`, exact: true })
+            .click();
+      };
+      await expect(
+        page.getByRole("button", { name: "Save current", exact: true }),
+      ).toBeDisabled();
+      // Mixed sets and stages: Force = Izanami R1 + Izanami R1, Chakra = Radiance + Izanami.
+      await addPiece("Izanami Headband", "R1");
+      await addPiece("Izanami Necklace", "R1");
+      await addPiece("Radiance Pendant");
+      await addPiece("Izanami Amulet", "BASE");
+      await expect(page.getByText("4 / 8 equipped").first()).toBeVisible();
+      await saveCurrent(page, "Mixed CC build");
+      let drawer = await openSaved(page, "Saved Accessory Loadouts");
+      let card = savedCard(drawer, "Mixed CC build");
+      await expect(card).toContainText("4/8 · Partial");
+      await expect(card).toContainText("FORCE");
+      await expect(card).toContainText("Izanami R1");
+      await expect(card).toContainText("Different sets: no pair bonus");
+      await expect(card).not.toContainText(/Active/);
+      await page.screenshot({ path: join(suite, "M5E-accessory-drawer.png") });
+      await page.keyboard.press("Escape");
+      // Clear, apply: the exact pieces and stages come back.
+      await page
+        .getByRole("button", { name: "Clear All", exact: true })
+        .click();
+      await expect(page.getByText("0 / 8 equipped").first()).toBeVisible();
+      drawer = await openSaved(page, "Saved Accessory Loadouts");
+      await savedCard(drawer, "Mixed CC build")
+        .getByRole("button", { name: "Apply Mixed CC build", exact: true })
+        .click();
+      await expect(page.getByText("4 / 8 equipped").first()).toBeVisible();
+      await expect(stageOf(page, "Headband")).toHaveValue("R1");
+      await expect(stageOf(page, "Necklace")).toHaveValue("R1");
+      await expect(stageOf(page, "Amulet")).toHaveValue("BASE");
+      await expect(
+        page.getByRole("group", { name: "Ring", exact: true }),
+      ).toContainText("Empty");
+      const pair = (family) =>
+        page.getByRole("group", { name: `${family} pair`, exact: true });
+      await expect(pair("Force")).toContainText("Active · Izanami R1");
+      await expect(pair("Chakra")).toContainText("different sets");
+      // Change the draft, then explicitly update the saved loadout from it.
+      await stageOf(page, "Necklace").selectOption("BASE");
+      drawer = await openSaved(page, "Saved Accessory Loadouts");
+      card = savedCard(drawer, "Mixed CC build");
+      await card.getByText("Saved pieces").click();
+      await expect(card).toContainText(/Necklace.*Izanami Necklace · R1/);
+      await cardMenu(page, card, "Update from current");
+      await page
+        .getByRole("alertdialog")
+        .getByRole("button", { name: "Update", exact: true })
+        .click();
+      await expect(card).toContainText(/Necklace.*Izanami Necklace · BASE/);
+      await page.keyboard.press("Escape");
+      // A Senju loadout keeps its unrecorded stage exactly (never BASE).
+      await page
+        .getByRole("button", { name: "Clear All", exact: true })
+        .click();
+      for (const piece of ["Headband", "Necklace", "Ring"])
+        await addPiece(`Senju ${piece}`);
+      await saveCurrent(page, "Senju bits");
+      drawer = await openSaved(page, "Saved Accessory Loadouts");
+      await expect(savedCard(drawer, "Senju bits")).toContainText(
+        "3/8 · Partial",
+      );
+      await expect(savedCard(drawer, "Senju bits")).toContainText(
+        "Senju (stage not recorded)",
+      );
+      await page.keyboard.press("Escape");
+      assert.deepEqual(
+        await readFile(join(data, "catalogue.sqlite")),
+        catalogueBefore,
+      );
+      assert.deepEqual(app.errors, []);
+      await app.close();
+      // Restart in isolation and apply both.
+      app = await start(data, "M5E-accessory-reopened");
+      page = app.page;
+      await page
+        .getByRole("button", { name: "Accessory Builder", exact: true })
+        .click();
+      await expect(page.getByText("0 / 8 equipped").first()).toBeVisible();
+      drawer = await openSaved(page, "Saved Accessory Loadouts");
+      await expect(drawer.getByRole("article")).toHaveCount(2);
+      await savedCard(drawer, "Senju bits")
+        .getByRole("button", { name: "Apply Senju bits", exact: true })
+        .click();
+      await expect(stageOf(page, "Ring")).toHaveValue("UNSPECIFIED");
+      drawer = await openSaved(page, "Saved Accessory Loadouts");
+      await savedCard(drawer, "Mixed CC build")
+        .getByRole("button", { name: "Apply Mixed CC build", exact: true })
+        .click();
+      await page
+        .getByRole("alertdialog", { name: "Replace current loadout?" })
+        .getByRole("button", { name: "Replace", exact: true })
+        .click();
+      await expect(page.getByText("4 / 8 equipped").first()).toBeVisible();
+      await expect(stageOf(page, "Necklace")).toHaveValue("BASE");
+      await expect(
+        page.getByRole("group", { name: "Ring", exact: true }),
+      ).toContainText("Empty");
+      // The Technical view shows where user data lives.
+      await page
+        .getByRole("navigation")
+        .getByRole("button", { name: /Ninjas$/ })
+        .click();
+      await page.getByRole("button", { name: /Natsu Dragneel/ }).click();
+      await page
+        .getByRole("tab", { name: "Technical / Developer Details" })
+        .click();
+      await page.locator("details.technical > summary").click();
+      await expect(page.locator("details.technical")).toContainText(
+        join(data, "user-data.sqlite"),
+      );
+      assert.deepEqual(app.errors, []);
+    } finally {
+      await app.close();
+    }
+  },
+);

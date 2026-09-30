@@ -223,17 +223,26 @@ export function DrawerFrame({
   trigger,
   footer,
   children,
+  title = t("sfDrawerTitle"),
+  closeLabel = t("sfCloseDrawer"),
+  initialFocus = "select",
 }: {
   onClose: () => void;
   trigger: RefObject<HTMLButtonElement | null>;
-  footer: ReactNode;
+  footer?: ReactNode;
   children: ReactNode;
+  /** Defaults to the Advanced Filters wording; other drawers (Saved Loadouts) name themselves. */
+  title?: string;
+  closeLabel?: string;
+  /** Selector of the control that receives focus when the drawer opens. */
+  initialFocus?: string;
 }) {
   const panel = useRef<HTMLElement>(null);
   useEffect(() => {
     const opener = trigger.current;
-    panel.current?.querySelector<HTMLElement>("select")?.focus();
+    panel.current?.querySelector<HTMLElement>(initialFocus)?.focus();
     return () => opener?.focus();
+    // Focus moves once, when the drawer opens.
   }, [trigger]);
   function keys(e: KeyboardEvent) {
     if (e.key === "Escape") {
@@ -266,21 +275,17 @@ export function DrawerFrame({
         className="advanced-drawer"
         role="dialog"
         aria-modal="true"
-        aria-label={t("sfDrawerTitle")}
+        aria-label={title}
         onKeyDown={keys}
       >
         <header className="drawer-header">
-          <h2>{t("sfDrawerTitle")}</h2>
-          <button
-            type="button"
-            aria-label={t("sfCloseDrawer")}
-            onClick={onClose}
-          >
+          <h2>{title}</h2>
+          <button type="button" aria-label={closeLabel} onClick={onClose}>
             ✕
           </button>
         </header>
         <div className="drawer-body">{children}</div>
-        <footer className="drawer-footer">{footer}</footer>
+        {footer && <footer className="drawer-footer">{footer}</footer>}
       </aside>
     </>,
     document.body,

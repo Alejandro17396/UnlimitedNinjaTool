@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   accessoryBuilderApi,
   errorMessage,
+  savedAccessoryApi,
   type AccessoryBuild,
   type AccessoryLoadout,
   type AccessoryOption,
@@ -20,6 +21,7 @@ import { LoadoutSlotCard } from "./LoadoutSlotCard";
 import { Media } from "./Media";
 import { LibraryPreview, LoadoutPreview, bonusesFor } from "./PiecePreview";
 import { PopoverProvider } from "./PopoverProvider";
+import { SavedLoadoutsControls } from "./SavedLoadouts";
 import {
   AccessoryFilterSummary,
   AccessoryFiltersDrawer,
@@ -193,9 +195,17 @@ export function AccessoryBuilder({
             <h1>{t("AccessoryBuilder")}</h1>
             <p className="muted">{t("abIntro")}</p>
           </div>
-          <button onClick={() => onChange(emptyAccessoryLoadout())}>
-            {t("ebClearAll")}
-          </button>
+          <div className="builder-actions">
+            <SavedLoadoutsControls
+              kind="accessory"
+              api={savedAccessoryApi}
+              loadout={loadout}
+              onApply={onChange}
+            />
+            <button onClick={() => onChange(emptyAccessoryLoadout())}>
+              {t("ebClearAll")}
+            </button>
+          </div>
         </header>
         <p className="notice">{t("abNotice")}</p>
         <AccessoryFiltersDrawer filter={semantic} />

@@ -1,7 +1,7 @@
 //! Temporary six-slot selection, independent of any ninja or persistence model.
 use crate::*;
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct EquipmentSelection {
     pub set_id: ContentId,
@@ -10,7 +10,7 @@ pub struct EquipmentSelection {
 }
 
 /// A missing slot is legal while editing. Piece identity preserves the weapon kind.
-#[derive(Debug, Default, Clone, Serialize, Deserialize)]
+#[derive(Debug, Default, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct ManualEquipmentLoadout {
     pub weapon: Option<EquipmentSelection>,
