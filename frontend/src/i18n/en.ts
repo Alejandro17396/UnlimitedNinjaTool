@@ -650,23 +650,42 @@ export const en = {
   agLoading: "Loading generator options...",
   agCriteriaHint:
     "Each criterion is checked against the whole loadout, measuring the contribution source chosen below. Flat values and percentages stay separate.",
+  agSearchSettings: "Search settings",
+  agCombinationPages: "Structural combinations pages",
+  agCombinationsCount: "{count} Structural Combinations",
+  agCombinationsAtLeast: "At least {count} Structural Combinations found",
+  agSearchIncomplete: "Search incomplete",
+  agPageCounts: "On this page: {profiles} · {variants}",
+  agProfileNavigation: "Stage profile navigation",
+  agVariantNavigation: "Concrete variant navigation",
+  agPreviousProfile: "Previous profile",
+  agNextProfile: "Next profile",
+  agPreviousVariant: "Previous variant",
+  agNextVariant: "Next variant",
+  agProfileOf: "Profile {position} of {total}",
+  agProfileOfMin: "Profile {position} of at least {total}",
+  agVariantOf: "Variant {position} of {total}",
+  agVariantOfMin: "Variant {position} of at least {total}",
+  agSummaryPair: "{set} ×1 pair",
+  agSummaryPairs: "{set} ×{count} pairs",
+  agHideVariant: "Hide variant",
+  agShowVariant: "Show variant",
   agSource: "Contribution source",
   agSourceBonuses: "Set bonuses",
   agSourceBonusesHint:
-    "Active Pair bonuses and the active Full Set bonus. The stats of the eight pieces are left out of the criteria.",
+    "Active Pair bonuses + active Full Set bonus. Piece stats are excluded from criteria.",
   agSourceTotal: "Total accessory contribution",
   agSourceTotalHint:
-    "The stats of the eight pieces plus the active Pair bonuses plus the active Full Set bonus, added together.",
+    "Piece stats + active Pair bonuses + active Full Set bonus.",
   agSourceDropped:
     "{count} criteria named a stat this source cannot supply and were removed.",
   agRelevance: "Relevance",
   agRelevanceAny: "Any valid combination",
   agRelevanceAnyHint:
     "Every complete loadout of active pairs that satisfies the criteria.",
-  agRelevanceEvery:
-    "Every set used must contribute to at least one requested criterion",
+  agRelevanceEvery: "Every set contributes",
   agRelevanceEveryHint:
-    "Leaves out combinations that use a set without any active effect of it moving a requested criterion the way its comparator asks. A set does not have to reach a threshold on its own. This changes which combinations are listed.",
+    "Each distinct set used must contribute favorably to at least one requested criterion.",
   agResultsFor: "Showing combinations where {query} · {source} · {relevance}.",
   agLevels:
     "Three levels: a structural combination is only the set of each of the four pairs (Force, Chakra, Agility, Power); its stage profiles are the mechanically different results that stages produce inside it; each profile stands for its concrete variants, the exact piece and stage of every slot.",
@@ -683,6 +702,7 @@ export const en = {
     "Mechanically different results of this combination: the stage of each pair bonus and of the Full Set bonus that are really active, and the totals of your criteria. None is hidden because another looks better.",
   agProfilesOrder:
     "Ordered by your criteria; ties use progression: profiles whose effective bonuses sit at higher stages first, then a fixed key.",
+  agFirstProfileCriteria: "Criteria · Profile 1",
   agProfileBonuses: "Effective bonuses",
   agPairChip: "{family} · {set} · {stage}",
   agVariantsHint:

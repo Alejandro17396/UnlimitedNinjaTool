@@ -1,6 +1,6 @@
 # ADR-033 — Accessory Combination Generator: four pair units (M9)
 
-Status: **implemented 2026-10-01, awaiting the user's review; not closed.** It applies the contract of [ADR-031](ADR-031-equipment-combination-generator.md) and the state-aggregation strategy of [ADR-032](ADR-032-equipment-generator-state-aggregation.md) to the Accessory loadout, whose structure is different.
+Status: **accepted and closed 2026-10-01 after final manual review**, including all UX follow-ups. Closure commit: `feat(generator): close M9 Accessory Generator`. It applies the contract of [ADR-031](ADR-031-equipment-combination-generator.md) and the state-aggregation strategy of [ADR-032](ADR-032-equipment-generator-state-aggregation.md) to the Accessory loadout, whose structure is different.
 
 ## Decision
 
@@ -72,6 +72,18 @@ It changes the result space on purpose, so it is a visible option and never a hi
 ### Step 0: the selectors were extracted from the evaluator
 
 `select_pair_bonus`, `select_full_bonus` and `check_canonical_pair_bonuses` now live in `engine::accessory_build` and `evaluate_accessory_build_for` calls them. A digest of the evaluator's whole answer over the 390,625 loadouts of the real pack was recorded before and is identical after (a sample of 6,404 runs in the default suite).
+
+## Accepted final UX and transport contract (2026-10-01)
+
+Structural Combinations are paged **10 at a time**, with Previous / Page X of Y / Next above and below and visited-page cache; no Load more. `total_combinations` exposes the existing ranking length, exact only with `order_complete`; incomplete searches retain **At least N**, **Search incomplete**, missing-results and non-final-order semantics. Profile/variant aggregates are **On this page**, with per-structure/profile counts retained and no costly global-count search.
+
+Collapsed cards keep the four-family structural grid, Full Set badge and counts, plus **Criteria · Profile 1** from `profiles[0].representative.criteria`: exclusively the query criteria, canonical formatted totals, comparator/threshold and existing matched/unmatched styling. These are the first profile's totals in the existing ordering, not unique properties of the structure or a recommendation. Both sources and ALL/ANY reuse canonical outcomes; no frontend calculation, extra request, automatic profile loading or evaluation. Opening profiles hides grid/criteria summary and uses a compact structural header retaining family assignments; collapsing restores Profile 1's summary even if inspection remembers another selection.
+
+An open Combination renders **one Stage Profile** with Previous profile / Profile X of N / Next profile above and below, initially 1, boundaries disabled and original Rust ordering. All granular bonus stages, totals, contributions, counts and metadata remain. An expanded profile renders **one Concrete Variant**, with equivalent Previous/Next controls when multiple; exact pair blocks/pieces/stages/states, Open and Save remain tied to the visible variant. The backend still supplies **six-variant windows** through the existing API; only missing visited windows are fetched and all visited windows/selection/expansion are retained per profile for the session. No enumeration of all variants or new unranking/counting rule.
+
+Confirmed singletons (`count == 1 && complete`) reuse their representative and its already-computed contextual previews and default visible, with reversible Hide variant / Show variant and **no variants IPC request**. Multiple variants and incomplete counts of one start collapsed. A new search clears viewer/cache state; frozen query and independent per-combination/profile state prevent mixing.
+
+**Previous/Next must not deliberately reposition the viewport or transfer focus to the new card/pager.** The removed scroll/focus hook is not part of the accepted UI. Native keyboard buttons, disabled boundaries and polite position indicators remain; natural browser layout/scroll clamping is untouched. Search settings remains two independent accessible native-radio option-card groups for Contribution source and Relevance, compact and responsive. See the [M9 report](../27-milestone-9-status.md) for acceptance and closure validation.
 
 ## Not decided here
 

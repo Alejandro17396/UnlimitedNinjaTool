@@ -284,7 +284,7 @@ const profileOf = (
     representative_is_dominant: true,
     ...summary,
   },
-  representative: resultOf(code(n, p), stage),
+  representative: resultOf(code(n, p), stage, summary.count === 1),
   ...over,
 });
 const pairSets = (names: string[]) =>
@@ -319,6 +319,7 @@ const pageOf = (
   over: Partial<AccessoryGeneratorPage> = {},
 ): AccessoryGeneratorPage => ({
   combinations,
+  total_combinations: combinations.length,
   counts: {
     combinations: combinations.length,
     profiles: combinations.reduce((sum, c) => sum + c.profile_count, 0),
@@ -363,7 +364,11 @@ const serve = (total: number) => async (request: AccessoryGeneratorRequest) => {
   const more = end < total;
   return pageOf(
     Array.from({ length: end - start }, (_, i) => combinationOf(start + i + 1)),
-    { next_cursor: more ? loadoutOf(end) : null, has_more: more },
+    {
+      total_combinations: total,
+      next_cursor: more ? loadoutOf(end) : null,
+      has_more: more,
+    },
   );
 };
 let generate: (
@@ -386,7 +391,7 @@ const builderEvaluation = {
 };
 beforeEach(() => {
   vi.mocked(invoke).mockReset();
-  generate = serve(5);
+  generate = serve(2);
   listVariants = serveVariants(5);
   vi.mocked(invoke).mockImplementation(async (command, args) => {
     if (command === "get_accessory_generator_options") return options;
@@ -439,28 +444,68 @@ const profileRows = (card: HTMLElement) =>
 const variantRows = (scope: ReturnType<typeof within>): HTMLElement[] =>
   scope.queryAllByRole("listitem", { name: /^Variant \d+$/ });
 const pageNav = (scope: ReturnType<typeof within>) =>
-  scope.getByRole("navigation", { name: "Concrete variants pages" });
-async function openProfile(
+  scope.getAllByRole("navigation", { name: "Concrete variant navigation" })[0];
+const profileNavs = (card: HTMLElement) =>
+  within(card).getAllByRole("navigation", { name: "Stage profile navigation" });
+async function selectProfile(
   user: ReturnType<typeof userEvent.setup>,
   c: number,
   p: number,
 ) {
   const card = cards()[c];
-  if (
-    within(card)
-      .getByRole("button", { name: /stage profiles$/ })
-      .getAttribute("aria-expanded") === "false"
-  )
+  const scope = within(card);
+  if (scope.queryByRole("button", { name: "Show stage profiles" }))
     await user.click(
-      within(card).getByRole("button", { name: "Show stage profiles" }),
+      scope.getByRole("button", { name: "Show stage profiles" }),
     );
-  const row = profileRows(card)[p];
-  const toggle = within(row).getByRole("button", {
-    name: /concrete variants$/,
-  });
-  if (toggle.getAttribute("aria-expanded") === "false")
-    await user.click(toggle);
-  return within(row);
+  while (
+    profileRows(card)[0].getAttribute("aria-label") !== `Stage profile ${p + 1}`
+  ) {
+    const current = Number(
+      profileRows(card)[0].getAttribute("aria-label")!.split(" ").at(-1),
+    );
+    await user.click(
+      within(profileNavs(card)[0]).getByRole("button", {
+        name: current < p + 1 ? "Next profile" : "Previous profile",
+      }),
+    );
+  }
+  return within(profileRows(card)[0]);
+}
+async function openProfile(
+  user: ReturnType<typeof userEvent.setup>,
+  c: number,
+  p: number,
+) {
+  const row = await selectProfile(user, c, p);
+  const toggle = row.queryByRole("button", { name: "Show concrete variants" });
+  if (toggle) await user.click(toggle);
+  return row;
+}
+async function goVariant(
+  user: ReturnType<typeof userEvent.setup>,
+  row: ReturnType<typeof within>,
+  target: number,
+) {
+  await waitFor(() => expect(variantRows(row)).toHaveLength(1));
+  let current = Number(
+    variantRows(row)[0].getAttribute("aria-label")!.split(" ").at(-1),
+  );
+  while (current !== target) {
+    const next = current + (current < target ? 1 : -1);
+    await user.click(
+      within(pageNav(row)).getByRole("button", {
+        name: current < target ? "Next variant" : "Previous variant",
+      }),
+    );
+    await waitFor(() =>
+      expect(variantRows(row)[0]).toHaveAttribute(
+        "aria-label",
+        `Variant ${next}`,
+      ),
+    );
+    current = next;
+  }
 }
 
 it("explains the search, its pool, active pairs only, the three levels and that nothing is ranked", async () => {
@@ -506,14 +551,14 @@ it("asks for the contribution source and the relevance, with their defaults, and
       relevance: "ANY_VALID",
     },
     cursor: null,
-    limit: 2,
+    limit: 10,
   });
   await user.click(
     within(source).getByRole("radio", { name: /Total accessory contribution/ }),
   );
   await user.click(
     within(relevance).getByRole("radio", {
-      name: /Every set used must contribute/,
+      name: /Every set contributes/,
     }),
   );
   await user.selectOptions(screen.getByLabelText("Match"), "ANY");
@@ -529,9 +574,7 @@ it("asks for the contribution source and the relevance, with their defaults, and
   );
   // The result says what it measured and whether the space was narrowed.
   expect(
-    screen.getByText(
-      /Total accessory contribution · Every set used must contribute/,
-    ),
+    screen.getByText(/Total accessory contribution · Every set contributes/),
   ).toBeInTheDocument();
 });
 
@@ -586,8 +629,177 @@ it("shows one card per structural combination with the set of each pair, never '
   );
   expect(profileRows(cards()[0])).toHaveLength(0);
   expect(screen.getByTestId("result-counts")).toHaveTextContent(
-    "2 structural combinations · 6 stage profiles · 18 concrete variants",
+    "2 Structural Combinations",
   );
+  expect(screen.getByTestId("page-counts")).toHaveTextContent(
+    "On this page: 6 stage profiles · 18 concrete variants",
+  );
+});
+
+it.each([
+  ["ALL", "SET_BONUSES"],
+  ["ANY", "SET_BONUSES"],
+  ["ALL", "TOTAL_ACCESSORY"],
+  ["ANY", "TOTAL_ACCESSORY"],
+] as const)(
+  "shows only Profile 1 query criteria for %s / %s without extra requests",
+  async (mode, source) => {
+    const user = userEvent.setup();
+    const totalSource = source === "TOTAL_ACCESSORY";
+    const secondStat = totalSource ? "stat:force" : "stat:hp";
+    const secondLabel = totalSource ? "Force" : "HP";
+    const secondUnit = totalSource ? "" : "%";
+    const firstAttack = totalSource ? "+655%" : "+55%";
+    const secondTotal = mode === "ANY" ? 35 : 20;
+    generate = async (request) => {
+      expect(request.query).toMatchObject({ match_mode: mode, source });
+      expect(request.query.criteria.map((c) => c.stat_id)).toEqual([
+        "stat:attack",
+        secondStat,
+      ]);
+      const criteria = request.query.criteria.map((c, i) => ({
+        ...resultOf(101).criteria[0],
+        stat_id: c.stat_id,
+        stat_label: i === 0 ? "Attack" : secondLabel,
+        kind_id: i === 1 && totalSource ? FLAT : PERCENT,
+        kind_label: i === 1 && totalSource ? "Flat" : "Percentage points",
+        comparator: c.comparator,
+        comparator_symbol: i === 0 ? ">=" : "<=",
+        required: c.value,
+        required_text: `${c.value}${i === 0 ? "%" : secondUnit}`,
+        calculated: i === 0 ? (totalSource ? 655 : 55) : secondTotal,
+        calculated_text: i === 0 ? firstAttack : `+${secondTotal}${secondUnit}`,
+        matched: i === 0 || mode === "ALL",
+      }));
+      const profiles = [
+        profileOf(1, 9, { count: 3 }, "BASE", {
+          representative: { ...resultOf(109), criteria },
+        }),
+        profileOf(1, 2, { count: 3 }, "R1", {
+          representative: {
+            ...resultOf(102),
+            criteria: criteria.map((c) => ({
+              ...c,
+              calculated: 999,
+              calculated_text: "+999",
+            })),
+          },
+        }),
+      ];
+      return pageOf([
+        combinationOf(1, profiles),
+        combinationOf(
+          2,
+          profiles.map((p, i) => ({
+            ...p,
+            id: `profile-2-${i + 1}`,
+            key: keyOf(2, i + 1),
+          })),
+        ),
+      ]);
+    };
+    await openGenerator(user);
+    await user.selectOptions(screen.getByLabelText("Match"), mode);
+    if (totalSource)
+      await user.click(
+        screen.getByRole("radio", { name: "Total accessory contribution" }),
+      );
+    await user.click(screen.getByRole("button", { name: "Add criterion" }));
+    await user.selectOptions(screen.getByLabelText("Stat 2"), secondStat);
+    await user.selectOptions(screen.getByLabelText("Comparator 2"), "LTE");
+    await user.type(screen.getByLabelText("Value 2"), "25");
+    const before = vi.mocked(invoke).mock.calls.length;
+    await generateWith(user);
+    await waitFor(() => expect(cards()).toHaveLength(2));
+    for (const card of cards()) {
+      const summary = within(card).getByRole("group", {
+        name: "Criteria · Profile 1",
+      });
+      const rows = within(summary).getAllByRole("listitem");
+      expect(rows).toHaveLength(2);
+      expect(rows[0]).toHaveTextContent(`Attack${firstAttack}>= 50%`);
+      expect(rows[0]).toHaveClass("matched");
+      expect(rows[1]).toHaveTextContent(
+        `${secondLabel}+${secondTotal}${secondUnit}<= 25${secondUnit}`,
+      );
+      expect(rows[1]).toHaveClass(mode === "ANY" ? "unmatched" : "matched");
+      expect(summary).not.toHaveTextContent("999");
+      expect(summary).not.toHaveTextContent(
+        /best|optimal|recommended|combination stats/i,
+      );
+      expect(profileRows(card)).toHaveLength(0);
+    }
+    expect(vi.mocked(invoke).mock.calls).toHaveLength(before + 1);
+    expect(variantRequests()).toHaveLength(0);
+
+    // Editing the form does not relabel/recompute totals from the frozen search.
+    await user.click(
+      screen.getByRole("radio", {
+        name: totalSource ? "Set bonuses" : "Total accessory contribution",
+      }),
+    );
+    expect(
+      within(cards()[0]).getByTestId("first-profile-criteria"),
+    ).toHaveTextContent(
+      `${secondLabel}+${secondTotal}${secondUnit}<= 25${secondUnit}`,
+    );
+    const row = await selectProfile(user, 0, 0);
+    expect(
+      within(cards()[0]).queryByTestId("first-profile-criteria"),
+    ).not.toBeInTheDocument();
+    expect(row.getByText(firstAttack)).toBeInTheDocument();
+    await selectProfile(user, 0, 1);
+    await user.click(
+      within(cards()[0]).getByRole("button", { name: "Hide stage profiles" }),
+    );
+    expect(
+      within(cards()[0]).getByTestId("first-profile-criteria"),
+    ).toHaveTextContent(firstAttack);
+    expect(
+      within(cards()[0]).getByTestId("first-profile-criteria"),
+    ).not.toHaveTextContent("999");
+    expect(variantRequests()).toHaveLength(0);
+    expect(calls("generate_accessory_loadouts")).toHaveLength(1);
+  },
+);
+
+it("keeps a missing query total as No contribution in the first-profile summary", async () => {
+  const user = userEvent.setup();
+  const missing = {
+    ...resultOf(101).criteria[0],
+    stat_id: "stat:hp",
+    stat_label: "HP",
+    required: 25,
+    required_text: "25%",
+    calculated: null,
+    calculated_text: null,
+    matched: false,
+    contributions: [],
+  };
+  generate = async () =>
+    pageOf([
+      combinationOf(1, [
+        profileOf(1, 1, {}, "BASE", {
+          representative: {
+            ...resultOf(101),
+            criteria: [resultOf(101).criteria[0], missing],
+          },
+        }),
+      ]),
+    ]);
+  await openGenerator(user);
+  await user.selectOptions(screen.getByLabelText("Match"), "ANY");
+  await user.click(screen.getByRole("button", { name: "Add criterion" }));
+  await user.selectOptions(screen.getByLabelText("Stat 2"), "stat:hp");
+  await user.type(screen.getByLabelText("Value 2"), "25");
+  await generateWith(user);
+  await waitFor(() => expect(cards()).toHaveLength(1));
+  const summary = within(cards()[0]).getByTestId("first-profile-criteria");
+  const rows = within(summary).getAllByRole("listitem");
+  expect(rows).toHaveLength(2);
+  expect(rows[1]).toHaveTextContent("HPNo contribution>= 25%");
+  expect(rows[1]).toHaveClass("unmatched");
+  expect(variantRequests()).toHaveLength(0);
 });
 
 it("marks a single-set combination whose Full Set bonus is active", async () => {
@@ -629,24 +841,15 @@ it("marks a single-set combination whose Full Set bonus is active", async () => 
   ).toBeInTheDocument();
 });
 
-it("presents each stage profile with the stage of every pair bonus, the totals and the variant count", async () => {
+it("preserves the effective bonuses, totals, contributions and counts while showing one profile", async () => {
   const user = userEvent.setup();
   await openGenerator(user);
   await generateWith(user);
   await waitFor(() => expect(cards()).toHaveLength(2));
-  await user.click(
-    within(cards()[0]).getByRole("button", { name: "Show stage profiles" }),
-  );
-  expect(profileRows(cards()[0])).toHaveLength(3);
-  const [base, r1, single] = profileRows(cards()[0]).map((r) => within(r));
-  for (const family of ["Force", "Chakra", "Agility", "Power"]) {
-    expect(
-      base.getByText(new RegExp(`^${family} · Izanami · BASE$`)),
-    ).toBeInTheDocument();
-    expect(
-      r1.getByText(new RegExp(`^${family} · Izanami · R1$`)),
-    ).toBeInTheDocument();
-  }
+  const base = await selectProfile(user, 0, 0);
+  expect(profileRows(cards()[0])).toHaveLength(1);
+  for (const family of ["Force", "Chakra", "Agility", "Power"])
+    expect(base.getByText(`${family} · Izanami · BASE`)).toBeInTheDocument();
   expect(base.getByText("Full Set · Izanami · BASE")).toBeInTheDocument();
   expect(base.getByText("+55%")).toBeInTheDocument();
   expect(base.getByText(">= 50%")).toBeInTheDocument();
@@ -655,20 +858,121 @@ it("presents each stage profile with the stage of every pair bonus, the totals a
   expect(base.getByTestId("profile-variants")).toHaveTextContent(
     "3 concrete variants",
   );
+  const r1 = await selectProfile(user, 0, 1);
+  for (const family of ["Force", "Chakra", "Agility", "Power"])
+    expect(r1.getByText(`${family} · Izanami · R1`)).toBeInTheDocument();
   expect(r1.getByTestId("profile-variants")).toHaveTextContent(
     "5 concrete variants",
   );
+  const single = await selectProfile(user, 0, 2);
   expect(single.getByTestId("profile-variants")).toHaveTextContent(
     "1 concrete variant",
   );
-  const results = screen.getByRole("region", {
-    name: "Generated combinations",
-  });
-  expect(results.textContent).not.toMatch(
-    /\b(best|strongest|optimal|recommended)\b/i,
-  );
-  // The profiles list needs no request: it came with the page.
   expect(variantRequests()).toHaveLength(0);
+});
+
+it("compacts only open combinations, pages profiles in Rust order and keeps each combination's selection", async () => {
+  const user = userEvent.setup();
+  const profiles = ["R2", "BASE", "UNSPECIFIED", "R1", "BASE"].map((stage, i) =>
+    profileOf(1, i + 1, { count: 2 }, stage, {
+      representative: {
+        ...resultOf(code(1, i + 1), stage),
+        criteria: [
+          {
+            ...resultOf(code(1, i + 1), stage).criteria[0],
+            calculated_text: `Total ${i + 1}`,
+          },
+        ],
+      },
+    }),
+  );
+  generate = async () =>
+    pageOf([
+      combinationOf(1, profiles, {
+        sets: pairSets(["Izanami", "Izanami", "Izanami", "Izanami"]),
+        single_set: true,
+        has_full_set: true,
+      }),
+      combinationOf(2),
+    ]);
+  await openGenerator(user);
+  await generateWith(user);
+  await waitFor(() => expect(cards()).toHaveLength(2));
+  const first = cards()[0];
+  expect(first.querySelectorAll(".pair-set")).toHaveLength(4);
+  expect(
+    within(first).queryByTestId("compact-structure"),
+  ).not.toBeInTheDocument();
+  await selectProfile(user, 0, 0);
+  expect(first.querySelector(".pair-sets")).not.toBeInTheDocument();
+  expect(within(first).getByTestId("compact-structure")).toHaveTextContent(
+    "Izanami ×4 pairs",
+  );
+  expect(
+    within(first).getByText("Full Set", { exact: true }),
+  ).toBeInTheDocument();
+  expect(profileNavs(first)).toHaveLength(2);
+  for (const nav of profileNavs(first))
+    expect(
+      within(nav).getByRole("button", { name: "Previous profile" }),
+    ).toBeDisabled();
+  for (let n = 1; n <= 5; n++) {
+    if (n > 1)
+      await user.click(
+        within(profileNavs(first)[n % 2]).getByRole("button", {
+          name: "Next profile",
+        }),
+      );
+    expect(profileRows(first)).toHaveLength(1);
+    const row = within(profileRows(first)[0]);
+    expect(
+      row.getByRole("heading", { name: `Stage profile ${n}` }),
+    ).toBeInTheDocument();
+    expect(row.getByText(`Total ${n}`)).toBeInTheDocument();
+    for (const nav of profileNavs(first))
+      expect(within(nav).getByText(`Profile ${n} of 5`)).toBeInTheDocument();
+  }
+  for (const nav of profileNavs(first))
+    expect(
+      within(nav).getByRole("button", { name: "Next profile" }),
+    ).toBeDisabled();
+  await user.click(
+    within(profileNavs(first)[1]).getByRole("button", {
+      name: "Previous profile",
+    }),
+  );
+  expect(
+    within(profileRows(first)[0]).getByText("Total 4"),
+  ).toBeInTheDocument();
+  await selectProfile(user, 1, 0);
+  expect(profileRows(cards()[1])[0]).toHaveAttribute(
+    "aria-label",
+    "Stage profile 1",
+  );
+  expect(within(cards()[1]).getByTestId("compact-structure")).toHaveTextContent(
+    "Izanami ×2 pairs (Force, Agility) · Radiance ×1 pair (Chakra) · Guren ×1 pair (Power)",
+  );
+  expect(profileRows(first)[0]).toHaveAttribute(
+    "aria-label",
+    "Stage profile 4",
+  );
+  await user.click(
+    within(first).getByRole("button", { name: "Hide stage profiles" }),
+  );
+  expect(profileRows(first)).toHaveLength(0);
+  expect(first.querySelectorAll(".pair-set")).toHaveLength(4);
+  expect(
+    within(first).queryByTestId("compact-structure"),
+  ).not.toBeInTheDocument();
+  await user.click(
+    within(first).getByRole("button", { name: "Show stage profiles" }),
+  );
+  expect(profileRows(first)[0]).toHaveAttribute(
+    "aria-label",
+    "Stage profile 4",
+  );
+  expect(variantRequests()).toHaveLength(0);
+  expect(calls("generate_accessory_loadouts")).toHaveLength(1);
 });
 
 it("says 'at least' when a scan reached its limit and warns that the order is partial", async () => {
@@ -698,6 +1002,18 @@ it("says 'at least' when a scan reached its limit and warns that the order is pa
   const note = screen.getByTestId("order-partial");
   expect(note).toHaveTextContent("combinations may be missing");
   expect(note).toHaveTextContent("partial and not final");
+  expect(screen.getByTestId("result-counts")).toHaveTextContent(
+    "At least 2 Structural Combinations found",
+  );
+  expect(screen.getByText("Search incomplete")).toBeInTheDocument();
+  expect(
+    screen.queryByText("The whole pool was searched."),
+  ).not.toBeInTheDocument();
+  expect(screen.getByTestId("combinations-range")).toHaveTextContent(
+    "Showing 1–2 of at least 2",
+  );
+  for (const nav of combinationNavs())
+    expect(within(nav).getByText("Page 1 of at least 1")).toBeInTheDocument();
 });
 
 it("does not warn about the order when Rust ordered everything and says when nothing satisfies the criteria", async () => {
@@ -731,26 +1047,127 @@ it("explains why no loadout exists when a pair cannot be activated", async () =>
   ).toBeInTheDocument();
 });
 
-it("loads more combinations from the cursor and adds the counts Rust reported", async () => {
+const combinationNavs = () =>
+  screen.getAllByRole("navigation", { name: "Structural combinations pages" });
+
+it("pages 42 structures ten at a time, keeps the backend order and reuses visited pages", async () => {
   const user = userEvent.setup();
+  generate = async (request) => {
+    const page = await serve(42)(request);
+    for (const combination of page.combinations)
+      combination.sets[0].set_name = `Force set ${combination.id}`;
+    return page;
+  };
   await openGenerator(user);
   await generateWith(user);
-  await waitFor(() => expect(cards()).toHaveLength(2));
-  await user.click(screen.getByRole("button", { name: "Load more" }));
-  await waitFor(() => expect(cards()).toHaveLength(4));
-  expect(lastRequest().cursor).toEqual(loadoutOf(2));
+  await waitFor(() => expect(cards()).toHaveLength(10));
   expect(screen.getByTestId("result-counts")).toHaveTextContent(
-    "4 structural combinations · 12 stage profiles · 36 concrete variants",
+    "42 Structural Combinations",
   );
-  await user.click(screen.getByRole("button", { name: "Load more" }));
-  await waitFor(() => expect(cards()).toHaveLength(5));
-  expect(screen.getByText("The whole pool was searched.")).toBeInTheDocument();
+  expect(screen.getByTestId("combinations-range")).toHaveTextContent(
+    "Showing 1–10 of 42",
+  );
+  expect(screen.getByTestId("page-counts")).toHaveTextContent(
+    "On this page: 30 stage profiles · 90 concrete variants",
+  );
+  expect(combinationNavs()).toHaveLength(2);
+  for (const nav of combinationNavs()) {
+    expect(within(nav).getByText("Page 1 of 5")).toBeInTheDocument();
+    expect(
+      within(nav).getByRole("button", { name: "Previous" }),
+    ).toBeDisabled();
+  }
   expect(
     screen.queryByRole("button", { name: "Load more" }),
   ).not.toBeInTheDocument();
+  const seen = cards().map(
+    (c) => within(c).getByText(/^Force set /).textContent,
+  );
+  for (let page = 2; page <= 5; page++) {
+    await user.click(
+      within(combinationNavs()[page % 2]).getByRole("button", { name: "Next" }),
+    );
+    await waitFor(() =>
+      expect(screen.getByTestId("combinations-range")).toHaveTextContent(
+        `Showing ${(page - 1) * 10 + 1}–${Math.min(page * 10, 42)} of 42`,
+      ),
+    );
+    expect(cards()).toHaveLength(page === 5 ? 2 : 10);
+    seen.push(
+      ...cards().map((c) => within(c).getByText(/^Force set /).textContent),
+    );
+    expect(screen.getByTestId("result-counts")).toHaveTextContent(
+      "42 Structural Combinations",
+    );
+    for (const nav of combinationNavs())
+      expect(within(nav).getByText(`Page ${page} of 5`)).toBeInTheDocument();
+  }
+  expect(seen).toEqual(
+    Array.from({ length: 42 }, (_, i) => `Force set combination-${i + 1}`),
+  );
+  expect(screen.getByTestId("page-counts")).toHaveTextContent(
+    "On this page: 6 stage profiles · 18 concrete variants",
+  );
+  for (const nav of combinationNavs())
+    expect(within(nav).getByRole("button", { name: "Next" })).toBeDisabled();
+  const requests = calls("generate_accessory_loadouts").length;
+  for (let page = 4; page >= 1; page--) {
+    await user.click(
+      within(combinationNavs()[0]).getByRole("button", { name: "Previous" }),
+    );
+    expect(within(cards()[0]).getByText(/^Force set /)).toHaveTextContent(
+      `Force set combination-${(page - 1) * 10 + 1}`,
+    );
+  }
+  await user.click(
+    within(combinationNavs()[1]).getByRole("button", { name: "Next" }),
+  );
+  expect(cards()[0]).toHaveAttribute("aria-label", "Combination 11");
+  expect(calls("generate_accessory_loadouts")).toHaveLength(requests);
+  expect(lastRequest().limit).toBe(10);
 });
 
-it("reports a failure with its code and retries from where it stopped", async () => {
+it("uses ranking completeness for the structural total independently of page counts", async () => {
+  const user = userEvent.setup();
+  generate = async () =>
+    pageOf(
+      [
+        combinationOf(1, [profileOf(1, 1, { count: 2, complete: false })], {
+          complete: false,
+        }),
+      ],
+      { total_combinations: 42, has_more: true, next_cursor: loadoutOf(1) },
+    );
+  await openGenerator(user);
+  await generateWith(user);
+  await waitFor(() => expect(cards()).toHaveLength(1));
+  expect(
+    screen.getByTestId("result-counts").querySelector("strong"),
+  ).toHaveTextContent(/^42 Structural Combinations$/);
+  expect(screen.getByTestId("page-counts")).toHaveTextContent(
+    "On this page: at least 1 stage profiles · at least 2 concrete variants",
+  );
+  expect(screen.queryByTestId("order-partial")).not.toBeInTheDocument();
+  generate = async () =>
+    pageOf([combinationOf(1)], {
+      total_combinations: 42,
+      order_complete: false,
+    });
+  await user.click(
+    screen.getByRole("button", { name: "Generate combinations" }),
+  );
+  await waitFor(() =>
+    expect(
+      screen.getByTestId("result-counts").querySelector("strong"),
+    ).toHaveTextContent(/^At least 42 Structural Combinations found$/),
+  );
+  expect(screen.getByTestId("page-counts")).toHaveTextContent(
+    "On this page: 3 stage profiles · 9 concrete variants",
+  );
+  expect(screen.getByText("Search incomplete")).toBeInTheDocument();
+});
+
+it("keeps the current page on a failure and retries the requested page", async () => {
   const user = userEvent.setup();
   let fail = true;
   generate = async (request) => {
@@ -758,31 +1175,125 @@ it("reports a failure with its code and retries from where it stopped", async ()
       fail = false;
       throw { code: "INVALID_CURSOR", message: "moved" };
     }
-    return serve(5)(request);
+    return serve(12)(request);
   };
   await openGenerator(user);
   await generateWith(user);
-  await waitFor(() => expect(cards()).toHaveLength(2));
-  await user.click(screen.getByRole("button", { name: "Load more" }));
+  await waitFor(() => expect(cards()).toHaveLength(10));
+  await user.click(
+    within(combinationNavs()[0]).getByRole("button", { name: "Next" }),
+  );
   expect(
     await screen.findByText("The search can no longer be continued: moved"),
   ).toBeInTheDocument();
+  expect(cards()[0]).toHaveAttribute("aria-label", "Combination 1");
   await user.click(screen.getByRole("button", { name: "Retry" }));
-  await waitFor(() => expect(cards()).toHaveLength(4));
+  await waitFor(() => expect(cards()).toHaveLength(2));
+  expect(cards()[0]).toHaveAttribute("aria-label", "Combination 11");
+  expect(lastRequest().cursor).toEqual(loadoutOf(10));
 });
 
-it("goes from a combination to a profile to its concrete variants, six to a page", async () => {
+it("auto-opens only confirmed single variants and can hide and show them without IPC", async () => {
   const user = userEvent.setup();
-  listVariants = serveVariants(4050);
+  generate = async () =>
+    pageOf([
+      combinationOf(1, [
+        profileOf(1, 1, { count: 1 }),
+        profileOf(1, 2, { count: 2 }),
+        profileOf(1, 3, { count: 1, complete: false }),
+      ]),
+    ]);
+  await openGenerator(user);
+  await generateWith(user);
+  await waitFor(() => expect(cards()).toHaveLength(1));
+  await user.click(
+    within(cards()[0]).getByRole("button", { name: "Show stage profiles" }),
+  );
+  const single = within(profileRows(cards()[0])[0]);
+  expect(variantRows(single)).toHaveLength(1);
+  expect(single.getByRole("button", { name: "Hide variant" })).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
+  await user.click(single.getByRole("button", { name: "Hide variant" }));
+  expect(variantRows(single)).toHaveLength(0);
+  await user.click(single.getByRole("button", { name: "Show variant" }));
+  expect(variantRows(single)).toHaveLength(1);
+  expect(single.getByTestId("variants-range")).toHaveTextContent(
+    "Showing 1–1 of 1",
+  );
+  const before = vi.mocked(invoke).mock.calls.length;
+  await user.hover(
+    single.getByRole("button", { name: /Variant 1: Izanami Izanami Headband/ }),
+  );
+  expect(
+    await screen.findByRole("region", {
+      name: /Variant 1: Izanami Izanami Headband/,
+    }),
+  ).toBeInTheDocument();
+  expect(vi.mocked(invoke).mock.calls.length).toBe(before);
+  expect(variantRequests()).toHaveLength(0);
+  const multi = await selectProfile(user, 0, 1);
+  expect(variantRows(multi)).toHaveLength(0);
+  expect(
+    multi.getByRole("button", { name: "Show concrete variants" }),
+  ).toHaveAttribute("aria-expanded", "false");
+  const incomplete = await selectProfile(user, 0, 2);
+  expect(variantRows(incomplete)).toHaveLength(0);
+  await selectProfile(user, 0, 0);
+  expect(variantRows(within(profileRows(cards()[0])[0]))).toHaveLength(1);
+  expect(variantRequests()).toHaveLength(0);
+});
+
+it("uses labelled radio cards with descriptions and keyboard navigation in independent groups", async () => {
+  const user = userEvent.setup();
+  await openGenerator(user);
+  const settings = screen.getByRole("region", { name: "Search settings" });
+  const source = within(settings).getByRole("group", {
+    name: "Contribution source",
+  });
+  const relevance = within(settings).getByRole("group", { name: "Relevance" });
+  const total = within(source).getByRole("radio", {
+    name: "Total accessory contribution",
+  });
+  expect(total).toHaveAccessibleDescription(
+    "Piece stats + active Pair bonuses + active Full Set bonus.",
+  );
+  await user.click(
+    within(source).getByText(
+      "Piece stats + active Pair bonuses + active Full Set bonus.",
+    ),
+  );
+  expect(total).toBeChecked();
+  expect(
+    within(relevance).getByRole("radio", { name: "Any valid combination" }),
+  ).toBeChecked();
+  total.focus();
+  await user.keyboard("{ArrowLeft}");
+  expect(
+    within(source).getByRole("radio", { name: "Set bonuses" }),
+  ).toBeChecked();
+  await user.click(
+    within(relevance).getByText(
+      "Each distinct set used must contribute favorably to at least one requested criterion.",
+    ),
+  );
+  expect(
+    within(relevance).getByRole("radio", { name: "Every set contributes" }),
+  ).toBeChecked();
+});
+
+it("shows one variant in canonical order, crosses backend windows and reuses them in both directions", async () => {
+  const user = userEvent.setup();
+  listVariants = serveVariants(13);
   await openGenerator(user);
   await generateWith(user);
   await waitFor(() => expect(cards()).toHaveLength(2));
   const row = await openProfile(user, 1, 1);
-  await waitFor(() => expect(variantRows(row)).toHaveLength(6));
+  await waitFor(() => expect(variantRows(row)).toHaveLength(1));
   expect(variantRequests()).toEqual([
     {
       query: expect.objectContaining({
-        match_mode: "ALL",
         source: "SET_BONUSES",
         relevance: "ANY_VALID",
       }),
@@ -791,39 +1302,55 @@ it("goes from a combination to a profile to its concrete variants, six to a page
       limit: 6,
     },
   ]);
-  expect(row.getByTestId("variants-range")).toHaveTextContent(
-    "Showing 1–6 of 4,050",
-  );
-  const nav = within(pageNav(row));
-  expect(nav.getByText("Page 1 of 675")).toBeInTheDocument();
-  await user.click(nav.getByRole("button", { name: "Next" }));
-  await waitFor(() =>
-    expect(row.getByTestId("variants-range")).toHaveTextContent(
-      "Showing 7–12 of 4,050",
-    ),
-  );
-  await user.click(nav.getByRole("button", { name: "Last" }));
-  await waitFor(() =>
-    expect(row.getByTestId("variants-range")).toHaveTextContent(
-      "Showing 4,045–4,050 of 4,050",
-    ),
-  );
-  expect(variantRequests().map((r) => r.page)).toEqual([1, 2, 675]);
   expect(
-    screen.queryByRole("button", { name: /Load more variants/ }),
-  ).not.toBeInTheDocument();
+    row.getAllByRole("navigation", { name: "Concrete variant navigation" }),
+  ).toHaveLength(2);
+  expect(
+    within(pageNav(row)).getByRole("button", { name: "Previous variant" }),
+  ).toBeDisabled();
+  const stages = [];
+  for (let n = 1; n <= 13; n++) {
+    await goVariant(user, row, n);
+    expect(variantRows(row)).toHaveLength(1);
+    expect(row.getByTestId("variants-range")).toHaveTextContent(
+      `Showing ${n}–${n} of 13`,
+    );
+    expect(
+      within(pageNav(row)).getByText(`Variant ${n} of 13`),
+    ).toBeInTheDocument();
+    stages.push(
+      within(variantRows(row)[0])
+        .getAllByText(/^Izanami ·/)[0]
+        .querySelector(".tag")!.textContent,
+    );
+  }
+  expect(stages).toEqual(
+    Array.from({ length: 13 }, (_, i) => STAGES[(i + 1) % 3]),
+  );
+  expect(
+    within(pageNav(row)).getByRole("button", { name: "Next variant" }),
+  ).toBeDisabled();
+  expect(variantRequests().map((r) => r.page)).toEqual([1, 2, 3]);
+  expect(variantRequests().every((r) => r.limit === 6)).toBe(true);
+  await goVariant(user, row, 6);
+  await goVariant(user, row, 7);
+  await goVariant(user, row, 1);
+  expect(variantRequests().map((r) => r.page)).toEqual([1, 2, 3]);
+  await user.click(row.getByRole("button", { name: "Hide concrete variants" }));
+  await user.click(row.getByRole("button", { name: "Show concrete variants" }));
+  expect(variantRows(row)).toHaveLength(1);
+  expect(variantRequests()).toHaveLength(3);
 });
 
-it("shows each variant as the Accessory Builder's four pair blocks with their Rust status", async () => {
+it("shows the visible variant as the Builder's four pair blocks with their Rust status", async () => {
   const user = userEvent.setup();
-  listVariants = serveVariants(40);
+  listVariants = serveVariants(13);
   await openGenerator(user);
   await generateWith(user);
   await waitFor(() => expect(cards()).toHaveLength(2));
   const row = await openProfile(user, 0, 0);
-  await waitFor(() => expect(variantRows(row)).toHaveLength(6));
+  await waitFor(() => expect(variantRows(row)).toHaveLength(1));
   const first = within(variantRows(row)[0]);
-  // Four pair blocks in game order, each active with its set and stage, two pieces each.
   const blocks = first
     .getAllByRole("group")
     .filter((g) => g.classList.contains("pair-block"));
@@ -836,16 +1363,106 @@ it("shows each variant as the Accessory Builder's four pair blocks with their Ru
   }
   expect(first.getByText("8-piece bonus")).toBeInTheDocument();
   expect(first.getAllByText(/^Active · Izanami/).length).toBe(5);
-  // Order Rust gave: stages R1, BASE, R1 ... never re-sorted here.
-  expect(
-    variantRows(row).map(
-      (r) =>
-        within(r)
-          .getAllByText(/^Izanami ·/)[0]
-          .querySelector(".tag")!.textContent,
-    ),
-  ).toEqual(["BASE", "R1", "R1", "BASE", "R1", "R1"]);
   expect(row.getByText(/A listing order, not a verdict/)).toBeInTheDocument();
+});
+
+it("remembers each profile's viewer and windows without mixing other combinations or requesting them again", async () => {
+  const user = userEvent.setup();
+  listVariants = serveVariants(13);
+  await openGenerator(user);
+  await generateWith(user);
+  await waitFor(() => expect(cards()).toHaveLength(2));
+  let row = await openProfile(user, 0, 0);
+  await goVariant(user, row, 7);
+  const second = await selectProfile(user, 0, 1);
+  expect(variantRows(second)).toHaveLength(0);
+  row = await openProfile(user, 0, 1);
+  await goVariant(user, row, 3);
+  const other = await selectProfile(user, 1, 0);
+  expect(variantRows(other)).toHaveLength(0);
+  row = await selectProfile(user, 0, 0);
+  expect(variantRows(row)[0]).toHaveAttribute("aria-label", "Variant 7");
+  row = await selectProfile(user, 0, 1);
+  expect(variantRows(row)[0]).toHaveAttribute("aria-label", "Variant 3");
+  expect(variantRequests().map((r) => [r.profile, r.page])).toEqual([
+    [keyOf(1, 1), 1],
+    [keyOf(1, 1), 2],
+    [keyOf(1, 2), 1],
+  ]);
+});
+
+it("replaces profiles and variants without scrolling or moving focus to their pagers", async () => {
+  const user = userEvent.setup();
+  listVariants = serveVariants(13);
+  await openGenerator(user);
+  await generateWith(user);
+  await waitFor(() => expect(cards()).toHaveLength(2));
+  await selectProfile(user, 0, 0);
+  const scrollTo = vi.spyOn(window, "scrollTo");
+  const watchPagers = (pagers: HTMLElement[]) =>
+    pagers.map((pager) => {
+      const scroll = vi.fn();
+      pager.scrollIntoView = scroll;
+      return { scroll, focus: vi.spyOn(pager, "focus") };
+    });
+  const profilePagers = profileNavs(cards()[0]);
+  const profileSpies = watchPagers(profilePagers);
+  const nextProfile = within(profilePagers[1]).getByRole("button", {
+    name: "Next profile",
+  });
+  try {
+    await user.click(nextProfile);
+    expect(profileRows(cards()[0])).toHaveLength(1);
+    expect(profileRows(cards()[0])[0]).toHaveAttribute(
+      "aria-label",
+      "Stage profile 2",
+    );
+    expect(nextProfile).toHaveFocus();
+    const previousProfile = within(profilePagers[1]).getByRole("button", {
+      name: "Previous profile",
+    });
+    previousProfile.focus();
+    await user.keyboard("{Enter}");
+    expect(profileRows(cards()[0])[0]).toHaveAttribute(
+      "aria-label",
+      "Stage profile 1",
+    );
+    expect(previousProfile).toHaveFocus();
+
+    const row = await openProfile(user, 0, 1);
+    await waitFor(() => expect(variantRows(row)).toHaveLength(1));
+    const variantPagers = row.getAllByRole("navigation", {
+      name: "Concrete variant navigation",
+    });
+    const variantSpies = watchPagers(variantPagers);
+    try {
+      const nextVariant = within(variantPagers[1]).getByRole("button", {
+        name: "Next variant",
+      });
+      await user.click(nextVariant);
+      expect(variantRows(row)).toHaveLength(1);
+      expect(variantRows(row)[0]).toHaveAttribute("aria-label", "Variant 2");
+      expect(nextVariant).toHaveFocus();
+      const previousVariant = within(variantPagers[1]).getByRole("button", {
+        name: "Previous variant",
+      });
+      previousVariant.focus();
+      await user.keyboard("{Enter}");
+      expect(variantRows(row)).toHaveLength(1);
+      expect(variantRows(row)[0]).toHaveAttribute("aria-label", "Variant 1");
+      expect(previousVariant).toHaveFocus();
+      for (const spy of [...profileSpies, ...variantSpies]) {
+        expect(spy.scroll).not.toHaveBeenCalled();
+        expect(spy.focus).not.toHaveBeenCalled();
+      }
+      expect(scrollTo).not.toHaveBeenCalled();
+    } finally {
+      variantSpies.forEach((spy) => spy.focus.mockRestore());
+    }
+  } finally {
+    profileSpies.forEach((spy) => spy.focus.mockRestore());
+    scrollTo.mockRestore();
+  }
 });
 
 it("previews a piece of a variant with Rust's resolution of that exact loadout", async () => {
@@ -855,7 +1472,7 @@ it("previews a piece of a variant with Rust's resolution of that exact loadout",
   await generateWith(user);
   await waitFor(() => expect(cards()).toHaveLength(2));
   const row = await openProfile(user, 0, 0);
-  await waitFor(() => expect(variantRows(row)).toHaveLength(6));
+  await waitFor(() => expect(variantRows(row)).toHaveLength(1));
   const before = vi.mocked(invoke).mock.calls.length;
   await user.hover(
     screen.getAllByRole("button", {
@@ -885,10 +1502,10 @@ it("opens the chosen variant in the Accessory Builder as a copy and keeps the ge
   await generateWith(user);
   await waitFor(() => expect(cards()).toHaveLength(2));
   const row = await openProfile(user, 1, 0);
-  await waitFor(() => expect(variantRows(row)).toHaveLength(6));
-  await user.click(within(pageNav(row)).getByRole("button", { name: "Next" }));
+  await waitFor(() => expect(variantRows(row)).toHaveLength(1));
+  await goVariant(user, row, 9);
   await waitFor(() =>
-    expect(row.getByTestId("variants-range")).toHaveTextContent("Showing 7–12"),
+    expect(row.getByTestId("variants-range")).toHaveTextContent("Showing 9–9"),
   );
   await user.click(
     row.getByRole("button", { name: "Open variant 9 in Accessory Builder" }),
@@ -911,7 +1528,7 @@ it("opens the chosen variant in the Accessory Builder as a copy and keeps the ge
   const back = within(profileRows(cards()[1])[0]);
   await waitFor(() =>
     expect(back.getByTestId("variants-range")).toHaveTextContent(
-      "Showing 7–12 of 4,050",
+      "Showing 9–9 of 4,050",
     ),
   );
   expect(calls("generate_accessory_loadouts")).toHaveLength(1);
@@ -924,7 +1541,7 @@ it("asks before replacing a different loadout of the Accessory Builder", async (
   await generateWith(user);
   await waitFor(() => expect(cards()).toHaveLength(2));
   const row = await openProfile(user, 0, 0);
-  await waitFor(() => expect(variantRows(row)).toHaveLength(6));
+  await waitFor(() => expect(variantRows(row)).toHaveLength(1));
   await user.click(
     row.getByRole("button", { name: "Open variant 1 in Accessory Builder" }),
   );
@@ -932,7 +1549,8 @@ it("asks before replacing a different loadout of the Accessory Builder", async (
   await user.click(screen.getByRole("button", { name: "Accessory Generator" }));
   await screen.findByTestId("pool-scope");
   const again = () => within(profileRows(cards()[0])[0]);
-  await waitFor(() => expect(variantRows(again())).toHaveLength(6));
+  await waitFor(() => expect(variantRows(again())).toHaveLength(1));
+  await goVariant(user, again(), 2);
   await user.click(
     again().getByRole("button", {
       name: "Open variant 2 in Accessory Builder",
@@ -967,7 +1585,8 @@ it("saves a variant as an Accessory Loadout through the existing command", async
   await generateWith(user);
   await waitFor(() => expect(cards()).toHaveLength(2));
   const row = await openProfile(user, 0, 0);
-  await waitFor(() => expect(variantRows(row)).toHaveLength(6));
+  await waitFor(() => expect(variantRows(row)).toHaveLength(1));
+  await goVariant(user, row, 3);
   await user.click(
     row.getByRole("button", { name: "Save variant 3 as Accessory Loadout" }),
   );
@@ -1001,7 +1620,7 @@ it("keeps the dialog and shows the error when a Saved Loadout is refused", async
   await generateWith(user);
   await waitFor(() => expect(cards()).toHaveLength(2));
   const row = await openProfile(user, 0, 0);
-  await waitFor(() => expect(variantRows(row)).toHaveLength(5));
+  await waitFor(() => expect(variantRows(row)).toHaveLength(1));
   await user.click(
     row.getByRole("button", { name: "Save variant 1 as Accessory Loadout" }),
   );
@@ -1029,15 +1648,18 @@ it("reports a failed variants request and retries the same page", async () => {
   await generateWith(user);
   await waitFor(() => expect(cards()).toHaveLength(2));
   const row = await openProfile(user, 0, 0);
-  await waitFor(() => expect(variantRows(row)).toHaveLength(6));
-  await user.click(within(pageNav(row)).getByRole("button", { name: "Next" }));
+  await waitFor(() => expect(variantRows(row)).toHaveLength(1));
+  await goVariant(user, row, 6);
+  await user.click(
+    within(pageNav(row)).getByRole("button", { name: "Next variant" }),
+  );
   expect(
     await row.findByText(/Invalid stage profile: stale/),
   ).toBeInTheDocument();
   await user.click(row.getByRole("button", { name: "Retry" }));
   await waitFor(() =>
     expect(row.getByTestId("variants-range")).toHaveTextContent(
-      "Showing 7–12 of 40",
+      "Showing 7–7 of 40",
     ),
   );
 });

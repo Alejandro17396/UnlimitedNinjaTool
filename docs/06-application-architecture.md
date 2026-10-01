@@ -203,7 +203,7 @@ Likely future algorithms include exact enumeration, pruning, Pareto-front filter
 
 The optimizer must not duplicate calculation rules.
 
-M8 delivered the first step as a constraint solver rather than an optimizer: `engine::equipment_generator` (ADR-031). It lives in the engine crate, not in a separate `optimizer` crate, because it only reuses engine primitives; a crate can be split out when M9 and the Ninja Build Generator share it.
+M8 delivered the first step as a constraint solver rather than an optimizer: `engine::equipment_generator` (ADR-031). It lives in the engine crate, not in a separate `optimizer` crate, because it only reuses engine primitives; M8.1 and M9 keep their exact generators in the engine crate; a future split requires a concrete shared boundary, not a milestone number.
 
 ## 6. Tauri boundary
 
@@ -398,7 +398,6 @@ After Milestone 1, add persistence/catalogue integration, then the minimal Tauri
 
 Milestone 3 implements this path with `frontend/`, the `src-tauri` composition crate and application-owned presentation queries/DTOs. ADR-016 specifies first-run embedded fixtures, persistent per-app SQLite, read-only commands, typed errors and unresolved media placeholders. See `11-milestone-3-status.md` for the current workspace, launch commands and validation. No game-domain decision changed.
 
-
 ## 17. Player catalogue and local media
 
 Milestone 4 adds application-owned player DTOs in `application::presentation`, alongside the retained technical inspector. Original source prose, catalogue attributes, pieces/bonuses and individual mechanical rows are separate read models. React handles navigation and table presentation only; it does not resolve awakening variants or evaluate a build.
@@ -446,5 +445,8 @@ Eight commands over `application::saved_ninja_builds` (`list/get/create/rename/u
 
 M8.1 (ADR-032, closed 2026-10-01) replaced the placement-first walk of M8 by state aggregation inside `engine::equipment_generator`: a dynamic program over the six slots whose state is the multiset of `(set, stage)` cells plus the running sums of the criteria that piece stats feed (`SetMemo` resolves a stage histogram to its bonuses through `select_set_bonuses`; with wanted compositions a state is extended only by the classes of the sets the composition still admits), `rank_structures` and `build_combination` read Structural Combinations, Stage Profiles and exact variant counts off the final states, `variants_window` indexes ONE profile's state graph backwards and unranks the window, and the dominant variant is an exact witness search on the same graph. Work caps are in states and transitions (`order_complete = false` still means combinations may be missing); `SearchStats` reports `states_processed`, `transitions_considered`, `states_pruned`. M8's solver is kept only as the test oracle (`engine::equipment_generator_reference`, Cargo feature `reference`, enabled by the engine crate's own tests). Each request stays stateless and repeats the ranking aggregation (no cache). See the M8.1 report.
 
-## M9: Accessory Generator boundary
+## M9: Accessory Generator boundary (accepted and closed 2026-10-01)
+
 `criteria + candidate pool -> solver -> loadouts`, as for Equipment. `engine::accessory_generator::AccessorySolver` receives an explicit pool of `AccessorySelection`s (validated with `check_accessory_selection`); `engine::accessory_pool::catalogue_pool` is one producer. The solver aggregates four pair units (not eight slots), never reads a catalogue and is confirmed by `evaluate_accessory_build_for`. `application::accessory_generator` presents pages (`get_accessory_generator_options`, `generate_accessory_loadouts`, `list_accessory_profile_variants`, all read-only) and reuses the Accessory Builder's presentation of a loadout. The exhaustive `accessory_generator_reference` exists only behind the `reference` Cargo feature, enabled by the engine crate's own tests.
+
+M9's accepted frontend contract pages structures ten at a time and renders one selected profile and one selected physical variant. Rust owns identity, ordering, counts, caps/completeness and all canonical query totals; `total_combinations` exposes the existing ranking length (exact only with `order_complete`). Application retains already-built contextual previews on confirmed singleton representatives, so their default visible variant needs no variants IPC. Collapsed-card criteria use the existing first profile representative outcomes, not a new evaluation; expanded headers omit the redundant summary/grid. Frontend session state caches only visited structure pages and six-item variant windows, with independent selections/expansion per Combination/profile; it does not enumerate variants or recalculate totals. Navigation replaces content without deliberate scroll/focus transfers; Search settings preserves independent accessible source/relevance controls. Open/Save reuse existing Builder and user-data services for the visible loadout. No persistence/schema change. Accepted UX details and validation: [M9 report](27-milestone-9-status.md), [ADR-033](adr/ADR-033-accessory-combination-generator.md).

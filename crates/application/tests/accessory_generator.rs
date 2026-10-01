@@ -81,6 +81,7 @@ fn a_request_returns_combinations_with_their_profiles_totals_and_family_sets() {
     assert!(!page.has_more && page.next_cursor.is_none() && page.order_complete);
     assert!(page.stats.states_pruned > 0 || page.stats.states_processed > 0);
     assert_eq!(page.counts.combinations, 9);
+    assert_eq!(page.total_combinations, 9);
     assert_eq!(page.counts.variants, 576);
     assert!(page.counts.complete);
     for combination in &page.combinations {
@@ -96,8 +97,18 @@ fn a_request_returns_combinations_with_their_profiles_totals_and_family_sets() {
             assert_eq!(profile.representative.pairs.len(), 4);
             assert!(profile.representative.pairs.iter().all(|p| p.active));
             assert_eq!(profile.representative.slots.len(), 8);
-            // A profile's representative carries no previews: those belong to the variants page.
-            assert!(profile.representative.previews.is_empty());
+            // A confirmed singleton is rendered directly from this DTO without a variants request.
+            if profile.variants.complete && profile.variants.count == 1 {
+                assert_eq!(profile.representative.previews.len(), 8);
+                let only = variants_of(&repository(), &asked, profile, 1, None);
+                assert_eq!(only.total, 1);
+                assert_eq!(
+                    serde_json::to_value(&profile.representative).unwrap(),
+                    serde_json::to_value(&only.variants[0]).unwrap()
+                );
+            } else {
+                assert!(profile.representative.previews.is_empty());
+            }
         }
     }
     // A single-set combination can carry the full set; Izanami x4 does.
@@ -157,6 +168,7 @@ fn cursors_continue_where_the_page_ended() {
             asked.cursor = cursor.clone();
             let page = generate(&repo, &asked).unwrap();
             assert!(page.order_complete);
+            assert!(page.total_combinations > 50);
             seen.extend(page.combinations.iter().map(|c| c.id.clone()));
             match page.next_cursor {
                 Some(next) => cursor = Some(next),
@@ -165,7 +177,11 @@ fn cursors_continue_where_the_page_ended() {
         }
         seen
     };
-    let (small, large) = (listing(4), listing(50));
+    let (small, large) = (listing(10), listing(50));
+    let total = generate(&repo, &cc_at_least(30.0, 10))
+        .unwrap()
+        .total_combinations;
+    assert_eq!(total, small.len());
     assert!(small.len() > 50, "more than a page of 50");
     assert_eq!(small, large);
     let mut unique = small.clone();

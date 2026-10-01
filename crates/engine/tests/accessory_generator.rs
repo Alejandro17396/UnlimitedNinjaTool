@@ -764,8 +764,14 @@ fn a_ranking_that_reaches_its_cap_says_so_and_lists_only_real_combinations() {
     let capped = AccessorySolver::new(&q, &pool, &refs, &stats)
         .unwrap()
         .with_rank_caps(6, 1_000_000);
+    let first = full.combinations_page(None, 10).unwrap();
+    assert!(first.order_complete);
+    assert_eq!(first.total_combinations, exact.len());
+    assert!(first.combinations.len() < first.total_combinations);
     let page = capped.combinations_page(None, 50).unwrap();
     assert!(!page.order_complete);
+    assert!(page.total_combinations <= exact.len());
+    assert!(page.total_combinations >= page.combinations.len());
     for c in &page.combinations {
         let name = c
             .sets

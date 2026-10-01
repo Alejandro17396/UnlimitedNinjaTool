@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useCallback,
   useRef,
   useState,
   type Dispatch,
@@ -13,6 +14,7 @@ import {
   type AccessoryGeneratedCombination,
   type AccessoryGeneratedLoadout,
   type AccessoryGeneratorOptions,
+  type AccessoryGeneratorPage,
   type AccessoryGeneratorQuery,
   type AccessoryLoadout,
   type AccessoryStageProfile,
@@ -24,17 +26,7 @@ import {
   type SemanticOptions,
 } from "./api";
 import { CollapsibleSection } from "./CollapsibleSection";
-import {
-  PROFILES_SHOWN,
-  PageNav,
-  combinationsText,
-  count,
-  emptyGeneratorUi,
-  profilesText,
-  upper,
-  variantsText,
-  type GeneratorUi,
-} from "./EquipmentGenerator";
+import { count, profilesText, upper, variantsText } from "./EquipmentGenerator";
 import { t, tf } from "./i18n";
 import { DetailsPopover } from "./ItemDetailsPopover";
 import { Media } from "./Media";
@@ -71,11 +63,17 @@ import { useBuilderOptions } from "./useBuilderOptions";
  * by copying it to the Accessory Builder or to Saved Loadouts.
  */
 
-/** What one search has found so far. The query is frozen when the search starts. */
+const COMBINATIONS_PAGE_SIZE = 10;
+
+/** One visible page and cached visited pages. The query is frozen when the search starts. */
 export interface AccessorySearchState {
   query: AccessoryGeneratorQuery;
   results: AccessoryGeneratedCombination[];
-  /** Combinations, profiles and variants of every page received so far (Rust's counts added). */
+  page: number;
+  requestedPage: number;
+  pages: AccessoryGeneratorPage[];
+  totalCombinations: number;
+  /** Counts of the visible page only, supplied by Rust. */
   counts: PageCounts;
   /** Where to continue; `null` once the whole pool has been examined. */
   cursor: AccessoryLoadout | null;
@@ -89,6 +87,23 @@ export interface AccessorySearchState {
   emptyPairs: string[];
   error?: string;
 }
+/** Viewer state and visited windows belong to this search, never to another profile/query. */
+interface AccessoryGeneratorUi {
+  combinations: Record<string, { open: boolean; profile: number }>;
+  profiles: Record<
+    string,
+    {
+      open: boolean;
+      variant: number;
+      windows: Record<number, AccessoryVariantsPage>;
+    }
+  >;
+}
+const emptyAccessoryGeneratorUi = (): AccessoryGeneratorUi => ({
+  combinations: {},
+  profiles: {},
+});
+
 /** The generator's session draft: it survives navigation, not an application restart. */
 export interface AccessoryGeneratorSession {
   match_mode: MatchMode;
@@ -100,8 +115,8 @@ export interface AccessoryGeneratorSession {
   /** Said once after the contribution source changed the criteria on offer. */
   notice?: string;
   search?: AccessorySearchState;
-  /** What is open and which page of variants each profile shows; kept while navigating. */
-  ui: GeneratorUi;
+  /** Per-combination/profile selections, expansion and visited variant windows, kept in session. */
+  ui: AccessoryGeneratorUi;
 }
 export const emptyAccessoryGeneratorSession =
   (): AccessoryGeneratorSession => ({
@@ -110,7 +125,7 @@ export const emptyAccessoryGeneratorSession =
     source: "SET_BONUSES",
     relevance: "ANY_VALID",
     seeded: false,
-    ui: emptyGeneratorUi(),
+    ui: emptyAccessoryGeneratorUi(),
   });
 
 /** The criteria on offer depend on what is measured: bonuses only, or pieces and bonuses. */
@@ -144,12 +159,11 @@ const relevanceText = (relevance: Relevance) =>
 
 /**
  * Runs the search one page of combinations at a time, from the cursor Rust returned. Rust lists the
- * combinations in a fixed order, so a page is the next part of that order and loading more never
- * reorders what is already shown. Starting another search, stopping or leaving the view makes every
+ * combinations in a fixed order; visited pages are cached and only the visible page is rendered.
+ * Paging never reorders the results. Starting another search, stopping or leaving the view makes every
  * older answer irrelevant.
  */
 function useSearch(
-  options: AccessoryGeneratorOptions | undefined,
   update: Dispatch<SetStateAction<AccessoryGeneratorSession>>,
 ) {
   const token = useRef(0);
@@ -168,13 +182,18 @@ function useSearch(
   async function run(
     previous: AccessorySearchState | undefined,
     query: AccessoryGeneratorQuery,
+    requestedPage = 1,
   ) {
     const mine = ++token.current;
     const state: AccessorySearchState = previous
-      ? { ...previous, status: "running", error: undefined }
+      ? { ...previous, requestedPage, status: "running", error: undefined }
       : {
           query,
           results: [],
+          page: 1,
+          requestedPage,
+          pages: [],
+          totalCombinations: 0,
           counts: { combinations: 0, profiles: 0, variants: 0, complete: true },
           cursor: null,
           status: "running",
@@ -185,23 +204,21 @@ function useSearch(
           emptyPairs: [],
         };
     publish(state);
-    const size = options?.page_size ?? 20;
+
     try {
       const page = await accessoryGeneratorApi.generate({
         query: state.query,
-        cursor: previous?.cursor ?? null,
-        limit: size,
+        cursor: previous?.pages[requestedPage - 2]?.next_cursor ?? null,
+        limit: COMBINATIONS_PAGE_SIZE,
       });
       if (mine !== token.current) return;
       publish({
         ...state,
-        results: [...state.results, ...page.combinations],
-        counts: {
-          combinations: state.counts.combinations + page.counts.combinations,
-          profiles: state.counts.profiles + page.counts.profiles,
-          variants: state.counts.variants + page.counts.variants,
-          complete: state.counts.complete && page.counts.complete,
-        },
+        results: page.combinations,
+        page: requestedPage,
+        pages: [...state.pages.slice(0, requestedPage - 1), page],
+        totalCombinations: page.total_combinations,
+        counts: page.counts,
         cursor: page.next_cursor,
         status: "idle",
         done: !page.has_more,
@@ -218,10 +235,26 @@ function useSearch(
   return {
     start: (session: AccessoryGeneratorSession) => {
       // Everything opened for the previous search, and its pages, belongs to it.
-      update((s) => ({ ...s, ui: emptyGeneratorUi() }));
+      update((s) => ({ ...s, ui: emptyAccessoryGeneratorUi() }));
       return run(undefined, toQuery(session));
     },
-    more: (search: AccessorySearchState) => run(search, search.query),
+    go: (search: AccessorySearchState, page: number) => {
+      const cached = search.pages[page - 1];
+      if (cached) {
+        token.current++;
+        publish({
+          ...search,
+          page,
+          requestedPage: page,
+          results: cached.combinations,
+          counts: cached.counts,
+          cursor: cached.next_cursor,
+          done: !cached.has_more,
+          status: "idle",
+          error: undefined,
+        });
+      } else return run(search, search.query, page);
+    },
     stop,
   };
 }
@@ -244,17 +277,28 @@ function Choice<T extends string>({
     <fieldset className="generator-choice">
       <legend>{legend}</legend>
       {choices.map((c) => (
-        <label key={c.value} className="generator-choice-option">
+        <label
+          key={c.value}
+          className={
+            value === c.value
+              ? "generator-choice-option selected"
+              : "generator-choice-option"
+          }
+        >
           <input
             type="radio"
             name={name}
             value={c.value}
             checked={value === c.value}
+            aria-label={c.label}
+            aria-describedby={`${name}-${c.value}-hint`}
             onChange={() => onChange(c.value)}
           />
           <span>
             <b>{c.label}</b>
-            <small className="muted">{c.hint}</small>
+            <small id={`${name}-${c.value}-hint`} className="muted">
+              {c.hint}
+            </small>
           </span>
         </label>
       ))}
@@ -277,7 +321,7 @@ export function AccessoryGenerator({
 }) {
   const options = useBuilderOptions(accessoryGeneratorApi.options);
   const data = options.data;
-  const search = useSearch(data, update);
+  const search = useSearch(update);
   const semantic = data && semanticOptionsOf(data, session.source);
   useEffect(() => {
     if (data && !session.seeded)
@@ -326,8 +370,11 @@ export function AccessoryGenerator({
     session.criteria.length > 0 &&
     session.criteria.every((c) => validNumber(c.value));
   const tooMany = !!data && session.criteria.length > data.max_criteria;
-  const setUi = (change: (ui: GeneratorUi) => GeneratorUi) =>
-    update((s) => ({ ...s, ui: change(s.ui) }));
+  const setUi = useCallback(
+    (change: (ui: AccessoryGeneratorUi) => AccessoryGeneratorUi) =>
+      update((s) => ({ ...s, ui: change(s.ui) })),
+    [update],
+  );
 
   return (
     <PopoverProvider scope="accessory-generator">
@@ -370,24 +417,48 @@ export function AccessoryGenerator({
               )}
             >
               <p className="muted">{t("agCriteriaHint")}</p>
-              <Choice<ContributionSource>
-                name="accessory-source"
-                legend={t("agSource")}
-                value={session.source}
-                onChange={changeSource}
-                choices={[
-                  {
-                    value: "SET_BONUSES",
-                    label: t("agSourceBonuses"),
-                    hint: t("agSourceBonusesHint"),
-                  },
-                  {
-                    value: "TOTAL_ACCESSORY",
-                    label: t("agSourceTotal"),
-                    hint: t("agSourceTotalHint"),
-                  },
-                ]}
-              />
+              <section
+                className="generator-search-settings"
+                aria-labelledby="accessory-search-settings"
+              >
+                <h3 id="accessory-search-settings">{t("agSearchSettings")}</h3>
+                <Choice<ContributionSource>
+                  name="accessory-source"
+                  legend={t("agSource")}
+                  value={session.source}
+                  onChange={changeSource}
+                  choices={[
+                    {
+                      value: "SET_BONUSES",
+                      label: t("agSourceBonuses"),
+                      hint: t("agSourceBonusesHint"),
+                    },
+                    {
+                      value: "TOTAL_ACCESSORY",
+                      label: t("agSourceTotal"),
+                      hint: t("agSourceTotalHint"),
+                    },
+                  ]}
+                />
+                <Choice<Relevance>
+                  name="accessory-relevance"
+                  legend={t("agRelevance")}
+                  value={session.relevance}
+                  onChange={(relevance) => update((s) => ({ ...s, relevance }))}
+                  choices={[
+                    {
+                      value: "ANY_VALID",
+                      label: t("agRelevanceAny"),
+                      hint: t("agRelevanceAnyHint"),
+                    },
+                    {
+                      value: "EVERY_SET_CONTRIBUTES",
+                      label: t("agRelevanceEvery"),
+                      hint: t("agRelevanceEveryHint"),
+                    },
+                  ]}
+                />
+              </section>
               {session.notice && (
                 <p role="status" className="muted">
                   {session.notice}
@@ -428,24 +499,6 @@ export function AccessoryGenerator({
                   {tf("egTooMany", { max: data.max_criteria })}
                 </p>
               )}
-              <Choice<Relevance>
-                name="accessory-relevance"
-                legend={t("agRelevance")}
-                value={session.relevance}
-                onChange={(relevance) => update((s) => ({ ...s, relevance }))}
-                choices={[
-                  {
-                    value: "ANY_VALID",
-                    label: t("agRelevanceAny"),
-                    hint: t("agRelevanceAnyHint"),
-                  },
-                  {
-                    value: "EVERY_SET_CONTRIBUTES",
-                    label: t("agRelevanceEvery"),
-                    hint: t("agRelevanceEveryHint"),
-                  },
-                ]}
-              />
               <div className="generator-actions">
                 <button
                   type="button"
@@ -467,7 +520,7 @@ export function AccessoryGenerator({
               search={session.search}
               builderDraft={builderDraft}
               onOpenInBuilder={onOpenInBuilder}
-              onMore={search.more}
+              onPage={search.go}
               ui={session.ui}
               setUi={setUi}
             />
@@ -480,8 +533,8 @@ export function AccessoryGenerator({
 
 /** What the view remembers about what is open, so that leaving it and coming back keeps it. */
 interface UiProps {
-  ui: GeneratorUi;
-  setUi: (change: (ui: GeneratorUi) => GeneratorUi) => void;
+  ui: AccessoryGeneratorUi;
+  setUi: (change: (ui: AccessoryGeneratorUi) => AccessoryGeneratorUi) => void;
 }
 
 function Results({
@@ -489,7 +542,7 @@ function Results({
   search,
   builderDraft,
   onOpenInBuilder,
-  onMore,
+  onPage,
   ui,
   setUi,
 }: {
@@ -497,14 +550,46 @@ function Results({
   search?: AccessorySearchState;
   builderDraft: AccessoryLoadout;
   onOpenInBuilder: (loadout: AccessoryLoadout) => void;
-  onMore: (search: AccessorySearchState) => void;
+  onPage: (search: AccessorySearchState, page: number) => void;
 } & UiProps) {
   if (!search) return null;
   // Chips read the stats of the source the search was started with, not the form's current one.
   const semantic = semanticOptionsOf(options, search.query.source);
   const running = search.status === "running";
   const found = search.results.length;
-  const finished = !running && search.status === "idle";
+  const pages = Math.max(
+    1,
+    Math.ceil(search.totalCombinations / COMBINATIONS_PAGE_SIZE),
+  );
+  const from = (search.page - 1) * COMBINATIONS_PAGE_SIZE + 1;
+  const pagination = found > 0 && (
+    <div
+      className="variants-pages"
+      role="navigation"
+      aria-label={t("agCombinationPages")}
+    >
+      <button
+        type="button"
+        disabled={running || search.page === 1}
+        onClick={() => onPage(search, search.page - 1)}
+      >
+        {t("egPreviousPage")}
+      </button>
+      <span className="page-indicator" aria-live="polite">
+        {tf(search.orderComplete ? "egPageOf" : "egPageOfAtLeast", {
+          page: search.page,
+          pages,
+        })}
+      </span>
+      <button
+        type="button"
+        disabled={running || search.done}
+        onClick={() => onPage(search, search.page + 1)}
+      >
+        {t("egNextPage")}
+      </button>
+    </div>
+  );
   const headline = search.query.criteria
     .map((c) => chipText(semantic, c))
     .join(search.query.match_mode === "ALL" ? " AND " : " OR ");
@@ -527,15 +612,43 @@ function Results({
       <p className="muted generator-order" data-testid="combinations-order">
         {t("agOrderCombinations")}
       </p>
-      {found > 0 && (
+      {search.pages.length > 0 && (
         <p className="generator-counts" data-testid="result-counts">
-          <strong>{combinationsText(search.counts)}</strong>
-          {" · "}
-          {profilesText(search.counts.profiles, search.counts.complete)}
-          {" · "}
-          {variantsText(search.counts.variants, search.counts.complete)}
-          {!search.counts.complete && (
-            <small className="muted"> {t("egCountsAtLeast")}</small>
+          <strong>
+            {tf(
+              search.orderComplete
+                ? "agCombinationsCount"
+                : "agCombinationsAtLeast",
+              { count: count(search.totalCombinations) },
+            )}
+          </strong>
+          {found > 0 && (
+            <>
+              <span className="muted" data-testid="combinations-range">
+                {tf(
+                  search.orderComplete
+                    ? "egVariantsShowing"
+                    : "egVariantsShowingMin",
+                  {
+                    from: count(from),
+                    to: count(from + found - 1),
+                    total: count(search.totalCombinations),
+                  },
+                )}
+              </span>
+              <span className="muted" data-testid="page-counts">
+                {tf("agPageCounts", {
+                  profiles: profilesText(
+                    search.counts.profiles,
+                    search.counts.complete,
+                  ),
+                  variants: variantsText(
+                    search.counts.variants,
+                    search.counts.complete,
+                  ),
+                })}
+              </span>
+            </>
           )}
         </p>
       )}
@@ -544,19 +657,21 @@ function Results({
           ? tf("egSearching", { states: count(search.states) })
           : search.status === "failed"
             ? ""
-            : search.done
-              ? found
-                ? t("egFoundAll")
-                : search.emptySlots.length
-                  ? tf("egNoCandidates", {
-                      slots: search.emptySlots.join(", "),
-                    })
-                  : search.emptyPairs.length
-                    ? tf("agNoCandidates", {
-                        pairs: search.emptyPairs.join(", "),
+            : !search.orderComplete
+              ? t("agSearchIncomplete")
+              : search.pages.length > 0
+                ? search.totalCombinations
+                  ? t("egFoundAll")
+                  : search.emptySlots.length
+                    ? tf("egNoCandidates", {
+                        slots: search.emptySlots.join(", "),
                       })
-                    : t("egNoResults")
-              : t("egFoundMore")}
+                    : search.emptyPairs.length
+                      ? tf("agNoCandidates", {
+                          pairs: search.emptyPairs.join(", "),
+                        })
+                      : t("egNoResults")
+                : ""}
       </p>
       {!search.orderComplete && (
         <p role="note" className="notice" data-testid="order-partial">
@@ -568,13 +683,14 @@ function Results({
           {search.error}
         </div>
       )}
-      <ol className="generated-list">
+      {pagination}
+      <ol className="generated-list" start={from}>
         {search.results.map((combination, index) => (
           <CombinationCard
             key={combination.id}
             combination={combination}
             query={search.query}
-            number={index + 1}
+            number={from + index}
             pageSize={options.variants_page_size}
             options={semantic}
             builderDraft={builderDraft}
@@ -584,59 +700,160 @@ function Results({
           />
         ))}
       </ol>
-      {(finished || search.status === "failed") && !search.done && (
-        <button type="button" onClick={() => onMore(search)}>
-          {search.status === "failed"
-            ? t("retry")
-            : found
-              ? t("egLoadMore")
-              : t("egContinue")}
+      {pagination}
+      {search.status === "failed" && (
+        <button
+          type="button"
+          onClick={() => onPage(search, search.requestedPage)}
+        >
+          {t("retry")}
         </button>
       )}
     </section>
   );
 }
 
-/**
- * One page of the concrete variants of a stage profile, asked to Rust for exactly that page (the
- * profile's key, the page number and the page size); nothing accumulates. While another page is
- * on its way the previous one stays on screen.
- */
+/** Fetch only a missing six-variant window. Visited windows live in the session per profile. */
 function useVariantsPage(
   profile: AccessoryStageProfile,
   query: AccessoryGeneratorQuery,
   size: number,
   page: number,
   enabled: boolean,
+  ui: AccessoryGeneratorUi,
+  setUi: UiProps["setUi"],
 ) {
+  const cached = ui.profiles[profile.id]?.windows[page];
   const [state, setState] = useState<{
-    data?: AccessoryVariantsPage;
+    page: number;
     status: "idle" | "loading" | "failed";
     error?: string;
-  }>({ status: "idle" });
+  }>({ page, status: "idle" });
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || cached) return;
     let current = true;
-    setState((s) => ({ ...s, status: "loading", error: undefined }));
+    setState({ page, status: "loading" });
     accessoryGeneratorApi
       .variants({ query, profile: profile.key, page, limit: size })
       .then((data) => {
-        if (current) setState({ data, status: "idle" });
+        if (!current) return;
+        setUi((u) => {
+          const previous = u.profiles[profile.id] ?? {
+            open: true,
+            variant: 1,
+            windows: {},
+          };
+          return {
+            ...u,
+            profiles: {
+              ...u.profiles,
+              [profile.id]: {
+                ...previous,
+                windows: { ...previous.windows, [page]: data },
+              },
+            },
+          };
+        });
+        setState({ page, status: "idle" });
       })
       .catch((error) => {
         if (current)
-          setState((s) => ({
-            ...s,
-            status: "failed",
-            error: errorMessage(error),
-          }));
+          setState({ page, status: "failed", error: errorMessage(error) });
       });
     return () => {
       current = false;
     };
-  }, [profile.key, query, page, size, enabled, attempt]);
-  return { ...state, retry: () => setAttempt((n) => n + 1) };
+  }, [
+    profile.key,
+    profile.id,
+    query,
+    page,
+    size,
+    enabled,
+    attempt,
+    cached,
+    setUi,
+  ]);
+  const failed = !cached && state.page === page && state.status === "failed";
+  return {
+    data: cached,
+    status: failed ? "failed" : enabled && !cached ? "loading" : "idle",
+    error: failed ? state.error : undefined,
+    retry: () => setAttempt((n) => n + 1),
+  };
+}
+
+function InspectorNav({
+  kind,
+  position,
+  total,
+  exact,
+  busy = false,
+  onPosition,
+}: {
+  kind: "profile" | "variant";
+  position: number;
+  total: number;
+  exact: boolean;
+  busy?: boolean;
+  onPosition: (position: number) => void;
+}) {
+  return (
+    <div
+      className="variants-pages inspector-nav"
+      role="navigation"
+      aria-label={t(
+        kind === "profile" ? "agProfileNavigation" : "agVariantNavigation",
+      )}
+    >
+      <button
+        type="button"
+        disabled={busy || position <= 1}
+        onClick={() => onPosition(position - 1)}
+      >
+        {t(kind === "profile" ? "agPreviousProfile" : "agPreviousVariant")}
+      </button>
+      <span className="page-indicator" aria-live="polite">
+        {tf(
+          kind === "profile"
+            ? exact
+              ? "agProfileOf"
+              : "agProfileOfMin"
+            : exact
+              ? "agVariantOf"
+              : "agVariantOfMin",
+          { position: count(position), total: count(total) },
+        )}
+      </span>
+      <button
+        type="button"
+        disabled={busy || position >= total}
+        onClick={() => onPosition(position + 1)}
+      >
+        {t(kind === "profile" ? "agNextProfile" : "agNextVariant")}
+      </button>
+    </div>
+  );
+}
+
+/** Compact set summary retains family assignments for mixed structures (identity stays in Rust). */
+function structuralSummary(combination: AccessoryGeneratedCombination) {
+  const sets = new Map<string, { name: string; families: string[] }>();
+  for (const pair of combination.sets) {
+    const set = sets.get(pair.set_id) ?? { name: pair.set_name, families: [] };
+    set.families.push(pair.family_label);
+    sets.set(pair.set_id, set);
+  }
+  return [...sets.values()]
+    .map(
+      (set) =>
+        tf(set.families.length === 1 ? "agSummaryPair" : "agSummaryPairs", {
+          set: set.name,
+          count: set.families.length,
+        }) + (sets.size > 1 ? ` (${set.families.join(", ")})` : ""),
+    )
+    .join(" · ");
 }
 
 /**
@@ -666,17 +883,31 @@ function CombinationCard({
 } & UiProps) {
   const state = ui.combinations[combination.id] ?? {
     open: false,
-    shown: PROFILES_SHOWN,
+    profile: 1,
   };
   const change = (next: Partial<typeof state>) =>
     setUi((u) => ({
       ...u,
       combinations: {
         ...u.combinations,
-        [combination.id]: { ...state, ...next },
+        [combination.id]: {
+          ...(u.combinations[combination.id] ?? state),
+          ...next,
+        },
       },
     }));
   const profiles = combination.profiles;
+  const selected = profiles[state.profile - 1];
+  const goProfile = (profile: number) => change({ profile });
+  const profileNav = () => (
+    <InspectorNav
+      kind="profile"
+      position={state.profile}
+      total={profiles.length}
+      exact={combination.complete}
+      onPosition={goProfile}
+    />
+  );
   return (
     <li
       className="generated-card combination-card"
@@ -689,15 +920,51 @@ function CombinationCard({
             <span className="tag full-set-badge">{t("agFullSetBadge")}</span>
           )}
         </h3>
-        <ul className="pair-sets">
-          {combination.sets.map((s) => (
-            <li key={s.family} className="pair-set">
-              <span className="pair-family">{s.family_label}</span>
-              <b>{s.set_name}</b>
-              <small className="muted">{s.slots.join(" + ")}</small>
-            </li>
-          ))}
-        </ul>
+        {state.open ? (
+          <p
+            className="compact-structure muted"
+            data-testid="compact-structure"
+          >
+            {structuralSummary(combination)}
+          </p>
+        ) : (
+          <ul className="pair-sets">
+            {combination.sets.map((s) => (
+              <li key={s.family} className="pair-set">
+                <span className="pair-family">{s.family_label}</span>
+                <b>{s.set_name}</b>
+                <small className="muted">{s.slots.join(" + ")}</small>
+              </li>
+            ))}
+          </ul>
+        )}
+        {!state.open && profiles[0] && (
+          <div
+            className="combination-criteria"
+            role="group"
+            aria-label={t("agFirstProfileCriteria")}
+            data-testid="first-profile-criteria"
+          >
+            <h4>{t("agFirstProfileCriteria")}</h4>
+            <ul className="generated-criteria">
+              {profiles[0].representative.criteria.map((c, i) => (
+                <li key={i} className={c.matched ? "matched" : "unmatched"}>
+                  <span>
+                    {c.stat_label}
+                    {(statOf(options, c.stat_id)?.kinds.length ?? 0) > 1 &&
+                      c.kind_label && (
+                        <small className="muted"> · {c.kind_label}</small>
+                      )}
+                  </span>
+                  <strong>{c.calculated_text ?? t("egNoContribution")}</strong>
+                  <span className="muted">
+                    {SYMBOL[c.comparator]} {c.required_text}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <p
           className="muted combination-counts"
           data-testid="combination-counts"
@@ -720,32 +987,26 @@ function CombinationCard({
           <p className="muted" data-testid="profiles-order">
             {t("agProfilesOrder")}
           </p>
-          <ol className="profile-list">
-            {profiles.slice(0, state.shown).map((profile, index) => (
-              <ProfileRow
-                key={profile.id}
-                profile={profile}
-                singleSet={combination.single_set}
-                number={index + 1}
-                query={query}
-                pageSize={pageSize}
-                options={options}
-                builderDraft={builderDraft}
-                onOpenInBuilder={onOpenInBuilder}
-                ui={ui}
-                setUi={setUi}
-              />
-            ))}
-          </ol>
-          {profiles.length > state.shown && (
-            <button
-              type="button"
-              onClick={() => change({ shown: state.shown + PROFILES_SHOWN })}
-            >
-              {tf("egShowMoreProfiles", {
-                count: profiles.length - state.shown,
-              })}
-            </button>
+          {selected && (
+            <>
+              {profileNav()}
+              <ol className="profile-list" start={state.profile}>
+                <ProfileRow
+                  key={selected.id}
+                  profile={selected}
+                  singleSet={combination.single_set}
+                  number={state.profile}
+                  query={query}
+                  pageSize={pageSize}
+                  options={options}
+                  builderDraft={builderDraft}
+                  onOpenInBuilder={onOpenInBuilder}
+                  ui={ui}
+                  setUi={setUi}
+                />
+              </ol>
+              {profileNav()}
+            </>
           )}
         </section>
       )}
@@ -756,7 +1017,7 @@ function CombinationCard({
 /**
  * One stage profile: what makes it different (the stage of each pair bonus and of the Full Set
  * bonus that are really active, and the totals of the criteria, all decided by Rust) and, on
- * request, its concrete variants, one page at a time in the order Rust lists them.
+ * request, one visible concrete variant backed by the six-item windows Rust lists.
  */
 function ProfileRow({
   profile,
@@ -783,31 +1044,65 @@ function ProfileRow({
 } & UiProps) {
   const representative = profile.representative;
   const summary = profile.variants;
-  const state = ui.profiles[profile.id] ?? { open: false, page: 1 };
+  // A lower-bound count of one is not a confirmed singleton.
+  const single = summary.complete && summary.count === 1;
+  const state = ui.profiles[profile.id] ?? {
+    open: single,
+    variant: 1,
+    windows: {},
+  };
+  const windowPage = Math.floor((state.variant - 1) / pageSize) + 1;
   const change = (next: Partial<typeof state>) =>
     setUi((u) => ({
       ...u,
-      profiles: { ...u.profiles, [profile.id]: { ...state, ...next } },
+      profiles: {
+        ...u.profiles,
+        [profile.id]: { ...(u.profiles[profile.id] ?? state), ...next },
+      },
     }));
   const variants = useVariantsPage(
     profile,
     query,
     pageSize,
-    state.page,
-    state.open,
+    windowPage,
+    state.open && !single,
+    ui,
+    setUi,
   );
-  const data = variants.data;
-  // A page that no longer exists (the total changed) falls back to the last one.
+  const data = single
+    ? {
+        variants: [representative],
+        total: 1,
+        complete: true,
+        page: 1,
+        page_size: pageSize,
+        page_count: 1,
+        from: 1,
+        to: 1,
+      }
+    : variants.data;
+  const variant = data?.variants[state.variant - (data?.from ?? 1)];
+  const known = data ?? Object.values(state.windows)[0];
+  const total = known?.total ?? summary.count;
+  const exact = known?.complete ?? summary.complete;
+  const goVariant = (variant: number) => change({ variant });
+  const variantNav = () =>
+    !single &&
+    total > 1 && (
+      <InspectorNav
+        kind="variant"
+        position={state.variant}
+        total={total}
+        exact={exact}
+        busy={variants.status === "loading"}
+        onPosition={goVariant}
+      />
+    );
+  // A catalogue change can invalidate a remembered position; fall back to the last known variant.
   useEffect(() => {
-    if (
-      data &&
-      state.page > 1 &&
-      data.variants.length === 0 &&
-      data.page_count > 0 &&
-      state.page > data.page_count
-    )
-      change({ page: data.page_count });
-  });
+    if (data && state.variant > data.total && data.total > 0)
+      change({ variant: data.total });
+  }, [data, state.variant]);
   const [dialog, setDialog] = useState<{
     kind: "save" | "replace";
     variant: AccessoryGeneratedLoadout;
@@ -916,7 +1211,13 @@ function ProfileRow({
         aria-expanded={state.open}
         onClick={() => change({ open: !state.open })}
       >
-        {state.open ? t("egHideVariants") : t("egShowVariants")}
+        {single
+          ? state.open
+            ? t("agHideVariant")
+            : t("agShowVariant")
+          : state.open
+            ? t("egHideVariants")
+            : t("egShowVariants")}
       </button>
       {state.open && (
         <section
@@ -937,60 +1238,49 @@ function ProfileRow({
               </button>
             </div>
           )}
-          {data && data.total > 0 && data.variants.length > 0 && (
+          {variant && (
             <p className="variants-range" data-testid="variants-range">
-              {tf(
-                data.complete ? "egVariantsShowing" : "egVariantsShowingMin",
-                {
-                  from: count(data.from),
-                  to: count(data.to),
-                  total: count(data.total),
-                },
-              )}
+              {tf(exact ? "egVariantsShowing" : "egVariantsShowingMin", {
+                from: count(state.variant),
+                to: count(state.variant),
+                total: count(total),
+              })}
             </p>
           )}
-          {data && (
-            <ol className="variant-list">
-              {data.variants.map((variant, index) => (
-                <VariantCard
-                  key={variant.key}
-                  variant={variant}
-                  number={data.from + index}
-                  onOpen={(e) => {
-                    restore.current = e.currentTarget;
-                    // A different loadout already in the builder is confirmed before it is replaced.
-                    if (
-                      occupiedCount(builderDraft) === 0 ||
-                      sameSelections(builderDraft, variant.loadout)
-                    )
-                      open(variant);
-                    else
-                      setDialog({
-                        kind: "replace",
-                        variant,
-                        n: data.from + index,
-                      });
-                  }}
-                  onSave={(e) => {
-                    restore.current = e.currentTarget;
+          {variantNav()}
+          {variant && (
+            <ol className="variant-list" start={state.variant}>
+              <VariantCard
+                key={variant.key}
+                variant={variant}
+                number={state.variant}
+                onOpen={(e) => {
+                  restore.current = e.currentTarget;
+                  // A different loadout already in the builder is confirmed before it is replaced.
+                  if (
+                    occupiedCount(builderDraft) === 0 ||
+                    sameSelections(builderDraft, variant.loadout)
+                  )
+                    open(variant);
+                  else
                     setDialog({
-                      kind: "save",
+                      kind: "replace",
                       variant,
-                      n: data.from + index,
+                      n: state.variant,
                     });
-                  }}
-                />
-              ))}
+                }}
+                onSave={(e) => {
+                  restore.current = e.currentTarget;
+                  setDialog({
+                    kind: "save",
+                    variant,
+                    n: state.variant,
+                  });
+                }}
+              />
             </ol>
           )}
-          {data && data.page_count > 1 && (
-            <PageNav
-              page={data.page}
-              pages={data.page_count}
-              exact={data.complete}
-              onPage={(page) => change({ page })}
-            />
-          )}
+          {variantNav()}
           {notice && (
             <span role="status" className="generated-notice">
               {notice}

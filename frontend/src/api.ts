@@ -555,7 +555,7 @@ export interface AccessoryGeneratedLoadout {
   full_set: BonusStatus;
   bonuses: AccessoryBuild["active_bonuses"];
   criteria: SemanticCriterionResult[];
-  /** The Accessory Builder's contextual preview of each piece; only concrete variants carry it. */
+  /** Contextual previews on variant pages and confirmed single-variant representatives. */
   previews: PiecePreview[];
 }
 export interface AccessoryStageProfile {
@@ -597,6 +597,8 @@ export interface AccessorySearchStats {
 }
 export interface AccessoryGeneratorPage {
   combinations: AccessoryGeneratedCombination[];
+  /** Global ranking count; exact only when order_complete, otherwise a lower bound. */
+  total_combinations: number;
   counts: PageCounts;
   next_cursor: AccessoryLoadout | null;
   has_more: boolean;

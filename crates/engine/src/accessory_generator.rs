@@ -283,6 +283,9 @@ pub struct AccessoryCombination {
 #[derive(Debug, Clone, Serialize)]
 pub struct AccessoryCombinationPage {
     pub combinations: Vec<AccessoryCombination>,
+    /// Structures found by the existing ranking walk; exact when `order_complete`, otherwise a
+    /// lower bound. Independent of how many structures this page materializes.
+    pub total_combinations: usize,
     /// Where to continue (inclusive): the canonical first loadout of the next combination in the
     /// listing order. `None` means every combination has been listed.
     pub next_cursor: Option<ManualAccessoryLoadout>,
@@ -1175,6 +1178,7 @@ impl<'a> AccessorySolver<'a> {
             at += 1;
         }
         Ok(AccessoryCombinationPage {
+            total_combinations: ranking.order.len(),
             combinations,
             next_cursor,
             order_complete: ranking.complete,

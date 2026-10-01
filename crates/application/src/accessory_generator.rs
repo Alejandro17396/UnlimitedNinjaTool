@@ -135,7 +135,7 @@ pub struct GeneratedLoadoutDto {
     pub criteria: Vec<CriterionResultDto>,
     /// The Accessory Builder's contextual preview of each of the eight pieces for THIS loadout (the
     /// same engine result and the same presentation), one per slot. Only the Concrete Variants of a
-    /// variants page carry it; a Stage Profile's representative does not.
+    /// variants page and representatives of confirmed single-variant profiles carry it.
     pub previews: Vec<PiecePreviewDto>,
 }
 /// A Stage Profile: a mechanically different result of a Structural Combination. The pair bonuses
@@ -191,6 +191,8 @@ pub struct SearchStatsDto {
 #[derive(Debug, Serialize)]
 pub struct GeneratorPageDto {
     pub combinations: Vec<CombinationDto>,
+    /// Global structures found by the ranking; exact only when `order_complete`.
+    pub total_combinations: usize,
     pub counts: PageCountsDto,
     /// Send it back as `cursor` to continue. Absent when every combination has been listed.
     pub next_cursor: Option<ManualAccessoryLoadout>,
@@ -350,6 +352,7 @@ pub(crate) fn generate_from_pool(
         complete: combinations.iter().all(|c| c.complete),
     };
     Ok(GeneratorPageDto {
+        total_combinations: page.total_combinations,
         has_more: page.has_more(),
         combinations,
         counts,
@@ -482,7 +485,12 @@ fn present_profile(
             has_tradeoffs: profile.variants.has_tradeoffs,
             representative_is_dominant: profile.variants.representative_is_dominant,
         },
-        representative: present(&profile.representative, snapshot, name, false)?,
+        representative: present(
+            &profile.representative,
+            snapshot,
+            name,
+            profile.variants.complete && profile.variants.count == 1,
+        )?,
     })
 }
 
