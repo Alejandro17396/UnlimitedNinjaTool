@@ -2883,3 +2883,288 @@ test(
     }
   },
 );
+
+// ---- M9: Accessory Generator (whole-catalogue pool, exact search, four active pairs) ----
+test(
+  "real desktop: the Accessory Generator lists structural combinations by the set of each pair, shows Full Set and stage profiles, pages concrete variants six at a time, opens one in the Accessory Builder with the same eight selections and saves one as a Saved Accessory Loadout without touching the catalogue",
+  { timeout: 300_000 },
+  async () => {
+    const data = join(suite, "accessory-generator");
+    const app = await start(data, "M9-accessory-generator");
+    try {
+      const page = app.page;
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      const catalogueBefore = await readFile(join(data, "catalogue.sqlite"));
+      const nav = page.locator("aside");
+      await nav
+        .getByRole("button", { name: "Accessory Generator", exact: true })
+        .click();
+      await expect(page.getByTestId("pool-scope")).toContainText(
+        "the whole catalogue — 40 pieces of 4 sets",
+      );
+      await expect(page.getByTestId("pool-scope")).toContainText(
+        "390,625 possible loadouts",
+      );
+      // Nothing about mixed pairs is offered; the source and the relevance are visible choices.
+      await expect(page.getByText(/Active pairs only/)).toBeVisible();
+      await expect(
+        page.getByRole("radio", { name: /Set bonuses/ }),
+      ).toBeChecked();
+      await expect(
+        page.getByRole("radio", { name: /Any valid combination/ }),
+      ).toBeChecked();
+
+      // Control resistance >= 120 from the set bonuses: only Izanami's Chakra and Power pairs
+      // reach 30, together with Guren, Izanami or Senju on Force and Agility.
+      await page.getByLabel("Stat 1").selectOption("stat:control_resistance");
+      await page.getByLabel("Comparator 1").selectOption("GTE");
+      await page.getByLabel("Value 1").fill("120");
+      await page.getByRole("button", { name: "Generate combinations" }).click();
+      const cards = page.getByRole("listitem", { name: /^Combination \d+$/ });
+      await expect(cards).toHaveCount(9);
+      await expect(
+        page.getByText("The whole pool was searched."),
+      ).toBeVisible();
+      await expect(page.getByTestId("result-counts")).toHaveText(
+        "9 structural combinations · 64 stage profiles · 576 concrete variants",
+      );
+      await expect(page.getByTestId("combinations-order")).toContainText(
+        "stages never order combinations",
+      );
+      // A combination is the set of each of the four pairs, in the order of the families.
+      const structures = await cards.evaluateAll((items) =>
+        items.map((item) =>
+          [...item.querySelectorAll(".pair-set")].map((li) =>
+            [
+              li.querySelector(".pair-family").textContent,
+              li.querySelector("b").textContent,
+            ].join(":"),
+          ),
+        ),
+      );
+      assert.equal(new Set(structures.map((s) => s.join("|"))).size, 9);
+      for (const s of structures) {
+        assert.deepEqual(
+          s.map((x) => x.split(":")[0]),
+          ["Force", "Chakra", "Agility", "Power"],
+        );
+        assert.equal(s[1], "Chakra:Izanami");
+        assert.equal(s[3], "Power:Izanami");
+      }
+      // Izanami on all four pairs is the one that can carry the Full Set bonus.
+      const izanami = cards.filter({
+        has: page.locator(".full-set-badge"),
+      });
+      await expect(izanami).toHaveCount(1);
+      await expect(izanami.locator(".pair-set b")).toHaveText([
+        "Izanami",
+        "Izanami",
+        "Izanami",
+        "Izanami",
+      ]);
+      await izanami.scrollIntoViewIfNeeded();
+      await page.screenshot({ path: join(suite, "M9-generator-results.png") });
+
+      // Level 2: its stage profiles, each with the stage of every pair bonus and of the Full Set.
+      await izanami
+        .getByRole("button", { name: "Show stage profiles" })
+        .click();
+      const profiles = izanami.getByRole("listitem", {
+        name: /^Stage profile \d+$/,
+      });
+      await expect(profiles).toHaveCount(10);
+      await expect(
+        izanami.getByRole("button", {
+          name: "Show more stage profiles (6 more)",
+        }),
+      ).toBeVisible();
+      const chips = await profiles
+        .first()
+        .locator(".generated-bonuses li")
+        .allTextContents();
+      assert.equal(chips.length, 5);
+      assert.ok(chips[4].startsWith("Full Set · Izanami"));
+      await profiles.first().scrollIntoViewIfNeeded();
+      await page.screenshot({ path: join(suite, "M9-generator-profiles.png") });
+      // The profile with every bonus at BASE lists last (the most advanced come first).
+      await izanami
+        .getByRole("button", { name: "Show more stage profiles (6 more)" })
+        .click();
+      await expect(profiles).toHaveCount(16);
+
+      // Level 3: the concrete variants of the largest profile (every pair at BASE): 3^4 = 81.
+      const largest = profiles
+        .filter({ hasText: "81 concrete variants" })
+        .first();
+      await largest
+        .getByRole("button", { name: "Show concrete variants" })
+        .click();
+      const rows = largest.getByRole("listitem", { name: /^Variant \d+$/ });
+      await expect(rows).toHaveCount(6);
+      await expect(largest.getByTestId("variants-range")).toHaveText(
+        "Showing 1–6 of 81",
+      );
+      const pagesNav = largest.getByRole("navigation", {
+        name: "Concrete variants pages",
+      });
+      await expect(pagesNav).toContainText("Page 1 of 14");
+      // Each variant shows the Accessory Builder's four pair blocks with eight exact pieces.
+      await expect(rows.first().locator(".pair-block")).toHaveCount(4);
+      await expect(rows.first().locator(".generated-slots li")).toHaveCount(8);
+      await expect(rows.first().locator(".pair-block.active")).toHaveCount(4);
+      await expect(rows.first()).toContainText("8-piece bonus");
+      await rows.first().scrollIntoViewIfNeeded();
+      await page.screenshot({ path: join(suite, "M9-generator-variants.png") });
+
+      // Contextual preview of a piece, for exactly this variant (hover, as in the builder).
+      await rows
+        .first()
+        .getByRole("button", { name: /^Variant 1: .* — contextual preview$/ })
+        .first()
+        .hover();
+      const preview = page.locator(".item-popover.builder-preview");
+      await expect(preview).toBeVisible();
+      await expect(preview).toContainText("Piece contribution");
+      await expect(
+        preview.getByRole("region", { name: "Force pair" }),
+      ).toHaveClass(/state-active/);
+      await page.screenshot({ path: join(suite, "M9-generator-preview.png") });
+      await page.keyboard.press("Escape");
+      await expect(preview).toHaveCount(0);
+
+      // Pages replace each other; Last goes to the end without a button per page.
+      await pagesNav.getByRole("button", { name: "Next" }).click();
+      await expect(largest.getByTestId("variants-range")).toHaveText(
+        "Showing 7–12 of 81",
+      );
+      await pagesNav.getByRole("button", { name: "Last" }).click();
+      await expect(largest.getByTestId("variants-range")).toHaveText(
+        "Showing 79–81 of 81",
+      );
+      await expect(rows).toHaveCount(3);
+      await pagesNav.getByRole("button", { name: "First" }).click();
+      await pagesNav.getByRole("button", { name: "Next" }).click();
+      await expect(rows.first()).toHaveAccessibleName("Variant 7");
+
+      // Open variant 8 in the Accessory Builder: exactly its eight pieces.
+      const variant = rows.nth(1);
+      await expect(variant).toHaveAccessibleName("Variant 8");
+      const shown = await variant
+        .locator(".generated-slots li")
+        .evaluateAll((items) =>
+          items.map((item) => ({
+            name: item.querySelector("b").textContent,
+            stage: item.querySelector(".tag").textContent,
+          })),
+        );
+      assert.equal(shown.length, 8);
+      await variant
+        .getByRole("button", { name: "Open variant 8 in Accessory Builder" })
+        .click();
+      await expect(
+        page.getByRole("heading", { name: "Accessory Builder", level: 1 }),
+      ).toBeVisible();
+      await expect(page.getByText("8 / 8 equipped").first()).toBeVisible();
+      const slotNames = [
+        "Headband",
+        "Necklace",
+        "Pendant",
+        "Amulet",
+        "Bangle",
+        "Bracelet",
+        "Gloves",
+        "Ring",
+      ];
+      for (const slot of slotNames) {
+        const group = page.getByRole("group", { name: slot, exact: true });
+        const piece = shown.find((s) => s.name.endsWith(slot));
+        await expect(group.locator("strong")).toHaveText(piece.name);
+        await expect(
+          group.getByRole("combobox", { name: `${slot} stage`, exact: true }),
+        ).toHaveValue(piece.stage);
+      }
+      await page.screenshot({ path: join(suite, "M9-opened-in-builder.png") });
+
+      // The search is still there after the round trip, on the same page of variants.
+      await nav
+        .getByRole("button", { name: "Accessory Generator", exact: true })
+        .click();
+      await expect(cards).toHaveCount(9);
+      const back = cards
+        .filter({ has: page.locator(".full-set-badge") })
+        .getByRole("listitem", { name: /^Stage profile \d+$/ })
+        .filter({ hasText: "81 concrete variants" })
+        .first();
+      await expect(back.getByTestId("variants-range")).toHaveText(
+        "Showing 7–12 of 81",
+      );
+
+      // Save as Accessory Loadout through the existing Saved Loadouts.
+      await back
+        .getByRole("button", { name: "Save variant 8 as Accessory Loadout" })
+        .click();
+      const dialog = page.getByRole("dialog", { name: "Save current loadout" });
+      await dialog.getByRole("textbox").fill("M9 Izanami");
+      await dialog.getByRole("button", { name: "Save", exact: true }).click();
+      await expect(
+        back.getByText("Saved “M9 Izanami” to Saved Loadouts."),
+      ).toBeVisible();
+      await nav
+        .getByRole("button", { name: "Accessory Builder", exact: true })
+        .click();
+      const drawer = await openSaved(page, "Saved Accessory Loadouts");
+      await expect(savedCard(drawer, "M9 Izanami")).toContainText("Complete");
+      await page.keyboard.press("Escape");
+
+      // The total accessory contribution adds the pieces: a stat only they feed becomes available.
+      await nav
+        .getByRole("button", { name: "Accessory Generator", exact: true })
+        .click();
+      await page
+        .getByRole("radio", { name: /Total accessory contribution/ })
+        .check();
+      await page.getByLabel("Stat 1").selectOption("stat:force");
+      await page.getByLabel("Comparator 1").selectOption("GTE");
+      await page.getByLabel("Value 1").fill("135000");
+      await page
+        .getByRole("radio", { name: /Every set used must contribute/ })
+        .check();
+      await page.getByRole("button", { name: "Generate combinations" }).click();
+      await expect(
+        page.getByText("The whole pool was searched."),
+      ).toBeVisible();
+      await expect(
+        page.getByText(
+          /Total accessory contribution · Every set used must contribute/,
+        ),
+      ).toBeVisible();
+      assert.ok((await cards.count()) >= 1);
+
+      // A criterion nobody reaches is an honest empty answer, not an error.
+      await page.getByLabel("Value 1").fill("9999999");
+      await page.getByRole("button", { name: "Generate combinations" }).click();
+      await expect(
+        page.getByText("No combination of the pool satisfies these criteria."),
+      ).toBeVisible();
+      await expect(cards).toHaveCount(0);
+
+      assert.deepEqual(app.errors, []);
+      await app.close();
+      // Nothing was written to the catalogue: only the explicit save reached user data.
+      const catalogueAfter = await readFile(join(data, "catalogue.sqlite"));
+      assert.ok(catalogueBefore.equals(catalogueAfter));
+      const { DatabaseSync } = await import("node:sqlite");
+      const db = new DatabaseSync(join(data, "user-data.sqlite"));
+      assert.equal(
+        db.prepare("SELECT COUNT(*) AS n FROM saved_accessory_loadouts").get()
+          .n,
+        1,
+      );
+      db.close();
+    } finally {
+      await app.close().catch(() => undefined);
+    }
+  },
+);

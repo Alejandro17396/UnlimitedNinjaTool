@@ -490,7 +490,7 @@ fn the_hybrid_fixture_agrees_in_both_sources() {
 }
 
 fn random_cases() -> (u64, u64) {
-    if extended() { (3, 120) } else { (1, 8) }
+    if extended() { (3, 300) } else { (1, 8) }
 }
 fn run_random(seed: u64, cases: u64) -> (usize, usize, u64) {
     let (mut combinations, mut profiles, mut variants) = (0, 0, 0);
@@ -519,13 +519,13 @@ fn seeded_pseudo_random_catalogues_agree() {
     assert!(seen.0 > 0, "the corpus must exercise non-empty answers");
 }
 
-/// The whole random corpus: 3 seeds x 120 cases. Release recommended.
+/// The whole random corpus: 3 seeds x 400 cases. Release recommended.
 #[test]
 #[ignore = "extended: run in release with M9_DIFF_EXTENDED=1"]
 fn extended_pseudo_random_corpus_agrees() {
     let mut total = (0, 0, 0u64);
     for seed in [0xA11CE_u64, 0xBEEF, 0xD00D_F00D] {
-        let (c, p, v) = run_random(seed % 100_000, 120);
+        let (c, p, v) = run_random(seed % 100_000, 400);
         total = (total.0 + c, total.1 + p, total.2 + v);
         println!("seed {seed:#x}: {c} combinations, {p} profiles, {v} variants");
     }
