@@ -239,7 +239,11 @@ fn all(solver: &EquipmentSolver<'_>, limit: usize, budget: u64) -> Vec<ManualEqu
     let mut found = vec![];
     let mut cursor = None;
     loop {
-        let page = solver.page(cursor.as_ref(), limit, budget).unwrap();
+        let page = solver
+            .reference()
+            .unwrap()
+            .page(cursor.as_ref(), limit, budget)
+            .unwrap();
         assert!(page.solutions.len() <= limit);
         found.extend(page.solutions.into_iter().map(|s| s.loadout));
         match page.next_cursor {
@@ -518,7 +522,11 @@ fn every_solution_has_one_piece_per_slot_and_is_confirmed_by_the_canonical_evalu
         vec![crit("stat:attack", None, Comparator::Gte, 30.0)],
     );
     let solver = EquipmentSolver::new(&q, &t.pool(), &refs, &t.stats).unwrap();
-    let page = solver.page(None, 40, 1_000_000).unwrap();
+    let page = solver
+        .reference()
+        .unwrap()
+        .page(None, 40, 1_000_000)
+        .unwrap();
     assert_eq!(page.solutions.len(), 40);
     assert_eq!(page.stats.oracle_rejections, 0);
     for g in &page.solutions {
@@ -635,7 +643,13 @@ fn flat_and_percentage_contributions_stay_separate() {
     );
     let solver = EquipmentSolver::new(&flat, &pool, &refs, &t.stats).unwrap();
     // Every flat-HP solution has a 4-piece A bonus; none is explained by B's 5%.
-    for g in solver.page(None, 60, 1_000_000).unwrap().solutions {
+    for g in solver
+        .reference()
+        .unwrap()
+        .page(None, 60, 1_000_000)
+        .unwrap()
+        .solutions
+    {
         let hp = &g.outcomes[0];
         assert!(
             hp.parts
@@ -656,7 +670,11 @@ fn several_sets_add_up_to_one_criterion() {
         vec![crit("stat:attack", None, Comparator::Eq, 27.0)],
     );
     let solver = EquipmentSolver::new(&q, &t.pool(), &refs, &t.stats).unwrap();
-    let page = solver.page(None, 5, 1_000_000).unwrap();
+    let page = solver
+        .reference()
+        .unwrap()
+        .page(None, 5, 1_000_000)
+        .unwrap();
     let first = &page.solutions[0];
     let sets: BTreeSet<&str> = first.outcomes[0]
         .parts
@@ -678,7 +696,11 @@ fn effects_that_cannot_be_resolved_standalone_never_count() {
         vec![crit("stat:attack", None, Comparator::Gte, 41.0)],
     );
     let solver = EquipmentSolver::new(&q, &t.pool(), &refs, &t.stats).unwrap();
-    let page = solver.page(None, 5, 1_000_000).unwrap();
+    let page = solver
+        .reference()
+        .unwrap()
+        .page(None, 5, 1_000_000)
+        .unwrap();
     assert!(page.solutions.is_empty());
     assert!(page.next_cursor.is_none());
 }
@@ -720,10 +742,18 @@ fn a_full_page_knows_exactly_whether_more_exist() {
     );
     let solver = EquipmentSolver::new(&q, &t.pool(), &refs, &t.stats).unwrap();
     let total = all(&solver, 1000, 10_000_000).len();
-    let exact = solver.page(None, total, 10_000_000).unwrap();
+    let exact = solver
+        .reference()
+        .unwrap()
+        .page(None, total, 10_000_000)
+        .unwrap();
     assert_eq!(exact.solutions.len(), total);
     assert!(!exact.has_more() && !exact.budget_exhausted);
-    let short = solver.page(None, total - 1, 10_000_000).unwrap();
+    let short = solver
+        .reference()
+        .unwrap()
+        .page(None, total - 1, 10_000_000)
+        .unwrap();
     assert!(short.has_more() && !short.budget_exhausted);
     // The cursor is the next result itself.
     assert_eq!(
@@ -746,7 +776,11 @@ fn a_step_budget_pauses_visibly_and_resumes_without_loss() {
     let mut cursor: Option<ManualEquipmentLoadout> = None;
     let mut pauses = 0;
     loop {
-        let page = solver.page(cursor.as_ref(), 50, 300).unwrap();
+        let page = solver
+            .reference()
+            .unwrap()
+            .page(cursor.as_ref(), 50, 300)
+            .unwrap();
         assert!(page.stats.steps <= 300);
         if page.budget_exhausted {
             pauses += 1;
@@ -775,7 +809,11 @@ fn bounds_prune_without_losing_solutions() {
         ],
     );
     let solver = EquipmentSolver::new(&q, &t.pool(), &refs, &t.stats).unwrap();
-    let page = solver.page(None, 100_000, 10_000_000).unwrap();
+    let page = solver
+        .reference()
+        .unwrap()
+        .page(None, 100_000, 10_000_000)
+        .unwrap();
     assert!(page.stats.pruned > 0);
     assert!(page.stats.evaluated < 15_625);
     let found: BTreeSet<_> = page
@@ -862,7 +900,7 @@ fn a_pool_without_a_slot_has_no_loadouts_and_says_which_slot() {
         vec![crit("stat:attack", None, Comparator::Gte, 0.0)],
     );
     let solver = EquipmentSolver::new(&q, &pool, &refs, &t.stats).unwrap();
-    let page = solver.page(None, 10, 1_000).unwrap();
+    let page = solver.reference().unwrap().page(None, 10, 1_000).unwrap();
     assert!(page.solutions.is_empty() && !page.has_more());
     assert_eq!(page.stats.empty_slots, vec![EquipmentSlot::Belt]);
 }
@@ -946,14 +984,28 @@ fn invalid_input_is_reported_with_a_code() {
 
     let solver = EquipmentSolver::new(&ok, &pool, &refs, &t.stats).unwrap();
     assert_eq!(
-        solver.page(None, 0, 10).err().unwrap().code(),
+        solver
+            .reference()
+            .unwrap()
+            .page(None, 0, 10)
+            .err()
+            .unwrap()
+            .code(),
         "INVALID_LIMIT"
     );
     assert_eq!(
-        solver.page(None, 10, 0).err().unwrap().code(),
+        solver
+            .reference()
+            .unwrap()
+            .page(None, 10, 0)
+            .err()
+            .unwrap()
+            .code(),
         "INVALID_LIMIT"
     );
     let first = solver
+        .reference()
+        .unwrap()
         .page(None, 1, 1_000_000)
         .unwrap()
         .solutions
@@ -962,13 +1014,25 @@ fn invalid_input_is_reported_with_a_code() {
     let mut cursor = first.clone();
     cursor.belt = None;
     assert_eq!(
-        solver.page(Some(&cursor), 5, 100).err().unwrap().code(),
+        solver
+            .reference()
+            .unwrap()
+            .page(Some(&cursor), 5, 100)
+            .err()
+            .unwrap()
+            .code(),
         "INVALID_CURSOR"
     );
     let mut cursor = first;
     cursor.belt.as_mut().unwrap().stage = Stage("R9".into());
     assert_eq!(
-        solver.page(Some(&cursor), 5, 100).err().unwrap().code(),
+        solver
+            .reference()
+            .unwrap()
+            .page(Some(&cursor), 5, 100)
+            .err()
+            .unwrap()
+            .code(),
         "INVALID_CURSOR"
     );
 }
@@ -1088,7 +1152,11 @@ fn real_catalogue_totals_match_the_canonical_evaluator_and_attack_50_needs_three
         vec![crit("stat:attack", None, Comparator::Gte, 50.0)],
     );
     let solver = EquipmentSolver::new(&q, &pool, &refs, &stats).unwrap();
-    let page = solver.page(None, 60, 10_000_000).unwrap();
+    let page = solver
+        .reference()
+        .unwrap()
+        .page(None, 60, 10_000_000)
+        .unwrap();
     assert_eq!(page.solutions.len(), 60);
     assert!(page.has_more());
     assert!(page.stats.pruned > 0);
@@ -1142,7 +1210,11 @@ fn measure_real_catalogue() {
         let started = std::time::Instant::now();
         let solver = EquipmentSolver::new(&q, &pool, &refs, &stats).unwrap();
         let prepared = started.elapsed();
-        let first = solver.page(None, 25, 50_000_000).unwrap();
+        let first = solver
+            .reference()
+            .unwrap()
+            .page(None, 25, 50_000_000)
+            .unwrap();
         let first_page = started.elapsed();
         // Walk the space (loadouts only) to know the cost; at most 20 pages of results, because
         // confirming every result with the canonical evaluator dominates the time.
@@ -1151,7 +1223,11 @@ fn measure_real_catalogue() {
         let mut cursor = None;
         let walk = std::time::Instant::now();
         while pages < 20 {
-            let page = solver.page(cursor.as_ref(), 500, 50_000_000).unwrap();
+            let page = solver
+                .reference()
+                .unwrap()
+                .page(cursor.as_ref(), 500, 50_000_000)
+                .unwrap();
             count += page.solutions.len();
             steps += page.stats.steps;
             evaluated += page.stats.evaluated;
@@ -1904,7 +1980,7 @@ fn a_composition_filter_is_part_of_the_search_and_its_pages() {
                 assert_eq!(p.key.signature(), vec![2, 2, 2]);
             }
         }
-        steps += page.stats.steps;
+        steps += page.stats.states_processed;
         got.extend(shapes_of(page.combinations));
         match page.next_cursor {
             Some(next) => cursor = Some(next),
@@ -1912,13 +1988,13 @@ fn a_composition_filter_is_part_of_the_search_and_its_pages() {
         }
     }
     assert_eq!(got, expected);
-    // The filter cuts the walk itself: far fewer placements than the unfiltered search needs.
+    // The filter cuts the walk itself: far fewer aggregate states than the unfiltered search needs.
     let unfiltered = EquipmentSolver::new(&attack_query(20.0), &t.pool(), &refs, &t.stats).unwrap();
     let mut unfiltered_steps = 0;
     let mut cursor = None;
     loop {
         let page = unfiltered.combinations_page(cursor.as_ref(), 1).unwrap();
-        unfiltered_steps += page.stats.steps;
+        unfiltered_steps += page.stats.states_processed;
         match page.next_cursor {
             Some(next) => cursor = Some(next),
             None => break,
@@ -2430,7 +2506,7 @@ fn a_scan_that_reaches_its_cap_says_the_counts_are_at_least() {
     };
     let solver = EquipmentSolver::new(&q, &t.pool(), &refs, &t.stats)
         .unwrap()
-        .with_scan_cap(40);
+        .with_profile_caps(24, 1_000_000);
     let capped = combinations_all(&solver, 50, 10_000_000);
     assert_eq!(
         capped.len(),
@@ -2773,7 +2849,7 @@ fn a_window_reports_at_least_when_the_scan_reached_its_cap() {
     let key = profile_with(&a_six_profile(&exact)[0], 35).key.clone();
     let capped = EquipmentSolver::new(&q, &t.pool(), &refs, &t.stats)
         .unwrap()
-        .with_scan_cap(40);
+        .with_profile_caps(24, 1_000_000);
     let window = capped.variants_window(&key, 0, 6).unwrap();
     assert!(!window.complete);
     assert!(window.total < 35);
@@ -3493,10 +3569,11 @@ fn a_cursor_of_another_combination_is_refused_and_a_capped_ranking_says_so() {
             .map(|e| e.code()),
         Some("INVALID_CURSOR")
     );
-    // A ranking walk that reaches its cap orders what it found and says the order is not complete.
+    // A ranking walk that reaches its work cap says the order is not complete (and combinations may
+    // be missing).
     let capped = EquipmentSolver::new(&q, &pool, &refs, &st)
         .unwrap()
-        .with_rank_cap(10);
+        .with_rank_caps(10, 1_000_000);
     let page = capped.combinations_page(None, 5).unwrap();
     assert!(!page.order_complete);
 }
@@ -3557,7 +3634,7 @@ fn measure_real_combinations() {
         let walk = std::time::Instant::now();
         loop {
             let page = solver.combinations_page(cursor.as_ref(), 50).unwrap();
-            steps += page.stats.steps;
+            steps += page.stats.states_processed;
             pages += 1;
             for c in &page.combinations {
                 combinations += 1;
@@ -3585,16 +3662,16 @@ fn measure_real_combinations() {
                 .variants_window(&big.key, ((head.total as usize - 1) / 6) * 6, 6)
                 .unwrap();
             println!(
-                "  biggest profile ({} variants): first window {head_time:?} ({} shown, {} steps), last {:?} ({} shown)",
+                "  biggest profile ({} variants): first window {head_time:?} ({} shown, {} states), last {:?} ({} shown)",
                 head.total,
                 head.solutions.len(),
-                head.stats.steps,
+                head.stats.states_processed,
                 started.elapsed(),
                 tail.solutions.len()
             );
         }
         println!(
-            "{name}: first page of 20 combinations {first_time:?} ({} shown) | all: {combinations} combinations, {profiles} stage profiles, {variants} variants (shapes {shapes:?}) in {:?}, {pages} pages, {steps} steps",
+            "{name}: first page of 20 combinations {first_time:?} ({} shown) | all: {combinations} combinations, {profiles} stage profiles, {variants} variants (shapes {shapes:?}) in {:?}, {pages} pages, {steps} states",
             first.combinations.len(),
             walk.elapsed(),
         );

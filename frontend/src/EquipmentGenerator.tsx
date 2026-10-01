@@ -70,8 +70,8 @@ export interface SearchState {
   done: boolean;
   /** Rust ordered every combination of the query (false: its search limit was reached). */
   orderComplete: boolean;
-  /** Complete loadouts examined so far (every page adds its own). */
-  examined: number;
+  /** Aggregate states processed so far (every page adds its own). */
+  states: number;
   emptySlots: string[];
   error?: string;
 }
@@ -162,7 +162,7 @@ function useSearch(
           status: "running",
           done: false,
           orderComplete: true,
-          examined: 0,
+          states: 0,
           emptySlots: [],
         };
     publish(state);
@@ -187,7 +187,7 @@ function useSearch(
         status: "idle",
         done: !page.has_more,
         orderComplete: state.orderComplete && page.order_complete,
-        examined: state.examined + page.stats.evaluated,
+        states: state.states + page.stats.states_processed,
         emptySlots: page.stats.empty_slots,
       });
     } catch (error) {
@@ -442,7 +442,7 @@ function Results({
       )}
       <p role="status" className="generator-status">
         {running
-          ? tf("egSearching", { examined: count(search.examined) })
+          ? tf("egSearching", { states: count(search.states) })
           : search.status === "failed"
             ? ""
             : search.done
@@ -494,7 +494,7 @@ function Results({
   );
 }
 
-/** Counts as Rust reports them: exact, or "at least" when its scan reached its limit. */
+/** Counts as Rust reports them: exact, or "at least" when its search reached its limit. */
 const upper = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 const combinationsText = (counts: PageCounts) =>
   counts.combinations === 1

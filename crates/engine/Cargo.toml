@@ -8,3 +8,11 @@ publish.workspace = true
 domain.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+
+[features]
+# The frozen M8 placement-first solver (`equipment_generator_reference`). A test oracle only: no
+# production crate enables it, it is switched on for this crate's own tests below.
+reference = []
+
+[dev-dependencies]
+engine = { path = ".", features = ["reference"] }

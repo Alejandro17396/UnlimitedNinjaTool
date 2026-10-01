@@ -126,6 +126,10 @@ pub struct VariantsSummaryDto {
     pub has_tradeoffs: bool,
     /// The representative is at least as good as every other variant in every static
     /// contribution; otherwise it is just the first in canonical order.
+    ///
+    /// There is no separate "unknown": when `complete` is false, or the contributions cannot be
+    /// compared exactly (a value off the six-decimal grid), BOTH booleans are false; when the
+    /// answer is known (complete and exact) exactly one of them is true.
     pub representative_is_dominant: bool,
 }
 /// A Stage Profile: a mechanically different result of a Structural Combination. The bonuses that
@@ -170,9 +174,12 @@ pub struct PageCountsDto {
 pub struct SearchStatsDto {
     pub pool_size: usize,
     pub search_space: f64,
-    pub steps: u64,
-    pub evaluated: u64,
-    pub pruned: u64,
+    /// Distinct aggregate states the solver created (M8.1 counts states, not loadouts).
+    pub states_processed: u64,
+    /// Ways of extending a state by one slot that were considered.
+    pub transitions_considered: u64,
+    /// Transitions cut because no completion could satisfy the query (a safe bound).
+    pub states_pruned: u64,
     /// Slots without any candidate; no loadout exists while this is not empty.
     pub empty_slots: Vec<String>,
     pub elapsed_ms: u64,
@@ -184,9 +191,9 @@ pub struct GeneratorPageDto {
     /// Send it back as `cursor` to continue. Absent when every combination has been listed.
     pub next_cursor: Option<ManualEquipmentLoadout>,
     pub has_more: bool,
-    /// The search examined every loadout of the query, so the listing order covers every
-    /// combination. When false the search reached its limit: the combinations listed were ordered
-    /// among themselves and others may exist.
+    /// The search examined the whole query, so the listing order covers every combination. When
+    /// false the search reached its work limit: combinations may be MISSING and the order shown is
+    /// partial, not proven.
     pub order_complete: bool,
     pub stats: SearchStatsDto,
 }
@@ -304,9 +311,9 @@ fn stats_dto(
     SearchStatsDto {
         pool_size: stats.pool_size,
         search_space: stats.search_space,
-        steps: stats.steps,
-        evaluated: stats.evaluated,
-        pruned: stats.pruned,
+        states_processed: stats.states_processed,
+        transitions_considered: stats.transitions_considered,
+        states_pruned: stats.states_pruned,
         empty_slots: stats
             .empty_slots
             .iter()

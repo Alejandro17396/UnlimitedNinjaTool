@@ -556,13 +556,13 @@ export const en = {
   egTooMany: "A search takes at most {max} criteria.",
   egResults: "Generated combinations",
   egShowingFor: "Showing combinations where {query}.",
-  egSearching: "Searching… {examined} loadouts examined",
+  egSearching: "Searching… {states} states processed",
   egFoundAll: "The whole pool was searched.",
   egFoundMore: "More combinations follow in the same order.",
   egOrderCombinations:
     "Combinations are ordered by your criteria, in the order you defined them, using the totals their stage profiles reach (larger first for ≥ and >, smaller first for ≤ and <). When those tie, a fixed key settles it; stages and reincarnations never order combinations.",
   egOrderPartial:
-    "The search reached its limit before it could examine every loadout: these combinations are ordered among themselves and others may exist.",
+    "The search reached its work limit before it could cover the whole query: combinations may be missing, and the order shown is partial and not final.",
   egLevels:
     "Three levels: a structural combination is only which sets take part and how many pieces each gives; its stage profiles are the mechanically different results that stages and reincarnations produce inside it; each profile stands for its concrete variants, the exact piece and stage of every slot.",
   egCombinationsOne: "1 structural combination",
@@ -571,7 +571,7 @@ export const en = {
   egProfilesMany: "{count} stage profiles",
   egProfilesAtLeast: "at least {count} stage profiles",
   egCountsAtLeast:
-    "Counts marked “at least” come from a scan that reached its limit.",
+    "Counts marked “at least” come from a search that reached its limit.",
   egNoResults: "No combination of the pool satisfies these criteria.",
   egNoCandidates:
     "No candidate for the {slots} slot: no complete loadout can be formed.",

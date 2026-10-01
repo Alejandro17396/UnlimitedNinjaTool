@@ -166,7 +166,9 @@ Recorded at closure (2026-10-01). The user accepted the current functional behav
 - **Criteria that read direct piece stats (class B)** (Physical Attack): the slot assignment matters, but variants need not be enumerated: the total is separable per slot plus a bonus part that depends only on each set's stage histogram, so a dynamic program over the six slots with state (stage histograms, running total) and a counter per state yields the profiles, their counts and the query check without visiting loadouts; distinct states are far fewer than loadouts. Bounds (`suffix_max`/`suffix_min`) are already a per-slot aggregation and could use the same tables. Lazy enumeration by cursor ("unranking" the k-th variant by suffix counts) is possible; the listing order (query vector, then piece ranks sorted down, then canonical key) makes it harder because progression is not slot-local, but the rank histogram has few groups, as the current window already exploits.
 - **Counting versus enumeration.** `count_variants(profile)` can be computed by the same DP without materializing or visiting variants, and `variants_page(profile, offset, limit = 6)` can be separate from it.
 
-## Next milestone (planned, not started): M8.1 — Equipment Generator Scalability
+## Next milestone: M8.1 — Equipment Generator Scalability (implemented and closed 2026-10-01: see [docs/26](26-milestone-8-1-status.md) and [ADR-032](adr/ADR-032-equipment-generator-state-aggregation.md))
+
+The text below is the plan as it stood at M8's closure.
 
 Goal: study and implement a flow closer to `Structural Combination -> Stage Profile -> Concrete Variant on demand`, keeping **exactly** the observable semantics of M8. M8's tests are the equivalence oracle: the engine and application tests (including the listing-order oracle and the real-catalogue order test), the frontend tests and the desktop test must pass unchanged. The Accessory Generator (M9) comes after M8.1. The following are candidate lines of research and implementation, **not** design decisions:
 

@@ -113,7 +113,7 @@ fn a_request_returns_combinations_with_their_profiles_and_the_criterion_totals()
     // Attack % 50 needs the 2-piece bonuses of three different sets: one structural combination.
     assert_eq!(page.combinations.len(), 1);
     assert!(!page.has_more && page.next_cursor.is_none() && page.order_complete);
-    assert!(page.stats.pruned > 0);
+    assert!(page.stats.states_pruned > 0);
     let combination = &page.combinations[0];
     assert_eq!(combination.composition_label, "2 + 2 + 2");
     assert_eq!(combination.sets.len(), 3);

@@ -306,6 +306,11 @@ export interface VariantsSummary {
   has_tradeoffs: boolean;
   /** The representative is at least as good as every other variant everywhere. */
   representative_is_dominant: boolean;
+  /**
+   * There is no separate "unknown" value: when `complete` is false, or Rust could not compare the
+   * contributions exactly, BOTH booleans are false. Known and complete, exactly one is true. The
+   * screen therefore only ever states a trade-off (`has_tradeoffs`) and never claims there is none.
+   */
 }
 /** A Stage Profile: the representative stands for it, its concrete variants are all kept. */
 export interface StageProfile {
@@ -342,9 +347,10 @@ export interface PageCounts {
 export interface SearchStatsDto {
   pool_size: number;
   search_space: number;
-  steps: number;
-  evaluated: number;
-  pruned: number;
+  /** Distinct aggregate states the solver created (it no longer examines loadouts one by one). */
+  states_processed: number;
+  transitions_considered: number;
+  states_pruned: number;
   empty_slots: string[];
   elapsed_ms: number;
 }

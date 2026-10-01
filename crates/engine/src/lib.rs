@@ -2,6 +2,8 @@
 pub mod accessory_build;
 pub mod equipment_build;
 pub mod equipment_generator;
+#[cfg(feature = "reference")]
+pub mod equipment_generator_reference;
 pub mod equipment_pool;
 pub mod ninja_build;
 pub mod ninja_filter;

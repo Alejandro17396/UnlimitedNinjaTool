@@ -1,6 +1,6 @@
 # ADR-031 — Equipment Combination Generator (M8)
 
-Status: **accepted and closed 2026-10-01**; implemented 2026-09-30, revised four times after manual tests (combination families, then Structural Combination / Stage Profile / Concrete Variant, then ordered and paginated variants with contextual previews, then one listing order per level), pending the user's manual acceptance (not closed, not committed).
+Status: **accepted and closed 2026-10-01** (`041bb79`). It was implemented 2026-09-30 and revised four times after manual tests (combination families, then Structural Combination / Stage Profile / Concrete Variant, then ordered and paginated variants with contextual previews, then one listing order per level) before the user accepted it. Its results, identities and orders are the contract that [ADR-032](ADR-032-equipment-generator-state-aggregation.md) (M8.1) preserves while replacing how they are computed; where this ADR describes the placement walk, the step budget or `budget_exhausted`, ADR-032 is the current design.
 
 ## Decision
 

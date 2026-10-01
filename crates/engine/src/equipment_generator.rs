@@ -1,34 +1,53 @@
-//! Equipment Combination Generator (M8): an exact constraint solver. It answers "which complete
+//! Equipment Combination Generator: an exact constraint solver. It answers "which complete
 //! six-piece Equipment loadouts satisfy these static criteria?", never "which is best": there is no
 //! score, weight, ranking or heuristic, and nothing valid is ever discarded.
 //!
-//! `criteria + candidate pool -> solver -> loadouts`. The pool is an explicit input (a list of
+//! `criteria + candidate pool -> solver -> combinations`. The pool is an explicit input (a list of
 //! `EquipmentSelection`); the solver never reads a catalogue or a repository and does not know how
 //! the pool was obtained (see `equipment_pool` for one producer).
 //!
-//! Rules are not re-implemented. A loadout's contributions are exactly the manual builder's:
-//! piece stats (`piece_stats`), the bonuses of each set chosen by `select_set_bonuses` (the very
-//! function `evaluate_equipment_build_for` calls) and each bonus's static effects through
-//! `grant_effects` in the standalone/unbound context. The fast path only *pre-computes* those
-//! primitives once per candidate and per bonus and then adds numbers, and every loadout it accepts
-//! is re-evaluated by `evaluate_equipment_build_for` before it is returned: the canonical
-//! evaluator stays the oracle.
+//! Rules are not re-implemented. A loadout's contributions are exactly the manual builder's: piece
+//! stats (`piece_stats`), the bonuses of each set chosen by `select_set_bonuses` (the very function
+//! `evaluate_equipment_build_for` calls) and each bonus's static effects through `grant_effects` in
+//! the standalone/unbound context. The solver only *pre-computes* those primitives once per
+//! candidate and per bonus and then adds numbers; every loadout that is presented is re-evaluated by
+//! `evaluate_equipment_build_for`, which stays the oracle.
 //!
-//! The search is a depth-first walk over the six slots (weapon, armor, headband, cloak, boots,
-//! belt) whose candidates are sorted by `(set, piece, stage)`. That order is the canonical,
-//! deterministic result order and the cursor is simply the next full loadout in it, so continuing
-//! never repeats or skips a result. Pruning is only ever a safe bound (see `feasible`).
+//! # M8.1: state aggregation instead of placement enumeration
 //!
-//! Results have three levels. A **Structural Combination** is only which sets take part and how
-//! many pieces each gives (`Iron Will ×2 + Izanami ×2 + Yin-Yang ×2`); BASE/R1/R2 are not part of
-//! it. Inside it, a **Stage Profile** is a mechanically different result that stages produce: the
-//! bonuses that are really active at their effective stage (`select_set_bonuses`) and what the
-//! query's criteria add up to. Below that, every **Concrete Variant** is an exact loadout (piece
-//! and stage per slot). Profiles and counts come from one numeric scan of a combination; variants
-//! are listed on demand by `variants_window`. Nothing is scored and nothing is dropped as dominated.
+//! M8 walked every concrete placement of the six slots and derived Stage Profiles and Structural
+//! Combinations at the leaves, so its work grew with `3 * N^6` (N = set/stage cells). M8.1 keeps the
+//! same results and the same order but gets them from a dynamic program over the six slots:
 //!
-//! **Listing order.** Every level is listed in the order the query asks for, and each level may only
-//! use what belongs to it (none of it is a score, a weight or a verdict):
+//! * The **state** after `d` slots is the multiset of the `(set, stage)` cells of the pieces placed
+//!   so far (which fixes every set's stage histogram, hence its bonuses) plus the running sums of
+//!   the criteria that piece stats contribute to (and their touched mask). Which slot holds which
+//!   piece is not part of it: the future only depends on the depth and on this state.
+//! * Every state carries an exact **multiplicity** (how many concrete placements collapse into it)
+//!   and the canonically first path that reaches it. Candidates that behave identically for the
+//!   state (same cell, same relevant piece values) are folded into one class with a multiplicity;
+//!   they remain distinct Concrete Variants (different piece ids) for counting and unranking.
+//! * A criterion no candidate contributes to ([`CriterionClass::BonusOnly`]) needs no sum in the
+//!   state: its total comes from the set bonuses of the histogram. Direct-piece and hybrid
+//!   criteria carry their running sum (`f64`, compared by bits, added in the very order M8 added
+//!   them, so merging two paths never changes what M8 would have computed for either).
+//! * Final states are grouped into Stage Profiles by the same key M8 used (`PKey`), counted, and
+//!   aggregated per Structural Combination (canonical first loadout and best query vector), so the
+//!   ranking no longer needs to see any concrete loadout.
+//! * The Concrete Variants of ONE Stage Profile are indexed backwards: counts of completions per
+//!   state and per listing group give the total and let a window be *unranked* (whole branches are
+//!   skipped by their counts) instead of walked.
+//! * The representative (dominant variant) is an exact witness search on the same graph.
+//!
+//! Safe bounds prune states that can no longer satisfy the query; nothing is approximated, and a
+//! state that cannot be discarded provably is kept. Reaching a work cap is reported honestly
+//! (`order_complete`, `complete`); production never falls back to the M8 solver (it survives only as
+//! the test oracle `equipment_generator_reference`).
+//!
+//! # Listing order
+//!
+//! Every level is listed in the order the query asks for, and each level may only use what belongs
+//! to it (none of it is a score, a weight or a verdict):
 //!
 //! ```text
 //! Structural Combination   best reachable query vector -> canonical structural key
@@ -55,6 +74,7 @@ use super::semantic_filter::{
 use super::*;
 use serde::Deserialize;
 use std::collections::HashMap;
+use std::hash::{BuildHasherDefault, Hasher};
 
 /// Criteria a query may combine (they index a `u32` mask).
 pub const MAX_CRITERIA: usize = 12;
@@ -148,42 +168,32 @@ pub struct GeneratedLoadout {
     pub outcomes: Vec<CriterionOutcome>,
 }
 
+/// What a call did, in the units of the state-aggregation solver (M8 counted placements).
 #[derive(Debug, Clone, Default, Serialize)]
 pub struct SearchStats {
     /// Distinct valid candidates the solver received.
     pub pool_size: usize,
-    /// Product of the candidates per slot: how many loadouts exist before any pruning.
+    /// Product of the candidates per slot: how many loadouts exist before any aggregation.
     pub search_space: f64,
-    /// Candidate placements made by this call (the unit of the step budget).
-    pub steps: u64,
-    /// Complete loadouts reached and scored by the fast path.
-    pub evaluated: u64,
-    /// Partial loadouts abandoned because no completion could satisfy the query.
-    pub pruned: u64,
-    /// Fast-path matches the canonical evaluator did not confirm. Always zero unless the two
-    /// disagree on a floating-point tolerance boundary; such a loadout is never returned.
+    /// Distinct aggregate states created across all the slots of the walks this call made.
+    pub states_processed: u64,
+    /// Ways of extending a state by one slot's candidate class that were considered.
+    pub transitions_considered: u64,
+    /// Transitions discarded because no completion could satisfy the query (or, in a walk fixed to
+    /// one structure, that structure): a safe bound, never a guess. Classes the wanted compositions
+    /// do not admit are not enumerated, so they are not counted here nor in the transitions.
+    pub states_pruned: u64,
+    /// Matches the canonical evaluator did not confirm. Always zero unless the two disagree on a
+    /// floating-point tolerance boundary; such a result is never returned.
     pub oracle_rejections: u64,
     /// Slots without any candidate: no complete loadout exists while this is not empty.
     pub empty_slots: Vec<EquipmentSlot>,
 }
-
-/// One page of results in canonical order.
-#[derive(Debug, Clone, Serialize)]
-pub struct GeneratorPage {
-    pub solutions: Vec<GeneratedLoadout>,
-    /// Where to continue (inclusive): the first loadout this call did not settle. `None` means
-    /// the whole space has been examined and nothing else exists.
-    pub next_cursor: Option<ManualEquipmentLoadout>,
-    /// The call stopped on its step budget, not because the page was full: the page may hold
-    /// fewer than `limit` results (even none) while more may exist. Continue with `next_cursor`.
-    pub budget_exhausted: bool,
-    pub stats: SearchStats,
-}
-impl GeneratorPage {
-    /// A page that ended because it was full never lies: `next_cursor` is an actual further
-    /// result. After a budget stop it only marks where the search resumes.
-    pub fn has_more(&self) -> bool {
-        self.next_cursor.is_some()
+impl SearchStats {
+    fn absorb(&mut self, other: &SearchStats) {
+        self.states_processed += other.states_processed;
+        self.transitions_considered += other.transitions_considered;
+        self.states_pruned += other.states_pruned;
     }
 }
 
@@ -250,7 +260,7 @@ struct CombinationOrder {
 pub struct VariantsWindow {
     /// Variants of the profile; exact when `complete`, otherwise at least this many.
     pub total: u64,
-    /// The scan of the profile did not reach its step cap.
+    /// The profile's state graph was examined completely (no work cap was reached).
     pub complete: bool,
     /// Position (zero based) of the first variant asked for.
     pub offset: usize,
@@ -320,7 +330,7 @@ pub fn possible_compositions(max_sets: usize) -> Vec<Vec<usize>> {
 pub struct VariantsSummary {
     /// Variants found; exact when `complete`, otherwise at least this many.
     pub count: u64,
-    /// Every variant of the combination was examined (the scan did not reach its step cap).
+    /// Every variant of the combination was accounted for (no work cap was reached).
     pub complete: bool,
     /// Variants differ in a way that no single one is at least as good in every static
     /// contribution: there is no dominant one and nothing is ranked.
@@ -347,7 +357,7 @@ pub struct GeneratedCombination {
     /// In the profile listing order (query vector, effective-stage progression, canonical key).
     /// Nothing is dropped as dominated.
     pub profiles: Vec<GeneratedProfile>,
-    /// Every profile and variant was examined; otherwise counts and profiles are "at least".
+    /// Every profile and variant was accounted for; otherwise counts and profiles are "at least".
     pub complete: bool,
     /// Concrete variants of all the profiles (exact when `complete`).
     pub variant_count: u64,
@@ -360,9 +370,9 @@ pub struct CombinationPage {
     /// Where to continue (inclusive): the canonical first loadout of the next combination in the
     /// listing order. `None` means every combination has been listed.
     pub next_cursor: Option<ManualEquipmentLoadout>,
-    /// The ranking walk examined every loadout of the query, so the order covers every combination.
-    /// Otherwise it reached its cap: the combinations listed are the ones found and are ordered
-    /// among themselves, and others may exist.
+    /// The ranking examined the whole query, so the order covers every combination. Otherwise it
+    /// reached its work cap: combinations may be MISSING and the order shown is partial, not
+    /// proven (a listed combination may still reach a better vector in the part not examined).
     pub order_complete: bool,
     pub stats: SearchStats,
 }
@@ -371,18 +381,34 @@ impl CombinationPage {
         self.next_cursor.is_some()
     }
 }
-/// Placements one combination may be scanned for (its profiles, their variant counts and each
-/// profile's dominant variant). The whole catalogue today needs fewer than half this for any
-/// combination; reaching it makes the counts "at least" and says so.
-const COMBINATION_SCAN_STEP_CAP: u64 = 1_000_000;
-/// Placements the ranking walk may make: one pass over every loadout of the query that finds the
-/// Structural Combinations and the best query vector each reaches, so they can be listed in order.
-/// The whole catalogue needs a few hundred thousand; reaching the cap makes the order cover only the
-/// combinations found so far and says so (`order_complete`).
-const COMBINATION_RANK_STEP_CAP: u64 = 20_000_000;
-/// Active bonuses a loadout can carry: at most one per threshold per set, and the thresholds need
-/// 2, 4 and 6 pieces out of six slots, so three; the array is larger to stay a plain bound.
+
+/// Work one walk may do before it reports an incomplete result: a cap on the distinct states it
+/// creates (memory) and on the transitions it considers (time). The unit is the state-aggregation
+/// solver's own, not M8's placements.
+#[derive(Debug, Clone, Copy)]
+struct WorkCap {
+    states: u64,
+    transitions: u64,
+}
+/// The ranking walk covers the whole query. The whole catalogue needs a few thousand states;
+/// reaching the cap makes the order cover only what was examined and says so (`order_complete`).
+const RANK_CAP: WorkCap = WorkCap {
+    states: 8_000_000,
+    transitions: 80_000_000,
+};
+/// The walk of ONE structural combination (its profiles, their counts and dominance) or of ONE
+/// profile (its window of variants). Far above what any structure needs; reaching it makes the
+/// counts "at least" and says so.
+const PROFILE_CAP: WorkCap = WorkCap {
+    states: 4_000_000,
+    transitions: 40_000_000,
+};
+/// Active bonuses a loadout can carry in a key: the array is larger than what six pieces can
+/// activate in practice (at most one per threshold per set) to stay a plain bound.
 const MAX_ACTIVE: usize = 6;
+/// Active bonuses the evaluation of a single loadout can list (six sets, three thresholds).
+const MAX_EVAL_ACTIVE: usize = 18;
+const FIXED: f64 = 1e6;
 
 struct Resolved {
     criterion: Criterion,
@@ -437,27 +463,64 @@ struct Candidate {
     /// the stage-advancement tie-break of the variants listing.
     rank: u8,
     tally: Tally,
+    /// `tally.full` in fixed point (six decimals), for the exact dominance witness.
+    full_fixed: Vec<i64>,
 }
 struct BonusData<'a> {
     bonus: &'a SetBonus,
     /// Where the bonus's stage sits in the progression (`progression_level`).
     level: u8,
-    /// Index into `EQUIPMENT_THRESHOLDS`, if the threshold is one the builder supports.
-    threshold: Option<usize>,
     tally: Tally,
 }
 struct SetData<'a> {
     definition: &'a EquipmentSetDefinition,
+    /// The set's stages in progression order (`available_stages`).
+    stages: Vec<Stage>,
     /// Every bonus of the set at every stage, in the order `select_set_bonuses` iterates them.
     bonuses: Vec<BonusData<'a>>,
 }
 /// Bonuses one criterion can still gain from a set, per threshold: `up` is the best a threshold can
-/// add (0 when it stays inactive) and `down` the worst.
+/// add (0 when it stays inactive) and `down` the worst; `ucum[k]` / `dcum[k]` add the thresholds
+/// reached with `k` pieces.
 struct SetBound {
     set: usize,
-    up: [f64; 3],
-    down: [f64; 3],
+    ucum: [f64; DEPTH + 1],
+    dcum: [f64; DEPTH + 1],
 }
+/// How a criterion's total is formed in THIS pool, derived from what the candidates and the bonuses
+/// actually contribute to it (never from stat names).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+pub enum CriterionClass {
+    /// Nothing contributes to it: it can never match.
+    None,
+    /// Only set bonuses contribute: the total is decided by the stage histograms alone.
+    BonusOnly,
+    /// Only piece stats contribute: the total depends on which pieces fill the slots.
+    DirectPiece,
+    /// Piece stats and set bonuses both contribute.
+    Hybrid,
+}
+
+/// Candidates of one slot that behave identically for the aggregate state: same cell and same
+/// contribution to the criteria pieces feed. They stay distinct Concrete Variants; the class only
+/// carries how many there are.
+struct Class {
+    cell: u16,
+    set: u16,
+    /// Contribution to the piece-fed criteria (`piece_criteria` order).
+    values: Vec<f64>,
+    mask: u32,
+    /// How many candidates the class holds.
+    mult: u64,
+    /// The canonically first of them (candidate index in the slot).
+    first: usize,
+    /// Identity across all slots.
+    gid: u32,
+}
+
+/// One way to extend a state by a slot: class index, how many candidates the class holds and the
+/// canonically first of them.
+type Transition = (usize, u64, usize);
 
 /// The solver, prepared for one query over one candidate pool.
 pub struct EquipmentSolver<'a> {
@@ -476,10 +539,35 @@ pub struct EquipmentSolver<'a> {
     suffix_min: Vec<f64>,
     /// Per criterion, the sets whose bonuses can move it.
     set_bounds: Vec<Vec<SetBound>>,
-    /// Placements one combination may be scanned for.
-    scan_cap: u64,
-    /// Placements the ranking walk of the combinations may make.
-    rank_cap: u64,
+    /// `bound_at[c][set]`: index into `set_bounds[c]`, `u32::MAX` if the set cannot move it.
+    bound_at: Vec<Vec<u32>>,
+    /// Best and worst bonus gain `r` pieces on sets not yet placed can reach, per criterion.
+    fresh_hi: Vec<[f64; DEPTH + 1]>,
+    fresh_lo: Vec<[f64; DEPTH + 1]>,
+    /// Global id of the first cell (set, stage) of each set: cell = `cell_base[set] + stage`.
+    cell_base: Vec<usize>,
+    cell_set: Vec<u16>,
+    cell_stage: Vec<u16>,
+    cell_rank: Vec<u8>,
+    /// Criteria at least one candidate contributes to, in criterion order.
+    piece_criteria: Vec<usize>,
+    classes: [Vec<Class>; DEPTH],
+    /// `by_set[depth][set]`: the classes of that set in the slot as transitions (class index,
+    /// multiplicity, canonically first candidate), in class order.
+    by_set: [Vec<Vec<Transition>>; DEPTH],
+    /// The sets with at least one class in the slot, ascending.
+    class_sets: [Vec<u16>; DEPTH],
+    /// Candidate index -> class index, per slot.
+    cand_class: [Vec<u32>; DEPTH],
+    criterion_class: Vec<CriterionClass>,
+    /// Every candidate's static contributions lie on the six-decimal grid, so the dominance
+    /// witness can use exact integers. Otherwise dominance is reported unknown.
+    witness_exact: bool,
+    rank_cap: WorkCap,
+    profile_cap: WorkCap,
+    /// What the solver was built from, to rebuild the M8 reference in tests.
+    #[cfg_attr(not(feature = "reference"), allow(dead_code))]
+    origin: (GeneratorQuery, Vec<EquipmentSelection>),
 }
 
 /// Every stat and contribution type a loadout can carry: piece stats and set bonuses of every
@@ -506,6 +594,234 @@ pub fn generator_contribution_kinds(
 
 fn slack(a: f64, b: f64) -> f64 {
     1e-7 * (1.0 + a.abs() + b.abs())
+}
+/// The fixed-point value (six decimals) of a total: the identity of Stage Profiles.
+fn fixed(v: f64) -> i64 {
+    (v * FIXED).round() as i64
+}
+/// Whether `v` lies on the six-decimal grid (so its fixed-point image is exact).
+fn on_grid(v: f64) -> bool {
+    let scaled = v * FIXED;
+    scaled.is_finite()
+        && scaled.abs() < 1e15
+        && (scaled - scaled.round()).abs() <= 1e-9 + 1e-15 * scaled.abs()
+}
+
+// -- Aggregate states ---------------------------------------------------------------------------
+
+#[derive(Default, Clone, Copy)]
+struct Fx(u64);
+impl Fx {
+    #[inline]
+    fn add(&mut self, w: u64) {
+        self.0 = (self.0.rotate_left(5) ^ w).wrapping_mul(0x517c_c1b7_2722_0a95);
+    }
+}
+impl Hasher for Fx {
+    fn finish(&self) -> u64 {
+        self.0
+    }
+    fn write(&mut self, bytes: &[u8]) {
+        for b in bytes {
+            self.add(u64::from(*b));
+        }
+    }
+    fn write_u8(&mut self, i: u8) {
+        self.add(u64::from(i));
+    }
+    fn write_u16(&mut self, i: u16) {
+        self.add(u64::from(i));
+    }
+    fn write_u32(&mut self, i: u32) {
+        self.add(u64::from(i));
+    }
+    fn write_u64(&mut self, i: u64) {
+        self.add(i);
+    }
+    fn write_usize(&mut self, i: usize) {
+        self.add(i as u64);
+    }
+}
+type FxMap<K, V> = HashMap<K, V, BuildHasherDefault<Fx>>;
+
+/// The state after some slots: the sorted multiset of the cells (set, stage) of the pieces placed
+/// (padded with `u16::MAX`) and the interned sums of the piece-fed criteria.
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
+struct DpKey {
+    cells: [u16; DEPTH],
+    sums: u32,
+}
+const NO_CELL: u16 = u16::MAX;
+/// What the walk knows about a state: how many concrete placements collapse into it and the
+/// canonically first of them (as candidate indices; slots not yet placed hold 0).
+#[derive(Clone, Copy)]
+struct Payload {
+    count: u64,
+    first: [u16; DEPTH],
+}
+type Layer = FxMap<DpKey, Payload>;
+
+fn add_cell(cells: &[u16; DEPTH], id: u16) -> [u16; DEPTH] {
+    let mut out = *cells;
+    let mut at = 0;
+    while at < DEPTH && out[at] < id {
+        at += 1;
+    }
+    let mut j = DEPTH - 1;
+    while j > at {
+        out[j] = out[j - 1];
+        j -= 1;
+    }
+    out[at] = id;
+    out
+}
+
+/// Interned running sums of the piece-fed criteria (`f64`, compared by bits) with their touched
+/// mask. Adding a candidate's values is memoized per (sums, class).
+struct Sums {
+    width: usize,
+    ids: FxMap<Vec<u64>, u32>,
+    entries: Vec<(Vec<f64>, u32)>,
+    next: FxMap<(u32, u32), u32>,
+}
+impl Sums {
+    fn new(width: usize) -> Self {
+        let mut sums = Self {
+            width,
+            ids: FxMap::default(),
+            entries: vec![],
+            next: FxMap::default(),
+        };
+        sums.intern(vec![0.0; width], 0);
+        sums
+    }
+    fn intern(&mut self, values: Vec<f64>, mask: u32) -> u32 {
+        let mut key = Vec::with_capacity(values.len() + 1);
+        key.push(u64::from(mask));
+        key.extend(values.iter().map(|v| v.to_bits()));
+        if let Some(id) = self.ids.get(&key) {
+            return *id;
+        }
+        let id = self.entries.len() as u32;
+        self.entries.push((values, mask));
+        self.ids.insert(key, id);
+        id
+    }
+    /// The sums after one more piece, added in slot order exactly as M8 added them.
+    fn after(&mut self, id: u32, class: &Class) -> u32 {
+        if self.width == 0 {
+            return id;
+        }
+        if let Some(next) = self.next.get(&(id, class.gid)) {
+            return *next;
+        }
+        let (values, mask) = &self.entries[id as usize];
+        let added: Vec<f64> = values
+            .iter()
+            .zip(&class.values)
+            .map(|(a, b)| a + b)
+            .collect();
+        let mask = mask | class.mask;
+        let next = self.intern(added, mask);
+        self.next.insert((id, class.gid), next);
+        next
+    }
+}
+
+/// `select_set_bonuses` memoized per set and stage histogram: the bonuses a set grants for the
+/// stages of its pieces. The choice itself is always `select_set_bonuses` (the rule of the builder,
+/// the Ninja Build and the generator); this only avoids repeating it.
+struct SetMemo {
+    index: Vec<FxMap<u64, usize>>,
+    store: Vec<Vec<Vec<usize>>>,
+}
+impl SetMemo {
+    fn new(sets: usize) -> Self {
+        Self {
+            index: (0..sets).map(|_| FxMap::default()).collect(),
+            store: vec![vec![]; sets],
+        }
+    }
+    /// The slot in `store[set]` holding the bonuses (indices into the set's `bonuses`) for pieces at
+    /// the given stage positions (sorted).
+    fn resolve(
+        &mut self,
+        solver: &EquipmentSolver<'_>,
+        set: usize,
+        positions: &[u16],
+    ) -> Solved<usize> {
+        let key = positions.iter().try_fold(0u64, |k, p| {
+            (*p < 255).then(|| (k << 8) | (u64::from(*p) + 1))
+        });
+        if let Some(slot) = key.and_then(|k| self.index[set].get(&k).copied()) {
+            return Ok(slot);
+        }
+        let data = &solver.sets[set];
+        let stages: Vec<Stage> = positions
+            .iter()
+            .map(|p| data.stages[*p as usize].clone())
+            .collect();
+        let picked = select_set_bonuses(data.definition, &stages)?
+            .into_iter()
+            .map(|b| {
+                data.bonuses
+                    .iter()
+                    .position(|x| std::ptr::eq(x.bonus, b))
+                    .ok_or_else(|| GeneratorError::Evaluation("Unknown selected bonus".into()))
+            })
+            .collect::<Solved<Vec<_>>>()?;
+        self.store[set].push(picked);
+        let slot = self.store[set].len() - 1;
+        if let Some(k) = key {
+            self.index[set].insert(k, slot);
+        }
+        Ok(slot)
+    }
+}
+
+/// What the solver knows about a complete loadout: exact totals and the bonuses it activates.
+struct Final {
+    totals: [f64; MAX_CRITERIA],
+    mask: u32,
+    /// Active bonuses as (set index, bonus index).
+    active: [(u16, u16); MAX_EVAL_ACTIVE],
+    active_len: usize,
+}
+impl Final {
+    fn active(&self) -> &[(u16, u16)] {
+        &self.active[..self.active_len]
+    }
+}
+
+/// A Structural Combination in set indices: (set index, pieces) by set index, padded with
+/// `(u16::MAX, 0)`. Sets are indexed by id, so it is canonical whatever order they were found in.
+type SKey = [(u16, u8); DEPTH];
+const NO_TOTAL: i64 = i64::MIN;
+/// A Stage Profile in set and bonus indices: the same identity as `StageProfileKey`, cheap to
+/// build and hash.
+#[derive(Clone, PartialEq, Eq, Hash)]
+struct PKey {
+    structure: SKey,
+    /// (set index, bonus index), by set then threshold, padded with `(u16::MAX, u16::MAX)`.
+    active: [(u16, u16); MAX_ACTIVE],
+    /// One per criterion (fixed point, six decimals); `NO_TOTAL` when nothing contributed.
+    totals: [i64; MAX_CRITERIA],
+}
+/// Pieces per set a structural combination asks for, indexed by set.
+fn target_of(structure: &SKey, sets: usize) -> Vec<u8> {
+    let mut target = vec![0u8; sets];
+    for (set, pieces) in structure.iter().filter(|(set, _)| *set != u16::MAX) {
+        target[*set as usize] = *pieces;
+    }
+    target
+}
+
+/// The Structural Combinations of a query in listing order, from one ranking walk.
+struct Ranking {
+    order: Vec<(CombinationOrder, [usize; DEPTH])>,
+    /// The walk examined the whole query (it did not reach its cap).
+    complete: bool,
+    stats: SearchStats,
 }
 
 impl<'a> EquipmentSolver<'a> {
@@ -627,19 +943,35 @@ impl<'a> EquipmentSolver<'a> {
                 bonuses.push(BonusData {
                     bonus,
                     level: progression_level(&bonus.stage),
-                    threshold: EQUIPMENT_THRESHOLDS
-                        .iter()
-                        .position(|t| *t == bonus.required_pieces),
                     tally: tally(&criteria, &full_index, ledger.iter().map(|c| &c.entry)),
                 });
             }
             sets.push(SetData {
                 definition,
+                stages: available_stages(definition)?,
                 bonuses,
             });
         }
+        if sets.len() >= NO_CELL as usize {
+            return Err(GeneratorError::Evaluation("Too many equipment sets".into()));
+        }
+
+        let mut cell_base = vec![];
+        let (mut cell_set, mut cell_stage, mut cell_rank) = (vec![], vec![], vec![]);
+        for (set, data) in sets.iter().enumerate() {
+            cell_base.push(cell_set.len());
+            for (stage, label) in data.stages.iter().enumerate() {
+                cell_set.push(set as u16);
+                cell_stage.push(stage as u16);
+                cell_rank.push(equipment_stage_rank(label)?.min(u32::from(u8::MAX)) as u8);
+            }
+        }
+        if cell_set.len() >= NO_CELL as usize {
+            return Err(GeneratorError::Evaluation("Too many set stages".into()));
+        }
 
         let mut slots: [Vec<Candidate>; DEPTH] = std::array::from_fn(|_| vec![]);
+        let mut witness_exact = true;
         for ((set_id, piece_id, _), (slot, selection)) in &unique {
             let set = set_ids.iter().position(|id| *id == set_id).unwrap();
             let definition = sets[set].definition;
@@ -648,18 +980,28 @@ impl<'a> EquipmentSolver<'a> {
                 .ok_or_else(|| GeneratorError::Evaluation("Piece stats unavailable".into()))?;
             let mut out = EvaluationResult::default();
             piece_stats(&definition.id, &owner, piece_id, values, &mut out);
-            let stage = available_stages(definition)?
+            let stage = sets[set]
+                .stages
                 .iter()
                 .position(|s| *s == selection.stage)
                 .ok_or_else(|| GeneratorError::Evaluation("Stage unavailable".into()))?;
             let depth = SLOTS.iter().position(|s| s == slot).unwrap();
+            let t = tally(&criteria, &full_index, out.ledger.iter());
+            witness_exact &= t.full.iter().all(|v| on_grid(*v));
+            let full_fixed = t.full.iter().map(|v| fixed(*v)).collect();
             slots[depth].push(Candidate {
                 selection: selection.clone(),
                 set,
                 stage,
                 rank: equipment_stage_rank(&selection.stage)?.min(u32::from(u8::MAX)) as u8,
-                tally: tally(&criteria, &full_index, out.ledger.iter()),
+                tally: t,
+                full_fixed,
             });
+        }
+        if slots.iter().any(|s| s.len() >= NO_CELL as usize) {
+            return Err(GeneratorError::Evaluation(
+                "Too many candidates in a slot".into(),
+            ));
         }
 
         // Safe bounds: the extremes any completion can reach, piece stats and set bonuses apart.
@@ -679,23 +1021,128 @@ impl<'a> EquipmentSolver<'a> {
                 suffix_min[depth * n + c] = suffix_min[(depth + 1) * n + c] + lo.unwrap_or(0.0);
             }
         }
-        let set_bounds = (0..n)
-            .map(|c| {
-                sets.iter()
-                    .enumerate()
-                    .filter_map(|(set, data)| {
-                        let (mut up, mut down) = ([0.0f64; 3], [0.0f64; 3]);
-                        for b in &data.bonuses {
-                            if let Some(t) = b.threshold {
-                                up[t] = up[t].max(b.tally.values[c]);
-                                down[t] = down[t].min(b.tally.values[c]);
+        let mut set_bounds: Vec<Vec<SetBound>> = vec![];
+        let mut bound_at: Vec<Vec<u32>> = vec![];
+        let mut fresh_hi = vec![];
+        let mut fresh_lo = vec![];
+        for c in 0..n {
+            let mut bounds = vec![];
+            for (set, data) in sets.iter().enumerate() {
+                let (mut up, mut down) = ([0.0f64; 3], [0.0f64; 3]);
+                for b in &data.bonuses {
+                    if let Some(t) = EQUIPMENT_THRESHOLDS
+                        .iter()
+                        .position(|t| *t == b.bonus.required_pieces)
+                    {
+                        up[t] = up[t].max(b.tally.values[c]);
+                        down[t] = down[t].min(b.tally.values[c]);
+                    }
+                }
+                if up != [0.0; 3] || down != [0.0; 3] {
+                    let (mut ucum, mut dcum) = ([0.0; DEPTH + 1], [0.0; DEPTH + 1]);
+                    for k in 0..=DEPTH {
+                        for (t, threshold) in EQUIPMENT_THRESHOLDS.iter().enumerate() {
+                            if *threshold <= k {
+                                ucum[k] += up[t];
+                                dcum[k] += down[t];
                             }
                         }
-                        (up != [0.0; 3] || down != [0.0; 3]).then_some(SetBound { set, up, down })
-                    })
-                    .collect()
-            })
+                    }
+                    bounds.push(SetBound { set, ucum, dcum });
+                }
+            }
+            // The best a group of pieces can gain on a set not placed yet, and partitions of the
+            // remaining pieces into such groups (unbounded reuse of the best set: a relaxation).
+            let (mut g_hi, mut g_lo) = ([0.0f64; DEPTH + 1], [0.0f64; DEPTH + 1]);
+            for j in 1..=DEPTH {
+                g_hi[j] = bounds.iter().map(|b| b.ucum[j]).fold(0.0, f64::max);
+                g_lo[j] = bounds.iter().map(|b| b.dcum[j]).fold(0.0, f64::min);
+            }
+            let (mut f_hi, mut f_lo) = ([0.0f64; DEPTH + 1], [0.0f64; DEPTH + 1]);
+            for r in 1..=DEPTH {
+                for j in 1..=r {
+                    f_hi[r] = f_hi[r].max(g_hi[j] + f_hi[r - j]);
+                    f_lo[r] = f_lo[r].min(g_lo[j] + f_lo[r - j]);
+                }
+            }
+            let mut at = vec![u32::MAX; sets.len()];
+            for (i, b) in bounds.iter().enumerate() {
+                at[b.set] = i as u32;
+            }
+            set_bounds.push(bounds);
+            bound_at.push(at);
+            fresh_hi.push(f_hi);
+            fresh_lo.push(f_lo);
+        }
+
+        // Criteria classes from what really contributes.
+        let piece_mask = slots
+            .iter()
+            .flatten()
+            .fold(0u32, |mask, cand| mask | cand.tally.mask);
+        let bonus_mask = sets
+            .iter()
+            .flat_map(|s| &s.bonuses)
+            .fold(0u32, |mask, b| mask | b.tally.mask);
+        let criterion_class: Vec<CriterionClass> = (0..n)
+            .map(
+                |c| match (piece_mask & (1 << c) != 0, bonus_mask & (1 << c) != 0) {
+                    (false, false) => CriterionClass::None,
+                    (false, true) => CriterionClass::BonusOnly,
+                    (true, false) => CriterionClass::DirectPiece,
+                    (true, true) => CriterionClass::Hybrid,
+                },
+            )
             .collect();
+        let piece_criteria: Vec<usize> = (0..n).filter(|c| piece_mask & (1 << c) != 0).collect();
+
+        // Fold the candidates of each slot into classes.
+        let mut classes: [Vec<Class>; DEPTH] = std::array::from_fn(|_| vec![]);
+        let mut cand_class: [Vec<u32>; DEPTH] = std::array::from_fn(|_| vec![]);
+        let mut gid = 0u32;
+        for depth in 0..DEPTH {
+            let mut seen: HashMap<(u16, u32, Vec<u64>), usize> = HashMap::new();
+            for (index, cand) in slots[depth].iter().enumerate() {
+                let cell = (cell_base[cand.set] + cand.stage) as u16;
+                let values: Vec<f64> = piece_criteria
+                    .iter()
+                    .map(|c| cand.tally.values[*c])
+                    .collect();
+                let key = (
+                    cell,
+                    cand.tally.mask,
+                    values.iter().map(|v| v.to_bits()).collect::<Vec<_>>(),
+                );
+                let class = *seen.entry(key).or_insert_with(|| {
+                    classes[depth].push(Class {
+                        cell,
+                        set: cand.set as u16,
+                        values,
+                        mask: cand.tally.mask,
+                        mult: 0,
+                        first: index,
+                        gid,
+                    });
+                    gid += 1;
+                    classes[depth].len() - 1
+                });
+                classes[depth][class].mult += 1;
+                cand_class[depth].push(class as u32);
+            }
+        }
+
+        let mut by_set: [Vec<Vec<Transition>>; DEPTH] =
+            std::array::from_fn(|_| vec![vec![]; sets.len()]);
+        let mut class_sets: [Vec<u16>; DEPTH] = std::array::from_fn(|_| vec![]);
+        for depth in 0..DEPTH {
+            for (index, class) in classes[depth].iter().enumerate() {
+                by_set[depth][usize::from(class.set)].push((index, class.mult, class.first));
+            }
+            class_sets[depth] = (0..sets.len())
+                .filter(|set| !by_set[depth][*set].is_empty())
+                .map(|set| set as u16)
+                .collect();
+        }
 
         Ok(Self {
             definitions,
@@ -709,22 +1156,43 @@ impl<'a> EquipmentSolver<'a> {
             suffix_max,
             suffix_min,
             set_bounds,
-            scan_cap: COMBINATION_SCAN_STEP_CAP,
-            rank_cap: COMBINATION_RANK_STEP_CAP,
+            bound_at,
+            fresh_hi,
+            fresh_lo,
+            cell_base,
+            cell_set,
+            cell_stage,
+            cell_rank,
+            piece_criteria,
+            classes,
+            by_set,
+            class_sets,
+            cand_class,
+            criterion_class,
+            witness_exact,
+            rank_cap: RANK_CAP,
+            profile_cap: PROFILE_CAP,
+            origin: (query.clone(), pool.to_vec()),
         })
     }
 
-    /// Lowers the placements one combination may be scanned for (the profiles and counts of a
-    /// combination that needs more are then reported as "at least"). For tests; the default
-    /// already exceeds anything the catalogue needs.
-    pub fn with_scan_cap(mut self, placements: u64) -> Self {
-        self.scan_cap = placements.max(1);
+    /// Lowers the work the ranking walk of the combinations may do (distinct states created and
+    /// transitions considered); the order then covers only what was examined and `order_complete`
+    /// is false. For tests; the default already exceeds anything the catalogue needs.
+    pub fn with_rank_caps(mut self, states: u64, transitions: u64) -> Self {
+        self.rank_cap = WorkCap {
+            states: states.max(1),
+            transitions: transitions.max(1),
+        };
         self
     }
-    /// Lowers the placements the ranking walk of the combinations may make (the order then covers
-    /// only the combinations found within it and `order_complete` is false). For tests.
-    pub fn with_rank_cap(mut self, placements: u64) -> Self {
-        self.rank_cap = placements.max(1);
+    /// Lowers the work the walk of one combination or one profile may do; the profiles, counts and
+    /// windows of a structure that needs more are then reported as "at least". For tests.
+    pub fn with_profile_caps(mut self, states: u64, transitions: u64) -> Self {
+        self.profile_cap = WorkCap {
+            states: states.max(1),
+            transitions: transitions.max(1),
+        };
         self
     }
     pub fn pool_size(&self) -> usize {
@@ -734,9 +1202,53 @@ impl<'a> EquipmentSolver<'a> {
     pub fn set_count(&self) -> usize {
         self.sets.len()
     }
-    /// How many complete loadouts the pool can form, before any pruning.
+    /// How many complete loadouts the pool can form, before any aggregation.
     pub fn search_space(&self) -> f64 {
         self.slots.iter().map(|s| s.len() as f64).product()
+    }
+    /// How each criterion's total is formed in this pool, in query order.
+    pub fn criterion_classes(&self) -> &[CriterionClass] {
+        &self.criterion_class
+    }
+    /// The sets (by id, in solver order) whose classes the DP would try for slot `depth` (0 the
+    /// weapon, 5 the belt) from a state that holds `present` pieces per set: only the sets the
+    /// wanted compositions still admit and that have a candidate in that slot. For tests.
+    #[doc(hidden)]
+    pub fn admissible_sets(&self, depth: usize, present: &[(&str, u8)]) -> Vec<String> {
+        let at = |id: &str| {
+            self.sets
+                .iter()
+                .position(|s| s.definition.id.to_string() == id)
+                .unwrap_or_else(|| panic!("set {id} is not in the pool"))
+        };
+        let placed: Vec<(u16, u8)> = present.iter().map(|(id, n)| (at(id) as u16, *n)).collect();
+        let mut classes = vec![];
+        if self.compositions.is_empty() {
+            for set in &self.class_sets[depth] {
+                classes.extend_from_slice(&self.by_set[depth][usize::from(*set)]);
+            }
+        } else {
+            self.admissible(depth, &placed, &mut classes);
+        }
+        let mut sets: Vec<usize> = classes
+            .iter()
+            .map(|(class, _, _)| usize::from(self.classes[depth][*class].set))
+            .collect();
+        sets.sort_unstable();
+        sets.dedup();
+        sets.into_iter()
+            .map(|set| self.sets[set].definition.id.to_string())
+            .collect()
+    }
+    /// The M8 placement-first solver over the same query and pool: the test oracle.
+    #[cfg(feature = "reference")]
+    pub fn reference(&self) -> Solved<super::equipment_generator_reference::ReferenceSolver<'a>> {
+        super::equipment_generator_reference::ReferenceSolver::new(
+            &self.origin.0,
+            &self.origin.1,
+            self.definitions,
+            self.stats,
+        )
     }
 
     fn initial_stats(&self) -> SearchStats {
@@ -752,108 +1264,16 @@ impl<'a> EquipmentSolver<'a> {
             ..SearchStats::default()
         }
     }
-    /// Prepares one walk. `Err(stats)` means the pool has a slot without candidates: no complete
-    /// loadout exists, so there is nothing to search and nothing to resume.
-    fn begin<'s, 'k>(
-        &'s self,
-        mode: Mode<'k>,
-        cursor: Option<&ManualEquipmentLoadout>,
-        limit: usize,
-        step_budget: u64,
-    ) -> Solved<std::result::Result<Run<'s, 'a, 'k>, SearchStats>> {
-        if limit == 0 {
-            return Err(GeneratorError::InvalidLimit(
-                "A page needs at least one result".into(),
-            ));
-        }
-        if step_budget == 0 {
-            return Err(GeneratorError::InvalidLimit(
-                "The step budget must be positive".into(),
-            ));
-        }
-        let start = match cursor {
-            Some(c) => self.path_of(c).map_err(GeneratorError::InvalidCursor)?,
-            None => [0; DEPTH],
-        };
-        let target = match mode {
-            Mode::Histogram(key) | Mode::Window(key) => {
-                Some(target_of(&key.structure, self.sets.len()))
-            }
-            Mode::Scan(structure) => Some(target_of(structure, self.sets.len())),
-            Mode::Loadouts | Mode::Rank => None,
-        };
-        let stats = self.initial_stats();
-        if !stats.empty_slots.is_empty() {
-            return Ok(Err(stats));
-        }
-        Ok(Ok(Run {
-            solver: self,
-            mode,
-            target,
-            start,
-            limit,
-            steps_left: step_budget,
-            path: [0; DEPTH],
-            acc: vec![0.0; (DEPTH + 1) * self.criteria.len()],
-            counts: vec![0; self.sets.len()],
-            cache: Cache {
-                index: vec![HashMap::new(); self.sets.len()],
-                store: vec![vec![]; self.sets.len()],
-            },
-            solutions: vec![],
-            ranked: HashMap::new(),
-            scan: ScanAcc::default(),
-            full_sum: vec![],
-            full_fixed: vec![],
-            hist: HashMap::new(),
-            needed: HashMap::new(),
-            open_groups: 0,
-            picked: vec![],
-            next: None,
-            stats,
-        }))
-    }
-
-    /// The next `limit` loadouts (at most) that satisfy the query, from `cursor` (inclusive) in
-    /// canonical order, within `step_budget` candidate placements. `limit + 1` results are looked
-    /// for, so a full page reports exactly whether another result exists. Every concrete loadout
-    /// is a result here; `combinations_page` groups them.
-    pub fn page(
-        &self,
-        cursor: Option<&ManualEquipmentLoadout>,
-        limit: usize,
-        step_budget: u64,
-    ) -> Solved<GeneratorPage> {
-        let mut run = match self.begin(Mode::Loadouts, cursor, limit, step_budget)? {
-            Ok(run) => run,
-            Err(stats) => {
-                return Ok(GeneratorPage {
-                    solutions: vec![],
-                    next_cursor: None,
-                    budget_exhausted: false,
-                    stats,
-                });
-            }
-        };
-        let flow = run.dfs(0, cursor.is_some())?;
-        Ok(GeneratorPage {
-            solutions: run.solutions,
-            next_cursor: run.next.map(|p| self.loadout_of(&p)),
-            budget_exhausted: flow == Flow::Paused,
-            stats: run.stats,
-        })
-    }
 
     /// The Structural Combinations of the query in their listing order, `limit` of them from
     /// `cursor` (inclusive), each with all its Stage Profiles in their own listing order.
     ///
-    /// The order needs every combination's best query vector, so one walk over the loadouts that
-    /// satisfy the query first finds each structure (by its canonical first loadout) and the best
-    /// vector any of its loadouts reaches (`rank_structures`); nothing else is kept per loadout.
-    /// Combinations sort by that vector and then by their canonical key. The cursor is a complete
-    /// loadout, the canonical first one of the next combination, so continuing never repeats or
-    /// skips one, however the pages are cut. Only the combinations of the page are scanned for
-    /// their profiles and counts: one numeric scan each, no variant is materialized.
+    /// The order needs every combination's best query vector, so one aggregation over the six slots
+    /// first finds each structure (by its canonical first loadout) and the best vector any of its
+    /// loadouts reaches (`rank_structures`); no concrete loadout is visited. Combinations sort by
+    /// that vector and then by their canonical key. The cursor is a complete loadout, the canonical
+    /// first one of the next combination, so continuing never repeats or skips one, however the
+    /// pages are cut. Only the combinations of the page are expanded into their profiles and counts.
     pub fn combinations_page(
         &self,
         cursor: Option<&ManualEquipmentLoadout>,
@@ -886,9 +1306,10 @@ impl<'a> EquipmentSolver<'a> {
         };
         let mut combinations = vec![];
         while at < ranking.order.len() && combinations.len() < limit {
-            let (order, first) = &ranking.order[at];
-            let (combination, rejected) = self.build_combination(&order.structure, first)?;
+            let (order, _) = &ranking.order[at];
+            let (combination, rejected, work) = self.build_combination(&order.structure)?;
             stats.oracle_rejections += rejected;
+            stats.absorb(&work);
             combinations.extend(combination);
             at += 1;
         }
@@ -909,24 +1330,38 @@ impl<'a> EquipmentSolver<'a> {
             stats,
         })
     }
-    /// One walk over every loadout that satisfies the query: the Structural Combinations it finds,
-    /// each with its canonical first loadout and the best query vector any of its loadouts reaches,
-    /// in listing order. Stops at `rank_cap` placements (`complete` is then false).
+
+    /// One aggregation over every loadout of the query: the Structural Combinations it finds, each
+    /// with its canonical first loadout and the best query vector any of its loadouts reaches, in
+    /// listing order. When the work cap is reached the walk continues slot-candidate by
+    /// slot-candidate (canonical order) and keeps only what it completed: `complete` is false.
     fn rank_structures(&self) -> Solved<Ranking> {
-        let mut run = match self.begin(Mode::Rank, None, 1, self.rank_cap)? {
-            Ok(run) => run,
-            Err(stats) => {
-                return Ok(Ranking {
-                    order: vec![],
-                    complete: true,
-                    stats,
-                });
+        let stats = self.initial_stats();
+        if !stats.empty_slots.is_empty() {
+            return Ok(Ranking {
+                order: vec![],
+                complete: true,
+                stats,
+            });
+        }
+        let mut dp = Dp::new(self, self.rank_cap, stats);
+        let mut ranked: FxMap<SKey, ([u16; DEPTH], [i64; MAX_CRITERIA])> = FxMap::default();
+        let whole = dp.forward(None, None, false)?;
+        let complete = if whole.complete {
+            dp.collect_ranked(&whole.finals, &mut ranked)?;
+            true
+        } else {
+            dp.restart_budget();
+            for candidate in 0..self.slots[0].len() {
+                let part = dp.forward(None, Some(candidate), false)?;
+                if !part.complete {
+                    break;
+                }
+                dp.collect_ranked(&part.finals, &mut ranked)?;
             }
+            false
         };
-        let complete = run.dfs(0, false)? != Flow::Paused;
-        let stats = run.stats.clone();
-        let mut order: Vec<(CombinationOrder, [usize; DEPTH])> = run
-            .ranked
+        let mut order: Vec<(CombinationOrder, [usize; DEPTH])> = ranked
             .into_iter()
             .map(|(structure, (first, criteria))| {
                 (
@@ -934,7 +1369,7 @@ impl<'a> EquipmentSolver<'a> {
                         criteria,
                         structure,
                     },
-                    first,
+                    first.map(usize::from),
                 )
             })
             .collect();
@@ -942,25 +1377,33 @@ impl<'a> EquipmentSolver<'a> {
         Ok(Ranking {
             order,
             complete,
-            stats,
+            stats: dp.stats,
         })
     }
 
     /// A window of the Concrete Variants of one Stage Profile in their listing order
-    /// (`VariantOrder`, then the canonical key): `limit` variants from position `offset`. Nothing
-    /// is materialized to reach it. A first walk over the profile's loadouts only counts them per
-    /// distinct `VariantOrder` (a handful: criteria totals are equal inside a profile and stage
-    /// advancement has few distinct values), which gives the total and says which groups cover the
-    /// window; a second walk, in canonical order, collects only the loadouts of those groups that
-    /// fall in the window. Only those (at most `limit`) are evaluated by the canonical evaluator.
-    /// Nothing is deduplicated or ranked by anything the query did not ask for.
+    /// (`VariantOrder`, then the canonical key): `limit` variants from position `offset`.
+    ///
+    /// Nothing is enumerated to reach it. The profile's state graph (a few states per slot) is
+    /// indexed backwards: for every state, how many completions end in the profile, per listing
+    /// group (the distinct `VariantOrder`s: criteria totals are equal inside a profile and stage
+    /// advancement has few distinct values). That gives the total, and the window is unranked by
+    /// descending the graph in canonical order and skipping whole branches by their counts. Only the
+    /// window's loadouts (at most `limit`) are evaluated by the canonical evaluator. Nothing is
+    /// deduplicated or ranked by anything the query did not ask for.
     pub fn variants_window(
         &self,
         profile: &StageProfileKey,
         offset: usize,
         limit: usize,
     ) -> Solved<VariantsWindow> {
+        if limit == 0 {
+            return Err(GeneratorError::InvalidLimit(
+                "A page needs at least one result".into(),
+            ));
+        }
         let key = self.profile_ikey(profile)?;
+        let stats = self.initial_stats();
         let empty = |stats: SearchStats| VariantsWindow {
             total: 0,
             complete: true,
@@ -968,57 +1411,83 @@ impl<'a> EquipmentSolver<'a> {
             solutions: vec![],
             stats,
         };
-        let mut count_run = match self.begin(Mode::Histogram(&key), None, limit, self.scan_cap)? {
-            Ok(run) => run,
-            Err(stats) => return Ok(empty(stats)),
+        if !stats.empty_slots.is_empty() {
+            return Ok(empty(stats));
+        }
+        let target = target_of(&key.structure, self.sets.len());
+        let mut dp = Dp::new(self, self.profile_cap, stats);
+        // The graphs examined: the whole structure, or (cap reached) the completed leading parts.
+        let mut graphs: Vec<Graph> = vec![];
+        let whole = dp.forward(Some(&target), None, true)?;
+        let complete = if whole.complete {
+            graphs.push(Graph::new(whole.layers, None));
+            true
+        } else {
+            dp.restart_budget();
+            for candidate in 0..self.slots[0].len() {
+                let part = dp.forward(Some(&target), Some(candidate), true)?;
+                if !part.complete {
+                    break;
+                }
+                graphs.push(Graph::new(part.layers, Some(candidate)));
+            }
+            false
         };
-        let complete = count_run.dfs(0, false)? != Flow::Paused;
-        let mut stats = count_run.stats.clone();
-        let mut groups: Vec<(VariantOrder, u64)> = count_run.hist.into_iter().collect();
-        groups.sort_unstable_by_key(|(order, _)| *order);
-        let total: u64 = groups.iter().map(|(_, n)| n).sum();
-        // Which part of each group lies in [offset, offset + limit).
-        let (from, to) = (offset as u64, (offset as u64).saturating_add(limit as u64));
-        let mut needed: HashMap<VariantOrder, Need> = HashMap::new();
-        let mut before = 0u64;
-        for (order, n) in groups {
-            let (start, end) = (before, before + n);
-            before = end;
-            let (lo, hi) = (from.max(start), to.min(end));
-            if lo < hi {
-                needed.insert(
-                    order,
-                    Need {
-                        skip: lo - start,
-                        take: hi - lo,
-                        seen: 0,
-                        got: 0,
-                    },
-                );
+        // Which final states are the profile's, and their listing group.
+        let mut groups: BTreeMap<[u8; DEPTH], usize> = BTreeMap::new();
+        for graph in &graphs {
+            for fkey in graph.layers[DEPTH].keys() {
+                if dp.belongs(fkey, &key)? {
+                    groups.entry(self.group_of(&fkey.cells)).or_insert(0);
+                }
             }
         }
-        if needed.is_empty() {
+        for (index, (_, slot)) in groups.iter_mut().enumerate() {
+            *slot = index;
+        }
+        let group_count = groups.len();
+        if group_count == 0 {
             return Ok(VariantsWindow {
-                total,
+                total: 0,
                 complete,
                 offset,
                 solutions: vec![],
-                stats,
+                stats: dp.stats,
             });
         }
-        let Ok(mut pick_run) = self.begin(Mode::Window(&key), None, limit, self.scan_cap)? else {
-            return Ok(empty(stats));
-        };
-        pick_run.open_groups = needed.len();
-        pick_run.needed = needed;
-        pick_run.dfs(0, false)?;
-        stats.steps += pick_run.stats.steps;
-        stats.evaluated += pick_run.stats.evaluated;
-        let mut picked = pick_run.picked;
-        // Groups in listing order; inside a group the walk already met them in canonical order.
-        picked.sort_by_key(|(order, path)| (*order, *path));
+        let mut totals = vec![0u64; group_count];
+        for graph in &mut graphs {
+            dp.index_graph(graph, &key, &groups, &mut totals)?;
+        }
+        let total: u64 = totals.iter().sum();
+        // Which part of each group lies in [offset, offset + limit).
+        let (from, to) = (offset as u64, (offset as u64).saturating_add(limit as u64));
+        let mut picked: Vec<[usize; DEPTH]> = vec![];
+        let mut before = 0u64;
+        for (group, n) in totals.iter().enumerate() {
+            let (start, end) = (before, before + n);
+            before = end;
+            let (lo, hi) = (from.max(start), to.min(end));
+            if lo >= hi {
+                continue;
+            }
+            let (mut skip, mut take) = (lo - start, (hi - lo) as usize);
+            for graph in &graphs {
+                if take == 0 {
+                    break;
+                }
+                let here = graph.root(group);
+                if skip >= here {
+                    skip -= here;
+                    continue;
+                }
+                dp.extract(graph, group, &mut skip, &mut take, &mut picked)?;
+                skip = 0;
+            }
+        }
+        let mut stats = dp.stats;
         let mut solutions = vec![];
-        for (_, path) in picked {
+        for path in picked {
             match self.confirm(&path)? {
                 Some(found) => solutions.push(found),
                 None => stats.oracle_rejections += 1,
@@ -1040,15 +1509,12 @@ impl<'a> EquipmentSolver<'a> {
         a: &ManualEquipmentLoadout,
         b: &ManualEquipmentLoadout,
     ) -> Solved<std::cmp::Ordering> {
-        let mut cache = Cache {
-            index: vec![HashMap::new(); self.sets.len()],
-            store: vec![vec![]; self.sets.len()],
-        };
+        let mut memo = SetMemo::new(self.sets.len());
         let mut key = |loadout: &ManualEquipmentLoadout| -> Solved<(VariantOrder, [usize; DEPTH])> {
             let path = self
                 .path_of(loadout)
                 .map_err(GeneratorError::InvalidCursor)?;
-            let eval = self.leaf_eval(&mut cache, &path)?;
+            let eval = self.path_eval(&mut memo, &path)?;
             Ok((self.order_of(&path, &eval), path))
         };
         Ok(key(a)?.cmp(&key(b)?))
@@ -1073,13 +1539,11 @@ impl<'a> EquipmentSolver<'a> {
         vector
     }
     /// The query vector of a complete loadout, from the very totals the search compares.
-    fn eval_vector(&self, eval: &LeafEval) -> [i64; MAX_CRITERIA] {
-        self.query_vector(|i| {
-            (eval.mask & (1 << i) != 0).then(|| (eval.totals[i] * 1e6).round() as i64)
-        })
+    fn eval_vector(&self, eval: &Final) -> [i64; MAX_CRITERIA] {
+        self.query_vector(|i| (eval.mask & (1 << i) != 0).then(|| fixed(eval.totals[i])))
     }
     /// The `VariantOrder` of a complete loadout.
-    fn order_of(&self, path: &[usize; DEPTH], eval: &LeafEval) -> VariantOrder {
+    fn order_of(&self, path: &[usize; DEPTH], eval: &Final) -> VariantOrder {
         let mut stages = [0u8; DEPTH];
         for (stage, (slot, index)) in stages.iter_mut().zip(self.slots.iter().zip(path)) {
             *stage = u8::MAX - slot[*index].rank;
@@ -1089,6 +1553,15 @@ impl<'a> EquipmentSolver<'a> {
             criteria: self.eval_vector(eval),
             stages,
         }
+    }
+    /// The listing group (`VariantOrder::stages`) of a state's cells.
+    fn group_of(&self, cells: &[u16; DEPTH]) -> [u8; DEPTH] {
+        let mut stages = [0u8; DEPTH];
+        for (stage, cell) in stages.iter_mut().zip(cells) {
+            *stage = u8::MAX - self.cell_rank[*cell as usize];
+        }
+        stages.sort_unstable();
+        stages
     }
     /// The listing order of a Stage Profile inside its combination (`ProfileOrder`).
     fn profile_order(&self, key: &PKey) -> ProfileOrder {
@@ -1119,16 +1592,10 @@ impl<'a> EquipmentSolver<'a> {
         let path = self
             .path_of(loadout)
             .map_err(GeneratorError::InvalidCursor)?;
-        let mut cache = Cache {
-            index: vec![HashMap::new(); self.sets.len()],
-            store: vec![vec![]; self.sets.len()],
-        };
-        let eval = self.leaf_eval(&mut cache, &path)?;
-        Ok(eval
-            .totals
-            .into_iter()
-            .enumerate()
-            .map(|(i, v)| (eval.mask & (1 << i) != 0).then_some(v))
+        let mut memo = SetMemo::new(self.sets.len());
+        let eval = self.path_eval(&mut memo, &path)?;
+        Ok((0..self.criteria.len())
+            .map(|i| (eval.mask & (1 << i) != 0).then_some(eval.totals[i]))
             .collect())
     }
     /// The Stage Profile a loadout of this pool belongs to for this query (whether or not it
@@ -1137,11 +1604,8 @@ impl<'a> EquipmentSolver<'a> {
         let path = self
             .path_of(loadout)
             .map_err(GeneratorError::InvalidCursor)?;
-        let mut cache = Cache {
-            index: vec![HashMap::new(); self.sets.len()],
-            store: vec![vec![]; self.sets.len()],
-        };
-        let eval = self.leaf_eval(&mut cache, &path)?;
+        let mut memo = SetMemo::new(self.sets.len());
+        let eval = self.path_eval(&mut memo, &path)?;
         Ok(self.profile_key(&self.pkey(self.skey(&path), &eval)?))
     }
 
@@ -1175,128 +1639,111 @@ impl<'a> EquipmentSolver<'a> {
             belt: pick(5),
         }
     }
+    /// The cells of a concrete path.
+    fn cells_of(&self, path: &[usize; DEPTH]) -> [u16; DEPTH] {
+        let mut cells = [NO_CELL; DEPTH];
+        for (slot, index) in self.slots.iter().zip(path) {
+            let cand = &slot[*index];
+            cells = add_cell(&cells, (self.cell_base[cand.set] + cand.stage) as u16);
+        }
+        cells
+    }
 
-    /// Exact totals of a complete loadout: piece sums plus the bonuses `select_set_bonuses`
-    /// grants for the stages of each set's pieces.
-    fn leaf_eval(&self, cache: &mut Cache, path: &[usize; DEPTH]) -> Solved<LeafEval> {
+    /// Exact totals of a complete loadout given as a path: piece sums added in slot order, then
+    /// the bonuses `select_set_bonuses` grants for the stage histogram of each set.
+    fn path_eval(&self, memo: &mut SetMemo, path: &[usize; DEPTH]) -> Solved<Final> {
         let n = self.criteria.len();
-        let chosen: [&Candidate; DEPTH] = std::array::from_fn(|d| &self.slots[d][path[d]]);
-        let mut totals = vec![0.0; n];
+        let mut piece = [0.0f64; MAX_CRITERIA];
         let mut mask = 0;
-        let mut active = vec![];
-        for c in chosen {
-            for (total, v) in totals.iter_mut().zip(&c.tally.values) {
+        for (slot, index) in self.slots.iter().zip(path) {
+            let cand = &slot[*index];
+            for (total, v) in piece[..n].iter_mut().zip(&cand.tally.values) {
                 *total += v;
             }
-            mask |= c.tally.mask;
+            mask |= cand.tally.mask;
         }
-        let mut done = [usize::MAX; DEPTH];
-        for d in 0..DEPTH {
-            let set = chosen[d].set;
-            if done[..d].contains(&set) {
-                continue;
+        self.finish(memo, &self.cells_of(path), &piece, mask)
+    }
+    /// Totals, mask and active bonuses of a complete state: its piece sums plus, set by set in set
+    /// order, the bonuses of each stage histogram (bonus by bonus, each added to every criterion).
+    fn finish(
+        &self,
+        memo: &mut SetMemo,
+        cells: &[u16; DEPTH],
+        piece: &[f64; MAX_CRITERIA],
+        pmask: u32,
+    ) -> Solved<Final> {
+        let n = self.criteria.len();
+        let mut done = Final {
+            totals: *piece,
+            mask: pmask,
+            active: [(0, 0); MAX_EVAL_ACTIVE],
+            active_len: 0,
+        };
+        let mut start = 0;
+        while start < DEPTH && cells[start] != NO_CELL {
+            let set = self.cell_set[cells[start] as usize] as usize;
+            let mut end = start;
+            let mut positions = [0u16; DEPTH];
+            while end < DEPTH
+                && cells[end] != NO_CELL
+                && self.cell_set[cells[end] as usize] as usize == set
+            {
+                positions[end - start] = self.cell_stage[cells[end] as usize];
+                end += 1;
             }
-            done[d] = set;
-            let members = || chosen.iter().filter(|c| c.set == set);
-            // One bit-field per stage (3 bits: at most six pieces), independent of piece order.
-            let key = members().try_fold(0u64, |k, c| {
-                (c.stage < 21).then(|| k + (1u64 << (3 * c.stage)))
-            });
-            let picked: Vec<usize>;
-            let list: &[usize] = match key.and_then(|k| cache.index[set].get(&k).copied()) {
-                Some(slot) => &cache.store[set][slot],
-                None => {
-                    let stages: Vec<Stage> = members().map(|c| c.selection.stage.clone()).collect();
-                    let data = &self.sets[set];
-                    picked = select_set_bonuses(data.definition, &stages)?
-                        .into_iter()
-                        .map(|b| {
-                            data.bonuses
-                                .iter()
-                                .position(|x| std::ptr::eq(x.bonus, b))
-                                .ok_or_else(|| {
-                                    GeneratorError::Evaluation("Unknown selected bonus".into())
-                                })
-                        })
-                        .collect::<Solved<Vec<_>>>()?;
-                    if let Some(k) = key {
-                        cache.store[set].push(picked.clone());
-                        cache.index[set].insert(k, cache.store[set].len() - 1);
-                    }
-                    &picked
-                }
-            };
-            for &b in list {
+            let slot = memo.resolve(self, set, &positions[..end - start])?;
+            for &b in &memo.store[set][slot] {
                 let t = &self.sets[set].bonuses[b].tally;
-                for (total, v) in totals.iter_mut().zip(&t.values) {
+                for (total, v) in done.totals[..n].iter_mut().zip(&t.values) {
                     *total += v;
                 }
-                mask |= t.mask;
-                active.push((set, b));
+                done.mask |= t.mask;
+                if done.active_len < MAX_EVAL_ACTIVE {
+                    done.active[done.active_len] = (set as u16, b as u16);
+                }
+                done.active_len += 1;
             }
+            start = end;
         }
-        Ok(LeafEval {
-            totals,
-            mask,
-            active,
-        })
-    }
-    /// Every static contribution of a loadout (all stats and contribution types) in fixed point,
-    /// to tell its variants apart. `sum` and `out` are scratch buffers the caller reuses.
-    fn leaf_full(
-        &self,
-        path: &[usize; DEPTH],
-        eval: &LeafEval,
-        sum: &mut Vec<f64>,
-        out: &mut Vec<i64>,
-    ) {
-        sum.clear();
-        sum.extend_from_slice(&self.slots[0][path[0]].tally.full);
-        for (slot, index) in self.slots.iter().zip(path).skip(1) {
-            for (total, v) in sum.iter_mut().zip(&slot[*index].tally.full) {
-                *total += v;
-            }
+        if done.active_len > MAX_EVAL_ACTIVE {
+            return Err(GeneratorError::Evaluation(
+                "A loadout activates more bonuses than the sets can grant".into(),
+            ));
         }
-        for (set, b) in &eval.active {
-            for (total, v) in sum.iter_mut().zip(&self.sets[*set].bonuses[*b].tally.full) {
-                *total += v;
-            }
-        }
-        out.clear();
-        out.extend(sum.iter().map(|v| (v * 1e6).round() as i64));
+        Ok(done)
     }
     /// The structural combination of a complete loadout in set indices: the sets it uses and the
     /// pieces of each, by set index (sets are indexed by id, so this is canonical whatever order
     /// the sets or slots were visited in).
     fn skey(&self, path: &[usize; DEPTH]) -> SKey {
+        self.skey_of_cells(&self.cells_of(path))
+    }
+    fn skey_of_cells(&self, cells: &[u16; DEPTH]) -> SKey {
         let mut key: SKey = [(u16::MAX, 0); DEPTH];
         let mut used = 0;
-        for (slot, index) in self.slots.iter().zip(path) {
-            let set = slot[*index].set as u16;
-            match key[..used].iter_mut().find(|(s, _)| *s == set) {
-                Some((_, pieces)) => *pieces += 1,
-                None => {
-                    key[used] = (set, 1);
-                    used += 1;
-                }
+        for cell in cells.iter().take_while(|c| **c != NO_CELL) {
+            let set = self.cell_set[*cell as usize];
+            if used > 0 && key[used - 1].0 == set {
+                key[used - 1].1 += 1;
+            } else {
+                key[used] = (set, 1);
+                used += 1;
             }
         }
-        key[..used].sort_unstable();
         key
     }
     /// The Stage Profile of a complete loadout in set and bonus indices (no strings, no heap: it
-    /// is hashed once per loadout of a scan).
-    fn pkey(&self, structure: SKey, eval: &LeafEval) -> Solved<PKey> {
-        if eval.active.len() > MAX_ACTIVE {
+    /// is hashed once per final state).
+    fn pkey(&self, structure: SKey, eval: &Final) -> Solved<PKey> {
+        if eval.active_len > MAX_ACTIVE {
             return Err(GeneratorError::Evaluation(
                 "A loadout activates more bonuses than the sets can grant".into(),
             ));
         }
         let mut active = [(u16::MAX, u16::MAX); MAX_ACTIVE];
-        for (slot, (set, b)) in active.iter_mut().zip(&eval.active) {
-            *slot = (*set as u16, *b as u16);
-        }
-        active[..eval.active.len()].sort_by_key(|(set, b)| {
+        active[..eval.active_len].copy_from_slice(eval.active());
+        active[..eval.active_len].sort_by_key(|(set, b)| {
             (
                 *set,
                 self.sets[*set as usize].bonuses[*b as usize]
@@ -1305,9 +1752,9 @@ impl<'a> EquipmentSolver<'a> {
             )
         });
         let mut totals = [NO_TOTAL; MAX_CRITERIA];
-        for (i, v) in eval.totals.iter().enumerate() {
+        for (i, v) in eval.totals[..self.criteria.len()].iter().enumerate() {
             if eval.mask & (1 << i) != 0 {
-                totals[i] = (v * 1e6).round() as i64;
+                totals[i] = fixed(*v);
             }
         }
         Ok(PKey {
@@ -1408,59 +1855,69 @@ impl<'a> EquipmentSolver<'a> {
             totals,
         })
     }
-    /// Walks every loadout of one structural combination that satisfies the query (from its first
-    /// one, up to `COMBINATION_SCAN_STEP_CAP` placements), grouping them into Stage Profiles by
-    /// their identity. Each loadout only adds a number to its profile's counter and updates the
-    /// profile's best-so-far vector; nothing per loadout is kept.
-    fn scan_combination(&self, structure: &SKey, first: &[usize; DEPTH]) -> Solved<Scan> {
-        let cursor = self.loadout_of(first);
-        let Ok(mut run) = self.begin(Mode::Scan(structure), Some(&cursor), 1, self.scan_cap)?
-        else {
-            return Ok(Scan::default());
-        };
-        let flow = run.dfs(0, true)?;
-        Ok(Scan {
-            profiles: run.scan.profiles,
-            complete: flow != Flow::Paused,
-        })
-    }
-    /// One Structural Combination with its Stage Profiles. The second value counts profiles the
-    /// canonical evaluator did not confirm (always zero unless it disagrees on a floating-point
-    /// tolerance boundary; such a profile is not returned).
+
+    /// One Structural Combination with its Stage Profiles, from one aggregation restricted to its
+    /// structure. The second value counts profiles the canonical evaluator did not confirm (always
+    /// zero unless it disagrees on a floating-point tolerance boundary; such a profile is not
+    /// returned); the third is the work the walk did.
     fn build_combination(
         &self,
         structure: &SKey,
-        first: &[usize; DEPTH],
-    ) -> Solved<(Option<GeneratedCombination>, u64)> {
-        let mut scan = self.scan_combination(structure, first)?;
-        scan.profiles
-            .sort_by_cached_key(|(key, _)| self.profile_order(key));
-        let (mut profiles, mut rejected, mut variant_count) = (vec![], 0, 0);
-        for (key, acc) in scan.profiles {
-            let dominant = acc.dominant.filter(|_| scan.complete);
-            let Some(representative) = self.confirm(&dominant.unwrap_or(acc.first))? else {
+    ) -> Solved<(Option<GeneratedCombination>, u64, SearchStats)> {
+        let target = target_of(structure, self.sets.len());
+        let mut dp = Dp::new(self, self.profile_cap, SearchStats::default());
+        let mut profiles: FxMap<PKey, ProfileAcc> = FxMap::default();
+        let whole = dp.forward(Some(&target), None, true)?;
+        let (complete, seen) = if whole.complete {
+            dp.collect_profiles(&whole.finals, &mut profiles)?;
+            (true, Some(whole))
+        } else {
+            dp.restart_budget();
+            for candidate in 0..self.slots[0].len() {
+                let part = dp.forward(Some(&target), Some(candidate), false)?;
+                if !part.complete {
+                    break;
+                }
+                dp.collect_profiles(&part.finals, &mut profiles)?;
+            }
+            (false, None)
+        };
+        let mut ordered: Vec<(PKey, ProfileAcc)> = profiles.into_iter().collect();
+        ordered.sort_by_cached_key(|(key, _)| self.profile_order(key));
+        let (mut out, mut rejected, mut variant_count) = (vec![], 0, 0);
+        for (key, acc) in ordered {
+            // Dominance is only known when every variant was accounted for and the contributions
+            // can be compared exactly.
+            let known = complete && self.witness_exact;
+            let dominant = match (&seen, known) {
+                (Some(whole), true) => dp.witness(&whole.layers, &acc.finals)?,
+                _ => None,
+            };
+            let Some(representative) =
+                self.confirm(&dominant.unwrap_or(acc.first.map(usize::from)))?
+            else {
                 rejected += 1;
                 continue;
             };
             variant_count += acc.count;
-            profiles.push(GeneratedProfile {
+            out.push(GeneratedProfile {
                 key: self.profile_key(&key),
                 representative,
                 variants: VariantsSummary {
                     count: acc.count,
-                    complete: scan.complete,
-                    has_tradeoffs: scan.complete && dominant.is_none(),
+                    complete,
+                    has_tradeoffs: known && dominant.is_none(),
                     representative_is_dominant: dominant.is_some(),
                 },
             });
         }
-        let combination = (!profiles.is_empty()).then(|| GeneratedCombination {
+        let combination = (!out.is_empty()).then(|| GeneratedCombination {
             sets: self.combination_sets(structure),
-            profiles,
-            complete: scan.complete,
+            profiles: out,
+            complete,
             variant_count,
         });
-        Ok((combination, rejected))
+        Ok((combination, rejected, dp.stats))
     }
 
     /// The query's ALL/ANY over exact totals.
@@ -1470,41 +1927,109 @@ impl<'a> EquipmentSolver<'a> {
             mask & (1 << i) != 0 && c.comparator.holds(totals[i], c.value)
         };
         match self.mode {
-            MatchMode::All => (0..totals.len()).all(holds),
-            MatchMode::Any => (0..totals.len()).any(holds),
+            MatchMode::All => (0..self.criteria.len()).all(holds),
+            MatchMode::Any => (0..self.criteria.len()).any(holds),
         }
     }
-    /// Pieces per set of a partial or complete loadout, largest first.
-    fn placed_signature(counts: &[u8]) -> Vec<usize> {
-        let mut placed: Vec<usize> = counts
-            .iter()
-            .filter(|c| **c > 0)
-            .map(|c| *c as usize)
-            .collect();
-        placed.sort_by(|a, b| b.cmp(a));
-        placed
+    /// Pieces per set, largest first.
+    fn signature(counts: impl Iterator<Item = u8>) -> ([u8; DEPTH], usize) {
+        let mut sig = [0u8; DEPTH];
+        let mut len = 0;
+        for c in counts.filter(|c| *c > 0) {
+            sig[len] = c;
+            len += 1;
+        }
+        sig[..len].sort_unstable_by(|a, b| b.cmp(a));
+        (sig, len)
     }
     /// Whether the wanted compositions still allow a partial loadout with these pieces per set:
     /// some wanted signature must have a part at least as large for each set already placed.
-    fn composition_allows(&self, placed: &[usize]) -> bool {
-        self.compositions.is_empty()
-            || self
-                .compositions
-                .iter()
-                .any(|s| placed.len() <= s.len() && placed.iter().zip(s).all(|(c, p)| c <= p))
+    fn composition_allows(&self, present: &[(u16, u8)]) -> bool {
+        if self.compositions.is_empty() {
+            return true;
+        }
+        let (placed, len) = Self::signature(present.iter().map(|(_, c)| *c));
+        self.compositions.iter().any(|s| {
+            len <= s.len()
+                && placed[..len]
+                    .iter()
+                    .zip(s)
+                    .all(|(c, p)| usize::from(*c) <= *p)
+        })
+    }
+    /// Appends the classes of slot `depth` that the wanted compositions still allow after one more
+    /// piece, given the pieces per set already placed: the classes of a set already placed when one
+    /// more piece of it still fits a wanted composition, and the classes of every set not placed
+    /// yet when starting a new part still does. Purely structural: it never looks at the query's
+    /// criteria and it yields exactly the classes for which `composition_allows` would hold after
+    /// placing them (that test depends on the pieces per set only, so all the sets not placed yet
+    /// answer alike). Needs wanted compositions.
+    fn admissible(&self, depth: usize, present: &[(u16, u8)], out: &mut Vec<Transition>) {
+        debug_assert!(!self.compositions.is_empty());
+        let mut probe = [(0u16, 0u8); DEPTH + 1];
+        probe[..present.len()].copy_from_slice(present);
+        for (i, (set, _)) in present.iter().enumerate() {
+            probe[i].1 += 1;
+            if self.composition_allows(&probe[..present.len()]) {
+                out.extend_from_slice(&self.by_set[depth][usize::from(*set)]);
+            }
+            probe[i].1 -= 1;
+        }
+        probe[present.len()] = (u16::MAX, 1);
+        if self.composition_allows(&probe[..=present.len()]) {
+            for set in &self.class_sets[depth] {
+                if present.iter().all(|(placed, _)| placed != set) {
+                    out.extend_from_slice(&self.by_set[depth][usize::from(*set)]);
+                }
+            }
+        }
     }
     /// Whether a complete loadout's composition is one of the wanted ones.
-    fn composition_holds(&self, signature: &[usize]) -> bool {
-        self.compositions.is_empty() || self.compositions.iter().any(|c| c == signature)
+    fn composition_holds(&self, structure: &SKey) -> bool {
+        if self.compositions.is_empty() {
+            return true;
+        }
+        let (sig, len) = Self::signature(structure.iter().map(|(_, c)| *c));
+        self.compositions
+            .iter()
+            .any(|c| c.len() == len && c.iter().zip(&sig).all(|(a, b)| *a == usize::from(*b)))
     }
 
-    /// Whether some completion of a partial loadout (`filled` slots placed, `acc` their piece
-    /// sums, `counts` their pieces per set) could still satisfy the query. It only says "no" when
-    /// that is certain: each criterion's total is bounded above by the placed sum, the best
-    /// piece of every remaining slot and every bonus threshold the pieces left could still reach
-    /// at its best stage (a threshold may also stay inactive, contributing nothing), and below by
-    /// the mirror image. Anything uncertain answers "yes".
-    fn feasible(&self, filled: usize, acc: &[f64], counts: &[u8]) -> bool {
+    /// The most the bonuses can still add to (and the least they can add to) criterion `c`, given
+    /// the pieces per set already placed and how many slots remain: every present set may take
+    /// some of them, and the rest may open new sets (best set each, reused without limit).
+    fn bonus_bounds(&self, c: usize, present: &[(u16, u8)], remaining: usize) -> (f64, f64) {
+        if self.set_bounds[c].is_empty() {
+            return (0.0, 0.0);
+        }
+        let mut hi = self.fresh_hi[c];
+        let mut lo = self.fresh_lo[c];
+        for (set, count) in present {
+            let at = self.bound_at[c][*set as usize];
+            if at == u32::MAX {
+                continue;
+            }
+            let bound = &self.set_bounds[c][at as usize];
+            let count = usize::from(*count);
+            let (mut next_hi, mut next_lo) = ([f64::MIN; DEPTH + 1], [f64::MAX; DEPTH + 1]);
+            for x in 0..=remaining {
+                for j in 0..=x {
+                    next_hi[x] = next_hi[x].max(bound.ucum[count + j] + hi[x - j]);
+                    next_lo[x] = next_lo[x].min(bound.dcum[count + j] + lo[x - j]);
+                }
+            }
+            hi = next_hi;
+            lo = next_lo;
+        }
+        (hi[remaining], lo[remaining])
+    }
+    /// Whether some completion of a state (`filled` slots placed, `acc` their piece sums, `present`
+    /// their pieces per set) could still satisfy the query. It only says "no" when that is certain:
+    /// each criterion's total is bounded above by the placed sum, the best piece of every remaining
+    /// slot and the bonuses the remaining pieces could still reach at their best stage (a threshold
+    /// may also stay inactive, contributing nothing), and below by the mirror image. Anything
+    /// uncertain answers "yes".
+    fn feasible(&self, filled: usize, acc: &[f64; MAX_CRITERIA], present: &[(u16, u8)]) -> bool {
         let n = self.criteria.len();
         let remaining = DEPTH - filled;
         let mut any = false;
@@ -1516,17 +2041,9 @@ impl<'a> EquipmentSolver<'a> {
                 // No contribution of that type exists anywhere: it can never match.
                 false
             } else {
-                let mut hi = acc[filled * n + c] + self.suffix_max[filled * n + c];
-                let mut lo = acc[filled * n + c] + self.suffix_min[filled * n + c];
-                for b in &self.set_bounds[c] {
-                    let reach = counts[b.set] as usize + remaining;
-                    for (t, threshold) in EQUIPMENT_THRESHOLDS.iter().enumerate() {
-                        if *threshold <= reach {
-                            hi += b.up[t];
-                            lo += b.down[t];
-                        }
-                    }
-                }
+                let (bonus_hi, bonus_lo) = self.bonus_bounds(c, present, remaining);
+                let hi = acc[c] + self.suffix_max[filled * n + c] + bonus_hi;
+                let lo = acc[c] + self.suffix_min[filled * n + c] + bonus_lo;
                 let above = hi + slack(hi, value) >= value;
                 let below = lo - slack(lo, value) <= value;
                 match comparator {
@@ -1591,320 +2108,553 @@ impl<'a> EquipmentSolver<'a> {
     }
 }
 
-/// What the fast path knows about a complete loadout.
-struct LeafEval {
-    totals: Vec<f64>,
-    mask: u32,
-    /// Active bonuses as (set index, bonus index).
-    active: Vec<(usize, usize)>,
-}
-/// The Structural Combinations of a query in listing order, from one ranking walk.
-struct Ranking {
-    order: Vec<(CombinationOrder, [usize; DEPTH])>,
-    /// The walk examined every loadout (it did not reach its cap).
-    complete: bool,
-    stats: SearchStats,
-}
-/// What one scan of a structural combination found.
-#[derive(Default)]
-struct Scan {
-    /// Stage Profiles in the canonical order of their first variant (listing order is applied
-    /// afterwards).
-    profiles: Vec<(PKey, ProfileAcc)>,
-    /// The scan did not reach its step cap: every profile and variant was seen.
-    complete: bool,
-}
-/// Everything a scan keeps about one Stage Profile: a counter and a running bound, never the
-/// variants themselves.
+/// What one aggregation of the final states of a structure knows about one Stage Profile.
 struct ProfileAcc {
-    /// The first variant in canonical order.
-    first: [usize; DEPTH],
+    /// The canonically first variant of the profile.
+    first: [u16; DEPTH],
     count: u64,
-    /// The best value of every static contribution among the variants seen so far.
-    best: Vec<i64>,
-    /// A variant at least as good as every other in every static contribution, if one exists (its
-    /// contributions equal `best`); `None` when the variants trade off.
-    dominant: Option<[usize; DEPTH]>,
+    /// The final states that make the profile (the witness search starts from them).
+    finals: Vec<DpKey>,
 }
-impl ProfileAcc {
-    fn new(path: [usize; DEPTH], full: &[i64]) -> Self {
+
+/// The result of one forward walk over the slots.
+struct Forward {
+    /// Every layer (`0..=DEPTH`) when the walk was asked to keep them; the last is the finals.
+    layers: Vec<Layer>,
+    finals: Layer,
+    /// The walk was not interrupted by its work cap.
+    complete: bool,
+}
+
+/// The state graph of one walk, indexed backwards for one Stage Profile.
+struct Graph {
+    layers: Vec<Layer>,
+    /// A part of the walk fixed to one first-slot candidate (cap fallback), else the whole space.
+    only_first: Option<usize>,
+    /// `suffix[d][state][group]`: completions from the state that end in the profile's group.
+    suffix: Vec<FxMap<DpKey, Vec<u64>>>,
+}
+impl Graph {
+    fn new(layers: Vec<Layer>, only_first: Option<usize>) -> Self {
         Self {
-            first: path,
-            count: 1,
-            best: full.to_vec(),
-            dominant: Some(path),
+            layers,
+            only_first,
+            suffix: vec![],
         }
     }
-    fn add(&mut self, path: [usize; DEPTH], full: &[i64]) {
-        self.count += 1;
-        let mut raised = false;
-        for (best, v) in self.best.iter_mut().zip(full) {
-            if *v > *best {
-                *best = *v;
-                raised = true;
-            }
-        }
-        let equals = self.best.iter().zip(full).all(|(b, v)| b == v);
-        if raised {
-            // Only this variant can still be at least as good as all the others.
-            self.dominant = equals.then_some(path);
-        } else if self.dominant.is_none() && equals {
-            self.dominant = Some(path);
-        }
-    }
-}
-#[derive(Default)]
-struct ScanAcc {
-    index: HashMap<PKey, usize>,
-    profiles: Vec<(PKey, ProfileAcc)>,
-}
-impl ScanAcc {
-    fn add(&mut self, key: PKey, path: [usize; DEPTH], full: &[i64]) {
-        match self.index.get(&key) {
-            Some(i) => self.profiles[*i].1.add(path, full),
-            None => {
-                self.index.insert(key.clone(), self.profiles.len());
-                self.profiles.push((key, ProfileAcc::new(path, full)));
-            }
-        }
-    }
-}
-/// Bonus lists already chosen per set and stage histogram; the choice itself is always
-/// `select_set_bonuses`, this only avoids repeating it.
-struct Cache {
-    index: Vec<HashMap<u64, usize>>,
-    store: Vec<Vec<Vec<usize>>>,
-}
-#[derive(Clone, Copy, PartialEq, Eq)]
-enum Flow {
-    Continue,
-    /// The page holds `limit` results and `next` is the one after them.
-    Full,
-    /// The step budget ran out; `next` is where the search resumes.
-    Paused,
-}
-/// A Structural Combination in set indices: (set index, pieces) by set index, padded with
-/// `(u16::MAX, 0)`. Sets are indexed by id, so it is canonical whatever order they were found in.
-type SKey = [(u16, u8); DEPTH];
-const NO_TOTAL: i64 = i64::MIN;
-/// A Stage Profile in set and bonus indices: the same identity as `StageProfileKey`, cheap to
-/// build and hash.
-#[derive(Clone, PartialEq, Eq, Hash)]
-struct PKey {
-    structure: SKey,
-    /// (set index, bonus index), by set then threshold, padded with `(u16::MAX, u16::MAX)`.
-    active: [(u16, u16); MAX_ACTIVE],
-    /// One per criterion (fixed point, six decimals); `NO_TOTAL` when nothing contributed.
-    totals: [i64; MAX_CRITERIA],
-}
-/// Pieces per set a structural combination asks for, indexed by set.
-fn target_of(structure: &SKey, sets: usize) -> Vec<u8> {
-    let mut target = vec![0u8; sets];
-    for (set, pieces) in structure.iter().filter(|(set, _)| *set != u16::MAX) {
-        target[*set as usize] = *pieces;
-    }
-    target
-}
-/// What a walk is for.
-#[derive(Clone, Copy)]
-enum Mode<'k> {
-    /// Every concrete loadout that satisfies the query.
-    Loadouts,
-    /// Find every Structural Combination that has a loadout satisfying the query: its canonical
-    /// first loadout and the best query vector any of its loadouts reaches.
-    Rank,
-    /// Count the loadouts of one Stage Profile per distinct `VariantOrder`.
-    Histogram(&'k PKey),
-    /// Collect the loadouts of one Stage Profile that fall in a window of its listing order.
-    Window(&'k PKey),
-    /// Group the loadouts of one structural combination that satisfy the query into profiles.
-    Scan(&'k SKey),
-}
-struct Run<'s, 'a, 'k> {
-    solver: &'s EquipmentSolver<'a>,
-    mode: Mode<'k>,
-    /// Pieces per set a combination or profile asks for, in the structure modes.
-    target: Option<Vec<u8>>,
-    /// Inclusive lower bound of the walk (the cursor), as candidate indices.
-    start: [usize; DEPTH],
-    limit: usize,
-    steps_left: u64,
-    path: [usize; DEPTH],
-    /// Piece sums of the placed prefix, `acc[depth * n + c]`.
-    acc: Vec<f64>,
-    counts: Vec<u8>,
-    cache: Cache,
-    solutions: Vec<GeneratedLoadout>,
-    /// Per Structural Combination met: its canonical first loadout and best query vector
-    /// (`Mode::Rank`).
-    ranked: HashMap<SKey, ([usize; DEPTH], [i64; MAX_CRITERIA])>,
-    scan: ScanAcc,
-    /// Scratch for a loadout's static contributions, reused by every leaf of a scan.
-    full_sum: Vec<f64>,
-    full_fixed: Vec<i64>,
-    /// Loadouts of the profile per distinct listing order (`Mode::Histogram`).
-    hist: HashMap<VariantOrder, u64>,
-    /// The groups of the window and the part of each to collect (`Mode::Window`).
-    needed: HashMap<VariantOrder, Need>,
-    /// Groups of `needed` that still miss loadouts.
-    open_groups: usize,
-    picked: Vec<(VariantOrder, [usize; DEPTH])>,
-    next: Option<[usize; DEPTH]>,
-    stats: SearchStats,
-}
-/// The part of one `VariantOrder` group a window covers: skip `skip` of its loadouts (in canonical
-/// order), take the next `take`.
-struct Need {
-    skip: u64,
-    take: u64,
-    seen: u64,
-    got: u64,
-}
-impl Run<'_, '_, '_> {
-    fn dfs(&mut self, depth: usize, on_boundary: bool) -> Solved<Flow> {
-        let solver = self.solver;
-        if depth == DEPTH {
-            return self.leaf();
-        }
-        let n = solver.criteria.len();
-        let first = if on_boundary { self.start[depth] } else { 0 };
-        for index in first..solver.slots[depth].len() {
-            if self.steps_left == 0 {
-                // Resume at this candidate with the smallest choice in every later slot.
-                let mut resume = [0; DEPTH];
-                resume[..depth].copy_from_slice(&self.path[..depth]);
-                resume[depth] = index;
-                self.next = Some(resume);
-                return Ok(Flow::Paused);
-            }
-            self.steps_left -= 1;
-            self.stats.steps += 1;
-            let candidate = &solver.slots[depth][index];
-            self.path[depth] = index;
-            for c in 0..n {
-                self.acc[(depth + 1) * n + c] = self.acc[depth * n + c] + candidate.tally.values[c];
-            }
-            self.counts[candidate.set] += 1;
-            let over = self
-                .target
-                .as_ref()
-                .is_some_and(|t| self.counts[candidate.set] > t[candidate.set]);
-            let viable = !over
-                && (depth + 1 == DEPTH
-                    || (solver
-                        .composition_allows(&EquipmentSolver::placed_signature(&self.counts))
-                        && solver.feasible(depth + 1, &self.acc, &self.counts)));
-            let flow = if viable {
-                self.dfs(depth + 1, on_boundary && index == first)?
-            } else {
-                self.stats.pruned += 1;
-                Flow::Continue
-            };
-            if flow != Flow::Continue {
-                return Ok(flow);
-            }
-            self.counts[candidate.set] -= 1;
-        }
-        Ok(Flow::Continue)
-    }
-    fn leaf(&mut self) -> Solved<Flow> {
-        let solver = self.solver;
-        self.stats.evaluated += 1;
-        let eval = solver.leaf_eval(&mut self.cache, &self.path)?;
-        let signature = EquipmentSolver::placed_signature(&self.counts);
-        let wanted =
-            solver.satisfied(&eval.totals, eval.mask) && solver.composition_holds(&signature);
-        match self.mode {
-            Mode::Loadouts => {
-                if !wanted {
-                    return Ok(Flow::Continue);
-                }
-                self.accept_loadout()
-            }
-            Mode::Rank => {
-                if !wanted {
-                    return Ok(Flow::Continue);
-                }
-                let vector = solver.eval_vector(&eval);
-                match self.ranked.entry(solver.skey(&self.path)) {
-                    std::collections::hash_map::Entry::Occupied(mut found) => {
-                        if vector < found.get().1 {
-                            found.get_mut().1 = vector;
-                        }
-                    }
-                    std::collections::hash_map::Entry::Vacant(slot) => {
-                        slot.insert((self.path, vector));
-                    }
-                }
-                Ok(Flow::Continue)
-            }
-            Mode::Histogram(key) => {
-                if !wanted || solver.pkey(solver.skey(&self.path), &eval)? != *key {
-                    return Ok(Flow::Continue);
-                }
-                *self
-                    .hist
-                    .entry(solver.order_of(&self.path, &eval))
-                    .or_default() += 1;
-                Ok(Flow::Continue)
-            }
-            Mode::Window(key) => {
-                if !wanted || solver.pkey(solver.skey(&self.path), &eval)? != *key {
-                    return Ok(Flow::Continue);
-                }
-                let order = solver.order_of(&self.path, &eval);
-                let Some(need) = self.needed.get_mut(&order) else {
-                    return Ok(Flow::Continue);
-                };
-                if need.seen >= need.skip && need.got < need.take {
-                    need.got += 1;
-                    self.picked.push((order, self.path));
-                    if need.got == need.take {
-                        self.open_groups -= 1;
-                        if self.open_groups == 0 {
-                            return Ok(Flow::Full);
-                        }
-                    }
-                }
-                need.seen += 1;
-                Ok(Flow::Continue)
-            }
-            Mode::Scan(structure) => {
-                if !wanted {
-                    return Ok(Flow::Continue);
-                }
-                solver.leaf_full(&self.path, &eval, &mut self.full_sum, &mut self.full_fixed);
-                let key = solver.pkey(*structure, &eval)?;
-                self.scan.add(key, self.path, &self.full_fixed);
-                Ok(Flow::Continue)
-            }
-        }
-    }
-    /// A loadout of the query (or of one profile): confirmed by the canonical evaluator and added
-    /// to the page; the one after a full page becomes the cursor.
-    fn accept_loadout(&mut self) -> Solved<Flow> {
-        let Some(found) = self.solver.confirm(&self.path)? else {
-            self.stats.oracle_rejections += 1;
-            return Ok(Flow::Continue);
-        };
-        if self.solutions.len() == self.limit {
-            self.next = Some(self.path);
-            return Ok(Flow::Full);
-        }
-        self.solutions.push(found);
-        Ok(Flow::Continue)
+    /// How many of the profile's variants of `group` this graph holds.
+    fn root(&self, group: usize) -> u64 {
+        self.suffix
+            .first()
+            .and_then(|layer| layer.values().next())
+            .map_or(0, |counts| counts[group])
     }
 }
 
-/// One call: prepare the solver and fetch a page of concrete loadouts.
-pub fn generate_equipment_page(
-    query: &GeneratorQuery,
-    pool: &[EquipmentSelection],
-    definitions: &[&EquipmentSetDefinition],
-    stats: &StatCatalogue,
-    cursor: Option<&ManualEquipmentLoadout>,
-    limit: usize,
-    step_budget: u64,
-) -> Solved<GeneratorPage> {
-    EquipmentSolver::new(query, pool, definitions, stats)?.page(cursor, limit, step_budget)
+/// One walk over the six slots: the work it may still do, what it did, the interned sums and the
+/// memoized bonus resolution.
+struct Dp<'s, 'a> {
+    s: &'s EquipmentSolver<'a>,
+    sums: Sums,
+    memo: SetMemo,
+    cap: WorkCap,
+    used_states: u64,
+    used_transitions: u64,
+    stats: SearchStats,
+}
+impl<'s, 'a> Dp<'s, 'a> {
+    fn new(s: &'s EquipmentSolver<'a>, cap: WorkCap, stats: SearchStats) -> Self {
+        Self {
+            sums: Sums::new(s.piece_criteria.len()),
+            memo: SetMemo::new(s.sets.len()),
+            s,
+            cap,
+            used_states: 0,
+            used_transitions: 0,
+            stats,
+        }
+    }
+    /// A fresh budget for the next phase (the cap fallback); what was done stays in `stats`.
+    fn restart_budget(&mut self) {
+        self.used_states = 0;
+        self.used_transitions = 0;
+    }
+    fn start(&self) -> DpKey {
+        DpKey {
+            cells: [NO_CELL; DEPTH],
+            sums: 0,
+        }
+    }
+    /// The classes a slot extends a state with; a part of the walk fixed to one first-slot
+    /// candidate extends slot 0 only with that candidate.
+    fn transitions(&self, depth: usize, only_first: Option<usize>) -> Vec<Transition> {
+        match (depth, only_first) {
+            (0, Some(candidate)) => {
+                vec![(self.s.cand_class[0][candidate] as usize, 1, candidate)]
+            }
+            _ => self.s.classes[depth]
+                .iter()
+                .enumerate()
+                .map(|(i, c)| (i, c.mult, c.first))
+                .collect(),
+        }
+    }
+
+    /// Walks the six slots: from the empty state, every state is extended by every class of the
+    /// slot (of the sets the wanted compositions still admit), states that coincide are merged (multiplicities add up, the canonically first path is
+    /// kept) and states that cannot satisfy the query are cut by a safe bound. `target` restricts
+    /// the walk to one structure; `only_first` to the placements whose first slot holds one
+    /// candidate.
+    fn forward(
+        &mut self,
+        target: Option<&[u8]>,
+        only_first: Option<usize>,
+        keep: bool,
+    ) -> Solved<Forward> {
+        let s = self.s;
+        let mut layers = vec![];
+        let mut current: Layer = Layer::default();
+        current.insert(
+            self.start(),
+            Payload {
+                count: 1,
+                first: [0; DEPTH],
+            },
+        );
+        self.stats.states_processed += 1;
+        for depth in 0..DEPTH {
+            let transitions = self.transitions(depth, only_first);
+            // With wanted compositions every state is extended only by the classes of the sets
+            // the composition still admits; the fixed first-slot candidate of a part is not
+            // filtered (its composition is checked after placing, as before).
+            let filtered = !s.compositions.is_empty() && !(depth == 0 && only_first.is_some());
+            let mut admitted: Vec<Transition> = vec![];
+            let mut next: Layer = Layer::default();
+            for (key, payload) in &current {
+                let (present, present_len) = self.present(&key.cells);
+                if filtered {
+                    admitted.clear();
+                    s.admissible(depth, &present[..present_len], &mut admitted);
+                }
+                let list: &[Transition] = if filtered { &admitted } else { &transitions };
+                for &(class_index, mult, first) in list {
+                    self.used_transitions += 1;
+                    self.stats.transitions_considered += 1;
+                    if self.used_transitions > self.cap.transitions {
+                        return Ok(Forward {
+                            layers: vec![],
+                            finals: Layer::default(),
+                            complete: false,
+                        });
+                    }
+                    let class = &s.classes[depth][class_index];
+                    let mut placed = present;
+                    let mut placed_len = present_len;
+                    match placed[..placed_len]
+                        .iter_mut()
+                        .find(|(set, _)| *set == class.set)
+                    {
+                        Some((_, count)) => *count += 1,
+                        None => {
+                            placed[placed_len] = (class.set, 1);
+                            placed_len += 1;
+                        }
+                    }
+                    let placed = &placed[..placed_len];
+                    if let Some(target) = target
+                        && placed
+                            .iter()
+                            .any(|(set, count)| *count > target[*set as usize])
+                    {
+                        self.stats.states_pruned += 1;
+                        continue;
+                    }
+                    let sums = self.sums.after(key.sums, class);
+                    // Also on the last slot: there `composition_allows` is exactly `composition_holds`
+                    // (a complete signature) and `feasible` has nothing left to place, so the state
+                    // dropped here is one `wanted` would reject at the end.
+                    if filtered {
+                        debug_assert!(s.composition_allows(placed));
+                    } else if !s.composition_allows(placed) {
+                        self.stats.states_pruned += 1;
+                        continue;
+                    }
+                    let mut acc = [0.0f64; MAX_CRITERIA];
+                    for (j, c) in s.piece_criteria.iter().enumerate() {
+                        acc[*c] = self.sums.entries[sums as usize].0[j];
+                    }
+                    if !s.feasible(depth + 1, &acc, placed) {
+                        self.stats.states_pruned += 1;
+                        continue;
+                    }
+                    let to = DpKey {
+                        cells: add_cell(&key.cells, class.cell),
+                        sums,
+                    };
+                    let count = payload.count.checked_mul(mult).ok_or_else(|| {
+                        GeneratorError::Evaluation("Variant count overflow".into())
+                    })?;
+                    let mut path = payload.first;
+                    path[depth] = first as u16;
+                    match next.entry(to) {
+                        std::collections::hash_map::Entry::Occupied(mut found) => {
+                            let slot = found.get_mut();
+                            slot.count = slot.count.checked_add(count).ok_or_else(|| {
+                                GeneratorError::Evaluation("Variant count overflow".into())
+                            })?;
+                            if path < slot.first {
+                                slot.first = path;
+                            }
+                        }
+                        std::collections::hash_map::Entry::Vacant(slot) => {
+                            self.used_states += 1;
+                            self.stats.states_processed += 1;
+                            if self.used_states > self.cap.states {
+                                return Ok(Forward {
+                                    layers: vec![],
+                                    finals: Layer::default(),
+                                    complete: false,
+                                });
+                            }
+                            slot.insert(Payload { count, first: path });
+                        }
+                    }
+                }
+            }
+            if keep {
+                layers.push(current);
+            }
+            current = next;
+        }
+        if keep {
+            layers.push(current.clone());
+        }
+        Ok(Forward {
+            layers,
+            finals: current,
+            complete: true,
+        })
+    }
+
+    /// Pieces per set of a state, from its sorted cells.
+    fn present(&self, cells: &[u16; DEPTH]) -> ([(u16, u8); DEPTH + 1], usize) {
+        let mut present = [(u16::MAX, 0u8); DEPTH + 1];
+        let mut len = 0;
+        for cell in cells.iter().take_while(|c| **c != NO_CELL) {
+            let set = self.s.cell_set[*cell as usize];
+            if len > 0 && present[len - 1].0 == set {
+                present[len - 1].1 += 1;
+            } else {
+                present[len] = (set, 1);
+                len += 1;
+            }
+        }
+        (present, len)
+    }
+    /// The totals of a final state.
+    fn finish(&mut self, key: &DpKey) -> Solved<Final> {
+        let s = self.s;
+        let mut piece = [0.0f64; MAX_CRITERIA];
+        let (values, mask) = &self.sums.entries[key.sums as usize];
+        for (j, c) in s.piece_criteria.iter().enumerate() {
+            piece[*c] = values[j];
+        }
+        let mask = *mask;
+        s.finish(&mut self.memo, &key.cells, &piece, mask)
+    }
+    /// Whether a final state is a satisfying loadout of the wanted compositions.
+    fn wanted(&self, eval: &Final, structure: &SKey) -> bool {
+        self.s.satisfied(&eval.totals, eval.mask) && self.s.composition_holds(structure)
+    }
+    /// Whether a final state is one of the query's loadouts and belongs to the profile.
+    fn belongs(&mut self, key: &DpKey, profile: &PKey) -> Solved<bool> {
+        let eval = self.finish(key)?;
+        let structure = self.s.skey_of_cells(&key.cells);
+        if !self.wanted(&eval, &structure) {
+            return Ok(false);
+        }
+        Ok(self.s.pkey(structure, &eval)? == *profile)
+    }
+
+    /// Per Structural Combination of the satisfying final states: its canonical first loadout and
+    /// the best query vector any of them reaches.
+    fn collect_ranked(
+        &mut self,
+        finals: &Layer,
+        ranked: &mut FxMap<SKey, ([u16; DEPTH], [i64; MAX_CRITERIA])>,
+    ) -> Solved<()> {
+        for (key, payload) in finals {
+            let eval = self.finish(key)?;
+            let structure = self.s.skey_of_cells(&key.cells);
+            if !self.wanted(&eval, &structure) {
+                continue;
+            }
+            let vector = self.s.eval_vector(&eval);
+            match ranked.entry(structure) {
+                std::collections::hash_map::Entry::Occupied(mut found) => {
+                    let (first, best) = found.get_mut();
+                    if payload.first < *first {
+                        *first = payload.first;
+                    }
+                    if vector < *best {
+                        *best = vector;
+                    }
+                }
+                std::collections::hash_map::Entry::Vacant(slot) => {
+                    slot.insert((payload.first, vector));
+                }
+            }
+        }
+        Ok(())
+    }
+    /// Groups the satisfying final states of one structure into Stage Profiles.
+    fn collect_profiles(
+        &mut self,
+        finals: &Layer,
+        profiles: &mut FxMap<PKey, ProfileAcc>,
+    ) -> Solved<()> {
+        for (key, payload) in finals {
+            let eval = self.finish(key)?;
+            let structure = self.s.skey_of_cells(&key.cells);
+            if !self.wanted(&eval, &structure) {
+                continue;
+            }
+            let pkey = self.s.pkey(structure, &eval)?;
+            match profiles.entry(pkey) {
+                std::collections::hash_map::Entry::Occupied(mut found) => {
+                    let acc = found.get_mut();
+                    acc.count = acc.count.checked_add(payload.count).ok_or_else(|| {
+                        GeneratorError::Evaluation("Variant count overflow".into())
+                    })?;
+                    if payload.first < acc.first {
+                        acc.first = payload.first;
+                    }
+                    acc.finals.push(*key);
+                }
+                std::collections::hash_map::Entry::Vacant(slot) => {
+                    slot.insert(ProfileAcc {
+                        first: payload.first,
+                        count: payload.count,
+                        finals: vec![*key],
+                    });
+                }
+            }
+        }
+        Ok(())
+    }
+
+    /// The state reached by one more candidate class (no pruning: membership in the next layer of
+    /// the graph decides whether it exists).
+    fn step(&mut self, depth: usize, key: &DpKey, class_index: usize) -> DpKey {
+        let class = &self.s.classes[depth][class_index];
+        DpKey {
+            cells: add_cell(&key.cells, class.cell),
+            sums: self.sums.after(key.sums, class),
+        }
+    }
+
+    /// Indexes a graph backwards for one profile: for every state and every listing group, how many
+    /// completions end in a final state of the profile in that group (weighted by multiplicity).
+    /// Adds the graph's counts per group to `totals`.
+    fn index_graph(
+        &mut self,
+        graph: &mut Graph,
+        profile: &PKey,
+        groups: &BTreeMap<[u8; DEPTH], usize>,
+        totals: &mut [u64],
+    ) -> Solved<()> {
+        let width = groups.len();
+        let mut suffix: Vec<FxMap<DpKey, Vec<u64>>> =
+            (0..=DEPTH).map(|_| FxMap::default()).collect();
+        let finals: Vec<DpKey> = graph.layers[DEPTH].keys().copied().collect();
+        for fkey in finals {
+            if self.belongs(&fkey, profile)? {
+                let group = groups[&self.s.group_of(&fkey.cells)];
+                let mut counts = vec![0u64; width];
+                counts[group] = 1;
+                suffix[DEPTH].insert(fkey, counts);
+            }
+        }
+        for depth in (0..DEPTH).rev() {
+            let transitions = self.transitions(depth, graph.only_first);
+            let keys: Vec<DpKey> = graph.layers[depth].keys().copied().collect();
+            for key in keys {
+                let mut counts = vec![0u64; width];
+                let mut any = false;
+                for &(class_index, mult, _) in &transitions {
+                    let to = self.step(depth, &key, class_index);
+                    if let Some(below) = suffix[depth + 1].get(&to) {
+                        for (sum, n) in counts.iter_mut().zip(below) {
+                            *sum = sum
+                                .checked_add(n.checked_mul(mult).ok_or_else(|| {
+                                    GeneratorError::Evaluation("Variant count overflow".into())
+                                })?)
+                                .ok_or_else(|| {
+                                    GeneratorError::Evaluation("Variant count overflow".into())
+                                })?;
+                        }
+                        any = true;
+                    }
+                }
+                if any {
+                    suffix[depth].insert(key, counts);
+                }
+            }
+        }
+        if let Some(root) = suffix[0].get(&self.start()) {
+            for (total, n) in totals.iter_mut().zip(root) {
+                *total += n;
+            }
+        }
+        graph.suffix = suffix;
+        Ok(())
+    }
+    /// The variants of `group` from position `skip` of this graph, in canonical order, `take` of
+    /// them (fewer when the graph holds fewer): whole branches are skipped by their counts.
+    fn extract(
+        &mut self,
+        graph: &Graph,
+        group: usize,
+        skip: &mut u64,
+        take: &mut usize,
+        out: &mut Vec<[usize; DEPTH]>,
+    ) -> Solved<()> {
+        let mut path = [0usize; DEPTH];
+        self.descend(graph, 0, self.start(), group, skip, take, &mut path, out);
+        Ok(())
+    }
+    #[allow(clippy::too_many_arguments)]
+    fn descend(
+        &mut self,
+        graph: &Graph,
+        depth: usize,
+        key: DpKey,
+        group: usize,
+        skip: &mut u64,
+        take: &mut usize,
+        path: &mut [usize; DEPTH],
+        out: &mut Vec<[usize; DEPTH]>,
+    ) {
+        if depth == DEPTH {
+            out.push(*path);
+            *take -= 1;
+            return;
+        }
+        let s = self.s;
+        let only = match (depth, graph.only_first) {
+            (0, Some(candidate)) => Some(candidate),
+            _ => None,
+        };
+        for index in 0..s.slots[depth].len() {
+            if let Some(candidate) = only
+                && candidate != index
+            {
+                continue;
+            }
+            let class_index = s.cand_class[depth][index] as usize;
+            let to = self.step(depth, &key, class_index);
+            let Some(below) = graph.suffix[depth + 1].get(&to) else {
+                continue;
+            };
+            let here = below[group];
+            if here == 0 {
+                continue;
+            }
+            if *skip >= here {
+                *skip -= here;
+                continue;
+            }
+            path[depth] = index;
+            self.descend(graph, depth + 1, to, group, skip, take, path, out);
+            if *take == 0 {
+                return;
+            }
+        }
+    }
+
+    /// The canonically first variant of a profile that is at least as good as every other in every
+    /// static contribution (all the stats and contribution types of the definitions), if one
+    /// exists. Exact, on the graph: per contribution, the best sum any completion of a state can
+    /// reach; an edge is tight when it keeps a state's best for EVERY contribution at once; the
+    /// first path in canonical order made only of such edges (failed states are remembered) is the
+    /// witness. Contributions are compared in fixed point, as M8 compared them.
+    fn witness(&mut self, layers: &[Layer], finals: &[DpKey]) -> Solved<Option<[usize; DEPTH]>> {
+        let s = self.s;
+        let kinds = s.slots[0].first().map_or(0, |c| c.full_fixed.len());
+        let mut best: Vec<FxMap<DpKey, Vec<i64>>> = (0..=DEPTH).map(|_| FxMap::default()).collect();
+        for fkey in finals {
+            best[DEPTH].insert(*fkey, vec![0; kinds]);
+        }
+        for depth in (0..DEPTH).rev() {
+            let keys: Vec<DpKey> = layers[depth].keys().copied().collect();
+            for key in keys {
+                let mut top: Option<Vec<i64>> = None;
+                for index in 0..s.slots[depth].len() {
+                    let to = self.step(depth, &key, s.cand_class[depth][index] as usize);
+                    let Some(below) = best[depth + 1].get(&to) else {
+                        continue;
+                    };
+                    let values = &s.slots[depth][index].full_fixed;
+                    match &mut top {
+                        None => top = Some(values.iter().zip(below).map(|(a, b)| a + b).collect()),
+                        Some(top) => {
+                            for ((t, a), b) in top.iter_mut().zip(values).zip(below) {
+                                *t = (*t).max(a + b);
+                            }
+                        }
+                    }
+                }
+                if let Some(top) = top {
+                    best[depth].insert(key, top);
+                }
+            }
+        }
+        if !best[0].contains_key(&self.start()) {
+            return Ok(None);
+        }
+        let mut failed: FxMap<(usize, DpKey), Option<Vec<usize>>> = FxMap::default();
+        let found = self.tight_path(0, self.start(), &best, &mut failed);
+        Ok(found.map(|suffix| {
+            let mut path = [0usize; DEPTH];
+            path.copy_from_slice(&suffix);
+            path
+        }))
+    }
+    fn tight_path(
+        &mut self,
+        depth: usize,
+        key: DpKey,
+        best: &[FxMap<DpKey, Vec<i64>>],
+        memo: &mut FxMap<(usize, DpKey), Option<Vec<usize>>>,
+    ) -> Option<Vec<usize>> {
+        if depth == DEPTH {
+            return Some(vec![]);
+        }
+        if let Some(known) = memo.get(&(depth, key)) {
+            return known.clone();
+        }
+        let s = self.s;
+        let here = best[depth][&key].clone();
+        let mut found = None;
+        for index in 0..s.slots[depth].len() {
+            let to = self.step(depth, &key, s.cand_class[depth][index] as usize);
+            let Some(below) = best[depth + 1].get(&to) else {
+                continue;
+            };
+            let values = &s.slots[depth][index].full_fixed;
+            if values
+                .iter()
+                .zip(below)
+                .zip(&here)
+                .all(|((a, b), top)| a + b == *top)
+                && let Some(mut rest) = self.tight_path(depth + 1, to, best, memo)
+            {
+                rest.insert(0, index);
+                found = Some(rest);
+                break;
+            }
+        }
+        memo.insert((depth, key), found.clone());
+        found
+    }
 }

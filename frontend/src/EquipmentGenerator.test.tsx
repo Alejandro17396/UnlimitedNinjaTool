@@ -185,9 +185,9 @@ const resultOf = (
 const stats = (over: Partial<GeneratorPage["stats"]> = {}) => ({
   pool_size: 56,
   search_space: 352947,
-  steps: 10,
-  evaluated: 7,
-  pruned: 1,
+  states_processed: 7,
+  transitions_considered: 10,
+  states_pruned: 1,
   empty_slots: [],
   elapsed_ms: 1,
   ...over,
@@ -701,7 +701,7 @@ it("can be stopped, keeps what was found and offers to continue", async () => {
         pageOf([combinationOf(1)], {
           next_cursor: loadoutOf(1),
           has_more: true,
-          stats: stats({ evaluated: 1234 }),
+          stats: stats({ states_processed: 1234 }),
         }),
       );
     if (n === 2) return new Promise<GeneratorPage>(() => {});
@@ -711,7 +711,7 @@ it("can be stopped, keeps what was found and offers to continue", async () => {
   await generateWith(user);
   await user.click(await screen.findByRole("button", { name: "Load more" }));
   expect(
-    await screen.findByText("Searching… 1,234 loadouts examined"),
+    await screen.findByText("Searching… 1,234 states processed"),
   ).toBeInTheDocument();
   await user.click(screen.getByRole("button", { name: "Stop" }));
   await waitFor(() =>
@@ -826,9 +826,12 @@ it("warns when the search could not order every combination and keeps the order 
   await openGenerator(user);
   await generateWith(user);
   await waitFor(() => expect(cards()).toHaveLength(1));
-  expect(screen.getByTestId("order-partial")).toHaveTextContent(
-    "ordered among themselves and others may exist",
-  );
+  // It must not claim that what was found is ordered: combinations may be missing and the order
+  // is partial, not final.
+  const note = screen.getByTestId("order-partial");
+  expect(note).toHaveTextContent("combinations may be missing");
+  expect(note).toHaveTextContent("partial and not final");
+  expect(note).not.toHaveTextContent("ordered among themselves");
 });
 
 it("does not warn about the order when Rust ordered everything", async () => {
