@@ -1,5 +1,9 @@
 //! Deterministic static contribution evaluation; final HUD formulas remain unresolved.
 pub mod accessory_build;
+pub mod accessory_generator;
+#[cfg(feature = "reference")]
+pub mod accessory_generator_reference;
+pub mod accessory_pool;
 pub mod equipment_build;
 pub mod equipment_generator;
 #[cfg(feature = "reference")]

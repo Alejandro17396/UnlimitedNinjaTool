@@ -386,20 +386,20 @@ impl CombinationPage {
 /// creates (memory) and on the transitions it considers (time). The unit is the state-aggregation
 /// solver's own, not M8's placements.
 #[derive(Debug, Clone, Copy)]
-struct WorkCap {
-    states: u64,
-    transitions: u64,
+pub(crate) struct WorkCap {
+    pub(crate) states: u64,
+    pub(crate) transitions: u64,
 }
 /// The ranking walk covers the whole query. The whole catalogue needs a few thousand states;
 /// reaching the cap makes the order cover only what was examined and says so (`order_complete`).
-const RANK_CAP: WorkCap = WorkCap {
+pub(crate) const RANK_CAP: WorkCap = WorkCap {
     states: 8_000_000,
     transitions: 80_000_000,
 };
 /// The walk of ONE structural combination (its profiles, their counts and dominance) or of ONE
 /// profile (its window of variants). Far above what any structure needs; reaching it makes the
 /// counts "at least" and says so.
-const PROFILE_CAP: WorkCap = WorkCap {
+pub(crate) const PROFILE_CAP: WorkCap = WorkCap {
     states: 4_000_000,
     transitions: 40_000_000,
 };
@@ -408,27 +408,27 @@ const PROFILE_CAP: WorkCap = WorkCap {
 const MAX_ACTIVE: usize = 6;
 /// Active bonuses the evaluation of a single loadout can list (six sets, three thresholds).
 const MAX_EVAL_ACTIVE: usize = 18;
-const FIXED: f64 = 1e6;
+pub(crate) const FIXED: f64 = 1e6;
 
-struct Resolved {
-    criterion: Criterion,
+pub(crate) struct Resolved {
+    pub(crate) criterion: Criterion,
     /// The canonical stat id contributions carry.
-    stat: StatId,
+    pub(crate) stat: StatId,
     /// `None`: the content has no such static contribution, so the criterion never matches.
-    kind: Option<ContributionKind>,
+    pub(crate) kind: Option<ContributionKind>,
 }
 /// Contributions of one candidate or one bonus to each criterion, and which criteria received any
 /// contribution at all (a criterion nobody contributes to never matches).
-struct Tally {
-    values: Vec<f64>,
-    mask: u32,
+pub(crate) struct Tally {
+    pub(crate) values: Vec<f64>,
+    pub(crate) mask: u32,
     /// Every aggregable (stat, kind) of the definitions, for telling variants apart.
-    full: Vec<f64>,
+    pub(crate) full: Vec<f64>,
 }
-type FullIndex = BTreeMap<(StatId, ContributionKind), usize>;
+pub(crate) type FullIndex = BTreeMap<(StatId, ContributionKind), usize>;
 /// The per-criterion sums of aggregable entries of the criterion's stat and contribution type: the
 /// Static Summary grouping rule, read over bare entries.
-fn tally<'e>(
+pub(crate) fn tally<'e>(
     criteria: &[Resolved],
     index: &FullIndex,
     entries: impl Iterator<Item = &'e LedgerEntry>,
@@ -592,15 +592,15 @@ pub fn generator_contribution_kinds(
     Ok(kinds)
 }
 
-fn slack(a: f64, b: f64) -> f64 {
+pub(crate) fn slack(a: f64, b: f64) -> f64 {
     1e-7 * (1.0 + a.abs() + b.abs())
 }
 /// The fixed-point value (six decimals) of a total: the identity of Stage Profiles.
-fn fixed(v: f64) -> i64 {
+pub(crate) fn fixed(v: f64) -> i64 {
     (v * FIXED).round() as i64
 }
 /// Whether `v` lies on the six-decimal grid (so its fixed-point image is exact).
-fn on_grid(v: f64) -> bool {
+pub(crate) fn on_grid(v: f64) -> bool {
     let scaled = v * FIXED;
     scaled.is_finite()
         && scaled.abs() < 1e15
@@ -610,7 +610,7 @@ fn on_grid(v: f64) -> bool {
 // -- Aggregate states ---------------------------------------------------------------------------
 
 #[derive(Default, Clone, Copy)]
-struct Fx(u64);
+pub(crate) struct Fx(u64);
 impl Fx {
     #[inline]
     fn add(&mut self, w: u64) {
@@ -642,7 +642,7 @@ impl Hasher for Fx {
         self.add(i as u64);
     }
 }
-type FxMap<K, V> = HashMap<K, V, BuildHasherDefault<Fx>>;
+pub(crate) type FxMap<K, V> = HashMap<K, V, BuildHasherDefault<Fx>>;
 
 /// The state after some slots: the sorted multiset of the cells (set, stage) of the pieces placed
 /// (padded with `u16::MAX`) and the interned sums of the piece-fed criteria.
