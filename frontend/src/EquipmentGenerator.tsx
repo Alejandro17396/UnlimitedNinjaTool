@@ -125,7 +125,7 @@ const toQuery = (session: GeneratorSession): GeneratorQuery => ({
 });
 const copyLoadout = (loadout: EquipmentLoadout): EquipmentLoadout =>
   JSON.parse(JSON.stringify(loadout));
-const count = (n: number) => n.toLocaleString("en-US");
+export const count = (n: number) => n.toLocaleString("en-US");
 
 /**
  * Runs the search one page of combinations at a time, from the cursor Rust returned. Rust lists the
@@ -495,18 +495,19 @@ function Results({
 }
 
 /** Counts as Rust reports them: exact, or "at least" when its search reached its limit. */
-const upper = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
-const combinationsText = (counts: PageCounts) =>
+export const upper = (text: string) =>
+  text.charAt(0).toUpperCase() + text.slice(1);
+export const combinationsText = (counts: PageCounts) =>
   counts.combinations === 1
     ? t("egCombinationsOne")
     : tf("egCombinationsMany", { count: count(counts.combinations) });
-const profilesText = (n: number, exact: boolean) =>
+export const profilesText = (n: number, exact: boolean) =>
   exact
     ? n === 1
       ? t("egProfilesOne")
       : tf("egProfilesMany", { count: count(n) })
     : tf("egProfilesAtLeast", { count: count(n) });
-const variantsText = (n: number, exact: boolean) =>
+export const variantsText = (n: number, exact: boolean) =>
   exact
     ? n === 1
       ? t("egVariantsOne")
@@ -556,7 +557,7 @@ function useVariantsPage(
 }
 
 /** Stage profiles listed before "Show more": presentation only, the list is complete already. */
-const PROFILES_SHOWN = 10;
+export const PROFILES_SHOWN = 10;
 
 /** What the view remembers about what is open, so that leaving it and coming back keeps it. */
 interface UiProps {
@@ -936,7 +937,7 @@ function ProfileRow({
 }
 
 /** Previous / Next with the current page and the number of pages (never a button per page). */
-function PageNav({
+export function PageNav({
   page,
   pages,
   exact,

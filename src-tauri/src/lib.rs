@@ -365,6 +365,39 @@ async fn list_equipment_profile_variants(
     .await
 }
 
+/// Accessory Generator (M9): read-only, like the Equipment Generator. The candidate pool is the
+/// whole catalogue; results are paged with a cursor and nothing is stored (Saved Loadouts are the
+/// only way to keep one).
+#[tauri::command]
+async fn get_accessory_generator_options(
+    state: tauri::State<'_, DesktopState>,
+) -> Result<application::accessory_generator::GeneratorOptionsDto, ApiError> {
+    blocking(state.inner().clone(), |r| {
+        application::accessory_generator::generator_options(r).map_err(ApiError::from_generator)
+    })
+    .await
+}
+#[tauri::command]
+async fn generate_accessory_loadouts(
+    state: tauri::State<'_, DesktopState>,
+    request: application::accessory_generator::GenerateRequest,
+) -> Result<application::accessory_generator::GeneratorPageDto, ApiError> {
+    blocking(state.inner().clone(), move |r| {
+        application::accessory_generator::generate(r, &request).map_err(ApiError::from_generator)
+    })
+    .await
+}
+#[tauri::command]
+async fn list_accessory_profile_variants(
+    state: tauri::State<'_, DesktopState>,
+    request: application::accessory_generator::VariantsRequest,
+) -> Result<application::accessory_generator::VariantsPageDto, ApiError> {
+    blocking(state.inner().clone(), move |r| {
+        application::accessory_generator::variants(r, &request).map_err(ApiError::from_generator)
+    })
+    .await
+}
+
 /// Advanced Filters of the Ninja selector (M7): read-only, static information only.
 #[tauri::command]
 async fn get_ninja_filter_options(
@@ -754,6 +787,9 @@ pub fn run() {
             get_equipment_generator_options,
             generate_equipment_loadouts,
             list_equipment_profile_variants,
+            get_accessory_generator_options,
+            generate_accessory_loadouts,
+            list_accessory_profile_variants,
             get_ninja_filter_options,
             filter_ninjas,
             get_ninja_options,
@@ -1005,6 +1041,63 @@ mod tests {
         let unrelated: Box<dyn std::error::Error + Send + Sync> =
             "Catalogue has not been imported".into();
         assert_eq!(ApiError::from_generator(unrelated).code, "INVALID_DATA");
+        Ok(())
+    }
+    #[test]
+    fn accessory_generator_reads_the_catalogue_and_keeps_its_error_codes() -> AppResult<()> {
+        use application::accessory_generator::{GenerateRequest, generate, generator_options};
+        let dir = tempfile::tempdir()?;
+        let path = dir.path().join("catalogue.sqlite");
+        let repo = open_catalogue(&path).unwrap();
+        let before = std::fs::read(&path)?;
+        let ask = |criteria: serde_json::Value, limit: usize| -> GenerateRequest {
+            serde_json::from_value(serde_json::json!({
+                "query": {"match_mode": "ALL", "criteria": criteria}, "limit": limit
+            }))
+            .unwrap()
+        };
+        let attack = serde_json::json!([
+            {"stat_id": "stat:attack", "comparator": "GTE", "value": 30}
+        ]);
+        let options = generator_options(&repo)?;
+        assert_eq!((options.pool_size, options.set_count), (40, 4));
+        assert!(
+            options
+                .bonus_stats
+                .iter()
+                .all(|s| s.stat_id != "stat:force")
+        );
+        assert!(
+            options
+                .total_stats
+                .iter()
+                .any(|s| s.stat_id == "stat:force")
+        );
+        let page = generate(&repo, &ask(attack.clone(), 3))?;
+        assert_eq!(page.combinations.len(), 3);
+        assert!(page.counts.profiles >= 3 && page.counts.variants >= 3);
+        assert!(page.has_more && page.order_complete);
+        // Reading never writes, and no user data file appears.
+        assert_eq!(std::fs::read(&path)?, before);
+        assert!(!dir.path().join("user-data.sqlite").exists());
+        // Failures the user can act on keep their code across the boundary.
+        let failure = |criteria, limit| {
+            let error = generate(&repo, &ask(criteria, limit)).unwrap_err();
+            ApiError::from_generator(error).code
+        };
+        assert_eq!(failure(serde_json::json!([]), 3), "INVALID_CRITERIA");
+        assert_eq!(failure(attack.clone(), 0), "INVALID_LIMIT");
+        let mut stale = ask(attack, 3);
+        let mut cursor = page.combinations[0].profiles[0]
+            .representative
+            .loadout
+            .clone();
+        cursor.ring.as_mut().unwrap().stage = domain::Stage("R9".into());
+        stale.cursor = Some(cursor);
+        assert_eq!(
+            ApiError::from_generator(generate(&repo, &stale).unwrap_err()).code,
+            "INVALID_CURSOR"
+        );
         Ok(())
     }
     #[test]

@@ -2501,3 +2501,97 @@ button.primary:hover:not(:disabled) {
 .stage-profile > button {
   margin-top: 0.6rem;
 }
+
+/* Accessory Generator (M9): the set of each pair, contribution source and relevance choices, and the
+   Accessory Builder's pair blocks inside a concrete variant. */
+.generator-choice {
+  border: 1px solid #2b3441;
+  border-radius: 8px;
+  margin: 0.8rem 0;
+  padding: 0.5rem 0.8rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.generator-choice legend {
+  padding: 0 0.4rem;
+  font-size: 13px;
+  font-weight: 600;
+}
+.generator-choice-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 13px;
+}
+.generator-choice-option input {
+  margin-top: 0.2rem;
+}
+.generator-choice-option > span {
+  display: flex;
+  flex-direction: column;
+}
+.generator-choice-option small {
+  font-size: 12px;
+}
+.tag.full-set-badge {
+  color: #e9a269;
+  border-color: #6f5a45;
+  margin-left: 0.5rem;
+}
+.pair-sets {
+  list-style: none;
+  margin: 0.5rem 0 0.2rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+@media (max-width: 40rem) {
+  .pair-sets {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.pair-set {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #2b3441;
+  border-radius: 8px;
+  padding: 0.35rem 0.6rem;
+  font-size: 13px;
+  min-width: 0;
+}
+.pair-set .pair-family {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #e9a269;
+}
+.profile-pairs li.full-set-chip {
+  border-color: #6f5a45;
+  color: #e9a269;
+}
+.variant-pairs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+}
+@media (max-width: 52rem) {
+  .variant-pairs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.variant-pairs .pair-block {
+  padding: 0.4rem 0.55rem 0.5rem;
+}
+.variant-pairs .pair-heading {
+  margin-bottom: 0.35rem;
+}
+.variant-pairs .generated-slots {
+  margin: 0;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+.variant > .full-set-status {
+  margin: 0.5rem 0 0;
+}

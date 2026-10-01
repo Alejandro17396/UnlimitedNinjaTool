@@ -10,6 +10,10 @@ import {
 } from "./api";
 
 import { AccessoryBuilder, emptyAccessoryLoadout } from "./AccessoryBuilder";
+import {
+  AccessoryGenerator,
+  emptyAccessoryGeneratorSession,
+} from "./AccessoryGenerator";
 import { EquipmentBuilder, emptyLoadout } from "./EquipmentBuilder";
 import {
   EquipmentGenerator,
@@ -412,6 +416,7 @@ export default function App() {
     | "AccessoryBuilder"
     | "NinjaBuilder"
     | "EquipmentGenerator"
+    | "AccessoryGenerator"
   >("Ninjas");
   // Session drafts: they survive navigation between views, not an application restart. The
   // standalone builders and the Ninja Builder each own their drafts; Saved Loadouts are the
@@ -425,6 +430,9 @@ export default function App() {
   // into the Equipment Builder's draft; nothing stays linked to the search.
   const [generatorSession, setGeneratorSession] = useState(
     emptyGeneratorSession,
+  );
+  const [accessoryGeneratorSession, setAccessoryGeneratorSession] = useState(
+    emptyAccessoryGeneratorSession,
   );
   return (
     <div className="app">
@@ -476,6 +484,12 @@ export default function App() {
         >
           {t("EquipmentGenerator")}
         </button>
+        <button
+          aria-current={view === "AccessoryGenerator" ? "page" : undefined}
+          onClick={() => setView("AccessoryGenerator")}
+        >
+          {t("AccessoryGenerator")}
+        </button>
 
         <span className="nav-label">{t("laboratory")}</span>
         <button
@@ -510,6 +524,16 @@ export default function App() {
             onOpenInBuilder={(next) => {
               setLoadout(next);
               setView("EquipmentBuilder");
+            }}
+          />
+        ) : view === "AccessoryGenerator" ? (
+          <AccessoryGenerator
+            session={accessoryGeneratorSession}
+            update={setAccessoryGeneratorSession}
+            builderDraft={accessoryLoadout}
+            onOpenInBuilder={(next) => {
+              setAccessoryLoadout(next);
+              setView("AccessoryBuilder");
             }}
           />
         ) : view === "NinjaBuilder" ? (

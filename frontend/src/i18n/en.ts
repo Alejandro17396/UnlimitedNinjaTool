@@ -639,4 +639,64 @@ export const en = {
   egPieceLabel: "Variant {n}: {title} — contextual preview",
   egTradeoffs:
     "The variants trade stats off against each other: none is better in every stat.",
+  AccessoryGenerator: "Accessory Generator",
+  agEyebrow: "GENERATOR / ACCESSORIES",
+  agIntro:
+    "Find complete eight-piece Accessory loadouts, with the four pairs active, whose total satisfies your criteria, across every combination of the candidate pool.",
+  agNotice:
+    "Exact search, not a recommendation: every legal combination is checked and the ones that satisfy the criteria are listed in a fixed order, with no ranking or best build. Active pairs only: both pieces of each pair belong to the same set and activate a recorded pair bonus. Standalone: only contributions that need no Ninja are counted; triggered effects and effects that depend on a Ninja, Role or Nature are not.",
+  agPool:
+    "Candidates: the whole catalogue — {count} pieces of {sets} sets at their recorded stages, {space} possible loadouts.",
+  agLoading: "Loading generator options...",
+  agCriteriaHint:
+    "Each criterion is checked against the whole loadout, measuring the contribution source chosen below. Flat values and percentages stay separate.",
+  agSource: "Contribution source",
+  agSourceBonuses: "Set bonuses",
+  agSourceBonusesHint:
+    "Active Pair bonuses and the active Full Set bonus. The stats of the eight pieces are left out of the criteria.",
+  agSourceTotal: "Total accessory contribution",
+  agSourceTotalHint:
+    "The stats of the eight pieces plus the active Pair bonuses plus the active Full Set bonus, added together.",
+  agSourceDropped:
+    "{count} criteria named a stat this source cannot supply and were removed.",
+  agRelevance: "Relevance",
+  agRelevanceAny: "Any valid combination",
+  agRelevanceAnyHint:
+    "Every complete loadout of active pairs that satisfies the criteria.",
+  agRelevanceEvery:
+    "Every set used must contribute to at least one requested criterion",
+  agRelevanceEveryHint:
+    "Leaves out combinations that use a set without any active effect of it moving a requested criterion the way its comparator asks. A set does not have to reach a threshold on its own. This changes which combinations are listed.",
+  agResultsFor: "Showing combinations where {query} · {source} · {relevance}.",
+  agLevels:
+    "Three levels: a structural combination is only the set of each of the four pairs (Force, Chakra, Agility, Power); its stage profiles are the mechanically different results that stages produce inside it; each profile stands for its concrete variants, the exact piece and stage of every slot.",
+  agOrderCombinations:
+    "Combinations are ordered by your criteria, in the order you defined them, using the totals their stage profiles reach (larger first for ≥ and >, smaller first for ≤ and <). When those tie, a fixed key (the sets of Force, Chakra, Agility and Power) settles it; stages never order combinations.",
+  agNoCandidates:
+    "The pool cannot activate the {pairs} pair: no complete loadout of active pairs can be formed.",
+  agPairLine: "{family}: {set}",
+  agPairSlots: "{slots}",
+  agFullSetBadge: "Full Set",
+  agFullSetChip: "Full Set · {set} · {stage}",
+  agNoFullSet: "No Full Set bonus is active.",
+  agProfilesHint:
+    "Mechanically different results of this combination: the stage of each pair bonus and of the Full Set bonus that are really active, and the totals of your criteria. None is hidden because another looks better.",
+  agProfilesOrder:
+    "Ordered by your criteria; ties use progression: profiles whose effective bonuses sit at higher stages first, then a fixed key.",
+  agProfileBonuses: "Effective bonuses",
+  agPairChip: "{family} · {set} · {stage}",
+  agVariantsHint:
+    "Same sets, same active bonuses and same criterion totals. They differ in the stage of each piece, or in piece stats the criteria do not read. None is discarded.",
+  agVariantsOrder:
+    "Ordered by your criteria; ties use progression: more pieces at higher stages first, then a fixed key. A listing order, not a verdict.",
+  agOpen: "Open in Accessory Builder",
+  agOpenVariant: "Open variant {n} in Accessory Builder",
+  agSaveVariant: "Save variant {n} as Accessory Loadout",
+  agSaveAs: "Save as Accessory Loadout",
+  agReplaceTitle: "Replace the Accessory Builder loadout?",
+  agReplaceBody:
+    "The Accessory Builder already holds a different loadout. Opening this result replaces it with a copy; the result stays here.",
+  agPieceLabel: "Variant {n}: {title} — contextual preview",
+  agPairActive: "Active · {set} {stage}",
+  agStage: "Stage",
 } as const;

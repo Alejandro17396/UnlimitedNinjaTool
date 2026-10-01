@@ -441,11 +441,11 @@ pub struct AccessorySolver<'a> {
     members_by_out: [FxMap<u32, Vec<u32>>; UNITS],
     classes_by_set: [Vec<Vec<u32>>; UNITS],
     /// `suffix_hi[unit * n + c]`: the most units `unit..` can add to criterion `c` (pieces and
-    /// bonus together); `full_hi/lo`: what the full-set bonus could still add.
+    /// bonus together); `full_hi/lo[set][c]`: what that set's full-set bonus could still add.
     suffix_hi: Vec<f64>,
     suffix_lo: Vec<f64>,
-    full_hi: Vec<f64>,
-    full_lo: Vec<f64>,
+    full_hi: Vec<Vec<f64>>,
+    full_lo: Vec<Vec<f64>>,
     witness_exact: bool,
     rank_cap: WorkCap,
     profile_cap: WorkCap,
@@ -994,13 +994,14 @@ impl<'a> AccessorySolver<'a> {
                 suffix_lo[unit * n + c] = suffix_lo[(unit + 1) * n + c] + lo.unwrap_or(0.0);
             }
         }
-        let mut full_hi = vec![0.0f64; n];
-        let mut full_lo = vec![0.0f64; n];
-        for data in &sets {
+        // What the full-set bonus of each set could still add (or stay inactive, adding nothing).
+        let mut full_hi = vec![vec![0.0f64; n]; sets.len()];
+        let mut full_lo = vec![vec![0.0f64; n]; sets.len()];
+        for (set, data) in sets.iter().enumerate() {
             for f in &data.fulls {
                 for c in 0..n {
-                    full_hi[c] = full_hi[c].max(f.tally.values[c]);
-                    full_lo[c] = full_lo[c].min(f.tally.values[c]);
+                    full_hi[set][c] = full_hi[set][c].max(f.tally.values[c]);
+                    full_lo[set][c] = full_lo[set][c].min(f.tally.values[c]);
                 }
             }
         }
@@ -1598,9 +1599,11 @@ impl<'a> AccessorySolver<'a> {
     /// Whether some completion of a state (`done` units placed) could still satisfy the query. It
     /// only says "no" when that is certain: each criterion's total is bounded above by what is
     /// placed (piece sums and chosen bonuses), the best class of every remaining unit and the best
-    /// full-set bonus (which may also stay inactive), and below by the mirror image. Anything
-    /// uncertain answers "yes".
-    fn feasible(&self, done: usize, acc: &[f64; MAX_CRITERIA]) -> bool {
+    /// full-set bonus (which may also stay inactive), and below by the mirror image. The full-set
+    /// bonus can only be added while every pair placed so far belongs to one set that records one
+    /// (`full_of` names that set): once two sets are mixed it is out of reach. Anything uncertain
+    /// answers "yes".
+    fn feasible(&self, done: usize, acc: &[f64; MAX_CRITERIA], full_of: Option<usize>) -> bool {
         let n = self.criteria.len();
         let mut any = false;
         for (c, resolved) in self.criteria.iter().enumerate() {
@@ -1610,8 +1613,11 @@ impl<'a> AccessorySolver<'a> {
             let possible = if resolved.kind.is_none() {
                 false
             } else {
-                let hi = acc[c] + self.suffix_hi[done * n + c] + self.full_hi[c];
-                let lo = acc[c] + self.suffix_lo[done * n + c] + self.full_lo[c];
+                let (full_hi, full_lo) = full_of.map_or((0.0, 0.0), |set| {
+                    (self.full_hi[set][c], self.full_lo[set][c])
+                });
+                let hi = acc[c] + self.suffix_hi[done * n + c] + full_hi;
+                let lo = acc[c] + self.suffix_lo[done * n + c] + full_lo;
                 let above = hi + slack(hi, value) >= value;
                 let below = lo - slack(lo, value) <= value;
                 match comparator {
@@ -2072,7 +2078,9 @@ impl<'s, 'a> Dp<'s, 'a> {
                     }
                     let to = self.apply(unit, key, class, fine);
                     let acc = self.partial(&to, unit + 1);
-                    if !self.s.feasible(unit + 1, &acc) {
+                    let full_of = (to.track[0] != u8::MAX)
+                        .then(|| usize::from(self.s.out_set[to.outs[0] as usize]));
+                    if !self.s.feasible(unit + 1, &acc, full_of) {
                         self.stats.states_pruned += 1;
                         continue;
                     }
@@ -2541,4 +2549,52 @@ fn merge_track(track: &[u8; DEPTH], placed: usize, add: [u8; 2]) -> [u8; DEPTH] 
     out[placed + 1] = add[1];
     out[..placed + 2].sort_unstable();
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::accessory_pool::catalogue_pool;
+
+    fn izanami() -> AccessorySetDefinition {
+        serde_json::from_str(include_str!(
+            "../../../data/examples/accessories/izanami.json"
+        ))
+        .unwrap()
+    }
+    fn stats() -> StatCatalogue {
+        serde_json::from_str(include_str!("../../../data/reference/stats.json")).unwrap()
+    }
+
+    /// Multiplicities are exact `u64`s: a count that does not fit is an error, never a wrong
+    /// number. (Reaching it with real candidates takes thousands of pieces per slot, so the
+    /// classes' multiplicities are raised directly.)
+    #[test]
+    fn a_multiplicity_that_overflows_is_an_error_and_not_a_wrong_count() {
+        let d = izanami();
+        let defs = vec![&d];
+        let pool = catalogue_pool(&defs).unwrap();
+        let q = AccessoryGeneratorQuery {
+            match_mode: MatchMode::All,
+            criteria: vec![Criterion {
+                stat_id: "stat:control_resistance".into(),
+                kind: None,
+                comparator: Comparator::Gte,
+                value: 0.0,
+            }],
+            source: ContributionSource::SetBonuses,
+            relevance: Relevance::AnyValid,
+        };
+        let stats = stats();
+        let mut solver = AccessorySolver::new(&q, &pool, &defs, &stats).unwrap();
+        for unit in 0..UNITS {
+            for class in &mut solver.classes[unit] {
+                class.mult = u64::MAX / 3;
+            }
+        }
+        match solver.combinations_page(None, 5) {
+            Err(GeneratorError::Evaluation(message)) => assert!(message.contains("overflow")),
+            other => panic!("expected an overflow error, got {other:?}"),
+        }
+    }
 }

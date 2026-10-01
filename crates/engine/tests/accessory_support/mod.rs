@@ -434,6 +434,54 @@ pub fn synthetic_defs() -> Vec<AccessorySetDefinition> {
         .collect()
 }
 
+/// `k` sets: a third with one stage (BASE), a third with two (BASE, R1), a third with three (BASE,
+/// R1, R2). Every pair is recorded at every stage with two or three static effects drawn from
+/// attack, hp, control resistance and damage rate (percent) and, on some pairs, agility (flat, like
+/// the pieces of the Agility pair); every set has a full-set bonus at every stage that adds attack,
+/// agility and a stat only full sets feed (final damage reduction). Not part of the pack.
+pub fn scale_sets(k: usize) -> Vec<AccessorySetDefinition> {
+    const PERCENT_STATS: [&str; 4] = [
+        "stat:attack",
+        "stat:hp",
+        "stat:control_resistance",
+        "stat:damage_rate",
+    ];
+    (0..k)
+        .map(|i| {
+            let stages: &[&str] = match i % 3 {
+                0 => &["BASE"],
+                1 => &["BASE", "R1"],
+                _ => &["BASE", "R1", "R2"],
+            };
+            let mut s = set(&format!("set{i:03}"), stages, i as u64);
+            for stage in 0..stages.len() {
+                for family in 0..4 {
+                    let value = |extra: usize| {
+                        5.0 + ((i * 7 + family * 13 + stage * 5 + extra * 3) % 30) as f64
+                    };
+                    let mut actions = vec![
+                        action(PERCENT_STATS[(i + family) % 4], PCT, value(0)),
+                        action(PERCENT_STATS[(i + family + 1 + stage) % 4], PCT, value(1)),
+                    ];
+                    if (i + family) % 3 == 0 {
+                        actions.push(action("stat:agility", ADD, 1000.0 * value(2)));
+                    }
+                    s.pairs.push(pair_at(family, stage, actions));
+                }
+                s.fulls.push(full_at(
+                    stage,
+                    vec![
+                        action("stat:attack", PCT, 3.0 + (i % 5) as f64 + stage as f64),
+                        action("stat:agility", ADD, 2000.0 + 100.0 * stage as f64),
+                        action("stat:final_damage_reduction", PCT, 4.0 + (i % 4) as f64),
+                    ],
+                ));
+            }
+            s.build()
+        })
+        .collect()
+}
+
 /// A small random catalogue, pool and query: the same seed always gives the same case.
 pub fn random_case(
     seed: u64,

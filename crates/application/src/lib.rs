@@ -4,6 +4,7 @@ use engine::*;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 pub mod accessory_build;
+pub mod accessory_generator;
 pub mod catalogue;
 pub mod desktop;
 pub mod equipment_build;

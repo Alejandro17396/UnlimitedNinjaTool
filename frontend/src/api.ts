@@ -479,6 +479,160 @@ export const accessoryBuilderApi = {
     invoke<AccessoryFilterResult>("filter_accessory_sets", { query }),
 };
 
+/**
+ * Accessory Generator (M9). Rust decides which complete eight-piece loadouts (four active pairs)
+ * satisfy the criteria, their order, totals and the cursor; these are only shapes.
+ */
+export type ContributionSource = "SET_BONUSES" | "TOTAL_ACCESSORY";
+export type Relevance = "ANY_VALID" | "EVERY_SET_CONTRIBUTES";
+export interface AccessoryGeneratorOptions {
+  /** Stats a criterion can name when the criteria measure the set bonuses. */
+  bonus_stats: SemanticStat[];
+  /** Stats a criterion can name when they measure the total accessory contribution. */
+  total_stats: SemanticStat[];
+  /** Which candidates the search covers; `CATALOGUE` is the whole catalogue. */
+  pool_scope: string;
+  pool_size: number;
+  set_count: number;
+  search_space: number;
+  max_criteria: number;
+  page_size: number;
+  max_page_size: number;
+  /** Concrete variants shown per page. */
+  variants_page_size: number;
+}
+export interface AccessoryGeneratorQuery {
+  match_mode: MatchMode;
+  criteria: SemanticCriterion[];
+  source: ContributionSource;
+  relevance: Relevance;
+}
+export interface AccessoryGeneratorRequest {
+  query: AccessoryGeneratorQuery;
+  /** The `next_cursor` of the previous answer, unchanged. */
+  cursor?: AccessoryLoadout | null;
+  limit?: number;
+}
+/** The set of one pair of a structural combination. */
+export interface AccessoryPairSet {
+  family: AccessoryFamily;
+  family_label: string;
+  slots: string[];
+  set_id: string;
+  set_name: string;
+}
+/** A pair bonus that is really active, at the stage Rust's rule gives it. */
+export interface AccessoryProfilePair {
+  family: AccessoryFamily;
+  family_label: string;
+  set_id: string;
+  set_name: string;
+  stage: string;
+  stage_label: string;
+}
+export interface AccessoryProfileFull {
+  set_id: string;
+  set_name: string;
+  stage: string;
+  stage_label: string;
+}
+/**
+ * The identity of a Stage Profile for one query: the stage of each pair bonus, the full-set stage
+ * and the criterion totals. Opaque: sent back unchanged to list the profile's concrete variants.
+ */
+export interface AccessoryProfileKey {
+  pairs: { family: AccessoryFamily; set_id: string; stage: string }[];
+  full_set: { set_id: string; stage: string } | null;
+  totals: (number | null)[];
+}
+export interface AccessoryGeneratedLoadout {
+  /** Exactly one selection per slot; copying it copies exactly this. */
+  loadout: AccessoryLoadout;
+  key: string;
+  slots: AccessoryOption[];
+  /** Force, Chakra, Agility and Power as the Accessory Builder presents them. */
+  pairs: BonusStatus[];
+  full_set: BonusStatus;
+  bonuses: AccessoryBuild["active_bonuses"];
+  criteria: SemanticCriterionResult[];
+  /** The Accessory Builder's contextual preview of each piece; only concrete variants carry it. */
+  previews: PiecePreview[];
+}
+export interface AccessoryStageProfile {
+  id: string;
+  key: AccessoryProfileKey;
+  pairs: AccessoryProfilePair[];
+  full_set: AccessoryProfileFull | null;
+  variants: VariantsSummary;
+  representative: AccessoryGeneratedLoadout;
+}
+/**
+ * A Structural Combination: only the set of each of the four pairs (Force, Chakra, Agility,
+ * Power). Stages make its stage profiles, never other combinations.
+ */
+export interface AccessoryGeneratedCombination {
+  id: string;
+  sets: AccessoryPairSet[];
+  /** All four pairs belong to one set, so the full-set bonus can be active. */
+  single_set: boolean;
+  /** Some profile of this combination has an active full-set bonus. */
+  has_full_set: boolean;
+  profiles: AccessoryStageProfile[];
+  /** Stage profiles; exact when `complete`, otherwise at least this many. */
+  profile_count: number;
+  /** Concrete variants of all the profiles; exact when `complete`, otherwise at least. */
+  variant_count: number;
+  complete: boolean;
+}
+export interface AccessorySearchStats {
+  pool_size: number;
+  search_space: number;
+  states_processed: number;
+  transitions_considered: number;
+  states_pruned: number;
+  empty_slots: string[];
+  /** Pairs the pool cannot activate: no complete loadout exists while this is not empty. */
+  empty_pairs: string[];
+  elapsed_ms: number;
+}
+export interface AccessoryGeneratorPage {
+  combinations: AccessoryGeneratedCombination[];
+  counts: PageCounts;
+  next_cursor: AccessoryLoadout | null;
+  has_more: boolean;
+  /** False: the search reached its work limit; combinations may be missing, the order is partial. */
+  order_complete: boolean;
+  stats: AccessorySearchStats;
+}
+export interface AccessoryVariantsRequest {
+  query: AccessoryGeneratorQuery;
+  profile: AccessoryProfileKey;
+  /** Counted from 1 (the first when absent). */
+  page?: number;
+  limit?: number;
+}
+export interface AccessoryVariantsPage {
+  variants: AccessoryGeneratedLoadout[];
+  total: number;
+  complete: boolean;
+  page: number;
+  page_size: number;
+  page_count: number;
+  from: number;
+  to: number;
+  stats: AccessorySearchStats;
+}
+export const accessoryGeneratorApi = {
+  options: () =>
+    invoke<AccessoryGeneratorOptions>("get_accessory_generator_options"),
+  generate: (request: AccessoryGeneratorRequest) =>
+    invoke<AccessoryGeneratorPage>("generate_accessory_loadouts", { request }),
+  variants: (request: AccessoryVariantsRequest) =>
+    invoke<AccessoryVariantsPage>("list_accessory_profile_variants", {
+      request,
+    }),
+};
+
 /** Build-aware state of a bonus, resolved by Rust. Presentation never derives it. */
 export type PreviewState = "ACTIVE" | "INCOMPLETE" | "BLOCKED" | "UNAVAILABLE";
 /** A bonus that is not granted; it is labelled with the stage it would have at the piece's stage. */

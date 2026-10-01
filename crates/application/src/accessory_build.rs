@@ -56,7 +56,7 @@ pub(crate) fn sets(snapshot: &CatalogueSnapshot) -> Vec<&AccessorySetDefinition>
         })
         .collect()
 }
-fn options(snapshot: &CatalogueSnapshot) -> AppResult<Vec<AccessoryOptionDto>> {
+pub(crate) fn options(snapshot: &CatalogueSnapshot) -> AppResult<Vec<AccessoryOptionDto>> {
     let mut result = vec![];
     for d in sets(snapshot) {
         for stage in accessory_progression(d)?.stages {
