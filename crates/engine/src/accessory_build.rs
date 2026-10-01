@@ -117,6 +117,68 @@ pub struct AccessoryPiecePreview {
     pub pair: PairProgress,
     pub full_set: FullSetProgress,
 }
+/// The pair bonus an Accessory set grants for the stages of the two pieces in `slots` (a canonical
+/// pair, sorted as `ACCESSORY_PAIRS` lists it): the highest recorded bonus stage that both pieces
+/// reach, i.e. bounded by the lower-ranked piece. `None` when no recorded stage is reached
+/// (`NoBonusRecorded`). The single rule of the Accessory Builder, the Ninja Build and the Accessory
+/// generator; the pieces must be of this set, which the caller decides.
+pub fn select_pair_bonus<'a>(
+    d: &'a AccessorySetDefinition,
+    slots: [AccessorySlot; 2],
+    stages: &[Stage],
+) -> Result<Option<&'a PairBonus>> {
+    let progression = accessory_progression(d)?;
+    choose_pair_bonus(
+        d.pair_bonuses
+            .iter()
+            .chain(d.variants.iter().flat_map(|v| &v.pair_bonuses)),
+        slots,
+        stages,
+        progression.order(),
+    )
+}
+/// The 8-piece bonus an Accessory set grants for the stages of its eight pieces: the highest
+/// recorded stage that every piece reaches. Independent of the pair stages (their recorded stages
+/// may differ from the full set's). `None` when the set records no bonus the pieces reach; a
+/// recorded bonus that does not need eight pieces is an error.
+pub fn select_full_bonus<'a>(
+    d: &'a AccessorySetDefinition,
+    stages: &[Stage],
+) -> Result<Option<&'a SetBonus>> {
+    let progression = accessory_progression(d)?;
+    let chosen = choose_bonus(
+        d.full_set_bonus
+            .iter()
+            .chain(d.variants.iter().filter_map(|v| v.full_set_bonus.as_ref())),
+        stages,
+        progression.order(),
+    )?;
+    if chosen
+        .iter()
+        .any(|b| b.required_pieces != ACCESSORY_FULL_SET_PIECES)
+    {
+        return Err(invalid("Unsupported accessory threshold"));
+    }
+    Ok(chosen.into_iter().next())
+}
+/// Pair bonuses must name a canonical pair, otherwise their effects would be silently unreachable.
+pub fn check_canonical_pair_bonuses(d: &AccessorySetDefinition) -> Result<()> {
+    for bonus in d
+        .pair_bonuses
+        .iter()
+        .chain(d.variants.iter().flat_map(|v| &v.pair_bonuses))
+    {
+        let mut key = bonus.required_slots;
+        key.sort();
+        if !ACCESSORY_PAIRS.iter().any(|(_, slots)| *slots == key) {
+            return Err(invalid(format!(
+                "Pair bonus of {} does not use a canonical accessory pair",
+                d.id
+            )));
+        }
+    }
+    Ok(())
+}
 pub fn recorded_pair_bonus<'a>(
     d: &'a AccessorySetDefinition,
     key: [AccessorySlot; 2],
@@ -246,20 +308,7 @@ pub fn evaluate_accessory_build_for(
     // Pair bonuses of every involved set must use canonical slot pairs, otherwise their effects
     // would be silently unreachable.
     for id in selected.values().map(|(id, _)| id).collect::<BTreeSet<_>>() {
-        let d = find(id)?;
-        for bonus in d
-            .pair_bonuses
-            .iter()
-            .chain(d.variants.iter().flat_map(|v| &v.pair_bonuses))
-        {
-            let mut key = bonus.required_slots;
-            key.sort();
-            if !ACCESSORY_PAIRS.iter().any(|(_, slots)| *slots == key) {
-                return Err(invalid(format!(
-                    "Pair bonus of {id} does not use a canonical accessory pair"
-                )));
-            }
-        }
+        check_canonical_pair_bonuses(find(id)?)?;
     }
 
     let mut pairs = vec![];
@@ -296,17 +345,8 @@ pub fn evaluate_accessory_build_for(
             };
         } else {
             let d = find(&status.pieces[0].set_id)?;
-            let progression = accessory_progression(d)?;
             let stages: Vec<_> = status.pieces.iter().map(|p| p.stage.clone()).collect();
-            let chosen = choose_pair_bonus(
-                d.pair_bonuses
-                    .iter()
-                    .chain(d.variants.iter().flat_map(|v| &v.pair_bonuses)),
-                slots,
-                &stages,
-                progression.order(),
-            )?;
-            if let Some(bonus) = chosen {
+            if let Some(bonus) = select_pair_bonus(d, slots, &stages)? {
                 grant_effects(
                     &d.id,
                     Wearer {
@@ -361,22 +401,8 @@ pub fn evaluate_accessory_build_for(
         full_set.state = BonusState::DifferentSets { sets };
     } else {
         let d = find(&sets[0])?;
-        let progression = accessory_progression(d)?;
         let stages: Vec<_> = selected.values().map(|(_, s)| s.clone()).collect();
-        let chosen = choose_bonus(
-            d.full_set_bonus
-                .iter()
-                .chain(d.variants.iter().filter_map(|v| v.full_set_bonus.as_ref())),
-            &stages,
-            progression.order(),
-        )?;
-        if chosen
-            .iter()
-            .any(|b| b.required_pieces != ACCESSORY_FULL_SET_PIECES)
-        {
-            return Err(invalid("Unsupported accessory threshold"));
-        }
-        if let Some(bonus) = chosen.into_iter().next() {
+        if let Some(bonus) = select_full_bonus(d, &stages)? {
             grant_effects(
                 &d.id,
                 Wearer {

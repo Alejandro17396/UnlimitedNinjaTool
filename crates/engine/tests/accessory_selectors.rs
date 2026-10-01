@@ -234,6 +234,138 @@ fn unavailable_stages_unknown_references_and_malformed_pairs_are_errors() {
     assert!(build(&all("senju", ["UNSPECIFIED"; 8]), &[&mixed]).is_err());
 }
 
+// -- The extracted selectors ----------------------------------------------------------------------
+
+use engine::accessory_build::{check_canonical_pair_bonuses, select_full_bonus, select_pair_bonus};
+
+fn stage(s: &str) -> Stage {
+    Stage(s.into())
+}
+const FORCE: [AccessorySlot; 2] = [AccessorySlot::Headband, AccessorySlot::Necklace];
+
+#[test]
+fn select_pair_bonus_follows_the_lowest_piece_and_reports_none_below_every_stage() {
+    let d = definition("izanami");
+    let pick = |a: &str, b: &str| {
+        select_pair_bonus(&d, FORCE, &[stage(a), stage(b)])
+            .unwrap()
+            .map(|b| b.stage.0.clone())
+    };
+    assert_eq!(pick("BASE", "BASE").as_deref(), Some("BASE"));
+    assert_eq!(pick("R1", "R1").as_deref(), Some("R1"));
+    assert_eq!(pick("R1", "BASE").as_deref(), Some("BASE"));
+    assert_eq!(pick("BASE", "R1").as_deref(), Some("BASE"));
+    // Only the requested pair's bonuses are considered.
+    let chakra = select_pair_bonus(
+        &d,
+        [AccessorySlot::Pendant, AccessorySlot::Amulet],
+        &[stage("R1"), stage("R1")],
+    )
+    .unwrap()
+    .unwrap();
+    assert_eq!(chakra.category, AttributeFamily::Chakra);
+    // Below every recorded stage: no bonus, not an error.
+    let mut late = definition("izanami");
+    late.pair_bonuses.clear();
+    assert!(
+        select_pair_bonus(&late, FORCE, &[stage("BASE"), stage("BASE")])
+            .unwrap()
+            .is_none()
+    );
+    // Stages outside the set's progression are an error, as they are for the evaluator.
+    assert!(select_pair_bonus(&d, FORCE, &[stage("R1"), stage("UNSPECIFIED")]).is_err());
+}
+
+#[test]
+fn select_pair_bonus_matches_unordered_sets_by_exact_stage_only() {
+    let d = definition("senju");
+    let both = select_pair_bonus(&d, FORCE, &[stage("UNSPECIFIED"), stage("UNSPECIFIED")]);
+    assert_eq!(both.unwrap().unwrap().stage.0, "UNSPECIFIED");
+    // A homogeneous pair of another label matches nothing (UNSPECIFIED is never BASE); validating
+    // the stage against the set is the selection check's job, not the selector's.
+    assert!(
+        select_pair_bonus(&d, FORCE, &[stage("BASE"), stage("BASE")])
+            .unwrap()
+            .is_none()
+    );
+}
+
+#[test]
+fn select_full_bonus_uses_the_lowest_of_eight_and_none_when_absent() {
+    let d = definition("izanami");
+    let pick = |stages: &[&str]| {
+        let stages: Vec<Stage> = stages.iter().map(|s| stage(s)).collect();
+        select_full_bonus(&d, &stages)
+            .unwrap()
+            .map(|b| b.stage.0.clone())
+    };
+    assert_eq!(pick(&["R1"; 8]).as_deref(), Some("R1"));
+    assert_eq!(
+        pick(&["R1", "R1", "R1", "R1", "R1", "R1", "R1", "BASE"]).as_deref(),
+        Some("BASE")
+    );
+    // The selector depends on the multiset of stages only, never on their order.
+    assert_eq!(
+        pick(&["BASE", "R1", "R1", "R1", "R1", "R1", "R1", "R1"]).as_deref(),
+        Some("BASE")
+    );
+    let mut none = definition("izanami");
+    none.full_set_bonus = None;
+    none.variants[0].full_set_bonus = None;
+    assert!(
+        select_full_bonus(&none, &vec![stage("R1"); 8])
+            .unwrap()
+            .is_none()
+    );
+    // A recorded bonus that does not need eight pieces is an error.
+    let mut bad = definition("radiance");
+    bad.full_set_bonus.as_mut().unwrap().required_pieces = 6;
+    assert!(select_full_bonus(&bad, &vec![stage("BASE"); 8]).is_err());
+}
+
+#[test]
+fn the_selectors_agree_with_the_evaluator_on_every_stage_assignment_of_a_set() {
+    let d = definition("izanami");
+    let stages = ["BASE", "R1"];
+    for mask in 0..256usize {
+        let chosen: Vec<&str> = (0..8).map(|i| stages[(mask >> i) & 1]).collect();
+        let entries: Vec<_> = chosen
+            .iter()
+            .enumerate()
+            .map(|(slot, s)| (slot, "izanami", *s))
+            .collect();
+        let r = build(&loadout(&entries), &[&d]).unwrap();
+        for (i, (_, slots)) in ACCESSORY_PAIRS.iter().enumerate() {
+            let picked = select_pair_bonus(
+                &d,
+                *slots,
+                &[stage(chosen[2 * i]), stage(chosen[2 * i + 1])],
+            )
+            .unwrap();
+            assert_eq!(
+                picked.map(|b| b.stage.0.clone()),
+                r.pairs[i].stage.as_ref().map(|s| s.0.clone())
+            );
+        }
+        let all: Vec<Stage> = chosen.iter().map(|s| stage(s)).collect();
+        assert_eq!(
+            select_full_bonus(&d, &all)
+                .unwrap()
+                .map(|b| b.stage.0.clone()),
+            r.full_set.stage.as_ref().map(|s| s.0.clone())
+        );
+    }
+}
+
+#[test]
+fn canonical_pair_bonuses_are_checked_by_the_shared_function() {
+    assert!(check_canonical_pair_bonuses(&definition("guren")).is_ok());
+    let mut bad = definition("guren");
+    bad.pair_bonuses[1].required_slots = [AccessorySlot::Pendant, AccessorySlot::Ring];
+    let error = check_canonical_pair_bonuses(&bad).unwrap_err();
+    assert!(error.0.contains("accessory_set:guren"), "{}", error.0);
+}
+
 // -- Exhaustive digest over the real pack ---------------------------------------------------------
 
 const CELLS: [(&str, &str); 5] = [
