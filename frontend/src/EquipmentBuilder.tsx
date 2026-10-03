@@ -7,6 +7,7 @@ import {
   type EquipmentOption,
   type EquipmentOptions,
   type PiecePreview,
+  type SemanticSetMatch,
   type SlotKey,
   type WeaponRule,
 } from "./api";
@@ -81,6 +82,18 @@ function groupPieces(options: EquipmentOption[]): PieceEntry[] {
       });
   }
   return [...entries.values()];
+}
+
+/**
+ * The Library preview opens on the lowest registered stage that satisfies the active filters, so
+ * what it shows agrees with the `MATCH` tag. Stages come in registration order and Rust decided
+ * which of them matched; with no match the preview keeps its default.
+ */
+function firstMatchingStage(
+  stages: string[],
+  match: SemanticSetMatch | undefined,
+): string | undefined {
+  return match && stages.find((s) => match.stages.some((m) => m.stage === s));
 }
 
 /**
@@ -198,6 +211,7 @@ export function EquipmentEditor({
                     bonusesAt={(stage) =>
                       bonusesFor(sets, p.variants[0].set_id, stage)
                     }
+                    initialStage={firstMatchingStage(stages, match)}
                   />
                 }
               >

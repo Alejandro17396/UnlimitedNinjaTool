@@ -22,6 +22,7 @@ import {
   type VariantsPage,
 } from "./api";
 import { CollapsibleSection } from "./CollapsibleSection";
+import { CompositionFilter, STANDARD_COMPOSITIONS } from "./CompositionFilter";
 import { t, tf } from "./i18n";
 import { DetailsPopover } from "./ItemDetailsPopover";
 import { Media } from "./Media";
@@ -61,6 +62,8 @@ import { useBuilderOptions } from "./useBuilderOptions";
 export interface SearchState {
   query: GeneratorQuery;
   results: GeneratedCombination[];
+  /** Received cursor pages, retained for Previous without another request. */
+  pages: GeneratedCombination[][];
   /** Combinations, profiles and variants of every page received so far (Rust's counts added). */
   counts: PageCounts;
   /** Where to continue; `null` once the whole pool has been examined. */
@@ -79,7 +82,10 @@ export interface SearchState {
 export interface GeneratorSession {
   match_mode: MatchMode;
   criteria: DraftCriterion[];
-  /** Selected compositions as `2+2+2`; none means every composition. */
+  /**
+   * Selected compositions as `2+2+2`. The standard ones (6, 4 + 2, 2 + 2 + 2) start selected; the
+   * query always carries the concrete selection and an empty one cannot be searched.
+   */
   compositions: string[];
   /** The first criterion row is offered once, when the options first arrive. */
   seeded: boolean;
@@ -92,17 +98,19 @@ export interface GeneratorSession {
  * shows. It belongs to one search: a new search starts from an empty one (page 1 everywhere).
  */
 export interface GeneratorUi {
-  combinations: Record<string, { open: boolean; shown: number }>;
+  combinationPage: number;
+  combinations: Record<string, { open: boolean; profile: number }>;
   profiles: Record<string, { open: boolean; page: number }>;
 }
 export const emptyGeneratorUi = (): GeneratorUi => ({
+  combinationPage: 1,
   combinations: {},
   profiles: {},
 });
 export const emptyGeneratorSession = (): GeneratorSession => ({
   match_mode: "ALL",
   criteria: [],
-  compositions: [],
+  compositions: [...STANDARD_COMPOSITIONS],
   seeded: false,
   ui: emptyGeneratorUi(),
 });
@@ -138,8 +146,12 @@ function useSearch(
   update: Dispatch<SetStateAction<GeneratorSession>>,
 ) {
   const token = useRef(0);
-  const publish = (search: SearchState) =>
-    update((session) => ({ ...session, search }));
+  const publish = (search: SearchState, combinationPage?: number) =>
+    update((session) => ({
+      ...session,
+      search,
+      ui: combinationPage ? { ...session.ui, combinationPage } : session.ui,
+    }));
   const stop = () => {
     token.current++;
     update((session) =>
@@ -157,6 +169,7 @@ function useSearch(
       : {
           query,
           results: [],
+          pages: [],
           counts: { combinations: 0, profiles: 0, variants: 0, complete: true },
           cursor: null,
           status: "running",
@@ -174,22 +187,26 @@ function useSearch(
         limit: size,
       });
       if (mine !== token.current) return;
-      publish({
-        ...state,
-        results: [...state.results, ...page.combinations],
-        counts: {
-          combinations: state.counts.combinations + page.counts.combinations,
-          profiles: state.counts.profiles + page.counts.profiles,
-          variants: state.counts.variants + page.counts.variants,
-          complete: state.counts.complete && page.counts.complete,
+      publish(
+        {
+          ...state,
+          results: [...state.results, ...page.combinations],
+          pages: [...state.pages, page.combinations],
+          counts: {
+            combinations: state.counts.combinations + page.counts.combinations,
+            profiles: state.counts.profiles + page.counts.profiles,
+            variants: state.counts.variants + page.counts.variants,
+            complete: state.counts.complete && page.counts.complete,
+          },
+          cursor: page.next_cursor,
+          status: "idle",
+          done: !page.has_more,
+          orderComplete: state.orderComplete && page.order_complete,
+          states: state.states + page.stats.states_processed,
+          emptySlots: page.stats.empty_slots,
         },
-        cursor: page.next_cursor,
-        status: "idle",
-        done: !page.has_more,
-        orderComplete: state.orderComplete && page.order_complete,
-        states: state.states + page.stats.states_processed,
-        emptySlots: page.stats.empty_slots,
-      });
+        state.pages.length + 1,
+      );
     } catch (error) {
       if (mine === token.current)
         publish({ ...state, status: "failed", error: errorMessage(error) });
@@ -230,6 +247,10 @@ export function EquipmentGenerator({
           : {
               ...s,
               seeded: true,
+              // Only compositions this pool can produce are ever sent.
+              compositions: s.compositions.filter((key) =>
+                data.compositions.some((c) => c.parts.join("+") === key),
+              ),
               criteria: s.criteria.length
                 ? s.criteria
                 : data.stats.length
@@ -246,13 +267,6 @@ export function EquipmentGenerator({
   const tooMany = !!data && session.criteria.length > data.max_criteria;
   const setUi = (change: (ui: GeneratorUi) => GeneratorUi) =>
     update((s) => ({ ...s, ui: change(s.ui) }));
-  const toggleComposition = (key: string) =>
-    update((s) => ({
-      ...s,
-      compositions: s.compositions.includes(key)
-        ? s.compositions.filter((c) => c !== key)
-        : [...s.compositions, key],
-    }));
 
   return (
     <PopoverProvider scope="equipment-generator">
@@ -325,40 +339,23 @@ export function EquipmentGenerator({
                   {tf("egTooMany", { max: data.max_criteria })}
                 </p>
               )}
-              <div
-                className="composition-filter"
-                role="group"
-                aria-label={t("egComposition")}
-              >
-                <h3>{t("egComposition")}</h3>
-                <p className="muted">{t("egCompositionHint")}</p>
-                <label className="composition-option">
-                  <input
-                    type="checkbox"
-                    checked={session.compositions.length === 0}
-                    onChange={() => update((s) => ({ ...s, compositions: [] }))}
-                  />
-                  {t("egCompositionAll")}
-                </label>
-                {data.compositions.map((c) => {
-                  const key = c.parts.join("+");
-                  return (
-                    <label className="composition-option" key={key}>
-                      <input
-                        type="checkbox"
-                        checked={session.compositions.includes(key)}
-                        onChange={() => toggleComposition(key)}
-                      />
-                      {c.label}
-                    </label>
-                  );
-                })}
-              </div>
+              <CompositionFilter
+                offered={data.compositions}
+                selected={session.compositions}
+                onChange={(compositions) =>
+                  update((s) => ({ ...s, compositions }))
+                }
+              />
               <div className="generator-actions">
                 <button
                   type="button"
                   className="primary"
-                  disabled={!valid || tooMany || running}
+                  disabled={
+                    !valid ||
+                    tooMany ||
+                    running ||
+                    session.compositions.length === 0
+                  }
                   onClick={() => search.start(session)}
                 >
                   {t("egGenerate")}
@@ -405,7 +402,46 @@ function Results({
   const semantic = semanticOptionsOf(options);
   const running = search.status === "running";
   const found = search.results.length;
-  const finished = !running && search.status === "idle";
+  const page = ui.combinationPage;
+  const visible = search.pages[page - 1] ?? [];
+  const from = search.pages
+    .slice(0, page - 1)
+    .reduce((n, p) => n + p.length, 0);
+  const pagination = found > 0 && (
+    <div
+      className="variants-pages"
+      role="navigation"
+      aria-label={t("agCombinationPages")}
+    >
+      <button
+        type="button"
+        disabled={running || page <= 1}
+        onClick={() => setUi((u) => ({ ...u, combinationPage: page - 1 }))}
+      >
+        {t("egPreviousPage")}
+      </button>
+      <span className="page-indicator" aria-live="polite">
+        {tf(
+          search.done && search.orderComplete ? "egPageOf" : "egPageOfAtLeast",
+          {
+            page,
+            pages: search.pages.length + (search.done ? 0 : 1),
+          },
+        )}
+      </span>
+      <button
+        type="button"
+        disabled={running || (page === search.pages.length && search.done)}
+        onClick={() =>
+          page < search.pages.length
+            ? setUi((u) => ({ ...u, combinationPage: page + 1 }))
+            : onMore(search)
+        }
+      >
+        {t("egNextPage")}
+      </button>
+    </div>
+  );
   const headline = [
     ...search.query.criteria.map((c) => chipText(semantic, c)),
   ].join(search.query.match_mode === "ALL" ? " AND " : " OR ");
@@ -465,14 +501,15 @@ function Results({
           {search.error}
         </div>
       )}
-      <ol className="generated-list">
-        {search.results.map((combination, index) => (
+      {pagination}
+      <ol className="generated-list" start={from + 1}>
+        {visible.map((combination, index) => (
           <CombinationCard
             key={combination.id}
             combination={combination}
             query={search.query}
-            number={index + 1}
-            pageSize={options.variants_page_size}
+            number={from + index + 1}
+            pageSize={VARIANTS_PAGE_SIZE}
             options={semantic}
             builderDraft={builderDraft}
             onOpenInBuilder={onOpenInBuilder}
@@ -481,13 +518,10 @@ function Results({
           />
         ))}
       </ol>
-      {(finished || search.status === "failed") && !search.done && (
+      {pagination}
+      {!running && !search.done && (search.status === "failed" || !found) && (
         <button type="button" onClick={() => onMore(search)}>
-          {search.status === "failed"
-            ? t("retry")
-            : found
-              ? t("egLoadMore")
-              : t("egContinue")}
+          {search.status === "failed" ? t("retry") : t("egContinue")}
         </button>
       )}
     </section>
@@ -556,8 +590,8 @@ function useVariantsPage(
   return { ...state, retry: () => setAttempt((n) => n + 1) };
 }
 
-/** Stage profiles listed before "Show more": presentation only, the list is complete already. */
-export const PROFILES_SHOWN = 10;
+/** Presentation size only; Rust's VariantIndex and API defaults are unchanged. */
+export const VARIANTS_PAGE_SIZE = 4;
 
 /** What the view remembers about what is open, so that leaving it and coming back keeps it. */
 interface UiProps {
@@ -590,7 +624,7 @@ function CombinationCard({
 } & UiProps) {
   const state = ui.combinations[combination.id] ?? {
     open: false,
-    shown: PROFILES_SHOWN,
+    profile: 1,
   };
   const change = (next: Partial<typeof state>) =>
     setUi((u) => ({
@@ -601,6 +635,35 @@ function CombinationCard({
       },
     }));
   const profiles = combination.profiles;
+  const selected = profiles[state.profile - 1];
+  const profileNav = (
+    <div
+      className="variants-pages inspector-nav"
+      role="navigation"
+      aria-label={t("agProfileNavigation")}
+    >
+      <button
+        type="button"
+        disabled={state.profile <= 1}
+        onClick={() => change({ profile: state.profile - 1 })}
+      >
+        {t("agPreviousProfile")}
+      </button>
+      <span className="page-indicator" aria-live="polite">
+        {tf(combination.complete ? "agProfileOf" : "agProfileOfMin", {
+          position: count(state.profile),
+          total: count(profiles.length),
+        })}
+      </span>
+      <button
+        type="button"
+        disabled={state.profile >= profiles.length}
+        onClick={() => change({ profile: state.profile + 1 })}
+      >
+        {t("agNextProfile")}
+      </button>
+    </div>
+  );
   return (
     <li
       className="generated-card combination-card"
@@ -613,11 +676,43 @@ function CombinationCard({
             {combination.composition_label}
           </span>
         </h3>
-        <p className="combination-sets">
+        <p
+          className={
+            state.open ? "compact-structure muted" : "combination-sets"
+          }
+          data-testid={state.open ? "compact-structure" : undefined}
+        >
           {combination.sets
             .map((s) => `${s.set_name} ×${s.pieces}`)
             .join(" · ")}
         </p>
+        {!state.open && profiles[0] && (
+          <div
+            className="combination-criteria"
+            role="group"
+            aria-label={t("agFirstProfileCriteria")}
+            data-testid="first-profile-criteria"
+          >
+            <h4>{t("agFirstProfileCriteria")}</h4>
+            <ul className="generated-criteria">
+              {profiles[0].representative.criteria.map((c, i) => (
+                <li key={i} className={c.matched ? "matched" : "unmatched"}>
+                  <span>
+                    {c.stat_label}
+                    {(statOf(options, c.stat_id)?.kinds.length ?? 0) > 1 &&
+                      c.kind_label && (
+                        <small className="muted"> · {c.kind_label}</small>
+                      )}
+                  </span>
+                  <strong>{c.calculated_text ?? t("egNoContribution")}</strong>
+                  <span className="muted">
+                    {SYMBOL[c.comparator]} {c.required_text}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <p
           className="muted combination-counts"
           data-testid="combination-counts"
@@ -640,31 +735,25 @@ function CombinationCard({
           <p className="muted" data-testid="profiles-order">
             {t("egProfilesOrder")}
           </p>
-          <ol className="profile-list">
-            {profiles.slice(0, state.shown).map((profile, index) => (
-              <ProfileRow
-                key={profile.id}
-                profile={profile}
-                number={index + 1}
-                query={query}
-                pageSize={pageSize}
-                options={options}
-                builderDraft={builderDraft}
-                onOpenInBuilder={onOpenInBuilder}
-                ui={ui}
-                setUi={setUi}
-              />
-            ))}
-          </ol>
-          {profiles.length > state.shown && (
-            <button
-              type="button"
-              onClick={() => change({ shown: state.shown + PROFILES_SHOWN })}
-            >
-              {tf("egShowMoreProfiles", {
-                count: profiles.length - state.shown,
-              })}
-            </button>
+          {selected && (
+            <>
+              {profileNav}
+              <ol className="profile-list" start={state.profile}>
+                <ProfileRow
+                  key={selected.id}
+                  profile={selected}
+                  number={state.profile}
+                  query={query}
+                  pageSize={pageSize}
+                  options={options}
+                  builderDraft={builderDraft}
+                  onOpenInBuilder={onOpenInBuilder}
+                  ui={ui}
+                  setUi={setUi}
+                />
+              </ol>
+              {profileNav}
+            </>
           )}
         </section>
       )}
@@ -699,7 +788,8 @@ function ProfileRow({
 } & UiProps) {
   const representative = profile.representative;
   const summary = profile.variants;
-  const state = ui.profiles[profile.id] ?? { open: false, page: 1 };
+  const single = summary.complete && summary.count === 1;
+  const state = ui.profiles[profile.id] ?? { open: single, page: 1 };
   const change = (next: Partial<typeof state>) =>
     setUi((u) => ({
       ...u,
@@ -710,9 +800,19 @@ function ProfileRow({
     query,
     pageSize,
     state.page,
-    state.open,
+    state.open && !single,
   );
-  const data = variants.data;
+  const data = single
+    ? {
+        variants: [representative],
+        total: 1,
+        complete: true,
+        page: 1,
+        page_count: 1,
+        from: 1,
+        to: 1,
+      }
+    : variants.data;
   // A page that no longer exists (the total changed) falls back to the last one.
   useEffect(() => {
     if (

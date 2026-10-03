@@ -113,7 +113,7 @@ pub struct GeneratedLoadoutDto {
     pub criteria: Vec<CriterionResultDto>,
     /// The Equipment Builder's contextual preview of each of the six pieces for THIS loadout
     /// (the same engine result and the same presentation), one per slot. Only the Concrete
-    /// Variants of a variants page carry it; a Stage Profile's representative does not.
+    /// Variants of a variants page carry it, as do confirmed single-variant representatives.
     pub previews: Vec<PiecePreviewDto>,
 }
 #[derive(Debug, Serialize)]
@@ -454,7 +454,13 @@ fn present_profile(
             has_tradeoffs: profile.variants.has_tradeoffs,
             representative_is_dominant: profile.variants.representative_is_dominant,
         },
-        representative: present(&profile.representative, available, set_name, stats, false)?,
+        representative: present(
+            &profile.representative,
+            available,
+            set_name,
+            stats,
+            profile.variants.complete && profile.variants.count == 1,
+        )?,
     })
 }
 
@@ -557,4 +563,68 @@ fn present(
         criteria,
         previews,
     })
+}
+
+#[cfg(test)]
+mod ux_tests {
+    use super::*;
+    use crate::catalogue::{CatalogueRepository, InMemoryCatalogue, import_catalogue};
+    use crate::desktop::reference_catalogue;
+    use crate::equipment_build::evaluate_build;
+    use serde_json::json;
+
+    #[test]
+    fn a_confirmed_single_variant_reuses_its_exact_representative_and_builder_previews() {
+        let mut repo = InMemoryCatalogue::default();
+        import_catalogue(&mut repo, &reference_catalogue().unwrap()).unwrap();
+        let request: GenerateRequest = serde_json::from_value(json!({
+            "query": {"match_mode": "ALL", "criteria": [
+                {"stat_id": "stat:attack", "comparator": "GTE", "value": 50}
+            ]}
+        }))
+        .unwrap();
+        let first = generate(&repo, &request).unwrap();
+        let loadout = &first.combinations[0].profiles[0].representative.loadout;
+        // A supported explicit pool with exactly one candidate for each slot.
+        let pool: Vec<_> = loadout
+            .slots()
+            .into_iter()
+            .map(|(_, selection)| selection.unwrap().clone())
+            .collect();
+        let snapshot = repo.snapshot().unwrap().unwrap();
+        let sets = equipment_sets(&snapshot);
+        let generated = generate_from_pool(&snapshot, &sets, &pool, &request).unwrap();
+        let profile = &generated.combinations[0].profiles[0];
+        assert_eq!(profile.variants.count, 1);
+        assert!(profile.variants.complete);
+        assert_eq!(profile.representative.previews.len(), 6);
+        let window = variants_from_pool(
+            &snapshot,
+            &sets,
+            &pool,
+            &VariantsRequest {
+                query: request.query,
+                profile: profile.key.clone(),
+                page: Some(1),
+                limit: Some(4),
+            },
+        )
+        .unwrap();
+        assert_eq!(window.total, 1);
+        assert_eq!(
+            serde_json::to_value(&profile.representative).unwrap(),
+            serde_json::to_value(&window.variants[0]).unwrap()
+        );
+        let builder = evaluate_build(&repo, &profile.representative.loadout).unwrap();
+        assert_eq!(
+            serde_json::to_value(&profile.representative.previews).unwrap(),
+            serde_json::to_value(&builder.previews).unwrap()
+        );
+        assert!(
+            first.combinations[0].profiles[0]
+                .representative
+                .previews
+                .is_empty()
+        );
+    }
 }

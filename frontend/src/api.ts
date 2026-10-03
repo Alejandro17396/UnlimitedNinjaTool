@@ -257,7 +257,7 @@ export interface GeneratorOptions {
   max_criteria: number;
   page_size: number;
   max_page_size: number;
-  /** Concrete variants shown per page. */
+  /** Backend default for variants per page; the frontend may request a smaller window. */
   variants_page_size: number;
 }
 export interface GeneratorQuery {
@@ -284,7 +284,8 @@ export interface GeneratedLoadout {
   criteria: SemanticCriterionResult[];
   /**
    * The Equipment Builder's contextual preview of each of the six pieces for THIS loadout (same
-   * engine result, same presentation). Only the concrete variants of a variants page carry it.
+   * engine result, same presentation). Variant pages and confirmed single-variant representatives
+   * carry it.
    */
   previews: PiecePreview[];
 }

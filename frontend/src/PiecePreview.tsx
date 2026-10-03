@@ -78,6 +78,7 @@ export function LibraryPreview({
   kind,
   variants,
   bonusesAt,
+  initialStage,
 }: {
   title: string;
   setName: string;
@@ -86,8 +87,12 @@ export function LibraryPreview({
   kind: string;
   variants: LibraryVariant[];
   bonusesAt: (stage: string) => CatalogueBonus[];
+  /** Stage shown when the preview opens; the first variant when absent or not offered. */
+  initialStage?: string;
 }) {
-  const [stage, setStage] = useState(variants[0]?.stage);
+  const [stage, setStage] = useState(
+    variants.find((v) => v.stage === initialStage)?.stage ?? variants[0]?.stage,
+  );
   const variant = variants.find((v) => v.stage === stage) ?? variants[0];
   const bonuses = variant ? bonusesAt(variant.stage) : [];
   return (

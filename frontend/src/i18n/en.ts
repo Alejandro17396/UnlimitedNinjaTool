@@ -602,9 +602,13 @@ export const en = {
   egErrProfile: "Invalid stage profile",
   egErrPage: "Invalid page",
   egComposition: "Composition",
-  egCompositionAll: "All compositions",
-  egCompositionHint:
-    "Pieces per set. Choose none or All for every composition, or one or several to search only those.",
+  egCompositionStandard: "Standard compositions",
+  egCompositionAdvanced: "Advanced compositions",
+  egCompositionAdvancedCount: "{count} selected",
+  egCompositionWarning:
+    "Additional compositions can greatly increase the search space and search time.",
+  egCompositionNone: "Select at least one composition to search.",
+  egCompositionHint: "How the six pieces are spread over sets.",
   egVariantsOne: "1 concrete variant",
   egVariantsCount: "{count} concrete variants",
   egVariantsAtLeast: "at least {count} concrete variants",

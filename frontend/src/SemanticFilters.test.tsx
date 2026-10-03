@@ -711,6 +711,117 @@ it("lists every matching stage in the tag", async () => {
   ).toHaveTextContent("MATCH · BASE, R2");
 });
 
+const previewStage = (title: string) =>
+  within(
+    screen.getByRole("region", { name: `${title} — Library preview` }),
+  ).getByText(/^(BASE|R1|R2)$/, { selector: ".tag" }).textContent;
+async function hoverPreview(
+  user: ReturnType<typeof userEvent.setup>,
+  title: string,
+) {
+  await user.clear(within(library()).getByRole("searchbox"));
+  await user.type(within(library()).getByRole("searchbox"), title);
+  await user.hover(
+    await within(library()).findByRole("button", {
+      name: `${title} — Library preview`,
+    }),
+  );
+}
+
+it("opens the hover preview on the stage that justifies MATCH · R2", async () => {
+  const user = userEvent.setup();
+  render(<EquipmentHarness />);
+  await ready();
+  await apply(user, "50", "6-piece");
+  await hoverPreview(user, "Izanami Kunai");
+  expect(
+    within(library()).getByRole("button", {
+      name: "Izanami Kunai — semantic match",
+    }),
+  ).toHaveTextContent("MATCH · R2");
+  const panel = await screen.findByRole("region", {
+    name: "Izanami Kunai — Library preview",
+  });
+  expect(previewStage("Izanami Kunai")).toBe("R2");
+  expect(within(panel).getByRole("button", { name: "R2" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  // The stage can still be changed by hand.
+  await user.click(within(panel).getByRole("button", { name: "BASE" }));
+  expect(previewStage("Izanami Kunai")).toBe("BASE");
+});
+
+it("keeps the first registered stage in the hover preview when no filter is active", async () => {
+  const user = userEvent.setup();
+  render(<EquipmentHarness />);
+  await ready();
+  await hoverPreview(user, "Izanami Kunai");
+  expect(previewStage("Izanami Kunai")).toBe("BASE");
+});
+
+it("keeps BASE as the initial preview stage when BASE and R2 both match", async () => {
+  const user = userEvent.setup();
+  render(<EquipmentHarness />);
+  await ready();
+  await apply(user, "10");
+  await hoverPreview(user, "Izanami Belt");
+  expect(
+    within(library()).getByRole("button", {
+      name: "Izanami Belt — semantic match",
+    }),
+  ).toHaveTextContent("MATCH · BASE, R2");
+  expect(previewStage("Izanami Belt")).toBe("BASE");
+});
+
+it("opens on the lowest matching stage when BASE does not match and R1 and R2 do", async () => {
+  const user = userEvent.setup();
+  const answer = vi.mocked(invoke).getMockImplementation()!;
+  const crystalis = ["BASE", "R1", "R2"].map((stage): EquipmentOption => ({
+    ...equipmentOptions[0],
+    set_id: "equipment_set:crystalis",
+    set_name: "Crystalis",
+    piece_id: "equipment_piece:crystalis_belt",
+    stage,
+    slot: "BELT",
+    weapon_kind: null,
+    name: "Belt",
+  }));
+  vi.mocked(invoke).mockImplementation(async (command, args) => {
+    if (command === "get_equipment_builder_options")
+      return {
+        pieces: [...equipmentOptions, ...crystalis],
+        sets: [],
+        semantic: equipmentSemantic,
+      };
+    if (command === "filter_equipment_sets") {
+      const q = (args as { query: { criteria: SemanticQuery["criteria"] } })
+        .query;
+      return {
+        scope: "6",
+        aggregation: "CUMULATIVE",
+        evaluated_sets: 1,
+        matches: [
+          setMatch("equipment_set:crystalis", "Crystalis", ["R1", "R2"], {
+            criteria: q.criteria,
+          } as SemanticQuery),
+        ],
+      };
+    }
+    return answer(command, args);
+  });
+  render(<EquipmentHarness />);
+  await ready();
+  await apply(user, "20");
+  await hoverPreview(user, "Crystalis Belt");
+  expect(
+    within(library()).getByRole("button", {
+      name: "Crystalis Belt — semantic match",
+    }),
+  ).toHaveTextContent("MATCH · R1, R2");
+  expect(previewStage("Crystalis Belt")).toBe("R1");
+});
+
 it("leaves the Current Loadout alone when the filter hides an equipped piece", async () => {
   const user = userEvent.setup();
   render(<EquipmentHarness />);

@@ -2474,6 +2474,39 @@ button.primary:hover:not(:disabled) {
   gap: 0.35rem;
   font-size: 13px;
 }
+.composition-standard {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.4rem;
+}
+.composition-parent {
+  font-weight: 600;
+}
+.composition-children {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+.composition-standard .composition-children,
+.composition-advanced > div {
+  padding-left: 1rem;
+  border-left: 1px solid #2f3646;
+}
+.composition-advanced {
+  flex: 1 1 100%;
+}
+.composition-advanced-toggle {
+  padding: 0.15rem 0.6rem;
+  font-size: 13px;
+}
+.composition-advanced > div {
+  margin-top: 0.5rem;
+}
+.composition-filter .composition-warning {
+  margin: 0 0 0.5rem;
+}
 .generated-variants {
   margin: 0.6rem 0;
 }
@@ -2723,27 +2756,27 @@ button.primary:hover:not(:disabled) {
 }
 
 /* Expanded structure summaries retain orientation while profiles replace one another. */
-.accessory-generator .compact-structure {
+.combination-card .compact-structure {
   margin: 0.3rem 0;
   font-size: 13px;
 }
 
 /* Only the first profile's query totals, for comparing collapsed structures. */
-.accessory-generator .combination-criteria {
+.combination-card .combination-criteria {
   margin: 0.65rem 0 0.3rem;
 }
-.accessory-generator .combination-criteria h4 {
+.combination-card .combination-criteria h4 {
   margin: 0 0 0.2rem;
   font-size: 12px;
   color: #a5aebc;
 }
-.accessory-generator .combination-criteria .generated-criteria > li {
+.combination-card .combination-criteria .generated-criteria > li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
   gap: 0.35rem 0.6rem;
   padding: 0.2rem 0;
 }
-.accessory-generator
+.combination-card
   .combination-criteria
   .generated-criteria
   > li
