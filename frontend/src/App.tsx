@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import {
+  accessoryGeneratorApi,
   api,
+  equipmentGeneratorApi,
   errorMessage,
   type Category,
   type Detail,
@@ -19,6 +21,7 @@ import {
   EquipmentGenerator,
   emptyGeneratorSession,
 } from "./EquipmentGenerator";
+import { useGeneratorSearch } from "./generatorSearch";
 import { t } from "./i18n";
 import { NinjaBuilder, emptyNinjaSession } from "./NinjaBuilder";
 import { RuntimeDetails } from "./RuntimeDetails";
@@ -502,6 +505,16 @@ export default function App() {
   const [accessoryGeneratorSession, setAccessoryGeneratorSession] = useState(
     emptyAccessoryGeneratorSession,
   );
+  // The searches belong here, not to the views: a first answer that is still being computed when
+  // the user leaves a Generator lands in its session and is there when they come back.
+  const equipmentSearch = useGeneratorSearch(
+    equipmentGeneratorApi,
+    setGeneratorSession,
+  );
+  const accessorySearch = useGeneratorSearch(
+    accessoryGeneratorApi,
+    setAccessoryGeneratorSession,
+  );
   return (
     <div className="app">
       <aside className="sidebar">
@@ -588,6 +601,7 @@ export default function App() {
           <EquipmentGenerator
             session={generatorSession}
             update={setGeneratorSession}
+            controller={equipmentSearch}
             builderDraft={loadout}
             onOpenInBuilder={(next) => {
               setLoadout(next);
@@ -598,6 +612,7 @@ export default function App() {
           <AccessoryGenerator
             session={accessoryGeneratorSession}
             update={setAccessoryGeneratorSession}
+            controller={accessorySearch}
             builderDraft={accessoryLoadout}
             onOpenInBuilder={(next) => {
               setAccessoryLoadout(next);

@@ -553,21 +553,26 @@ export const en = {
   egCriteriaHint:
     "Each criterion is checked against the total of the whole loadout: piece stats plus every set bonus the pieces activate. Flat values and percentages stay separate.",
   egGenerate: "Generate combinations",
-  egStop: "Stop",
   egTooMany: "A search takes at most {max} criteria.",
   egResults: "Generated combinations",
   egShowingFor: "Showing combinations where {query}.",
-  egSearching: "Searching… {states} states processed",
+  egSearching: "Searching…",
+  egLoadingDetails: "Loading combination details…",
   egFoundAll: "The whole pool was searched.",
-  egFoundMore: "More combinations follow in the same order.",
+  gsCombinationsOne: "1 Structural Combination",
+  gsCombinations: "{count} Structural Combinations",
+  gsCombinationsPartialOne:
+    "1 Structural Combination found before the work limit",
+  gsCombinationsPartial:
+    "{count} Structural Combinations found before the work limit",
+  gsPartialEmpty:
+    "The search reached its work limit before it could confirm any combination. That does not mean that none exists.",
   egOrderCombinations:
     "Combinations are ordered by your criteria, in the order you defined them, using the totals their stage profiles reach (larger first for ≥ and >, smaller first for ≤ and <). When those tie, a fixed key settles it; stages and reincarnations never order combinations.",
   egOrderPartial:
-    "The search reached its work limit before it could cover the whole query: combinations may be missing, and the order shown is partial and not final.",
+    "The search reached its work limit before it could cover the whole query: Structural Combinations may be missing, and the pages shown cover only those it found, in a partial order that is not final.",
   egLevels:
     "Three levels: a structural combination is only which sets take part and how many pieces each gives; its stage profiles are the mechanically different results that stages and reincarnations produce inside it; each profile stands for its concrete variants, the exact piece and stage of every slot.",
-  egCombinationsOne: "1 structural combination",
-  egCombinationsMany: "{count} structural combinations",
   egProfilesOne: "1 stage profile",
   egProfilesMany: "{count} stage profiles",
   egProfilesAtLeast: "at least {count} stage profiles",
@@ -576,8 +581,6 @@ export const en = {
   egNoResults: "No combination of the pool satisfies these criteria.",
   egNoCandidates:
     "No candidate for the {slots} slot: no complete loadout can be formed.",
-  egLoadMore: "Load more",
-  egContinue: "Continue searching",
   egLoadoutTitle: "Combination {n}",
   egProfileTitle: "Stage profile {n}",
   egBonuses: "Active set bonuses",
@@ -597,6 +600,7 @@ export const en = {
   egErrCriteria: "Invalid criteria",
   egErrLimit: "Invalid page size",
   egErrCursor: "The search can no longer be continued",
+  egErrSuperseded: "A newer search replaced this one",
   egErrPool: "Invalid candidate pool",
   egErrEvaluation: "Evaluation failed",
   egErrProfile: "Invalid stage profile",
@@ -657,9 +661,6 @@ export const en = {
     "Each criterion is checked against the whole loadout, measuring the contribution source chosen below. Flat values and percentages stay separate.",
   agSearchSettings: "Search settings",
   agCombinationPages: "Structural combinations pages",
-  agCombinationsCount: "{count} Structural Combinations",
-  agCombinationsAtLeast: "At least {count} Structural Combinations found",
-  agSearchIncomplete: "Search incomplete",
   agPageCounts: "On this page: {profiles} · {variants}",
   agProfileNavigation: "Stage profile navigation",
   agVariantNavigation: "Concrete variant navigation",

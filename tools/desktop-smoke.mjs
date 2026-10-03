@@ -2751,8 +2751,11 @@ test(
       await expect(
         page.getByText("The whole pool was searched."),
       ).toBeVisible();
-      await expect(page.getByTestId("result-counts")).toHaveText(
-        "8 structural combinations · 41 stage profiles · 49,359 concrete variants",
+      await expect(page.getByTestId("result-counts")).toContainText(
+        "8 Structural Combinations",
+      );
+      await expect(page.getByTestId("page-counts")).toHaveText(
+        "On this page: 41 stage profiles · 49,359 concrete variants",
       );
       const titles = await cards.evaluateAll((items) =>
         items.map((item) => item.getAttribute("aria-label")),
@@ -2805,8 +2808,11 @@ test(
       await chooseCompositions(["2 + 2 + 2"]);
       await page.getByRole("button", { name: "Generate combinations" }).click();
       await expect(cards).toHaveCount(1);
-      await expect(page.getByTestId("result-counts")).toHaveText(
-        "1 structural combination · 6 stage profiles · 9,720 concrete variants",
+      await expect(page.getByTestId("result-counts")).toContainText(
+        "1 Structural Combination",
+      );
+      await expect(page.getByTestId("page-counts")).toHaveText(
+        "On this page: 6 stage profiles · 9,720 concrete variants",
       );
       const only = await cards.evaluateAll((items) =>
         items.map((item) => item.querySelector(".composition").textContent),
@@ -2827,8 +2833,11 @@ test(
       await chooseCompositions(["2 + 2 + 2"]);
       await page.getByRole("button", { name: "Generate combinations" }).click();
       await expect(cards).toHaveCount(1);
-      await expect(page.getByTestId("result-counts")).toHaveText(
-        "1 structural combination · 6 stage profiles · 9,720 concrete variants",
+      await expect(page.getByTestId("result-counts")).toContainText(
+        "1 Structural Combination",
+      );
+      await expect(page.getByTestId("page-counts")).toHaveText(
+        "On this page: 6 stage profiles · 9,720 concrete variants",
       );
 
       // Level 1: the structural combination.
@@ -3126,7 +3135,8 @@ test(
       const structuralPager = page
         .getByRole("navigation", { name: "Structural combinations pages" })
         .first();
-      await expect(structuralPager).toContainText("Page 1 of at least 2");
+      // The ranking is made once: its two pages are known from the first answer.
+      await expect(structuralPager).toContainText("Page 1 of 2");
       await expect(
         structuralPager.getByRole("button", { name: "Previous", exact: true }),
       ).toBeDisabled();

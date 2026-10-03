@@ -21,12 +21,23 @@ import {
   type AccessoryVariantsPage,
   type ContributionSource,
   type MatchMode,
-  type PageCounts,
   type Relevance,
   type SemanticOptions,
 } from "./api";
 import { CollapsibleSection } from "./CollapsibleSection";
-import { count, profilesText, upper, variantsText } from "./EquipmentGenerator";
+import {
+  CombinationPager,
+  SearchNotices,
+  SearchSummary,
+  busy,
+  count,
+  firstNumber,
+  profilesText,
+  upper,
+  variantsText,
+  type GeneratorSearch,
+  type GeneratorSearchController,
+} from "./generatorSearch";
 import { t, tf } from "./i18n";
 import { DetailsPopover } from "./ItemDetailsPopover";
 import { Media } from "./Media";
@@ -65,28 +76,19 @@ import { useBuilderOptions } from "./useBuilderOptions";
 
 const COMBINATIONS_PAGE_SIZE = 10;
 
-/** One visible page and cached visited pages. The query is frozen when the search starts. */
-export interface AccessorySearchState {
-  query: AccessoryGeneratorQuery;
-  results: AccessoryGeneratedCombination[];
-  page: number;
-  requestedPage: number;
-  pages: AccessoryGeneratorPage[];
-  totalCombinations: number;
-  /** Counts of the visible page only, supplied by Rust. */
-  counts: PageCounts;
-  /** Where to continue; `null` once the whole pool has been examined. */
-  cursor: AccessoryLoadout | null;
-  status: "running" | "idle" | "failed";
-  done: boolean;
-  /** Rust ordered every combination of the query (false: its search limit was reached). */
-  orderComplete: boolean;
-  /** Aggregate states processed so far (every page adds its own). */
-  states: number;
-  emptySlots: string[];
-  emptyPairs: string[];
-  error?: string;
-}
+/**
+ * One search: its frozen query, the pages of Structural Combinations Rust expanded from its ranking
+ * and which one is shown (see `generatorSearch.tsx`).
+ */
+export type AccessorySearchState = GeneratorSearch<
+  AccessoryGeneratorQuery,
+  AccessoryGeneratorPage
+>;
+export type AccessorySearchController = GeneratorSearchController<
+  AccessoryGeneratorQuery,
+  AccessoryGeneratorPage,
+  AccessoryGeneratorSession
+>;
 /** Viewer state and visited windows belong to this search, never to another profile/query. */
 interface AccessoryGeneratorUi {
   combinations: Record<string, { open: boolean; profile: number }>;
@@ -157,108 +159,6 @@ const sourceText = (source: ContributionSource) =>
 const relevanceText = (relevance: Relevance) =>
   t(relevance === "ANY_VALID" ? "agRelevanceAny" : "agRelevanceEvery");
 
-/**
- * Runs the search one page of combinations at a time, from the cursor Rust returned. Rust lists the
- * combinations in a fixed order; visited pages are cached and only the visible page is rendered.
- * Paging never reorders the results. Starting another search, stopping or leaving the view makes every
- * older answer irrelevant.
- */
-function useSearch(
-  update: Dispatch<SetStateAction<AccessoryGeneratorSession>>,
-) {
-  const token = useRef(0);
-  const publish = (search: AccessorySearchState) =>
-    update((session) => ({ ...session, search }));
-  const stop = () => {
-    token.current++;
-    update((session) =>
-      session.search?.status === "running"
-        ? { ...session, search: { ...session.search, status: "idle" } }
-        : session,
-    );
-  };
-  // Leaving the view stops the search but keeps what it found and where it would resume.
-  useEffect(() => stop, []);
-  async function run(
-    previous: AccessorySearchState | undefined,
-    query: AccessoryGeneratorQuery,
-    requestedPage = 1,
-  ) {
-    const mine = ++token.current;
-    const state: AccessorySearchState = previous
-      ? { ...previous, requestedPage, status: "running", error: undefined }
-      : {
-          query,
-          results: [],
-          page: 1,
-          requestedPage,
-          pages: [],
-          totalCombinations: 0,
-          counts: { combinations: 0, profiles: 0, variants: 0, complete: true },
-          cursor: null,
-          status: "running",
-          done: false,
-          orderComplete: true,
-          states: 0,
-          emptySlots: [],
-          emptyPairs: [],
-        };
-    publish(state);
-
-    try {
-      const page = await accessoryGeneratorApi.generate({
-        query: state.query,
-        cursor: previous?.pages[requestedPage - 2]?.next_cursor ?? null,
-        limit: COMBINATIONS_PAGE_SIZE,
-      });
-      if (mine !== token.current) return;
-      publish({
-        ...state,
-        results: page.combinations,
-        page: requestedPage,
-        pages: [...state.pages.slice(0, requestedPage - 1), page],
-        totalCombinations: page.total_combinations,
-        counts: page.counts,
-        cursor: page.next_cursor,
-        status: "idle",
-        done: !page.has_more,
-        orderComplete: state.orderComplete && page.order_complete,
-        states: state.states + page.stats.states_processed,
-        emptySlots: page.stats.empty_slots,
-        emptyPairs: page.stats.empty_pairs,
-      });
-    } catch (error) {
-      if (mine === token.current)
-        publish({ ...state, status: "failed", error: errorMessage(error) });
-    }
-  }
-  return {
-    start: (session: AccessoryGeneratorSession) => {
-      // Everything opened for the previous search, and its pages, belongs to it.
-      update((s) => ({ ...s, ui: emptyAccessoryGeneratorUi() }));
-      return run(undefined, toQuery(session));
-    },
-    go: (search: AccessorySearchState, page: number) => {
-      const cached = search.pages[page - 1];
-      if (cached) {
-        token.current++;
-        publish({
-          ...search,
-          page,
-          requestedPage: page,
-          results: cached.combinations,
-          counts: cached.counts,
-          cursor: cached.next_cursor,
-          done: !cached.has_more,
-          status: "idle",
-          error: undefined,
-        });
-      } else return run(search, search.query, page);
-    },
-    stop,
-  };
-}
-
 /** A radio group of two or three choices, each with its explanation. */
 function Choice<T extends string>({
   legend,
@@ -309,11 +209,14 @@ function Choice<T extends string>({
 export function AccessoryGenerator({
   session,
   update,
+  controller,
   builderDraft,
   onOpenInBuilder,
 }: {
   session: AccessoryGeneratorSession;
   update: Dispatch<SetStateAction<AccessoryGeneratorSession>>;
+  /** Starts searches and moves between pages; it lives in the application, above this view. */
+  controller: AccessorySearchController;
   /** The Accessory Builder's current draft, to avoid replacing it silently. */
   builderDraft: AccessoryLoadout;
   /** Receives a COPY of a loadout; the builder then owns it (no live link). */
@@ -321,7 +224,6 @@ export function AccessoryGenerator({
 }) {
   const options = useBuilderOptions(accessoryGeneratorApi.options);
   const data = options.data;
-  const search = useSearch(update);
   const semantic = data && semanticOptionsOf(data, session.source);
   useEffect(() => {
     if (data && !session.seeded)
@@ -365,7 +267,6 @@ export function AccessoryGenerator({
     });
   };
 
-  const running = session.search?.status === "running";
   const valid =
     session.criteria.length > 0 &&
     session.criteria.every((c) => validNumber(c.value));
@@ -503,24 +404,25 @@ export function AccessoryGenerator({
                 <button
                   type="button"
                   className="primary"
-                  disabled={!valid || tooMany || running}
-                  onClick={() => search.start(session)}
+                  disabled={!valid || tooMany}
+                  onClick={() =>
+                    controller.start(
+                      toQuery(session),
+                      COMBINATIONS_PAGE_SIZE,
+                      (s) => ({ ...s, ui: emptyAccessoryGeneratorUi() }),
+                    )
+                  }
                 >
                   {t("egGenerate")}
                 </button>
-                {running && (
-                  <button type="button" onClick={search.stop}>
-                    {t("egStop")}
-                  </button>
-                )}
               </div>
             </CollapsibleSection>
             <Results
               options={data}
               search={session.search}
+              controller={controller}
               builderDraft={builderDraft}
               onOpenInBuilder={onOpenInBuilder}
-              onPage={search.go}
               ui={session.ui}
               setUi={setUi}
             />
@@ -540,65 +442,40 @@ interface UiProps {
 function Results({
   options,
   search,
+  controller,
   builderDraft,
   onOpenInBuilder,
-  onPage,
   ui,
   setUi,
 }: {
   options: AccessoryGeneratorOptions;
   search?: AccessorySearchState;
+  controller: AccessorySearchController;
   builderDraft: AccessoryLoadout;
   onOpenInBuilder: (loadout: AccessoryLoadout) => void;
-  onPage: (search: AccessorySearchState, page: number) => void;
 } & UiProps) {
   if (!search) return null;
   // Chips read the stats of the source the search was started with, not the form's current one.
   const semantic = semanticOptionsOf(options, search.query.source);
-  const running = search.status === "running";
-  const found = search.results.length;
-  const pages = Math.max(
-    1,
-    Math.ceil(search.totalCombinations / COMBINATIONS_PAGE_SIZE),
-  );
-  const from = (search.page - 1) * COMBINATIONS_PAGE_SIZE + 1;
-  const pagination = found > 0 && (
-    <div
-      className="variants-pages"
-      role="navigation"
-      aria-label={t("agCombinationPages")}
-    >
-      <button
-        type="button"
-        disabled={running || search.page === 1}
-        onClick={() => onPage(search, search.page - 1)}
-      >
-        {t("egPreviousPage")}
-      </button>
-      <span className="page-indicator" aria-live="polite">
-        {tf(search.orderComplete ? "egPageOf" : "egPageOfAtLeast", {
-          page: search.page,
-          pages,
-        })}
-      </span>
-      <button
-        type="button"
-        disabled={running || search.done}
-        onClick={() => onPage(search, search.page + 1)}
-      >
-        {t("egNextPage")}
-      </button>
-    </div>
+  const visible = search.pages[search.page]?.combinations ?? [];
+  const first = firstNumber(search);
+  const pager = (
+    <CombinationPager
+      search={search}
+      onPage={(page) => controller.go(search, page)}
+    />
   );
   const headline = search.query.criteria
     .map((c) => chipText(semantic, c))
     .join(search.query.match_mode === "ALL" ? " AND " : " OR ");
+  const emptySlots = search.stats?.empty_slots ?? [];
+  const emptyPairs = search.stats?.empty_pairs ?? [];
   return (
     <section
       className="generator-results"
       role="region"
       aria-label={t("egResults")}
-      aria-busy={running}
+      aria-busy={busy(search)}
     >
       <h2>{t("egResults")}</h2>
       <p className="muted">
@@ -612,85 +489,33 @@ function Results({
       <p className="muted generator-order" data-testid="combinations-order">
         {t("agOrderCombinations")}
       </p>
-      {search.pages.length > 0 && (
-        <p className="generator-counts" data-testid="result-counts">
-          <strong>
-            {tf(
-              search.orderComplete
-                ? "agCombinationsCount"
-                : "agCombinationsAtLeast",
-              { count: count(search.totalCombinations) },
-            )}
-          </strong>
-          {found > 0 && (
-            <>
-              <span className="muted" data-testid="combinations-range">
-                {tf(
-                  search.orderComplete
-                    ? "egVariantsShowing"
-                    : "egVariantsShowingMin",
-                  {
-                    from: count(from),
-                    to: count(from + found - 1),
-                    total: count(search.totalCombinations),
-                  },
-                )}
-              </span>
-              <span className="muted" data-testid="page-counts">
-                {tf("agPageCounts", {
-                  profiles: profilesText(
-                    search.counts.profiles,
-                    search.counts.complete,
-                  ),
-                  variants: variantsText(
-                    search.counts.variants,
-                    search.counts.complete,
-                  ),
-                })}
-              </span>
-            </>
-          )}
-        </p>
-      )}
-      <p role="status" className="generator-status">
-        {running
-          ? tf("egSearching", { states: count(search.states) })
-          : search.status === "failed"
-            ? ""
-            : !search.orderComplete
-              ? t("agSearchIncomplete")
-              : search.pages.length > 0
-                ? search.totalCombinations
-                  ? t("egFoundAll")
-                  : search.emptySlots.length
-                    ? tf("egNoCandidates", {
-                        slots: search.emptySlots.join(", "),
-                      })
-                    : search.emptyPairs.length
-                      ? tf("agNoCandidates", {
-                          pairs: search.emptyPairs.join(", "),
-                        })
-                      : t("egNoResults")
-                : ""}
-      </p>
-      {!search.orderComplete && (
-        <p role="note" className="notice" data-testid="order-partial">
-          {t("egOrderPartial")}
-        </p>
-      )}
-      {search.error && (
-        <div role="alert" className="error">
-          {search.error}
-        </div>
-      )}
-      {pagination}
-      <ol className="generated-list" start={from}>
-        {search.results.map((combination, index) => (
+      <SearchSummary search={search} />
+      <SearchNotices
+        search={search}
+        emptyNotice={
+          emptySlots.length
+            ? tf("egNoCandidates", { slots: emptySlots.join(", ") })
+            : emptyPairs.length
+              ? tf("agNoCandidates", { pairs: emptyPairs.join(", ") })
+              : null
+        }
+        onRetry={() =>
+          search.pages[1]
+            ? controller.go(search, search.requested)
+            : controller.start(search.query, search.pageSize, (s) => ({
+                ...s,
+                ui: emptyAccessoryGeneratorUi(),
+              }))
+        }
+      />
+      {pager}
+      <ol className="generated-list" start={first}>
+        {visible.map((combination, index) => (
           <CombinationCard
             key={combination.id}
             combination={combination}
             query={search.query}
-            number={from + index}
+            number={first + index}
             pageSize={options.variants_page_size}
             options={semantic}
             builderDraft={builderDraft}
@@ -700,15 +525,7 @@ function Results({
           />
         ))}
       </ol>
-      {pagination}
-      {search.status === "failed" && (
-        <button
-          type="button"
-          onClick={() => onPage(search, search.requestedPage)}
-        >
-          {t("retry")}
-        </button>
-      )}
+      {pager}
     </section>
   );
 }

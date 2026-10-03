@@ -150,6 +150,7 @@ export function errorMessage(error: unknown): string {
       INVALID_CRITERIA: t("egErrCriteria"),
       INVALID_LIMIT: t("egErrLimit"),
       INVALID_CURSOR: t("egErrCursor"),
+      SUPERSEDED: t("egErrSuperseded"),
       INVALID_POOL: t("egErrPool"),
       INVALID_PROFILE: t("egErrProfile"),
       INVALID_PAGE: t("egErrPage"),
@@ -266,10 +267,19 @@ export interface GeneratorQuery {
   /** Pieces per set, largest first (`[2, 2, 2]`); empty means every composition. */
   compositions: number[][];
 }
-export interface GeneratorRequest {
+/** A new search: Rust ranks the query once and answers with its first page. */
+export interface GeneratorSearchRequest {
   query: GeneratorQuery;
-  /** The `next_cursor` of the previous answer, unchanged. */
-  cursor?: EquipmentLoadout | null;
+  /** Structural Combinations per page. */
+  limit?: number;
+}
+/** Any page of a search already started; the query lets Rust rebuild a session that is gone. */
+export interface GeneratorPageRequest {
+  query: GeneratorQuery;
+  /** Opaque: the `session` of an earlier answer, unchanged. */
+  session: string;
+  /** Counted from 1. */
+  page: number;
   limit?: number;
 }
 export interface GeneratedLoadout {
@@ -355,16 +365,25 @@ export interface SearchStatsDto {
   empty_slots: string[];
   elapsed_ms: number;
 }
+/**
+ * One page of the Structural Combinations of a search session (M9.2). The ranking is made once; the
+ * number of pages, and the total, are known from the first answer.
+ */
 export interface GeneratorPage {
-  combinations: GeneratedCombination[];
-  counts: PageCounts;
-  next_cursor: EquipmentLoadout | null;
-  has_more: boolean;
+  /** Opaque identifier of the Rust session the page came from. */
+  session: string;
+  page: number;
+  page_size: number;
+  page_count: number;
+  /** Structural Combinations in the ranking; exact when `order_complete`, otherwise those found before the limit. */
+  total_combinations: number;
   /**
-   * The search examined every loadout of the query, so the order covers every combination. When
-   * false it reached its limit: the combinations were ordered among themselves and others may exist.
+   * The ranking examined the whole query, so the order covers every combination. When false it
+   * reached its work limit: the combinations were ordered among themselves and others may exist.
    */
   order_complete: boolean;
+  combinations: GeneratedCombination[];
+  counts: PageCounts;
   stats: SearchStatsDto;
 }
 export interface VariantsRequest {
@@ -391,8 +410,10 @@ export interface VariantsPage {
 }
 export const equipmentGeneratorApi = {
   options: () => invoke<GeneratorOptions>("get_equipment_generator_options"),
-  generate: (request: GeneratorRequest) =>
-    invoke<GeneratorPage>("generate_equipment_loadouts", { request }),
+  start: (request: GeneratorSearchRequest) =>
+    invoke<GeneratorPage>("start_equipment_search", { request }),
+  page: (request: GeneratorPageRequest) =>
+    invoke<GeneratorPage>("get_equipment_search_page", { request }),
   variants: (request: VariantsRequest) =>
     invoke<VariantsPage>("list_equipment_profile_variants", { request }),
 };
@@ -508,10 +529,19 @@ export interface AccessoryGeneratorQuery {
   source: ContributionSource;
   relevance: Relevance;
 }
+/** A new search: Rust ranks the query once and answers with its first page. */
 export interface AccessoryGeneratorRequest {
   query: AccessoryGeneratorQuery;
-  /** The `next_cursor` of the previous answer, unchanged. */
-  cursor?: AccessoryLoadout | null;
+  /** Structural Combinations per page. */
+  limit?: number;
+}
+/** Any page of a search already started; the query lets Rust rebuild a session that is gone. */
+export interface AccessoryPageRequest {
+  query: AccessoryGeneratorQuery;
+  /** Opaque: the `session` of an earlier answer, unchanged. */
+  session: string;
+  /** Counted from 1. */
+  page: number;
   limit?: number;
 }
 /** The set of one pair of a structural combination. */
@@ -596,15 +626,19 @@ export interface AccessorySearchStats {
   empty_pairs: string[];
   elapsed_ms: number;
 }
+/** One page of the Structural Combinations of a search session (M9.2); the total is known from the first answer. */
 export interface AccessoryGeneratorPage {
-  combinations: AccessoryGeneratedCombination[];
-  /** Global ranking count; exact only when order_complete, otherwise a lower bound. */
+  /** Opaque identifier of the Rust session the page came from. */
+  session: string;
+  page: number;
+  page_size: number;
+  page_count: number;
+  /** Structural Combinations in the ranking; exact when order_complete, otherwise those found before the limit. */
   total_combinations: number;
-  counts: PageCounts;
-  next_cursor: AccessoryLoadout | null;
-  has_more: boolean;
   /** False: the search reached its work limit; combinations may be missing, the order is partial. */
   order_complete: boolean;
+  combinations: AccessoryGeneratedCombination[];
+  counts: PageCounts;
   stats: AccessorySearchStats;
 }
 export interface AccessoryVariantsRequest {
@@ -628,8 +662,10 @@ export interface AccessoryVariantsPage {
 export const accessoryGeneratorApi = {
   options: () =>
     invoke<AccessoryGeneratorOptions>("get_accessory_generator_options"),
-  generate: (request: AccessoryGeneratorRequest) =>
-    invoke<AccessoryGeneratorPage>("generate_accessory_loadouts", { request }),
+  start: (request: AccessoryGeneratorRequest) =>
+    invoke<AccessoryGeneratorPage>("start_accessory_search", { request }),
+  page: (request: AccessoryPageRequest) =>
+    invoke<AccessoryGeneratorPage>("get_accessory_search_page", { request }),
   variants: (request: AccessoryVariantsRequest) =>
     invoke<AccessoryVariantsPage>("list_accessory_profile_variants", {
       request,

@@ -13,6 +13,7 @@ use crate::{
     },
     presentation,
     preview::{PiecePreviewDto, stage_label},
+    search_session::{SearchEntry, SearchSlot, page_count},
     semantic_filter::{
         ContributionPartDto, CriterionResultDto, SemanticStatDto, amount, kind_label, stat_rows,
     },
@@ -22,12 +23,13 @@ pub use engine::equipment_generator::{GeneratorError, GeneratorQuery, StageProfi
 use engine::{
     equipment_generator::{
         EquipmentSolver, GeneratedCombination, GeneratedLoadout, GeneratedProfile, MAX_CRITERIA,
-        generator_contribution_kinds, possible_compositions,
+        StructuralRanking, generator_contribution_kinds, possible_compositions,
     },
     equipment_pool::catalogue_pool,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
+use std::sync::Arc;
 
 /// Results a page holds when the request does not say, and the most it may ask for.
 pub const PAGE_SIZE: usize = 20;
@@ -289,9 +291,16 @@ pub fn variants(
     let snapshot = repository
         .snapshot()?
         .ok_or("Catalogue has not been imported")?;
-    let sets = equipment_sets(&snapshot);
+    variants_for_snapshot(&snapshot, request)
+}
+/// The same page of Concrete Variants from a catalogue snapshot the caller already holds.
+pub fn variants_for_snapshot(
+    snapshot: &CatalogueSnapshot,
+    request: &VariantsRequest,
+) -> AppResult<VariantsPageDto> {
+    let sets = equipment_sets(snapshot);
     let pool = catalogue_pool(&sets)?;
-    variants_from_pool(&snapshot, &sets, &pool, request)
+    variants_from_pool(snapshot, &sets, &pool, request)
 }
 
 fn checked_limit(limit: Option<usize>) -> AppResult<usize> {
@@ -357,6 +366,194 @@ pub(crate) fn generate_from_pool(
         stats: stats_dto(&page.stats, started),
     })
 }
+// -- Search sessions (M9.2) -----------------------------------------------------------------------
+
+/// A new search: the query to rank and how many Structural Combinations a page holds.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SearchRequest {
+    pub query: GeneratorQuery,
+    /// Structural Combinations per page (1 to `MAX_PAGE_SIZE`, `PAGE_SIZE` when absent).
+    #[serde(default)]
+    pub limit: Option<usize>,
+}
+/// A page of a search that was started before. The query travels with it so that a session that no
+/// longer exists can be rebuilt; `session` is opaque.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SearchPageRequest {
+    pub query: GeneratorQuery,
+    pub session: String,
+    /// Counted from 1.
+    pub page: usize,
+    #[serde(default)]
+    pub limit: Option<usize>,
+}
+pub type SearchPageDto = crate::search_session::SearchPageDto<CombinationDto, SearchStatsDto>;
+/// The Equipment Generator's session slot: at most one search at a time.
+pub type EquipmentSearches = SearchSlot<EquipmentSearch>;
+
+/// What one Equipment search keeps: the ranking of the query over the whole catalogue and the owned
+/// inputs a page needs to be expanded from it (the solver borrows them, so it is rebuilt for each
+/// page; that costs a few milliseconds and never ranks).
+pub struct EquipmentSearch {
+    snapshot: Arc<CatalogueSnapshot>,
+    query: GeneratorQuery,
+    pool: Vec<EquipmentSelection>,
+    ranking: StructuralRanking,
+}
+impl EquipmentSearch {
+    /// Ranks the query over the whole catalogue: the one expensive step of a search.
+    pub fn build(snapshot: Arc<CatalogueSnapshot>, query: GeneratorQuery) -> AppResult<Self> {
+        Self::build_with(snapshot, query, |solver| solver)
+    }
+    /// The same under a lowered work cap of the ranking walk, so that a partial ranking can be
+    /// provoked on a small catalogue. For tests.
+    pub fn build_capped(
+        snapshot: Arc<CatalogueSnapshot>,
+        query: GeneratorQuery,
+        states: u64,
+        transitions: u64,
+    ) -> AppResult<Self> {
+        Self::build_with(snapshot, query, |solver| {
+            solver.with_rank_caps(states, transitions)
+        })
+    }
+    fn build_with(
+        snapshot: Arc<CatalogueSnapshot>,
+        query: GeneratorQuery,
+        configure: impl for<'a> FnOnce(EquipmentSolver<'a>) -> EquipmentSolver<'a>,
+    ) -> AppResult<Self> {
+        let (ranking, pool) = {
+            let sets = equipment_sets(&snapshot);
+            let pool = catalogue_pool(&sets)?;
+            let solver = configure(EquipmentSolver::new(&query, &pool, &sets, &snapshot.stats)?);
+            (solver.rank()?, pool)
+        };
+        Ok(Self {
+            snapshot,
+            query,
+            pool,
+            ranking,
+        })
+    }
+    /// Structural Combinations in the ranking.
+    pub fn total_combinations(&self) -> usize {
+        self.ranking.len()
+    }
+    pub fn order_complete(&self) -> bool {
+        self.ranking.is_complete()
+    }
+    /// Bytes the ranking keeps (the part of a session that grows with the query).
+    pub fn retained_bytes(&self) -> usize {
+        self.ranking.len() * StructuralRanking::bytes_per_entry()
+    }
+    /// Expands one page from the ranking; `with_ranking_work` adds what the ranking cost to the
+    /// stats (the first answer of a search).
+    pub fn page(
+        &self,
+        session: &str,
+        page: usize,
+        limit: usize,
+        with_ranking_work: bool,
+        started: std::time::Instant,
+    ) -> AppResult<SearchPageDto> {
+        let total = self.ranking.len();
+        let pages = page_count(total, limit);
+        if page == 0 || (page > pages && page > 1) {
+            return Err(GeneratorError::InvalidPage(format!(
+                "Page {page} does not exist: the search has {pages} pages"
+            ))
+            .into());
+        }
+        let start = (page - 1) * limit;
+        let sets = equipment_sets(&self.snapshot);
+        let solver = EquipmentSolver::new(&self.query, &self.pool, &sets, &self.snapshot.stats)?;
+        let slice = solver.combinations_slice(&self.ranking, start, start + limit)?;
+        let available = options(&self.snapshot)?;
+        let set_name = set_namer(&sets);
+        let combinations = slice
+            .combinations
+            .iter()
+            .map(|c| present_combination(c, &available, &set_name, &self.snapshot.stats))
+            .collect::<AppResult<Vec<_>>>()?;
+        let counts = PageCountsDto {
+            combinations: combinations.len(),
+            profiles: combinations.iter().map(|c| c.profile_count).sum(),
+            variants: combinations.iter().map(|c| c.variant_count).sum(),
+            complete: combinations.iter().all(|c| c.complete),
+        };
+        let ranking = self.ranking.stats();
+        let mut stats = stats_dto(&slice.stats, started);
+        stats.pool_size = ranking.pool_size;
+        stats.search_space = ranking.search_space;
+        stats.empty_slots = ranking
+            .empty_slots
+            .iter()
+            .map(|s| presentation::label(&enum_text(s)))
+            .collect();
+        if with_ranking_work {
+            stats.states_processed += ranking.states_processed;
+            stats.transitions_considered += ranking.transitions_considered;
+            stats.states_pruned += ranking.states_pruned;
+        }
+        Ok(SearchPageDto {
+            session: session.to_string(),
+            page,
+            page_size: limit,
+            page_count: pages,
+            total_combinations: total,
+            order_complete: self.ranking.is_complete(),
+            combinations,
+            counts,
+            stats,
+        })
+    }
+}
+/// Identifies the query and the catalogue a session answers.
+fn search_key(snapshot: &CatalogueSnapshot, query: &GeneratorQuery) -> AppResult<String> {
+    Ok(format!(
+        "{}@{}#{}|{}",
+        snapshot.info.id,
+        snapshot.info.version,
+        snapshot.contents.len(),
+        serde_json::to_string(query)?
+    ))
+}
+/// Generate: ranks the query once, keeps the ranking as the Generator's session (replacing the
+/// previous one) and answers with its first page.
+pub fn start_search(
+    slot: &EquipmentSearches,
+    snapshot: &Arc<CatalogueSnapshot>,
+    request: &SearchRequest,
+) -> AppResult<SearchPageDto> {
+    let started = std::time::Instant::now();
+    let limit = checked_limit(request.limit)?;
+    let key = search_key(snapshot, &request.query)?;
+    let entry = slot.start(key, || {
+        EquipmentSearch::build(snapshot.clone(), request.query.clone())
+    })?;
+    entry.value.page(&entry.id, 1, limit, true, started)
+}
+/// Next, Previous or any page of a search: expands it from the session without ranking again. If
+/// the session no longer exists, the ranking is rebuilt for the query the request carries.
+pub fn search_page(
+    slot: &EquipmentSearches,
+    snapshot: &Arc<CatalogueSnapshot>,
+    request: &SearchPageRequest,
+) -> AppResult<SearchPageDto> {
+    let started = std::time::Instant::now();
+    let limit = checked_limit(request.limit)?;
+    let key = search_key(snapshot, &request.query)?;
+    let entry: Arc<SearchEntry<EquipmentSearch>> =
+        slot.find_or_rebuild(&request.session, &key, || {
+            EquipmentSearch::build(snapshot.clone(), request.query.clone())
+        })?;
+    entry
+        .value
+        .page(&entry.id, request.page, limit, false, started)
+}
+
 pub(crate) fn variants_from_pool(
     snapshot: &CatalogueSnapshot,
     sets: &[&EquipmentSetDefinition],

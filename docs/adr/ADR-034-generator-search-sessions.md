@@ -1,0 +1,28 @@
+# ADR-034 — Generator search sessions and a cached ranking
+
+**Status:** accepted and implemented in M9.2 (2026-10-03, closed after the user's manual review). Applies to the Equipment Generator (ADR-031/032) and the Accessory Generator (ADR-033).
+
+## Context
+
+Both Generators list Structural Combinations in a fixed order that needs one ranking walk over the whole query (`rank_structures`). The stateless cursor of M8/M9 made every page request run that walk again, discard it and expand only the structures of the requested page. Measured over the 185-definition catalogue, the ranking was 93–99.9 % of every page (milliseconds for the standard Equipment compositions, 2.6–9 s for every-composition Equipment and wide Accessory queries) while expanding a page from known structures cost a few milliseconds. The catalogue lock (`DesktopState`) was also held for the whole computation, so a long search froze images, details and Builders, and a response whose view had been left was lost.
+
+## Decision
+
+1. **Rank once, expand per page (engine).** `EquipmentSolver::rank` / `AccessorySolver::rank` run the existing ranking walk, with its caps and order unchanged, and return an opaque `StructuralRanking`; `combinations_slice(&ranking, start, end)` expands exactly the structures at those positions (`build_combination`, `confirm` and the canonical evaluator keep the same authority). `combinations_page(cursor, limit)` stays as the wrapper that ranks and then expands, with the cursor semantics and results it always had (it is the oracle the new path is tested against).
+2. **Compact ranking.** A ranking entry keeps only the structure and the canonical first loadout as candidate indices (`u16`): 36 bytes in Equipment and 24 in Accessories (it was 168 with the query vector and machine-word indices). The query vector only decided the position in the order, which the position in the list carries. A ranking is checked against the shape of the solver it is expanded with.
+3. **One temporary session per Generator (application).** `SearchSlot<S>` keeps at most one `SearchEntry` (opaque id, key of query + catalogue, the Generator's own data: owned snapshot `Arc`, pool, query, ranking). Generate (`start`) replaces it. Nothing is persisted, kept as history or shared between runs.
+4. **Latest request wins; no concurrent rankings.** Every start takes a ticket. A start that is replaced while waiting never builds, one replaced while building publishes nothing (`SUPERSEDED`). Both Generators share one `ComputeGate`: two rankings never run together, because each can need gigabytes for a moment. The gate is not `DesktopState`: nothing else waits for it. There is no cooperative cancellation of the solver (out of scope): an abandoned ranking finishes and is discarded.
+5. **Sessions are an optimization, not a dependency.** A page request carries the session id and the query. If the session is gone, or belongs to another query or catalogue, the ranking is rebuilt for the query carried (identical result; a rebuilt session is kept only if the slot is empty, so a late request of an older search can never displace a newer one).
+6. **No catalogue lock for heavy work (Tauri).** The catalogue is immutable while the application runs (installation happens at startup, before any command), so `GeneratorState` reads one snapshot, shares it as `Arc` and the Generator commands (search, page, variants) run on blocking threads without `DesktopState`.
+7. **Pages are known from the first answer (contract).** `SearchPageDto` carries `session`, `page`, `page_size`, `page_count`, `total_combinations` and `order_complete`. With `order_complete == false` the total and the page count describe the partial ranking actually obtained and the interface warns separately; a partial ranking with no combination is not reported as "nothing satisfies the criteria".
+8. **Frontend: one lifecycle above the views.** `useGeneratorSearch` lives in `App` next to the session state, so a response always lands in the session, mounted view or not. It keeps expanded pages (never changed once received), shows the requested page only when it arrives and drops responses of an older search by generation.
+
+9. **No Stop, no Load more, no per-page controls.** With the ranking made once there is nothing to resume, so Stop and "Load more" are gone; Generate stays available while a search runs and the latest wins (an abandoned ranking finishes and is discarded). The frontend keeps only the pages received (`Record<page, Page>`) and the pager is Previous / `Page X of Y` / Next, so a ranking of hundreds of thousands of pages costs nothing proportional to its page count.
+10. **A partial ranking is never presented as complete.** `order_complete == false` shows a separate work-limit warning; "The whole pool was searched." is shown only for a complete ranking; a partial ranking with N = 0 says it stopped before confirming any combination, not that none exists.
+
+## Consequences
+
+- A page after the first costs the expansion of its structures (milliseconds) plus presentation and IPC; no prefetch or background generation is needed.
+- The Equipment and Accessory searches are two small structures (`EquipmentSearch`, `AccessorySearch`) over the same slot, gate, DTO and frontend lifecycle; the solvers stay separate.
+- The first answer of a very wide query costs its whole ranking (about a minute was observed for the widest every-composition Equipment query); accepted by the user, with no special pager or result limit.
+- Known limits, unchanged: the ranking walk still has its caps and can need gigabytes transiently for very wide queries (now once per search, never concurrently); the page total of a wide Accessory query can be very large.

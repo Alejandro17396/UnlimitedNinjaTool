@@ -454,6 +454,9 @@ pub struct AccessorySolver<'a> {
     profile_cap: WorkCap,
     empty_slots: Vec<AccessorySlot>,
     empty_pairs: Vec<AttributeFamily>,
+    /// Ranking walks this solver ran (tests prove a page is expanded without another one).
+    #[cfg(feature = "reference")]
+    rank_calls: std::sync::atomic::AtomicU64,
     #[cfg_attr(not(feature = "reference"), allow(dead_code))]
     origin: (AccessoryGeneratorQuery, Vec<AccessorySelection>),
 }
@@ -564,6 +567,64 @@ struct Ranking {
     order: Vec<(CombinationOrder, [usize; DEPTH])>,
     complete: bool,
     stats: AccessorySearchStats,
+}
+
+/// One Structural Combination of a ranking, reduced to what a page needs: its structure (to expand
+/// it) and its canonical first loadout (as candidate indices, to confirm it and to name the cursor).
+/// The query vector only decided the position in the listing order, which the position in the
+/// ranking already carries.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct RankedStructure {
+    structure: [u16; UNITS],
+    first: [u16; DEPTH],
+}
+impl RankedStructure {
+    fn path(&self) -> [usize; DEPTH] {
+        self.first.map(usize::from)
+    }
+}
+/// The Structural Combinations of a query in listing order, as one ranking walk found them, kept
+/// compactly so that any page can be expanded from it without walking again. It is plain data
+/// (never mutated after `AccessorySolver::rank`) and only means something to a solver built from
+/// the same query, pool and definitions, which `combinations_slice` checks.
+#[derive(Debug, Clone)]
+pub struct StructuralRanking {
+    entries: Vec<RankedStructure>,
+    complete: bool,
+    stats: AccessorySearchStats,
+    /// Candidates per slot of the solver that ranked: the indices in `entries` are into them.
+    shape: [usize; DEPTH],
+}
+impl StructuralRanking {
+    /// How many Structural Combinations the ranking holds (all of the query's when `is_complete`,
+    /// otherwise those the walk examined before its work cap).
+    pub fn len(&self) -> usize {
+        self.entries.len()
+    }
+    pub fn is_empty(&self) -> bool {
+        self.entries.is_empty()
+    }
+    /// The walk examined the whole query: the order covers every combination.
+    pub fn is_complete(&self) -> bool {
+        self.complete
+    }
+    /// The work the ranking walk did (states, transitions, pool, empty slots and pairs).
+    pub fn stats(&self) -> &AccessorySearchStats {
+        &self.stats
+    }
+    /// Bytes kept per Structural Combination.
+    pub const fn bytes_per_entry() -> usize {
+        std::mem::size_of::<RankedStructure>()
+    }
+}
+/// A run of consecutive Structural Combinations of a ranking, expanded.
+#[derive(Debug, Clone)]
+pub struct CombinationSlice {
+    /// In listing order; a structure whose profiles the canonical evaluator confirms none of (in
+    /// practice never) is left out.
+    pub combinations: Vec<AccessoryCombination>,
+    /// Only the work of expanding this slice.
+    pub stats: AccessorySearchStats,
 }
 struct ProfileAcc {
     first: [u16; DEPTH],
@@ -1047,6 +1108,8 @@ impl<'a> AccessorySolver<'a> {
             profile_cap: PROFILE_CAP,
             empty_slots,
             empty_pairs,
+            #[cfg(feature = "reference")]
+            rank_calls: std::sync::atomic::AtomicU64::new(0),
             origin: (query.clone(), pool.to_vec()),
         })
     }
@@ -1136,8 +1199,8 @@ impl<'a> AccessorySolver<'a> {
                 "A page needs at least one result".into(),
             ));
         }
-        let ranking = self.rank_structures()?;
-        let mut stats = ranking.stats;
+        let ranking = self.rank()?;
+        let mut stats = ranking.stats.clone();
         let mut at = match cursor {
             None => 0,
             Some(cursor) => {
@@ -1148,9 +1211,9 @@ impl<'a> AccessorySolver<'a> {
                     .structure_of_path(&path)
                     .map_err(GeneratorError::InvalidCursor)?;
                 ranking
-                    .order
+                    .entries
                     .iter()
-                    .position(|(order, _)| order.structure == structure)
+                    .position(|entry| entry.structure == structure)
                     .ok_or_else(|| {
                         GeneratorError::InvalidCursor(
                             "The cursor does not belong to a combination of this query".into(),
@@ -1159,9 +1222,9 @@ impl<'a> AccessorySolver<'a> {
             }
         };
         let mut combinations = vec![];
-        while at < ranking.order.len() && combinations.len() < limit {
-            let (order, _) = &ranking.order[at];
-            let (combination, rejected, work) = self.build_combination(&order.structure)?;
+        while at < ranking.entries.len() && combinations.len() < limit {
+            let (combination, rejected, work) =
+                self.build_combination(&ranking.entries[at].structure)?;
             stats.oracle_rejections += rejected;
             stats.absorb(&work);
             combinations.extend(combination);
@@ -1169,21 +1232,84 @@ impl<'a> AccessorySolver<'a> {
         }
         // The next combination that has a result the canonical evaluator confirms.
         let mut next_cursor = None;
-        while let Some((_, first)) = ranking.order.get(at) {
-            if self.confirm(first)?.is_some() {
-                next_cursor = Some(self.loadout_of(first));
+        while let Some(entry) = ranking.entries.get(at) {
+            let first = entry.path();
+            if self.confirm(&first)?.is_some() {
+                next_cursor = Some(self.loadout_of(&first));
                 break;
             }
             stats.oracle_rejections += 1;
             at += 1;
         }
         Ok(AccessoryCombinationPage {
-            total_combinations: ranking.order.len(),
+            total_combinations: ranking.entries.len(),
             combinations,
             next_cursor,
             order_complete: ranking.complete,
             stats,
         })
+    }
+
+    /// The ranking walk of the query, kept compactly (`StructuralRanking`). This is the whole cost
+    /// of finding and ordering the Structural Combinations: pages are then expanded from it by
+    /// `combinations_slice` without walking again. The walk, its work cap and its order are the
+    /// ones `combinations_page` always used.
+    pub fn rank(&self) -> Solved<StructuralRanking> {
+        let raw = self.rank_structures()?;
+        let mut entries: Vec<RankedStructure> = raw
+            .order
+            .iter()
+            .map(|(order, first)| RankedStructure {
+                structure: order.structure,
+                first: first.map(|candidate| candidate as u16),
+            })
+            .collect();
+        entries.shrink_to_fit();
+        Ok(StructuralRanking {
+            entries,
+            complete: raw.complete,
+            stats: raw.stats,
+            shape: self.shape(),
+        })
+    }
+
+    /// The Structural Combinations at positions `start..end` of a ranking made by `rank`, each with
+    /// all its Stage Profiles in their own listing order. It never ranks again.
+    pub fn combinations_slice(
+        &self,
+        ranking: &StructuralRanking,
+        start: usize,
+        end: usize,
+    ) -> Solved<CombinationSlice> {
+        if ranking.shape != self.shape() {
+            return Err(GeneratorError::InvalidCursor(
+                "The ranking belongs to another query or pool".into(),
+            ));
+        }
+        let end = end.min(ranking.entries.len());
+        let mut stats = AccessorySearchStats::default();
+        let mut combinations = vec![];
+        for entry in ranking.entries.get(start..end).unwrap_or(&[]) {
+            let (combination, rejected, work) = self.build_combination(&entry.structure)?;
+            stats.oracle_rejections += rejected;
+            stats.absorb(&work);
+            combinations.extend(combination);
+        }
+        Ok(CombinationSlice {
+            combinations,
+            stats,
+        })
+    }
+
+    /// Candidates per slot: what the candidate indices of a ranking refer to.
+    fn shape(&self) -> [usize; DEPTH] {
+        std::array::from_fn(|depth| self.slots[depth].len())
+    }
+
+    /// Ranking walks this solver ran. For tests.
+    #[cfg(feature = "reference")]
+    pub fn rank_calls(&self) -> u64 {
+        self.rank_calls.load(std::sync::atomic::Ordering::Relaxed)
     }
 
     /// A window of the Concrete Variants of one Stage Profile in their listing order
@@ -1646,6 +1772,9 @@ impl<'a> AccessorySolver<'a> {
     /// listing order. When the work cap is reached the walk continues first-candidate by
     /// first-candidate (canonical order) and keeps only what it completed: `complete` is false.
     fn rank_structures(&self) -> Solved<Ranking> {
+        #[cfg(feature = "reference")]
+        self.rank_calls
+            .fetch_add(1, std::sync::atomic::Ordering::Relaxed);
         let stats = self.initial_stats();
         if self.no_complete_loadout() {
             return Ok(Ranking {

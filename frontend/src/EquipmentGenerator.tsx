@@ -14,15 +14,28 @@ import {
   type GeneratedCombination,
   type GeneratedLoadout,
   type GeneratorOptions,
+  type GeneratorPage,
   type GeneratorQuery,
   type MatchMode,
-  type PageCounts,
   type SemanticOptions,
   type StageProfile,
   type VariantsPage,
 } from "./api";
 import { CollapsibleSection } from "./CollapsibleSection";
 import { CompositionFilter, STANDARD_COMPOSITIONS } from "./CompositionFilter";
+import {
+  CombinationPager,
+  SearchNotices,
+  SearchSummary,
+  busy,
+  count,
+  firstNumber,
+  profilesText,
+  upper,
+  variantsText,
+  type GeneratorSearch,
+  type GeneratorSearchController,
+} from "./generatorSearch";
 import { t, tf } from "./i18n";
 import { DetailsPopover } from "./ItemDetailsPopover";
 import { Media } from "./Media";
@@ -58,26 +71,16 @@ import { useBuilderOptions } from "./useBuilderOptions";
  * only by copying it to the Equipment Builder or to Saved Loadouts.
  */
 
-/** What one search has found so far. The query is frozen when the search starts. */
-export interface SearchState {
-  query: GeneratorQuery;
-  results: GeneratedCombination[];
-  /** Received cursor pages, retained for Previous without another request. */
-  pages: GeneratedCombination[][];
-  /** Combinations, profiles and variants of every page received so far (Rust's counts added). */
-  counts: PageCounts;
-  /** Where to continue; `null` once the whole pool has been examined. */
-  cursor: EquipmentLoadout | null;
-  status: "running" | "idle" | "failed";
-  /** The search reached the end of the pool: nothing else exists. */
-  done: boolean;
-  /** Rust ordered every combination of the query (false: its search limit was reached). */
-  orderComplete: boolean;
-  /** Aggregate states processed so far (every page adds its own). */
-  states: number;
-  emptySlots: string[];
-  error?: string;
-}
+/**
+ * One search: its frozen query, the pages of Structural Combinations Rust expanded from its ranking
+ * and which one is shown (see `generatorSearch.tsx`).
+ */
+export type SearchState = GeneratorSearch<GeneratorQuery, GeneratorPage>;
+export type EquipmentSearchController = GeneratorSearchController<
+  GeneratorQuery,
+  GeneratorPage,
+  GeneratorSession
+>;
 /** The generator's session draft: it survives navigation, not an application restart. */
 export interface GeneratorSession {
   match_mode: MatchMode;
@@ -98,12 +101,10 @@ export interface GeneratorSession {
  * shows. It belongs to one search: a new search starts from an empty one (page 1 everywhere).
  */
 export interface GeneratorUi {
-  combinationPage: number;
   combinations: Record<string, { open: boolean; profile: number }>;
   profiles: Record<string, { open: boolean; page: number }>;
 }
 export const emptyGeneratorUi = (): GeneratorUi => ({
-  combinationPage: 1,
   combinations: {},
   profiles: {},
 });
@@ -133,104 +134,17 @@ const toQuery = (session: GeneratorSession): GeneratorQuery => ({
 });
 const copyLoadout = (loadout: EquipmentLoadout): EquipmentLoadout =>
   JSON.parse(JSON.stringify(loadout));
-export const count = (n: number) => n.toLocaleString("en-US");
-
-/**
- * Runs the search one page of combinations at a time, from the cursor Rust returned. Rust lists the
- * combinations in a fixed order, so a page is the next part of that order and loading more never
- * reorders what is already shown. Starting another search, stopping or leaving the view makes every
- * older answer irrelevant.
- */
-function useSearch(
-  options: GeneratorOptions | undefined,
-  update: Dispatch<SetStateAction<GeneratorSession>>,
-) {
-  const token = useRef(0);
-  const publish = (search: SearchState, combinationPage?: number) =>
-    update((session) => ({
-      ...session,
-      search,
-      ui: combinationPage ? { ...session.ui, combinationPage } : session.ui,
-    }));
-  const stop = () => {
-    token.current++;
-    update((session) =>
-      session.search?.status === "running"
-        ? { ...session, search: { ...session.search, status: "idle" } }
-        : session,
-    );
-  };
-  // Leaving the view stops the search but keeps what it found and where it would resume.
-  useEffect(() => stop, []);
-  async function run(previous: SearchState | undefined, query: GeneratorQuery) {
-    const mine = ++token.current;
-    let state: SearchState = previous
-      ? { ...previous, status: "running", error: undefined }
-      : {
-          query,
-          results: [],
-          pages: [],
-          counts: { combinations: 0, profiles: 0, variants: 0, complete: true },
-          cursor: null,
-          status: "running",
-          done: false,
-          orderComplete: true,
-          states: 0,
-          emptySlots: [],
-        };
-    publish(state);
-    const size = options?.page_size ?? 20;
-    try {
-      const page = await equipmentGeneratorApi.generate({
-        query: state.query,
-        cursor: previous?.cursor ?? null,
-        limit: size,
-      });
-      if (mine !== token.current) return;
-      publish(
-        {
-          ...state,
-          results: [...state.results, ...page.combinations],
-          pages: [...state.pages, page.combinations],
-          counts: {
-            combinations: state.counts.combinations + page.counts.combinations,
-            profiles: state.counts.profiles + page.counts.profiles,
-            variants: state.counts.variants + page.counts.variants,
-            complete: state.counts.complete && page.counts.complete,
-          },
-          cursor: page.next_cursor,
-          status: "idle",
-          done: !page.has_more,
-          orderComplete: state.orderComplete && page.order_complete,
-          states: state.states + page.stats.states_processed,
-          emptySlots: page.stats.empty_slots,
-        },
-        state.pages.length + 1,
-      );
-    } catch (error) {
-      if (mine === token.current)
-        publish({ ...state, status: "failed", error: errorMessage(error) });
-    }
-  }
-  return {
-    start: (session: GeneratorSession) => {
-      // Everything opened for the previous search, and its pages, belongs to it.
-      update((s) => ({ ...s, ui: emptyGeneratorUi() }));
-      return run(undefined, toQuery(session));
-    },
-    more: (search: SearchState) => run(search, search.query),
-    stop,
-  };
-}
-
 export function EquipmentGenerator({
   session,
   update,
+  controller,
   builderDraft,
   onOpenInBuilder,
 }: {
   session: GeneratorSession;
   update: Dispatch<SetStateAction<GeneratorSession>>;
+  /** Starts searches and moves between pages; it lives in the application, above this view. */
+  controller: EquipmentSearchController;
   /** The Equipment Builder's current draft, to avoid replacing it silently. */
   builderDraft: EquipmentLoadout;
   /** Receives a COPY of a loadout; the builder then owns it (no live link). */
@@ -238,7 +152,6 @@ export function EquipmentGenerator({
 }) {
   const options = useBuilderOptions(equipmentGeneratorApi.options);
   const data = options.data;
-  const search = useSearch(data, update);
   useEffect(() => {
     if (data && !session.seeded)
       update((s) =>
@@ -260,11 +173,15 @@ export function EquipmentGenerator({
       );
   }, [data, session.seeded, update]);
 
-  const running = session.search?.status === "running";
   const valid =
     session.criteria.length > 0 &&
     session.criteria.every((c) => validNumber(c.value));
   const tooMany = !!data && session.criteria.length > data.max_criteria;
+  // Everything opened for the previous search belongs to it.
+  const freshUi = (s: GeneratorSession): GeneratorSession => ({
+    ...s,
+    ui: emptyGeneratorUi(),
+  });
   const setUi = (change: (ui: GeneratorUi) => GeneratorUi) =>
     update((s) => ({ ...s, ui: change(s.ui) }));
 
@@ -351,28 +268,22 @@ export function EquipmentGenerator({
                   type="button"
                   className="primary"
                   disabled={
-                    !valid ||
-                    tooMany ||
-                    running ||
-                    session.compositions.length === 0
+                    !valid || tooMany || session.compositions.length === 0
                   }
-                  onClick={() => search.start(session)}
+                  onClick={() =>
+                    controller.start(toQuery(session), data.page_size, freshUi)
+                  }
                 >
                   {t("egGenerate")}
                 </button>
-                {running && (
-                  <button type="button" onClick={search.stop}>
-                    {t("egStop")}
-                  </button>
-                )}
               </div>
             </CollapsibleSection>
             <Results
               options={data}
               search={session.search}
+              controller={controller}
               builderDraft={builderDraft}
               onOpenInBuilder={onOpenInBuilder}
-              onMore={search.more}
               ui={session.ui}
               setUi={setUi}
             />
@@ -386,61 +297,27 @@ export function EquipmentGenerator({
 function Results({
   options,
   search,
+  controller,
   builderDraft,
   onOpenInBuilder,
-  onMore,
   ui,
   setUi,
 }: {
   options: GeneratorOptions;
   search?: SearchState;
+  controller: EquipmentSearchController;
   builderDraft: EquipmentLoadout;
   onOpenInBuilder: (loadout: EquipmentLoadout) => void;
-  onMore: (search: SearchState) => void;
 } & UiProps) {
   if (!search) return null;
   const semantic = semanticOptionsOf(options);
-  const running = search.status === "running";
-  const found = search.results.length;
-  const page = ui.combinationPage;
-  const visible = search.pages[page - 1] ?? [];
-  const from = search.pages
-    .slice(0, page - 1)
-    .reduce((n, p) => n + p.length, 0);
-  const pagination = found > 0 && (
-    <div
-      className="variants-pages"
-      role="navigation"
-      aria-label={t("agCombinationPages")}
-    >
-      <button
-        type="button"
-        disabled={running || page <= 1}
-        onClick={() => setUi((u) => ({ ...u, combinationPage: page - 1 }))}
-      >
-        {t("egPreviousPage")}
-      </button>
-      <span className="page-indicator" aria-live="polite">
-        {tf(
-          search.done && search.orderComplete ? "egPageOf" : "egPageOfAtLeast",
-          {
-            page,
-            pages: search.pages.length + (search.done ? 0 : 1),
-          },
-        )}
-      </span>
-      <button
-        type="button"
-        disabled={running || (page === search.pages.length && search.done)}
-        onClick={() =>
-          page < search.pages.length
-            ? setUi((u) => ({ ...u, combinationPage: page + 1 }))
-            : onMore(search)
-        }
-      >
-        {t("egNextPage")}
-      </button>
-    </div>
+  const visible = search.pages[search.page]?.combinations ?? [];
+  const first = firstNumber(search);
+  const pager = (
+    <CombinationPager
+      search={search}
+      onPage={(page) => controller.go(search, page)}
+    />
   );
   const headline = [
     ...search.query.criteria.map((c) => chipText(semantic, c)),
@@ -448,12 +325,13 @@ function Results({
   const compositions = search.query.compositions.length
     ? ` · ${search.query.compositions.map((c) => c.join(" + ")).join(", ")}`
     : "";
+  const emptySlots = search.stats?.empty_slots ?? [];
   return (
     <section
       className="generator-results"
       role="region"
       aria-label={t("egResults")}
-      aria-busy={running}
+      aria-busy={busy(search)}
     >
       <h2>{t("egResults")}</h2>
       <p className="muted">
@@ -464,51 +342,31 @@ function Results({
       <p className="muted generator-order" data-testid="combinations-order">
         {t("egOrderCombinations")}
       </p>
-      {found > 0 && (
-        <p className="generator-counts" data-testid="result-counts">
-          <strong>{combinationsText(search.counts)}</strong>
-          {" · "}
-          {profilesText(search.counts.profiles, search.counts.complete)}
-          {" · "}
-          {variantsText(search.counts.variants, search.counts.complete)}
-          {!search.counts.complete && (
-            <small className="muted"> {t("egCountsAtLeast")}</small>
-          )}
-        </p>
-      )}
-      <p role="status" className="generator-status">
-        {running
-          ? tf("egSearching", { states: count(search.states) })
-          : search.status === "failed"
-            ? ""
-            : search.done
-              ? found
-                ? t("egFoundAll")
-                : search.emptySlots.length
-                  ? tf("egNoCandidates", {
-                      slots: search.emptySlots.join(", "),
-                    })
-                  : t("egNoResults")
-              : t("egFoundMore")}
-      </p>
-      {!search.orderComplete && (
-        <p role="note" className="notice" data-testid="order-partial">
-          {t("egOrderPartial")}
-        </p>
-      )}
-      {search.error && (
-        <div role="alert" className="error">
-          {search.error}
-        </div>
-      )}
-      {pagination}
-      <ol className="generated-list" start={from + 1}>
+      <SearchSummary search={search} />
+      <SearchNotices
+        search={search}
+        emptyNotice={
+          emptySlots.length
+            ? tf("egNoCandidates", { slots: emptySlots.join(", ") })
+            : null
+        }
+        onRetry={() =>
+          search.pages[1]
+            ? controller.go(search, search.requested)
+            : controller.start(search.query, search.pageSize, (s) => ({
+                ...s,
+                ui: emptyGeneratorUi(),
+              }))
+        }
+      />
+      {pager}
+      <ol className="generated-list" start={first}>
         {visible.map((combination, index) => (
           <CombinationCard
             key={combination.id}
             combination={combination}
             query={search.query}
-            number={from + index + 1}
+            number={first + index}
             pageSize={VARIANTS_PAGE_SIZE}
             options={semantic}
             builderDraft={builderDraft}
@@ -518,35 +376,10 @@ function Results({
           />
         ))}
       </ol>
-      {pagination}
-      {!running && !search.done && (search.status === "failed" || !found) && (
-        <button type="button" onClick={() => onMore(search)}>
-          {search.status === "failed" ? t("retry") : t("egContinue")}
-        </button>
-      )}
+      {pager}
     </section>
   );
 }
-
-/** Counts as Rust reports them: exact, or "at least" when its search reached its limit. */
-export const upper = (text: string) =>
-  text.charAt(0).toUpperCase() + text.slice(1);
-export const combinationsText = (counts: PageCounts) =>
-  counts.combinations === 1
-    ? t("egCombinationsOne")
-    : tf("egCombinationsMany", { count: count(counts.combinations) });
-export const profilesText = (n: number, exact: boolean) =>
-  exact
-    ? n === 1
-      ? t("egProfilesOne")
-      : tf("egProfilesMany", { count: count(n) })
-    : tf("egProfilesAtLeast", { count: count(n) });
-export const variantsText = (n: number, exact: boolean) =>
-  exact
-    ? n === 1
-      ? t("egVariantsOne")
-      : tf("egVariantsCount", { count: count(n) })
-    : tf("egVariantsAtLeast", { count: count(n) });
 
 /**
  * One page of the concrete variants of a stage profile, asked to Rust for exactly that page (the

@@ -9,7 +9,9 @@ import type {
   GeneratedLoadout,
   GeneratorOptions,
   GeneratorPage,
-  GeneratorRequest,
+  GeneratorPageRequest,
+  GeneratorQuery,
+  GeneratorSearchRequest,
   PiecePreview,
   StageProfile,
   StageProfileKey,
@@ -67,8 +69,6 @@ const loadoutOf = (n: number): EquipmentLoadout =>
       },
     ]),
   ) as EquipmentLoadout;
-const indexOf = (cursor: EquipmentLoadout | null | undefined) =>
-  cursor ? Number(cursor.weapon!.piece_id.split("_").pop()) : 0;
 /**
  * What Rust resolved for one piece of a variant: its own stats at its exact stage and the state of
  * the 2/4/6-piece bonuses of its set given how many pieces of the set this variant holds.
@@ -257,6 +257,11 @@ const pageOf = (
   combinations: GeneratedCombination[],
   over: Partial<GeneratorPage> = {},
 ): GeneratorPage => ({
+  session: "session-1",
+  page: 1,
+  page_size: Math.max(1, combinations.length),
+  page_count: 1,
+  total_combinations: combinations.length,
   combinations,
   counts: {
     combinations: combinations.length,
@@ -264,8 +269,6 @@ const pageOf = (
     variants: combinations.reduce((sum, c) => sum + c.variant_count, 0),
     complete: combinations.every((c) => c.complete),
   },
-  next_cursor: null,
-  has_more: false,
   order_complete: true,
   stats: stats(),
   ...over,
@@ -302,17 +305,33 @@ const serveVariants =
     };
   };
 
-/** Serves `total` combinations in order, `limit` at a time, from the cursor. */
-const serve = (total: number) => async (request: GeneratorRequest) => {
-  const start = indexOf(request.cursor);
-  const end = Math.min(start + (request.limit ?? 2), total);
-  const more = end < total;
+/** What a search or page command asks the fake Rust for: page `page` of a ranking of the query. */
+interface SearchAsk {
+  query: GeneratorQuery;
+  page: number;
+  limit: number;
+  /** Absent on the first request of a search (Generate). */
+  session?: string;
+}
+/** Serves a ranking of `total` combinations in order, `limit` to a page, known from the first answer. */
+const serve = (total: number) => async (request: SearchAsk) => {
+  const limit = request.limit;
+  const start = (request.page - 1) * limit;
+  const end = Math.min(start + limit, total);
   return pageOf(
-    Array.from({ length: end - start }, (_, i) => combinationOf(start + i + 1)),
-    { next_cursor: more ? loadoutOf(end) : null, has_more: more },
+    Array.from({ length: Math.max(0, end - start) }, (_, i) =>
+      combinationOf(start + i + 1),
+    ),
+    {
+      session: request.session ?? "session-1",
+      page: request.page,
+      page_size: limit,
+      page_count: Math.ceil(total / limit),
+      total_combinations: total,
+    },
   );
 };
-let generate: (request: GeneratorRequest) => Promise<GeneratorPage>;
+let generate: (request: SearchAsk) => Promise<GeneratorPage>;
 let listVariants: (request: VariantsRequest) => Promise<VariantsPage>;
 const builderEvaluation = {
   previews: [],
@@ -330,8 +349,19 @@ beforeEach(() => {
   listVariants = serveVariants(5);
   vi.mocked(invoke).mockImplementation(async (command, args) => {
     if (command === "get_equipment_generator_options") return options;
-    if (command === "generate_equipment_loadouts")
-      return generate((args as { request: GeneratorRequest }).request);
+    if (command === "start_equipment_search") {
+      const r = (args as { request: GeneratorSearchRequest }).request;
+      return generate({ query: r.query, page: 1, limit: r.limit ?? 20 });
+    }
+    if (command === "get_equipment_search_page") {
+      const r = (args as { request: GeneratorPageRequest }).request;
+      return generate({
+        query: r.query,
+        page: r.page,
+        limit: r.limit ?? 20,
+        session: r.session,
+      });
+    }
     if (command === "list_equipment_profile_variants")
       return listVariants((args as { request: VariantsRequest }).request);
     if (command === "get_equipment_builder_options") return { pieces: [] };
@@ -345,10 +375,19 @@ beforeEach(() => {
 });
 const calls = (command: string) =>
   vi.mocked(invoke).mock.calls.filter((c) => c[0] === command);
+/** Every search and page request sent to Rust, in order. */
+const searchRequests = () =>
+  vi
+    .mocked(invoke)
+    .mock.calls.filter(
+      (c) =>
+        c[0] === "start_equipment_search" ||
+        c[0] === "get_equipment_search_page",
+    );
 const lastRequest = () =>
   (
-    calls("generate_equipment_loadouts").at(-1)![1] as {
-      request: GeneratorRequest;
+    searchRequests().at(-1)![1] as {
+      request: GeneratorSearchRequest & Partial<GeneratorPageRequest>;
     }
   ).request;
 
@@ -460,7 +499,6 @@ it("adds and removes criteria, switches ALL/ANY and sends numbers to Rust", asyn
         { stat_id: "stat:hp", kind: FLAT, comparator: "LTE", value: 1200.5 },
       ],
     },
-    cursor: null,
     limit: 2,
   });
   // At most the number of criteria Rust allows.
@@ -494,9 +532,12 @@ it("shows one card per structural combination with its sets and its profile and 
   expect(
     first.getByRole("button", { name: "Show stage profiles" }),
   ).toHaveAttribute("aria-expanded", "false");
-  // The counts of the whole result name each level separately.
+  // The total is the ranking's; the page names each level separately.
   expect(screen.getByTestId("result-counts")).toHaveTextContent(
-    "2 structural combinations · 6 stage profiles · 18 concrete variants",
+    "5 Structural Combinations",
+  );
+  expect(screen.getByTestId("page-counts")).toHaveTextContent(
+    "On this page: 6 stage profiles · 18 concrete variants",
   );
 });
 
@@ -529,7 +570,10 @@ it("says 'at least' when a scan reached its limit and uses singular forms", asyn
     "At least 2 stage profiles · at least 30,005 concrete variants",
   );
   expect(screen.getByTestId("result-counts")).toHaveTextContent(
-    "2 structural combinations · at least 3 stage profiles · at least 30,006 concrete variants",
+    "2 Structural Combinations",
+  );
+  expect(screen.getByTestId("page-counts")).toHaveTextContent(
+    "On this page: at least 3 stage profiles · at least 30,006 concrete variants",
   );
   expect(screen.getByText(/reached its limit/)).toBeInTheDocument();
 });
@@ -553,7 +597,7 @@ it("opens and closes the stage profiles of a combination", async () => {
   await user.click(card.getByRole("button", { name: "Hide stage profiles" }));
   expect(profileRows(cards()[0])).toHaveLength(0);
   // Opening a combination asks Rust for nothing: the profiles were already in the page.
-  expect(calls("generate_equipment_loadouts")).toHaveLength(1);
+  expect(searchRequests()).toHaveLength(1);
   expect(variantRequests()).toHaveLength(0);
 });
 
@@ -677,96 +721,123 @@ it("says so when nothing satisfies the criteria", async () => {
     ),
   ).toBeInTheDocument();
   expect(cards()).toHaveLength(0);
-  expect(screen.queryByTestId("result-counts")).not.toBeInTheDocument();
+  // An exact, complete zero: the ranking has no combination and no page.
+  expect(screen.getByTestId("result-counts")).toHaveTextContent(
+    "0 Structural Combinations",
+  );
+  expect(screen.queryByTestId("order-partial")).not.toBeInTheDocument();
+  expect(
+    screen.queryByRole("navigation", { name: "Structural combinations pages" }),
+  ).not.toBeInTheDocument();
   expect(
     screen.queryByRole("button", { name: /Load more|Continue/ }),
   ).not.toBeInTheDocument();
 });
 
-it("pages combinations with unchanged cursors and counts, reusing Previous pages", async () => {
+it("knows the page count from the first answer and pages from one ranking without searching again", async () => {
   const user = userEvent.setup();
   await openGenerator(user);
   await generateWith(user);
   await waitFor(() => expect(cards()).toHaveLength(2));
-  expect(
-    screen.getByText("More combinations follow in the same order."),
-  ).toBeInTheDocument();
+  // 5 combinations, 2 per page: three pages, known before any Next, never "at least".
+  expect(screen.getAllByText("Page 1 of 3")).toHaveLength(2);
+  expect(screen.queryByText(/of at least/i)).not.toBeInTheDocument();
   expect(screen.getByTestId("result-counts")).toHaveTextContent(
-    "2 structural combinations · 6 stage profiles · 18 concrete variants",
+    "5 Structural Combinations",
   );
+  expect(screen.getByTestId("combinations-range")).toHaveTextContent(
+    "Showing 1–2 of 5",
+  );
+  expect(screen.getByTestId("page-counts")).toHaveTextContent(
+    "On this page: 6 stage profiles · 18 concrete variants",
+  );
+  expect(screen.getByText("The whole pool was searched.")).toBeInTheDocument();
+  expect(
+    screen.queryByText("Loading combination details…"),
+  ).not.toBeInTheDocument();
+  // The first answer is the start of the search; every other page is a page of that session.
+  expect(calls("start_equipment_search")).toHaveLength(1);
+  expect(calls("get_equipment_search_page")).toHaveLength(0);
   await user.click(screen.getAllByRole("button", { name: "Next" })[0]);
   await waitFor(() => expect(cards()[0]).toHaveAccessibleName("Combination 3"));
   expect(cards()).toHaveLength(2);
-  // The request carries exactly the cursor Rust returned.
-  expect(lastRequest().cursor).toEqual(loadoutOf(2));
-  expect(screen.getByTestId("result-counts")).toHaveTextContent(
-    "4 structural combinations · 12 stage profiles · 36 concrete variants",
+  // The request names the session Rust opened, the same query and the page; no cursor.
+  expect(lastRequest()).toEqual({
+    query: expect.objectContaining({ match_mode: "ALL" }),
+    session: "session-1",
+    page: 2,
+    limit: 2,
+  });
+  expect(screen.getAllByText("Page 2 of 3")).toHaveLength(2);
+  expect(screen.getByTestId("combinations-range")).toHaveTextContent(
+    "Showing 3–4 of 5",
   );
   await user.click(screen.getAllByRole("button", { name: "Next" })[0]);
   await waitFor(() => expect(cards()[0]).toHaveAccessibleName("Combination 5"));
   expect(cards()).toHaveLength(1);
-  expect(lastRequest().cursor).toEqual(loadoutOf(4));
-  expect(screen.getByText("The whole pool was searched.")).toBeInTheDocument();
-  expect(screen.getByTestId("result-counts")).toHaveTextContent(
-    "5 structural combinations · 15 stage profiles · 45 concrete variants",
+  expect(screen.getAllByText("Page 3 of 3")).toHaveLength(2);
+  expect(screen.getByTestId("combinations-range")).toHaveTextContent(
+    "Showing 5–5 of 5",
   );
-  expect(
-    screen.queryByRole("button", { name: "Load more" }),
-  ).not.toBeInTheDocument();
-  // In order and without repeats.
-  expect(
-    cards().map((c) => c.querySelector("h3")!.textContent!.split(" ")[1]),
-  ).toEqual(["5"]);
+  expect(screen.getAllByRole("button", { name: "Next" })[0]).toBeDisabled();
+  // Previous reuses the pages already received: the pages are the ones the user saw.
   await user.click(screen.getAllByRole("button", { name: "Previous" })[0]);
   expect(cards().map((c) => c.getAttribute("aria-label"))).toEqual([
     "Combination 3",
     "Combination 4",
   ]);
-  expect(calls("generate_equipment_loadouts")).toHaveLength(3);
+  await user.click(screen.getAllByRole("button", { name: "Previous" })[0]);
+  expect(cards().map((c) => c.getAttribute("aria-label"))).toEqual([
+    "Combination 1",
+    "Combination 2",
+  ]);
+  expect(screen.getAllByRole("button", { name: "Previous" })[0]).toBeDisabled();
+  expect(searchRequests()).toHaveLength(3);
 });
 
-it("can be stopped, keeps what was found and offers to continue", async () => {
+it("keeps the visible page still while the next one loads, says it is loading details and never searches", async () => {
   const user = userEvent.setup();
-  let n = 0;
-  generate = (request) => {
-    n++;
-    if (n === 1)
-      return Promise.resolve(
-        pageOf([combinationOf(1)], {
-          next_cursor: loadoutOf(1),
-          has_more: true,
-          stats: stats({ states_processed: 1234 }),
-        }),
-      );
-    if (n === 2) return new Promise<GeneratorPage>(() => {});
-    return serve(5)(request);
-  };
+  let release: () => void = () => {};
+  const serving = serve(5);
+  generate = (request) =>
+    request.page === 2
+      ? new Promise((resolve) => {
+          release = () => resolve(serving(request));
+        })
+      : serving(request);
   await openGenerator(user);
   await generateWith(user);
-  await user.click((await screen.findAllByRole("button", { name: "Next" }))[0]);
-  expect(
-    await screen.findByText("Searching… 1,234 states processed"),
-  ).toBeInTheDocument();
-  await user.click(screen.getByRole("button", { name: "Stop" }));
-  await waitFor(() =>
-    expect(screen.queryByText(/Searching/)).not.toBeInTheDocument(),
-  );
-  expect(cards()).toHaveLength(1);
+  await waitFor(() => expect(cards()).toHaveLength(2));
   await user.click(screen.getAllByRole("button", { name: "Next" })[0]);
-  await waitFor(() => expect(cards()[0]).toHaveAccessibleName("Combination 2"));
-  expect(cards()).toHaveLength(2);
-  expect(lastRequest().cursor).toEqual(loadoutOf(1));
+  // The structures are known: this is the expansion of details, not another search.
+  expect(
+    await screen.findByText("Loading combination details…"),
+  ).toBeInTheDocument();
+  expect(screen.queryByText("Searching…")).not.toBeInTheDocument();
+  // The page the user is reading stays, and the pager waits for the answer.
+  expect(cards()[0]).toHaveAccessibleName("Combination 1");
+  expect(screen.getAllByText("Page 1 of 3")).toHaveLength(2);
+  for (const button of screen.getAllByRole("button", {
+    name: /^(Next|Previous)$/,
+  }))
+    expect(button).toBeDisabled();
+  release();
+  await waitFor(() => expect(cards()[0]).toHaveAccessibleName("Combination 3"));
+  expect(
+    screen.queryByText("Loading combination details…"),
+  ).not.toBeInTheDocument();
 });
 
-it("reports a failure with its code and retries from where it stopped", async () => {
+it("reports a failure with its code and retries the same page", async () => {
   const user = userEvent.setup();
   let fail = true;
+  const serving = serve(5);
   generate = async (request) => {
-    if (fail && request.cursor) {
+    if (fail && request.page === 2) {
       fail = false;
       throw { code: "INVALID_CURSOR", message: "moved" };
     }
-    return serve(5)(request);
+    return serving(request);
   };
   await openGenerator(user);
   await generateWith(user);
@@ -775,10 +846,189 @@ it("reports a failure with its code and retries from where it stopped", async ()
   expect(
     await screen.findByText("The search can no longer be continued: moved"),
   ).toBeInTheDocument();
+  // What was on screen stays.
+  expect(cards()[0]).toHaveAccessibleName("Combination 1");
   expect(cards()).toHaveLength(2);
   await user.click(screen.getByRole("button", { name: "Retry" }));
   await waitFor(() => expect(cards()[0]).toHaveAccessibleName("Combination 3"));
   expect(cards()).toHaveLength(2);
+  expect(lastRequest()).toMatchObject({ page: 2 });
+});
+
+it("retries a search whose first answer failed as a new search", async () => {
+  const user = userEvent.setup();
+  let fail = true;
+  const serving = serve(5);
+  generate = async (request) => {
+    if (fail) {
+      fail = false;
+      throw { code: "EVALUATION_FAILED", message: "catalogue problem" };
+    }
+    return serving(request);
+  };
+  await openGenerator(user);
+  await generateWith(user);
+  expect(
+    await screen.findByText("Evaluation failed: catalogue problem"),
+  ).toBeInTheDocument();
+  expect(cards()).toHaveLength(0);
+  await user.click(screen.getByRole("button", { name: "Retry" }));
+  await waitFor(() => expect(cards()).toHaveLength(2));
+  expect(calls("start_equipment_search")).toHaveLength(2);
+  expect(calls("get_equipment_search_page")).toHaveLength(0);
+});
+
+it("a new Generate replaces the search and a late answer of the old one is never published", async () => {
+  const user = userEvent.setup();
+  const releases: (() => void)[] = [];
+  const serving = serve(5);
+  let started = 0;
+  generate = (request) => {
+    // The first Generate is slow: its answer arrives after the second one has been shown.
+    if (!request.session && started++ === 0)
+      return new Promise((resolve) => {
+        releases.push(() => resolve(serving({ ...request, session: "old" })));
+      });
+    return serving({ ...request, session: request.session ?? "new" });
+  };
+  await openGenerator(user);
+  await user.type(screen.getByLabelText("Value 1"), "50");
+  const generateButton = screen.getByRole("button", {
+    name: "Generate combinations",
+  });
+  await user.click(generateButton);
+  expect(await screen.findByText("Searching…")).toBeInTheDocument();
+  // Generate stays available: the latest search wins.
+  expect(generateButton).toBeEnabled();
+  await user.clear(screen.getByLabelText("Value 1"));
+  await user.type(screen.getByLabelText("Value 1"), "60");
+  await user.click(generateButton);
+  await waitFor(() => expect(cards()).toHaveLength(2));
+  expect(calls("start_equipment_search")).toHaveLength(2);
+  releases.forEach((release) => release());
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  // The old answer did not replace the new search: same cards, same session, new criteria.
+  expect(cards()).toHaveLength(2);
+  await user.click(screen.getAllByRole("button", { name: "Next" })[0]);
+  await waitFor(() => expect(cards()[0]).toHaveAccessibleName("Combination 3"));
+  expect(lastRequest()).toMatchObject({ session: "new", page: 2 });
+  expect(lastRequest().query.criteria[0].value).toBe(60);
+});
+
+it("keeps the answer of a search that finishes while another view is open, without searching again", async () => {
+  const user = userEvent.setup();
+  let release: () => void = () => {};
+  const serving = serve(5);
+  generate = (request) =>
+    request.page === 1 && !request.session
+      ? new Promise((resolve) => {
+          release = () => resolve(serving(request));
+        })
+      : serving(request);
+  await openGenerator(user);
+  await generateWith(user);
+  expect(await screen.findByText("Searching…")).toBeInTheDocument();
+  // Leave while Rust is still ranking.
+  await user.click(screen.getByRole("button", { name: "Equipment Builder" }));
+  await screen.findByRole("heading", { name: "Equipment Builder" });
+  release();
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  // Back in the generator: the answer is there, nothing was asked again.
+  await user.click(screen.getByRole("button", { name: "Equipment Generator" }));
+  await screen.findByTestId("pool-scope");
+  await waitFor(() => expect(cards()).toHaveLength(2));
+  expect(screen.getAllByText("Page 1 of 3")).toHaveLength(2);
+  expect(screen.queryByText("Searching…")).not.toBeInTheDocument();
+  expect(calls("start_equipment_search")).toHaveLength(1);
+  expect(calls("get_equipment_search_page")).toHaveLength(0);
+  // And the session keeps working: Next asks for page 2 of the same search.
+  await user.click(screen.getAllByRole("button", { name: "Next" })[0]);
+  await waitFor(() => expect(cards()[0]).toHaveAccessibleName("Combination 3"));
+  expect(calls("start_equipment_search")).toHaveLength(1);
+  expect(lastRequest()).toMatchObject({ page: 2, session: "session-1" });
+});
+
+it("shows the page the user was on after leaving and coming back, without asking Rust for it", async () => {
+  const user = userEvent.setup();
+  await openGenerator(user);
+  await generateWith(user);
+  await waitFor(() => expect(cards()).toHaveLength(2));
+  await user.click(screen.getAllByRole("button", { name: "Next" })[0]);
+  await waitFor(() => expect(cards()[0]).toHaveAccessibleName("Combination 3"));
+  const before = searchRequests().length;
+  await user.click(screen.getByRole("button", { name: "Equipment Builder" }));
+  await screen.findByRole("heading", { name: "Equipment Builder" });
+  await user.click(screen.getByRole("button", { name: "Equipment Generator" }));
+  await screen.findByTestId("pool-scope");
+  expect(cards()[0]).toHaveAccessibleName("Combination 3");
+  expect(screen.getAllByText("Page 2 of 3")).toHaveLength(2);
+  expect(searchRequests()).toHaveLength(before);
+});
+
+it("keeps the pages already received unchanged when others arrive", async () => {
+  const user = userEvent.setup();
+  await openGenerator(user);
+  await generateWith(user);
+  await waitFor(() => expect(cards()).toHaveLength(2));
+  const pageOne = cards().map((c) => c.textContent);
+  await user.click(screen.getAllByRole("button", { name: "Next" })[0]);
+  await waitFor(() => expect(cards()[0]).toHaveAccessibleName("Combination 3"));
+  await user.click(screen.getAllByRole("button", { name: "Next" })[0]);
+  await waitFor(() => expect(cards()[0]).toHaveAccessibleName("Combination 5"));
+  await user.click(screen.getAllByRole("button", { name: "Previous" })[0]);
+  await user.click(screen.getAllByRole("button", { name: "Previous" })[0]);
+  // Same combinations, same content, in the same positions as when first shown.
+  expect(cards().map((c) => c.textContent)).toEqual(pageOne);
+  expect(cards().map((c) => c.getAttribute("aria-label"))).toEqual([
+    "Combination 1",
+    "Combination 2",
+  ]);
+});
+
+it("says the search is partial, never that the whole pool was searched, and still gives exact pages of what it found", async () => {
+  const user = userEvent.setup();
+  const serving = serve(5);
+  generate = async (request) => ({
+    ...(await serving(request)),
+    order_complete: false,
+  });
+  await openGenerator(user);
+  await generateWith(user);
+  await waitFor(() => expect(cards()).toHaveLength(2));
+  // The page count is that of the ranking actually obtained, stated without "at least".
+  expect(screen.getAllByText("Page 1 of 3")).toHaveLength(2);
+  expect(screen.getByTestId("result-counts")).toHaveTextContent(
+    "5 Structural Combinations found before the work limit",
+  );
+  expect(screen.queryByText("The whole pool was searched.")).toBeNull();
+  expect(screen.queryByText(/whole pool/)).toBeNull();
+  // A separate, explicit warning.
+  const warning = screen.getByTestId("order-partial");
+  expect(warning).toHaveTextContent("reached its work limit");
+  expect(warning).toHaveTextContent("Structural Combinations may be missing");
+  await user.click(screen.getAllByRole("button", { name: "Next" })[0]);
+  await waitFor(() => expect(cards()[0]).toHaveAccessibleName("Combination 3"));
+  expect(screen.queryByText("The whole pool was searched.")).toBeNull();
+  expect(screen.getByTestId("order-partial")).toBeInTheDocument();
+});
+
+it("does not say that nothing satisfies the criteria when the search stopped before confirming any combination", async () => {
+  const user = userEvent.setup();
+  generate = async () =>
+    pageOf([], { order_complete: false, total_combinations: 0, page_count: 0 });
+  await openGenerator(user);
+  await generateWith(user);
+  expect(
+    await screen.findByText(
+      "The search reached its work limit before it could confirm any combination. That does not mean that none exists.",
+    ),
+  ).toBeInTheDocument();
+  expect(
+    screen.queryByText("No combination of the pool satisfies these criteria."),
+  ).not.toBeInTheDocument();
+  expect(screen.queryByText(/whole pool/)).toBeNull();
+  expect(screen.getByTestId("order-partial")).toBeInTheDocument();
+  expect(cards()).toHaveLength(0);
 });
 
 it("lists the combinations and the profiles in the order Rust answered, re-sorting nothing", async () => {
@@ -867,8 +1117,9 @@ it("warns when the search could not order every combination and keeps the order 
   // It must not claim that what was found is ordered: combinations may be missing and the order
   // is partial, not final.
   const note = screen.getByTestId("order-partial");
-  expect(note).toHaveTextContent("combinations may be missing");
-  expect(note).toHaveTextContent("partial and not final");
+  expect(note).toHaveTextContent("reached its work limit");
+  expect(note).toHaveTextContent("Structural Combinations may be missing");
+  expect(note).toHaveTextContent("not final");
   expect(note).not.toHaveTextContent("ordered among themselves");
 });
 
@@ -1476,7 +1727,7 @@ it("opens the chosen variant in the Equipment Builder as a copy and keeps what w
   );
   expect(variantRequests().at(-1)).toMatchObject({ page: 2 });
   // Nothing was regenerated by the round trip.
-  expect(calls("generate_equipment_loadouts")).toHaveLength(1);
+  expect(searchRequests()).toHaveLength(1);
 });
 
 it("asks before replacing a different loadout of the Equipment Builder", async () => {
@@ -1682,7 +1933,7 @@ it("sends the concrete compositions selected, standard ones by default and with 
     [4, 2],
     [2, 2, 2],
   ]);
-  expect(lastRequest().cursor).toEqual(loadoutOf(2));
+  expect(lastRequest()).toMatchObject({ page: 2 });
 });
 
 it("reflects the individual standard choices in Standard compositions (indeterminate, none, all)", async () => {

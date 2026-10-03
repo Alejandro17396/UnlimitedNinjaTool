@@ -16,6 +16,7 @@ use std::{
     sync::{Arc, Mutex},
 };
 use tauri::Manager;
+mod generators;
 #[cfg(test)]
 mod integrity;
 mod media;
@@ -62,6 +63,12 @@ impl ApiError {
     /// Equipment Generator failures the user can act on (bad criteria, page size or cursor) keep
     /// their own code; anything else is a storage or data problem.
     fn from_generator(error: Box<dyn std::error::Error + Send + Sync>) -> Self {
+        if let Some(e) = error.downcast_ref::<application::search_session::SearchSuperseded>() {
+            return Self {
+                code: e.code(),
+                message: e.to_string(),
+            };
+        }
         match error.downcast_ref::<application::equipment_generator::GeneratorError>() {
             Some(e) => Self {
                 code: e.code(),
@@ -332,8 +339,9 @@ async fn filter_accessory_sets(
     .await
 }
 
-/// Equipment Generator (M8): read-only. The candidate pool is the whole catalogue; results are
-/// paged with a cursor and nothing is stored (Saved Loadouts are the only way to keep one).
+/// Equipment Generator (M8): read-only. The candidate pool is the whole catalogue; searches and
+/// their pages are in `generators` (M9.2) and nothing is stored (Saved Loadouts are the only way to
+/// keep a result).
 #[tauri::command]
 async fn get_equipment_generator_options(
     state: tauri::State<'_, DesktopState>,
@@ -343,57 +351,16 @@ async fn get_equipment_generator_options(
     })
     .await
 }
-#[tauri::command]
-async fn generate_equipment_loadouts(
-    state: tauri::State<'_, DesktopState>,
-    request: application::equipment_generator::GenerateRequest,
-) -> Result<application::equipment_generator::GeneratorPageDto, ApiError> {
-    blocking(state.inner().clone(), move |r| {
-        application::equipment_generator::generate(r, &request).map_err(ApiError::from_generator)
-    })
-    .await
-}
-
-#[tauri::command]
-async fn list_equipment_profile_variants(
-    state: tauri::State<'_, DesktopState>,
-    request: application::equipment_generator::VariantsRequest,
-) -> Result<application::equipment_generator::VariantsPageDto, ApiError> {
-    blocking(state.inner().clone(), move |r| {
-        application::equipment_generator::variants(r, &request).map_err(ApiError::from_generator)
-    })
-    .await
-}
 
 /// Accessory Generator (M9): read-only, like the Equipment Generator. The candidate pool is the
-/// whole catalogue; results are paged with a cursor and nothing is stored (Saved Loadouts are the
-/// only way to keep one).
+/// whole catalogue; searches and their pages are in `generators` (M9.2) and nothing is stored
+/// (Saved Loadouts are the only way to keep a result).
 #[tauri::command]
 async fn get_accessory_generator_options(
     state: tauri::State<'_, DesktopState>,
 ) -> Result<application::accessory_generator::GeneratorOptionsDto, ApiError> {
     blocking(state.inner().clone(), |r| {
         application::accessory_generator::generator_options(r).map_err(ApiError::from_generator)
-    })
-    .await
-}
-#[tauri::command]
-async fn generate_accessory_loadouts(
-    state: tauri::State<'_, DesktopState>,
-    request: application::accessory_generator::GenerateRequest,
-) -> Result<application::accessory_generator::GeneratorPageDto, ApiError> {
-    blocking(state.inner().clone(), move |r| {
-        application::accessory_generator::generate(r, &request).map_err(ApiError::from_generator)
-    })
-    .await
-}
-#[tauri::command]
-async fn list_accessory_profile_variants(
-    state: tauri::State<'_, DesktopState>,
-    request: application::accessory_generator::VariantsRequest,
-) -> Result<application::accessory_generator::VariantsPageDto, ApiError> {
-    blocking(state.inner().clone(), move |r| {
-        application::accessory_generator::variants(r, &request).map_err(ApiError::from_generator)
     })
     .await
 }
@@ -775,6 +742,7 @@ pub fn run() {
             });
             app.manage(DesktopState::new(repository));
             app.manage(UserDataState::new(user_data));
+            app.manage(generators::GeneratorState::new());
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -785,11 +753,13 @@ pub fn run() {
             filter_equipment_sets,
             filter_accessory_sets,
             get_equipment_generator_options,
-            generate_equipment_loadouts,
-            list_equipment_profile_variants,
+            generators::start_equipment_search,
+            generators::get_equipment_search_page,
+            generators::list_equipment_profile_variants,
             get_accessory_generator_options,
-            generate_accessory_loadouts,
-            list_accessory_profile_variants,
+            generators::start_accessory_search,
+            generators::get_accessory_search_page,
+            generators::list_accessory_profile_variants,
             get_ninja_filter_options,
             filter_ninjas,
             get_ninja_options,
