@@ -85,6 +85,7 @@ export const en = {
   searchHint: "Type a name…",
   results: "results",
   loading: "Loading catalogue…",
+  cataloguePages: "Catalogue pages",
   loadingDetail: "Loading details…",
   retry: "Retry",
   empty: "No entities match your search.",

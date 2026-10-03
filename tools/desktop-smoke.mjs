@@ -100,6 +100,173 @@ async function start(directory, name) {
 }
 
 test(
+  "real desktop: six-entry library pages, global search and no list scrolling",
+  { timeout: 180_000 },
+  async () => {
+    // Synthetic content lives only in this test's freshly created SQLite profile.
+    const data = join(suite, "library-pagination");
+    const seed = await start(data, "library-pagination-seed");
+    await expect(
+      seed.page.getByRole("button", { name: /Natsu Dragneel/ }),
+    ).toBeVisible();
+    await seed.close();
+    const { DatabaseSync } = await import("node:sqlite");
+    const db = new DatabaseSync(join(data, "catalogue.sqlite"));
+    try {
+      const sources = db
+        .prepare("SELECT * FROM catalogue_content ORDER BY position")
+        .all();
+      const entities = db.prepare("SELECT * FROM catalogue_entities").all();
+      const links = db.prepare("SELECT * FROM catalogue_entity_assets").all();
+      db.exec(
+        "PRAGMA foreign_keys = ON; BEGIN; DELETE FROM catalogue_entity_assets; DELETE FROM catalogue_entities; DELETE FROM catalogue_content;",
+      );
+      let position = 0;
+      let mediaPosition = 0;
+      for (const kind of [
+        "ninja_definition",
+        "equipment_set_definition",
+        "accessory_set_definition",
+      ]) {
+        const source = sources.find((row) => row.kind === kind);
+        const owned = entities.filter((row) => row.owner_id === source.id);
+        for (let index = 1; index <= 14; index++) {
+          const suffix = `__pagination_${String(index).padStart(2, "0")}`;
+          const identities = new Map(
+            [source.id, ...owned.map((row) => row.id)].map((id) => [
+              id,
+              `${id}${suffix}`,
+            ]),
+          );
+          const document = JSON.parse(
+            JSON.stringify(JSON.parse(source.document), (_key, value) =>
+              typeof value === "string"
+                ? (identities.get(value) ?? value)
+                : value,
+            ),
+          );
+          document.name = `Pagination ${String(index).padStart(2, "0")}${index === 14 ? " with a very long catalogue name that must still fit inside the library" : ""}`;
+          db.prepare(
+            "INSERT INTO catalogue_content (id,kind,name,position,document) VALUES (?,?,?,?,?)",
+          ).run(
+            document.id,
+            kind,
+            document.name,
+            position++,
+            JSON.stringify(document),
+          );
+          for (const entity of owned) {
+            db.prepare(
+              "INSERT INTO catalogue_entities (id,owner_id,kind) VALUES (?,?,?)",
+            ).run(identities.get(entity.id), document.id, entity.kind);
+            for (const link of links.filter(
+              (row) => row.entity_id === entity.id,
+            )) {
+              db.prepare(
+                "INSERT INTO catalogue_entity_assets (position,entity_id,role,asset_id) VALUES (?,?,?,?)",
+              ).run(
+                mediaPosition++,
+                identities.get(entity.id),
+                link.role,
+                link.asset_id,
+              );
+            }
+          }
+        }
+      }
+      db.exec("COMMIT");
+    } finally {
+      db.close();
+    }
+    const catalogueBefore = await readFile(join(data, "catalogue.sqlite"));
+    const app = await start(data, "library-pagination");
+    try {
+      const { page } = app;
+      for (const category of ["Ninjas", "Equipment", "Accessories"]) {
+        await page
+          .getByRole("navigation", { name: "Library" })
+          .getByRole("button", { name: new RegExp(category) })
+          .click();
+        const library = page.getByRole("region", {
+          name: category,
+          exact: true,
+        });
+        const pager = library.getByRole("group", { name: "Catalogue pages" });
+        await expect(library.getByRole("listitem")).toHaveCount(6);
+        await expect(pager).toContainText("Page 1 of 3");
+        await expect(
+          pager.getByRole("button", { name: "Previous" }),
+        ).toBeDisabled();
+        for (const viewport of [
+          { width: 1280, height: 810 },
+          { width: 900, height: 560 },
+        ]) {
+          await page.setViewportSize(viewport);
+          assert.equal(
+            await library.evaluate(
+              (pane) => pane.scrollHeight <= pane.clientHeight,
+            ),
+            true,
+          );
+          const paneBox = await library.boundingBox();
+          for (const button of await library.getByRole("button").all()) {
+            const box = await button.boundingBox();
+            assert.ok(
+              box.y >= paneBox.y &&
+                box.y + box.height <= paneBox.y + paneBox.height + 1,
+              "all six entries and paging controls fit within the library",
+            );
+          }
+          await page.screenshot({
+            path: join(suite, `library-${category}-${viewport.height}.png`),
+          });
+        }
+        await pager.getByRole("button", { name: "Next" }).click();
+        await expect(
+          library.getByRole("button", { name: /Pagination 07/ }),
+        ).toBeVisible();
+        await pager.getByRole("button", { name: "Next" }).click();
+        await expect(library.getByRole("listitem")).toHaveCount(2);
+        await expect(
+          pager.getByRole("button", { name: "Next" }),
+        ).toBeDisabled();
+        await library.getByRole("searchbox").fill("pAgInAtIoN 14");
+        await expect(library.getByRole("listitem")).toHaveCount(1);
+        await expect(pager).toContainText("Page 1 of 1");
+        await library.getByRole("button", { name: /Pagination 14/ }).click();
+        await expect(
+          page
+            .getByRole("region", { name: "Catalogue entry" })
+            .getByRole("heading", { name: /Pagination 14/ }),
+        ).toBeVisible();
+        await library.getByRole("searchbox").fill("");
+        await expect(pager).toContainText("Page 1 of 3");
+        await pager.getByRole("button", { name: "Next" }).click();
+      }
+      for (const category of ["Ninjas", "Equipment", "Accessories"]) {
+        await page
+          .getByRole("navigation", { name: "Library" })
+          .getByRole("button", { name: new RegExp(category) })
+          .click();
+        await expect(
+          page.getByText("Loading catalogue…", { exact: true }),
+        ).toHaveCount(0);
+        await expect(
+          page.getByRole("group", { name: "Catalogue pages" }),
+        ).toContainText("Page 2 of 3");
+      }
+      assert.deepEqual(
+        await readFile(join(data, "catalogue.sqlite")),
+        catalogueBefore,
+      );
+      assert.deepEqual(app.errors, []);
+    } finally {
+      await app.close();
+    }
+  },
+);
+
+test(
   "real desktop: search, three details, Rust ledger and persistent reopen",
   { timeout: 180_000 },
   async () => {
@@ -158,7 +325,10 @@ test(
         .click();
       await page.getByLabel("Rows per page").selectOption("25");
       await expect(page.getByRole("table").getByRole("row")).toHaveCount(26);
-      await page.getByRole("button", { name: "Next", exact: true }).click();
+      await page
+        .getByRole("region", { name: "Catalogue entry" })
+        .getByRole("button", { name: "Next", exact: true })
+        .click();
       await page.screenshot({ path: join(suite, "structured.png") });
       await page
         .getByRole("tab", { name: "Technical / Developer Details" })

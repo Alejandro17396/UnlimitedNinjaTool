@@ -1,5 +1,7 @@
 # Current state — start here
 
+**2026-10-03 — Library pagination accepted and closed:** the user approved the three main libraries after manual testing. Six entries/page, Previous/Next, global name filtering before pagination, session-preserved lists/search/page/selection and no catalogue-list scrolling; details still scroll. Frontend 288/288 and desktop 15/15 pass; debug/release are rebuilt. See [the pagination report](30-library-pagination-status.md). Closure commit: `feat(catalogue): close library pagination follow-up` (resolve its hash with Git). Existing Intake/M9.1 changes are preserved outside this closure; no new work is started.
+
 Last reviewed: **2026-10-01**, against the source, tests and Git history. This is the permanent entry point for continuing development without chat history. Follow linked reports/ADRs for detail; historical milestone reports are not necessarily current status.
 
 **M9 — Accessory Generator accepted and formally closed (2026-10-01)** after the user's final manual review, including every UX follow-up. Closure commit: `feat(generator): close M9 Accessory Generator` (resolve its hash with Git). Pack remains **0.6.0**; no next work is started or authorized. See [M9 report](27-milestone-9-status.md) and [ADR-033](adr/ADR-033-accessory-combination-generator.md).

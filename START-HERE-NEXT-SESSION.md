@@ -1,5 +1,7 @@
 # Start Here — Next Implementation Session
 
+**2026-10-03 — Library pagination accepted and closed:** the user manually tested and approved the six-entry pages in the three main libraries, global search and session-preserved lists/query/page/selection, without catalogue-list scrolling. Read [docs/30-library-pagination-status.md](docs/30-library-pagination-status.md). Closure commit: `feat(catalogue): close library pagination follow-up` (resolve with Git). Use the release executable or existing normal shortcut. Pre-existing Intake/M9.1 work remains outside this closure; no new milestone is started.
+
 **Read [docs/CURRENT-STATE.md](docs/CURRENT-STATE.md) first, starting with its "Handoff summary".** It is the maintained handoff entry point.
 
 **Latest update (2026-10-01): M9 — Accessory Generator is accepted and formally closed**, including implementation and every UX follow-up, by `feat(generator): close M9 Accessory Generator`. Resolve its hash with `git log`; the closure includes all previously uncommitted accepted rounds. **No subsequent milestone or work is started. Wait for the user's next objective.** Read [docs/27-milestone-9-status.md](docs/27-milestone-9-status.md) and [ADR-033](docs/adr/ADR-033-accessory-combination-generator.md) before changing it.

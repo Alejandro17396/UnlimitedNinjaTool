@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   api,
   errorMessage,
@@ -199,20 +199,38 @@ function EntityDetail({ category, id }: { category: Category; id: string }) {
     </PopoverProvider>
   );
 }
-function Catalogue({ category }: { category: Category }) {
-  const [rows, setRows] = useState<Summary[]>();
-  const [selected, setSelected] = useState("");
-  const [query, setQuery] = useState("");
+const cataloguePageSize = 6;
+type CatalogueSession = {
+  rows?: Summary[];
+  selected: string;
+  query: string;
+  page: number;
+};
+const emptyCatalogueSession = (): CatalogueSession => ({
+  selected: "",
+  query: "",
+  page: 0,
+});
+function Catalogue({
+  category,
+  session,
+  update,
+}: {
+  category: Category;
+  session: CatalogueSession;
+  update: (category: Category, patch: Partial<CatalogueSession>) => void;
+}) {
+  const { rows, selected, query, page } = session;
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
+    if (rows !== undefined) return;
     let current = true;
-    setRows(undefined);
     setError("");
     api
       .list(category)
       .then((data) => {
-        if (current) setRows(data);
+        if (current) update(category, { rows: data });
       })
       .catch((e) => {
         if (current) setError(errorMessage(e));
@@ -220,9 +238,15 @@ function Catalogue({ category }: { category: Category }) {
     return () => {
       current = false;
     };
-  }, [category, attempt]);
-  const filtered = rows?.filter((row) =>
+  }, [category, rows, attempt, update]);
+  const filtered = (rows ?? []).filter((row) =>
     row.name.toLocaleLowerCase().includes(query.toLocaleLowerCase().trim()),
+  );
+  const pages = Math.max(1, Math.ceil(filtered.length / cataloguePageSize));
+  const currentPage = Math.min(page, pages - 1);
+  const visible = filtered.slice(
+    currentPage * cataloguePageSize,
+    (currentPage + 1) * cataloguePageSize,
   );
   return (
     <div className="catalogue">
@@ -236,7 +260,9 @@ function Catalogue({ category }: { category: Category }) {
             type="search"
             placeholder={t("searchHint")}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) =>
+              update(category, { query: e.target.value, page: 0 })
+            }
           />
         </div>
         {error ? (
@@ -246,21 +272,21 @@ function Catalogue({ category }: { category: Category }) {
         ) : (
           <>
             <p className="count" role="status">
-              {filtered?.length} {t("results")}
+              {filtered.length} {t("results")}
             </p>
             <ul className="entity-list">
-              {filtered?.map((row) => (
+              {visible.map((row) => (
                 <li key={row.id}>
                   <button
                     aria-pressed={selected === row.id}
-                    onClick={() => setSelected(row.id)}
+                    onClick={() => update(category, { selected: row.id })}
                   >
                     <Media
                       id={row.portrait_id}
                       name={row.name}
                       className="avatar"
                     />
-                    <span>
+                    <span className="entity-name" title={row.name}>
                       <strong>{row.name}</strong>
                       <small>
                         {[row.role, row.combat_type]
@@ -273,7 +299,32 @@ function Catalogue({ category }: { category: Category }) {
                 </li>
               ))}
             </ul>
-            {filtered?.length === 0 && <p className="empty">{t("empty")}</p>}
+            {filtered.length === 0 && <p className="empty">{t("empty")}</p>}
+            {filtered.length > 0 && (
+              <div
+                className="catalogue-pagination"
+                role="group"
+                aria-label={t("cataloguePages")}
+              >
+                <span aria-live="polite" aria-atomic="true">
+                  {t("page")} {currentPage + 1} {t("of")} {pages}
+                </span>
+                <div>
+                  <button
+                    disabled={currentPage === 0}
+                    onClick={() => update(category, { page: currentPage - 1 })}
+                  >
+                    {t("previous")}
+                  </button>
+                  <button
+                    disabled={currentPage + 1 >= pages}
+                    onClick={() => update(category, { page: currentPage + 1 })}
+                  >
+                    {t("next")}
+                  </button>
+                </div>
+              </div>
+            )}
           </>
         )}
       </section>
@@ -418,6 +469,23 @@ export default function App() {
     | "EquipmentGenerator"
     | "AccessoryGenerator"
   >("Ninjas");
+  // Lists and navigation survive view changes, but a fresh app reads the catalogue again.
+  const [catalogues, setCatalogues] = useState<
+    Record<Category, CatalogueSession>
+  >(() => ({
+    Ninjas: emptyCatalogueSession(),
+    Equipment: emptyCatalogueSession(),
+    Accessories: emptyCatalogueSession(),
+  }));
+  const updateCatalogue = useCallback(
+    (category: Category, patch: Partial<CatalogueSession>) => {
+      setCatalogues((previous) => ({
+        ...previous,
+        [category]: { ...previous[category], ...patch },
+      }));
+    },
+    [],
+  );
   // Session drafts: they survive navigation between views, not an application restart. The
   // standalone builders and the Ninja Builder each own their drafts; Saved Loadouts are the
   // explicit, copying bridge between them.
@@ -548,7 +616,12 @@ export default function App() {
         ) : view === "Evaluator" ? (
           <Evaluator />
         ) : (
-          <Catalogue key={view} category={view} />
+          <Catalogue
+            key={view}
+            category={view}
+            session={catalogues[view]}
+            update={updateCatalogue}
+          />
         )}
       </main>
     </div>
