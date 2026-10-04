@@ -165,6 +165,28 @@ class Unit(unittest.TestCase):
         display, entry = self.normalize(clause, 'normalized_stats', [wrong], confirmations=decision)
         self.assertEqual(display, clause)
 
+    def test_a_clause_decision_replaces_one_label_in_a_triggered_clause_and_nothing_else(self):
+        raw = ('Decrease enemy CC Rate +30%\n'
+               'After being attacked, increase all allies Success Rate of Immune Control +25% for 2 rounds')
+        decision = {'from': 'Success Rate of Immune Control', 'to': 'CC Resistance',
+                    'stat_ids': ['stat:control_resistance'], 'source': 'test decision'}
+        rows = [ns('Decrease enemy CC Rate +30%', 'CC Resistance', 'USER_CONFIRMED', 'Decrease enemy CC Rate')]
+        bonus = {'raw_english_text': raw, 'normalized_stats': rows}
+        evidence = dt.LabelEvidence()
+        evidence.add_bonus(dt.manifest_rows(bonus, self.pipeline.stat_ids))
+        registry = dt.Registry(self.pipeline.stats['stats'], self.pipeline.stats.get('display_groups', []))
+        display, entry = dt.normalize_bonus(raw, dt.manifest_rows(bonus, self.pipeline.stat_ids), [], registry, evidence,
+                                            0, [decision])
+        self.assertEqual(display, 'CC Resistance +30%\n'
+                                  'After being attacked, increase all allies CC Resistance +25% for 2 rounds')
+        self.assertEqual(entry['source_text'], raw)
+        last = entry['replacements'][-1]
+        self.assertEqual((last['kind'], last['tier'], last['canonical_names']), ('decided_clause', 'user_decision', ['CC Resistance']))
+        # A decision that does not match exactly once is an error, never a silent no-op.
+        with self.assertRaises(ValueError):
+            dt.normalize_bonus(raw, dt.manifest_rows(bonus, self.pipeline.stat_ids), [], registry, evidence, 0,
+                               [dict(decision, **{'from': 'Missing label'})])
+
     def test_a_label_wrapped_across_lines_is_replaced_and_source_keeps_its_break(self):
         raw = 'Decrease the success rate of\nenemy’s control skills +30%'
         display, entry = self.normalize(raw, 'normalized_stats', [
@@ -534,7 +556,8 @@ class GeneratedPackage(unittest.TestCase):
                 self.assertLessEqual(set(r['stat_ids']), used, (ident, stage, scope, r))
                 self.assertTrue(all(name in entry['display_text'] for name in r['canonical_names']))
                 self.assertIn(r['tier'], {'typographic', 'row_status', 'explicit_group', 'explicit_rows',
-                                          'corroborated', 'registry_alias', 'user_confirmation', 'display_group'})
+                                          'corroborated', 'registry_alias', 'user_confirmation', 'display_group',
+                                          'user_decision'})
 
     def test_deriving_the_display_again_from_the_evidence_gives_the_same_text(self):
         pipeline = Pipeline.__new__(Pipeline)
@@ -571,14 +594,17 @@ class GeneratedPackage(unittest.TestCase):
             for b in bonuses(area, d):
                 evidence.add_bonus(dt.manifest_rows(decided(area, d, b), pipeline.stat_ids))
         derived = collections.Counter()
+        clause_decisions = read(REPO / 'data/intake/display-clause-decisions.json')['decisions']
         for area, d in manifests:
             if (d.get('slug') or d.get('entry_id')) in curated:
                 continue
+            owner = pipeline.accessory_id(d) if area == 'accessories' else None
             for b in bonuses(area, d):
                 b = decided(area, d, b)
                 mechanics = sum(len(b.get(k) or []) for k in ('mechanics', 'effects', 'other_effects_mechanics'))
+                mine = [c for c in clause_decisions if c['definition'] == owner and c['source_text'] == b['raw_english_text']]
                 display, _ = dt.normalize_bonus(b['raw_english_text'], dt.manifest_rows(b, pipeline.stat_ids),
-                                                dt.mechanic_clauses(b), registry, evidence, mechanics)
+                                                dt.mechanic_clauses(b), registry, evidence, mechanics, mine)
                 derived[(b['raw_english_text'], display)] += 1
         reported = collections.Counter((e['source_text'], e['display_text'])
                                        for e in self.entries.values() if e['origin'] == 'intake')
@@ -659,6 +685,18 @@ class GeneratedPackage(unittest.TestCase):
             self.assertNotIn(needle, found[0]['display_text'])
             for text in shown:
                 self.assertIn(text, found[0]['display_text'])
+
+    def test_guard_agility_reads_cc_resistance_in_its_triggered_clause_and_keeps_its_source(self):
+        found = [(b['source_text'], b['display_text']) for _, _, b in self.bonuses(self.docs['accessory_set:guard'])
+                 if 'Immune Control' in b['source_text']]
+        self.assertEqual(len(found), 1)
+        source, display = found[0]
+        self.assertIn('Success Rate of Immune Control +25% for 2 rounds', source)
+        self.assertEqual(display, 'CC Resistance +30%\nAfter being attacked, increase all allies CC Resistance +25% for 2 rounds')
+        # Reanimated is still undecided: its wording is untouched.
+        reanimated = [b['display_text'] for _, _, b in self.bonuses(self.docs['accessory_set:reanimated'])
+                      if 'Immune Control' in b['source_text']]
+        self.assertEqual(reanimated, ['Control Rate +20%\nAfter release skill, decrease enemies Immune Control Rate by 25% for 2 rounds'])
 
     def test_every_clause_still_pending_has_a_real_mechanical_nuance(self):
         # The qualifier cases (S.Block, Seal, Disable, ally) keep their wording until each is reviewed.

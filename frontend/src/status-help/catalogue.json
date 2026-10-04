@@ -586,11 +586,15 @@
     },
     {
       "id": "guide:reduce-the-chance-of-being-controlled",
-      "name": "CC Resistance",
-      "category": "Buff",
-      "description": "Reduces CC Resistance by the amount specified by the applying source.",
+      "name": "CC Resistance reduction",
+      "category": "Debuff",
+      "description": "Reduces CC Resistance by {value} percentage points.",
       "removal": "Can be cleansed.",
-      "aliases": ["Reduce the chance of being controlled", "CC Resistance"],
+      "aliases": [
+        "Reduce the chance of being controlled",
+        "CC Resistance reduction",
+        "Decrease CC Resistance"
+      ],
       "recognition": "modifier",
       "icon": "reduce-the-chance-of-being-controlled-documented-1074312142150447134.png",
       "iconVariants": [
@@ -600,7 +604,32 @@
         }
       ],
       "evidence": [
-        "statuses/entries/reduce-the-chance-of-being-controlled/manifest.json"
+        "statuses/entries/reduce-the-chance-of-being-controlled/manifest.json",
+        "User decision, 2026-10-04 (chat): the icon with the minus mark is the reduction of CC Resistance; the increase uses the CC-free State icon."
+      ]
+    },
+    {
+      "id": "guide:cc-resistance-increase",
+      "name": "CC Resistance",
+      "category": "Buff",
+      "description": "Increases CC Resistance by {value} percentage points.",
+      "removal": "Can be cleansed.",
+      "aliases": [
+        "CC Resistance",
+        "CC Resistance increase",
+        "Increase CC Resistance"
+      ],
+      "recognition": "modifier",
+      "icon": "control-immunity-cc-free-state-documented-1074311735613329499.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "control-immunity-cc-free-state-documented-1074311735613329499.png"
+        }
+      ],
+      "evidence": [
+        "statuses/entries/control-immunity-cc-free-state/manifest.json",
+        "User decision, 2026-10-04 (chat): the temporary increase of CC Resistance (Guard Agility pair, after being attacked) is a state that shares the CC-free State icon (no minus mark)."
       ]
     },
     {

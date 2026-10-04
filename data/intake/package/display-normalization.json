@@ -10,8 +10,9 @@
         "partial": 1,
         "unchanged": 86
       },
-      "clauses_normalized": 464,
+      "clauses_normalized": 465,
       "clauses_by_kind": {
+        "decided_clause": 1,
         "display_group": 29,
         "label": 324,
         "typographic": 111
@@ -22,11 +23,12 @@
         "registry_alias": 2,
         "row_status": 201,
         "typographic": 111,
-        "user_confirmation": 10
+        "user_confirmation": 10,
+        "user_decision": 1
       },
       "clauses_by_canonical_stat": {
         "Avoid Injury Rate": 96,
-        "CC Resistance": 79,
+        "CC Resistance": 80,
         "Control Rate": 40,
         "Damage Rate": 12,
         "Defense": 29,
@@ -55,8 +57,9 @@
         "partial": 1,
         "unchanged": 40
       },
-      "clauses_normalized": 296,
+      "clauses_normalized": 297,
       "clauses_by_kind": {
+        "decided_clause": 1,
         "display_group": 16,
         "label": 214,
         "typographic": 66
@@ -66,11 +69,12 @@
         "display_group": 16,
         "row_status": 200,
         "typographic": 66,
-        "user_confirmation": 5
+        "user_confirmation": 5,
+        "user_decision": 1
       },
       "clauses_by_canonical_stat": {
         "Avoid Injury Rate": 56,
-        "CC Resistance": 65,
+        "CC Resistance": 66,
         "Control Rate": 27,
         "Damage Rate": 8,
         "Defense": 16,
@@ -12904,7 +12908,7 @@
       "stage": "BASE",
       "scope": "pair:AGILITY",
       "source_text": "Decrease enemy CC Rate +30%\nAfter being attacked, increase all allies Success Rate of Immune Control +25% for 2 rounds",
-      "display_text": "CC Resistance +30%\nAfter being attacked, increase all allies Success Rate of Immune Control +25% for 2 rounds",
+      "display_text": "CC Resistance +30%\nAfter being attacked, increase all allies CC Resistance +25% for 2 rounds",
       "outcome": "normalized",
       "replacements": [
         {
@@ -12925,6 +12929,22 @@
           "tier": "row_status",
           "status": "CONFIRMED_VOCABULARY_OR_EXPLICIT_SOURCE",
           "authority": "CONFIRMED_INTAKE_VOCABULARY"
+        },
+        {
+          "from": "Success Rate of Immune Control",
+          "to": "CC Resistance",
+          "span": null,
+          "kind": "decided_clause",
+          "stat_ids": [
+            "stat:control_resistance"
+          ],
+          "canonical_names": [
+            "CC Resistance"
+          ],
+          "clause": "After being attacked, increase all allies Success Rate of Immune Control +25% for 2 rounds",
+          "tier": "user_decision",
+          "status": null,
+          "authority": "User decision, 2026-10-04 (chat): Guard Accessories Agility pair gives, after being attacked, a temporary CC Resistance state (+25% for 2 rounds); it is not CC-free State. The Intake manifest already documents MODIFY_STAT stat:control_resistance +25 for it (docs/33)."
         }
       ],
       "unwrapped_lines": [],

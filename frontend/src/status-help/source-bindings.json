@@ -64,38 +64,6 @@
     ]
   },
   {
-    "text": "CC Resistance +30%\nAfter being attacked, increase all allies Success Rate of Immune Control +25% for 2 rounds",
-    "bindings": [
-      {
-        "alias": "Immune Control",
-        "id": "status:cc_free"
-      }
-    ],
-    "evidence": [
-      {
-        "entityId": "accessory_set:guard",
-        "manifest": "accessories/sets/Guard/manifest.json",
-        "path": "pair_bonuses/2"
-      }
-    ]
-  },
-  {
-    "text": "Decrease enemy CC Rate +30%\nAfter being attacked, increase all allies Success Rate of Immune Control +25% for 2 rounds",
-    "bindings": [
-      {
-        "alias": "Immune Control",
-        "id": "status:cc_free"
-      }
-    ],
-    "evidence": [
-      {
-        "entityId": "accessory_set:guard",
-        "manifest": "accessories/sets/Guard/manifest.json",
-        "path": "pair_bonuses/2"
-      }
-    ]
-  },
-  {
     "text": "Weaken Enemy Attack +25%\nAttack +15%\nAfter released the skill, make random 1 enemy enter weakend state for 2 rounds",
     "bindings": [
       {
@@ -124,38 +92,6 @@
         "entityId": "accessory_set:mekansm",
         "manifest": "accessories/sets/Mekansm/manifest.json",
         "path": "full_set_bonus"
-      }
-    ]
-  },
-  {
-    "text": "Control Rate +20%\nAfter release skill, decrease enemies Immune Control Rate by 25% for 2 rounds",
-    "bindings": [
-      {
-        "alias": "Immune Control",
-        "id": "status:cc_free"
-      }
-    ],
-    "evidence": [
-      {
-        "entityId": "accessory_set:reanimated",
-        "manifest": "accessories/sets/Reanimated/manifest.json",
-        "path": "pair_bonuses/0"
-      }
-    ]
-  },
-  {
-    "text": "Increase the success rate of CC +20%\nAfter release skill, decrease enemies Immune Control Rate by 25% for 2 rounds",
-    "bindings": [
-      {
-        "alias": "Immune Control",
-        "id": "status:cc_free"
-      }
-    ],
-    "evidence": [
-      {
-        "entityId": "accessory_set:reanimated",
-        "manifest": "accessories/sets/Reanimated/manifest.json",
-        "path": "pair_bonuses/0"
       }
     ]
   },

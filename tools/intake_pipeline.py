@@ -65,6 +65,8 @@ class Pipeline:
         self.aliases = self.build_aliases(self.stats)
         self.display_evidence = None
         self.decisions = None
+        self.clause_decisions = None
+        self.clause_hits = collections.Counter()
         self.decision_hits = collections.Counter()
         self.display_report = []
         self.curated_display = []
@@ -283,13 +285,25 @@ class Pipeline:
         return self.identities.get('source_to_catalogue',{}).get('accessories',{}).get(
             d['entry_id'],'accessory_set:'+slug(d['entry_id'].split(':')[-1]))
 
-    def display(self, b, raw):
+    def clause_decisions_for(self, owner, raw, count=True):
+        """Explicit label decisions inside non-static clauses (data/intake/display-clause-decisions.json)."""
+        if self.clause_decisions is None:
+            path = REPO/'data/intake/display-clause-decisions.json'
+            self.clause_decisions = read(path)['decisions'] if path.exists() else []
+        found = []
+        for n, d in enumerate(self.clause_decisions):
+            if d['definition'] == owner and d['source_text'] == raw:
+                found.append(d)
+                if count: self.clause_hits[n] += 1
+        return found
+
+    def display(self, b, raw, owner=None):
         """`display_text` = source with evidence-backed labels replaced (see display_text.py)."""
         registry = display_text.Registry(self.stats['stats'], self.stats.get('display_groups', []))
         rows = display_text.manifest_rows(b, self.stat_ids)
         mechanics = sum(len(b.get(k) or []) for k in ('mechanics','effects','other_effects_mechanics'))
         return display_text.normalize_bonus(raw, rows, display_text.mechanic_clauses(b), registry,
-                                            self.display_evidence, mechanics)
+                                            self.display_evidence, mechanics, self.clause_decisions_for(owner, raw))
 
     def display_curated(self):
         """Hand-curated definitions (already in the catalogue) whose bonuses carry no `display_text`:
@@ -333,7 +347,7 @@ class Pipeline:
         b = self.decided(b, owner)
         raw = b.get('raw_english_text','')
         effects,pending = self.modifiers(b.get('static_stats',b.get('normalized_stats',[])),owner,raw)
-        display, entry = self.display(b, raw)
+        display, entry = self.display(b, raw, owner)
         scope = 'pair:'+category if category else 'full' if area == 'accessories' else 'set:%s' % b.get('required_pieces',b.get('required_piece_count'))
         self.display_report.append({'definition':owner,'area':area,'origin':'intake','stage':stage,'scope':scope,**entry})
         result={'stage':stage,'source_text':raw,'display_text':display,'effects':effects}
@@ -677,6 +691,9 @@ class Pipeline:
         for n, d in enumerate(self.decisions or []):
             if self.decision_hits[n] != d['rows']:
                 raise ValueError('Stat decision matched %d rows, expected %d: %s' % (self.decision_hits[n], d['rows'], d['clause']))
+        for n, d in enumerate(self.clause_decisions or []):
+            if self.clause_hits[n] != 1:
+                raise ValueError('Display clause decision matched %d bonuses, expected 1: %s' % (self.clause_hits[n], d['from']))
         self.display_curated()
         files=[]
         for ident,doc in sorted(self.docs.items()):

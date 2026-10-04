@@ -1,0 +1,17 @@
+{
+  "note": "Explicit human decisions for a label inside a clause that display_text keeps literal because it is not a static stat (a triggered effect). The label is replaced by the registered name of the named stats, in the display only; source_text, effects and everything else of the clause stay as they are. Add an entry only after the decision is explicit.",
+  "decisions": [
+    {
+      "definition": "accessory_set:guard",
+      "stage": "BASE",
+      "scope": "pair:AGILITY",
+      "source_text": "Decrease enemy CC Rate +30%\nAfter being attacked, increase all allies Success Rate of Immune Control +25% for 2 rounds",
+      "from": "Success Rate of Immune Control",
+      "to": "CC Resistance",
+      "stat_ids": [
+        "stat:control_resistance"
+      ],
+      "source": "User decision, 2026-10-04 (chat): Guard Accessories Agility pair gives, after being attacked, a temporary CC Resistance state (+25% for 2 rounds); it is not CC-free State. The Intake manifest already documents MODIFY_STAT stat:control_resistance +25 for it (docs/33)."
+    }
+  ]
+}

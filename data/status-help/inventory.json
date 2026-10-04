@@ -7,8 +7,8 @@
     "equipment": 55,
     "accessories": 49,
     "textRecords": 739,
-    "namedStatesReferenced": 58,
-    "stateTextPairs": 813
+    "namedStatesReferenced": 59,
+    "stateTextPairs": 812
   },
   "sources": [
     {
@@ -242,13 +242,13 @@
       "name": "Guard",
       "file": "content/accessory_set_guard.json",
       "manifest": "accessories/sets/Guard/manifest.json",
-      "sha256": "e5194a24a2def86915e61aa83785eaab4de18bb3eabfa0137063904f09901cdc",
+      "sha256": "13209a9003d8e971fccc142754856e56ff4a0a0dea2b4ea31b185fb8defbb688",
       "occurrences": [
         {
-          "statusId": "status:cc_free",
+          "statusId": "guide:cc-resistance-increase",
           "path": "pair_bonuses/2",
           "aliases": [
-            "Immune Control"
+            "CC Resistance"
           ]
         },
         {
@@ -555,13 +555,6 @@
       "manifest": "accessories/sets/Reanimated/manifest.json",
       "sha256": "c2ee731c48600fb11ae9e34c28a8f3f49ded8cd3163f8538245b7d6d8f463593",
       "occurrences": [
-        {
-          "statusId": "status:cc_free",
-          "path": "pair_bonuses/0",
-          "aliases": [
-            "Immune Control"
-          ]
-        },
         {
           "statusId": "status:upwind",
           "path": "full_set_bonus",
@@ -7990,6 +7983,7 @@
     "M10 user clarification: Void incoming skill-damage protection; old Intake interpretation superseded for help only.",
     "M10 user classification: Void and Soul Imprisonment are Buffs.",
     "Missing icon: omit image; known meaning remains available.",
-    "English only; source percentages/removal exceptions take precedence."
+    "English only; source percentages/removal exceptions take precedence.",
+    "2026-10-04 user decisions: Guard Agility \"Success Rate of Immune Control +25%\" is a temporary CC Resistance increase state (display reads CC Resistance), and Guard/Reanimated no longer bind Immune Control to CC-free State; Reanimated stays unlinked until its effect is confirmed."
   ]
 }

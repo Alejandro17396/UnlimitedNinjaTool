@@ -39,6 +39,29 @@ const passiveActions = new Set(
     r.actions.map((a) => `${a.effectId}:${a.index}`),
   ),
 );
+// Aliases that are also the name of a stat (CC Resistance). The wording alone does not say whether a text names
+// the stat or an applied state, so they are recognized only in state wording.
+const statLabelAliases = new Set(
+  passiveExclusions.statLabelAliases.map((a) => a.toLowerCase()),
+);
+const SEGMENT_BREAK = /[\n,;]|\.(?=\s|$)/g;
+const VALUE_ONLY = /^\s*(?:by\s+)?[+-]?\s*\d+(?:\.\d+)?\s*%?\s*$/;
+/**
+ * True when the mention is, by itself, a segment of a bonus line: nothing before it up to the previous
+ * line/comma/sentence break and, after it, nothing but its value ("CC Resistance +30%", "CC Resistance by 30%")
+ * or nothing at all (the label cell of a Structured Effects row). That is a stat contribution, whatever the text
+ * around it. A state wording keeps more words around the mention ("... allies CC Resistance +25% for 2 rounds").
+ */
+function isStatSegment(text: string, start: number, end: number): boolean {
+  const before = text.slice(0, start);
+  let from = 0;
+  for (const m of before.matchAll(SEGMENT_BREAK)) from = m.index + 1;
+  if (before.slice(from).trim() !== "") return false;
+  const after = text.slice(end);
+  const cut = after.search(SEGMENT_BREAK);
+  const segment = cut < 0 ? after : after.slice(0, cut);
+  return segment.trim() === "" || VALUE_ONLY.test(segment);
+}
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const expression = (alias: string) =>
   new RegExp(
@@ -156,12 +179,17 @@ export function recognizeStatuses(
       passiveActions.has(
         options.effectRowId.slice(options.effectRowId.lastIndexOf("/") + 1),
       ));
-  for (const { definition, pattern } of [
-    ...aliases,
-    ...(scoped.get(text) ?? []),
-  ]) {
+  const general = new Set<unknown>(aliases);
+  for (const entry of [...aliases, ...(scoped.get(text) ?? [])]) {
+    const { definition, pattern } = entry;
     if (passive && definition.id === passiveExclusions.helpId) continue;
     for (const match of text.matchAll(pattern)) {
+      if (
+        general.has(entry) &&
+        statLabelAliases.has(match[0].toLowerCase().replace(/\s+/g, " ")) &&
+        isStatSegment(text, match.index, match.index + match[0].length)
+      )
+        continue;
       if (match.index >= first)
         candidates.push({
           start: match.index,

@@ -74,6 +74,23 @@ it.each(["accessory_set:izanami", "accessory_set:guren"])(
   },
 );
 
+it("underlines only the CC Resistance state of Guard, never its passive CC Resistance stat", async () => {
+  const user = userEvent.setup();
+  const text =
+    "CC Resistance +30%\nAfter being attacked, increase all allies CC Resistance +25% for 2 rounds";
+  render(
+    <EmbeddedStatusHelp>
+      <BonusText bonus={{ ...bonus, display_text: text, source_text: null }} />
+    </EmbeddedStatusHelp>,
+  );
+  const buttons = screen.getAllByRole("button", { name: "CC Resistance" });
+  expect(buttons).toHaveLength(1);
+  await user.hover(buttons[0]);
+  expect(screen.getByRole("region", { name: "Status help" })).toHaveTextContent(
+    "Increases CC Resistance by 25 percentage points",
+  );
+});
+
 it("keeps literal text and markup characters while adding accessible help", async () => {
   const user = userEvent.setup();
   const text = "<b>literal</b>\nStrong State (15%) — untouched.";

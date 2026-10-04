@@ -48,7 +48,16 @@ Confirm Sasuke (Taka) 70% Heal Reduction, explicit Strong/Shatter Storm/Wind Rel
 
 The review instructions above describe the delivered UI. The user has now accepted and authorized closure, including the scoped correction and deferrals.
 
-## Deferred review for the next agent
+## Correction after closure (2026-10-04): CC Resistance stat versus state
+
+Normalizing `display_text` made many passive lines read `CC Resistance +N%`, which the recognizer took for the CC Resistance state. Fixed in a separate correction commit:
+
+- **General rule, not a list.** `recognition.ts` skips an alias listed in `passive-stat-exclusions.json` `statLabelAliases` (today only `CC Resistance`) when the mention is, by itself, a segment of the text (nothing before it up to the previous line, comma or sentence break; after it only its value, `+30%` or `by 30%`, or nothing, as in the label cell of a Structured Effects row). A state wording keeps more words around it (`increase all allies CC Resistance +25% for 2 rounds`, `enter CC Resistance state (20%)`) and is recognized. A typed Apply Status reference is always the state. The Izanami/Guren records stay as explicit evidence. A test fails if a new help alias collides with a stat name that is not listed.
+- **Two states, two icons.** The icon with the minus mark is now `guide:reduce-the-chance-of-being-controlled`, renamed `CC Resistance reduction` (Debuff; aliases `Reduce the chance of being controlled`, `CC Resistance reduction`, `Decrease CC Resistance`). The increase is the new `guide:cc-resistance-increase` (`CC Resistance`, Buff), which shares the CC-free State icon (no minus mark). Per the user's in-game observation; the Intake manifest had labelled the minus icon as the historical CC Resistance buff, so this supersedes that reading.
+- **Guard resolved.** The Agility pair now reads `increase all allies CC Resistance +25% for 2 rounds` ([docs/29](29-intake-import-status.md)); the passive `CC Resistance +30%` is plain, the +25% is the state with the increase icon, and the wrong CC-free bindings of Guard are removed. The inventory records the new Guard hash and pair.
+- **Reanimated.** Its CC-free bindings are removed too (it is not absolute immunity), so `Immune Control Rate` is plain text with no icon. Its text is unchanged: the user suspects the effect may actually raise allies' CC and will confirm it in the game before it is rewritten or linked to the reduction icon.
+
+## Deferred review for the next agent (as left at M10 closure)
 
 At the user's explicit request, **do not fix Guard or Reanimated as part of M10 closure**. Their existing presentation bindings remain unchanged:
 

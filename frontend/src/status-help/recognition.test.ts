@@ -34,21 +34,80 @@ describe("evidence-backed state recognition", () => {
       (r) => r.entityId === "accessory_set:guren",
     )!;
     expect(ids(guren.texts[0])).toContain("status:cc_free");
-    // The user's closure explicitly defers these interpretations to the next review.
+    // Guard and Reanimated no longer bind "Immune Control" to the absolute CC-free State.
     for (const binding of bindings.filter((b) =>
       b.evidence.some((e) =>
         ["accessory_set:guard", "accessory_set:reanimated"].includes(
           e.entityId,
         ),
       ),
-    )) {
-      expect(ids(binding.text)).toContain("status:cc_free");
-    }
+    ))
+      expect(ids(binding.text)).not.toContain("status:cc_free");
+    // A Structured Effects label without an Apply Status reference names a stat.
     expect(
       recognizeStatuses("CC Resistance", {
         effectRowId: "Other/effect:other:0",
       }),
-    ).toHaveLength(1);
+    ).toEqual([]);
+  });
+  it("tells the CC Resistance stat from the CC Resistance state by wording, not by a list of texts", () => {
+    const stat = [
+      "CC Resistance +46%",
+      "CC Resistance by 30%\nAfter being attacked, decrease all enemies' Control Rates by 20%",
+      "Agility +35000, Force +35000, CC Resistance +15%.",
+      "Avoid Injury Rate +17%\nCC Resistance +30%",
+      "CC Resistance +30%. HP +25%.\nAfter using a skill, allies enter Bond State (20%).",
+    ];
+    for (const text of stat)
+      expect(ids(text)).not.toContain("guide:cc-resistance-increase");
+    const guard =
+      "CC Resistance +30%\nAfter being attacked, increase all allies CC Resistance +25% for 2 rounds";
+    const mentions = recognizeStatuses(guard);
+    expect(mentions).toHaveLength(1);
+    expect(mentions[0].definition.id).toBe("guide:cc-resistance-increase");
+    expect(mentions[0].magnitude).toBe(25);
+    expect(guard.slice(mentions[0].start)).toMatch(/^CC Resistance \+25%/);
+    expect(
+      ids("After a skill, allies enter CC Resistance state (20%)"),
+    ).toEqual(["guide:cc-resistance-increase"]);
+    // A typed Apply Status reference is always the state.
+    expect(
+      recognizeStatuses("CC Resistance", {
+        reference: { status_id: "guide:cc-resistance-increase", magnitude: 25 },
+      })[0].magnitude,
+    ).toBe(25);
+  });
+  it("shows the increase with the CC-free icon and registers the minus icon as the reduction", () => {
+    const byId = (id: string) => helpDefinitions.find((d) => d.id === id)!;
+    const increase = byId("guide:cc-resistance-increase");
+    const reduction = byId("guide:reduce-the-chance-of-being-controlled");
+    expect(increase.category).toBe("Buff");
+    expect(reduction.category).toBe("Debuff");
+    expect(increase.icon).toBe(byId("status:cc_free").icon);
+    expect(reduction.icon).not.toBe(increase.icon);
+    expect(ids("Decrease CC Resistance by 25%")).toEqual([reduction.id]);
+    // Reanimated stays unlinked until its effect is confirmed.
+    expect(
+      ids(
+        "Control Rate +20%\nAfter release skill, decrease enemies Immune Control Rate by 25% for 2 rounds",
+      ),
+    ).toEqual([]);
+  });
+  it("lists every help alias that is also a stat name, so a new collision cannot appear silently", () => {
+    const stats = JSON.parse(
+      readFileSync(resolve(root, "data/intake/package/stats.json"), "utf8"),
+    ) as { stats: { display_name: string; aliases?: string[] }[] };
+    const names = new Set(
+      stats.stats.flatMap((s) =>
+        [s.display_name, ...(s.aliases ?? [])].map((n) => n.toLowerCase()),
+      ),
+    );
+    const colliding = helpDefinitions
+      .flatMap((d) => d.aliases)
+      .filter((a) => names.has(a.toLowerCase()));
+    expect([...new Set(colliding.map((a) => a.toLowerCase()))].sort()).toEqual(
+      passiveExclusions.statLabelAliases.map((a) => a.toLowerCase()).sort(),
+    );
   });
   it("matches longest identities without merging related states", () => {
     expect(

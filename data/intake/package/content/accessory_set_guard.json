@@ -196,7 +196,7 @@
     {
       "stage": "BASE",
       "source_text": "Decrease enemy CC Rate +30%\nAfter being attacked, increase all allies Success Rate of Immune Control +25% for 2 rounds",
-      "display_text": "CC Resistance +30%\nAfter being attacked, increase all allies Success Rate of Immune Control +25% for 2 rounds",
+      "display_text": "CC Resistance +30%\nAfter being attacked, increase all allies CC Resistance +25% for 2 rounds",
       "effects": [
         {
           "id": "effect:intake:accessory_set_guard:02c5b650a956fe83:1",

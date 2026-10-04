@@ -426,8 +426,13 @@ def _join_wraps(segment):
     return ''.join(pieces)
 
 
-def normalize_bonus(source, rows, mechanic_texts, registry, evidence, mechanic_count=None):
-    """Return (display_text, report entry). Raises if an invariant of the substitution is broken."""
+def normalize_bonus(source, rows, mechanic_texts, registry, evidence, mechanic_count=None, clause_decisions=()):
+    """Return (display_text, report entry). Raises if an invariant of the substitution is broken.
+
+    `clause_decisions` are explicit human decisions (data/intake/display-clause-decisions.json) for a label inside a
+    clause the policy keeps literal because it is not a static stat (a triggered effect): the label is replaced by the
+    registered name of the stats the decision names, once, and nothing else in the clause changes.
+    """
     groups = build_groups(rows)
     failures = _locate(groups, source)
     replacements, pending = [], []
@@ -489,6 +494,18 @@ def normalize_bonus(source, rows, mechanic_texts, registry, evidence, mechanic_c
     display = source
     for lo, hi, new in edits:
         display = display[:lo] + new + display[hi:]
+    for decision in clause_decisions:
+        if display.count(decision['from']) != 1:
+            raise ValueError('Clause decision does not match exactly once: %r in %r' % (decision['from'], display))
+        assert numbers(decision['from']) == numbers(decision['to']) == [], decision
+        begin = display.index(decision['from'])
+        line = display[display.rfind('\n', 0, begin) + 1:]
+        line = line.split('\n', 1)[0]
+        display = display[:begin] + decision['to'] + display[begin + len(decision['from']):]
+        replacements.append({
+            'from': decision['from'], 'to': decision['to'], 'span': None, 'kind': 'decided_clause',
+            'stat_ids': decision['stat_ids'], 'canonical_names': [registry.names[i] for i in decision['stat_ids']],
+            'clause': line, 'tier': 'user_decision', 'status': None, 'authority': decision['source']})
     covered = [False] * len(source)
     for g in groups:
         if g.span:
