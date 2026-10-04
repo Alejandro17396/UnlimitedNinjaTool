@@ -76,7 +76,7 @@ El Intake copiaba `source_text` a `display_text` en todos los bonuses que genera
 
 ## Corrección de apertura habitual y fechas de lanzamiento
 
-La revisión posterior del usuario detectó que el ejecutable abierto desde Explorer mostraba solo cuatro ninjas. Se reprodujo: las ejecuciones iniciadas por Codex accedían a su AppData virtualizado, mientras Explorer abría `C:\Users\Alex\AppData\Local\com.unlimitedninja.catalogue\catalogue.sqlite`. La verificación inicial no demostraba que el perfil habitual estuviera actualizado.
+La revisión posterior del usuario detectó que el ejecutable abierto desde Explorer mostraba solo cuatro ninjas. Se reprodujo: las ejecuciones iniciadas por Codex accedían a su AppData virtualizado, mientras Explorer abría `%LOCALAPPDATA%\com.unlimitedninja.catalogue\catalogue.sqlite`. La verificación inicial no demostraba que el perfil habitual estuviera actualizado.
 
 Se instaló conservadoramente el mismo paquete validado en el perfil habitual, con backup previo, sin conflictos y sin sustituir la base de builds. `data/intake/normal-launch-initial.json` registra esa operación. La aplicación admite ahora una instalación **explícita** con `--catalogue-package DIRECTORIO_ABSOLUTO --catalogue-report ARCHIVO_ABSOLUTO`; resuelve la base en su propio contexto de ejecución. Una apertura sin esos argumentos no instala paquetes. Se valida el paquete, se detiene ante conflictos y se registra el resultado y las huellas de la base de usuario. Es una entrada de mantenimiento, no un panel de administración.
 
@@ -156,14 +156,14 @@ La migración de catálogo 002 almacena la última versión recibida. No cambia 
 
 La instalación se verificó sobre el catálogo identificado durante la ejecución:
 
-`C:\Users\Alex\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\LocalCache\Local\com.unlimitedninja.catalogue\catalogue.sqlite`
+`%LOCALAPPDATA%\Packages\OpenAI.Codex_2p2nqsd0c76g0\LocalCache\Local\com.unlimitedninja.catalogue\catalogue.sqlite`
 
 Windows puede redirigir las rutas según cómo se lance la aplicación. Para otra instalación, hay que leer el diagnóstico de esa instancia; no escoger una base por su nombre. El seed de referencia incorporado al ejecutable permanece en 0.6.0 (11 definiciones): una instalación nueva necesita aplicar el paquete. Este trabajo no implementa todavía un editor ni un importador gráfico.
 
 ## Reproducción
 
 ```powershell
-C:\Python311\python.exe -B tools/intake_pipeline.py --intake C:\Users\Alex\Documents\UnlimitedNinjaIntake --output data/intake/package --version 2026.10.04-display-text
+C:\Python311\python.exe -B tools/intake_pipeline.py --intake <user-profile>\Documents\UnlimitedNinjaIntake --output data/intake/package --version 2026.10.04-display-text
 cargo run -p persistence --offline -- check-package catalogue.json data/intake/package
 cargo run -p persistence --offline -- plan-package RUTA_CATALOGO catalogue.json data/intake/package
 ```
