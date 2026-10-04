@@ -1,4 +1,24 @@
 export const en = {
+  maximumFind: "Find maximum",
+  maximumFindFor: "Find maximum for {stat} · {kind}",
+  maximumPanel: "Single-stat maximum",
+  maximumHide: "Hide maximum",
+  maximumHint:
+    "Static contribution within this Generator scope. Requirement thresholds are not applied or changed.",
+  maximumCalculating: "Finding the exact maximum...",
+  maximumValue: "Maximum in current pool: {value}",
+  maximumNoLoadout: "No complete loadout is valid in this pool and scope.",
+  maximumNoContribution:
+    "Valid loadouts exist, but none has a compatible contribution to this objective.",
+  maximumUnsupported:
+    "This objective cannot be calculated exactly with the supported contribution types and precision.",
+  maximumLimit: "The work limit was reached. No exact maximum was certified.",
+  maximumWitness: "Combination reaching this maximum",
+  maximumContributions: "Relevant contributions",
+  maximumOpenBuilder: "Open maximum in Builder",
+  maximumReplaceTitle: "Replace Builder loadout?",
+  maximumReplaceMessage:
+    "Opening this combination replaces the current temporary Builder selections.",
   statusHelp: "Status help",
   statusHelpPrompt: "Point to an underlined status to see its effect.",
   EquipmentBuilder: "Equipment Builder",

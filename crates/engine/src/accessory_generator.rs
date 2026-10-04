@@ -1959,7 +1959,7 @@ impl<'a> AccessorySolver<'a> {
     /// The Relevance rule read from the canonical ledger: per set, per element (one piece, one
     /// pair bonus, the full-set bonus), the element's net contribution to each criterion; the set
     /// contributes when some element moves some criterion in the direction its comparator asks.
-    fn canonical_relevance(&self, ledger: &[BuildContribution]) -> bool {
+    pub(crate) fn canonical_relevance(&self, ledger: &[BuildContribution]) -> bool {
         if self.query.relevance == Relevance::AnyValid {
             return true;
         }

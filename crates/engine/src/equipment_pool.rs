@@ -5,6 +5,14 @@
 use super::equipment_build::{available_stages, check_equipment_selection};
 use super::*;
 
+/// Explicit eligibility, independent of catalogue/inventory provenance. Stages are candidates,
+/// not an assumed upgrade range. Duplicate selections are normalized by consumers.
+#[derive(Debug, Clone, Default, Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct EquipmentPool {
+    pub candidates: Vec<EquipmentSelection>,
+}
+
 /// Every piece of every set at every registered stage that `check_equipment_selection` accepts.
 /// Validity is never re-derived here: a combination the shared check refuses (an unrecorded
 /// stage, a piece without stats at that stage) is simply not a candidate.

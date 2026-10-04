@@ -54,6 +54,7 @@ pub struct GeneratorOptionsDto {
     pub compositions: Vec<CompositionOptionDto>,
     /// Which candidates the search covers. Today always the whole catalogue.
     pub pool_scope: &'static str,
+    pub pool_identity: String,
     pub pool_size: usize,
     /// Complete loadouts the pool can form, before any pruning.
     pub search_space: f64,
@@ -253,6 +254,7 @@ pub fn generator_options(repository: &impl CatalogueRepository) -> AppResult<Gen
             })
             .collect(),
         pool_scope: "CATALOGUE",
+        pool_identity: engine::stat_maximum::describe_pool(&pool).identity,
         pool_size: pool.len(),
         search_space: space,
         max_criteria: MAX_CRITERIA,

@@ -3,15 +3,18 @@ pub mod accessory_build;
 pub mod accessory_generator;
 #[cfg(feature = "reference")]
 pub mod accessory_generator_reference;
+pub mod accessory_maximum;
 pub mod accessory_pool;
 pub mod equipment_build;
 pub mod equipment_generator;
 #[cfg(feature = "reference")]
 pub mod equipment_generator_reference;
+pub mod equipment_maximum;
 pub mod equipment_pool;
 pub mod ninja_build;
 pub mod ninja_filter;
 pub mod semantic_filter;
+pub mod stat_maximum;
 use domain::*;
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};

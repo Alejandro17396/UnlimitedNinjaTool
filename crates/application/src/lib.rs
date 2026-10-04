@@ -21,6 +21,7 @@ pub mod saved_loadouts;
 pub mod saved_ninja_builds;
 pub mod search_session;
 pub mod semantic_filter;
+pub mod stat_maximum;
 pub mod user_data;
 mod variants;
 use std::{

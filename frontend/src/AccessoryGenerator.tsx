@@ -56,6 +56,8 @@ import {
   type DraftCriterion,
 } from "./SemanticFilters";
 import { useBuilderOptions } from "./useBuilderOptions";
+import { StatMaximum } from "./StatMaximum";
+import { statMaximumApi } from "./api";
 
 /**
  * The Accessory Generator (M9): finds complete eight-piece Accessory loadouts, with all four pairs
@@ -389,6 +391,47 @@ export function AccessoryGenerator({
                 onChange={(criteria) =>
                   update((s) => ({ ...s, criteria, notice: undefined }))
                 }
+                maximumAction={(c) => {
+                  const stat = semantic.stats.find(
+                    (s) => s.stat_id === c.stat_id,
+                  );
+                  const kind =
+                    stat?.kinds.find((k) => k.id === c.kind) ?? stat?.kinds[0];
+                  if (!stat || !kind) return null;
+                  const objective = { stat_id: c.stat_id, kind_id: kind.id };
+                  const scope = {
+                    source: session.source,
+                    relevance: session.relevance,
+                    relevance_criteria:
+                      session.relevance === "EVERY_SET_CONTRIBUTES"
+                        ? session.criteria.map(
+                            ({ stat_id, kind, comparator }) => ({
+                              stat_id,
+                              kind,
+                              comparator,
+                            }),
+                          )
+                        : [],
+                  };
+                  return (
+                    <StatMaximum
+                      key={JSON.stringify([
+                        objective,
+                        scope,
+                        data.pool_identity ?? data.pool_scope,
+                      ])}
+                      objective={objective}
+                      label={stat.label}
+                      kindLabel={kind.label}
+                      scopeLabel={`All Accessories · Active Pairs · ${session.source === "SET_BONUSES" ? "Set bonuses" : "Total Accessories"} · ${session.relevance === "ANY_VALID" ? "Any valid combination" : "Every set contributes to the selected criteria"}`}
+                      calculate={() =>
+                        statMaximumApi.accessory(objective, scope)
+                      }
+                      builderDraft={builderDraft}
+                      onOpenInBuilder={onOpenInBuilder}
+                    />
+                  );
+                }}
               />
               {!valid && session.criteria.length > 0 && (
                 <p className="muted" role="status">

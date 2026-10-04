@@ -3,6 +3,86 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, it, vi } from "vitest";
 import { invoke } from "@tauri-apps/api/core";
 import App from "./App";
+
+it("Maximum respects ActivePairs, source and relevance direction but never thresholds", async () => {
+  const original = vi.mocked(invoke).getMockImplementation()!;
+  vi.mocked(invoke).mockImplementation(async (command, args) =>
+    command === "maximize_accessory_stat"
+      ? {
+          status: "EXACT",
+          maximum_text: "141%",
+          witness: null,
+          contributions: [],
+          pool: { label: "All Accessories" },
+          scope_label: "Active Pairs · Set bonuses · Any valid combination",
+        }
+      : original(command, args),
+  );
+  const user = userEvent.setup();
+  await openGenerator(user);
+  const find = () => screen.getByRole("button", { name: /Find maximum for/ });
+  expect(calls("maximize_accessory_stat")).toHaveLength(0);
+  await user.click(find());
+  await screen.findByText("Maximum in current pool: 141%");
+  expect(screen.getByLabelText("Value 1")).toHaveValue(null);
+  expect(calls("maximize_accessory_stat")[0][1]).toEqual({
+    request: {
+      objective: { stat_id: "stat:attack", kind_id: PERCENT },
+      pool: "ALL",
+      scope: {
+        source: "SET_BONUSES",
+        relevance: "ANY_VALID",
+        relevance_criteria: [],
+      },
+    },
+  });
+  await user.type(screen.getByLabelText("Value 1"), "50");
+  expect(screen.getByText("Maximum in current pool: 141%")).toBeVisible();
+  await user.selectOptions(screen.getByLabelText("Comparator 1"), "LTE");
+  expect(screen.getByText("Maximum in current pool: 141%")).toBeVisible();
+  await user.click(
+    within(screen.getByRole("group", { name: "Relevance" })).getByRole(
+      "radio",
+      { name: /Every set contributes/ },
+    ),
+  );
+  expect(
+    screen.queryByText(/Maximum in current pool:/),
+  ).not.toBeInTheDocument();
+  await user.click(find());
+  await screen.findByText("Maximum in current pool: 141%");
+  expect(
+    (
+      calls("maximize_accessory_stat").at(-1)![1] as {
+        request: { scope: unknown };
+      }
+    ).request.scope,
+  ).toEqual({
+    source: "SET_BONUSES",
+    relevance: "EVERY_SET_CONTRIBUTES",
+    relevance_criteria: [
+      { stat_id: "stat:attack", kind: null, comparator: "LTE" },
+    ],
+  });
+  await user.type(screen.getByLabelText("Value 1"), "1");
+  expect(screen.getByText("Maximum in current pool: 141%")).toBeVisible();
+  await user.selectOptions(screen.getByLabelText("Comparator 1"), "GTE");
+  expect(
+    screen.queryByText(/Maximum in current pool:/),
+  ).not.toBeInTheDocument();
+  await user.click(find());
+  await screen.findByText("Maximum in current pool: 141%");
+  await user.click(
+    within(
+      screen.getByRole("group", { name: "Contribution source" }),
+    ).getByRole("radio", { name: /Total accessory contribution/ }),
+  );
+  expect(
+    screen.queryByText(/Maximum in current pool:/),
+  ).not.toBeInTheDocument();
+  expect(calls("maximize_accessory_stat")).toHaveLength(3);
+  expect(calls("start_accessory_search")).toHaveLength(0);
+});
 import type {
   AccessoryGeneratedCombination,
   AccessoryGeneratedLoadout,

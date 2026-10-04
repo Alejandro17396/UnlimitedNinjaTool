@@ -3,6 +3,77 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, it, vi } from "vitest";
 import { invoke } from "@tauri-apps/api/core";
 import App from "./App";
+
+it("Maximum ignores threshold, preserves Generate results and invalidates on compositions/stat/kind", async () => {
+  const original = vi.mocked(invoke).getMockImplementation()!;
+  vi.mocked(invoke).mockImplementation(async (command, args) =>
+    command === "maximize_equipment_stat"
+      ? {
+          status: "EXACT",
+          maximum_text: "120%",
+          witness: null,
+          contributions: [],
+          pool: { label: "All Equipment" },
+          scope_label: "Standard compositions",
+        }
+      : original(command, args),
+  );
+  const user = userEvent.setup();
+  await openGenerator(user);
+  expect(calls("maximize_equipment_stat")).toHaveLength(0);
+  const find = () => screen.getByRole("button", { name: /Find maximum for/ });
+  await user.click(find());
+  await screen.findByText("Maximum in current pool: 120%");
+  expect(screen.getByLabelText("Value 1")).toHaveValue(null);
+  expect(calls("maximize_equipment_stat")[0][1]).toEqual({
+    request: {
+      objective: { stat_id: "stat:attack", kind_id: PERCENT },
+      pool: "ALL",
+      scope: { compositions: [[6], [4, 2], [2, 2, 2]] },
+    },
+  });
+  await generateWith(user);
+  await waitFor(() => expect(cards()).toHaveLength(2));
+  const previous = cards().map((c) => c.textContent);
+  await user.click(find());
+  await screen.findByText("Maximum in current pool: 120%");
+  expect(cards().map((c) => c.textContent)).toEqual(previous);
+  expect(calls("start_equipment_search")).toHaveLength(1);
+  await user.type(screen.getByLabelText("Value 1"), "1");
+  expect(screen.getByText("Maximum in current pool: 120%")).toBeVisible();
+  await user.click(compositionBox("6"));
+  expect(
+    screen.queryByText(/Maximum in current pool:/),
+  ).not.toBeInTheDocument();
+  expect(calls("maximize_equipment_stat")).toHaveLength(2);
+  await user.click(find());
+  await screen.findByText("Maximum in current pool: 120%");
+  expect(
+    (
+      calls("maximize_equipment_stat").at(-1)![1] as {
+        request: { scope: unknown };
+      }
+    ).request.scope,
+  ).toEqual({
+    compositions: [
+      [4, 2],
+      [2, 2, 2],
+    ],
+  });
+  await user.selectOptions(screen.getByLabelText("Stat 1"), "stat:hp");
+  expect(
+    screen.queryByText(/Maximum in current pool:/),
+  ).not.toBeInTheDocument();
+  await user.click(find());
+  await screen.findByText("Maximum in current pool: 120%");
+  await user.selectOptions(
+    screen.getByLabelText("Contribution type 1"),
+    PERCENT,
+  );
+  expect(
+    screen.queryByText(/Maximum in current pool:/),
+  ).not.toBeInTheDocument();
+});
 import type {
   EquipmentLoadout,
   GeneratedCombination,

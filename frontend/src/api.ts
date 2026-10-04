@@ -1,5 +1,96 @@
 import { invoke, convertFileSrc } from "@tauri-apps/api/core";
 import { t } from "./i18n";
+
+export interface SingleStatObjective {
+  stat_id: string;
+  kind_id: string;
+}
+export type MaximumStatus =
+  | "EXACT"
+  | "NO_VALID_LOADOUT"
+  | "NO_COMPATIBLE_CONTRIBUTION"
+  | "UNSUPPORTED_OBJECTIVE"
+  | "WORK_LIMIT_EXCEEDED";
+export interface EquipmentMaximumScope {
+  compositions: number[][];
+}
+export interface AccessoryMaximumScope {
+  source: ContributionSource;
+  relevance: Relevance;
+  relevance_criteria: {
+    stat_id: string;
+    kind: string | null;
+    comparator: Comparator;
+  }[];
+}
+export interface MaximumResult<L, B, S> {
+  status: MaximumStatus;
+  objective: SingleStatObjective;
+  stat_label: string;
+  resolved_kind: {
+    operation: string;
+    stacking_rule: string | null;
+    cap_policy: string | null;
+  } | null;
+  kind_label: string | null;
+  maximum: { units: string } | null;
+  scale: number;
+  maximum_text: string | null;
+  witness: { loadout: L; evaluation: B } | null;
+  contributions: {
+    label: string;
+    value: string;
+    stat: string;
+    raw: {
+      source: {
+        set_id: string;
+        piece_id: string | null;
+        stage: string;
+        threshold: number | null;
+        pair: string | null;
+      };
+      effect_id: string | null;
+      stat_id: string;
+      kind: NonNullable<MaximumResult<L, B, S>["resolved_kind"]>;
+      amount: { units: string };
+    };
+  }[];
+  pool: {
+    label: string;
+    identity: string;
+    candidate_count: number;
+    catalogue_revision: string;
+  };
+  scope: S;
+  scope_label: string;
+  reason: string | null;
+  work: {
+    preparation_steps: number;
+    local_states: number;
+    cover_transitions: number;
+  };
+  elapsed_ms: number;
+}
+export type EquipmentMaximum = MaximumResult<
+  EquipmentLoadout,
+  EquipmentBuild,
+  EquipmentMaximumScope
+>;
+export type AccessoryMaximum = MaximumResult<
+  AccessoryLoadout,
+  AccessoryBuild,
+  AccessoryMaximumScope
+>;
+export const statMaximumApi = {
+  equipment: (objective: SingleStatObjective, scope: EquipmentMaximumScope) =>
+    invoke<EquipmentMaximum>("maximize_equipment_stat", {
+      request: { objective, scope, pool: "ALL" },
+    }),
+  accessory: (objective: SingleStatObjective, scope: AccessoryMaximumScope) =>
+    invoke<AccessoryMaximum>("maximize_accessory_stat", {
+      request: { objective, scope, pool: "ALL" },
+    }),
+};
 export const assetUrl = (id: string) => convertFileSrc(id, "catalogue-asset");
 export type Category = "Ninjas" | "Equipment" | "Accessories";
 export interface Summary {
@@ -255,6 +346,7 @@ export const equipmentBuilderApi = {
  * order, totals, composition and the cursor; these are only shapes.
  */
 export interface GeneratorOptions {
+  pool_identity?: string;
   /** Stats a criterion can name (piece stats and set bonuses) with their contribution types. */
   stats: SemanticStat[];
   /** The compositions the pool allows, derived by Rust from its number of sets. */
@@ -516,6 +608,7 @@ export const accessoryBuilderApi = {
 export type ContributionSource = "SET_BONUSES" | "TOTAL_ACCESSORY";
 export type Relevance = "ANY_VALID" | "EVERY_SET_CONTRIBUTES";
 export interface AccessoryGeneratorOptions {
+  pool_identity?: string;
   /** Stats a criterion can name when the criteria measure the set bonuses. */
   bonus_stats: SemanticStat[];
   /** Stats a criterion can name when they measure the total accessory contribution. */

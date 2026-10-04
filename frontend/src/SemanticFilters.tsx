@@ -418,12 +418,15 @@ export function CriteriaEditor({
   criteria,
   onChange,
   labelPrefix = "",
+  maximumAction,
 }: {
   options: SemanticOptions;
   criteria: DraftCriterion[];
   onChange: (criteria: DraftCriterion[]) => void;
   /** Distinguishes the controls of several groups in one drawer ("Force "). */
   labelPrefix?: string;
+  /** Generator-only action: independent of comparator/value and never offered in filters. */
+  maximumAction?: (criterion: DraftCriterion) => ReactNode;
 }) {
   const changeCriterion = (key: number, patch: Partial<DraftCriterion>) =>
     onChange(criteria.map((c) => (c.key === key ? { ...c, ...patch } : c)));
@@ -510,6 +513,7 @@ export function CriteriaEditor({
               >
                 ✕
               </button>
+              {maximumAction?.(c)}
             </li>
           );
         })}

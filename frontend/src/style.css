@@ -2869,3 +2869,28 @@ button.primary:hover:not(:disabled) {
   > span:first-child {
   overflow-wrap: anywhere;
 }
+.stat-maximum {
+  flex: 1 1 100%;
+  min-width: 0;
+  padding: 0.8rem;
+  border: 1px solid #303845;
+  border-radius: 0.5rem;
+}
+.stat-maximum header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+.stat-maximum p {
+  margin: 0.5rem 0;
+}
+.stat-maximum details {
+  margin: 0.5rem 0;
+}
+.maximum-value {
+  font-weight: 700;
+}
+.criterion-row > .maximum-trigger {
+  margin-left: 0;
+}

@@ -22,6 +22,7 @@ mod generators;
 mod integrity;
 mod media;
 mod repair;
+mod stat_maximum;
 #[cfg(test)]
 mod user_data_tests;
 
@@ -766,6 +767,8 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            stat_maximum::maximize_equipment_stat,
+            stat_maximum::maximize_accessory_stat,
             get_equipment_builder_options,
             evaluate_equipment_build,
             get_accessory_builder_options,

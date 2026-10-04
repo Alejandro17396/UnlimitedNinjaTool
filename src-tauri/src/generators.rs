@@ -35,7 +35,10 @@ impl GeneratorState {
     /// The catalogue as the Generators read it: read once, under the catalogue's lock for as long
     /// as that read takes, and shared afterwards. The catalogue is only replaced when the
     /// application starts, before any command runs.
-    fn snapshot(&self, catalogue: &DesktopState) -> Result<Arc<CatalogueSnapshot>, ApiError> {
+    pub(crate) fn snapshot(
+        &self,
+        catalogue: &DesktopState,
+    ) -> Result<Arc<CatalogueSnapshot>, ApiError> {
         let mut cached = self
             .0
             .snapshot

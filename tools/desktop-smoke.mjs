@@ -19,6 +19,98 @@ await mkdir(join(root, "target"), { recursive: true });
 const suite = await mkdtemp(join(root, "target/desktop-smoke-"));
 
 test(
+  "real desktop: Single-Stat Maximum uses current scope and opens canonical witnesses",
+  { timeout: 120_000 },
+  async () => {
+    const data = join(suite, "single-stat-maximum");
+    const app = await start(data, "single-stat-maximum");
+    try {
+      const page = app.page;
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      const before = await readFile(join(data, "catalogue.sqlite"));
+      await page
+        .getByRole("button", { name: "Equipment Generator", exact: true })
+        .click();
+      await page
+        .getByLabel("Stat 1", { exact: true })
+        .selectOption("stat:damage_rate");
+      await expect(page.getByLabel("Value 1", { exact: true })).toHaveValue("");
+      await page
+        .getByRole("button", { name: /Find maximum for Damage Rate/ })
+        .click();
+      const maximum = page.getByRole("region", { name: "Single-stat maximum" });
+      await expect(maximum).toContainText("Maximum in current pool:");
+      await expect(maximum).toContainText(
+        "All Equipment · Standard compositions",
+      );
+      await maximum
+        .getByText("Combination reaching this maximum", { exact: true })
+        .click();
+      await maximum
+        .getByText("Relevant contributions", { exact: true })
+        .click();
+      await maximum.scrollIntoViewIfNeeded();
+      await page.screenshot({ path: join(suite, "single-stat-equipment.png") });
+      await expect(page.getByLabel("Value 1", { exact: true })).toHaveValue("");
+      await maximum
+        .getByRole("button", { name: "Open maximum in Builder" })
+        .click();
+      await expect(
+        page.getByRole("heading", { name: "Equipment Builder", exact: true }),
+      ).toBeVisible();
+      await expect(
+        page.getByText("6 / 6 equipped · Complete loadout", { exact: true }),
+      ).toBeVisible();
+      await page
+        .getByRole("button", { name: "Accessory Generator", exact: true })
+        .click();
+      await page
+        .getByLabel("Stat 1", { exact: true })
+        .selectOption("stat:control_resistance");
+      await page
+        .getByRole("button", { name: /Find maximum for CC Resistance/ })
+        .click();
+      await expect(maximum).toContainText("Maximum in current pool:");
+      await expect(maximum).toContainText(
+        "All Accessories · Active Pairs · Set bonuses",
+      );
+      await maximum.scrollIntoViewIfNeeded();
+      await page.screenshot({
+        path: join(suite, "single-stat-accessories.png"),
+      });
+      await page.getByLabel("Value 1", { exact: true }).fill("60");
+      await expect(maximum).toContainText("Maximum in current pool:");
+      await page
+        .getByRole("radio", { name: "Every set contributes", exact: true })
+        .click();
+      await expect(maximum).toHaveCount(0);
+      await page
+        .getByRole("button", { name: /Find maximum for CC Resistance/ })
+        .click();
+      await expect(maximum).toContainText(
+        "Every set contributes to the selected criteria",
+      );
+      await maximum
+        .getByRole("button", { name: "Open maximum in Builder" })
+        .click();
+      await expect(
+        page.getByRole("heading", { name: "Accessory Builder", exact: true }),
+      ).toBeVisible();
+      await expect(
+        page.getByText("8 / 8 equipped · Complete loadout", { exact: true }),
+      ).toBeVisible();
+      assert.deepEqual(await readFile(join(data, "catalogue.sqlite")), before);
+      assert.deepEqual(app.errors, []);
+      console.log(`Single-Stat Maximum screenshots: ${suite}`);
+    } finally {
+      await app.close().catch(() => undefined);
+    }
+  },
+);
+
+test(
   "real desktop: M10 status help preserves parent cards, source text and viewport bounds",
   { timeout: 180_000 },
   async () => {

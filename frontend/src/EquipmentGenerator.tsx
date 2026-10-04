@@ -53,6 +53,8 @@ import {
   type DraftCriterion,
 } from "./SemanticFilters";
 import { useBuilderOptions } from "./useBuilderOptions";
+import { StatMaximum } from "./StatMaximum";
+import { statMaximumApi } from "./api";
 
 /**
  * The Equipment Generator (M8): finds six-piece loadouts whose TOTAL satisfies the criteria and
@@ -245,6 +247,35 @@ export function EquipmentGenerator({
                 options={semanticOptionsOf(data)}
                 criteria={session.criteria}
                 onChange={(criteria) => update((s) => ({ ...s, criteria }))}
+                maximumAction={(c) => {
+                  const stat = data.stats.find((s) => s.stat_id === c.stat_id);
+                  const kind =
+                    stat?.kinds.find((k) => k.id === c.kind) ?? stat?.kinds[0];
+                  if (!stat || !kind) return null;
+                  const objective = { stat_id: c.stat_id, kind_id: kind.id };
+                  const scope = {
+                    compositions: session.compositions.map(partsOf),
+                  };
+                  return (
+                    <StatMaximum
+                      key={JSON.stringify([
+                        objective,
+                        scope,
+                        data.pool_identity ?? data.pool_scope,
+                      ])}
+                      objective={objective}
+                      label={stat.label}
+                      kindLabel={kind.label}
+                      scopeLabel={`All Equipment · ${session.compositions.every((s) => STANDARD_COMPOSITIONS.includes(s)) && session.compositions.length === 3 ? "Standard compositions" : `Selected compositions: ${session.compositions.join(" / ")}`}`}
+                      disabled={!scope.compositions.length}
+                      calculate={() =>
+                        statMaximumApi.equipment(objective, scope)
+                      }
+                      builderDraft={builderDraft}
+                      onOpenInBuilder={onOpenInBuilder}
+                    />
+                  );
+                }}
               />
               {!valid && session.criteria.length > 0 && (
                 <p className="muted" role="status">

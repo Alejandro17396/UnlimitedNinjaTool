@@ -5,6 +5,13 @@
 use super::accessory_build::{accessory_progression, check_accessory_selection};
 use super::*;
 
+/// Explicit eligibility, independent of catalogue/inventory provenance.
+#[derive(Debug, Clone, Default, Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct AccessoryPool {
+    pub candidates: Vec<AccessorySelection>,
+}
+
 /// Every piece of every set at every registered stage that `check_accessory_selection` accepts.
 /// Validity is never re-derived here: a combination the shared check refuses (an unrecorded stage,
 /// a piece without stats at that stage) is simply not a candidate.

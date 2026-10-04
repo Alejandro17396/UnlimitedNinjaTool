@@ -53,6 +53,7 @@ pub struct GeneratorOptionsDto {
     pub total_stats: Vec<SemanticStatDto>,
     /// Which candidates the search covers. Today always the whole catalogue.
     pub pool_scope: &'static str,
+    pub pool_identity: String,
     pub pool_size: usize,
     /// Distinct Accessory Sets with candidates.
     pub set_count: usize,
@@ -260,6 +261,7 @@ pub fn generator_options(repository: &impl CatalogueRepository) -> AppResult<Gen
             &snapshot.stats,
         ),
         pool_scope: "CATALOGUE",
+        pool_identity: engine::stat_maximum::describe_pool(&pool).identity,
         pool_size: pool.len(),
         set_count,
         search_space: space,
