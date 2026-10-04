@@ -6,6 +6,7 @@ use serde_json::Value;
 pub mod accessory_build;
 pub mod accessory_generator;
 pub mod catalogue;
+pub mod catalogue_update;
 pub mod desktop;
 pub mod equipment_build;
 pub mod equipment_generator;

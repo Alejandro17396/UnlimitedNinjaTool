@@ -1,0 +1,360 @@
+{
+  "schema_version": "0.4",
+  "kind": "accessory_set_definition",
+  "id": "accessory_set:arcane",
+  "name": "Arcane",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "accessory_piece:arcane_headband",
+      "name": "Headband",
+      "slot": "HEADBAND",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 61000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:arcane_necklace",
+      "name": "Necklace",
+      "slot": "NECKLACE",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 61000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:arcane_pendant",
+      "name": "Pendant",
+      "slot": "PENDANT",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 61000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:arcane_amulet",
+      "name": "Amulet",
+      "slot": "AMULET",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 61000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:arcane_bangle",
+      "name": "Bangle",
+      "slot": "BANGLE",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 61000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:arcane_bracelet",
+      "name": "Bracelet",
+      "slot": "BRACELET",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 61000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:arcane_gloves",
+      "name": "Gloves",
+      "slot": "GLOVES",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 61000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:arcane_ring",
+      "name": "Ring",
+      "slot": "RING",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 61000
+        }
+      ]
+    }
+  ],
+  "pair_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Decrease enemy CC rate +35%\nAvoid injury rate +40%\nHP +10%",
+      "display_text": "CC Resistance +35%\nAvoid Injury Rate +40%\nHP +10%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_arcane:28af82aefb49ea18:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 35,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 40,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 10,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decrease enemy CC rate +35%\nAvoid injury rate +40%\nHP +10%"
+        }
+      ],
+      "category": "FORCE",
+      "required_slots": [
+        "HEADBAND",
+        "NECKLACE"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Decrease enemy CC rate +30%\nDamage taken reduction +30%\nHP +10%",
+      "display_text": "CC Resistance +30%\nFinal Damage Reduction +30%\nHP +10%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_arcane:0d1ac0334aee4f94:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:final_damage_reduction",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 10,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decrease enemy CC rate +30%\nDamage taken reduction +30%\nHP +10%"
+        }
+      ],
+      "category": "CHAKRA",
+      "required_slots": [
+        "PENDANT",
+        "AMULET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Decrease enemy CC rate +30%\nPhy/Str. DEF +50%\nHP +10%",
+      "display_text": "CC Resistance +30%\nDefense +50%\nHP +10%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_arcane:c63ddb74559ea8bf:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:physical_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 50,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:strategy_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 50,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 10,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decrease enemy CC rate +30%\nPhy/Str. DEF +50%\nHP +10%"
+        }
+      ],
+      "category": "AGILITY",
+      "required_slots": [
+        "BANGLE",
+        "BRACELET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Decrease enemy CC rate +20%\nWeaken enemy ATK +20%\nHP +10%",
+      "display_text": "CC Resistance +20%\nWeaken Enemy Attack +20%\nHP +10%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_arcane:244c1a03a62dbaee:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:weaken_enemy_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 10,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decrease enemy CC rate +20%\nWeaken enemy ATK +20%\nHP +10%"
+        }
+      ],
+      "category": "POWER",
+      "required_slots": [
+        "GLOVES",
+        "RING"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    }
+  ],
+  "full_set_bonus": {
+    "stage": "BASE",
+    "source_text": "HP +40%\nAvoid-Injury Rate +30%",
+    "display_text": "HP +40%\nAvoid Injury Rate +30%",
+    "effects": [
+      {
+        "id": "effect:intake:accessory_set_arcane:2e125abc1733ed82:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "HP +40%\nAvoid-Injury Rate +30%"
+      }
+    ],
+    "required_pieces": 8,
+    "documented_mechanics_json": "{\"mechanics\": []}"
+  },
+  "variants": [],
+  "official_name": "Arcane"
+}

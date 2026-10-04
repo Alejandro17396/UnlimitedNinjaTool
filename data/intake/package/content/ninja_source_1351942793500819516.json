@@ -1,0 +1,456 @@
+{
+  "schema_version": "0.3",
+  "kind": "ninja_definition",
+  "id": "ninja:source_1351942793500819516",
+  "name": "Cyber Naruto",
+  "role": "ASSAULTER",
+  "combat_type": "TAIJUTSU",
+  "base_attributes": {
+    "force": {
+      "value": 42000,
+      "growth": 42
+    },
+    "chakra": {
+      "value": 42000,
+      "growth": 42
+    },
+    "agility": {
+      "value": 40000,
+      "growth": 40
+    },
+    "power": {
+      "value": 260000,
+      "growth": 26
+    }
+  },
+  "talent": {
+    "name": "TALENT",
+    "original_text": {
+      "text": "Darker Matter\nIncreases self agility, force, and chakra (60%), 86% speed, 75% damage rate, and 65% avoid injury.\nIncreases all allies' speed by 116%, attack by 30%, hp by 35%, and damage rate by 30%.\nIncreases ally assaulters' final damage by 20%, and ally supporters' control rate by 15%.\nDecreases enemies' attack by 20%.\nDecreases thunder chakra enemies' avoid injury by 30%.\nDecreases water chakra enemies' defenses by 40%.\nDecreases fire chakra enemies' final damage reduction by 20%.\nImmune to 55% control rate, 150% reflect rate, super dodge, s-super dodge, blind, and death seed.",
+      "language": "en",
+      "provenance": "https://discord.com/channels/606786856411201566/1351942793500819516/1354138934497644630"
+    },
+    "effects": [
+      {
+        "id": "effect:intake:ninja_source_1351942793500819516:260403c3840798cc:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:agility",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:force",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 86.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 75.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 65.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, force, and chakra (60%), 86% speed, 75% damage rate, and 65% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351942793500819516:a646e4b5ab26daf5:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 116.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 116%, attack by 30%, hp by 35%, and damage rate by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351942793500819516:83d08850291989dc:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 116%, attack by 30%, hp by 35%, and damage rate by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351942793500819516:d51fe2f2393d187d:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 35.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 116%, attack by 30%, hp by 35%, and damage rate by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351942793500819516:2e61859240f1f36d:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 116%, attack by 30%, hp by 35%, and damage rate by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351942793500819516:1e99135c3c490ed0:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "roles": [
+            "ASSAULTER"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:final_damage",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 20.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases ally assaulters' final damage by 20%, and ally supporters' control rate by 15%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351942793500819516:08f3a9e83552a6cd:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "roles": [
+            "SUPPORT"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 15.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases ally assaulters' final damage by 20%, and ally supporters' control rate by 15%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351942793500819516:eaa1c2d31ca02cf9:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -20.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemies' attack by 20%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351942793500819516:a0774001fce6ef6d:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL",
+          "natures": [
+            "THUNDER"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases thunder chakra enemies' avoid injury by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351942793500819516:746207dcd3a11928:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL",
+          "natures": [
+            "WATER"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -40.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:physical_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -40.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:strategy_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -40.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases water chakra enemies' defenses by 40%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351942793500819516:005ed6b886821d94:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL",
+          "natures": [
+            "FIRE"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -20.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:final_damage_reduction",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -20.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases fire chakra enemies' final damage reduction by 20%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351942793500819516:326aeb5742c4ef9a:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 55.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:reflect_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 150.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Immune to 55% control rate, 150% reflect rate, super dodge, s-super dodge, blind, and death seed."
+      }
+    ],
+    "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown."
+  },
+  "skills": [
+    {
+      "name": "SPECIAL_SKILL",
+      "original_text": {
+        "text": "Heavy Magnetic · Anti-Spiral Jade\nAttacks all enemies with 350% growth rate.\nDeals a second strategy attack based hit to all enemies with 150% rate.\nHeals all allies with 50% rate.\nDispels all allies' debuffs.\n35% chance to put ally assaulters into superarmor for 2 rounds.\n30% chance to put ally supporters into s-super dodge for 2 rounds.\nEnemy assaulters enter weakened state for 2 rounds.\nEnemy vanguard enters upwind state for 2 rounds.\nRestores 68 self fury, 30 for allies.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351942793500819516/1354138934497644630"
+      },
+      "effects": [],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "id": "skill:ninja_source_1351942793500819516:1"
+    }
+  ],
+  "talent_awakenings": [
+    {
+      "stage": "AW1",
+      "name": "Talent Awakening 1: Antiparticle Model",
+      "original_text": {
+        "text": "Talent Awakening 1: Antiparticle Model\nImmune to weakened state and poisonous wind.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351942793500819516/1354138934497644630"
+      },
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:ninja_source_1351942793500819516:aw1",
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "biography": "In the technologically advanced parallel ninja universe, where individual will is seen as the only factor of social instability, people are transformed into genderless cyborg organisms that act on command. Naruto was given sub-security clearance to review the brain computer chip operations.Cyber naruto is a genderless person.",
+  "catalogue_identity": {
+    "namespace": "discord-role-thread",
+    "key": "1351942793500819516"
+  },
+  "release_year": 2023,
+  "release_month": 5,
+  "rating": "SR"
+}

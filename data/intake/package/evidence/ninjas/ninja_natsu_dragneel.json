@@ -1,0 +1,2729 @@
+{
+  "release_month": 11,
+  "release_year": 2025,
+  "release_order_name": "Natsu Dragneel",
+  "intake_name": "Natsu Dragneel",
+  "role": "Supporter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457505922748537",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+      "posted_at": "2025-10-16T19:00:08.869Z",
+      "edited_at_observed_local": "2026-09-07 13:17 Europe/Madrid",
+      "capture_date": "2026-10-02",
+      "raw_English_line": "Natsu Dragneel (November 2025)"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1439966452374573107",
+      "message_id": "1439966792196821013",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "posted_at": "2025-11-17T13:13:56.549Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1439966452374573107",
+      "message_id": "1442799806115352618",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1442799806115352618",
+      "posted_at": "2025-11-25T08:51:19.702Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1439966452374573107",
+      "message_id": "1442799859928268820",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1442799859928268820",
+      "posted_at": "2025-11-25T08:51:32.532Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1439966452374573107",
+      "message_id": "1440028437489254452",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1440028437489254452",
+      "posted_at": "2025-11-17T17:18:53.932Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "image.png",
+      "relative_path": "sources\\image.png",
+      "message_id": "1442799806115352618",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1442799806115352618",
+      "posted_at": "2025-11-25T08:51:19.702Z",
+      "attachment_id": "1442799805888991263",
+      "download_url": "https://cdn.discordapp.com/attachments/1439966452374573107/1442799805888991263/image.png?ex=6ac16ac7&is=6ac01947&hm=d5e34d2080288c2b6c8349b434e7bd4516dc2842af65f4e75c3078981379474b&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1439966452374573107/1442799805888991263/image.png",
+      "sha256": "917f6bada4f323f9cb188243d138a52edf0271b2cfba2d998dd45dda151185d2",
+      "bytes": 141263,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\image (4).png",
+      "format": "PNG",
+      "width": 396,
+      "height": 388,
+      "frames": 1
+    },
+    {
+      "filename": "natsuu.gif",
+      "relative_path": "skill\\natsuu.gif",
+      "message_id": "1442799859928268820",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1442799859928268820",
+      "posted_at": "2025-11-25T08:51:32.532Z",
+      "attachment_id": "1442799859387207690",
+      "download_url": "https://cdn.discordapp.com/attachments/1439966452374573107/1442799859387207690/natsuu.gif?ex=6ac16ad4&is=6ac01954&hm=6355e7202b4805edbb6a5326b4d81c9307c0a77dc6ca36a0bd1f4fdbe5afdba0&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1439966452374573107/1442799859387207690/natsuu.gif",
+      "sha256": "dc92edf7dd893b1eb752a82da80109d31fe0e1d2ba72e9f8a4e844dccdd9ca89",
+      "bytes": 8591712,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\natsuu (1).gif",
+      "format": "GIF",
+      "width": 1247,
+      "height": 610,
+      "frames": 127
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-32"
+  ],
+  "source_issues": [
+    "S2025-01",
+    "S2025-03"
+  ],
+  "thread_name": "Natsu Dragneel",
+  "thread_id": "1439966452374573107",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900359312015431",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1439966792196821013",
+      "postedAt": "2025-11-17T13:13:56.549Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "downloads": [],
+      "raw_English_file": "sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "sha256": "643bafcbd1d1301a340783c04ebc9f73f71ef529a1d8a5a1de1f7268b6548a4f",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained.",
+      "edited_at_observed_local": "domingo, 28 de diciembre de 2025, 12:25",
+      "DOM_fidelity_check": {
+        "length": 1627,
+        "fnv1a": 2284564422,
+        "matches_live_capture": true
+      }
+    }
+  ],
+  "normalized_notes": [
+    {
+      "knowledge": "ACCUMULATED_CONFIRMED / SOURCE_EXPLICIT",
+      "scope": "2025 ACQUISITION only; not semantic reconciliation",
+      "vocabulary": "VOCABULARY.md",
+      "raw_source_unchanged": true,
+      "probability_scope": "Case-specific; UNKNOWN where no exact evidence",
+      "generic_Attack": "Both Physical and Strategy Attack",
+      "generic_Defense": "Both Physical and Strategy Defense",
+      "normal_skill": "Not separately posted; no fabricated Normal Skill"
+    },
+    "2025 RECONCILIATION: exact user-confirmed decisions applied on2026-10-03; raw/provenance/source limitations preserved; prior residuals unchanged; no application changes. Detailed history: batches/2025/reconciliation/."
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900359312015431",
+    "thread_id": "1439966452374573107",
+    "thread_name": "Natsu Dragneel",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900359312015431/1439966452374573107",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1440028437489254452",
+      "postedAt": "2025-11-17T17:18:53.932Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1439966452374573107/1440028437489254452",
+      "excludedLanguage": "Non-English duplicate"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1: Fire Dragon's Iron Fist",
+    "Talent Awakening 2: Fire Dragon's Talon",
+    "Skill Awakening 1:"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "normal_skill": "MISSING / UNRESOLVED",
+    "skill_name": "FOUND",
+    "awakening_names": "FOUND"
+  },
+  "capture_corrections": [
+    {
+      "initial_capture": "sources\\1439966792196821013-raw-English.txt",
+      "initial_capture_sha256": "6dde9bd4c968155e2d28358527521c6fd7c32e4a2031b545dfa9a859a548a261",
+      "verified_capture": "sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "reason": "Initial local transcription omitted one space after allies'. Actual Discord DOM contains that space; independent live DOM length/FNV check verifies replacement capture. This is capture-fidelity repair, not game-text normalization.",
+      "initial_file_preserved": true,
+      "source": "Live Discord message captured this run"
+    }
+  ],
+  "portrait": {
+    "relative_path": "portrait\\Natsu Dragneel-portrait.png",
+    "sha256": "b6c225a342d82a0135c1d4000401425242ebba70ba90f26a4031bd4050038f00",
+    "source_asset": "sources\\image.png",
+    "source_sha256": "917f6bada4f323f9cb188243d138a52edf0271b2cfba2d998dd45dda151185d2",
+    "source_message": "https://discord.com/channels/606786856411201566/1439966452374573107/1442799806115352618",
+    "crop_box_xyxy": [
+      30,
+      29,
+      106,
+      93
+    ],
+    "dimensions": [
+      76,
+      64
+    ],
+    "derivation": "Exact pixel crop; each original viewed and bounds chosen individually. Original unchanged.",
+    "status": "EXTRACTED"
+  },
+  "base_information": {
+    "card_name": "Natsu",
+    "Type": "Genjutsu",
+    "Formation": "Support",
+    "Rating": "SSR",
+    "Source": "Other",
+    "raw_English_description": "If it means protecting our comrades, we will stand against the entire world!",
+    "evidence": "sources\\image.png",
+    "source_sha256": "917f6bada4f323f9cb188243d138a52edf0271b2cfba2d998dd45dda151185d2",
+    "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1442799806115352618",
+    "capture_method": "Manual reading of original card; spelling/visible labels retained."
+  },
+  "stats": {
+    "Force": {
+      "value": 24500,
+      "Growth Rate": 24.5,
+      "source_asset": "sources\\image.png",
+      "source_sha256": "917f6bada4f323f9cb188243d138a52edf0271b2cfba2d998dd45dda151185d2"
+    },
+    "Chakra": {
+      "value": 46000,
+      "Growth Rate": 46,
+      "source_asset": "sources\\image.png",
+      "source_sha256": "917f6bada4f323f9cb188243d138a52edf0271b2cfba2d998dd45dda151185d2"
+    },
+    "Agility": {
+      "value": 44500,
+      "Growth Rate": 44.5,
+      "source_asset": "sources\\image.png",
+      "source_sha256": "917f6bada4f323f9cb188243d138a52edf0271b2cfba2d998dd45dda151185d2"
+    },
+    "HP": {
+      "value": 400000,
+      "Growth Rate": 40,
+      "source_asset": "sources\\image.png",
+      "source_sha256": "917f6bada4f323f9cb188243d138a52edf0271b2cfba2d998dd45dda151185d2"
+    }
+  },
+  "card_titles": {
+    "Talent": "Blaze Dragon King Mode",
+    "Skill": "Fire Dragon's Roar",
+    "role_message_skill_title": "Fire Dragon's Roar",
+    "source": "sources\\image.png",
+    "clipped_skill_label": false
+  },
+  "name_variants": {
+    "release_order": "Natsu Dragneel",
+    "role_thread": "Natsu Dragneel",
+    "card": "Natsu",
+    "scope": "Identity established through official chronological index and corresponding role thread attachment, not family eligibility."
+  },
+  "normal_skill_structure": {
+    "status": "NOT_SEPARATELY_DOCUMENTED",
+    "note": "Do not invent an unposted Normal Skill."
+  },
+  "card_transcription": {
+    "file": "sources\\main-image-English-transcription.txt",
+    "sha256": "e4000f4c78b20322ba814724ac50130e9dc7905b78e11e2ca01131f5c405b497",
+    "source_asset": "sources\\image.png",
+    "kind": "MANUAL_DERIVATIVE_TRANSCRIPTION",
+    "raw_source_unchanged": true
+  },
+  "structured_extraction": [
+    {
+      "ninja": "Natsu Dragneel",
+      "release_year": 2025,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 1,
+      "raw_English": "Blaze Dragon King Mode",
+      "message_id": "1439966792196821013",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "raw_English_file": "Supporter\\Natsu Dragneel\\sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Blaze Dragon King Mode",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "Natsu Dragneel",
+      "release_year": 2025,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 2,
+      "raw_English": "Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury.",
+      "message_id": "1439966792196821013",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "raw_English_file": "Supporter\\Natsu Dragneel\\sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Blaze Dragon King Mode",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "category": "STAT",
+          "current_application_identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "chakra",
+          "canonical_concept": "Chakra",
+          "category": "STAT",
+          "current_application_identity": "stat:chakra",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          60.0,
+          93.0,
+          75.0,
+          75.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Agility",
+                "Chakra",
+                "HP"
+              ],
+              "source_percent": 60,
+              "operation": "INCREASE",
+              "unit": "SOURCE_PERCENT",
+              "source_group_parentheses": true
+            },
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 93,
+              "operation": "INCREASE",
+              "raw_segment": "93% speed",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 75,
+              "operation": "INCREASE",
+              "raw_segment": "75% damage rate",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Avoid Injury Rate"
+              ],
+              "source_percent": 75,
+              "operation": "INCREASE",
+              "raw_segment": "75% avoid injury",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "SELF"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Natsu Dragneel",
+      "release_year": 2025,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 118%, hp by 30%, attack by 30%, control rate by 25%, and control resistance by 25%.",
+      "message_id": "1439966792196821013",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "raw_English_file": "Supporter\\Natsu Dragneel\\sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Blaze Dragon King Mode",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "control resistance",
+          "canonical_concept": "CC Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "Control Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:control_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases all allies' speed by 118%, hp by 30%, attack by 30%, control rate by 25%, and control resistance by 25%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          118.0,
+          30.0,
+          30.0,
+          25.0,
+          25.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 118,
+              "operation": "INCREASE",
+              "raw_segment": " all allies' speed by 118%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "HP"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", hp by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", attack by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Control Rate"
+              ],
+              "source_percent": 25,
+              "operation": "INCREASE",
+              "raw_segment": ", control rate by 25%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "CC Resistance"
+              ],
+              "source_percent": 25,
+              "operation": "INCREASE",
+              "raw_segment": ", and control resistance by 25%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases all allies' speed by 118%, hp by 30%, attack by 30%, control rate by 25%, and control resistance by 25%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-01"
+      ]
+    },
+    {
+      "ninja": "Natsu Dragneel",
+      "release_year": 2025,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 4,
+      "raw_English": "Decreases all enemies' damage rate by 20%, and avoid injury by 20%.",
+      "message_id": "1439966792196821013",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "raw_English_file": "Supporter\\Natsu Dragneel\\sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Blaze Dragon King Mode",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases all enemies' damage rate by 20%, and avoid injury by 20%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          20.0,
+          20.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 20,
+              "operation": "DECREASE",
+              "raw_segment": " all enemies' damage rate by 20%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Avoid Injury Rate"
+              ],
+              "source_percent": 20,
+              "operation": "DECREASE",
+              "raw_segment": ", and avoid injury by 20%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases all enemies' damage rate by 20%, and avoid injury by 20%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Natsu Dragneel",
+      "release_year": 2025,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 5,
+      "raw_English": "Immune to 150% damage reflection, super dodge, s-super dodge, death seed, disable, fury reduction, and weakened state.",
+      "message_id": "1439966792196821013",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "raw_English_file": "Supporter\\Natsu Dragneel\\sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Blaze Dragon King Mode",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "s-super dodge",
+          "source_span": [
+            47,
+            60
+          ],
+          "canonical_concept": "S-Super Dodge",
+          "category": "STATUS",
+          "current_application_identity": "status:s_super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "super dodge",
+          "source_span": [
+            34,
+            45
+          ],
+          "canonical_concept": "Super Dodge",
+          "category": "STATUS",
+          "current_application_identity": "status:super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "CLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "weakened state",
+          "source_span": [
+            103,
+            117
+          ],
+          "canonical_concept": "Weakened State",
+          "category": "STATUS",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "death seed",
+          "source_span": [
+            62,
+            72
+          ],
+          "canonical_concept": "Death Seed",
+          "category": "STATUS",
+          "current_application_identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "disable",
+          "source_span": [
+            74,
+            81
+          ],
+          "canonical_concept": "Petrification / Disable",
+          "category": "STATUS",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "removal_policy": "CLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": true
+        },
+        {
+          "raw_term": "damage reflection",
+          "canonical_concept": "Reflect Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Immune to 150% damage reflection, super dodge, s-super dodge, death seed, disable, fury reduction, and weakened state.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SOURCE_UNSPECIFIED"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          150.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "IMMUNITY_OR_RESISTANCE",
+          "percentage_resistances": [
+            {
+              "raw_term": "damage reflection",
+              "canonical_concept": "Reflect Resistance",
+              "category": "STAT",
+              "current_application_identity": "stat:reflect_resistance",
+              "classification": "KNOWN_ALIAS",
+              "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+            }
+          ],
+          "absolute_status_immunities": [
+            "Weakened State",
+            "Death Seed",
+            "Petrification / Disable"
+          ],
+          "attacker_bypass_states": [
+            "S-Super Dodge",
+            "Super Dodge"
+          ],
+          "absolute_mechanic_immunities": [
+            "FURY_REDUCTION"
+          ],
+          "bypass_note": "Immune to enemy Super Dodge/S-Super Dodge is the accepted attacking bypass mechanic, not an allied status immunity or Dodge Rate modifier.",
+          "do_not_convert_percent_resistance_to_absolute_state": true,
+          "explicit_resistance_parameters": [
+            {
+              "concept": "Reflect Resistance",
+              "percentage_points": 150,
+              "target": "SELF",
+              "interpretation": "Resistance amount, not immunity proc chance",
+              "evidence": "SOURCE_EXPLICIT plus accumulated confirmed exact terminology"
+            }
+          ]
+        }
+      ],
+      "domain_gaps": [
+        "DG-32"
+      ]
+    },
+    {
+      "ninja": "Natsu Dragneel",
+      "release_year": 2025,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 8,
+      "raw_English": "Talent Awakening 1: Fire Dragon's Iron Fist",
+      "message_id": "1439966792196821013",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "raw_English_file": "Supporter\\Natsu Dragneel\\sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 1: Fire Dragon's Iron Fist",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "Natsu Dragneel",
+      "release_year": 2025,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 9,
+      "raw_English": "Increases earth, fire, and thunder allies' control rate by 5%, final damage by 25%, and punch rate by 30%.",
+      "message_id": "1439966792196821013",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "raw_English_file": "Supporter\\Natsu Dragneel\\sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 1: Fire Dragon's Iron Fist",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "Control Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:control_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "final damage",
+          "canonical_concept": "Final Damage",
+          "category": "STAT",
+          "current_application_identity": "stat:final_damage",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "punch rate",
+          "canonical_concept": "Punch Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:punch_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases earth, fire, and thunder allies' control rate by 5%, final damage by 25%, and punch rate by 30%.",
+        "roles": [],
+        "nature_union": [
+          "Earth",
+          "Thunder",
+          "Fire"
+        ],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          5.0,
+          25.0,
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "AWAKENING_ACTIVE",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Control Rate"
+              ],
+              "source_percent": 5,
+              "operation": "INCREASE",
+              "raw_segment": " earth, fire, and thunder allies' control rate by 5%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Final Damage"
+              ],
+              "source_percent": 25,
+              "operation": "INCREASE",
+              "raw_segment": ", final damage by 25%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Punch Rate"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", and punch rate by 30%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases earth, fire, and thunder allies' control rate by 5%, final damage by 25%, and punch rate by 30%.",
+            "roles": [],
+            "nature_union": [
+              "Earth",
+              "Thunder",
+              "Fire"
+            ],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Natsu Dragneel",
+      "release_year": 2025,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 10,
+      "raw_English": "Decreases all enemies' attack by 12% and defenses by 30%.",
+      "message_id": "1439966792196821013",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "raw_English_file": "Supporter\\Natsu Dragneel\\sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 1: Fire Dragon's Iron Fist",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "category": "STAT_MODIFIER",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "semantics": "Generic Defense modifies Physical Defense and Strategy Defense; do not expand the raw source.",
+          "evidence": "USER_CONFIRMED_CURRENT, prior batch rules"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases all enemies' attack by 12% and defenses by 30%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          12.0,
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "AWAKENING_ACTIVE",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 12,
+              "operation": "DECREASE",
+              "raw_segment": " all enemies' attack by 12%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Defense"
+              ],
+              "source_percent": 30,
+              "operation": "DECREASE",
+              "raw_segment": " and defenses by 30%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases all enemies' attack by 12% and defenses by 30%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-01",
+        "DG-02"
+      ]
+    },
+    {
+      "ninja": "Natsu Dragneel",
+      "release_year": 2025,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 13,
+      "raw_English": "Talent Awakening 2: Fire Dragon's Talon",
+      "message_id": "1439966792196821013",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "raw_English_file": "Supporter\\Natsu Dragneel\\sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 2: Fire Dragon's Talon",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "Natsu Dragneel",
+      "release_year": 2025,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 14,
+      "raw_English": "Increases earth, fire, and thunder allies' final damage reduction by 25%.",
+      "message_id": "1439966792196821013",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "raw_English_file": "Supporter\\Natsu Dragneel\\sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 2: Fire Dragon's Talon",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "final damage reduction",
+          "canonical_concept": "Final Damage Reduction",
+          "category": "STAT",
+          "current_application_identity": "stat:final_damage_reduction",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases earth, fire, and thunder allies' final damage reduction by 25%.",
+        "roles": [],
+        "nature_union": [
+          "Earth",
+          "Thunder",
+          "Fire"
+        ],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          25.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "AWAKENING_ACTIVE",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Final Damage Reduction"
+              ],
+              "source_percent": 25,
+              "operation": "INCREASE",
+              "raw_segment": " earth, fire, and thunder allies' final damage reduction by 25%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases earth, fire, and thunder allies' final damage reduction by 25%.",
+            "roles": [],
+            "nature_union": [
+              "Earth",
+              "Thunder",
+              "Fire"
+            ],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Natsu Dragneel",
+      "release_year": 2025,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 15,
+      "raw_English": "Decreases all enemies' attack by 30%, defenses by 15%, and punch rate by 40%.",
+      "message_id": "1439966792196821013",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "raw_English_file": "Supporter\\Natsu Dragneel\\sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 2: Fire Dragon's Talon",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "punch rate",
+          "canonical_concept": "Punch Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:punch_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "category": "STAT_MODIFIER",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "semantics": "Generic Defense modifies Physical Defense and Strategy Defense; do not expand the raw source.",
+          "evidence": "USER_CONFIRMED_CURRENT, prior batch rules"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases all enemies' attack by 30%, defenses by 15%, and punch rate by 40%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          30.0,
+          15.0,
+          40.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "AWAKENING_ACTIVE",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 30,
+              "operation": "DECREASE",
+              "raw_segment": " all enemies' attack by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Defense"
+              ],
+              "source_percent": 15,
+              "operation": "DECREASE",
+              "raw_segment": ", defenses by 15%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Punch Rate"
+              ],
+              "source_percent": 40,
+              "operation": "DECREASE",
+              "raw_segment": ", and punch rate by 40%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases all enemies' attack by 30%, defenses by 15%, and punch rate by 40%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-01",
+        "DG-02"
+      ]
+    },
+    {
+      "ninja": "Natsu Dragneel",
+      "release_year": 2025,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 18,
+      "raw_English": "The effects of Talent Awakening 2 replace those of Talent Awakening 1.",
+      "message_id": "1439966792196821013",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "raw_English_file": "Supporter\\Natsu Dragneel\\sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 2: Fire Dragon's Talon",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "The effects of Talent Awakening 2 replace those of Talent Awakening 1.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SOURCE_UNSPECIFIED"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "AWAKENING_ACTIVE",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "AWAKENING_REPLACEMENT",
+          "relationship": "TALENT_LEVEL_2_REPLACES_LEVEL_1",
+          "not_double_application": true,
+          "evidence": "SOURCE_EXPLICIT"
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Natsu Dragneel",
+      "release_year": 2025,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 22,
+      "raw_English": "Fire Dragon's Roar",
+      "message_id": "1439966792196821013",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "raw_English_file": "Supporter\\Natsu Dragneel\\sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Fire Dragon's Roar",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "Natsu Dragneel",
+      "release_year": 2025,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 23,
+      "raw_English": "Attacks all enemies with 330% growth rate.",
+      "message_id": "1439966792196821013",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "raw_English_file": "Supporter\\Natsu Dragneel\\sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Fire Dragon's Roar",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Attacks all enemies with 330% growth rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          330.0
+        ],
+        "growth_coefficients": [
+          330.0
+        ]
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DIRECT_DAMAGE",
+          "coefficient_percent": 330.0,
+          "basis": "PRIMARY_ATTACK",
+          "targets": {
+            "raw_wording": "Attacks all enemies with 330% growth rate.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "coefficient_not_stat": "Skill Growth Rate",
+          "target_selector": "ALL_ENEMIES"
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Natsu Dragneel",
+      "release_year": 2025,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 24,
+      "raw_English": "Makes ally vanguard and assaulters enter shatter storm for 2 rounds.",
+      "message_id": "1439966792196821013",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "raw_English_file": "Supporter\\Natsu Dragneel\\sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Fire Dragon's Roar",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "shatter storm",
+          "source_span": [
+            41,
+            54
+          ],
+          "canonical_concept": "Shatter Storm",
+          "category": "STATUS",
+          "current_application_identity": "status:shatter_storm",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "Makes ally vanguard and assaulters enter shatter storm for 2 rounds.",
+        "roles": [
+          "Vanguard",
+          "Assaulter"
+        ],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Shatter Storm",
+          "application_identity": "status:shatter_storm",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Makes ally vanguard and assaulters enter shatter storm for 2 rounds.",
+            "roles": [
+              "Vanguard",
+              "Assaulter"
+            ],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Natsu Dragneel",
+      "release_year": 2025,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 25,
+      "raw_English": "Makes 1 random ally enter superarmor for 2 rounds.",
+      "message_id": "1439966792196821013",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "raw_English_file": "Supporter\\Natsu Dragneel\\sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Fire Dragon's Roar",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "superarmor",
+          "source_span": [
+            26,
+            36
+          ],
+          "canonical_concept": "Superarmor State",
+          "category": "STATUS",
+          "current_application_identity": "status:superarmor",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "Makes 1 random ally enter superarmor for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 1,
+            "side": "ALLY",
+            "raw": "1 random ally"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Superarmor State",
+          "application_identity": "status:superarmor",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Makes 1 random ally enter superarmor for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 1,
+                "side": "ALLY",
+                "raw": "1 random ally"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Natsu Dragneel",
+      "release_year": 2025,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 26,
+      "raw_English": "Applies (30%) armor break to 3 random enemies for 2 rounds.",
+      "message_id": "1439966792196821013",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "raw_English_file": "Supporter\\Natsu Dragneel\\sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Fire Dragon's Roar",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "armor break",
+          "source_span": [
+            14,
+            25
+          ],
+          "canonical_concept": "Armor Break",
+          "category": "STATUS",
+          "current_application_identity": "status:armor_break",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "Applies (30%) armor break to 3 random enemies for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 3,
+            "side": "ENEMY",
+            "raw": "3 random enemies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Armor Break",
+          "application_identity": "status:armor_break",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Applies (30%) armor break to 3 random enemies for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 3,
+                "side": "ENEMY",
+                "raw": "3 random enemies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2,
+          "source_configured_parameter_percent": 30,
+          "parameter_not_probability": true,
+          "configured_magnitude_percent": 30,
+          "evidence": "SOURCE_EXPLICIT parameter; Guide configurable-state/reapplication knowledge"
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Natsu Dragneel",
+      "release_year": 2025,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 27,
+      "raw_English": "Applies crit resistance reduction (20%) to 1 random enemy for 2 rounds.",
+      "message_id": "1439966792196821013",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "raw_English_file": "Supporter\\Natsu Dragneel\\sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Fire Dragon's Roar",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "crit resistance reduction",
+          "source_span": [
+            8,
+            33
+          ],
+          "canonical_concept": "Crit Resistance Reduction",
+          "category": "STATUS",
+          "current_application_identity": "status:crit_resistance_reduction",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "crit resistance",
+          "canonical_concept": "Crit Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:crit_resistance",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Applies crit resistance reduction (20%) to 1 random enemy for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 1,
+            "side": "ENEMY",
+            "raw": "1 random enemy"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          20.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Crit Resistance Reduction",
+          "application_identity": "status:crit_resistance_reduction",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Applies crit resistance reduction (20%) to 1 random enemy for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 1,
+                "side": "ENEMY",
+                "raw": "1 random enemy"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2,
+          "source_configured_parameter_percent": 20,
+          "parameter_not_probability": true,
+          "configured_magnitude_percent": 20,
+          "evidence": "SOURCE_EXPLICIT parameter; Guide configurable-state/reapplication knowledge"
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Natsu Dragneel",
+      "release_year": 2025,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 28,
+      "raw_English": "Makes 2 random enemies enter painful will for 2 rounds.",
+      "message_id": "1439966792196821013",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "raw_English_file": "Supporter\\Natsu Dragneel\\sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Fire Dragon's Roar",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "painful will",
+          "source_span": [
+            29,
+            41
+          ],
+          "canonical_concept": "Painful Will",
+          "category": "STATUS",
+          "current_application_identity": "status:painful_will",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "CLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "Makes 2 random enemies enter painful will for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ENEMY",
+            "raw": "2 random enemies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Painful Will",
+          "application_identity": "status:painful_will",
+          "removal_policy": "CLEANSABLE",
+          "targets": {
+            "raw_wording": "Makes 2 random enemies enter painful will for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ENEMY",
+                "raw": "2 random enemies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Natsu Dragneel",
+      "release_year": 2025,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 29,
+      "raw_English": "Dispels all allies' debuffs.",
+      "message_id": "1439966792196821013",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "raw_English_file": "Supporter\\Natsu Dragneel\\sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Fire Dragon's Roar",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Dispels all allies' debuffs.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "CLEANSE_DEBUFFS",
+          "targets": {
+            "raw_wording": "Dispels all allies' debuffs.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "chance_scope": "DETERMINISTIC",
+          "not_Expel_CC": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Natsu Dragneel",
+      "release_year": 2025,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 30,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1439966792196821013",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "raw_English_file": "Supporter\\Natsu Dragneel\\sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Fire Dragon's Roar",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Restores 68 self fury, 30 for allies.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF_AND_ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "FURY_RESTORATION",
+          "raw_targets_and_amounts": "Restores 68 self fury, 30 for allies.",
+          "amounts": [
+            68,
+            30
+          ],
+          "avoid_double_counting_self": "Separate self and allies portions retained; no new reset/consumption rule."
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Natsu Dragneel",
+      "release_year": 2025,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 33,
+      "raw_English": "Skill Awakening 1:",
+      "message_id": "1439966792196821013",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "raw_English_file": "Supporter\\Natsu Dragneel\\sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "section": "SKILL_AWAKENING",
+      "section_title": "Skill Awakening 1:",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "Natsu Dragneel",
+      "release_year": 2025,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 34,
+      "raw_English": "Attacks one random enemy with 550% growth rate.",
+      "message_id": "1439966792196821013",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "raw_English_file": "Supporter\\Natsu Dragneel\\sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "section": "SKILL_AWAKENING",
+      "section_title": "Skill Awakening 1:",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Attacks one random enemy with 550% growth rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          550.0
+        ],
+        "growth_coefficients": [
+          550.0
+        ]
+      },
+      "conditions": [],
+      "trigger": "SKILL_AWAKENING_ACTIVE",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DIRECT_DAMAGE",
+          "coefficient_percent": 550.0,
+          "basis": "PRIMARY_ATTACK",
+          "targets": {
+            "raw_wording": "Attacks one random enemy with 550% growth rate.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "coefficient_not_stat": "Skill Growth Rate",
+          "target_selector": "ONE_RANDOM_ENEMY"
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Natsu Dragneel",
+      "release_year": 2025,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 35,
+      "raw_English": "(This skill awakening replaces the growth rate and target of the base skill)",
+      "message_id": "1439966792196821013",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "raw_English_file": "Supporter\\Natsu Dragneel\\sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "section": "SKILL_AWAKENING",
+      "section_title": "Skill Awakening 1:",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "(This skill awakening replaces the growth rate and target of the base skill)",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SOURCE_UNSPECIFIED"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_AWAKENING_ACTIVE",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "AWAKENING_REPLACEMENT",
+          "relationship": "SKILL_AWAKENING_REPLACES_BASE_TARGET_AND_GROWTH_ONLY",
+          "not_double_application": true,
+          "evidence": "SOURCE_EXPLICIT"
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Natsu Dragneel",
+      "release_year": 2025,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 39,
+      "raw_English": "Armor Break: reduces enemy defenses by 30% (uncleansable).",
+      "message_id": "1439966792196821013",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "raw_English_file": "Supporter\\Natsu Dragneel\\sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "section": "SOURCE_STATUS_DEFINITION",
+      "section_title": "Skill Awakening 1:",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "Armor Break",
+          "source_span": [
+            0,
+            11
+          ],
+          "canonical_concept": "Armor Break",
+          "category": "STATUS",
+          "current_application_identity": "status:armor_break",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "category": "STAT_MODIFIER",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "semantics": "Generic Defense modifies Physical Defense and Strategy Defense; do not expand the raw source.",
+          "evidence": "USER_CONFIRMED_CURRENT, prior batch rules"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Armor Break: reduces enemy defenses by 30% (uncleansable).",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "SOURCE_STATUS_DEFINITION",
+          "raw_definition": "Armor Break: reduces enemy defenses by 30% (uncleansable).",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "SOURCE_EXPLICIT"
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Natsu Dragneel",
+      "release_year": 2025,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 40,
+      "raw_English": "Crit Resistance Reduction: reduces enemy crit resistance by 20%. (uncleansable).",
+      "message_id": "1439966792196821013",
+      "message_link": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013",
+      "raw_English_file": "Supporter\\Natsu Dragneel\\sources\\1439966792196821013-verified-DOM-raw-English.txt",
+      "section": "SOURCE_STATUS_DEFINITION",
+      "section_title": "Skill Awakening 1:",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "Crit Resistance Reduction",
+          "source_span": [
+            0,
+            25
+          ],
+          "canonical_concept": "Crit Resistance Reduction",
+          "category": "STATUS",
+          "current_application_identity": "status:crit_resistance_reduction",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "Crit Resistance",
+          "canonical_concept": "Crit Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:crit_resistance",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "crit resistance",
+          "canonical_concept": "Crit Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:crit_resistance",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Crit Resistance Reduction: reduces enemy crit resistance by 20%. (uncleansable).",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          20.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "SOURCE_STATUS_DEFINITION",
+          "raw_definition": "Crit Resistance Reduction: reduces enemy crit resistance by 20%. (uncleansable).",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "SOURCE_EXPLICIT"
+        }
+      ],
+      "domain_gaps": []
+    }
+  ],
+  "kit_sections": [
+    {
+      "section": "TALENT",
+      "title": "Blaze Dragon King Mode",
+      "raw_clause_count": 4,
+      "source_message": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013"
+    },
+    {
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Fire Dragon's Iron Fist",
+      "raw_clause_count": 2,
+      "source_message": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013"
+    },
+    {
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 2: Fire Dragon's Talon",
+      "raw_clause_count": 3,
+      "source_message": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013"
+    },
+    {
+      "section": "SPECIAL_SKILL",
+      "title": "Fire Dragon's Roar",
+      "raw_clause_count": 8,
+      "source_message": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013"
+    },
+    {
+      "section": "SKILL_AWAKENING",
+      "title": "Skill Awakening 1:",
+      "raw_clause_count": 4,
+      "source_message": "https://discord.com/channels/606786856411201566/1439966452374573107/1439966792196821013"
+    }
+  ],
+  "reconciliation": {
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "semantic_review_complete": true,
+    "user_acceptance": "ACCEPTED",
+    "date": "2026-10-03",
+    "provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in this conversation",
+      "phase": "2025 RECONCILIATION",
+      "date": "2026-10-03",
+      "message_id": null,
+      "message_id_note": "No persistent conversation message ID was supplied. Do not invent a Discord source for user decisions.",
+      "evidence_file": "batches/2025/reconciliation/USER-CLARIFICATIONS.md",
+      "scope_policy": "These exact cases only; no universal plural-target scope rule; earlier residual questions unchanged.",
+      "application_changes_authorized": false
+    },
+    "resolved_review_items": [],
+    "active_residual_items": [],
+    "blocking_review_questions": 0,
+    "changed_semantic_lines": [],
+    "history_before_manifest": "batches/2025/reconciliation/before/Supporter/Natsu Dragneel/manifest.json",
+    "administrative_acceptance_provenance": "batches/2025/acceptance/USER-ACCEPTANCE.json"
+  },
+  "source_set_status": "CORE_COMPLETE_WITH_SOURCE_LIMITATIONS",
+  "awakening_composition": {
+    "talent2": "REPLACES Talent Awakening1; not additive",
+    "skill1": "Replaces base growth330% and ALL_ENEMIES target with550% andONE_RANDOM_ENEMY; other clauses retained",
+    "evidence": "SOURCE_EXPLICIT"
+  },
+  "batch": {
+    "year": 2025,
+    "phase": "RECONCILIATION_COMPLETE",
+    "reconciliation_started": true,
+    "2026_started": false,
+    "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS"
+  }
+}

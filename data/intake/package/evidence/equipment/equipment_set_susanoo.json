@@ -1,0 +1,1363 @@
+{
+  "intake_schema_version": "equipment-intake/1.0",
+  "scope": "Batch 01, Summoning through Baryon; no app import",
+  "set_name": "Susanoo",
+  "slug": "susanoo",
+  "category": "EQUIPMENT",
+  "classification_confidence": "HIGH",
+  "classification_evidence": [
+    "Eight Equipment identities in six Physical/Strategy Attack/Defense, Speed/Power stat cells",
+    "2/4/6 set bonus blocks",
+    "Accessory images separately identified by four stat pairs, pair bonuses and 8-effect blocks",
+    "Upgrade message labels interpreted only after category classification"
+  ],
+  "release_status": {
+    "value": "RELEASED",
+    "basis": "Explicit Gear listing in archived Persian Merchant event, corroborating historical availability; original launch date/platform unknown",
+    "evidence_source_ids": [
+      "release-context-1538206275492388904"
+    ],
+    "platform_scope": null,
+    "original_release_date": null,
+    "source_truth_level": "OFFICIAL_DISCORD_DOCUMENTATION_NOT_IN_GAME_TEST",
+    "announcement_observed": false,
+    "historical_announcement_status": null
+  },
+  "source_context": {
+    "server_name": "Ninja World online",
+    "server_id": "606786856411201566",
+    "parent_channel_name_observed": "gear-and-accessories",
+    "parent_channel_id": "1351920147572719707",
+    "thread_name": "Susanoo",
+    "thread_id": "1449444812368511238",
+    "thread_url": "https://discord.com/channels/606786856411201566/1351920147572719707/threads/1449444812368511238",
+    "author_display_name": "瑪格麗塔",
+    "acquired_on": "2026-10-02",
+    "method": "Authenticated read-only Discord DOM + original attachment download; manual visual transcription"
+  },
+  "source_dates": [
+    "2025-12-13T16:56:13.494Z",
+    "2025-12-13T17:36:44.868Z"
+  ],
+  "sources": [
+    {
+      "source_id": "equipment-base",
+      "metadata_file": "sources/equipment-base.json",
+      "message_id": "1449444815904313546",
+      "message_url": "https://discord.com/channels/606786856411201566/1449444812368511238/1449444815904313546",
+      "source_date_utc": "2025-12-13T16:56:13.494Z",
+      "category": "EQUIPMENT",
+      "usage": "canonical_stage_data"
+    },
+    {
+      "source_id": "equipment-r2",
+      "metadata_file": "sources/equipment-r2.json",
+      "message_id": "1449455013826134027",
+      "message_url": "https://discord.com/channels/606786856411201566/1449444812368511238/1449455013826134027",
+      "source_date_utc": "2025-12-13T17:36:44.868Z",
+      "category": "EQUIPMENT",
+      "usage": "canonical_stage_data"
+    },
+    {
+      "source_id": "accessory-evidence-3",
+      "metadata_file": "sources/accessory-evidence-3.json",
+      "message_id": "1462132493145604388",
+      "message_url": "https://discord.com/channels/606786856411201566/1449444812368511238/1462132493145604388",
+      "source_date_utc": "2026-01-17T17:12:31.474Z",
+      "category": "ACCESSORY",
+      "usage": "excluded_accessory_classification_evidence"
+    },
+    {
+      "source_id": "accessory-evidence-4",
+      "metadata_file": "sources/accessory-evidence-4.json",
+      "message_id": "1462132791029530854",
+      "message_url": "https://discord.com/channels/606786856411201566/1449444812368511238/1462132791029530854",
+      "source_date_utc": "2026-01-17T17:13:42.495Z",
+      "category": "ACCESSORY",
+      "usage": "excluded_accessory_classification_evidence"
+    }
+  ],
+  "release_context_sources": [
+    {
+      "source_id": "release-context-1538206275492388904",
+      "metadata_file": "sources/release-context-1538206275492388904.json",
+      "message_id": "1538206275492388904",
+      "message_url": "https://discord.com/channels/606786856411201566/1082687494014894162/1538206275492388904",
+      "evidence_kind": "ARCHIVED_EVENT_GEAR_LIST"
+    }
+  ],
+  "pieces": [
+    {
+      "piece_identity": "kunai",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:susanoo_kunai",
+      "asset": {
+        "filename": "susanoo-kunai.jpg",
+        "path": "assets/cropped/susanoo-kunai.jpg",
+        "application_asset_id": "asset:equipment:susanoo:kunai",
+        "application_relative_path": "images/equipment/susanoo-kunai.jpg",
+        "reusable_stages": [
+          "BASE",
+          "R2"
+        ],
+        "crop_evidence": {
+          "piece": "kunai",
+          "filename": "susanoo-kunai.jpg",
+          "path": "assets/cropped/susanoo-kunai.jpg",
+          "box_xyxy_exclusive": [
+            208,
+            40,
+            322,
+            156
+          ],
+          "dimensions": [
+            114,
+            116
+          ],
+          "sha256": "e8ebbbebaa8e3e16dcc295154b9afa4d9876fdad52e9a509fbec96083267f043",
+          "source": "assets/originals/1449444815904313546-1449444815661170788-image.png",
+          "base_r2_mean_absolute_channel_difference_0_255": 0.01568,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": true,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "shuriken",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:susanoo_shuriken",
+      "asset": {
+        "filename": "susanoo-shuriken.jpg",
+        "path": "assets/cropped/susanoo-shuriken.jpg",
+        "application_asset_id": "asset:equipment:susanoo:shuriken",
+        "application_relative_path": "images/equipment/susanoo-shuriken.jpg",
+        "reusable_stages": [
+          "BASE",
+          "R2"
+        ],
+        "crop_evidence": {
+          "piece": "shuriken",
+          "filename": "susanoo-shuriken.jpg",
+          "path": "assets/cropped/susanoo-shuriken.jpg",
+          "box_xyxy_exclusive": [
+            336,
+            40,
+            450,
+            156
+          ],
+          "dimensions": [
+            114,
+            116
+          ],
+          "sha256": "510021e8dfb4f7b6627a0234808b5555383f02c25760e33523f52387f4dc6d85",
+          "source": "assets/originals/1449444815904313546-1449444815661170788-image.png",
+          "base_r2_mean_absolute_channel_difference_0_255": 0.00418,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": true,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "headband",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:susanoo_headband",
+      "asset": {
+        "filename": "susanoo-headband.jpg",
+        "path": "assets/cropped/susanoo-headband.jpg",
+        "application_asset_id": "asset:equipment:susanoo:headband",
+        "application_relative_path": "images/equipment/susanoo-headband.jpg",
+        "reusable_stages": [
+          "BASE",
+          "R2"
+        ],
+        "crop_evidence": {
+          "piece": "headband",
+          "filename": "susanoo-headband.jpg",
+          "path": "assets/cropped/susanoo-headband.jpg",
+          "box_xyxy_exclusive": [
+            862,
+            40,
+            976,
+            156
+          ],
+          "dimensions": [
+            114,
+            116
+          ],
+          "sha256": "9388c60d989de4cceca4a32f2a209c09396c23492cf51cfe9d17016c75a95dfa",
+          "source": "assets/originals/1449444815904313546-1449444815661170788-image.png",
+          "base_r2_mean_absolute_channel_difference_0_255": 0.00728,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": true,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "armor",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:susanoo_armor",
+      "asset": {
+        "filename": "susanoo-armor.jpg",
+        "path": "assets/cropped/susanoo-armor.jpg",
+        "application_asset_id": "asset:equipment:susanoo:armor",
+        "application_relative_path": "images/equipment/susanoo-armor.jpg",
+        "reusable_stages": [
+          "BASE",
+          "R2"
+        ],
+        "crop_evidence": {
+          "piece": "armor",
+          "filename": "susanoo-armor.jpg",
+          "path": "assets/cropped/susanoo-armor.jpg",
+          "box_xyxy_exclusive": [
+            990,
+            40,
+            1104,
+            156
+          ],
+          "dimensions": [
+            114,
+            116
+          ],
+          "sha256": "1d9e755187e20f1942eb2e6b254c80a3ec6ba52d5b2a1223ac312dc4653f22fb",
+          "source": "assets/originals/1449444815904313546-1449444815661170788-image.png",
+          "base_r2_mean_absolute_channel_difference_0_255": 0.01404,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": true,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "scroll",
+      "piece_stat": "strategy_attack",
+      "source_stat_label": "Strategy Attack",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:susanoo_scroll",
+      "asset": {
+        "filename": "susanoo-scroll.jpg",
+        "path": "assets/cropped/susanoo-scroll.jpg",
+        "application_asset_id": "asset:equipment:susanoo:scroll",
+        "application_relative_path": "images/equipment/susanoo-scroll.jpg",
+        "reusable_stages": [
+          "BASE",
+          "R2"
+        ],
+        "crop_evidence": {
+          "piece": "scroll",
+          "filename": "susanoo-scroll.jpg",
+          "path": "assets/cropped/susanoo-scroll.jpg",
+          "box_xyxy_exclusive": [
+            272,
+            310,
+            386,
+            426
+          ],
+          "dimensions": [
+            114,
+            116
+          ],
+          "sha256": "5db1b610751a76ab0a87c3158c6e2975aea21c0aa0e4a7194b277f06a70f3988",
+          "source": "assets/originals/1449444815904313546-1449444815661170788-image.png",
+          "base_r2_mean_absolute_channel_difference_0_255": 0.01066,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": true,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "cloak",
+      "piece_stat": "strategy_defense",
+      "source_stat_label": "Strategy Defense",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:susanoo_cloak",
+      "asset": {
+        "filename": "susanoo-cloak.jpg",
+        "path": "assets/cropped/susanoo-cloak.jpg",
+        "application_asset_id": "asset:equipment:susanoo:cloak",
+        "application_relative_path": "images/equipment/susanoo-cloak.jpg",
+        "reusable_stages": [
+          "BASE",
+          "R2"
+        ],
+        "crop_evidence": {
+          "piece": "cloak",
+          "filename": "susanoo-cloak.jpg",
+          "path": "assets/cropped/susanoo-cloak.jpg",
+          "box_xyxy_exclusive": [
+            926,
+            310,
+            1040,
+            426
+          ],
+          "dimensions": [
+            114,
+            116
+          ],
+          "sha256": "f6ee6d12a3a91610a22ccc5257e68a8e1f41aa275f32bbdb0bcedfdbc819585f",
+          "source": "assets/originals/1449444815904313546-1449444815661170788-image.png",
+          "base_r2_mean_absolute_channel_difference_0_255": 0.01649,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": true,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "boots",
+      "piece_stat": "speed",
+      "source_stat_label": "Speed",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:susanoo_boots",
+      "asset": {
+        "filename": "susanoo-boots.jpg",
+        "path": "assets/cropped/susanoo-boots.jpg",
+        "application_asset_id": "asset:equipment:susanoo:boots",
+        "application_relative_path": "images/equipment/susanoo-boots.jpg",
+        "reusable_stages": [
+          "BASE",
+          "R2"
+        ],
+        "crop_evidence": {
+          "piece": "boots",
+          "filename": "susanoo-boots.jpg",
+          "path": "assets/cropped/susanoo-boots.jpg",
+          "box_xyxy_exclusive": [
+            272,
+            584,
+            386,
+            700
+          ],
+          "dimensions": [
+            114,
+            116
+          ],
+          "sha256": "ae68b6dc52c059dc0cda7ea4cfca807a9b36f0895a85da51e5e51ded58a3a809",
+          "source": "assets/originals/1449444815904313546-1449444815661170788-image.png",
+          "base_r2_mean_absolute_channel_difference_0_255": 0.00323,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": true,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "belt",
+      "piece_stat": "power",
+      "source_stat_label": "Power",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:susanoo_belt",
+      "asset": {
+        "filename": "susanoo-belt.jpg",
+        "path": "assets/cropped/susanoo-belt.jpg",
+        "application_asset_id": "asset:equipment:susanoo:belt",
+        "application_relative_path": "images/equipment/susanoo-belt.jpg",
+        "reusable_stages": [
+          "BASE",
+          "R2"
+        ],
+        "crop_evidence": {
+          "piece": "belt",
+          "filename": "susanoo-belt.jpg",
+          "path": "assets/cropped/susanoo-belt.jpg",
+          "box_xyxy_exclusive": [
+            926,
+            584,
+            1040,
+            700
+          ],
+          "dimensions": [
+            114,
+            116
+          ],
+          "sha256": "c7fe8d4886d0c3b29f34b9ffdff50cb490c7cc8e017637e52900088763f79d3a",
+          "source": "assets/originals/1449444815904313546-1449444815661170788-image.png",
+          "base_r2_mean_absolute_channel_difference_0_255": 0.01033,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": true,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    }
+  ],
+  "stages": [
+    {
+      "stage": "BASE",
+      "source_id": "equipment-base",
+      "source_image": "assets/originals/1449444815904313546-1449444815661170788-image.png",
+      "identification_method": "Lower same-set piece stats => BASE; higher => R2, independently corroborated by Equipment upgrade message label and user clarification",
+      "confidence": "HIGH_OPERATIONAL",
+      "piece_stats": [
+        {
+          "piece_identity": "kunai",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 76500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "shuriken",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 76500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "headband",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 76500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "armor",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 76500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "scroll",
+          "stage": "BASE",
+          "piece_stat": "strategy_attack",
+          "source_stat_label": "Strategy Attack",
+          "value": 76500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "cloak",
+          "stage": "BASE",
+          "piece_stat": "strategy_defense",
+          "source_stat_label": "Strategy Defense",
+          "value": 76500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "boots",
+          "stage": "BASE",
+          "piece_stat": "speed",
+          "source_stat_label": "Speed",
+          "value": 76500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "belt",
+          "stage": "BASE",
+          "piece_stat": "power",
+          "source_stat_label": "Power",
+          "value": 765000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "bonuses": [
+        {
+          "required_piece_count": 2,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_english_text": "HP +35%, Punch Rate +30%, Strat/Phys Defense +30%",
+          "static_stats": [
+            {
+              "stat_id": "stat:hp",
+              "raw_term": "HP",
+              "value": 35,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:punch_rate",
+              "raw_term": "Punch Rate",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:strategy_defense",
+              "raw_term": "Strat/Phys Defense",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:physical_defense",
+              "raw_term": "Strat/Phys Defense",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "required_piece_count": 4,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_english_text": "Agility +30000, Increase CC Rate +40%, Avoid injury rate +30%\nAfter releases skill, a random enemy enter Forbidden Heal state for 2 rounds",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 30000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:control_rate",
+              "raw_term": "Increase CC Rate",
+              "value": 40,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:avoid_injury",
+              "raw_term": "Avoid injury rate",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            }
+          ],
+          "effects": [
+            {
+              "raw_text": "After releases skill, a random enemy enter Forbidden Heal state for 2 rounds",
+              "trigger_actor": "WEARER",
+              "chance_scope": null,
+              "origin": "IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS",
+              "trigger": "AFTER_SKILL",
+              "trigger_interpretation": "After the Equipment wearer completes their own skill; historical wording variants denote the same mechanic.",
+              "type": "APPLY_STATUS",
+              "target": {
+                "side": "ENEMY",
+                "selection": "RANDOM",
+                "count": 1
+              },
+              "status_id": "status:heal_forbid",
+              "magnitude_percent": null,
+              "duration_rounds": 2,
+              "source_actor": "WEARER",
+              "timing": "AFTER_SKILL",
+              "event_sequence": [
+                "WEARER_SKILL_STARTS",
+                "WEARER_SKILL_RESOLVES_AND_FINISHES",
+                "AFTER_SKILL_EFFECTS_TRIGGER"
+              ],
+              "normalization_provenance": [
+                {
+                  "review_id": "EQ-RQ-002",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "trigger_actor",
+                    "source_actor",
+                    "timing",
+                    "trigger_interpretation",
+                    "event_sequence"
+                  ]
+                }
+              ],
+              "raw_text_origin": "IMAGE_ONLY"
+            }
+          ],
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "required_piece_count": 6,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_english_text": "Agility +40000, Increase CC Rate +15%, Weaken enemy’s ATK +33%, Final DMG reduction +35%\nAfter releasing skill, ally Supporters enter Shatter Storm state (10%) for 2 rounds and recover 40% HP",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 40000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:control_rate",
+              "raw_term": "Increase CC Rate",
+              "value": 15,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:weaken_enemy_attack",
+              "raw_term": "Weaken enemy’s ATK",
+              "value": 33,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:final_damage_reduction",
+              "raw_term": "Final DMG reduction",
+              "value": 35,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            }
+          ],
+          "effects": [
+            {
+              "raw_text": "After releasing skill, ally Supporters enter Shatter Storm state (10%) for 2 rounds and recover 40% HP",
+              "trigger_actor": "WEARER",
+              "chance_scope": null,
+              "origin": "IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS",
+              "trigger": "AFTER_SKILL",
+              "trigger_interpretation": "After the Equipment wearer completes their own skill; historical wording variants denote the same mechanic.",
+              "type": "APPLY_STATUS",
+              "target": {
+                "side": "ALLY",
+                "role": "SUPPORTER",
+                "selection": "ALL",
+                "include_wearer": true,
+                "wearer_eligibility": "Wearer included only if matching SUPPORTER"
+              },
+              "status_id": "status:shatter_storm",
+              "magnitude_percent": 10,
+              "duration_rounds": 2,
+              "source_actor": "WEARER",
+              "timing": "AFTER_SKILL",
+              "event_sequence": [
+                "WEARER_SKILL_STARTS",
+                "WEARER_SKILL_RESOLVES_AND_FINISHES",
+                "AFTER_SKILL_EFFECTS_TRIGGER"
+              ],
+              "normalization_provenance": [
+                {
+                  "review_id": "EQ-RQ-002",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "trigger_actor",
+                    "source_actor",
+                    "timing",
+                    "trigger_interpretation",
+                    "event_sequence"
+                  ]
+                },
+                {
+                  "review_id": "EQ-RQ-007",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "target.include_wearer",
+                    "target.selection",
+                    "target.wearer_eligibility"
+                  ]
+                },
+                {
+                  "review_id": "EQ-RQ-007",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "target",
+                    "target_group_id"
+                  ]
+                }
+              ],
+              "raw_text_origin": "IMAGE_ONLY",
+              "target_group_id": "ALL_ALLIED_SUPPORTERS"
+            },
+            {
+              "raw_text": "After releasing skill, ally Supporters enter Shatter Storm state (10%) for 2 rounds and recover 40% HP",
+              "trigger_actor": "WEARER",
+              "chance_scope": null,
+              "origin": "IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS",
+              "trigger": "AFTER_SKILL",
+              "trigger_interpretation": "After the Equipment wearer completes their own skill; historical wording variants denote the same mechanic.",
+              "type": "HEAL",
+              "percent": 40,
+              "percent_basis": "SOURCE_PRIMARY_ATTACK",
+              "target": {
+                "side": "ALLY",
+                "role": "SUPPORTER",
+                "selection": "ALL",
+                "include_wearer": true,
+                "wearer_eligibility": "Wearer included only if matching SUPPORTER"
+              },
+              "source_actor": "WEARER",
+              "timing": "AFTER_SKILL",
+              "event_sequence": [
+                "WEARER_SKILL_STARTS",
+                "WEARER_SKILL_RESOLVES_AND_FINISHES",
+                "AFTER_SKILL_EFFECTS_TRIGGER"
+              ],
+              "normalization_provenance": [
+                {
+                  "review_id": "EQ-RQ-002",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "trigger_actor",
+                    "source_actor",
+                    "timing",
+                    "trigger_interpretation",
+                    "event_sequence"
+                  ]
+                },
+                {
+                  "review_id": "EQ-RQ-007",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "target",
+                    "target_group_id"
+                  ]
+                },
+                {
+                  "review_id": "EQ-RQ-003",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "target",
+                    "percent_basis",
+                    "coefficient_percent",
+                    "heal_basis",
+                    "formula",
+                    "basis_source_actor"
+                  ]
+                }
+              ],
+              "raw_text_origin": "IMAGE_ONLY",
+              "target_group_id": "ALL_ALLIED_SUPPORTERS",
+              "coefficient_percent": 40,
+              "basis_source_actor": "WEARER",
+              "heal_basis": {
+                "type": "SOURCE_PRIMARY_ATTACK",
+                "source_actor": "WEARER",
+                "selection_by_primary_offensive_type": {
+                  "PHYSICAL_BASED": "PHYSICAL_ATTACK",
+                  "STRATEGY_BASED": "STRATEGY_ATTACK"
+                },
+                "hp_fraction_basis": "NOT_APPLICABLE",
+                "coefficient_percent": 40
+              },
+              "formula": "0.40 * wearers_primary_attack",
+              "resolved_review_id": "EQ-RQ-003"
+            }
+          ],
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "other_effects_raw": null
+    },
+    {
+      "stage": "R2",
+      "source_id": "equipment-r2",
+      "source_image": "assets/originals/1449455013826134027-1449455013565956117-image.png",
+      "identification_method": "Lower same-set piece stats => BASE; higher => R2, independently corroborated by Equipment upgrade message label and user clarification",
+      "confidence": "HIGH_OPERATIONAL",
+      "piece_stats": [
+        {
+          "piece_identity": "kunai",
+          "stage": "R2",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 84500,
+          "unit": "FLAT",
+          "source_id": "equipment-r2",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "shuriken",
+          "stage": "R2",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 84500,
+          "unit": "FLAT",
+          "source_id": "equipment-r2",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "headband",
+          "stage": "R2",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 84500,
+          "unit": "FLAT",
+          "source_id": "equipment-r2",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "armor",
+          "stage": "R2",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 84500,
+          "unit": "FLAT",
+          "source_id": "equipment-r2",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "scroll",
+          "stage": "R2",
+          "piece_stat": "strategy_attack",
+          "source_stat_label": "Strategy Attack",
+          "value": 84500,
+          "unit": "FLAT",
+          "source_id": "equipment-r2",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "cloak",
+          "stage": "R2",
+          "piece_stat": "strategy_defense",
+          "source_stat_label": "Strategy Defense",
+          "value": 84500,
+          "unit": "FLAT",
+          "source_id": "equipment-r2",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "boots",
+          "stage": "R2",
+          "piece_stat": "speed",
+          "source_stat_label": "Speed",
+          "value": 84500,
+          "unit": "FLAT",
+          "source_id": "equipment-r2",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "belt",
+          "stage": "R2",
+          "piece_stat": "power",
+          "source_stat_label": "Power",
+          "value": 845000,
+          "unit": "FLAT",
+          "source_id": "equipment-r2",
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "bonuses": [
+        {
+          "required_piece_count": 2,
+          "stage": "R2",
+          "source_id": "equipment-r2",
+          "raw_english_text": "HP +35%, Punch Rate +30%, Strat/Phys Defense +35%",
+          "static_stats": [
+            {
+              "stat_id": "stat:hp",
+              "raw_term": "HP",
+              "value": 35,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:punch_rate",
+              "raw_term": "Punch Rate",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:strategy_defense",
+              "raw_term": "Strat/Phys Defense",
+              "value": 35,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:physical_defense",
+              "raw_term": "Strat/Phys Defense",
+              "value": 35,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "required_piece_count": 4,
+          "stage": "R2",
+          "source_id": "equipment-r2",
+          "raw_english_text": "Agility +30000, Increase CC Rate +40%, Avoid injury rate +33%\nAfter releases skill, a random enemy enter Forbidden Heal state for 2 rounds",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 30000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:control_rate",
+              "raw_term": "Increase CC Rate",
+              "value": 40,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:avoid_injury",
+              "raw_term": "Avoid injury rate",
+              "value": 33,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            }
+          ],
+          "effects": [
+            {
+              "raw_text": "After releases skill, a random enemy enter Forbidden Heal state for 2 rounds",
+              "trigger_actor": "WEARER",
+              "chance_scope": null,
+              "origin": "IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS",
+              "trigger": "AFTER_SKILL",
+              "trigger_interpretation": "After the Equipment wearer completes their own skill; historical wording variants denote the same mechanic.",
+              "type": "APPLY_STATUS",
+              "target": {
+                "side": "ENEMY",
+                "selection": "RANDOM",
+                "count": 1
+              },
+              "status_id": "status:heal_forbid",
+              "magnitude_percent": null,
+              "duration_rounds": 2,
+              "source_actor": "WEARER",
+              "timing": "AFTER_SKILL",
+              "event_sequence": [
+                "WEARER_SKILL_STARTS",
+                "WEARER_SKILL_RESOLVES_AND_FINISHES",
+                "AFTER_SKILL_EFFECTS_TRIGGER"
+              ],
+              "normalization_provenance": [
+                {
+                  "review_id": "EQ-RQ-002",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "trigger_actor",
+                    "source_actor",
+                    "timing",
+                    "trigger_interpretation",
+                    "event_sequence"
+                  ]
+                }
+              ],
+              "raw_text_origin": "IMAGE_ONLY"
+            }
+          ],
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "required_piece_count": 6,
+          "stage": "R2",
+          "source_id": "equipment-r2",
+          "raw_english_text": "Agility +40000, Increase CC Rate +18%, Weaken enemy’s ATK +37%, Final DMG reduction +35%\nAfter releasing skill, ally Supporters enter Shatter Storm state (10%) for 2 rounds and recover 40% HP",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 40000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:control_rate",
+              "raw_term": "Increase CC Rate",
+              "value": 18,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:weaken_enemy_attack",
+              "raw_term": "Weaken enemy’s ATK",
+              "value": 37,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:final_damage_reduction",
+              "raw_term": "Final DMG reduction",
+              "value": 35,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            }
+          ],
+          "effects": [
+            {
+              "raw_text": "After releasing skill, ally Supporters enter Shatter Storm state (10%) for 2 rounds and recover 40% HP",
+              "trigger_actor": "WEARER",
+              "chance_scope": null,
+              "origin": "IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS",
+              "trigger": "AFTER_SKILL",
+              "trigger_interpretation": "After the Equipment wearer completes their own skill; historical wording variants denote the same mechanic.",
+              "type": "APPLY_STATUS",
+              "target": {
+                "side": "ALLY",
+                "role": "SUPPORTER",
+                "selection": "ALL",
+                "include_wearer": true,
+                "wearer_eligibility": "Wearer included only if matching SUPPORTER"
+              },
+              "status_id": "status:shatter_storm",
+              "magnitude_percent": 10,
+              "duration_rounds": 2,
+              "source_actor": "WEARER",
+              "timing": "AFTER_SKILL",
+              "event_sequence": [
+                "WEARER_SKILL_STARTS",
+                "WEARER_SKILL_RESOLVES_AND_FINISHES",
+                "AFTER_SKILL_EFFECTS_TRIGGER"
+              ],
+              "normalization_provenance": [
+                {
+                  "review_id": "EQ-RQ-002",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "trigger_actor",
+                    "source_actor",
+                    "timing",
+                    "trigger_interpretation",
+                    "event_sequence"
+                  ]
+                },
+                {
+                  "review_id": "EQ-RQ-007",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "target.include_wearer",
+                    "target.selection",
+                    "target.wearer_eligibility"
+                  ]
+                },
+                {
+                  "review_id": "EQ-RQ-007",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "target",
+                    "target_group_id"
+                  ]
+                }
+              ],
+              "raw_text_origin": "IMAGE_ONLY",
+              "target_group_id": "ALL_ALLIED_SUPPORTERS"
+            },
+            {
+              "raw_text": "After releasing skill, ally Supporters enter Shatter Storm state (10%) for 2 rounds and recover 40% HP",
+              "trigger_actor": "WEARER",
+              "chance_scope": null,
+              "origin": "IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS",
+              "trigger": "AFTER_SKILL",
+              "trigger_interpretation": "After the Equipment wearer completes their own skill; historical wording variants denote the same mechanic.",
+              "type": "HEAL",
+              "percent": 40,
+              "percent_basis": "SOURCE_PRIMARY_ATTACK",
+              "target": {
+                "side": "ALLY",
+                "role": "SUPPORTER",
+                "selection": "ALL",
+                "include_wearer": true,
+                "wearer_eligibility": "Wearer included only if matching SUPPORTER"
+              },
+              "source_actor": "WEARER",
+              "timing": "AFTER_SKILL",
+              "event_sequence": [
+                "WEARER_SKILL_STARTS",
+                "WEARER_SKILL_RESOLVES_AND_FINISHES",
+                "AFTER_SKILL_EFFECTS_TRIGGER"
+              ],
+              "normalization_provenance": [
+                {
+                  "review_id": "EQ-RQ-002",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "trigger_actor",
+                    "source_actor",
+                    "timing",
+                    "trigger_interpretation",
+                    "event_sequence"
+                  ]
+                },
+                {
+                  "review_id": "EQ-RQ-007",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "target",
+                    "target_group_id"
+                  ]
+                },
+                {
+                  "review_id": "EQ-RQ-003",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "target",
+                    "percent_basis",
+                    "coefficient_percent",
+                    "heal_basis",
+                    "formula",
+                    "basis_source_actor"
+                  ]
+                }
+              ],
+              "raw_text_origin": "IMAGE_ONLY",
+              "target_group_id": "ALL_ALLIED_SUPPORTERS",
+              "coefficient_percent": 40,
+              "basis_source_actor": "WEARER",
+              "heal_basis": {
+                "type": "SOURCE_PRIMARY_ATTACK",
+                "source_actor": "WEARER",
+                "selection_by_primary_offensive_type": {
+                  "PHYSICAL_BASED": "PHYSICAL_ATTACK",
+                  "STRATEGY_BASED": "STRATEGY_ATTACK"
+                },
+                "hp_fraction_basis": "NOT_APPLICABLE",
+                "coefficient_percent": 40
+              },
+              "formula": "0.40 * wearers_primary_attack",
+              "resolved_review_id": "EQ-RQ-003"
+            }
+          ],
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "other_effects_raw": null
+    }
+  ],
+  "stage_detection": {
+    "observed": [
+      "BASE",
+      "R2"
+    ],
+    "not_acquired": [
+      "R1"
+    ],
+    "known_stage_context": {
+      "source": "USER_CLARIFICATION_2026-10-02",
+      "text": "Sand Burial is the first R2 Equipment. Requested sets from Summoning through Sand Burial have R2. Baryon has R1, no R2; acquire BASE now, defer R1 elsewhere.",
+      "r2_exists": true,
+      "r1_exists": null
+    },
+    "no_values_inferred_for_missing_stages": true,
+    "accessory_upgrade_labels_do_not_identify_equipment_stages": true
+  },
+  "excluded_material": [
+    {
+      "source_id": "accessory-evidence-3",
+      "category": "ACCESSORY",
+      "manifest_created": false,
+      "reason": "Four pairs and pair/8-piece bonuses; preserved only as Equipment classification evidence"
+    },
+    {
+      "source_id": "accessory-evidence-4",
+      "category": "ACCESSORY",
+      "manifest_created": false,
+      "reason": "Four pairs and pair/8-piece bonuses; preserved only as Equipment classification evidence"
+    }
+  ],
+  "asset_naming_convention": {
+    "pattern": "<lowercase-hyphenated-set-slug>-<english-piece>.jpg",
+    "stage_suffix": false,
+    "read_only_references": [
+      "data/assets.json",
+      "assets/images/equipment/izanami-kunai.jpg",
+      "assets/images/equipment/iron-will-kunai.jpg"
+    ],
+    "folder_slug_decision": "Observed Discord spelling normalized to lowercase hyphenated slug; Baryoon is a raw attachment filename, canonical set name is observed Baryon"
+  },
+  "issues": [
+    "EQ-SI-010"
+  ],
+  "review_queue": [],
+  "domain_gaps": [],
+  "quality": {
+    "originals_sha256_verified": true,
+    "originals_full_and_untouched": true,
+    "crop_count": 8,
+    "visual_qa": "PASS",
+    "same_artwork_in_observed_base_r2": true,
+    "artwork_exception_observed": false,
+    "image_only_extraction": [
+      "piece stats",
+      "2/4/6 bonuses",
+      "mechanic descriptions and magnitudes",
+      "piece artwork",
+      "Crystalys Strong State footer"
+    ],
+    "missing_information": [
+      "Original release date and platform scope",
+      "Missing stage sources, if listed"
+    ],
+    "application_data_used_to_fill_missing_values": false
+  },
+  "source_metadata_index": "sources/source-register.json",
+  "review_resolutions": [
+    {
+      "id": "EQ-RQ-002",
+      "status": "RESOLVED",
+      "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json"
+    },
+    {
+      "id": "EQ-RQ-003",
+      "status": "RESOLVED",
+      "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json"
+    },
+    {
+      "id": "EQ-RQ-007",
+      "status": "RESOLVED",
+      "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json"
+    }
+  ],
+  "semantic_reconciliation": {
+    "id": "equipment-batch-01-user-reconciliation",
+    "date": "2026-10-02",
+    "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+    "status": "RESOLVED",
+    "raw_source_preserved": true,
+    "images_preserved": true,
+    "piece_stats_preserved": true,
+    "static_bonus_values_preserved": true
+  }
+}

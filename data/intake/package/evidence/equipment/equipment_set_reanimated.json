@@ -1,0 +1,830 @@
+{
+  "intake_schema_version": "equipment-intake/1.0",
+  "scope": "Equipment Batch 03: Pain exclusive, Amenonuhoko through Heroism inclusive; STOP at Heroism",
+  "batch_id": "equipment-batch-03",
+  "set_name": "Reanimated",
+  "slug": "reanimated",
+  "category": "EQUIPMENT",
+  "classification_confidence": "HIGH",
+  "classification_evidence": [
+    "Six Equipment stat cells / eight pieces / 2-4-6 bonuses",
+    "All additional images are Accessories, classified before stages"
+  ],
+  "release_status": {
+    "value": "RELEASED",
+    "basis": "Historical actual availability from archived event, actual Gear guide usage or CN use statement",
+    "evidence_source_ids": [
+      "release-context-1375194219764912160"
+    ],
+    "platform_scope": null,
+    "original_release_date": null
+  },
+  "source_context": {
+    "server_name": "Ninja World online",
+    "server_id": "606786856411201566",
+    "parent_channel_name_observed": "gear-and-accessories",
+    "parent_channel_id": "1351920147572719707",
+    "thread_name": "Reanimated",
+    "thread_id": "1370114385036574841",
+    "thread_url": "https://discord.com/channels/606786856411201566/1351920147572719707/threads/1370114385036574841",
+    "parent_thread_creation_date_utc": "2025-05-08T19:05:24.887Z",
+    "author_display_name": "瑪格麗塔",
+    "acquired_on": "2026-10-02",
+    "method": "Authenticated read-only Discord visible DOM; original attachment download; manual full-original extraction"
+  },
+  "source_dates": [
+    "2025-05-08T19:05:38.807Z"
+  ],
+  "sources": [
+    {
+      "source_id": "source-image-1",
+      "metadata_file": "sources/source-image-1.json",
+      "message_id": "1370114443421159575",
+      "message_url": "https://discord.com/channels/606786856411201566/1370114385036574841/1370114443421159575",
+      "source_date_utc": "2025-05-08T19:05:38.807Z",
+      "category": "EQUIPMENT",
+      "usage": "canonical_stage_data"
+    },
+    {
+      "source_id": "source-image-2",
+      "metadata_file": "sources/source-image-2.json",
+      "message_id": "1381181592197927016",
+      "message_url": "https://discord.com/channels/606786856411201566/1370114385036574841/1381181592197927016",
+      "source_date_utc": "2025-06-08T08:02:32.693Z",
+      "category": "ACCESSORY",
+      "usage": "excluded_accessory_classification_evidence"
+    }
+  ],
+  "release_context_sources": [
+    {
+      "source_id": "release-context-1375194219764912160",
+      "metadata_file": "sources/release-context-1375194219764912160.json",
+      "message_id": "1375194219764912160",
+      "message_url": "https://discord.com/channels/606786856411201566/1082687494014894162/1375194219764912160",
+      "evidence_kind": "HISTORICAL_EVENT_EQUIPMENT_LIST"
+    }
+  ],
+  "pieces": [
+    {
+      "piece_identity": "kunai",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:reanimated_kunai",
+      "asset": {
+        "filename": "reanimated-kunai.jpg",
+        "path": "assets/cropped/reanimated-kunai.jpg",
+        "application_asset_id": "asset:equipment:reanimated:kunai",
+        "application_relative_path": "images/equipment/reanimated-kunai.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "kunai",
+          "filename": "reanimated-kunai.jpg",
+          "path": "assets/cropped/reanimated-kunai.jpg",
+          "source": "assets/originals/1370114443421159575-1370114442578235563-Reanimated.png",
+          "box_xyxy_exclusive": [
+            184,
+            35,
+            290,
+            141
+          ],
+          "dimensions": [
+            106,
+            106
+          ],
+          "sha256": "042a67c6eaaeb66b6302df87f6fdcf2397a0403b2868afd22805a5d1d1e5d4a6",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Physical Attack"
+        }
+      }
+    },
+    {
+      "piece_identity": "shuriken",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:reanimated_shuriken",
+      "asset": {
+        "filename": "reanimated-shuriken.jpg",
+        "path": "assets/cropped/reanimated-shuriken.jpg",
+        "application_asset_id": "asset:equipment:reanimated:shuriken",
+        "application_relative_path": "images/equipment/reanimated-shuriken.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "shuriken",
+          "filename": "reanimated-shuriken.jpg",
+          "path": "assets/cropped/reanimated-shuriken.jpg",
+          "source": "assets/originals/1370114443421159575-1370114442578235563-Reanimated.png",
+          "box_xyxy_exclusive": [
+            303,
+            35,
+            409,
+            141
+          ],
+          "dimensions": [
+            106,
+            106
+          ],
+          "sha256": "b0f25bad3c95c7fc590b3c15a038c2196a7ba9674351aba4ea409edacf2c3a07",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Physical Attack"
+        }
+      }
+    },
+    {
+      "piece_identity": "headband",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:reanimated_headband",
+      "asset": {
+        "filename": "reanimated-headband.jpg",
+        "path": "assets/cropped/reanimated-headband.jpg",
+        "application_asset_id": "asset:equipment:reanimated:headband",
+        "application_relative_path": "images/equipment/reanimated-headband.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "headband",
+          "filename": "reanimated-headband.jpg",
+          "path": "assets/cropped/reanimated-headband.jpg",
+          "source": "assets/originals/1370114443421159575-1370114442578235563-Reanimated.png",
+          "box_xyxy_exclusive": [
+            774,
+            35,
+            880,
+            141
+          ],
+          "dimensions": [
+            106,
+            106
+          ],
+          "sha256": "6ad8d4495716eb2b81e05e908de9e4702a06a8521500d7f1c0d1d589b72ff143",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Physical Defense"
+        }
+      }
+    },
+    {
+      "piece_identity": "armor",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:reanimated_armor",
+      "asset": {
+        "filename": "reanimated-armor.jpg",
+        "path": "assets/cropped/reanimated-armor.jpg",
+        "application_asset_id": "asset:equipment:reanimated:armor",
+        "application_relative_path": "images/equipment/reanimated-armor.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "armor",
+          "filename": "reanimated-armor.jpg",
+          "path": "assets/cropped/reanimated-armor.jpg",
+          "source": "assets/originals/1370114443421159575-1370114442578235563-Reanimated.png",
+          "box_xyxy_exclusive": [
+            893,
+            35,
+            999,
+            141
+          ],
+          "dimensions": [
+            106,
+            106
+          ],
+          "sha256": "07d4d7a6cdb5432d9375aee78230bf5e076ee86dac6925c8668fd7f9a8c71844",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Physical Defense"
+        }
+      }
+    },
+    {
+      "piece_identity": "scroll",
+      "piece_stat": "strategy_attack",
+      "source_stat_label": "Strategy Attack",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:reanimated_scroll",
+      "asset": {
+        "filename": "reanimated-scroll.jpg",
+        "path": "assets/cropped/reanimated-scroll.jpg",
+        "application_asset_id": "asset:equipment:reanimated:scroll",
+        "application_relative_path": "images/equipment/reanimated-scroll.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "scroll",
+          "filename": "reanimated-scroll.jpg",
+          "path": "assets/cropped/reanimated-scroll.jpg",
+          "source": "assets/originals/1370114443421159575-1370114442578235563-Reanimated.png",
+          "box_xyxy_exclusive": [
+            244,
+            279,
+            350,
+            385
+          ],
+          "dimensions": [
+            106,
+            106
+          ],
+          "sha256": "b8eee16c9279efec12cea762c4f4fd2c638c8b815bca3402bb1be56f394928a6",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Strategy Attack"
+        }
+      }
+    },
+    {
+      "piece_identity": "cloak",
+      "piece_stat": "strategy_defense",
+      "source_stat_label": "Strategy Defense",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:reanimated_cloak",
+      "asset": {
+        "filename": "reanimated-cloak.jpg",
+        "path": "assets/cropped/reanimated-cloak.jpg",
+        "application_asset_id": "asset:equipment:reanimated:cloak",
+        "application_relative_path": "images/equipment/reanimated-cloak.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "cloak",
+          "filename": "reanimated-cloak.jpg",
+          "path": "assets/cropped/reanimated-cloak.jpg",
+          "source": "assets/originals/1370114443421159575-1370114442578235563-Reanimated.png",
+          "box_xyxy_exclusive": [
+            833,
+            279,
+            939,
+            385
+          ],
+          "dimensions": [
+            106,
+            106
+          ],
+          "sha256": "b5ce9f3dac903391ac8e775b3e200c58594c5c4c2b282d979184a5681ca3bddf",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Strategy Defense"
+        }
+      }
+    },
+    {
+      "piece_identity": "boots",
+      "piece_stat": "speed",
+      "source_stat_label": "Speed",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:reanimated_boots",
+      "asset": {
+        "filename": "reanimated-boots.jpg",
+        "path": "assets/cropped/reanimated-boots.jpg",
+        "application_asset_id": "asset:equipment:reanimated:boots",
+        "application_relative_path": "images/equipment/reanimated-boots.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "boots",
+          "filename": "reanimated-boots.jpg",
+          "path": "assets/cropped/reanimated-boots.jpg",
+          "source": "assets/originals/1370114443421159575-1370114442578235563-Reanimated.png",
+          "box_xyxy_exclusive": [
+            244,
+            523,
+            350,
+            629
+          ],
+          "dimensions": [
+            106,
+            106
+          ],
+          "sha256": "e36b02a0d61bf0d0e78e4c0b9db9ca6e084a2d10af3079a9c2ea1ba192e26d6a",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Speed"
+        }
+      }
+    },
+    {
+      "piece_identity": "belt",
+      "piece_stat": "power",
+      "source_stat_label": "Power",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:reanimated_belt",
+      "asset": {
+        "filename": "reanimated-belt.jpg",
+        "path": "assets/cropped/reanimated-belt.jpg",
+        "application_asset_id": "asset:equipment:reanimated:belt",
+        "application_relative_path": "images/equipment/reanimated-belt.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "belt",
+          "filename": "reanimated-belt.jpg",
+          "path": "assets/cropped/reanimated-belt.jpg",
+          "source": "assets/originals/1370114443421159575-1370114442578235563-Reanimated.png",
+          "box_xyxy_exclusive": [
+            833,
+            523,
+            939,
+            629
+          ],
+          "dimensions": [
+            106,
+            106
+          ],
+          "sha256": "c4b65252a4c018b051a82c7c7ae7104628ffba1cb66178845f81ca004ae02b86",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Power"
+        }
+      }
+    }
+  ],
+  "stages": [
+    {
+      "stage": "BASE",
+      "source_id": "source-image-1",
+      "stage_origin": "One Equipment image after excluding Accessories; user confirms older range BASE/R1 only",
+      "piece_stats": [
+        {
+          "piece_identity": "kunai",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 62000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "shuriken",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 62000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "headband",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 62000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "armor",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 62000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "scroll",
+          "stage": "BASE",
+          "piece_stat": "strategy_attack",
+          "source_stat_label": "Strategy Attack",
+          "value": 62000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "cloak",
+          "stage": "BASE",
+          "piece_stat": "strategy_defense",
+          "source_stat_label": "Strategy Defense",
+          "value": 62000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "boots",
+          "stage": "BASE",
+          "piece_stat": "speed",
+          "source_stat_label": "Speed",
+          "value": 62000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "belt",
+          "stage": "BASE",
+          "piece_stat": "power",
+          "source_stat_label": "Power",
+          "value": 620000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "bonuses": [
+        {
+          "required_piece_count": 2,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "HP +25%,Strategy/Physical DEF+25%",
+          "static_stats": [
+            {
+              "stat_id": "stat:hp",
+              "raw_term": "HP",
+              "value": 25,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:physical_defense",
+              "raw_term": "Strategy/Physical DEF",
+              "value": 25,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:strategy_defense",
+              "raw_term": "Strategy/Physical DEF",
+              "value": 25,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; layout wraps/spaces normalized, historical words/typos and values retained. Semantic/default interpretation stored separately."
+        },
+        {
+          "required_piece_count": 4,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Agility +25000, Avoid-Injury Rate+40%, Immune Imprison+80%",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 25000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:avoid_injury",
+              "raw_term": "Avoid-Injury Rate",
+              "value": 40,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            }
+          ],
+          "effects": [
+            {
+              "type": "STATUS_APPLICATION_RESISTANCE",
+              "raw_text": "Immune Imprison+80%",
+              "raw_text_origin": "IMAGE_ONLY",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "timing": "ALWAYS",
+              "trigger": "ALWAYS",
+              "target": {
+                "side": "SELF",
+                "selection": "ALL",
+                "include_wearer": true
+              },
+              "chance_percent": null,
+              "chance_scope": null,
+              "duration_rounds": null,
+              "normalization_provenance": [
+                {
+                  "authority": "LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES",
+                  "reference": "../../VOCABULARY.md",
+                  "limits": "Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null."
+                },
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-03-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "type",
+                    "value_meaning",
+                    "resistance_percent_points",
+                    "operation",
+                    "unit",
+                    "scope",
+                    "universal_immunity",
+                    "absolute_immunity",
+                    "generic_cc_resistance",
+                    "status_definition_context"
+                  ],
+                  "resolved_review_ids": [
+                    "EQ-RQ-025"
+                  ]
+                }
+              ],
+              "status_id": "status:imprison",
+              "raw_percent": 80,
+              "value_meaning": "SPECIFIC_RESISTANCE_TO_STATUS_APPLICATION",
+              "scope": {
+                "applies_to": "ANY_IMPRISON_APPLICATION",
+                "status_id": "status:imprison",
+                "skill_only": false
+              },
+              "resistance_percent_points": 80,
+              "operation": "ADD",
+              "unit": "PERCENT_POINTS",
+              "universal_immunity": false,
+              "absolute_immunity": false,
+              "generic_cc_resistance": false,
+              "status_definition_context": {
+                "purpose": "Definition of existing status; not a second application action",
+                "status_id": "status:imprison",
+                "kind": "CC",
+                "removal_policy": "UNCLEANSABLE",
+                "mechanic": "PREVENT_ACTING_OR_MOVING"
+              },
+              "normalization_status": "USER_CONFIRMED",
+              "resolved_review_ids": [
+                "EQ-RQ-025"
+              ]
+            }
+          ],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; layout wraps/spaces normalized, historical words/typos and values retained. Semantic/default interpretation stored separately."
+        },
+        {
+          "required_piece_count": 6,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Agility +32000, Weaken Enemy ATK+30%, After releasing skill dispel enemy assaulter buffs",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 32000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:weaken_enemy_attack",
+              "raw_term": "Weaken Enemy ATK",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            }
+          ],
+          "effects": [
+            {
+              "type": "DISPEL_BUFFS",
+              "raw_text": "After releasing skill dispel enemy assaulter buffs",
+              "raw_text_origin": "IMAGE_ONLY",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "timing": "AFTER_SKILL",
+              "trigger": "AFTER_SKILL",
+              "target": {
+                "side": "ENEMY",
+                "selection": "ALL",
+                "include_wearer": false,
+                "role": "ASSAULTER"
+              },
+              "chance_percent": null,
+              "chance_scope": null,
+              "duration_rounds": null,
+              "normalization_provenance": [
+                {
+                  "authority": "LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES",
+                  "reference": "../../VOCABULARY.md",
+                  "limits": "Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null."
+                },
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-03-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "target.selection",
+                    "target_selection_basis"
+                  ],
+                  "resolved_review_ids": [
+                    "EQ-RQ-020"
+                  ]
+                }
+              ],
+              "buff_selection": "ALL_DISPELLABLE",
+              "exclude_undispellable": true,
+              "target_selection_basis": "Direct user clarification: ALL eligible enemy Assaulters; no random/count selector",
+              "buff_quantity_reference": "EQ-RQ-017",
+              "normalization_status": "USER_CONFIRMED",
+              "resolved_review_ids": [
+                "EQ-RQ-020"
+              ]
+            }
+          ],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; layout wraps/spaces normalized, historical words/typos and values retained. Semantic/default interpretation stored separately."
+        }
+      ],
+      "other_effects_raw": null
+    }
+  ],
+  "stage_detection": {
+    "observed": [
+      "BASE"
+    ],
+    "not_acquired": [
+      "R1"
+    ],
+    "known_stage_context": {
+      "authority": "DIRECT_USER_REQUEST",
+      "evidence_file": "../../batches/equipment-batch-03/scope.json",
+      "r2_exists": false,
+      "r1_exists": null,
+      "r1_note": "R1 possible in range; existence individual UNKNOWN, not inferred from Accessory versions"
+    },
+    "equipment_source_image_count": 1,
+    "no_values_inferred_for_missing_stages": true,
+    "accessory_image_not_used_as_equipment_stage": true
+  },
+  "excluded_material": [
+    {
+      "source_id": "source-image-2",
+      "category": "ACCESSORY",
+      "manifest_created": false,
+      "reason": "Classification evidence retained only; not Equipment R1"
+    }
+  ],
+  "asset_naming_convention": {
+    "pattern": "<lowercase-hyphenated-set-slug>-<english-piece>.jpg",
+    "stage_suffix": false,
+    "read_only_references": [
+      "data/assets.json",
+      "assets/images/equipment/izanami-kunai.jpg",
+      "assets/images/equipment/iron-will-kunai.jpg"
+    ],
+    "folder_slug_decision": "Observed English thread name lowercased; no invented voice-to-text name"
+  },
+  "issues": [
+    "EQ-SI-018"
+  ],
+  "review_queue": [],
+  "domain_gaps": [],
+  "quality": {
+    "originals_sha256_verified": true,
+    "originals_full_and_untouched": true,
+    "crop_count": 8,
+    "visual_qa": "PASS",
+    "image_only_extraction": [
+      "piece stats",
+      "2/4/6 raw bonuses",
+      "effect percentages/durations/wording",
+      "eight piece artworks"
+    ],
+    "missing_information": [
+      "R1 Equipment source, if that set has R1",
+      "Original release date / platform",
+      "Explicit omitted fields recorded as null / UNKNOWN"
+    ],
+    "application_data_used_to_fill_missing_values": false
+  },
+  "source_metadata_index": "sources/source-register.json",
+  "review_resolutions": [
+    {
+      "id": "EQ-RQ-020",
+      "status": "RESOLVED",
+      "authority": "DIRECT_USER_CLARIFICATION",
+      "evidence_file": "../../reconciliations/batch-03-user-clarifications/user-clarifications.json"
+    },
+    {
+      "id": "EQ-RQ-025",
+      "status": "RESOLVED",
+      "authority": "DIRECT_USER_CLARIFICATION",
+      "evidence_file": "../../reconciliations/batch-03-user-clarifications/user-clarifications.json"
+    }
+  ],
+  "semantic_reconciliation": {
+    "id": "equipment-batch-03-user-reconciliation",
+    "date": "2026-10-02",
+    "status": "RESOLVED",
+    "evidence_file": "../../reconciliations/batch-03-user-clarifications/user-clarifications.json",
+    "raw_wording_preserved": true,
+    "images_crops_and_attachment_provenance_preserved": true,
+    "piece_stats_preserved": true
+  }
+}

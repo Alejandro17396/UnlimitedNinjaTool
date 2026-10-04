@@ -309,6 +309,11 @@ pub struct NinjaDefinition {
     pub rating: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub catalog_source: Option<String>,
+    /// Documented game release date, independent of source-message/import dates.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub release_year: Option<u16>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub release_month: Option<u8>,
     pub talent: Talent,
     #[serde(default)]
     pub talent_awakenings: Vec<Awakening>,
@@ -545,10 +550,21 @@ pub struct StatRelationship {
     pub kind: String,
     pub formula_status: String,
 }
+/// A name for stats that a source wording improves together (generic `Defense` = Physical +
+/// Strategy Defense). Presentation only: the contributions stay separate stat contributions, so no
+/// calculation, filter or summary changes; it lets a normalized text say `Defense +30%`.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct StatDisplayGroup {
+    pub id: String,
+    pub display_name: String,
+    pub stat_ids: Vec<StatId>,
+}
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct StatCatalogue {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub statuses: Vec<StatusDefinition>,
     pub stats: Vec<StatDefinition>,
     pub relationships: Vec<StatRelationship>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub display_groups: Vec<StatDisplayGroup>,
 }

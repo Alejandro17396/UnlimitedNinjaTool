@@ -1,0 +1,383 @@
+{
+  "schema_version": "0.3",
+  "kind": "ninja_definition",
+  "id": "ninja:source_1373338905251938404",
+  "name": "Awakened Mitsuki",
+  "role": "SUPPORT",
+  "combat_type": "GENJUTSU",
+  "base_attributes": {
+    "force": {
+      "value": 24000,
+      "growth": 24
+    },
+    "chakra": {
+      "value": 44000,
+      "growth": 44
+    },
+    "agility": {
+      "value": 44000,
+      "growth": 44
+    },
+    "power": {
+      "value": 430000,
+      "growth": 43
+    }
+  },
+  "talent": {
+    "name": "Sage Mode",
+    "original_text": {
+      "text": "Sage Mode\nIncreases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury.\nIncreases all allies' speed by 118%, hp by 40%, attack by 25%, final damage reduction by 35%, and resistance to ignore defense by 30%.\nIncreases water, fire, and earth chakra allies' control resistance by 25%.\nDecreases enemy vanguard's and assaulters' attack by 30%, and supporters' by 40%.\nDecreases all enemies' damage rate by 50%, and punch rate by 40%.\nImmune to 30% control rate, 20% penetration damage, fury reduction, charm, weakened state, and death seed.",
+      "language": "en",
+      "provenance": "https://discord.com/channels/606786856411201566/1373338905251938404/1373338908867297330"
+    },
+    "effects": [
+      {
+        "id": "effect:intake:ninja_source_1373338905251938404:8b87ab49135e5ac4:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:agility",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 93.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 75.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 75.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1373338905251938404:26f34f1625a0eac7:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 118.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 118%, hp by 40%, attack by 25%, final damage reduction by 35%, and resistance to ignore defense by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1373338905251938404:4296e8fd11e923d5:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 118%, hp by 40%, attack by 25%, final damage reduction by 35%, and resistance to ignore defense by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1373338905251938404:3e8378d5f57510ea:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 118%, hp by 40%, attack by 25%, final damage reduction by 35%, and resistance to ignore defense by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1373338905251938404:1d2394e3fe908b5d:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:final_damage_reduction",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 35.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 118%, hp by 40%, attack by 25%, final damage reduction by 35%, and resistance to ignore defense by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1373338905251938404:80835cd200dc3e68:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "natures": [
+            "FIRE",
+            "WATER",
+            "EARTH"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases water, fire, and earth chakra allies' control resistance by 25%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1373338905251938404:fa10724614fa73af:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL",
+          "roles": [
+            "ASSAULTER",
+            "VANGUARD"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemy vanguard's and assaulters' attack by 30%, and supporters' by 40%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1373338905251938404:bcc7a6f5af2a7348:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -50.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases all enemies' damage rate by 50%, and punch rate by 40%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1373338905251938404:92284a6cb6d75228:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:punch_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -40.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases all enemies' damage rate by 50%, and punch rate by 40%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1373338905251938404:05f89434ebbf2ab4:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Immune to 30% control rate, 20% penetration damage, fury reduction, charm, weakened state, and death seed."
+      }
+    ],
+    "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown.",
+    "documented_mechanics_json": "[{\"ninja\": \"Awakened Mitsuki\", \"release_year\": 2025, \"release_month\": 5, \"role\": \"Supporter\", \"line\": 2, \"raw_English\": \"Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury.\", \"message_id\": \"1373338908867297330\", \"message_link\": \"https://discord.com/channels/606786856411201566/1373338905251938404/1373338908867297330\", \"raw_English_file\": \"Supporter\\\\Awakened Mitsuki\\\\sources\\\\1373338908867297330-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Sage Mode\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"avoid injury\", \"canonical_concept\": \"Avoid Injury Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:avoid_injury\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"damage rate\", \"canonical_concept\": \"Damage Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:damage_rate\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"speed\", \"canonical_concept\": \"Speed\", \"category\": \"STAT\", \"current_application_identity\": \"stat:speed\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"agility\", \"canonical_concept\": \"Agility\", \"category\": \"STAT\", \"current_application_identity\": \"stat:agility\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"chakra\", \"canonical_concept\": \"Chakra\", \"category\": \"STAT\", \"current_application_identity\": \"stat:chakra\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"hp\", \"canonical_concept\": \"HP\", \"category\": \"STAT\", \"current_application_identity\": \"stat:hp\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SELF\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [60.0, 93.0, 75.0, 75.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Agility\", \"Chakra\", \"HP\"], \"source_percent\": 60, \"operation\": \"INCREASE\", \"unit\": \"SOURCE_PERCENT\", \"source_group_parentheses\": true}, {\"concepts\": [\"Speed\"], \"source_percent\": 93, \"operation\": \"INCREASE\", \"raw_segment\": \"93% speed\", \"unit\": \"SOURCE_PERCENT\", \"mapping_pending\": false}, {\"concepts\": [\"Damage Rate\"], \"source_percent\": 75, \"operation\": \"INCREASE\", \"raw_segment\": \"75% damage rate\", \"unit\": \"SOURCE_PERCENT\", \"mapping_pending\": false}, {\"concepts\": [\"Avoid Injury Rate\"], \"source_percent\": 75, \"operation\": \"INCREASE\", \"raw_segment\": \"75% avoid injury\", \"unit\": \"SOURCE_PERCENT\", \"mapping_pending\": false}], \"targets\": {\"raw_wording\": \"Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SELF\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": []}, {\"ninja\": \"Awakened Mitsuki\", \"release_year\": 2025, \"release_month\": 5, \"role\": \"Supporter\", \"line\": 3, \"raw_English\": \"Increases all allies' speed by 118%, hp by 40%, attack by 25%, final damage reduction by 35%, and resistance to ignore defense by 30%.\", \"message_id\": \"1373338908867297330\", \"message_link\": \"https://discord.com/channels/606786856411201566/1373338905251938404/1373338908867297330\", \"raw_English_file\": \"Supporter\\\\Awakened Mitsuki\\\\sources\\\\1373338908867297330-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Sage Mode\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"resistance to ignore defense\", \"canonical_concept\": \"Resistance to Ignore Defense\", \"category\": \"STAT\", \"current_application_identity\": \"stat:resistance_to_ignore_defense\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"final damage reduction\", \"canonical_concept\": \"Final Damage Reduction\", \"category\": \"STAT\", \"current_application_identity\": \"stat:final_damage_reduction\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"speed\", \"canonical_concept\": \"Speed\", \"category\": \"STAT\", \"current_application_identity\": \"stat:speed\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"hp\", \"canonical_concept\": \"HP\", \"category\": \"STAT\", \"current_application_identity\": \"stat:hp\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"attack\", \"canonical_concept\": \"Attack\", \"category\": \"STAT\", \"current_application_identity\": \"stat:attack\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Increases all allies' speed by 118%, hp by 40%, attack by 25%, final damage reduction by 35%, and resistance to ignore defense by 30%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [118.0, 40.0, 25.0, 35.0, 30.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Speed\"], \"source_percent\": 118, \"operation\": \"INCREASE\", \"raw_segment\": \" all allies' speed by 118%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"HP\"], \"source_percent\": 40, \"operation\": \"INCREASE\", \"raw_segment\": \", hp by 40%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Attack\"], \"source_percent\": 25, \"operation\": \"INCREASE\", \"raw_segment\": \", attack by 25%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Final Damage Reduction\"], \"source_percent\": 35, \"operation\": \"INCREASE\", \"raw_segment\": \", final damage reduction by 35%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Resistance to Ignore Defense\"], \"source_percent\": 30, \"operation\": \"INCREASE\", \"raw_segment\": \", and resistance to ignore defense by 30%\", \"unit\": \"SOURCE_PERCENT\"}], \"targets\": {\"raw_wording\": \"Increases all allies' speed by 118%, hp by 40%, attack by 25%, final damage reduction by 35%, and resistance to ignore defense by 30%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": [\"DG-01\"]}, {\"ninja\": \"Awakened Mitsuki\", \"release_year\": 2025, \"release_month\": 5, \"role\": \"Supporter\", \"line\": 4, \"raw_English\": \"Increases water, fire, and earth chakra allies' control resistance by 25%.\", \"message_id\": \"1373338908867297330\", \"message_link\": \"https://discord.com/channels/606786856411201566/1373338905251938404/1373338908867297330\", \"raw_English_file\": \"Supporter\\\\Awakened Mitsuki\\\\sources\\\\1373338908867297330-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Sage Mode\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"control resistance\", \"canonical_concept\": \"CC Resistance\", \"category\": \"STAT\", \"current_application_identity\": \"stat:control_resistance\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Increases water, fire, and earth chakra allies' control resistance by 25%.\", \"roles\": [], \"nature_union\": [\"Water\", \"Earth\", \"Fire\"], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [25.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"CC Resistance\"], \"source_percent\": 25, \"operation\": \"INCREASE\", \"raw_segment\": \" water, fire, and earth chakra allies' control resistance by 25%\", \"unit\": \"SOURCE_PERCENT\"}], \"targets\": {\"raw_wording\": \"Increases water, fire, and earth chakra allies' control resistance by 25%.\", \"roles\": [], \"nature_union\": [\"Water\", \"Earth\", \"Fire\"], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": []}, {\"ninja\": \"Awakened Mitsuki\", \"release_year\": 2025, \"release_month\": 5, \"role\": \"Supporter\", \"line\": 5, \"raw_English\": \"Decreases enemy vanguard's and assaulters' attack by 30%, and supporters' by 40%.\", \"message_id\": \"1373338908867297330\", \"message_link\": \"https://discord.com/channels/606786856411201566/1373338905251938404/1373338908867297330\", \"raw_English_file\": \"Supporter\\\\Awakened Mitsuki\\\\sources\\\\1373338908867297330-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Sage Mode\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"attack\", \"canonical_concept\": \"Attack\", \"category\": \"STAT\", \"current_application_identity\": \"stat:attack\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Decreases enemy vanguard's and assaulters' attack by 30%, and supporters' by 40%.\", \"roles\": [\"Vanguard\", \"Assaulter\", \"Supporter\"], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [30.0, 40.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Attack\"], \"source_percent\": 30, \"operation\": \"DECREASE\", \"raw_segment\": \" enemy vanguard's and assaulters' attack by 30%\", \"unit\": \"SOURCE_PERCENT\"}], \"targets\": {\"raw_wording\": \"Decreases enemy vanguard's and assaulters' attack by 30%, and supporters' by 40%.\", \"roles\": [\"Vanguard\", \"Assaulter\", \"Supporter\"], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": [\"DG-01\"]}, {\"ninja\": \"Awakened Mitsuki\", \"release_year\": 2025, \"release_month\": 5, \"role\": \"Supporter\", \"line\": 6, \"raw_English\": \"Decreases all enemies' damage rate by 50%, and punch rate by 40%.\", \"message_id\": \"1373338908867297330\", \"message_link\": \"https://discord.com/channels/606786856411201566/1373338905251938404/1373338908867297330\", \"raw_English_file\": \"Supporter\\\\Awakened Mitsuki\\\\sources\\\\1373338908867297330-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Sage Mode\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"damage rate\", \"canonical_concept\": \"Damage Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:damage_rate\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"punch rate\", \"canonical_concept\": \"Punch Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:punch_rate\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Decreases all enemies' damage rate by 50%, and punch rate by 40%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [50.0, 40.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Damage Rate\"], \"source_percent\": 50, \"operation\": \"DECREASE\", \"raw_segment\": \" all enemies' damage rate by 50%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Punch Rate\"], \"source_percent\": 40, \"operation\": \"DECREASE\", \"raw_segment\": \", and punch rate by 40%\", \"unit\": \"SOURCE_PERCENT\"}], \"targets\": {\"raw_wording\": \"Decreases all enemies' damage rate by 50%, and punch rate by 40%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": []}, {\"ninja\": \"Awakened Mitsuki\", \"release_year\": 2025, \"release_month\": 5, \"role\": \"Supporter\", \"line\": 7, \"raw_English\": \"Immune to 30% control rate, 20% penetration damage, fury reduction, charm, weakened state, and death seed.\", \"message_id\": \"1373338908867297330\", \"message_link\": \"https://discord.com/channels/606786856411201566/1373338905251938404/1373338908867297330\", \"raw_English_file\": \"Supporter\\\\Awakened Mitsuki\\\\sources\\\\1373338908867297330-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Sage Mode\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"weakened state\", \"source_span\": [75, 89], \"canonical_concept\": \"Weakened State\", \"category\": \"STATUS\", \"current_application_identity\": \"status:weakened_state\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}, {\"raw_term\": \"death seed\", \"source_span\": [95, 105], \"canonical_concept\": \"Death Seed\", \"category\": \"STATUS\", \"current_application_identity\": \"status:death_seed\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}, {\"raw_term\": \"charm\", \"source_span\": [68, 73], \"canonical_concept\": \"Charm\", \"category\": \"STATUS\", \"current_application_identity\": null, \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": true}, {\"raw_term\": \"control rate\", \"canonical_concept\": \"CC Resistance\", \"category\": \"STAT\", \"current_application_identity\": \"stat:control_resistance\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"penetration damage\", \"canonical_concept\": \"Incoming Pierce/Penetration damage resistance\", \"category\": \"DAMAGE_RESISTANCE\", \"current_application_identity\": null, \"classification\": \"KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL\", \"semantics\": \"Percentage reduces incoming Pierce damage; not an immunity proc chance or generic FDR.\", \"evidence\": \"USER_CONFIRMED 2020 section19\"}], \"targets\": {\"raw_wording\": \"Immune to 30% control rate, 20% penetration damage, fury reduction, charm, weakened state, and death seed.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SOURCE_UNSPECIFIED\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [30.0, 20.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"IMMUNITY_OR_RESISTANCE\", \"percentage_resistances\": [{\"raw_term\": \"control rate\", \"canonical_concept\": \"CC Resistance\", \"category\": \"STAT\", \"current_application_identity\": \"stat:control_resistance\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"penetration damage\", \"canonical_concept\": \"Incoming Pierce/Penetration damage resistance\", \"category\": \"DAMAGE_RESISTANCE\", \"current_application_identity\": null, \"classification\": \"KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL\", \"semantics\": \"Percentage reduces incoming Pierce damage; not an immunity proc chance or generic FDR.\", \"evidence\": \"USER_CONFIRMED 2020 section19\"}], \"absolute_status_immunities\": [\"Weakened State\", \"Death Seed\", \"Charm\"], \"attacker_bypass_states\": [], \"absolute_mechanic_immunities\": [\"FURY_REDUCTION\"], \"bypass_note\": \"Immune to enemy Super Dodge/S-Super Dodge is the accepted attacking bypass mechanic, not an allied status immunity or Dodge Rate modifier.\", \"do_not_convert_percent_resistance_to_absolute_state\": true, \"explicit_resistance_parameters\": [{\"concept\": \"CC Resistance\", \"percentage_points\": 30, \"target\": \"SELF\", \"interpretation\": \"Resistance amount, not immunity proc chance\", \"evidence\": \"SOURCE_EXPLICIT plus accumulated confirmed exact terminology\"}, {\"concept\": \"Incoming Pierce/Penetration Damage Resistance\", \"percentage_points\": 20, \"target\": \"SELF\", \"interpretation\": \"Resistance amount, not immunity proc chance\", \"evidence\": \"SOURCE_EXPLICIT plus accumulated confirmed exact terminology\"}]}, {\"kind\": \"PIERCE_DAMAGE_RESISTANCE\", \"target\": \"SELF\", \"percentage_points\": 20, \"not_proc_chance\": true, \"not_FDR_or_Reflect\": true, \"evidence\": \"SOURCE_EXPLICIT +2020 confirmed semantics\"}], \"domain_gaps\": [\"DG-05\", \"DG-23\"]}]"
+  },
+  "skills": [
+    {
+      "name": "Great Serpent Biting Explosion",
+      "original_text": {
+        "text": "Great Serpent Biting Explosion\nAttacks 1 random enemy with 400% growth rate.\nEnemy vanguard and assaulters enter painful will for 2 rounds.\nDecreases enemy supporters' punch rate by 20% for 2 rounds.\n2 random allies enter (10%) wind escape state for 2 rounds.\nEnemy supporters and assaulters enter dispirited state for 2 rounds.\nDispels all enemies' buffs.\nRestores 68 self fury, 30 for allies.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1373338905251938404/1373338908867297330"
+      },
+      "effects": [],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "documented_mechanics_json": "[{\"ninja\": \"Awakened Mitsuki\", \"release_year\": 2025, \"release_month\": 5, \"role\": \"Supporter\", \"line\": 15, \"raw_English\": \"Attacks 1 random enemy with 400% growth rate.\", \"message_id\": \"1373338908867297330\", \"message_link\": \"https://discord.com/channels/606786856411201566/1373338905251938404/1373338908867297330\", \"raw_English_file\": \"Supporter\\\\Awakened Mitsuki\\\\sources\\\\1373338908867297330-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Great Serpent Biting Explosion\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Attacks 1 random enemy with 400% growth rate.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 1, \"side\": \"ENEMY\", \"raw\": \"1 random enemy\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [400.0], \"growth_coefficients\": [400.0]}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"DIRECT_DAMAGE\", \"coefficient_percent\": 400.0, \"basis\": \"PRIMARY_ATTACK\", \"targets\": {\"raw_wording\": \"Attacks 1 random enemy with 400% growth rate.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 1, \"side\": \"ENEMY\", \"raw\": \"1 random enemy\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"coefficient_not_stat\": \"Skill Growth Rate\", \"target_selector\": \"ONE_RANDOM_ENEMY\"}], \"domain_gaps\": []}, {\"ninja\": \"Awakened Mitsuki\", \"release_year\": 2025, \"release_month\": 5, \"role\": \"Supporter\", \"line\": 16, \"raw_English\": \"Enemy vanguard and assaulters enter painful will for 2 rounds.\", \"message_id\": \"1373338908867297330\", \"message_link\": \"https://discord.com/channels/606786856411201566/1373338905251938404/1373338908867297330\", \"raw_English_file\": \"Supporter\\\\Awakened Mitsuki\\\\sources\\\\1373338908867297330-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Great Serpent Biting Explosion\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"painful will\", \"source_span\": [36, 48], \"canonical_concept\": \"Painful Will\", \"category\": \"STATUS\", \"current_application_identity\": \"status:painful_will\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"CLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}], \"targets\": {\"raw_wording\": \"Enemy vanguard and assaulters enter painful will for 2 rounds.\", \"roles\": [\"Vanguard\", \"Assaulter\"], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Painful Will\", \"application_identity\": \"status:painful_will\", \"removal_policy\": \"CLEANSABLE\", \"targets\": {\"raw_wording\": \"Enemy vanguard and assaulters enter painful will for 2 rounds.\", \"roles\": [\"Vanguard\", \"Assaulter\"], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"duration_rounds\": 2}], \"domain_gaps\": []}, {\"ninja\": \"Awakened Mitsuki\", \"release_year\": 2025, \"release_month\": 5, \"role\": \"Supporter\", \"line\": 17, \"raw_English\": \"Decreases enemy supporters' punch rate by 20% for 2 rounds.\", \"message_id\": \"1373338908867297330\", \"message_link\": \"https://discord.com/channels/606786856411201566/1373338905251938404/1373338908867297330\", \"raw_English_file\": \"Supporter\\\\Awakened Mitsuki\\\\sources\\\\1373338908867297330-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Great Serpent Biting Explosion\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"punch rate\", \"canonical_concept\": \"Punch Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:punch_rate\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Decreases enemy supporters' punch rate by 20% for 2 rounds.\", \"roles\": [\"Supporter\"], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [20.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Punch Rate\"], \"source_percent\": 20, \"operation\": \"DECREASE\", \"raw_segment\": \" enemy supporters' punch rate by 20%\", \"unit\": \"SOURCE_PERCENT\"}], \"targets\": {\"raw_wording\": \"Decreases enemy supporters' punch rate by 20% for 2 rounds.\", \"roles\": [\"Supporter\"], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": []}, {\"ninja\": \"Awakened Mitsuki\", \"release_year\": 2025, \"release_month\": 5, \"role\": \"Supporter\", \"line\": 18, \"raw_English\": \"2 random allies enter (10%) wind escape state for 2 rounds.\", \"message_id\": \"1373338908867297330\", \"message_link\": \"https://discord.com/channels/606786856411201566/1373338905251938404/1373338908867297330\", \"raw_English_file\": \"Supporter\\\\Awakened Mitsuki\\\\sources\\\\1373338908867297330-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Great Serpent Biting Explosion\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"wind escape\", \"source_span\": [28, 39], \"canonical_concept\": \"Wind Release\", \"category\": \"STATUS\", \"current_application_identity\": \"status:wind_release\", \"classification\": \"KNOWN_ALIAS\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}], \"targets\": {\"raw_wording\": \"2 random allies enter (10%) wind escape state for 2 rounds.\", \"roles\": [], \"nature_union\": [\"Wind\"], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ALLY\", \"raw\": \"2 random allies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [10.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Wind Release\", \"application_identity\": \"status:wind_release\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"2 random allies enter (10%) wind escape state for 2 rounds.\", \"roles\": [], \"nature_union\": [\"Wind\"], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ALLY\", \"raw\": \"2 random allies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"duration_rounds\": 2, \"configured_magnitude_percent\": 10, \"semantics\": \"Configured reduction of incoming enemy Attack contribution; not a chance.\", \"source_configured_parameter_percent\": 10, \"parameter_not_probability\": true, \"evidence\": \"SOURCE_EXPLICIT parameter; Guide configurable-state/reapplication knowledge\"}], \"domain_gaps\": [\"DG-38\"]}, {\"ninja\": \"Awakened Mitsuki\", \"release_year\": 2025, \"release_month\": 5, \"role\": \"Supporter\", \"line\": 19, \"raw_English\": \"Enemy supporters and assaulters enter dispirited state for 2 rounds.\", \"message_id\": \"1373338908867297330\", \"message_link\": \"https://discord.com/channels/606786856411201566/1373338905251938404/1373338908867297330\", \"raw_English_file\": \"Supporter\\\\Awakened Mitsuki\\\\sources\\\\1373338908867297330-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Great Serpent Biting Explosion\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"dispirited state\", \"source_span\": [38, 54], \"canonical_concept\": \"Dispirited State\", \"category\": \"STATUS\", \"current_application_identity\": \"status:dispirited\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}], \"targets\": {\"raw_wording\": \"Enemy supporters and assaulters enter dispirited state for 2 rounds.\", \"roles\": [\"Assaulter\", \"Supporter\"], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Dispirited State\", \"application_identity\": \"status:dispirited\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"Enemy supporters and assaulters enter dispirited state for 2 rounds.\", \"roles\": [\"Assaulter\", \"Supporter\"], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"duration_rounds\": 2}], \"domain_gaps\": []}, {\"ninja\": \"Awakened Mitsuki\", \"release_year\": 2025, \"release_month\": 5, \"role\": \"Supporter\", \"line\": 20, \"raw_English\": \"Dispels all enemies' buffs.\", \"message_id\": \"1373338908867297330\", \"message_link\": \"https://discord.com/channels/606786856411201566/1373338905251938404/1373338908867297330\", \"raw_English_file\": \"Supporter\\\\Awakened Mitsuki\\\\sources\\\\1373338908867297330-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Great Serpent Biting Explosion\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Dispels all enemies' buffs.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"DISPEL_BUFFS\", \"targets\": {\"raw_wording\": \"Dispels all enemies' buffs.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"chance_scope\": \"DETERMINISTIC\", \"not_Expel_CC\": true}], \"domain_gaps\": []}, {\"ninja\": \"Awakened Mitsuki\", \"release_year\": 2025, \"release_month\": 5, \"role\": \"Supporter\", \"line\": 21, \"raw_English\": \"Restores 68 self fury, 30 for allies.\", \"message_id\": \"1373338908867297330\", \"message_link\": \"https://discord.com/channels/606786856411201566/1373338905251938404/1373338908867297330\", \"raw_English_file\": \"Supporter\\\\Awakened Mitsuki\\\\sources\\\\1373338908867297330-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Great Serpent Biting Explosion\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Restores 68 self fury, 30 for allies.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SELF_AND_ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"FURY_RESTORATION\", \"raw_targets_and_amounts\": \"Restores 68 self fury, 30 for allies.\", \"amounts\": [68, 30], \"avoid_double_counting_self\": \"Separate self and allies portions retained; no new reset/consumption rule.\"}], \"domain_gaps\": []}]",
+      "id": "skill:ninja_source_1373338905251938404:1"
+    }
+  ],
+  "talent_awakenings": [
+    {
+      "stage": "AW1",
+      "name": "Talent Awakening 1: Ray Escape: After being attacked, recover all allies hp by 30% rate, and 60% chance to dispels 1 random enemy's buffs.",
+      "original_text": {
+        "text": "Talent Awakening 1: Ray Escape: After being attacked, recover all allies hp by 30% rate, and 60% chance to dispels 1 random enemy's buffs.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1373338905251938404/1373338908867297330"
+      },
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:ninja_source_1373338905251938404:aw1",
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "editorial_notes": [
+    {
+      "field": "effects",
+      "source": "Intake + user import policy, 2026-10-03",
+      "validation": "Source retained; pending mechanics excluded from static totals",
+      "note": "These source clauses require additional representation. Their supported contributions are structured; remaining target/stat semantics stay documented and are excluded from static totals: Increases all allies' speed by 118%, hp by 40%, attack by 25%, final damage reduction by 35%, and resistance to ignore defense by 30%."
+    }
+  ],
+  "biography": "I'll decide my own affairs!",
+  "catalogue_identity": {
+    "namespace": "discord-role-thread",
+    "key": "1373338905251938404"
+  },
+  "release_year": 2025,
+  "release_month": 5,
+  "rating": "SSR"
+}

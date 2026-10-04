@@ -1,0 +1,2243 @@
+{
+  "release_month": 9,
+  "release_year": 2025,
+  "release_order_name": "Karin (Guyver)",
+  "intake_name": "Karin (Guyver)",
+  "role": "Vanguard",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457505922748537",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+      "posted_at": "2025-10-16T19:00:08.869Z",
+      "edited_at_observed_local": "2026-09-07 13:17 Europe/Madrid",
+      "capture_date": "2026-10-02",
+      "raw_English_line": "Karin (Guyver) (September 2025)"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1416489052500136048",
+      "message_id": "1416489056040128665",
+      "message_link": "https://discord.com/channels/606786856411201566/1416489052500136048/1416489056040128665",
+      "posted_at": "2025-09-13T18:21:48.054Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1416489052500136048",
+      "message_id": "1416815142233964685",
+      "message_link": "https://discord.com/channels/606786856411201566/1416489052500136048/1416815142233964685",
+      "posted_at": "2025-09-14T15:57:33.061Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1416489052500136048",
+      "message_id": "1416815271649345638",
+      "message_link": "https://discord.com/channels/606786856411201566/1416489052500136048/1416815271649345638",
+      "posted_at": "2025-09-14T15:58:03.916Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1416489052500136048",
+      "message_id": "1416489581737414818",
+      "message_link": "https://discord.com/channels/606786856411201566/1416489052500136048/1416489581737414818",
+      "posted_at": "2025-09-13T18:23:53.390Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "image.png",
+      "relative_path": "sources\\image.png",
+      "message_id": "1416815142233964685",
+      "message_link": "https://discord.com/channels/606786856411201566/1416489052500136048/1416815142233964685",
+      "posted_at": "2025-09-14T15:57:33.061Z",
+      "attachment_id": "1416815141877715026",
+      "download_url": "https://cdn.discordapp.com/attachments/1416489052500136048/1416815141877715026/image.png?ex=6ac125ec&is=6abfd46c&hm=51e7f320bc90f2d0debe988862fa736914332ce4eb54f97eec76c36ba5b11be2&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1416489052500136048/1416815141877715026/image.png",
+      "sha256": "7f6724b83f10d13265f3cca8c89e899a6912fa609bf957c37835a6957345915e",
+      "bytes": 148140,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\image (4).png",
+      "format": "PNG",
+      "width": 397,
+      "height": 389,
+      "frames": 1
+    },
+    {
+      "filename": "karin.gif",
+      "relative_path": "skill\\karin.gif",
+      "message_id": "1416815271649345638",
+      "message_link": "https://discord.com/channels/606786856411201566/1416489052500136048/1416815271649345638",
+      "posted_at": "2025-09-14T15:58:03.916Z",
+      "attachment_id": "1416815271217205248",
+      "download_url": "https://cdn.discordapp.com/attachments/1416489052500136048/1416815271217205248/karin.gif?ex=6ac1260b&is=6abfd48b&hm=7c17633a6cedf7e629b89c8171a531ee71d00f4d24c61ffe006f57d2360bfc65&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1416489052500136048/1416815271217205248/karin.gif",
+      "sha256": "24a3be14bd4af371fb9136b3f47071e59ff74629b30d3cb12fb69f73462fc36e",
+      "bytes": 14501068,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\karin (1).gif",
+      "format": "GIF",
+      "width": 1249,
+      "height": 641,
+      "frames": 180
+    }
+  ],
+  "unresolved_review_items": [
+    "U2020-01"
+  ],
+  "domain_gaps": [
+    "DG-01",
+    "DG-07",
+    "DG-17",
+    "DG-18",
+    "DG-19"
+  ],
+  "source_issues": [
+    "S2025-01",
+    "S2025-03"
+  ],
+  "thread_name": "Karin (Guyver)",
+  "thread_id": "1416489052500136048",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351896153473683478",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1416489056040128665",
+      "postedAt": "2025-09-13T18:21:48.054Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1416489052500136048/1416489056040128665",
+      "downloads": [],
+      "raw_English_file": "sources\\1416489056040128665-raw-English.txt",
+      "sha256": "262e5f96ae08851aa6202370d499b77c0495a8a0dc24f37673045a5497949163",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained.",
+      "edited_at_observed_local": "miércoles, 25 de febrero de 2026, 9:31",
+      "DOM_fidelity_check": {
+        "length": 1152,
+        "fnv1a": 3825557826,
+        "matches_live_capture": true
+      }
+    }
+  ],
+  "normalized_notes": [
+    {
+      "knowledge": "ACCUMULATED_CONFIRMED / SOURCE_EXPLICIT",
+      "scope": "2025 ACQUISITION only; not semantic reconciliation",
+      "vocabulary": "VOCABULARY.md",
+      "raw_source_unchanged": true,
+      "probability_scope": "Case-specific; UNKNOWN where no exact evidence",
+      "generic_Attack": "Both Physical and Strategy Attack",
+      "generic_Defense": "Both Physical and Strategy Defense",
+      "normal_skill": "Not separately posted; no fabricated Normal Skill"
+    },
+    "2025 RECONCILIATION: exact user-confirmed decisions applied on2026-10-03; raw/provenance/source limitations preserved; prior residuals unchanged; no application changes. Detailed history: batches/2025/reconciliation/."
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351896153473683478",
+    "thread_id": "1416489052500136048",
+    "thread_name": "Karin (Guyver)",
+    "message_link": "https://discord.com/channels/606786856411201566/1351896153473683478/1416489052500136048",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1416489581737414818",
+      "postedAt": "2025-09-13T18:23:53.390Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1416489052500136048/1416489581737414818",
+      "excludedLanguage": "Non-English duplicate"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent awakening 1: Energy Disruption Shield"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "normal_skill": "MISSING / UNRESOLVED",
+    "skill_name": "FOUND",
+    "awakening_names": "FOUND"
+  },
+  "portrait": {
+    "relative_path": "portrait\\Karin (Guyver)-portrait.png",
+    "sha256": "4cd290b35fc4527778227ad10ad80006d08fa55b3e847b9a11ef37b1bc8c799b",
+    "source_asset": "sources\\image.png",
+    "source_sha256": "7f6724b83f10d13265f3cca8c89e899a6912fa609bf957c37835a6957345915e",
+    "source_message": "https://discord.com/channels/606786856411201566/1416489052500136048/1416815142233964685",
+    "crop_box_xyxy": [
+      30,
+      29,
+      104,
+      93
+    ],
+    "dimensions": [
+      74,
+      64
+    ],
+    "derivation": "Exact pixel crop; each original viewed and bounds chosen individually. Original unchanged.",
+    "status": "EXTRACTED"
+  },
+  "base_information": {
+    "card_name": "Karin Guyver",
+    "Type": "Great Jutsu",
+    "Formation": "Vanguard",
+    "Rating": "SSR",
+    "Source": "Other",
+    "raw_English_description": "In order to combat the extreme domination of the world by the Daimyo Faction, Orochimaru, a technology expert within the shadow organization, developed equipment to improve and enhance the abilities of Karin, a member of the special operations team, for countering and destroying the surveillance system of the Daimyo Faction.",
+    "evidence": "sources\\image.png",
+    "source_sha256": "7f6724b83f10d13265f3cca8c89e899a6912fa609bf957c37835a6957345915e",
+    "message_link": "https://discord.com/channels/606786856411201566/1416489052500136048/1416815142233964685",
+    "capture_method": "Manual reading of original card; spelling/visible labels retained."
+  },
+  "stats": {
+    "Force": {
+      "value": 45000,
+      "Growth Rate": 45,
+      "source_asset": "sources\\image.png",
+      "source_sha256": "7f6724b83f10d13265f3cca8c89e899a6912fa609bf957c37835a6957345915e"
+    },
+    "Chakra": {
+      "value": 23000,
+      "Growth Rate": 23,
+      "source_asset": "sources\\image.png",
+      "source_sha256": "7f6724b83f10d13265f3cca8c89e899a6912fa609bf957c37835a6957345915e"
+    },
+    "Agility": {
+      "value": 42000,
+      "Growth Rate": 42,
+      "source_asset": "sources\\image.png",
+      "source_sha256": "7f6724b83f10d13265f3cca8c89e899a6912fa609bf957c37835a6957345915e"
+    },
+    "HP": {
+      "value": 450000,
+      "Growth Rate": 45,
+      "source_asset": "sources\\image.png",
+      "source_sha256": "7f6724b83f10d13265f3cca8c89e899a6912fa609bf957c37835a6957345915e"
+    }
+  },
+  "card_titles": {
+    "Talent": "Mind Disturbance",
+    "Skill": "Railgun",
+    "role_message_skill_title": "Railgun",
+    "source": "sources\\image.png",
+    "clipped_skill_label": false
+  },
+  "name_variants": {
+    "release_order": "Karin (Guyver)",
+    "role_thread": "Karin (Guyver)",
+    "card": "Karin Guyver",
+    "scope": "Identity established through official chronological index and corresponding role thread attachment, not family eligibility."
+  },
+  "normal_skill_structure": {
+    "status": "NOT_SEPARATELY_DOCUMENTED",
+    "note": "Do not invent an unposted Normal Skill."
+  },
+  "card_transcription": {
+    "file": "sources\\main-image-English-transcription.txt",
+    "sha256": "f050ed66920759835ab207d9b020a46c24d2ece8f7ab36d10e8c758687fb8bb3",
+    "source_asset": "sources\\image.png",
+    "kind": "MANUAL_DERIVATIVE_TRANSCRIPTION",
+    "raw_source_unchanged": true
+  },
+  "structured_extraction": [
+    {
+      "ninja": "Karin (Guyver)",
+      "release_year": 2025,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 1,
+      "raw_English": "Mind Disturbance",
+      "message_id": "1416489056040128665",
+      "message_link": "https://discord.com/channels/606786856411201566/1416489052500136048/1416489056040128665",
+      "raw_English_file": "Vanguard\\Karin (Guyver)\\sources\\1416489056040128665-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Mind Disturbance",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "Karin (Guyver)",
+      "release_year": 2025,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 2,
+      "raw_English": "Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury.",
+      "message_id": "1416489056040128665",
+      "message_link": "https://discord.com/channels/606786856411201566/1416489052500136048/1416489056040128665",
+      "raw_English_file": "Vanguard\\Karin (Guyver)\\sources\\1416489056040128665-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Mind Disturbance",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "category": "STAT",
+          "current_application_identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "force",
+          "canonical_concept": "Force",
+          "category": "STAT",
+          "current_application_identity": "stat:force",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          60.0,
+          87.0,
+          75.0,
+          75.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Agility",
+                "Force",
+                "HP"
+              ],
+              "source_percent": 60,
+              "operation": "INCREASE",
+              "unit": "SOURCE_PERCENT",
+              "source_group_parentheses": true
+            },
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 87,
+              "operation": "INCREASE",
+              "raw_segment": "87% speed",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 75,
+              "operation": "INCREASE",
+              "raw_segment": "75% damage rate",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Avoid Injury Rate"
+              ],
+              "source_percent": 75,
+              "operation": "INCREASE",
+              "raw_segment": "75% avoid injury",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "SELF"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Karin (Guyver)",
+      "release_year": 2025,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 118%, final damage by 30%, attack by 30%, ignore defense by 35%, hp by 50%, and avoid injury by 40%.",
+      "message_id": "1416489056040128665",
+      "message_link": "https://discord.com/channels/606786856411201566/1416489052500136048/1416489056040128665",
+      "raw_English_file": "Vanguard\\Karin (Guyver)\\sources\\1416489056040128665-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Mind Disturbance",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "final damage",
+          "canonical_concept": "Final Damage",
+          "category": "STAT",
+          "current_application_identity": "stat:final_damage",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "ignore defense",
+          "canonical_concept": "Ignore Defense",
+          "category": "STAT",
+          "current_application_identity": "stat:ignore_defense",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases all allies' speed by 118%, final damage by 30%, attack by 30%, ignore defense by 35%, hp by 50%, and avoid injury by 40%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          118.0,
+          30.0,
+          30.0,
+          35.0,
+          50.0,
+          40.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 118,
+              "operation": "INCREASE",
+              "raw_segment": " all allies' speed by 118%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Final Damage"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", final damage by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", attack by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Ignore Defense"
+              ],
+              "source_percent": 35,
+              "operation": "INCREASE",
+              "raw_segment": ", ignore defense by 35%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "HP"
+              ],
+              "source_percent": 50,
+              "operation": "INCREASE",
+              "raw_segment": ", hp by 50%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Avoid Injury Rate"
+              ],
+              "source_percent": 40,
+              "operation": "INCREASE",
+              "raw_segment": ", and avoid injury by 40%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases all allies' speed by 118%, final damage by 30%, attack by 30%, ignore defense by 35%, hp by 50%, and avoid injury by 40%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-01"
+      ]
+    },
+    {
+      "ninja": "Karin (Guyver)",
+      "release_year": 2025,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 4,
+      "raw_English": "Decreases self hp by 25% and avoid injury by 15%.",
+      "message_id": "1416489056040128665",
+      "message_link": "https://discord.com/channels/606786856411201566/1416489052500136048/1416489056040128665",
+      "raw_English_file": "Vanguard\\Karin (Guyver)\\sources\\1416489056040128665-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Mind Disturbance",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases self hp by 25% and avoid injury by 15%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          25.0,
+          15.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "HP"
+              ],
+              "source_percent": 25,
+              "operation": "DECREASE",
+              "raw_segment": " self hp by 25%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Avoid Injury Rate"
+              ],
+              "source_percent": 15,
+              "operation": "DECREASE",
+              "raw_segment": " and avoid injury by 15%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases self hp by 25% and avoid injury by 15%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "SELF"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Karin (Guyver)",
+      "release_year": 2025,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 5,
+      "raw_English": "Increases earth, fire, and thunder allies' control rate by 30% and punch rate by 25%.",
+      "message_id": "1416489056040128665",
+      "message_link": "https://discord.com/channels/606786856411201566/1416489052500136048/1416489056040128665",
+      "raw_English_file": "Vanguard\\Karin (Guyver)\\sources\\1416489056040128665-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Mind Disturbance",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "Control Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:control_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "punch rate",
+          "canonical_concept": "Punch Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:punch_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases earth, fire, and thunder allies' control rate by 30% and punch rate by 25%.",
+        "roles": [],
+        "nature_union": [
+          "Earth",
+          "Thunder",
+          "Fire"
+        ],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          30.0,
+          25.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Control Rate"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": " earth, fire, and thunder allies' control rate by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Punch Rate"
+              ],
+              "source_percent": 25,
+              "operation": "INCREASE",
+              "raw_segment": " and punch rate by 25%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases earth, fire, and thunder allies' control rate by 30% and punch rate by 25%.",
+            "roles": [],
+            "nature_union": [
+              "Earth",
+              "Thunder",
+              "Fire"
+            ],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Karin (Guyver)",
+      "release_year": 2025,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 6,
+      "raw_English": "Decreases all enemies' attack by 20%.",
+      "message_id": "1416489056040128665",
+      "message_link": "https://discord.com/channels/606786856411201566/1416489052500136048/1416489056040128665",
+      "raw_English_file": "Vanguard\\Karin (Guyver)\\sources\\1416489056040128665-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Mind Disturbance",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases all enemies' attack by 20%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          20.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 20,
+              "operation": "DECREASE",
+              "raw_segment": " all enemies' attack by 20%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases all enemies' attack by 20%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-01"
+      ]
+    },
+    {
+      "ninja": "Karin (Guyver)",
+      "release_year": 2025,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 7,
+      "raw_English": "Once per battle, reanimates with 65% hp and cleanses all allies' debuffs.",
+      "message_id": "1416489056040128665",
+      "message_link": "https://discord.com/channels/606786856411201566/1416489052500136048/1416489056040128665",
+      "raw_English_file": "Vanguard\\Karin (Guyver)\\sources\\1416489056040128665-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Mind Disturbance",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Once per battle, reanimates with 65% hp and cleanses all allies' debuffs.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          65.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "CLEANSE_DEBUFFS",
+          "targets": {
+            "raw_wording": "Once per battle, reanimates with 65% hp and cleanses all allies' debuffs.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "chance_scope": "DETERMINISTIC",
+          "not_Expel_CC": true
+        },
+        {
+          "kind": "REVIVAL_REANIMATION",
+          "target": "SELF",
+          "limit_per_battle": 1,
+          "restored_HP_percent": 65,
+          "cleanses_allies_debuffs": true,
+          "evidence": "SOURCE_EXPLICIT; known revival mechanic"
+        }
+      ],
+      "domain_gaps": [
+        "DG-07"
+      ]
+    },
+    {
+      "ninja": "Karin (Guyver)",
+      "release_year": 2025,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 8,
+      "raw_English": "Immune to 55% control rate and 150% reflect rate, super dodge, s-super dodge, death seed, fury reduction, weakened state, and poisonous wind.",
+      "message_id": "1416489056040128665",
+      "message_link": "https://discord.com/channels/606786856411201566/1416489052500136048/1416489056040128665",
+      "raw_English_file": "Vanguard\\Karin (Guyver)\\sources\\1416489056040128665-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Mind Disturbance",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "s-super dodge",
+          "source_span": [
+            63,
+            76
+          ],
+          "canonical_concept": "S-Super Dodge",
+          "category": "STATUS",
+          "current_application_identity": "status:s_super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "super dodge",
+          "source_span": [
+            50,
+            61
+          ],
+          "canonical_concept": "Super Dodge",
+          "category": "STATUS",
+          "current_application_identity": "status:super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "CLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "weakened state",
+          "source_span": [
+            106,
+            120
+          ],
+          "canonical_concept": "Weakened State",
+          "category": "STATUS",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "poisonous wind",
+          "source_span": [
+            126,
+            140
+          ],
+          "canonical_concept": "Poisonous Wind",
+          "category": "STATUS",
+          "current_application_identity": "status:poisonous_wind",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": true
+        },
+        {
+          "raw_term": "death seed",
+          "source_span": [
+            78,
+            88
+          ],
+          "canonical_concept": "Death Seed",
+          "category": "STATUS",
+          "current_application_identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "CC Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Immune to 55% control rate and 150% reflect rate, super dodge, s-super dodge, death seed, fury reduction, weakened state, and poisonous wind.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SOURCE_UNSPECIFIED"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          55.0,
+          150.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "IMMUNITY_OR_RESISTANCE",
+          "percentage_resistances": [
+            {
+              "raw_term": "reflect rate",
+              "canonical_concept": "Reflect Resistance",
+              "category": "STAT",
+              "current_application_identity": "stat:reflect_resistance",
+              "classification": "KNOWN_ALIAS",
+              "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+            },
+            {
+              "raw_term": "control rate",
+              "canonical_concept": "CC Resistance",
+              "category": "STAT",
+              "current_application_identity": "stat:control_resistance",
+              "classification": "KNOWN_ALIAS",
+              "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+            }
+          ],
+          "absolute_status_immunities": [
+            "Weakened State",
+            "Poisonous Wind",
+            "Death Seed"
+          ],
+          "attacker_bypass_states": [
+            "S-Super Dodge",
+            "Super Dodge"
+          ],
+          "absolute_mechanic_immunities": [
+            "FURY_REDUCTION"
+          ],
+          "bypass_note": "Immune to enemy Super Dodge/S-Super Dodge is the accepted attacking bypass mechanic, not an allied status immunity or Dodge Rate modifier.",
+          "do_not_convert_percent_resistance_to_absolute_state": true,
+          "explicit_resistance_parameters": [
+            {
+              "concept": "CC Resistance",
+              "percentage_points": 55,
+              "target": "SELF",
+              "interpretation": "Resistance amount, not immunity proc chance",
+              "evidence": "SOURCE_EXPLICIT plus accumulated confirmed exact terminology"
+            },
+            {
+              "concept": "Reflect Resistance",
+              "percentage_points": 150,
+              "target": "SELF",
+              "interpretation": "Resistance amount, not immunity proc chance",
+              "evidence": "SOURCE_EXPLICIT plus accumulated confirmed exact terminology"
+            }
+          ]
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Karin (Guyver)",
+      "release_year": 2025,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 11,
+      "raw_English": "Talent awakening 1: Energy Disruption Shield",
+      "message_id": "1416489056040128665",
+      "message_link": "https://discord.com/channels/606786856411201566/1416489052500136048/1416489056040128665",
+      "raw_English_file": "Vanguard\\Karin (Guyver)\\sources\\1416489056040128665-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent awakening 1: Energy Disruption Shield",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "Karin (Guyver)",
+      "release_year": 2025,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 12,
+      "raw_English": "Decreases all enemies' avoid injury by 15%.",
+      "message_id": "1416489056040128665",
+      "message_link": "https://discord.com/channels/606786856411201566/1416489052500136048/1416489056040128665",
+      "raw_English_file": "Vanguard\\Karin (Guyver)\\sources\\1416489056040128665-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent awakening 1: Energy Disruption Shield",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases all enemies' avoid injury by 15%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          15.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "AWAKENING_ACTIVE",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Avoid Injury Rate"
+              ],
+              "source_percent": 15,
+              "operation": "DECREASE",
+              "raw_segment": " all enemies' avoid injury by 15%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases all enemies' avoid injury by 15%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Karin (Guyver)",
+      "release_year": 2025,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 16,
+      "raw_English": "Railgun",
+      "message_id": "1416489056040128665",
+      "message_link": "https://discord.com/channels/606786856411201566/1416489052500136048/1416489056040128665",
+      "raw_English_file": "Vanguard\\Karin (Guyver)\\sources\\1416489056040128665-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Railgun",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "Karin (Guyver)",
+      "release_year": 2025,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 17,
+      "raw_English": "Attacks enemies with 300% growth rate.",
+      "message_id": "1416489056040128665",
+      "message_link": "https://discord.com/channels/606786856411201566/1416489052500136048/1416489056040128665",
+      "raw_English_file": "Vanguard\\Karin (Guyver)\\sources\\1416489056040128665-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Railgun",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Attacks enemies with 300% growth rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          300.0
+        ],
+        "growth_coefficients": [
+          300.0
+        ]
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DIRECT_DAMAGE",
+          "coefficient_percent": 300.0,
+          "basis": "PRIMARY_ATTACK",
+          "targets": {
+            "raw_wording": "Attacks enemies with 300% growth rate.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "coefficient_not_stat": "Skill Growth Rate",
+          "target_selector": "SOURCE_ENEMIES",
+          "target_note": "Source plural wording retained; no narrower target invented."
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Karin (Guyver)",
+      "release_year": 2025,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 18,
+      "raw_English": "Deals an additional 150% physical damage strike to the lowest hp enemy.",
+      "message_id": "1416489056040128665",
+      "message_link": "https://discord.com/channels/606786856411201566/1416489052500136048/1416489056040128665",
+      "raw_English_file": "Vanguard\\Karin (Guyver)\\sources\\1416489056040128665-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Railgun",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [
+        "U2020-01"
+      ],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Deals an additional 150% physical damage strike to the lowest hp enemy.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [
+          {
+            "raw_selector": "lowest hp",
+            "ranking_metric": "CURRENT_ABSOLUTE_HP",
+            "direction": "MIN",
+            "exact_tie": "UNKNOWN",
+            "residual": "U2020-01"
+          }
+        ],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          150.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DISTINCT_SEQUENTIAL_SECOND_HIT",
+          "basis": "PHYSICAL_ATTACK",
+          "coefficient_percent": 150,
+          "target": "LOWEST_CURRENT_ABSOLUTE_HP_ENEMY",
+          "timing": "AFTER_FIRST_SKILL_PORTION; target selected at second action",
+          "exact_HP_tie": "UNKNOWN",
+          "carried_residual": "U2020-01",
+          "not_Pierce": true,
+          "evidence": "Explicit role wording plus confirmed second-hit/HP rules"
+        }
+      ],
+      "domain_gaps": [
+        "DG-17",
+        "DG-19"
+      ]
+    },
+    {
+      "ninja": "Karin (Guyver)",
+      "release_year": 2025,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 19,
+      "raw_English": "Heals all allies with 50% rate.",
+      "message_id": "1416489056040128665",
+      "message_link": "https://discord.com/channels/606786856411201566/1416489052500136048/1416489056040128665",
+      "raw_English_file": "Vanguard\\Karin (Guyver)\\sources\\1416489056040128665-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Railgun",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Heals all allies with 50% rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          50.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DIRECT_HEAL",
+          "coefficient_percent": 50.0,
+          "basis": "APPLIER_ATTACK",
+          "target": "ALL_ALLIES",
+          "not_stat_healing_rate": true,
+          "evidence": "2020 USER_CONFIRMED"
+        }
+      ],
+      "domain_gaps": [
+        "DG-18"
+      ]
+    },
+    {
+      "ninja": "Karin (Guyver)",
+      "release_year": 2025,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 20,
+      "raw_English": "1 random ally enters superarmor state for 2 rounds.",
+      "message_id": "1416489056040128665",
+      "message_link": "https://discord.com/channels/606786856411201566/1416489052500136048/1416489056040128665",
+      "raw_English_file": "Vanguard\\Karin (Guyver)\\sources\\1416489056040128665-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Railgun",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "superarmor",
+          "source_span": [
+            21,
+            31
+          ],
+          "canonical_concept": "Superarmor State",
+          "category": "STATUS",
+          "current_application_identity": "status:superarmor",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "1 random ally enters superarmor state for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 1,
+            "side": "ALLY",
+            "raw": "1 random ally"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Superarmor State",
+          "application_identity": "status:superarmor",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "1 random ally enters superarmor state for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 1,
+                "side": "ALLY",
+                "raw": "1 random ally"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Karin (Guyver)",
+      "release_year": 2025,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 21,
+      "raw_English": "2 random enemies enter dispirited state for 2 rounds.",
+      "message_id": "1416489056040128665",
+      "message_link": "https://discord.com/channels/606786856411201566/1416489052500136048/1416489056040128665",
+      "raw_English_file": "Vanguard\\Karin (Guyver)\\sources\\1416489056040128665-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Railgun",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "dispirited state",
+          "source_span": [
+            23,
+            39
+          ],
+          "canonical_concept": "Dispirited State",
+          "category": "STATUS",
+          "current_application_identity": "status:dispirited",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "2 random enemies enter dispirited state for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ENEMY",
+            "raw": "2 random enemies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Dispirited State",
+          "application_identity": "status:dispirited",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "2 random enemies enter dispirited state for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ENEMY",
+                "raw": "2 random enemies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Karin (Guyver)",
+      "release_year": 2025,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 22,
+      "raw_English": "2 random enemies enter upwind state for 2 rounds.",
+      "message_id": "1416489056040128665",
+      "message_link": "https://discord.com/channels/606786856411201566/1416489052500136048/1416489056040128665",
+      "raw_English_file": "Vanguard\\Karin (Guyver)\\sources\\1416489056040128665-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Railgun",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "upwind",
+          "source_span": [
+            23,
+            29
+          ],
+          "canonical_concept": "Upwind State",
+          "category": "STATUS",
+          "current_application_identity": "status:upwind",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "2 random enemies enter upwind state for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ENEMY",
+            "raw": "2 random enemies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Upwind State",
+          "application_identity": "status:upwind",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "2 random enemies enter upwind state for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ENEMY",
+                "raw": "2 random enemies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Karin (Guyver)",
+      "release_year": 2025,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 23,
+      "raw_English": "Self enters (15%) acceleration state for 2 rounds.",
+      "message_id": "1416489056040128665",
+      "message_link": "https://discord.com/channels/606786856411201566/1416489052500136048/1416489056040128665",
+      "raw_English_file": "Vanguard\\Karin (Guyver)\\sources\\1416489056040128665-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Railgun",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "acceleration state",
+          "source_span": [
+            18,
+            36
+          ],
+          "canonical_concept": "Acceleration",
+          "category": "STATUS",
+          "current_application_identity": "status:acceleration",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "Self enters (15%) acceleration state for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          15.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Acceleration",
+          "application_identity": "status:acceleration",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Self enters (15%) acceleration state for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "SELF"
+          },
+          "duration_rounds": 2,
+          "source_configured_parameter_percent": 15,
+          "parameter_not_probability": true,
+          "configured_magnitude_percent": 15,
+          "evidence": "SOURCE_EXPLICIT parameter; Guide configurable-state/reapplication knowledge"
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Karin (Guyver)",
+      "release_year": 2025,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 24,
+      "raw_English": "Dispels all allies' debuffs.",
+      "message_id": "1416489056040128665",
+      "message_link": "https://discord.com/channels/606786856411201566/1416489052500136048/1416489056040128665",
+      "raw_English_file": "Vanguard\\Karin (Guyver)\\sources\\1416489056040128665-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Railgun",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Dispels all allies' debuffs.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "CLEANSE_DEBUFFS",
+          "targets": {
+            "raw_wording": "Dispels all allies' debuffs.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "chance_scope": "DETERMINISTIC",
+          "not_Expel_CC": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Karin (Guyver)",
+      "release_year": 2025,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 25,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1416489056040128665",
+      "message_link": "https://discord.com/channels/606786856411201566/1416489052500136048/1416489056040128665",
+      "raw_English_file": "Vanguard\\Karin (Guyver)\\sources\\1416489056040128665-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Railgun",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Restores 68 self fury, 30 for allies.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF_AND_ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "FURY_RESTORATION",
+          "raw_targets_and_amounts": "Restores 68 self fury, 30 for allies.",
+          "amounts": [
+            68,
+            30
+          ],
+          "avoid_double_counting_self": "Separate self and allies portions retained; no new reset/consumption rule."
+        }
+      ],
+      "domain_gaps": []
+    }
+  ],
+  "kit_sections": [
+    {
+      "section": "TALENT",
+      "title": "Mind Disturbance",
+      "raw_clause_count": 7,
+      "source_message": "https://discord.com/channels/606786856411201566/1416489052500136048/1416489056040128665"
+    },
+    {
+      "section": "TALENT_AWAKENING",
+      "title": "Talent awakening 1: Energy Disruption Shield",
+      "raw_clause_count": 1,
+      "source_message": "https://discord.com/channels/606786856411201566/1416489052500136048/1416489056040128665"
+    },
+    {
+      "section": "SPECIAL_SKILL",
+      "title": "Railgun",
+      "raw_clause_count": 9,
+      "source_message": "https://discord.com/channels/606786856411201566/1416489052500136048/1416489056040128665"
+    }
+  ],
+  "reconciliation": {
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "semantic_review_complete": true,
+    "user_acceptance": "ACCEPTED",
+    "date": "2026-10-03",
+    "provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in this conversation",
+      "phase": "2025 RECONCILIATION",
+      "date": "2026-10-03",
+      "message_id": null,
+      "message_id_note": "No persistent conversation message ID was supplied. Do not invent a Discord source for user decisions.",
+      "evidence_file": "batches/2025/reconciliation/USER-CLARIFICATIONS.md",
+      "scope_policy": "These exact cases only; no universal plural-target scope rule; earlier residual questions unchanged.",
+      "application_changes_authorized": false
+    },
+    "resolved_review_items": [],
+    "active_residual_items": [
+      "U2020-01"
+    ],
+    "blocking_review_questions": 0,
+    "changed_semantic_lines": [],
+    "history_before_manifest": "batches/2025/reconciliation/before/Vanguard/Karin (Guyver)/manifest.json",
+    "administrative_acceptance_provenance": "batches/2025/acceptance/USER-ACCEPTANCE.json"
+  },
+  "source_set_status": "CORE_COMPLETE_WITH_SOURCE_LIMITATIONS",
+  "batch": {
+    "year": 2025,
+    "phase": "RECONCILIATION_COMPLETE",
+    "reconciliation_started": true,
+    "2026_started": false,
+    "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS"
+  }
+}

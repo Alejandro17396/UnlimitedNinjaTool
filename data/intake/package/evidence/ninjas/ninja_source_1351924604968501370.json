@@ -1,0 +1,919 @@
+{
+  "release_month": 2,
+  "release_year": 2020,
+  "release_order_name": "1-Tail Gaara",
+  "intake_name": "1-Tail Gaara",
+  "role": "Assaulter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457448641003720",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457448641003720",
+      "posted_at": "2025-10-16T18:59:55.212Z",
+      "raw_English_line": "1-Tail Gaara (February 2020)"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351924604968501370",
+      "message_id": "1355079968001884181",
+      "message_link": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "posted_at": "2025-03-28T07:24:00.540Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351924604968501370",
+      "message_id": "1358734938115145751",
+      "message_link": "https://discord.com/channels/606786856411201566/1351924604968501370/1358734938115145751",
+      "posted_at": "2025-04-07T09:27:33.321Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351924604968501370",
+      "message_id": "1358735070210293770",
+      "message_link": "https://discord.com/channels/606786856411201566/1351924604968501370/1358735070210293770",
+      "posted_at": "2025-04-07T09:28:04.815Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "latest.png",
+      "relative_path": "sources\\latest.png",
+      "message_id": "1358734938115145751",
+      "message_link": "https://discord.com/channels/606786856411201566/1351924604968501370/1358734938115145751",
+      "posted_at": "2025-04-07T09:27:33.321Z",
+      "attachment_id": "1358734938232455368",
+      "download_url": "https://cdn.discordapp.com/attachments/1351924604968501370/1358734938232455368/latest.png?ex=6ac021c5&is=6abed045&hm=0be6314a32eccd134dab85f66f8fc49d3a5e5ddec1ebea70b9b7a5ccddf0d32a&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351924604968501370/1358734938232455368/latest.png",
+      "sha256": "97fa2cc192aa8098078b88e1fa9fb5ef29f5406312397aac07e97842ae57c940",
+      "bytes": 259872,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\latest.png",
+      "format": "PNG",
+      "width": 400,
+      "height": 390,
+      "frames": 1
+    },
+    {
+      "filename": "Gaara.gif",
+      "relative_path": "skill\\Gaara.gif",
+      "message_id": "1358735070210293770",
+      "message_link": "https://discord.com/channels/606786856411201566/1351924604968501370/1358735070210293770",
+      "posted_at": "2025-04-07T09:28:04.815Z",
+      "attachment_id": "1358735069581279282",
+      "download_url": "https://cdn.discordapp.com/attachments/1351924604968501370/1358735069581279282/Gaara.gif?ex=6ac021e4&is=6abed064&hm=806b19a1f8551f8f18dcdf33516674693099475bcbcf5d372d4ebd3c25a50af7&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351924604968501370/1358735069581279282/Gaara.gif",
+      "sha256": "e54fa455e1a2c764c58178e4bf52e103b28816f77708d29928acc59f6bd4b09d",
+      "bytes": 10341491,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Gaara.gif",
+      "format": "GIF",
+      "width": 1201,
+      "height": 645,
+      "frames": 58
+    }
+  ],
+  "unresolved_review_items": [
+    "U2020-01"
+  ],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-08",
+    "DG-15",
+    "DG-17",
+    "DG-19",
+    "DG-24"
+  ],
+  "source_issues": [
+    "SI-01"
+  ],
+  "thread_name": "1-tail Gaara",
+  "thread_id": "1351924604968501370",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900295592017944",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1355079968001884181",
+      "postedAt": "2025-03-28T07:24:00.540Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_English_file": "sources\\1355079968001884181-raw-English.txt",
+      "sha256": "0a78bd21a4afbb48f6a8280d90c5e84e0f26805227c6cf727f79c104e5b34df2",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "raw_term": "Force",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:force",
+      "category": "ATTRIBUTE",
+      "raw_English": "Increases self agility and force (60%), 83% speed, 75% damage rate, and 50% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Agility",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:agility",
+      "category": "ATTRIBUTE",
+      "raw_English": "Increases self agility and force (60%), 83% speed, 75% damage rate, and 50% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases self agility and force (60%), 83% speed, 75% damage rate, and 50% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases all allies' speed by 110%, damage rate by 40%, and attack by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 3,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:attack",
+      "category": "RATE_STAT",
+      "raw_English": "Increases all allies' speed by 110%, damage rate by 40%, and attack by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 3,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:attack",
+      "category": "RATE_STAT",
+      "raw_English": "Increases self attack by 10%, and s.crit by 50%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 5,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Damage Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:damage_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases self agility and force (60%), 83% speed, 75% damage rate, and 50% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Damage Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:damage_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases all allies' speed by 110%, damage rate by 40%, and attack by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 3,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Control Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:control_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Immune to 50% control rate, 150% reflect rate, wind bound, fury reduction, and death seed.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 7,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Crit Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:crit_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases self crit rate by 30% (can exceed cap).",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 9,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Aid Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:aid_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Decreases enemies' aid rate by 40% and avoid injury by 30% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 16,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Wind Bound",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:wind_bound",
+      "category": "STATUS",
+      "raw_English": "Immune to 50% control rate, 150% reflect rate, wind bound, fury reduction, and death seed.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 7,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "canonical_concept": "Wind Bound",
+        "removal_policy": "UNCLEANSABLE",
+        "knowledge_status": "USER_CONFIRMED / GUIDE_CONFIRMED",
+        "rule": "K33"
+      }
+    },
+    {
+      "raw_term": "Wind Bound",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:wind_bound",
+      "category": "STATUS",
+      "raw_English": "90% rate to wind bound enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 15,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "canonical_concept": "Wind Bound",
+        "removal_policy": "UNCLEANSABLE",
+        "knowledge_status": "USER_CONFIRMED / GUIDE_CONFIRMED",
+        "rule": "K33"
+      }
+    },
+    {
+      "raw_term": "S-Super Dodge",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:s_super_dodge",
+      "category": "STATUS",
+      "raw_English": "Immune to super dodge and s-super dodge.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 11,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "removal_policy": "UNCLEANSABLE_UNDER_NORMAL_CONDITIONS",
+        "protection_rule": "K17",
+        "not_Dodge_Rate": true
+      }
+    },
+    {
+      "raw_term": "Death Seed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:death_seed",
+      "category": "STATUS",
+      "raw_English": "Immune to 50% control rate, 150% reflect rate, wind bound, fury reduction, and death seed.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 7,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Avoid Injury",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:avoid_injury",
+      "category": "STAT",
+      "raw_English": "Increases self agility and force (60%), 83% speed, 75% damage rate, and 50% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 2,
+      "evidence": "Explicit user confirmation; pilot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Avoid Injury",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:avoid_injury",
+      "category": "STAT",
+      "raw_English": "Decreases enemies' aid rate by 40% and avoid injury by 30% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 16,
+      "evidence": "Explicit user confirmation; pilot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "lowest hp",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "current absolute HP",
+      "category": "TARGET_SELECTION",
+      "raw_English": "Deals a second hit to the lowest hp enemy with 200% rate.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 14,
+      "evidence": "Explicit user confirmation; no percentage interpretation.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Immune to X% control rate",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:control_resistance",
+      "raw_English": "Immune to 50% control rate, 150% reflect rate, wind bound, fury reduction, and death seed.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 7,
+      "evidence": "Current registered immunity-to-percentage alias; user/pilot distinction from CC-free."
+    },
+    {
+      "raw_term": "Immune to X% reflect rate",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:reflect_resistance",
+      "raw_English": "Immune to 50% control rate, 150% reflect rate, wind bound, fury reduction, and death seed.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 7,
+      "evidence": "Registered resistance wording; bare reflecting damage is not remapped."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Attack affects Physical Attack and Strategy Attack; specific Attack stats affect only themselves.",
+      "domain_gap": "DG-01",
+      "raw_English": "Increases all allies' speed by 110%, damage rate by 40%, and attack by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 3,
+      "evidence": "User batch instruction 25; pilot/application audit.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Attack affects Physical Attack and Strategy Attack; specific Attack stats affect only themselves.",
+      "domain_gap": "DG-01",
+      "raw_English": "Increases self attack by 10%, and s.crit by 50%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 5,
+      "evidence": "User batch instruction 25; pilot/application audit.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Defense",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Defense affects Physical Defense and Strategy Defense.",
+      "domain_gap": "DG-02",
+      "raw_English": "Decreases enemies' defenses by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 4,
+      "evidence": "User batch instruction 25.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Defense",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Defense affects Physical Defense and Strategy Defense.",
+      "domain_gap": "DG-02",
+      "raw_English": "After being attacked, 24% chance to activate Shield of the Crane, increasing self defenses by 100% for 1 round. Upon subsequent hits, 8% chance for Shield of the Crane to break, causing self chaos for 1 round.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 6,
+      "evidence": "User batch instruction 25.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Chaos",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Cleansable; affected ninja attacks itself. Distinct from uncleansable Charm. Undocumented historical passive interactions are not assumed.",
+      "domain_gap": "DG-08",
+      "raw_English": "After being attacked, 24% chance to activate Shield of the Crane, increasing self defenses by 100% for 1 round. Upon subsequent hits, 8% chance for Shield of the Crane to break, causing self chaos for 1 round.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 6,
+      "evidence": "https://discord.com/channels/606786856411201566/1068576616122429610/1074300747157614632",
+      "knowledge_status": "USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Shield of the Crane",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Gaara's role text specifies a triggered +100% Defense buff for 1 round; later hits can break it and apply self Chaos.",
+      "domain_gap": "DG-15",
+      "raw_English": "After being attacked, 24% chance to activate Shield of the Crane, increasing self defenses by 100% for 1 round. Upon subsequent hits, 8% chance for Shield of the Crane to break, causing self chaos for 1 round.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 6,
+      "evidence": "Gaara's English role message; current status snapshot.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Second hit with 200% rate",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-04",
+      "raw_English": "Deals a second hit to the lowest hp enemy with 200% rate.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 14,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "A distinct second damage action with stated coefficient/growth, after the first skill portion resolves. Select its target then. Preserve an explicitly stated Attack basis; do not treat Pierce as a second hit. No default Physical/Strategy basis is supplied by these clarifications.",
+      "review_resolution_status": "PARTIALLY_RESOLVED",
+      "active_review_questions": [
+        "U2020-02"
+      ],
+      "reconciliation_rule": "K04",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          5
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "CC application rate and roll scope",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-05",
+      "raw_English": "90% rate to wind bound enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 15,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Stated rate is BASE APPLICATION CHANCE before Control Rate and CC Resistance. Each target and each different status on a target rolls independently. Preserve chance, status, target and duration; no final CC formula is implemented.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K05",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          6
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "Chaos detailed mechanics",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-06",
+      "raw_English": "After being attacked, 24% chance to activate Shield of the Crane, increasing self defenses by 100% for 1 round. Upon subsequent hits, 8% chance for Shield of the Crane to break, causing self chaos for 1 round.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 6,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Cleansable; affected ninja attacks itself. Distinct from uncleansable Charm. Undocumented historical passive interactions are not assumed.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K06",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          7
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "s.crit",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-15",
+      "raw_English": "Increases self attack by 10%, and s.crit by 50%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "raw_line": 5,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Requires a normal Crit first. Effective S.Crit X controls secondary activation and, if it occurs, adds X% of TARGET CURRENT HP to normal critical damage. User example uses target HP before the hit. Distinct from Crit Rate/Crit Damage. Received S.Crit damage reduction is specific to this mechanic; no generic FDR remapping.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K22",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          22
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "Unspecified second-hit Attack basis",
+      "classification": "NEEDS_REVIEW",
+      "knowledge_status": "UNKNOWN",
+      "current_mapping": null,
+      "active_review_item": "U2020-02",
+      "parent_review_item": "R2020-04",
+      "raw_English": "Deals a second hit to the lowest hp enemy with 200% rate.",
+      "raw_line": 14,
+      "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+      "note": "The second action, coefficient and selection timing are confirmed. Neither Gaara nor Shizuka explicitly states Physical Attack or Strategy Attack in this clause, and the clarification does not confirm an implicit default; preserve an unspecified Attack basis."
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900295592017944",
+    "thread_id": "1351924604968501370",
+    "thread_name": "1-tail Gaara",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900295592017944/1351924604968501370",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356206760653750306",
+      "postedAt": "2025-03-31T10:01:28.843Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351924604968501370/1356206760653750306",
+      "excludedLanguage": "Spanish duplicate; English source retained"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1",
+    "Talent Awakening 2"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND_IN_CHINESE_SOURCE_IMAGE",
+    "stats": "FOUND_IN_CHINESE_SOURCE_IMAGE",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "raw_English_kit": "FOUND",
+    "biography_transcription": "NOT_FULLY_TRANSCRIBED; ORIGINAL_IMAGE_PRESERVED",
+    "base_stats_normalization": "PARTIAL; CHINESE_LABELS_NOT_TRANSLATED",
+    "core_source_set": "COMPLETE",
+    "parameter_complete": "NOT_CERTIFIED; REVIEW_PENDING"
+  },
+  "portrait": {
+    "relative_path": "portrait\\1-Tail Gaara-portrait.png",
+    "source_relative_path": "sources/latest.png",
+    "source_sha256": "97fa2cc192aa8098078b88e1fa9fb5ef29f5406312397aac07e97842ae57c940",
+    "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1358734938115145751",
+    "crop_box_left_top_right_bottom": [
+      29,
+      30,
+      107,
+      99
+    ],
+    "width": 78,
+    "height": 69,
+    "sha256": "e74e64cc6349162ae39b0691c5284fc500d8f7f72d320fd17dc93025163ddb4c",
+    "method": "Individually inspected source layout; pixel crop without resampling; original unchanged."
+  },
+  "talent_name": "Sand Organ",
+  "skill_name": "Sand Funeral",
+  "source_image_language": "Chinese",
+  "image_reading": {
+    "source": "sources/latest.png",
+    "source_sha256": "97fa2cc192aa8098078b88e1fa9fb5ef29f5406312397aac07e97842ae57c940",
+    "language": "Chinese",
+    "reading_only": true,
+    "biography": "Available in original source image; not fully transcribed or translated. No invented completion.",
+    "numeric_grid_visual_reading": {
+      "positions": [
+        "top left",
+        "top right",
+        "bottom left",
+        "bottom right"
+      ],
+      "value_and_growth_rate": [
+        [
+          34000,
+          33
+        ],
+        [
+          29000,
+          30
+        ],
+        [
+          29000,
+          30
+        ],
+        [
+          350000,
+          35
+        ]
+      ],
+      "note": "Numeric glyphs only. Chinese field labels remain in the original image; no undocumented English stat-label translation imposed."
+    }
+  },
+  "acquisition_scope": "Primary role thread: every English kit post and every directly relevant image/GIF located in that thread; duplicate Spanish translation excluded. Guide/Resources consulted for mechanics. Fallback asset hunting not necessary because primary original image and GIF found.",
+  "GIF_verification": "SHA256, format, animation frame count, and visually inspected middle-frame contact sheet; no recompression.",
+  "auxiliary_research_reference": "batches/2020/research/2020-auxiliary-evidence.json",
+  "raw_sections": [
+    {
+      "section": "Talent / Passive",
+      "raw_English": "Sand Organ\nIncreases self agility and force (60%), 83% speed, 75% damage rate, and 50% avoid injury.\nIncreases all allies' speed by 110%, damage rate by 40%, and attack by 30%.\nDecreases enemies' defenses by 30%.\nIncreases self attack by 10%, and s.crit by 50%.\nAfter being attacked, 24% chance to activate Shield of the Crane, increasing self defenses by 100% for 1 round. Upon subsequent hits, 8% chance for Shield of the Crane to break, causing self chaos for 1 round.\nImmune to 50% control rate, 150% reflect rate, wind bound, fury reduction, and death seed.",
+      "line_start": 1,
+      "line_end": 7
+    },
+    {
+      "section": "Talent Awakening 1",
+      "raw_English": "Talent Awakening 1\nIncreases self crit rate by 30% (can exceed cap).",
+      "line_start": 8,
+      "line_end": 9
+    },
+    {
+      "section": "Talent Awakening 2",
+      "raw_English": "Talent Awakening 2\nImmune to super dodge and s-super dodge.",
+      "line_start": 10,
+      "line_end": 11
+    },
+    {
+      "section": "Skill",
+      "source_heading": "Sand Funeral",
+      "raw_English": "Sand Funeral\nAttacks enemies with 350% growth rate.\nDeals a second hit to the lowest hp enemy with 200% rate.\n90% rate to wind bound enemies for 2 rounds.\nDecreases enemies' aid rate by 40% and avoid injury by 30% for 2 rounds.\nRestores 50 self fury, 30 for allies.",
+      "line_start": 12,
+      "line_end": 17
+    }
+  ],
+  "name_field_provenance": {
+    "release_order": "source_messages[0]",
+    "primary_kit_names": "Main source image for Naraka Path Pain; English role message headings for the other eleven. Card naming variants remain separate.",
+    "intake_name": "Release Order spelling; documented official thread-name variants do not rewrite either source."
+  },
+  "reconciliation": {
+    "run_id": "2020-RECONCILIATION-2026-10-02",
+    "date": "2026-10-02",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "user_acceptance": "ACCEPTED",
+    "provenance_file": "batches/2020/reconciliation/USER-CLARIFICATIONS.md",
+    "knowledge_rules_file": "batches/2020/reconciliation/confirmed-rules.json",
+    "original_question_history": "batches/2020/reconciliation/review-resolution-history.json",
+    "review_decisions": [
+      {
+        "id": "R2020-04",
+        "status": "RESOLVED",
+        "rule": "K04",
+        "active_details": [],
+        "supplemental_resolution_rule": "C2021-12",
+        "supplemental_resolution_provenance": {
+          "knowledge_status": "USER_CONFIRMED",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2021 RECONCILIATION",
+          "date": "2026-10-02",
+          "user_sections": [
+            13
+          ],
+          "message_id": null,
+          "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      },
+      {
+        "id": "R2020-05",
+        "status": "RESOLVED",
+        "rule": "K05",
+        "active_details": []
+      },
+      {
+        "id": "R2020-06",
+        "status": "RESOLVED",
+        "rule": "K06",
+        "active_details": []
+      },
+      {
+        "id": "R2020-15",
+        "status": "RESOLVED",
+        "rule": "K22",
+        "active_details": []
+      }
+    ],
+    "normalized_clauses": [
+      {
+        "raw_English": "Increases self attack by 10%, and s.crit by 50%.",
+        "raw_line": 5,
+        "raw_English_file": "Assaulter\\1-Tail Gaara\\sources\\1355079968001884181-raw-English.txt",
+        "message_id": "1355079968001884181",
+        "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K22",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                22
+              ],
+              "message_id": null
+            },
+            "interpretation": "Requires a normal Crit first. Effective S.Crit X controls secondary activation and, if it occurs, adds X% of TARGET CURRENT HP to normal critical damage. User example uses target HP before the hit. Distinct from Crit Rate/Crit Damage. Received S.Crit damage reduction is specific to this mechanic; no generic FDR remapping.",
+            "concept": "S.Crit parameter",
+            "target": "self",
+            "parameter_delta_pp": 50,
+            "prerequisite": "NORMAL_CRIT_FIRST",
+            "extra_damage_basis": "TARGET_CURRENT_HP_BEFORE_HIT",
+            "effective_X": "Effective S.Crit value after modifiers; +50 is a modifier, not assumed total value.",
+            "not_Crit_Damage": true
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-15"
+        ]
+      },
+      {
+        "raw_English": "After being attacked, 24% chance to activate Shield of the Crane, increasing self defenses by 100% for 1 round. Upon subsequent hits, 8% chance for Shield of the Crane to break, causing self chaos for 1 round.",
+        "raw_line": 6,
+        "raw_English_file": "Assaulter\\1-Tail Gaara\\sources\\1355079968001884181-raw-English.txt",
+        "message_id": "1355079968001884181",
+        "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K06",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                7
+              ],
+              "message_id": null
+            },
+            "interpretation": "Cleansable; affected ninja attacks itself. Distinct from uncleansable Charm. Undocumented historical passive interactions are not assumed.",
+            "canonical_status": "Chaos",
+            "removal_policy": "CLEANSABLE",
+            "behavior": "SELF_ATTACK",
+            "source_use": "SELF_CHAOS_ON_SHIELD_BREAK"
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-06"
+        ]
+      },
+      {
+        "raw_English": "Deals a second hit to the lowest hp enemy with 200% rate.",
+        "raw_line": 14,
+        "raw_English_file": "Assaulter\\1-Tail Gaara\\sources\\1355079968001884181-raw-English.txt",
+        "message_id": "1355079968001884181",
+        "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K04",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                5
+              ],
+              "message_id": null
+            },
+            "interpretation": "A distinct second damage action with stated coefficient/growth, after the first skill portion resolves. Select its target then. Preserve an explicitly stated Attack basis; do not treat Pierce as a second hit. Implicit basis now resolved by C2021-12: normal offensive attack basis, with explicit source basis taking precedence.",
+            "action": "DISTINCT_SECOND_DAMAGE_HIT",
+            "coefficient_percent": 200,
+            "sequence": "AFTER_FIRST_SKILL_PORTION_RESOLVED",
+            "target_selection_timing": "AT_SECOND_HIT",
+            "target": "lowest current absolute HP enemy",
+            "attack_basis": "PRIMARY_ATTACK",
+            "is_Pierce": false,
+            "default_basis": "PRIMARY_ATTACK",
+            "basis_resolution_provenance": {
+              "knowledge_status": "USER_CONFIRMED",
+              "source": "Direct user clarification in current conversation",
+              "phase": "2021 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                13
+              ],
+              "message_id": null,
+              "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+            },
+            "basis_resolution_rule": "C2021-12",
+            "basis_origin": "USER_CONFIRMED_NORMAL_OFFENSIVE_DEFAULT",
+            "basis_note": "Resolved normal-offensive default; concrete Physical/Strategy type is not inferred from Chinese-card stat magnitudes."
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-04"
+        ]
+      },
+      {
+        "raw_English": "90% rate to wind bound enemies for 2 rounds.",
+        "raw_line": 15,
+        "raw_English_file": "Assaulter\\1-Tail Gaara\\sources\\1355079968001884181-raw-English.txt",
+        "message_id": "1355079968001884181",
+        "source_message": "https://discord.com/channels/606786856411201566/1351924604968501370/1355079968001884181",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K05",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                6
+              ],
+              "message_id": null
+            },
+            "interpretation": "Stated rate is BASE APPLICATION CHANCE before Control Rate and CC Resistance. Each target and each different status on a target rolls independently. Preserve chance, status, target and duration; no final CC formula is implemented.",
+            "CC_applications": [
+              {
+                "status": "Wind Bound",
+                "source_wording": "wind bound",
+                "base_chance_percent": 90,
+                "target": "enemies",
+                "duration_rounds": 2,
+                "roll_scope": "PER_TARGET",
+                "different_status_rolls": "INDEPENDENT",
+                "removal_policy": "UNCLEANSABLE",
+                "mechanics_rule": "K33"
+              }
+            ],
+            "base_chance_before_Control_Rate_and_CC_Resistance": true,
+            "OR_choice_rule": null
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-05"
+        ]
+      }
+    ],
+    "active_review_questions": [
+      "U2020-01"
+    ],
+    "general_knowledge_rules": [
+      "K05",
+      "K09",
+      "K17",
+      "K18",
+      "K20",
+      "K21",
+      "K23",
+      "K26",
+      "K33"
+    ],
+    "no_application_import": true,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "second_hit_target_tie": "UNKNOWN",
+    "acceptance_provenance": {
+      "knowledge_status": "USER_CONFIRMED",
+      "source": "Direct user acceptance and batch-state correction in current conversation",
+      "date": "2026-10-02",
+      "phase": "2020 RECONCILIATION CLOSURE",
+      "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+      "active_residual_questions": 6,
+      "blocking_review_questions": 0,
+      "ready_to_proceed_to_2021_acquisition": "YES",
+      "next_year_authorized": false,
+      "next_year_started": false,
+      "future_evidence_policy": "When official evidence encountered in future batches resolves a residual item, update VOCABULARY, resolve the open item and retroactively patch affected Intake manifests. Do not separately research or infer answers now."
+    },
+    "blocking_review_questions": 0,
+    "active_residual_questions": 1,
+    "supplemental_reconciliation": {
+      "phase": "2021 RECONCILIATION",
+      "date": "2026-10-02",
+      "resolved_residual": "U2020-02",
+      "provenance": {
+        "knowledge_status": "USER_CONFIRMED",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2021 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          13
+        ],
+        "message_id": null,
+        "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+      },
+      "history": "batches/2021/reconciliation/carried-2020-resolution-history.json",
+      "raw_unchanged": true
+    }
+  },
+  "resolved_review_items": [
+    "R2020-04",
+    "R2020-05",
+    "R2020-06",
+    "R2020-15"
+  ],
+  "partially_resolved_review_items": [],
+  "review_status_reason": "User accepted reconciliation with residual UNKNOWN details. These details and known application gaps do not block Intake or the next year."
+}

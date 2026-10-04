@@ -1,0 +1,333 @@
+{
+  "schema_version": "0.4",
+  "kind": "accessory_set_definition",
+  "id": "accessory_set:longen",
+  "name": "Longen",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "accessory_piece:longen_headband",
+      "name": "Headband",
+      "slot": "HEADBAND",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 53000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:longen_necklace",
+      "name": "Necklace",
+      "slot": "NECKLACE",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 53000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:longen_pendant",
+      "name": "Pendant",
+      "slot": "PENDANT",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 53000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:longen_amulet",
+      "name": "Amulet",
+      "slot": "AMULET",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 53000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:longen_bangle",
+      "name": "Bangle",
+      "slot": "BANGLE",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 54500
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:longen_bracelet",
+      "name": "Bracelet",
+      "slot": "BRACELET",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 54500
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:longen_gloves",
+      "name": "Gloves",
+      "slot": "GLOVES",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 535000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:longen_ring",
+      "name": "Ring",
+      "slot": "RING",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 535000
+        }
+      ]
+    }
+  ],
+  "pair_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Damage Rate +30%\nControl success rate +30%",
+      "display_text": "Damage Rate +30%\nControl Rate +30%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_longen:c175331ba704cdd2:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Damage Rate +30%\nControl success rate +30%"
+        }
+      ],
+      "category": "FORCE",
+      "required_slots": [
+        "HEADBAND",
+        "NECKLACE"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Phy/Str. DEF +35%\nAfter being attacked, reduce own fury by 500",
+      "display_text": "Defense +35%\nAfter being attacked, reduce own fury by 500",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_longen:0c2c858c95c3f220:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:physical_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 35,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:strategy_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 35,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Phy/Str. DEF +35%\nAfter being attacked, reduce own fury by 500"
+        }
+      ],
+      "category": "CHAKRA",
+      "required_slots": [
+        "PENDANT",
+        "AMULET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": [{\"raw_source_clause\": \"After being attacked, reduce own fury by 500\", \"source_id\": \"1381181369304219788\", \"normalization_status\": \"CONFIRMED_MEANING_WITH_EXPLICIT_SOURCE_GAPS_OR_RESIDUALS\", \"trigger\": \"AFTER_BEING_ATTACKED\", \"chance_percent\": null, \"chance_status\": \"NOT_STATED\", \"duration_rounds\": null, \"duration_status\": \"NOT_FOUND\", \"review_queue_ids\": [], \"target\": {\"side\": \"SELF\"}, \"resolution_order\": [\"RESOLVE_RECEIVED_ATTACK\", \"ACTIVATION_ROLL_IF_STATED\", \"RESOLVE_ACCESSORY_EFFECT\"], \"kind\": \"MODIFY_FURY\", \"value\": -500}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Phy/Str. DEF +35%\nAfter being attacked, reduce own fury by 500"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Damage after attack +25%\nControl skill success rate +25%",
+      "display_text": "Final Damage +25%\nControl Rate +25%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_longen:e5caf82f84a6d830:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:final_damage",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 25,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 25,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Damage after attack +25%\nControl skill success rate +25%"
+        }
+      ],
+      "category": "AGILITY",
+      "required_slots": [
+        "BANGLE",
+        "BRACELET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Control success rate +20%\nReduce enemy ATK −20%",
+      "display_text": "Control Rate +20%\nWeaken Enemy Attack −20%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_longen:8dc9f94df829c71f:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:weaken_enemy_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Control success rate +20%\nReduce enemy ATK −20%"
+        }
+      ],
+      "category": "POWER",
+      "required_slots": [
+        "GLOVES",
+        "RING"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    }
+  ],
+  "full_set_bonus": {
+    "stage": "BASE",
+    "source_text": "Attack +35%\nAvoid-Injury Rate +40%",
+    "display_text": "Attack +35%\nAvoid Injury Rate +40%",
+    "effects": [
+      {
+        "id": "effect:intake:accessory_set_longen:29f3f95d33fb8a9c:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 35,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Attack +35%\nAvoid-Injury Rate +40%"
+      }
+    ],
+    "required_pieces": 8,
+    "documented_mechanics_json": "{\"mechanics\": []}"
+  },
+  "variants": [],
+  "official_name": "Longen"
+}

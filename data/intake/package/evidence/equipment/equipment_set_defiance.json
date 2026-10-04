@@ -1,0 +1,864 @@
+{
+  "intake_schema_version": "equipment-intake/1.0",
+  "scope": "Authorized Equipment Batch 02, Tarrasque to Pain inclusive; stop at Pain",
+  "batch_id": "equipment-batch-02",
+  "set_name": "Defiance",
+  "slug": "defiance",
+  "category": "EQUIPMENT",
+  "classification_confidence": "HIGH",
+  "classification_evidence": [
+    "Six Equipment stat cells, eight mapped piece identities, 2/4/6 set bonuses",
+    "Other sheet is four paired Accessory stat cells with pair/full 8-effect bonuses; excluded before stage detection"
+  ],
+  "release_status": {
+    "value": "RELEASED",
+    "basis": "Explicit Gear listing in archived official Persian Merchant event; historical availability only",
+    "evidence_source_ids": [
+      "release-context-1538206275492388904"
+    ],
+    "platform_scope": null,
+    "original_release_date": null
+  },
+  "source_context": {
+    "server_name": "Ninja World online",
+    "server_id": "606786856411201566",
+    "parent_channel_name_observed": "gear-and-accessories",
+    "parent_channel_id": "1351920147572719707",
+    "thread_name": "Defiance",
+    "thread_id": "1370349981478686771",
+    "thread_url": "https://discord.com/channels/606786856411201566/1351920147572719707/threads/1370349981478686771",
+    "author_display_name": "瑪格麗塔",
+    "acquired_on": "2026-10-02",
+    "method": "Authenticated read-only Discord DOM; original attachment download; manual visual extraction"
+  },
+  "source_dates": [
+    "2025-05-09T10:41:45.124Z"
+  ],
+  "sources": [
+    {
+      "source_id": "equipment-base",
+      "metadata_file": "sources/equipment-base.json",
+      "message_id": "1370350022029475891",
+      "message_url": "https://discord.com/channels/606786856411201566/1370349981478686771/1370350022029475891",
+      "source_date_utc": "2025-05-09T10:41:45.124Z",
+      "category": "EQUIPMENT",
+      "usage": "canonical_stage_data"
+    },
+    {
+      "source_id": "accessory-evidence-2",
+      "metadata_file": "sources/accessory-evidence-2.json",
+      "message_id": "1381182759057494018",
+      "message_url": "https://discord.com/channels/606786856411201566/1370349981478686771/1381182759057494018",
+      "source_date_utc": "2025-06-08T08:07:10.894Z",
+      "category": "ACCESSORY",
+      "usage": "excluded_accessory_classification_evidence"
+    }
+  ],
+  "release_context_sources": [
+    {
+      "source_id": "release-context-1538206275492388904",
+      "metadata_file": "sources/release-context-1538206275492388904.json",
+      "message_id": "1538206275492388904",
+      "message_url": "https://discord.com/channels/606786856411201566/1082687494014894162/1538206275492388904",
+      "evidence_kind": "ARCHIVED_EVENT_GEAR_LIST"
+    }
+  ],
+  "pieces": [
+    {
+      "piece_identity": "kunai",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:defiance_kunai",
+      "asset": {
+        "filename": "defiance-kunai.jpg",
+        "path": "assets/cropped/defiance-kunai.jpg",
+        "application_asset_id": "asset:equipment:defiance:kunai",
+        "application_relative_path": "images/equipment/defiance-kunai.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "kunai",
+          "filename": "defiance-kunai.jpg",
+          "path": "assets/cropped/defiance-kunai.jpg",
+          "source": "assets/originals/1370350022029475891-1370350021773627484-Defiance.png",
+          "box_xyxy_exclusive": [
+            173,
+            36,
+            288,
+            151
+          ],
+          "dimensions": [
+            115,
+            115
+          ],
+          "sha256": "399a1a622e8d7fffc0d93541de5cb9947c74548a579b9a71afa57da4a1bd4846",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "shuriken",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:defiance_shuriken",
+      "asset": {
+        "filename": "defiance-shuriken.jpg",
+        "path": "assets/cropped/defiance-shuriken.jpg",
+        "application_asset_id": "asset:equipment:defiance:shuriken",
+        "application_relative_path": "images/equipment/defiance-shuriken.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "shuriken",
+          "filename": "defiance-shuriken.jpg",
+          "path": "assets/cropped/defiance-shuriken.jpg",
+          "source": "assets/originals/1370350022029475891-1370350021773627484-Defiance.png",
+          "box_xyxy_exclusive": [
+            307,
+            36,
+            422,
+            151
+          ],
+          "dimensions": [
+            115,
+            115
+          ],
+          "sha256": "6421c079a3407d40c6d9cb3e7fad0219eb67b1cdeca8c62177b68b221bcdd6f0",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "headband",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:defiance_headband",
+      "asset": {
+        "filename": "defiance-headband.jpg",
+        "path": "assets/cropped/defiance-headband.jpg",
+        "application_asset_id": "asset:equipment:defiance:headband",
+        "application_relative_path": "images/equipment/defiance-headband.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "headband",
+          "filename": "defiance-headband.jpg",
+          "path": "assets/cropped/defiance-headband.jpg",
+          "source": "assets/originals/1370350022029475891-1370350021773627484-Defiance.png",
+          "box_xyxy_exclusive": [
+            763,
+            36,
+            878,
+            151
+          ],
+          "dimensions": [
+            115,
+            115
+          ],
+          "sha256": "b3439709247c6634dbdd696920e850746cc38a09941edc24998e944fd80b27d6",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "armor",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:defiance_armor",
+      "asset": {
+        "filename": "defiance-armor.jpg",
+        "path": "assets/cropped/defiance-armor.jpg",
+        "application_asset_id": "asset:equipment:defiance:armor",
+        "application_relative_path": "images/equipment/defiance-armor.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "armor",
+          "filename": "defiance-armor.jpg",
+          "path": "assets/cropped/defiance-armor.jpg",
+          "source": "assets/originals/1370350022029475891-1370350021773627484-Defiance.png",
+          "box_xyxy_exclusive": [
+            897,
+            36,
+            1012,
+            151
+          ],
+          "dimensions": [
+            115,
+            115
+          ],
+          "sha256": "c661ae5ab6df7a1c756ad50ae6d0d2911740880dffc603f286124e4cd39bed3c",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "scroll",
+      "piece_stat": "strategy_attack",
+      "source_stat_label": "Strategy Attack",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:defiance_scroll",
+      "asset": {
+        "filename": "defiance-scroll.jpg",
+        "path": "assets/cropped/defiance-scroll.jpg",
+        "application_asset_id": "asset:equipment:defiance:scroll",
+        "application_relative_path": "images/equipment/defiance-scroll.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "scroll",
+          "filename": "defiance-scroll.jpg",
+          "path": "assets/cropped/defiance-scroll.jpg",
+          "source": "assets/originals/1370350022029475891-1370350021773627484-Defiance.png",
+          "box_xyxy_exclusive": [
+            240,
+            289,
+            355,
+            405
+          ],
+          "dimensions": [
+            115,
+            116
+          ],
+          "sha256": "11bcad61e1424eb92b0edc165112f7fbba7753e0e962f1152e00749764c2badb",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "cloak",
+      "piece_stat": "strategy_defense",
+      "source_stat_label": "Strategy Defense",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:defiance_cloak",
+      "asset": {
+        "filename": "defiance-cloak.jpg",
+        "path": "assets/cropped/defiance-cloak.jpg",
+        "application_asset_id": "asset:equipment:defiance:cloak",
+        "application_relative_path": "images/equipment/defiance-cloak.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "cloak",
+          "filename": "defiance-cloak.jpg",
+          "path": "assets/cropped/defiance-cloak.jpg",
+          "source": "assets/originals/1370350022029475891-1370350021773627484-Defiance.png",
+          "box_xyxy_exclusive": [
+            830,
+            289,
+            945,
+            405
+          ],
+          "dimensions": [
+            115,
+            116
+          ],
+          "sha256": "1bb7d0f12948c45b14b1a6922fd518709f2540d43aa9b15b90af9dca45b7d8c4",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "boots",
+      "piece_stat": "speed",
+      "source_stat_label": "Speed",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:defiance_boots",
+      "asset": {
+        "filename": "defiance-boots.jpg",
+        "path": "assets/cropped/defiance-boots.jpg",
+        "application_asset_id": "asset:equipment:defiance:boots",
+        "application_relative_path": "images/equipment/defiance-boots.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "boots",
+          "filename": "defiance-boots.jpg",
+          "path": "assets/cropped/defiance-boots.jpg",
+          "source": "assets/originals/1370350022029475891-1370350021773627484-Defiance.png",
+          "box_xyxy_exclusive": [
+            240,
+            543,
+            355,
+            659
+          ],
+          "dimensions": [
+            115,
+            116
+          ],
+          "sha256": "9be27fa80c8f797ef4d42b2e3b8e1521557808cdb89e0774fca6bfaa903824d7",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "belt",
+      "piece_stat": "power",
+      "source_stat_label": "Power",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:defiance_belt",
+      "asset": {
+        "filename": "defiance-belt.jpg",
+        "path": "assets/cropped/defiance-belt.jpg",
+        "application_asset_id": "asset:equipment:defiance:belt",
+        "application_relative_path": "images/equipment/defiance-belt.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "belt",
+          "filename": "defiance-belt.jpg",
+          "path": "assets/cropped/defiance-belt.jpg",
+          "source": "assets/originals/1370350022029475891-1370350021773627484-Defiance.png",
+          "box_xyxy_exclusive": [
+            830,
+            543,
+            945,
+            659
+          ],
+          "dimensions": [
+            115,
+            116
+          ],
+          "sha256": "e9d6a967b6f64479086b66b5e2a22633689c47728a9d73f6576621d44e35832b",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    }
+  ],
+  "stages": [
+    {
+      "stage": "BASE",
+      "source_id": "equipment-base",
+      "source_image": "assets/originals/1370350022029475891-1370350021773627484-Defiance.png",
+      "identification_method": "One Equipment sheet; user explicitly instructs single observed version = BASE in this older BASE/R1-only range. Other image classified Accessory, not Equipment R1.",
+      "confidence": "HIGH_OPERATIONAL_WITH_USER_CONTEXT",
+      "piece_stats": [
+        {
+          "piece_identity": "kunai",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 73000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "shuriken",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 73000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "headband",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 73000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "armor",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 73000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "scroll",
+          "stage": "BASE",
+          "piece_stat": "strategy_attack",
+          "source_stat_label": "Strategy Attack",
+          "value": 73000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "cloak",
+          "stage": "BASE",
+          "piece_stat": "strategy_defense",
+          "source_stat_label": "Strategy Defense",
+          "value": 73000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "boots",
+          "stage": "BASE",
+          "piece_stat": "speed",
+          "source_stat_label": "Speed",
+          "value": 73000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "belt",
+          "stage": "BASE",
+          "piece_stat": "power",
+          "source_stat_label": "Power",
+          "value": 730000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "bonuses": [
+        {
+          "required_piece_count": 2,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_english_text": "Chakra +25000, Agility +25000, Avoid injury rate +30%, HP +30%",
+          "static_stats": [
+            {
+              "stat_id": "stat:chakra",
+              "raw_term": "Chakra",
+              "value": 25000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 25000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:avoid_injury",
+              "raw_term": "Avoid injury rate",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:hp",
+              "raw_term": "HP",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual visual transcription; layout line wraps/spacing normalized, wording and numeric source claims retained"
+        },
+        {
+          "required_piece_count": 4,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_english_text": "Chakra +35000, Agility +35000, Power +35000, Damage taken reduction +30%, Weaken enemy's ATK +30%",
+          "static_stats": [
+            {
+              "stat_id": "stat:chakra",
+              "raw_term": "Chakra",
+              "value": 35000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 35000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:power",
+              "raw_term": "Power",
+              "value": 35000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:final_damage_reduction",
+              "raw_term": "Damage taken reduction",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:weaken_enemy_attack",
+              "raw_term": "Weaken enemy's ATK",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual visual transcription; layout line wraps/spacing normalized, wording and numeric source claims retained"
+        },
+        {
+          "required_piece_count": 6,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_english_text": "Power +45000, HP +30%, Dodge Rate +30%, Decrease CC Rate +25%\nAfter released a skill, put self into Position Interchange state for 2 rounds and has 35% chances to put 1 random ally into Position Interchange state for 2 rounds",
+          "static_stats": [
+            {
+              "stat_id": "stat:power",
+              "raw_term": "Power",
+              "value": 45000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:hp",
+              "raw_term": "HP",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": null,
+              "raw_term": "Dodge Rate",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image",
+              "normalization_status": "USER_CONFIRMED",
+              "canonical_stat_name": "Dodge Rate",
+              "canonical_knowledge_reference": "Ninja VOCABULARY K16",
+              "application_mapping": "NOT_REGISTERED",
+              "normal_cap_percent": 90,
+              "can_exceed_cap": false,
+              "counter_stat_id": "stat:hit_rate",
+              "damage_avoidance": "NORMAL_DIRECT_SKILL_DAMAGE",
+              "bypassed_by": [
+                "PIERCE",
+                "PENETRATION"
+              ],
+              "attached_effects_and_prior_DoTs": "Follow own application/tick rules, not universal immunity",
+              "domain_gap_id": "EQ-DG-001",
+              "normalization_provenance": [
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "review_id": "EQ-RQ-011",
+                  "evidence_file": "../../reconciliations/batch-02-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "canonical_stat_name",
+                    "canonical_knowledge_reference",
+                    "normal_cap_percent",
+                    "can_exceed_cap",
+                    "counter_stat_id",
+                    "damage_avoidance",
+                    "bypassed_by"
+                  ]
+                }
+              ],
+              "resolved_review_ids": [
+                "EQ-RQ-011"
+              ]
+            },
+            {
+              "stat_id": "stat:control_resistance",
+              "raw_term": "Decrease CC Rate",
+              "value": 25,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            }
+          ],
+          "effects": [
+            {
+              "type": "APPLY_STATUS",
+              "raw_text": "After released a skill, put self into Position Interchange state for 2 rounds and has 35% chances to put 1 random ally into Position Interchange state for 2 rounds",
+              "raw_text_origin": "IMAGE_ONLY",
+              "origin": "IMAGE_SOURCE_WITH_CONFIRMED_VOCABULARY",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "trigger": "AFTER_SKILL",
+              "timing": "AFTER_SKILL",
+              "target": {
+                "side": "SELF",
+                "selection": "ALL",
+                "include_wearer": true
+              },
+              "chance_percent": null,
+              "chance_scope": null,
+              "duration_rounds": 2,
+              "normalization_provenance": [
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "review_id": "EQ-RQ-002",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "source_actor",
+                    "trigger_actor",
+                    "timing"
+                  ]
+                }
+              ],
+              "status_id": "status:position_interchange",
+              "magnitude_percent": null,
+              "explicit_magnitude_percent": null,
+              "review_ids": []
+            },
+            {
+              "type": "APPLY_STATUS",
+              "raw_text": "After released a skill, put self into Position Interchange state for 2 rounds and has 35% chances to put 1 random ally into Position Interchange state for 2 rounds",
+              "raw_text_origin": "IMAGE_ONLY",
+              "origin": "IMAGE_SOURCE_WITH_CONFIRMED_VOCABULARY",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "trigger": "AFTER_SKILL",
+              "timing": "AFTER_SKILL",
+              "target": {
+                "side": "ALLY",
+                "selection": "RANDOM",
+                "include_wearer": true,
+                "count": 1,
+                "wearer_eligibility": "Same role/nature filters; includes self unless except self"
+              },
+              "chance_percent": 35,
+              "chance_scope": null,
+              "duration_rounds": 2,
+              "normalization_provenance": [
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "review_id": "EQ-RQ-002",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "source_actor",
+                    "trigger_actor",
+                    "timing"
+                  ]
+                },
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "review_id": "EQ-RQ-007",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "target.include_wearer",
+                    "target.selection when named plural group"
+                  ]
+                }
+              ],
+              "status_id": "status:position_interchange",
+              "magnitude_percent": null,
+              "explicit_magnitude_percent": null,
+              "review_ids": []
+            }
+          ],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual visual transcription; layout line wraps/spacing normalized, wording and numeric source claims retained"
+        }
+      ],
+      "other_effects_raw": null
+    }
+  ],
+  "stage_detection": {
+    "observed": [
+      "BASE"
+    ],
+    "not_acquired": [
+      "R1"
+    ],
+    "known_stage_context": {
+      "authority": "DIRECT_USER_REQUEST",
+      "evidence_file": "../../batches/equipment-batch-02/scope.json",
+      "r2_exists": false,
+      "r1_exists": null,
+      "r1_note": "User confirms older range can have R1 and several do; per-set existence not established by this source"
+    },
+    "no_values_inferred_for_missing_stages": true,
+    "accessory_image_not_used_as_equipment_stage": true
+  },
+  "excluded_material": [
+    {
+      "source_id": "accessory-evidence-2",
+      "category": "ACCESSORY",
+      "manifest_created": false,
+      "reason": "Preserved only for classification; no Accessory intake created"
+    }
+  ],
+  "asset_naming_convention": {
+    "pattern": "<lowercase-hyphenated-set-slug>-<english-piece>.jpg",
+    "stage_suffix": false,
+    "read_only_references": [
+      "data/assets.json",
+      "assets/images/equipment/izanami-kunai.jpg",
+      "assets/images/equipment/iron-will-kunai.jpg"
+    ],
+    "folder_slug_decision": "Observed thread names normalized lowercase/hyphen; MEKA image title retained as alias of renamed Mekansm thread"
+  },
+  "issues": [
+    "EQ-SI-013"
+  ],
+  "review_queue": [],
+  "domain_gaps": [
+    "EQ-DG-001"
+  ],
+  "quality": {
+    "originals_sha256_verified": true,
+    "originals_full_and_untouched": true,
+    "crop_count": 8,
+    "visual_qa": "PASS",
+    "image_only_extraction": [
+      "piece stats",
+      "2/4/6 bonuses",
+      "mechanics/percentages/durations",
+      "eight piece artworks"
+    ],
+    "missing_information": [
+      "R1 source, where R1 exists",
+      "Original release date and platform",
+      "Explicit missing fields and semantic residuals in source/review queues"
+    ],
+    "application_data_used_to_fill_missing_values": false
+  },
+  "source_metadata_index": "sources/source-register.json",
+  "semantic_reconciliation": {
+    "id": "equipment-batch-02-user-reconciliation",
+    "date": "2026-10-02",
+    "evidence_file": "../../reconciliations/batch-02-user-clarifications/user-clarifications.json",
+    "status": "RESOLVED",
+    "raw_source_preserved": true,
+    "images_preserved": true,
+    "piece_stats_preserved": true,
+    "source_static_bonus_values_preserved": true
+  },
+  "review_resolutions": [
+    {
+      "id": "EQ-RQ-011",
+      "status": "RESOLVED",
+      "residual_id": null,
+      "evidence_file": "../../reconciliations/batch-02-user-clarifications/user-clarifications.json"
+    }
+  ]
+}

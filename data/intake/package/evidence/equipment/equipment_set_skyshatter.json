@@ -1,0 +1,715 @@
+{
+  "intake_schema_version": "equipment-intake/1.0",
+  "scope": "Batch04: Heroism exclusive, Devout through Stormrage inclusive; STOP",
+  "batch_id": "equipment-batch-04",
+  "set_name": "Skyshatter",
+  "slug": "skyshatter",
+  "category": "EQUIPMENT",
+  "classification_confidence": "HIGH",
+  "classification_evidence": [
+    "Six Equipment stat cells; eight English pieces; 2/4/6 bonus blocks",
+    "Other images classified separately; Accessories not counted as Equipment R1"
+  ],
+  "release_status": {
+    "value": "UNKNOWN",
+    "basis": "Historical upcoming Gear announcements (Skyshatter/Darkmantle) or Accessory-only Hallowed listing observed; no actual completed Equipment release/availability statement acquired, so current status UNKNOWN",
+    "evidence_source_ids": [],
+    "original_release_date": null,
+    "context_source_ids": [
+      "release-context-1058055451360628737",
+      "release-context-1014566133497598063",
+      "release-context-1003694542513520740",
+      "release-context-914910516676284426"
+    ],
+    "historical_equipment_announcements_observed": true
+  },
+  "source_context": {
+    "server_name": "Ninja World online",
+    "server_id": "606786856411201566",
+    "parent_channel_name_observed": "gear-and-accessories",
+    "parent_channel_id": "1351920147572719707",
+    "thread_name": "Skyshatter",
+    "thread_id": "1369220084618498088",
+    "thread_url": "https://discord.com/channels/606786856411201566/1369220084618498088",
+    "parent_thread_creation_date_utc": "2025-05-06T07:51:47.052Z",
+    "author_display_name": "瑪格麗塔",
+    "acquired_on": "2026-10-02",
+    "method": "Authenticated read-only Discord visible DOM; native attachment download; manual full-original visual extraction"
+  },
+  "source_dates": [
+    "2025-05-06T07:51:57.883Z"
+  ],
+  "sources": [
+    {
+      "source_id": "source-image-1",
+      "metadata_file": "sources/source-image-1.json",
+      "message_id": "1369220130046869534",
+      "message_url": "https://discord.com/channels/606786856411201566/1369220084618498088/1369220130046869534",
+      "source_date_utc": "2025-05-06T07:51:57.883Z",
+      "category": "EQUIPMENT",
+      "usage": "canonical_stage_data"
+    }
+  ],
+  "pieces": [
+    {
+      "piece_identity": "kunai",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:skyshatter_kunai",
+      "asset": {
+        "filename": "skyshatter-kunai.jpg",
+        "path": "assets/cropped/skyshatter-kunai.jpg",
+        "application_asset_id": "asset:equipment:skyshatter:kunai",
+        "application_relative_path": "images/equipment/skyshatter-kunai.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "kunai",
+          "filename": "skyshatter-kunai.jpg",
+          "path": "assets/cropped/skyshatter-kunai.jpg",
+          "source": "assets/originals/1369220130046869534-1369220129589821550-sky.png",
+          "box_xyxy_exclusive": [
+            199,
+            36,
+            290,
+            126
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "91f8efbbc565bfec0a3fc3000732d1256acde907214fb830097a10d81eebbc9c",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "shuriken",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:skyshatter_shuriken",
+      "asset": {
+        "filename": "skyshatter-shuriken.jpg",
+        "path": "assets/cropped/skyshatter-shuriken.jpg",
+        "application_asset_id": "asset:equipment:skyshatter:shuriken",
+        "application_relative_path": "images/equipment/skyshatter-shuriken.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "shuriken",
+          "filename": "skyshatter-shuriken.jpg",
+          "path": "assets/cropped/skyshatter-shuriken.jpg",
+          "source": "assets/originals/1369220130046869534-1369220129589821550-sky.png",
+          "box_xyxy_exclusive": [
+            307,
+            36,
+            398,
+            126
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "58bcf7a2624eeb2a247d9ab26ea2f202511592b0ce289a7f4a3cf05a08ede38d",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS_SOURCE_LIMITED",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": true,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "headband",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:skyshatter_headband",
+      "asset": {
+        "filename": "skyshatter-headband.jpg",
+        "path": "assets/cropped/skyshatter-headband.jpg",
+        "application_asset_id": "asset:equipment:skyshatter:headband",
+        "application_relative_path": "images/equipment/skyshatter-headband.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "headband",
+          "filename": "skyshatter-headband.jpg",
+          "path": "assets/cropped/skyshatter-headband.jpg",
+          "source": "assets/originals/1369220130046869534-1369220129589821550-sky.png",
+          "box_xyxy_exclusive": [
+            789,
+            36,
+            880,
+            126
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "d4c9e60a5565bb88bfb4dfd62ee685a60ad6f5e156e9707bfa637023c052a60d",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "armor",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:skyshatter_armor",
+      "asset": {
+        "filename": "skyshatter-armor.jpg",
+        "path": "assets/cropped/skyshatter-armor.jpg",
+        "application_asset_id": "asset:equipment:skyshatter:armor",
+        "application_relative_path": "images/equipment/skyshatter-armor.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "armor",
+          "filename": "skyshatter-armor.jpg",
+          "path": "assets/cropped/skyshatter-armor.jpg",
+          "source": "assets/originals/1369220130046869534-1369220129589821550-sky.png",
+          "box_xyxy_exclusive": [
+            897,
+            36,
+            988,
+            126
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "2cdba9a806b0661cb667197c4173af215171b825fcb4781bcba92d8fde0aaa4a",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "scroll",
+      "piece_stat": "strategy_attack",
+      "source_stat_label": "Strategy Attack",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:skyshatter_scroll",
+      "asset": {
+        "filename": "skyshatter-scroll.jpg",
+        "path": "assets/cropped/skyshatter-scroll.jpg",
+        "application_asset_id": "asset:equipment:skyshatter:scroll",
+        "application_relative_path": "images/equipment/skyshatter-scroll.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "scroll",
+          "filename": "skyshatter-scroll.jpg",
+          "path": "assets/cropped/skyshatter-scroll.jpg",
+          "source": "assets/originals/1369220130046869534-1369220129589821550-sky.png",
+          "box_xyxy_exclusive": [
+            253,
+            265,
+            344,
+            355
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "ea7dd15c41ce2c2ff2de6a1750736c2af5c28e23935ab16af8d52c6ac1c13a32",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "cloak",
+      "piece_stat": "strategy_defense",
+      "source_stat_label": "Strategy Defense",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:skyshatter_cloak",
+      "asset": {
+        "filename": "skyshatter-cloak.jpg",
+        "path": "assets/cropped/skyshatter-cloak.jpg",
+        "application_asset_id": "asset:equipment:skyshatter:cloak",
+        "application_relative_path": "images/equipment/skyshatter-cloak.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "cloak",
+          "filename": "skyshatter-cloak.jpg",
+          "path": "assets/cropped/skyshatter-cloak.jpg",
+          "source": "assets/originals/1369220130046869534-1369220129589821550-sky.png",
+          "box_xyxy_exclusive": [
+            843,
+            265,
+            934,
+            355
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "ae659bc4ad590725130e65b5fe94d690031d25e390f661b6c4eda3656d151328",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "boots",
+      "piece_stat": "speed",
+      "source_stat_label": "Speed",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:skyshatter_boots",
+      "asset": {
+        "filename": "skyshatter-boots.jpg",
+        "path": "assets/cropped/skyshatter-boots.jpg",
+        "application_asset_id": "asset:equipment:skyshatter:boots",
+        "application_relative_path": "images/equipment/skyshatter-boots.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "boots",
+          "filename": "skyshatter-boots.jpg",
+          "path": "assets/cropped/skyshatter-boots.jpg",
+          "source": "assets/originals/1369220130046869534-1369220129589821550-sky.png",
+          "box_xyxy_exclusive": [
+            253,
+            497,
+            344,
+            587
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "57b5cdc22c539130aacae25699513e161142003232f8c772c93b316d03b898a1",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "belt",
+      "piece_stat": "power",
+      "source_stat_label": "Power",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:skyshatter_belt",
+      "asset": {
+        "filename": "skyshatter-belt.jpg",
+        "path": "assets/cropped/skyshatter-belt.jpg",
+        "application_asset_id": "asset:equipment:skyshatter:belt",
+        "application_relative_path": "images/equipment/skyshatter-belt.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "belt",
+          "filename": "skyshatter-belt.jpg",
+          "path": "assets/cropped/skyshatter-belt.jpg",
+          "source": "assets/originals/1369220130046869534-1369220129589821550-sky.png",
+          "box_xyxy_exclusive": [
+            843,
+            497,
+            934,
+            587
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "de8f614b7be6ab73b12f0df9d26ed9f0118104bcfa1b030f14f1be9f13251696",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    }
+  ],
+  "stages": [
+    {
+      "stage": "BASE",
+      "source_id": "source-image-1",
+      "stage_origin": "One Equipment image after classifying attachments; historical range BASE/R1 only per user",
+      "piece_stats": [
+        {
+          "piece_identity": "kunai",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 32000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "shuriken",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 32000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "headband",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 30000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "armor",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 30000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "scroll",
+          "stage": "BASE",
+          "piece_stat": "strategy_attack",
+          "source_stat_label": "Strategy Attack",
+          "value": 32000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "cloak",
+          "stage": "BASE",
+          "piece_stat": "strategy_defense",
+          "source_stat_label": "Strategy Defense",
+          "value": 32000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "boots",
+          "stage": "BASE",
+          "piece_stat": "speed",
+          "source_stat_label": "Speed",
+          "value": 32000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "belt",
+          "stage": "BASE",
+          "piece_stat": "power",
+          "source_stat_label": "Power",
+          "value": 350000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "bonuses": [
+        {
+          "required_piece_count": 2,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Punch Rate +20%, Damage Rate +30%",
+          "static_stats": [
+            {
+              "stat_id": "stat:punch_rate",
+              "raw_term": "Punch Rate",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            },
+            {
+              "stat_id": "stat:damage_rate",
+              "raw_term": "Damage Rate",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; line wraps/spaces normalized; historical words/typos/values retained. Interpretation separate."
+        },
+        {
+          "required_piece_count": 4,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Agility +18000, Attack +20%, Damage taken reduction +30%",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 18000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            },
+            {
+              "stat_id": "stat:attack",
+              "raw_term": "Attack",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            },
+            {
+              "stat_id": "stat:final_damage_reduction",
+              "raw_term": "Damage taken reduction",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; line wraps/spaces normalized; historical words/typos/values retained. Interpretation separate."
+        },
+        {
+          "required_piece_count": 6,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Agility +25000, Avoid-Injury Rate +40%, After recieving attack 40% chance to gain Super Dodge for 1 round",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 25000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            },
+            {
+              "stat_id": "stat:avoid_injury",
+              "raw_term": "Avoid-Injury Rate",
+              "value": 40,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            }
+          ],
+          "effects": [
+            {
+              "type": "APPLY_STATUS",
+              "raw_text": "After recieving attack 40% chance to gain Super Dodge for 1 round",
+              "raw_text_origin": "IMAGE_ONLY",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "timing": "AFTER_ATTACKED",
+              "trigger": "AFTER_ATTACKED",
+              "target": {
+                "side": "SELF",
+                "selection": "ALL",
+                "include_wearer": true
+              },
+              "chance_percent": 40,
+              "chance_scope": "PER_ACTIVATION",
+              "duration_rounds": 1,
+              "normalization_provenance": [
+                {
+                  "authority": "LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES",
+                  "reference": "../../VOCABULARY.md",
+                  "limits": "Numbers/raw from original image; missing target/timing/chance scope remain UNKNOWN/null. No new occurrence confirmation inferred."
+                }
+              ],
+              "status_id": "status:super_dodge",
+              "removal_policy": "CLEANSABLE",
+              "identity_reference": "Ninja K17 / registry status:super_dodge"
+            }
+          ],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; line wraps/spaces normalized; historical words/typos/values retained. Interpretation separate."
+        }
+      ],
+      "other_effects_raw": null
+    }
+  ],
+  "stage_detection": {
+    "observed": [
+      "BASE"
+    ],
+    "not_acquired": [
+      "R1"
+    ],
+    "known_stage_context": {
+      "authority": "DIRECT_USER_REQUEST_PRIOR_SCOPE",
+      "evidence_file": "../../batches/equipment-batch-04/scope.json",
+      "r2_exists": false,
+      "r1_exists": null,
+      "r1_note": "Individual R1 existence unconfirmed; no source acquired, not filled from application"
+    },
+    "equipment_source_image_count": 1,
+    "no_values_inferred_for_missing_stages": true,
+    "accessory_image_not_used_as_equipment_stage": true
+  },
+  "excluded_material": [],
+  "asset_naming_convention": {
+    "pattern": "<lowercase-hyphenated-set-slug>-<english-piece>.jpg",
+    "stage_suffix": false,
+    "read_only_references": [
+      "data/assets.json",
+      "assets/images/equipment/izanami-kunai.jpg"
+    ],
+    "folder_slug_decision": "Exact observed thread/title spelling lowercased; Deatbone preserved without silently changing to Deathbone"
+  },
+  "issues": [
+    "EQ-SI-024",
+    "EQ-SI-025",
+    "EQ-SI-026"
+  ],
+  "review_queue": [],
+  "domain_gaps": [],
+  "quality": {
+    "originals_sha256_verified": true,
+    "originals_full_and_untouched": true,
+    "crop_count": 8,
+    "visual_qa": "PASS_SOURCE_LIMITED",
+    "image_only_extraction": [
+      "eight piece stats",
+      "2/4/6 raw bonus text and numbers",
+      "artwork"
+    ],
+    "missing_information": [
+      "Equipment R1 source if it exists",
+      "Actual release date/availability/platform evidence",
+      "Clause-specific unresolved semantics recorded in Review Queue"
+    ],
+    "application_data_used_to_fill_missing_values": false
+  },
+  "source_metadata_index": "sources/source-register.json",
+  "release_context_sources": [
+    {
+      "source_id": "release-context-1058055451360628737",
+      "metadata_file": "sources/release-context-1058055451360628737.json",
+      "message_id": "1058055451360628737",
+      "message_url": "https://discord.com/channels/606786856411201566/844242950887964692/1058055451360628737",
+      "evidence_kind": "HISTORICAL_UPCOMING_GEAR_AND_ACCESSORY_ANNOUNCEMENT"
+    },
+    {
+      "source_id": "release-context-1014566133497598063",
+      "metadata_file": "sources/release-context-1014566133497598063.json",
+      "message_id": "1014566133497598063",
+      "message_url": "https://discord.com/channels/606786856411201566/844242950887964692/1014566133497598063",
+      "evidence_kind": "HISTORICAL_UPCOMING_NAMES_CATEGORY_UNSPECIFIED"
+    },
+    {
+      "source_id": "release-context-1003694542513520740",
+      "metadata_file": "sources/release-context-1003694542513520740.json",
+      "message_id": "1003694542513520740",
+      "message_url": "https://discord.com/channels/606786856411201566/844242950887964692/1003694542513520740",
+      "evidence_kind": "HISTORICAL_UPCOMING_NAMES_CATEGORY_UNSPECIFIED"
+    },
+    {
+      "source_id": "release-context-914910516676284426",
+      "metadata_file": "sources/release-context-914910516676284426.json",
+      "message_id": "914910516676284426",
+      "message_url": "https://discord.com/channels/606786856411201566/844242950887964692/914910516676284426",
+      "evidence_kind": "HISTORICAL_UPCOMING_GEAR_AND_ACCESSORY_ANNOUNCEMENT"
+    }
+  ],
+  "release_search_evidence_file": "../../batches/equipment-batch-04/search-coverage.json"
+}

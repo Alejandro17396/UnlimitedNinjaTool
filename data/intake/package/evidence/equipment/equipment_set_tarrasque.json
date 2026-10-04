@@ -1,0 +1,878 @@
+{
+  "intake_schema_version": "equipment-intake/1.0",
+  "scope": "Authorized Equipment Batch 02, Tarrasque to Pain inclusive; stop at Pain",
+  "batch_id": "equipment-batch-02",
+  "set_name": "Tarrasque",
+  "slug": "tarrasque",
+  "category": "EQUIPMENT",
+  "classification_confidence": "HIGH",
+  "classification_evidence": [
+    "Six Equipment stat cells, eight mapped piece identities, 2/4/6 set bonuses",
+    "Other sheet is four paired Accessory stat cells with pair/full 8-effect bonuses; excluded before stage detection"
+  ],
+  "release_status": {
+    "value": "RELEASED",
+    "basis": "Explicit Gear listing in archived official Persian Merchant event; historical availability only",
+    "evidence_source_ids": [
+      "release-context-1407743427730346166"
+    ],
+    "platform_scope": null,
+    "original_release_date": null
+  },
+  "source_context": {
+    "server_name": "Ninja World online",
+    "server_id": "606786856411201566",
+    "parent_channel_name_observed": "gear-and-accessories",
+    "parent_channel_id": "1351920147572719707",
+    "thread_name": "Tarrasque",
+    "thread_id": "1370351331390394409",
+    "thread_url": "https://discord.com/channels/606786856411201566/1351920147572719707/threads/1370351331390394409",
+    "author_display_name": "瑪格麗塔",
+    "acquired_on": "2026-10-02",
+    "method": "Authenticated read-only Discord DOM; original attachment download; manual visual extraction"
+  },
+  "source_dates": [
+    "2025-05-09T10:47:08.056Z"
+  ],
+  "sources": [
+    {
+      "source_id": "equipment-base",
+      "metadata_file": "sources/equipment-base.json",
+      "message_id": "1370351376504193106",
+      "message_url": "https://discord.com/channels/606786856411201566/1370351331390394409/1370351376504193106",
+      "source_date_utc": "2025-05-09T10:47:08.056Z",
+      "category": "EQUIPMENT",
+      "usage": "canonical_stage_data"
+    },
+    {
+      "source_id": "accessory-evidence-2",
+      "metadata_file": "sources/accessory-evidence-2.json",
+      "message_id": "1381182800979427430",
+      "message_url": "https://discord.com/channels/606786856411201566/1370351331390394409/1381182800979427430",
+      "source_date_utc": "2025-06-08T08:07:20.889Z",
+      "category": "ACCESSORY",
+      "usage": "excluded_accessory_classification_evidence"
+    }
+  ],
+  "release_context_sources": [
+    {
+      "source_id": "release-context-1407743427730346166",
+      "metadata_file": "sources/release-context-1407743427730346166.json",
+      "message_id": "1407743427730346166",
+      "message_url": "https://discord.com/channels/606786856411201566/1082687494014894162/1407743427730346166",
+      "evidence_kind": "ARCHIVED_EVENT_GEAR_LIST"
+    }
+  ],
+  "pieces": [
+    {
+      "piece_identity": "kunai",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:tarrasque_kunai",
+      "asset": {
+        "filename": "tarrasque-kunai.jpg",
+        "path": "assets/cropped/tarrasque-kunai.jpg",
+        "application_asset_id": "asset:equipment:tarrasque:kunai",
+        "application_relative_path": "images/equipment/tarrasque-kunai.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "kunai",
+          "filename": "tarrasque-kunai.jpg",
+          "path": "assets/cropped/tarrasque-kunai.jpg",
+          "source": "assets/originals/1370351376504193106-1370351375900348508-Tarrasque.png",
+          "box_xyxy_exclusive": [
+            176,
+            36,
+            290,
+            149
+          ],
+          "dimensions": [
+            114,
+            113
+          ],
+          "sha256": "141eb2e60884e0e2db96fa7f93b5669dfdb9c4630138461fcc36e8da980323ba",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "shuriken",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:tarrasque_shuriken",
+      "asset": {
+        "filename": "tarrasque-shuriken.jpg",
+        "path": "assets/cropped/tarrasque-shuriken.jpg",
+        "application_asset_id": "asset:equipment:tarrasque:shuriken",
+        "application_relative_path": "images/equipment/tarrasque-shuriken.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "shuriken",
+          "filename": "tarrasque-shuriken.jpg",
+          "path": "assets/cropped/tarrasque-shuriken.jpg",
+          "source": "assets/originals/1370351376504193106-1370351375900348508-Tarrasque.png",
+          "box_xyxy_exclusive": [
+            307,
+            36,
+            421,
+            149
+          ],
+          "dimensions": [
+            114,
+            113
+          ],
+          "sha256": "75cc7af6e9cef945d034559829cebae92bcc259aa1a63903b9a34cefffa8f0b5",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "headband",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:tarrasque_headband",
+      "asset": {
+        "filename": "tarrasque-headband.jpg",
+        "path": "assets/cropped/tarrasque-headband.jpg",
+        "application_asset_id": "asset:equipment:tarrasque:headband",
+        "application_relative_path": "images/equipment/tarrasque-headband.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "headband",
+          "filename": "tarrasque-headband.jpg",
+          "path": "assets/cropped/tarrasque-headband.jpg",
+          "source": "assets/originals/1370351376504193106-1370351375900348508-Tarrasque.png",
+          "box_xyxy_exclusive": [
+            766,
+            36,
+            880,
+            149
+          ],
+          "dimensions": [
+            114,
+            113
+          ],
+          "sha256": "6e4ed08ca7a8e88e7545957e442cc45c6f61486bdfb59f2451e2ad912c8e52ea",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "armor",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:tarrasque_armor",
+      "asset": {
+        "filename": "tarrasque-armor.jpg",
+        "path": "assets/cropped/tarrasque-armor.jpg",
+        "application_asset_id": "asset:equipment:tarrasque:armor",
+        "application_relative_path": "images/equipment/tarrasque-armor.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "armor",
+          "filename": "tarrasque-armor.jpg",
+          "path": "assets/cropped/tarrasque-armor.jpg",
+          "source": "assets/originals/1370351376504193106-1370351375900348508-Tarrasque.png",
+          "box_xyxy_exclusive": [
+            897,
+            36,
+            1011,
+            149
+          ],
+          "dimensions": [
+            114,
+            113
+          ],
+          "sha256": "d4836bd7b1c64c11eb3297b2fae08407ff16d13fae597861c3e726fd6e512058",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "scroll",
+      "piece_stat": "strategy_attack",
+      "source_stat_label": "Strategy Attack",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:tarrasque_scroll",
+      "asset": {
+        "filename": "tarrasque-scroll.jpg",
+        "path": "assets/cropped/tarrasque-scroll.jpg",
+        "application_asset_id": "asset:equipment:tarrasque:scroll",
+        "application_relative_path": "images/equipment/tarrasque-scroll.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "scroll",
+          "filename": "tarrasque-scroll.jpg",
+          "path": "assets/cropped/tarrasque-scroll.jpg",
+          "source": "assets/originals/1370351376504193106-1370351375900348508-Tarrasque.png",
+          "box_xyxy_exclusive": [
+            242,
+            287,
+            356,
+            401
+          ],
+          "dimensions": [
+            114,
+            114
+          ],
+          "sha256": "93a2ee8cfe3f4df0c45e4f696a37df03bc86ae1882d6d25299f4299f034ec003",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "cloak",
+      "piece_stat": "strategy_defense",
+      "source_stat_label": "Strategy Defense",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:tarrasque_cloak",
+      "asset": {
+        "filename": "tarrasque-cloak.jpg",
+        "path": "assets/cropped/tarrasque-cloak.jpg",
+        "application_asset_id": "asset:equipment:tarrasque:cloak",
+        "application_relative_path": "images/equipment/tarrasque-cloak.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "cloak",
+          "filename": "tarrasque-cloak.jpg",
+          "path": "assets/cropped/tarrasque-cloak.jpg",
+          "source": "assets/originals/1370351376504193106-1370351375900348508-Tarrasque.png",
+          "box_xyxy_exclusive": [
+            832,
+            287,
+            946,
+            401
+          ],
+          "dimensions": [
+            114,
+            114
+          ],
+          "sha256": "8589e324a880585f2dd3e7eab7335495c55ad95dc9b9450e052821b0d8e6db4f",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "boots",
+      "piece_stat": "speed",
+      "source_stat_label": "Speed",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:tarrasque_boots",
+      "asset": {
+        "filename": "tarrasque-boots.jpg",
+        "path": "assets/cropped/tarrasque-boots.jpg",
+        "application_asset_id": "asset:equipment:tarrasque:boots",
+        "application_relative_path": "images/equipment/tarrasque-boots.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "boots",
+          "filename": "tarrasque-boots.jpg",
+          "path": "assets/cropped/tarrasque-boots.jpg",
+          "source": "assets/originals/1370351376504193106-1370351375900348508-Tarrasque.png",
+          "box_xyxy_exclusive": [
+            242,
+            539,
+            356,
+            653
+          ],
+          "dimensions": [
+            114,
+            114
+          ],
+          "sha256": "3670eddbd779b3c9cf306610d896814e9f7c730edc1764cdb52f2570243e5d8f",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "belt",
+      "piece_stat": "power",
+      "source_stat_label": "Power",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:tarrasque_belt",
+      "asset": {
+        "filename": "tarrasque-belt.jpg",
+        "path": "assets/cropped/tarrasque-belt.jpg",
+        "application_asset_id": "asset:equipment:tarrasque:belt",
+        "application_relative_path": "images/equipment/tarrasque-belt.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "belt",
+          "filename": "tarrasque-belt.jpg",
+          "path": "assets/cropped/tarrasque-belt.jpg",
+          "source": "assets/originals/1370351376504193106-1370351375900348508-Tarrasque.png",
+          "box_xyxy_exclusive": [
+            832,
+            539,
+            946,
+            653
+          ],
+          "dimensions": [
+            114,
+            114
+          ],
+          "sha256": "3e310a7692e73d3e36c14e27efacc6d009cbd4418be0683c5ccbe6f7f41e5085",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    }
+  ],
+  "stages": [
+    {
+      "stage": "BASE",
+      "source_id": "equipment-base",
+      "source_image": "assets/originals/1370351376504193106-1370351375900348508-Tarrasque.png",
+      "identification_method": "One Equipment sheet; user explicitly instructs single observed version = BASE in this older BASE/R1-only range. Other image classified Accessory, not Equipment R1.",
+      "confidence": "HIGH_OPERATIONAL_WITH_USER_CONTEXT",
+      "piece_stats": [
+        {
+          "piece_identity": "kunai",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 73500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "shuriken",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 73500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "headband",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 73500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "armor",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 73500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "scroll",
+          "stage": "BASE",
+          "piece_stat": "strategy_attack",
+          "source_stat_label": "Strategy Attack",
+          "value": 73500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "cloak",
+          "stage": "BASE",
+          "piece_stat": "strategy_defense",
+          "source_stat_label": "Strategy Defense",
+          "value": 73500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "boots",
+          "stage": "BASE",
+          "piece_stat": "speed",
+          "source_stat_label": "Speed",
+          "value": 73500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "belt",
+          "stage": "BASE",
+          "piece_stat": "power",
+          "source_stat_label": "Power",
+          "value": 735000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "bonuses": [
+        {
+          "required_piece_count": 2,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_english_text": "Damage rate +40%\nAfter released a skill, decrease all enemies avoid injury rate by 30% for 2 rounds",
+          "static_stats": [
+            {
+              "stat_id": "stat:damage_rate",
+              "raw_term": "Damage rate",
+              "value": 40,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            }
+          ],
+          "effects": [
+            {
+              "type": "MODIFY_STAT",
+              "raw_text": "After released a skill, decrease all enemies avoid injury rate by 30% for 2 rounds",
+              "raw_text_origin": "IMAGE_ONLY",
+              "origin": "IMAGE_SOURCE_WITH_CONFIRMED_VOCABULARY",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "trigger": "AFTER_SKILL",
+              "timing": "AFTER_SKILL",
+              "target": {
+                "side": "ENEMY",
+                "selection": "ALL",
+                "include_wearer": false
+              },
+              "chance_percent": null,
+              "chance_scope": null,
+              "duration_rounds": 2,
+              "normalization_provenance": [
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "review_id": "EQ-RQ-002",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "source_actor",
+                    "trigger_actor",
+                    "timing"
+                  ]
+                }
+              ],
+              "stat_id": "stat:avoid_injury",
+              "value": -30,
+              "unit": "PERCENT_POINTS",
+              "review_ids": []
+            }
+          ],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual visual transcription; layout line wraps/spacing normalized, wording and numeric source claims retained"
+        },
+        {
+          "required_piece_count": 4,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_english_text": "Agility +25000, Attack +30%\nAfter released a skill, makes 1 random enemy enter upwind state for 2 rounds",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 25000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:attack",
+              "raw_term": "Attack",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            }
+          ],
+          "effects": [
+            {
+              "type": "APPLY_STATUS",
+              "raw_text": "After released a skill, makes 1 random enemy enter upwind state for 2 rounds",
+              "raw_text_origin": "IMAGE_ONLY",
+              "origin": "IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "trigger": "AFTER_SKILL",
+              "timing": "AFTER_SKILL",
+              "target": {
+                "side": "ENEMY",
+                "selection": "RANDOM",
+                "include_wearer": false,
+                "count": 1
+              },
+              "chance_percent": null,
+              "chance_scope": null,
+              "duration_rounds": 2,
+              "normalization_provenance": [
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "review_id": "EQ-RQ-002",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "source_actor",
+                    "trigger_actor",
+                    "timing"
+                  ]
+                },
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "review_id": "EQ-RQ-016",
+                  "evidence_file": "../../reconciliations/batch-02-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "magnitude_percent",
+                    "magnitude_origin",
+                    "removal_policy",
+                    "status_definition_context"
+                  ]
+                }
+              ],
+              "status_id": "status:upwind",
+              "magnitude_percent": 30,
+              "explicit_magnitude_percent": null,
+              "registry_context": {
+                "default_magnitude_percent": 30,
+                "authority": "READ_ONLY_REGISTRY_CONTEXT_NOT_SOURCE_VALUE"
+              },
+              "magnitude_origin": "USER_CONFIRMED_GUIDE_DEFAULT",
+              "removal_policy": "UNCLEANSABLE",
+              "status_definition_context": {
+                "purpose": "Definition of applied status, not extra standalone stat applications",
+                "apply_once_via_status": true,
+                "mechanics": [
+                  {
+                    "stat_id": "stat:healing_rate",
+                    "value": -30,
+                    "unit": "PERCENT_POINTS"
+                  },
+                  {
+                    "stat_id": "stat:control_resistance",
+                    "value": -30,
+                    "unit": "PERCENT_POINTS"
+                  }
+                ]
+              },
+              "resolved_review_ids": [
+                "EQ-RQ-016"
+              ],
+              "review_ids": []
+            }
+          ],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual visual transcription; layout line wraps/spacing normalized, wording and numeric source claims retained"
+        },
+        {
+          "required_piece_count": 6,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_english_text": "Agility +30000, Weaken enemy's ATK +30%, Weaken enemy's DEF +35%\nAfter released a skill, has 60% chances to make ally assaulter enter 15% acceleration(cannot be dispelled) for 2 rounds",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 30000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:weaken_enemy_attack",
+              "raw_term": "Weaken enemy's ATK",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:ignore_defense",
+              "raw_term": "Weaken enemy's DEF",
+              "value": 35,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            }
+          ],
+          "effects": [
+            {
+              "type": "APPLY_STATUS",
+              "raw_text": "After released a skill, has 60% chances to make ally assaulter enter 15% acceleration(cannot be dispelled) for 2 rounds",
+              "raw_text_origin": "IMAGE_ONLY",
+              "origin": "IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "trigger": "AFTER_SKILL",
+              "timing": "AFTER_SKILL",
+              "target": {
+                "side": "ALLY",
+                "selection": "ALL",
+                "include_wearer": true,
+                "role": "ASSAULTER",
+                "wearer_eligibility": "Same role/nature filters; includes self unless except self"
+              },
+              "chance_percent": 60,
+              "chance_scope": "PER_TARGET",
+              "duration_rounds": 2,
+              "normalization_provenance": [
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "review_id": "EQ-RQ-002",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "source_actor",
+                    "trigger_actor",
+                    "timing"
+                  ]
+                },
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "review_id": "EQ-RQ-007",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "target.include_wearer",
+                    "target.selection when named plural group"
+                  ]
+                },
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "review_id": "EQ-RQ-008",
+                  "evidence_file": "../../reconciliations/batch-02-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "target.selection",
+                    "target.include_wearer"
+                  ]
+                },
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "review_id": "EQ-RQ-009",
+                  "evidence_file": "../../reconciliations/batch-02-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "chance_scope",
+                    "roll_semantics"
+                  ]
+                }
+              ],
+              "status_id": "status:acceleration",
+              "magnitude_percent": 15,
+              "explicit_magnitude_percent": 15,
+              "cannot_be_dispelled": true,
+              "roll_semantics": {
+                "independent_roll_per_eligible_target": true,
+                "some_or_all_or_none_can_succeed": true
+              },
+              "resolved_review_ids": [
+                "EQ-RQ-008",
+                "EQ-RQ-009"
+              ],
+              "review_ids": []
+            }
+          ],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual visual transcription; layout line wraps/spacing normalized, wording and numeric source claims retained"
+        }
+      ],
+      "other_effects_raw": null
+    }
+  ],
+  "stage_detection": {
+    "observed": [
+      "BASE"
+    ],
+    "not_acquired": [
+      "R1"
+    ],
+    "known_stage_context": {
+      "authority": "DIRECT_USER_REQUEST",
+      "evidence_file": "../../batches/equipment-batch-02/scope.json",
+      "r2_exists": false,
+      "r1_exists": null,
+      "r1_note": "User confirms older range can have R1 and several do; per-set existence not established by this source"
+    },
+    "no_values_inferred_for_missing_stages": true,
+    "accessory_image_not_used_as_equipment_stage": true
+  },
+  "excluded_material": [
+    {
+      "source_id": "accessory-evidence-2",
+      "category": "ACCESSORY",
+      "manifest_created": false,
+      "reason": "Preserved only for classification; no Accessory intake created"
+    }
+  ],
+  "asset_naming_convention": {
+    "pattern": "<lowercase-hyphenated-set-slug>-<english-piece>.jpg",
+    "stage_suffix": false,
+    "read_only_references": [
+      "data/assets.json",
+      "assets/images/equipment/izanami-kunai.jpg",
+      "assets/images/equipment/iron-will-kunai.jpg"
+    ],
+    "folder_slug_decision": "Observed thread names normalized lowercase/hyphen; MEKA image title retained as alias of renamed Mekansm thread"
+  },
+  "issues": [
+    "EQ-SI-013"
+  ],
+  "review_queue": [],
+  "domain_gaps": [],
+  "quality": {
+    "originals_sha256_verified": true,
+    "originals_full_and_untouched": true,
+    "crop_count": 8,
+    "visual_qa": "PASS",
+    "image_only_extraction": [
+      "piece stats",
+      "2/4/6 bonuses",
+      "mechanics/percentages/durations",
+      "eight piece artworks"
+    ],
+    "missing_information": [
+      "R1 source, where R1 exists",
+      "Original release date and platform",
+      "Explicit missing fields and semantic residuals in source/review queues"
+    ],
+    "application_data_used_to_fill_missing_values": false
+  },
+  "source_metadata_index": "sources/source-register.json",
+  "semantic_reconciliation": {
+    "id": "equipment-batch-02-user-reconciliation",
+    "date": "2026-10-02",
+    "evidence_file": "../../reconciliations/batch-02-user-clarifications/user-clarifications.json",
+    "status": "RESOLVED",
+    "raw_source_preserved": true,
+    "images_preserved": true,
+    "piece_stats_preserved": true,
+    "source_static_bonus_values_preserved": true
+  },
+  "review_resolutions": [
+    {
+      "id": "EQ-RQ-008",
+      "status": "RESOLVED",
+      "residual_id": null,
+      "evidence_file": "../../reconciliations/batch-02-user-clarifications/user-clarifications.json"
+    },
+    {
+      "id": "EQ-RQ-009",
+      "status": "RESOLVED",
+      "residual_id": null,
+      "evidence_file": "../../reconciliations/batch-02-user-clarifications/user-clarifications.json"
+    },
+    {
+      "id": "EQ-RQ-016",
+      "status": "RESOLVED",
+      "residual_id": null,
+      "evidence_file": "../../reconciliations/batch-02-user-clarifications/user-clarifications.json"
+    }
+  ]
+}

@@ -132,7 +132,8 @@
           "calculation_support": "FULL"
         }
       ],
-      "source_text": "Agility +25000, Attack +20%, Damage rate +30%"
+      "source_text": "Agility +25000, Attack +20%, Damage rate +30%",
+      "display_text": "Agility +25000, Attack +20%, Damage Rate +30%"
     },
     {
       "required_pieces": 4,
@@ -220,7 +221,8 @@
           "calculation_support": "PARTIAL"
         }
       ],
-      "source_text": "Strategy Attack +15%, Final DMG +20%\nAfter a skill, decreases enemy Assaulters Damage Rate by 30%, makes all allies except SELF enter Wind Release state (10%) for 2 rounds"
+      "source_text": "Strategy Attack +15%, Final DMG +20%\nAfter a skill, decreases enemy Assaulters Damage Rate by 30%, makes all allies except SELF enter Wind Release state (10%) for 2 rounds",
+      "display_text": "Strategy Attack +15%, Final Damage +20%\nAfter a skill, decreases enemy Assaulters Damage Rate by 30%, makes all allies except SELF enter Wind Release state (10%) for 2 rounds"
     },
     {
       "required_pieces": 6,
@@ -317,7 +319,8 @@
           "calculation_support": "PARTIAL"
         }
       ],
-      "source_text": "Agility +35000, Attack +20%, Damage rate +20%, Weaken enemy's ATK +30%\nAfter a skill, makes SELF enter Position Interchange state for 2 rounds, makes 3 random enemies enter Armor Break (30%) for 2 rounds"
+      "source_text": "Agility +35000, Attack +20%, Damage rate +20%, Weaken enemy's ATK +30%\nAfter a skill, makes SELF enter Position Interchange state for 2 rounds, makes 3 random enemies enter Armor Break (30%) for 2 rounds",
+      "display_text": "Agility +35000, Attack +20%, Damage Rate +20%, Weaken Enemy Attack +30%\nAfter a skill, makes SELF enter Position Interchange state for 2 rounds, makes 3 random enemies enter Armor Break (30%) for 2 rounds"
     }
   ],
   "notes": [
@@ -444,7 +447,8 @@
               "calculation_support": "FULL"
             }
           ],
-          "source_text": "Agility +25000, Attack +20%, Damage rate +20%"
+          "source_text": "Agility +25000, Attack +20%, Damage rate +20%",
+          "display_text": "Agility +25000, Attack +20%, Damage Rate +20%"
         },
         {
           "required_pieces": 4,
@@ -532,7 +536,8 @@
               "calculation_support": "PARTIAL"
             }
           ],
-          "source_text": "Strategy Attack +15%, Final DMG +10%\nAfter a skill, decreases enemy Assaulters Damage Rate by 30%, makes all allies except SELF enter Wind Release state (10%) for 2 rounds"
+          "source_text": "Strategy Attack +15%, Final DMG +10%\nAfter a skill, decreases enemy Assaulters Damage Rate by 30%, makes all allies except SELF enter Wind Release state (10%) for 2 rounds",
+          "display_text": "Strategy Attack +15%, Final Damage +10%\nAfter a skill, decreases enemy Assaulters Damage Rate by 30%, makes all allies except SELF enter Wind Release state (10%) for 2 rounds"
         },
         {
           "required_pieces": 6,
@@ -629,7 +634,8 @@
               "calculation_support": "PARTIAL"
             }
           ],
-          "source_text": "Agility +35000, Attack +20%, Damage rate +15%, Weaken enemy's ATK +30%\nAfter a skill, makes SELF enter Position Interchange state for 2 rounds, makes 3 random enemies enter Armor Break (30%) for 2 rounds"
+          "source_text": "Agility +35000, Attack +20%, Damage rate +15%, Weaken enemy's ATK +30%\nAfter a skill, makes SELF enter Position Interchange state for 2 rounds, makes 3 random enemies enter Armor Break (30%) for 2 rounds",
+          "display_text": "Agility +35000, Attack +20%, Damage Rate +15%, Weaken Enemy Attack +30%\nAfter a skill, makes SELF enter Position Interchange state for 2 rounds, makes 3 random enemies enter Armor Break (30%) for 2 rounds"
         }
       ]
     }

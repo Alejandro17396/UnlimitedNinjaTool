@@ -1,0 +1,1047 @@
+{
+  "release_month": 4,
+  "release_year": 2022,
+  "release_order_name": "Warlord Sakura",
+  "user_seed_name": "Warlord Sakura",
+  "intake_name": "Warlord Sakura",
+  "role": "Assaulter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457448641003720",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457448641003720",
+      "posted_at": "2025-10-16T18:59:55.212Z",
+      "raw_English_line": "Warlord Sakura (April 2022)"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351940933733715979",
+      "message_id": "1354160221924364420",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940933733715979/1354160221924364420",
+      "posted_at": "2025-03-25T18:29:15.987Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351940933733715979",
+      "message_id": "1356390143598264450",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940933733715979/1356390143598264450",
+      "posted_at": "2025-03-31T22:10:10.744Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351940933733715979",
+      "message_id": "1356390169221140571",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940933733715979/1356390169221140571",
+      "posted_at": "2025-03-31T22:10:16.853Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "Warlord_Sakura_Stats.png",
+      "relative_path": "sources\\Warlord_Sakura_Stats.png",
+      "message_id": "1356390143598264450",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940933733715979/1356390143598264450",
+      "posted_at": "2025-03-31T22:10:10.744Z",
+      "attachment_id": "1356390143329702150",
+      "download_url": "https://cdn.discordapp.com/attachments/1351940933733715979/1356390143329702150/Warlord_Sakura_Stats.png?ex=6ac0d482&is=6abf8302&hm=c2b2e24cc549ee65098e6cec6bc2f959a7235f33ecedc4fe97abfdfd0d46a442&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351940933733715979/1356390143329702150/Warlord_Sakura_Stats.png",
+      "sha256": "b2af7af5bacaeec597bcd34bc3a3c072f74ebb229602fda96e8acf76e3a13cce",
+      "bytes": 178769,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Warlord_Sakura_Stats.png",
+      "format": "PNG",
+      "width": 382,
+      "height": 373,
+      "frames": 1
+    },
+    {
+      "filename": "Warlord_Sakura_Satk_optimised.gif",
+      "relative_path": "skill\\Warlord_Sakura_Satk_optimised.gif",
+      "message_id": "1356390169221140571",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940933733715979/1356390169221140571",
+      "posted_at": "2025-03-31T22:10:16.853Z",
+      "attachment_id": "1356390168394731659",
+      "download_url": "https://cdn.discordapp.com/attachments/1351940933733715979/1356390168394731659/Warlord_Sakura_Satk_optimised.gif?ex=6ac0d488&is=6abf8308&hm=64a7ab3a2eeabc44ccb27710e9b1aa6d9f027b5f18b5811659e9e3a1eb92f360&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351940933733715979/1356390168394731659/Warlord_Sakura_Satk_optimised.gif",
+      "sha256": "518afe8d014a8f3e96033f9dab0a2d8dbcde692adb5bceb85e90414e01d9f19c",
+      "bytes": 7798784,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Warlord_Sakura_Satk_optimised.gif",
+      "format": "GIF",
+      "width": 1000,
+      "height": 515,
+      "frames": 87
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-05",
+    "DG-08",
+    "DG-16",
+    "DG-33"
+  ],
+  "source_issues": [
+    "S2022-11"
+  ],
+  "thread_name": "Warlord Sakura",
+  "thread_id": "1351940933733715979",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900295592017944",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1354160221924364420",
+      "postedAt": "2025-03-25T18:29:15.987Z",
+      "downloads": [],
+      "messageLink": "https://discord.com/channels/606786856411201566/1351940933733715979/1354160221924364420",
+      "raw_English_file": "sources\\1354160221924364420-raw-English.txt",
+      "sha256": "6edc8abe4f2d46c51f5c908bf7d7252af1e4be8d73d98aede29c57b177e04fe9",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "ninja": "Warlord Sakura",
+      "release_year": 2022,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 1,
+      "raw_English": "Sakura Illusion-Burst",
+      "message_id": "1354160221924364420",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940933733715979/1354160221924364420",
+      "raw_English_file": "Assaulter\\Warlord Sakura\\sources\\1354160221924364420-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "Burst",
+          "canonical_concept": "Burst",
+          "identity": "status:burst",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {},
+      "percent_literals": [],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Warlord Sakura",
+      "release_year": 2022,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 2,
+      "raw_English": "Increases self force, agility, and hp (60%), 86% speed, 65% damage rate, and 65% avoid injury.",
+      "message_id": "1354160221924364420",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940933733715979/1354160221924364420",
+      "raw_English_file": "Assaulter\\Warlord Sakura\\sources\\1354160221924364420-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "pilot"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "force",
+          "canonical_concept": "Force",
+          "identity": "stat:force",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER"
+      },
+      "percent_literals": [
+        "60%",
+        "86%",
+        "65%",
+        "65%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Warlord Sakura",
+      "release_year": 2022,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 112%, final damage reduction by 30%, and final damage dealt by 30%.",
+      "message_id": "1354160221924364420",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940933733715979/1354160221924364420",
+      "raw_English_file": "Assaulter\\Warlord Sakura\\sources\\1354160221924364420-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "final damage reduction",
+          "canonical_concept": "Final Damage Reduction",
+          "identity": "stat:final_damage_reduction",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "final damage dealt",
+          "canonical_concept": "Final Damage",
+          "identity": "stat:final_damage",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "Guide Fury Shield wording"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER"
+      },
+      "percent_literals": [
+        "112%",
+        "30%",
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Warlord Sakura",
+      "release_year": 2022,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 4,
+      "raw_English": "Increases ally vanguard/assaulters/supporters hp by 30%/50%/50%.",
+      "message_id": "1354160221924364420",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940933733715979/1354160221924364420",
+      "raw_English_file": "Assaulter\\Warlord Sakura\\sources\\1354160221924364420-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER"
+      },
+      "percent_literals": [
+        "30%",
+        "50%",
+        "50%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Warlord Sakura",
+      "release_year": 2022,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 5,
+      "raw_English": "Decreases enemies' attack and damage rate by 30%.",
+      "message_id": "1354160221924364420",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940933733715979/1354160221924364420",
+      "raw_English_file": "Assaulter\\Warlord Sakura\\sources\\1354160221924364420-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Generic Attack modifies Physical Attack and Strategy Attack; preserve target/value without application propagation.",
+          "evidence": "confirmed domain / DG-01",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER"
+      },
+      "percent_literals": [
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Warlord Sakura",
+      "release_year": 2022,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 6,
+      "raw_English": "Every 10% hp loss increases all allies' ignore defense by 10%, and crit rate by 5% (can exceed cap).",
+      "message_id": "1354160221924364420",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940933733715979/1354160221924364420",
+      "raw_English_file": "Assaulter\\Warlord Sakura\\sources\\1354160221924364420-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "ignore defense",
+          "canonical_concept": "Ignore Defense",
+          "identity": "stat:ignore_defense",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "crit rate",
+          "canonical_concept": "Crit Rate",
+          "identity": "stat:crit_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Reevaluate active thresholds on current missing MAX HP; healing removes unmet thresholds. Warlord: Ignore Defense+10pp and Crit Rate+5pp per threshold to all allies; no permanent historical stacks.",
+          "evidence": "K01",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "threshold_base": "MAX_HP",
+        "active_threshold_count": "floor(current_missing_max_HP_percentage / 10)",
+        "dynamic": true,
+        "target": "ALL_ALLIES"
+      },
+      "percent_literals": [
+        "10%",
+        "10%",
+        "5%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Warlord Sakura",
+      "release_year": 2022,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 7,
+      "raw_English": "After being attacked, 40% chance to remove all enemies' buffs, and 30% chance to make self and vanguard enter bond state for 2 rounds.",
+      "message_id": "1354160221924364420",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940933733715979/1354160221924364420",
+      "raw_English_file": "Assaulter\\Warlord Sakura\\sources\\1354160221924364420-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "bond state",
+          "canonical_concept": "Bond State",
+          "identity": "status:bond",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "C2022-R12",
+          "interpretation": "Use explicit current2022 kit decisions: P2022-04, P2022-05. No scope inferred from plural/group wording.",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "evidence": "batches/2022/reconciliation/confirmed-rules.json#C2022-R12",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification",
+            "phase": "2022 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              3,
+              11,
+              19
+            ],
+            "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+          }
+        }
+      ],
+      "normalized_fields": {
+        "explicit_duration_rounds": 2,
+        "probability_effects": [
+          {
+            "id": "P2022-04",
+            "effect": "Dispel enemy buffs",
+            "chance_percent": 40,
+            "chance_scope": "PER_TARGET",
+            "target": "ALL_ENEMIES",
+            "action": "DISPEL_BUFFS",
+            "roll_relation": "INDEPENDENT_OF_BOND_STATE_ROLL",
+            "provenance": {
+              "knowledge_status": "USER_CONFIRMED_CURRENT",
+              "source": "Direct user clarification",
+              "phase": "2022 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                3.3
+              ],
+              "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+            }
+          },
+          {
+            "id": "P2022-05",
+            "effect": "Bond State",
+            "chance_percent": 30,
+            "chance_scope": "SHARED_ACTIVATION",
+            "target": "SELF_AND_ALLY_VANGUARD",
+            "status": "Bond State",
+            "duration_rounds": 2,
+            "roll_relation": "INDEPENDENT_OF_ENEMY_DISPEL_ROLLS",
+            "provenance": {
+              "knowledge_status": "USER_CONFIRMED_CURRENT",
+              "source": "Direct user clarification",
+              "phase": "2022 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                3.3
+              ],
+              "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+            }
+          }
+        ]
+      },
+      "percent_literals": [
+        "40%",
+        "30%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Warlord Sakura",
+      "release_year": 2022,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 8,
+      "raw_English": "Immune to 55% control rate, 150% reflect rate, chaos, charm, and death seed.",
+      "message_id": "1354160221924364420",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940933733715979/1354160221924364420",
+      "raw_English_file": "Assaulter\\Warlord Sakura\\sources\\1354160221924364420-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "CC Resistance",
+          "identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "Confirmed Immune to X% control rate template"
+        },
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "charm",
+          "canonical_concept": "Charm",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "K07"
+        },
+        {
+          "raw_term": "chaos",
+          "canonical_concept": "Chaos",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "K06"
+        },
+        {
+          "raw_term": "150% reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "pilot confirmed reflect wording"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {},
+      "percent_literals": [
+        "55%",
+        "150%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Warlord Sakura",
+      "release_year": 2022,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 13,
+      "raw_English": "Increases ally vanguard's speed by 8%, and attack by 30%.",
+      "message_id": "1354160221924364420",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940933733715979/1354160221924364420",
+      "raw_English_file": "Assaulter\\Warlord Sakura\\sources\\1354160221924364420-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Generic Attack modifies Physical Attack and Strategy Attack; preserve target/value without application propagation.",
+          "evidence": "confirmed domain / DG-01",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER"
+      },
+      "percent_literals": [
+        "8%",
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Warlord Sakura",
+      "release_year": 2022,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 18,
+      "raw_English": "90% rate to chaos enemies for 2 rounds.",
+      "message_id": "1354160221924364420",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940933733715979/1354160221924364420",
+      "raw_English_file": "Assaulter\\Warlord Sakura\\sources\\1354160221924364420-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "chaos",
+          "canonical_concept": "Chaos",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "K06"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "CC chance is base before Control Rate/CC Resistance, independent per target/status; values such as150% Charm stay unclamped.",
+          "evidence": "K05 / C2021-05 / Guide",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "explicit_duration_rounds": 2,
+        "CC_components": [
+          {
+            "canonical_status": "Chaos",
+            "removal_policy": "CLEANSEABLE",
+            "known_behavior": "SELF_ATTACK"
+          }
+        ],
+        "CC_roll_scope": "INDEPENDENT_PER_TARGET_AND_STATUS",
+        "CC_base_chance_literals": [
+          "90"
+        ]
+      },
+      "percent_literals": [
+        "90%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Warlord Sakura",
+      "release_year": 2022,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 19,
+      "raw_English": "100% rate to charm enemy assaulters for 2 rounds.",
+      "message_id": "1354160221924364420",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940933733715979/1354160221924364420",
+      "raw_English_file": "Assaulter\\Warlord Sakura\\sources\\1354160221924364420-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "charm",
+          "canonical_concept": "Charm",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "K07"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "CC chance is base before Control Rate/CC Resistance, independent per target/status; values such as150% Charm stay unclamped.",
+          "evidence": "K05 / C2021-05 / Guide",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "explicit_duration_rounds": 2,
+        "CC_components": [
+          {
+            "canonical_status": "Charm",
+            "removal_policy": "UNCLEANSEABLE",
+            "known_behavior": "SELF_ATTACK / SOURCE_SPECIFIC_MODIFIERS"
+          }
+        ],
+        "CC_roll_scope": "INDEPENDENT_PER_TARGET_AND_STATUS",
+        "CC_base_chance_literals": [
+          "100"
+        ]
+      },
+      "percent_literals": [
+        "100%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Warlord Sakura",
+      "release_year": 2022,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 20,
+      "raw_English": "Makes self and ally vanguard enter shatter storm for 2 rounds.",
+      "message_id": "1354160221924364420",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940933733715979/1354160221924364420",
+      "raw_English_file": "Assaulter\\Warlord Sakura\\sources\\1354160221924364420-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "shatter storm",
+          "canonical_concept": "Shatter Storm",
+          "identity": "status:shatter_storm",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {
+        "explicit_duration_rounds": 2
+      },
+      "percent_literals": [],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Warlord Sakura",
+      "release_year": 2022,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 22,
+      "raw_English": "Decreases enemies' attack and damage rate by 30% for 2 rounds.",
+      "message_id": "1354160221924364420",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940933733715979/1354160221924364420",
+      "raw_English_file": "Assaulter\\Warlord Sakura\\sources\\1354160221924364420-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Generic Attack modifies Physical Attack and Strategy Attack; preserve target/value without application propagation.",
+          "evidence": "confirmed domain / DG-01",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "explicit_duration_rounds": 2
+      },
+      "percent_literals": [
+        "30%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Warlord Sakura",
+      "release_year": 2022,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 23,
+      "raw_English": "Restores 68 self fury, and 30 for allies.",
+      "message_id": "1354160221924364420",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940933733715979/1354160221924364420",
+      "raw_English_file": "Assaulter\\Warlord Sakura\\sources\\1354160221924364420-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Fury changes are resource amounts; no reset/consumption invented.",
+          "evidence": "K26",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {},
+      "percent_literals": [],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Warlord Sakura",
+      "release_year": 2022,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 27,
+      "raw_English": "Charm",
+      "message_id": "1354160221924364420",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940933733715979/1354160221924364420",
+      "raw_English_file": "Assaulter\\Warlord Sakura\\sources\\1354160221924364420-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "Charm",
+          "canonical_concept": "Charm",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "K07"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "CC chance is base before Control Rate/CC Resistance, independent per target/status; values such as150% Charm stay unclamped.",
+          "evidence": "K05 / C2021-05 / Guide",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "CC_components": [
+          {
+            "canonical_status": "Charm",
+            "removal_policy": "UNCLEANSEABLE",
+            "known_behavior": "SELF_ATTACK / SOURCE_SPECIFIC_MODIFIERS"
+          }
+        ],
+        "CC_roll_scope": "INDEPENDENT_PER_TARGET_AND_STATUS",
+        "CC_base_chance_literals": []
+      },
+      "percent_literals": [],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Warlord Sakura",
+      "release_year": 2022,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 29,
+      "raw_English": "Uncleansable chaos effect, and increases 120% final damage and damage rate.",
+      "message_id": "1354160221924364420",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940933733715979/1354160221924364420",
+      "raw_English_file": "Assaulter\\Warlord Sakura\\sources\\1354160221924364420-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "final damage",
+          "canonical_concept": "Final Damage",
+          "identity": "stat:final_damage",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "chaos",
+          "canonical_concept": "Chaos",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "K06"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "CC chance is base before Control Rate/CC Resistance, independent per target/status; values such as150% Charm stay unclamped.",
+          "evidence": "K05 / C2021-05 / Guide",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "CC_components": [
+          {
+            "canonical_status": "Chaos",
+            "removal_policy": "CLEANSEABLE",
+            "known_behavior": "SELF_ATTACK"
+          }
+        ],
+        "CC_roll_scope": "INDEPENDENT_PER_TARGET_AND_STATUS",
+        "CC_base_chance_literals": []
+      },
+      "percent_literals": [
+        "120%"
+      ],
+      "duration_literal": []
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900295592017944",
+    "thread_id": "1351940933733715979",
+    "thread_name": "Warlord Sakura",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900295592017944/1351940933733715979",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356203008072880161",
+      "postedAt": "2025-03-31T09:46:34.158Z",
+      "downloads": [],
+      "excludedLanguage": "Spanish duplicate",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351940933733715979/1356203008072880161"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "core_source_set": "COMPLETE",
+    "separate_awakening_image": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "skill_name": "FOUND",
+    "talent_name": "FOUND",
+    "talent_awakening": "FOUND",
+    "skill_awakening": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "source_parameter_completeness": "AS_STATED"
+  },
+  "portrait": {
+    "status": "EXTRACTED",
+    "relative_path": "portrait\\Warlord Sakura portrait.png",
+    "source_relative_path": "sources\\Warlord_Sakura_Stats.png",
+    "source_sha256": "b2af7af5bacaeec597bcd34bc3a3c072f74ebb229602fda96e8acf76e3a13cce",
+    "sha256": "720057fa2c8aebcfc59353f8e2f28b32e2ed81a58cd50c55a473ac21561a686a",
+    "crop_box": [
+      21,
+      20,
+      103,
+      92
+    ],
+    "method": "Individual visual inspection; crop without resizing; original untouched.",
+    "derivative": true
+  },
+  "image_reading": {
+    "name": "Warlord Sakura",
+    "type": "Taijutsu",
+    "formation": "Assaulter",
+    "talent": "Sakura Illusion - Burst",
+    "skill": "Sakura Illusion - Slash",
+    "bio": "This is the fusion of beauty and power, I am ready to accept any challenge!",
+    "language": "English",
+    "rating": "SSS",
+    "source": "Other",
+    "source_relative_path": "sources\\Warlord_Sakura_Stats.png",
+    "source_message_link": "https://discord.com/channels/606786856411201566/1351940933733715979/1356390143598264450",
+    "source_sha256": "b2af7af5bacaeec597bcd34bc3a3c072f74ebb229602fda96e8acf76e3a13cce",
+    "reading_method": "Manual visual transcription; original authoritative; line wraps omitted in biography transcription, clipped strings remain clipped.",
+    "base_stats": {
+      "Force": 41000,
+      "Chakra": 25000,
+      "Agility": 39000,
+      "HP": 400000
+    },
+    "growth_rates": {
+      "Force": 41,
+      "Chakra": 25,
+      "Agility": 39,
+      "HP": 40
+    }
+  },
+  "captured_sections": [
+    {
+      "raw_heading": "Sakura Illusion-Burst",
+      "kind": "TALENT",
+      "start_line": 1,
+      "source_message": "https://discord.com/channels/606786856411201566/1351940933733715979/1354160221924364420",
+      "raw_English_file": "sources\\1354160221924364420-raw-English.txt",
+      "end_line": 10,
+      "raw_English": "Sakura Illusion-Burst\nIncreases self force, agility, and hp (60%), 86% speed, 65% damage rate, and 65% avoid injury.\nIncreases all allies' speed by 112%, final damage reduction by 30%, and final damage dealt by 30%.\nIncreases ally vanguard/assaulters/supporters hp by 30%/50%/50%.\nDecreases enemies' attack and damage rate by 30%.\nEvery 10% hp loss increases all allies' ignore defense by 10%, and crit rate by 5% (can exceed cap).\nAfter being attacked, 40% chance to remove all enemies' buffs, and 30% chance to make self and vanguard enter bond state for 2 rounds.\nImmune to 55% control rate, 150% reflect rate, chaos, charm, and death seed.\n\n"
+    },
+    {
+      "raw_heading": "Talent Awakening 1",
+      "kind": "TALENT_AWAKENING",
+      "start_line": 11,
+      "source_message": "https://discord.com/channels/606786856411201566/1351940933733715979/1354160221924364420",
+      "raw_English_file": "sources\\1354160221924364420-raw-English.txt",
+      "end_line": 15,
+      "raw_English": "Talent Awakening 1\n\nIncreases ally vanguard's speed by 8%, and attack by 30%.\n\n"
+    },
+    {
+      "raw_heading": "Sakura Illusion-Slash",
+      "kind": "SKILL",
+      "start_line": 16,
+      "source_message": "https://discord.com/channels/606786856411201566/1351940933733715979/1354160221924364420",
+      "raw_English_file": "sources\\1354160221924364420-raw-English.txt",
+      "end_line": 26,
+      "raw_English": "Sakura Illusion-Slash\nAttacks all enemies with 320% growth rate.\n90% rate to chaos enemies for 2 rounds.\n100% rate to charm enemy assaulters for 2 rounds.\nMakes self and ally vanguard enter shatter storm for 2 rounds.\nDispels all allies' debuffs.\nDecreases enemies' attack and damage rate by 30% for 2 rounds.\nRestores 68 self fury, and 30 for allies.\n\n\n"
+    },
+    {
+      "raw_heading": "Charm",
+      "kind": "STATUS_DETAIL",
+      "start_line": 27,
+      "source_message": "https://discord.com/channels/606786856411201566/1351940933733715979/1354160221924364420",
+      "raw_English_file": "sources\\1354160221924364420-raw-English.txt",
+      "end_line": 29,
+      "raw_English": "Charm\n\nUncleansable chaos effect, and increases 120% final damage and damage rate."
+    }
+  ],
+  "talent_name": "Sakura Illusion-Burst",
+  "image_skill_name": "Sakura Illusion - Slash",
+  "base_skill_names": [
+    "Sakura Illusion-Slash"
+  ],
+  "residual_review_items": [],
+  "interpretation_status": "2022_RECONCILED / CURRENT_ACCEPTED_WITH_EXPLICIT_RESIDUAL_UNKNOWNS",
+  "research_references": [
+    "batches/2022/research/2022-auxiliary-evidence.json",
+    "batches/2022/vocabulary-evidence.json",
+    "batches/2022/reconciliation/confirmed-rules.json"
+  ],
+  "raw_and_original_integrity": "SHA256_VERIFIED",
+  "Charm_source_specific_modifiers": {
+    "Final_Damage_percent": 120,
+    "Damage_Rate_percent": 120,
+    "scope": "Warlord Sakura applied Charm only",
+    "knowledge_status": "ROLE_SOURCE_CONFIRMED",
+    "source": "https://discord.com/channels/606786856411201566/1351940933733715979/1354160221924364420"
+  },
+  "confirmed_skill_name_evidence": {
+    "role_names": [
+      "Sakura Illusion-Slash"
+    ],
+    "image_name": "Sakura Illusion - Slash",
+    "individual_Normal_Special_assignment": "AS_STATED"
+  },
+  "resolved_review_items": [
+    "R2022-01"
+  ],
+  "partially_resolved_review_items": [],
+  "reconciliation": {
+    "run_id": "2022-RECONCILIATION-2026-10-02",
+    "date": "2026-10-02",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "knowledge_status": "USER_CONFIRMED_CURRENT",
+    "provenance_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt",
+    "confirmed_rules_file": "batches/2022/reconciliation/confirmed-rules.json",
+    "probability_decisions_file": "batches/2022/reconciliation/probability-case-decisions.json",
+    "history_file": "batches/2022/reconciliation/review-resolution-history.json",
+    "original_manifest_snapshot": "batches/2022/reconciliation/before/Assaulter\\Warlord Sakura\\manifest.json",
+    "changed_normalized_clauses": [
+      {
+        "message_id": "1354160221924364420",
+        "line": 7,
+        "raw_English_unchanged": true
+      }
+    ],
+    "active_review_questions": [],
+    "blocking_review_questions": 0,
+    "user_closure_acceptance": "ACCEPTED",
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "acceptance_provenance": "batches/2022/acceptance/USER-ACCEPTANCE.json"
+  }
+}

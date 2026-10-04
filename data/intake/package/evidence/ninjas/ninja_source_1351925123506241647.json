@@ -1,0 +1,908 @@
+{
+  "release_month": 3,
+  "release_year": 2020,
+  "release_order_name": "Cursed Tayuya",
+  "intake_name": "Cursed Tayuya",
+  "role": "Supporter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457448641003720",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457448641003720",
+      "posted_at": "2025-10-16T18:59:55.212Z",
+      "raw_English_line": "Cursed Tayuya (March 2020)"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351925123506241647",
+      "message_id": "1356337895572508895",
+      "message_link": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "posted_at": "2025-03-31T18:42:33.844Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351925123506241647",
+      "message_id": "1358712790432350360",
+      "message_link": "https://discord.com/channels/606786856411201566/1351925123506241647/1358712790432350360",
+      "posted_at": "2025-04-07T07:59:32.902Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351925123506241647",
+      "message_id": "1358712888209965086",
+      "message_link": "https://discord.com/channels/606786856411201566/1351925123506241647/1358712888209965086",
+      "posted_at": "2025-04-07T07:59:56.214Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "unknown.png",
+      "relative_path": "sources\\unknown.png",
+      "message_id": "1358712790432350360",
+      "message_link": "https://discord.com/channels/606786856411201566/1351925123506241647/1358712790432350360",
+      "posted_at": "2025-04-07T07:59:32.902Z",
+      "attachment_id": "1358712790541664288",
+      "download_url": "https://cdn.discordapp.com/attachments/1351925123506241647/1358712790541664288/unknown.png?ex=6ac00d24&is=6abebba4&hm=55c0acc585722080419d685dc2a9fccdd64d18b290765e32249941c6b0240cce&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351925123506241647/1358712790541664288/unknown.png",
+      "sha256": "d04f2578f32a19fb9e9f96aa7ccc3d3040adc22d0000dfca156a649eb7557b08",
+      "bytes": 439848,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\unknown.png",
+      "format": "PNG",
+      "width": 492,
+      "height": 480,
+      "frames": 1
+    },
+    {
+      "filename": "Tayuya_S.Atk.gif",
+      "relative_path": "skill\\Tayuya_S.Atk.gif",
+      "message_id": "1358712888209965086",
+      "message_link": "https://discord.com/channels/606786856411201566/1351925123506241647/1358712888209965086",
+      "posted_at": "2025-04-07T07:59:56.214Z",
+      "attachment_id": "1358712887895523460",
+      "download_url": "https://cdn.discordapp.com/attachments/1351925123506241647/1358712887895523460/Tayuya_S.Atk.gif?ex=6ac00d3c&is=6abebbbc&hm=5712afe334dde51ad52f687b6ff0db9005aaf4ff9e8600b5271e7b5d68d5c9f9&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351925123506241647/1358712887895523460/Tayuya_S.Atk.gif",
+      "sha256": "20c16e797415f6a01cbb48a902388a77f9bac4c1f37ab1ef28c4b92e1c916060",
+      "bytes": 6771615,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Tayuya_S.Atk.gif",
+      "format": "GIF",
+      "width": 1086,
+      "height": 548,
+      "frames": 78
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-05",
+    "DG-08",
+    "DG-16",
+    "DG-18",
+    "DG-29"
+  ],
+  "source_issues": [
+    "SI-01",
+    "SI-02"
+  ],
+  "thread_name": "Cursed Tayuya",
+  "thread_id": "1351925123506241647",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900359312015431",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1356337895572508895",
+      "postedAt": "2025-03-31T18:42:33.844Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_English_file": "sources\\1356337895572508895-raw-English.txt",
+      "sha256": "9df859850b1ef3a66fdd64af2bb6088356340d6fd25070423c5127697dc4bdc0",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "raw_term": "Chakra",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:chakra",
+      "category": "ATTRIBUTE",
+      "raw_English": "Increases self agility and chakra, 88% speed, 70% damage rate, and 55% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Agility",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:agility",
+      "category": "ATTRIBUTE",
+      "raw_English": "Increases self agility and chakra, 88% speed, 70% damage rate, and 55% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Physical Defense",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:physical_defense",
+      "category": "COMBAT_STAT",
+      "raw_English": "Decreases enemy supporters' physical defense by 30%, and vanguard/assaulters' strategy defense by 50/30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 4,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Strategy Defense",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:strategy_defense",
+      "category": "COMBAT_STAT",
+      "raw_English": "Decreases enemy supporters' physical defense by 30%, and vanguard/assaulters' strategy defense by 50/30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 4,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases self agility and chakra, 88% speed, 70% damage rate, and 55% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Decreases enemies' speed by 53%, and enemy assaulters' control resistance by 15%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 3,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases self speed 88% → 92%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 13,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases all allies' attack by 30%, and hp by 20%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 5,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "Every 10% hp loss, increases all allies' damage rate by 10%, and attack by 5%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 6,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases allies' hp from 20% → 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 15,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:attack",
+      "category": "RATE_STAT",
+      "raw_English": "Increases all allies' attack by 30%, and hp by 20%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 5,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:attack",
+      "category": "RATE_STAT",
+      "raw_English": "Every 10% hp loss, increases all allies' damage rate by 10%, and attack by 5%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 6,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Damage Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:damage_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases self agility and chakra, 88% speed, 70% damage rate, and 55% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Damage Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:damage_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Every 10% hp loss, increases all allies' damage rate by 10%, and attack by 5%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 6,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Damage Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:damage_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases self damage rate by 15%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 9,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Damage Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:damage_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases all allies damage rate and defenses by 40% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 23,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Control Resistance",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:control_resistance",
+      "category": "RATE_STAT",
+      "raw_English": "Decreases enemies' speed by 53%, and enemy assaulters' control resistance by 15%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 3,
+      "evidence": "Explicit alias in current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Fury Shield",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:fury_shield",
+      "category": "STATUS",
+      "raw_English": "Applies fury shield to all allies (except self) for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 22,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Seal",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:seal",
+      "category": "STATUS",
+      "raw_English": "Immune to 150% reflect rate, seal, wind bound, and chaos.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 7,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "canonical_concept": "Seal",
+        "removal_policy": "UNCLEANSABLE",
+        "knowledge_status": "USER_CONFIRMED / GUIDE_CONFIRMED",
+        "rule": "K09",
+        "behavior": "PREVENT_SPECIAL_SKILL_AND_FORCE_NORMAL_BEHAVIOR"
+      }
+    },
+    {
+      "raw_term": "Seal",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:seal",
+      "category": "STATUS",
+      "raw_English": "80% rate to seal enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 20,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "canonical_concept": "Seal",
+        "removal_policy": "UNCLEANSABLE",
+        "knowledge_status": "USER_CONFIRMED / GUIDE_CONFIRMED",
+        "rule": "K09",
+        "behavior": "PREVENT_SPECIAL_SKILL_AND_FORCE_NORMAL_BEHAVIOR"
+      }
+    },
+    {
+      "raw_term": "Wind Bound",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:wind_bound",
+      "category": "STATUS",
+      "raw_English": "Immune to 150% reflect rate, seal, wind bound, and chaos.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 7,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "canonical_concept": "Wind Bound",
+        "removal_policy": "UNCLEANSABLE",
+        "knowledge_status": "USER_CONFIRMED / GUIDE_CONFIRMED",
+        "rule": "K33"
+      }
+    },
+    {
+      "raw_term": "Avoid Injury",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:avoid_injury",
+      "category": "STAT",
+      "raw_English": "Increases self agility and chakra, 88% speed, 70% damage rate, and 55% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 2,
+      "evidence": "Explicit user confirmation; pilot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Avoid Injury",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:avoid_injury",
+      "category": "STAT",
+      "raw_English": "Increases allies' avoid injury by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 16,
+      "evidence": "Explicit user confirmation; pilot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Immune to X% reflect rate",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:reflect_resistance",
+      "raw_English": "Immune to 150% reflect rate, seal, wind bound, and chaos.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 7,
+      "evidence": "Registered resistance wording; bare reflecting damage is not remapped."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Attack affects Physical Attack and Strategy Attack; specific Attack stats affect only themselves.",
+      "domain_gap": "DG-01",
+      "raw_English": "Increases all allies' attack by 30%, and hp by 20%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 5,
+      "evidence": "User batch instruction 25; pilot/application audit.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Attack affects Physical Attack and Strategy Attack; specific Attack stats affect only themselves.",
+      "domain_gap": "DG-01",
+      "raw_English": "Every 10% hp loss, increases all allies' damage rate by 10%, and attack by 5%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 6,
+      "evidence": "User batch instruction 25; pilot/application audit.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Defense",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Defense affects Physical Defense and Strategy Defense.",
+      "domain_gap": "DG-02",
+      "raw_English": "Increases all allies damage rate and defenses by 40% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 23,
+      "evidence": "User batch instruction 25.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Charm / Charm State",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Uncleansable; related self-attack/chaos behavior. Any offensive modifiers must come from that ninja's wording; no universal magnitude. Distinct identity from Chaos.",
+      "domain_gap": "DG-05",
+      "raw_English": "Immune to charm.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 17,
+      "evidence": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035; explicit user confirmation.",
+      "knowledge_status": "USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Chaos",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Cleansable; affected ninja attacks itself. Distinct from uncleansable Charm. Undocumented historical passive interactions are not assumed.",
+      "domain_gap": "DG-08",
+      "raw_English": "Immune to 150% reflect rate, seal, wind bound, and chaos.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 7,
+      "evidence": "https://discord.com/channels/606786856411201566/1068576616122429610/1074300747157614632",
+      "knowledge_status": "USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "HP-loss threshold buffs",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-01",
+      "raw_English": "Every 10% hp loss, increases all allies' damage rate by 10%, and attack by 5%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 6,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Based on source MAX HP currently missing. Active count = floor(((MAX HP - CURRENT HP) / MAX HP * 100) / threshold_percentage). Healing removes thresholds no longer satisfied; losing HP reactivates them. Multiple crossed thresholds all apply. No historical permanent stacks. A living ninja normally has at most nine 10% thresholds; targets remain source-specific.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K01",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          2
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "Direct healing percentage",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-03",
+      "raw_English": "Heals all allies (except self) with 150% rate.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 21,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Base heal uses Attack of the ninja producing the heal times the stated coefficient. Receiver modifiers may affect received healing. This coefficient is not Healing Rate unless the raw clause explicitly modifies that stat.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K03",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          4
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "CC application rate and roll scope",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-05",
+      "raw_English": "80% rate to seal enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 20,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Stated rate is BASE APPLICATION CHANCE before Control Rate and CC Resistance. Each target and each different status on a target rolls independently. Preserve chance, status, target and duration; no final CC formula is implemented.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K05",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          6
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "Chaos detailed mechanics",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-06",
+      "raw_English": "Immune to 150% reflect rate, seal, wind bound, and chaos.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+      "raw_line": 7,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Cleansable; affected ninja attacks itself. Distinct from uncleansable Charm. Undocumented historical passive interactions are not assumed.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K06",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          7
+        ],
+        "message_id": null
+      }
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900359312015431",
+    "thread_id": "1351925123506241647",
+    "thread_name": "Cursed Tayuya",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900359312015431/1351925123506241647",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356338082240008253",
+      "postedAt": "2025-03-31T18:43:18.349Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351925123506241647/1356338082240008253",
+      "excludedLanguage": "Spanish duplicate; English source retained"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1",
+    "Talent Awakening 2",
+    "Talent Awakening 3 (Special Tayuya Card Awakening)"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND_IN_CHINESE_SOURCE_IMAGE",
+    "stats": "FOUND_IN_CHINESE_SOURCE_IMAGE",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "raw_English_kit": "FOUND",
+    "biography_transcription": "NOT_FULLY_TRANSCRIBED; ORIGINAL_IMAGE_PRESERVED",
+    "base_stats_normalization": "PARTIAL; CHINESE_LABELS_NOT_TRANSLATED",
+    "core_source_set": "COMPLETE",
+    "parameter_complete": false
+  },
+  "portrait": {
+    "relative_path": "portrait\\Cursed Tayuya-portrait.png",
+    "source_relative_path": "sources/unknown.png",
+    "source_sha256": "d04f2578f32a19fb9e9f96aa7ccc3d3040adc22d0000dfca156a649eb7557b08",
+    "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1358712790432350360",
+    "crop_box_left_top_right_bottom": [
+      37,
+      34,
+      133,
+      120
+    ],
+    "width": 96,
+    "height": 86,
+    "sha256": "3acd72b500f04088073d874d3cd96f53230116f81a509c4d56a68d8bc6db9c1f",
+    "method": "Individually inspected source layout; pixel crop without resampling; original unchanged."
+  },
+  "talent_name": "Curse of Ground",
+  "skill_name": "Final Chapter 9: Chaotic Demon",
+  "source_image_language": "Chinese",
+  "image_reading": {
+    "source": "sources/unknown.png",
+    "source_sha256": "d04f2578f32a19fb9e9f96aa7ccc3d3040adc22d0000dfca156a649eb7557b08",
+    "language": "Chinese",
+    "reading_only": true,
+    "biography": "Available in original source image; not fully transcribed or translated. No invented completion.",
+    "numeric_grid_visual_reading": {
+      "positions": [
+        "top left",
+        "top right",
+        "bottom left",
+        "bottom right"
+      ],
+      "value_and_growth_rate": [
+        [
+          30000,
+          29
+        ],
+        [
+          35000,
+          36
+        ],
+        [
+          35000,
+          36
+        ],
+        [
+          360000,
+          35
+        ]
+      ],
+      "note": "Numeric glyphs only. Chinese field labels remain in the original image; no undocumented English stat-label translation imposed."
+    }
+  },
+  "acquisition_scope": "Primary role thread: every English kit post and every directly relevant image/GIF located in that thread; duplicate Spanish translation excluded. Guide/Resources consulted for mechanics. Fallback asset hunting not necessary because primary original image and GIF found.",
+  "GIF_verification": "SHA256, format, animation frame count, and visually inspected middle-frame contact sheet; no recompression.",
+  "auxiliary_research_reference": "batches/2020/research/2020-auxiliary-evidence.json",
+  "raw_sections": [
+    {
+      "section": "Talent / Passive",
+      "raw_English": "Curse of Ground\nIncreases self agility and chakra, 88% speed, 70% damage rate, and 55% avoid injury.\nDecreases enemies' speed by 53%, and enemy assaulters' control resistance by 15%.\nDecreases enemy supporters' physical defense by 30%, and vanguard/assaulters' strategy defense by 50/30%.\nIncreases all allies' attack by 30%, and hp by 20%.\nEvery 10% hp loss, increases all allies' damage rate by 10%, and attack by 5%.\nImmune to 150% reflect rate, seal, wind bound, and chaos.",
+      "line_start": 1,
+      "line_end": 7
+    },
+    {
+      "section": "Talent Awakening 1",
+      "raw_English": "Talent Awakening 1\nIncreases self damage rate by 15%.",
+      "line_start": 8,
+      "line_end": 9
+    },
+    {
+      "section": "Talent Awakening 2",
+      "raw_English": "Talent Awakening 2\nUpon death, activates Air Blow, dealing 300% growth rate damage to enemy assaulters.",
+      "line_start": 10,
+      "line_end": 11
+    },
+    {
+      "section": "Talent Awakening 3 (Special Tayuya Card Awakening)",
+      "raw_English": "Talent Awakening 3 (Special Tayuya Card Awakening)\nIncreases self speed 88% → 92%.\nChanges 53% enemy speed reduction to 116% ally speed increase.\nIncreases allies' hp from 20% → 30%.\nIncreases allies' avoid injury by 30%.\nImmune to charm.",
+      "line_start": 12,
+      "line_end": 17
+    },
+    {
+      "section": "Skill",
+      "source_heading": "Final Chapter 9: Chaotic Demon",
+      "raw_English": "Final Chapter 9: Chaotic Demon\nAttacks enemy vanguard/assaulters/supporters with 450/180/180% growth rate.\n80% rate to seal enemies for 2 rounds.\nHeals all allies (except self) with 150% rate.\nApplies fury shield to all allies (except self) for 2 rounds.\nIncreases all allies damage rate and defenses by 40% for 2 rounds.\nRestores 68 self fury, 30 for allies.",
+      "line_start": 18,
+      "line_end": 24
+    }
+  ],
+  "name_field_provenance": {
+    "release_order": "source_messages[0]",
+    "primary_kit_names": "Main source image for Naraka Path Pain; English role message headings for the other eleven. Card naming variants remain separate.",
+    "intake_name": "Release Order spelling; documented official thread-name variants do not rewrite either source."
+  },
+  "reconciliation": {
+    "run_id": "2020-RECONCILIATION-2026-10-02",
+    "date": "2026-10-02",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "user_acceptance": "ACCEPTED",
+    "provenance_file": "batches/2020/reconciliation/USER-CLARIFICATIONS.md",
+    "knowledge_rules_file": "batches/2020/reconciliation/confirmed-rules.json",
+    "original_question_history": "batches/2020/reconciliation/review-resolution-history.json",
+    "review_decisions": [
+      {
+        "id": "R2020-01",
+        "status": "RESOLVED",
+        "rule": "K01",
+        "active_details": []
+      },
+      {
+        "id": "R2020-03",
+        "status": "RESOLVED",
+        "rule": "K03",
+        "active_details": []
+      },
+      {
+        "id": "R2020-05",
+        "status": "RESOLVED",
+        "rule": "K05",
+        "active_details": []
+      },
+      {
+        "id": "R2020-06",
+        "status": "RESOLVED",
+        "rule": "K06",
+        "active_details": []
+      }
+    ],
+    "normalized_clauses": [
+      {
+        "raw_English": "Every 10% hp loss, increases all allies' damage rate by 10%, and attack by 5%.",
+        "raw_line": 6,
+        "raw_English_file": "Supporter\\Cursed Tayuya\\sources\\1356337895572508895-raw-English.txt",
+        "message_id": "1356337895572508895",
+        "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K01",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                2
+              ],
+              "message_id": null
+            },
+            "interpretation": "Based on source MAX HP currently missing. Active count = floor(((MAX HP - CURRENT HP) / MAX HP * 100) / threshold_percentage). Healing removes thresholds no longer satisfied; losing HP reactivates them. Multiple crossed thresholds all apply. No historical permanent stacks. A living ninja normally has at most nine 10% thresholds; targets remain source-specific.",
+            "threshold_percentage": 10,
+            "threshold_basis": "SOURCE_MAX_HP",
+            "count_formula": "floor(current_missing_max_hp_percentage / threshold_percentage)",
+            "modifiers_per_active_threshold": [
+              {
+                "target": "all allies",
+                "concept": "Damage Rate",
+                "delta_pp": 10
+              },
+              {
+                "target": "all allies",
+                "concept": "Attack",
+                "delta_percent": 5
+              }
+            ],
+            "reevaluates_with_current_HP": true,
+            "healing_reduces_active_thresholds": true,
+            "historical_stacks": false
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-01"
+        ]
+      },
+      {
+        "raw_English": "Immune to 150% reflect rate, seal, wind bound, and chaos.",
+        "raw_line": 7,
+        "raw_English_file": "Supporter\\Cursed Tayuya\\sources\\1356337895572508895-raw-English.txt",
+        "message_id": "1356337895572508895",
+        "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K06",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                7
+              ],
+              "message_id": null
+            },
+            "interpretation": "Cleansable; affected ninja attacks itself. Distinct from uncleansable Charm. Undocumented historical passive interactions are not assumed.",
+            "canonical_status": "Chaos",
+            "removal_policy": "CLEANSABLE",
+            "behavior": "SELF_ATTACK",
+            "source_use": "IMMUNITY / NO_STATUS_APPLIED"
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-06"
+        ]
+      },
+      {
+        "raw_English": "80% rate to seal enemies for 2 rounds.",
+        "raw_line": 20,
+        "raw_English_file": "Supporter\\Cursed Tayuya\\sources\\1356337895572508895-raw-English.txt",
+        "message_id": "1356337895572508895",
+        "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K05",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                6
+              ],
+              "message_id": null
+            },
+            "interpretation": "Stated rate is BASE APPLICATION CHANCE before Control Rate and CC Resistance. Each target and each different status on a target rolls independently. Preserve chance, status, target and duration; no final CC formula is implemented.",
+            "CC_applications": [
+              {
+                "status": "Seal",
+                "source_wording": "seal",
+                "base_chance_percent": 80,
+                "target": "enemies",
+                "duration_rounds": 2,
+                "roll_scope": "PER_TARGET",
+                "different_status_rolls": "INDEPENDENT",
+                "removal_policy": "UNCLEANSABLE",
+                "mechanics_rule": "K09"
+              }
+            ],
+            "base_chance_before_Control_Rate_and_CC_Resistance": true,
+            "OR_choice_rule": null
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-05"
+        ]
+      },
+      {
+        "raw_English": "Heals all allies (except self) with 150% rate.",
+        "raw_line": 21,
+        "raw_English_file": "Supporter\\Cursed Tayuya\\sources\\1356337895572508895-raw-English.txt",
+        "message_id": "1356337895572508895",
+        "source_message": "https://discord.com/channels/606786856411201566/1351925123506241647/1356337895572508895",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K03",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                4
+              ],
+              "message_id": null
+            },
+            "interpretation": "Base heal uses Attack of the ninja producing the heal times the stated coefficient. Receiver modifiers may affect received healing. This coefficient is not Healing Rate unless the raw clause explicitly modifies that stat.",
+            "coefficient_percent": 150,
+            "basis": "SOURCE_HEALER_ATTACK",
+            "target": "all allies except self",
+            "activation": "SKILL",
+            "not_Healing_Rate_stat": true
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-03"
+        ]
+      }
+    ],
+    "active_review_questions": [],
+    "general_knowledge_rules": [
+      "K05",
+      "K09",
+      "K17",
+      "K18",
+      "K20",
+      "K21",
+      "K23",
+      "K26",
+      "K33"
+    ],
+    "no_application_import": true,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "acceptance_provenance": {
+      "knowledge_status": "USER_CONFIRMED",
+      "source": "Direct user acceptance and batch-state correction in current conversation",
+      "date": "2026-10-02",
+      "phase": "2020 RECONCILIATION CLOSURE",
+      "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+      "active_residual_questions": 6,
+      "blocking_review_questions": 0,
+      "ready_to_proceed_to_2021_acquisition": "YES",
+      "next_year_authorized": false,
+      "next_year_started": false,
+      "future_evidence_policy": "When official evidence encountered in future batches resolves a residual item, update VOCABULARY, resolve the open item and retroactively patch affected Intake manifests. Do not separately research or infer answers now."
+    },
+    "blocking_review_questions": 0,
+    "active_residual_questions": 0
+  },
+  "resolved_review_items": [
+    "R2020-01",
+    "R2020-03",
+    "R2020-05",
+    "R2020-06"
+  ],
+  "partially_resolved_review_items": [],
+  "review_status_reason": "User accepted reconciliation with residual UNKNOWN details. These details and known application gaps do not block Intake or the next year."
+}

@@ -1,0 +1,1445 @@
+{
+  "release_month": 5,
+  "release_year": 2023,
+  "release_order_name": "Cyber Naruto",
+  "intake_name": "Cyber Naruto",
+  "role": "Assaulter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457505922748537",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+      "posted_at": "2025-10-16T19:00:08.869Z",
+      "capture_scope": "January–December 2023 excerpt",
+      "capture_method": "read-only rendered Discord DOM; accessibility separator-only comma lines excluded",
+      "raw_file": "batches\\2023\\research\\Release Order 2023 raw English.txt",
+      "raw_sha256": "49d2cff4d97b43948b0da78448f20240abf92a07bb887382edd01010be2980bd",
+      "raw_English_line": "Cyber Naruto (May 2023)"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351942793500819516",
+      "message_id": "1354138934497644630",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1354138934497644630",
+      "posted_at": "2025-03-25T17:04:40.669Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351942793500819516",
+      "message_id": "1356383577155178608",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1356383577155178608",
+      "posted_at": "2025-03-31T21:44:05.182Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351942793500819516",
+      "message_id": "1356383601955962951",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1356383601955962951",
+      "posted_at": "2025-03-31T21:44:11.095Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "Cyber_Naruto_Big_Grid.png",
+      "relative_path": "sources\\Cyber_Naruto_Big_Grid.png",
+      "message_id": "1356383577155178608",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1356383577155178608",
+      "posted_at": "2025-03-31T21:44:05.182Z",
+      "attachment_id": "1356383577297916044",
+      "download_url": "https://cdn.discordapp.com/attachments/1351942793500819516/1356383577297916044/Cyber_Naruto_Big_Grid.png?ex=6ac0ce65&is=6abf7ce5&hm=7d81b294d4d1169290b77e032bd4a698a712d5be6b48c1c48e33e92ad31c2af5&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351942793500819516/1356383577297916044/Cyber_Naruto_Big_Grid.png",
+      "sha256": "4ccdc74eb4c8d55e9031e5a8ee6cc03c214738da8eaeab08f15826957549c9dc",
+      "bytes": 147614,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Cyber_Naruto_Big_Grid.png",
+      "format": "PNG",
+      "width": 396,
+      "height": 384,
+      "frames": 1
+    },
+    {
+      "filename": "Cyber_Naruto.gif",
+      "relative_path": "skill\\Cyber_Naruto.gif",
+      "message_id": "1356383601955962951",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1356383601955962951",
+      "posted_at": "2025-03-31T21:44:11.095Z",
+      "attachment_id": "1356383601373217001",
+      "download_url": "https://cdn.discordapp.com/attachments/1351942793500819516/1356383601373217001/Cyber_Naruto.gif?ex=6ac0ce6a&is=6abf7cea&hm=e9fbfe420f10a5f22f3fdf7b408e2651b0953179bdeb1fd997676c7569f1506f&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351942793500819516/1356383601373217001/Cyber_Naruto.gif",
+      "sha256": "0e701961ab6ff8380ff5342c9d6fc7e8299474448657491b4f3ef9b89b3b0ca6",
+      "bytes": 8647764,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Cyber_Naruto.gif",
+      "format": "GIF",
+      "width": 1236,
+      "height": 639,
+      "frames": 83
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-04",
+    "DG-18",
+    "DG-19",
+    "DG-33"
+  ],
+  "source_issues": [
+    "S2023-02",
+    "S2023-04",
+    "S2023-05"
+  ],
+  "thread_name": "Cyber Naruto",
+  "thread_id": "1351942793500819516",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900295592017944",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1354138934497644630",
+      "postedAt": "2025-03-25T17:04:40.669Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351942793500819516/1354138934497644630",
+      "downloads": [],
+      "raw_English_file": "sources\\1354138934497644630-raw-English.txt",
+      "sha256": "b0f1126d76b3d122391e8a6f50514da916c1cddee921ab368da3d230c19f8fa9",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "interpretation": "Second Strategy Attack hit: distinct sequential damage action, all enemies, 150% coefficient; explicit Strategy basis overrides normal Taijutsu/Physical basis.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Direct heal coefficient 50% of source Attack.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Original card explicitly describes Cyber Naruto as a genderless person. This is target-selector metadata; no numeric stat/status or inferred male classification.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "35% ally Assaulters Superarmor and 30% ally Supporters S-Super Dodge scopes and roll relation UNKNOWN.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900295592017944",
+    "thread_id": "1351942793500819516",
+    "thread_name": "Cyber Naruto",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900295592017944/1351942793500819516",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "raw_section_headings": [
+    "Talent Awakening 1: Antiparticle Model"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "normal_skill": "MISSING / UNRESOLVED",
+    "full_skill_name": "FOUND",
+    "core_source_set": "COMPLETE",
+    "core_source_set_definition": "English kit + main stats card + original GIF + derived portrait; source omissions still explicit."
+  },
+  "portrait": {
+    "relative_path": "portrait\\Cyber Naruto portrait.png",
+    "sha256": "5c8584c479a34774793cc4891bcd7d0bfd62ffae5db93b96405ac7053857c3e2",
+    "original_relative_path": "sources\\Cyber_Naruto_Big_Grid.png",
+    "original_sha256": "4ccdc74eb4c8d55e9031e5a8ee6cc03c214738da8eaeab08f15826957549c9dc",
+    "original_message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1356383577155178608",
+    "crop_box_xyxy": [
+      26,
+      30,
+      100,
+      93
+    ],
+    "method": "Lossless derivative crop; coordinates individually selected after visual inspection of each source layout. Original unchanged."
+  },
+  "base_information": {
+    "card_name": "Cyber Naruto",
+    "Type": "Taijutsu",
+    "Formation": "Assaulter",
+    "Rating": "SR",
+    "Source": "Other",
+    "evidence": "sources\\Cyber_Naruto_Big_Grid.png",
+    "source_sha256": "4ccdc74eb4c8d55e9031e5a8ee6cc03c214738da8eaeab08f15826957549c9dc",
+    "message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1356383577155178608",
+    "capture_method": "Manual image reading verified with enlarged source stat rows; role additionally demonstrated by role-channel thread.",
+    "raw_English_description": "In the technologically advanced parallel ninja universe, where individual will is seen as the only factor of social instability, people are transformed into genderless cyborg organisms that act on command. Naruto was given sub-security clearance to review the brain computer chip operations.Cyber naruto is a genderless person.",
+    "gender_metadata": {
+      "meaning": "genderless",
+      "knowledge_status": "SOURCE_EXPLICIT",
+      "not_stat_or_status": true,
+      "domain_gap": "DG-04",
+      "evidence": "sources\\Cyber_Naruto_Big_Grid.png"
+    }
+  },
+  "stats": {
+    "Force": {
+      "value": 42000,
+      "Growth Rate": 42,
+      "source_asset": "sources\\Cyber_Naruto_Big_Grid.png",
+      "source_sha256": "4ccdc74eb4c8d55e9031e5a8ee6cc03c214738da8eaeab08f15826957549c9dc"
+    },
+    "Chakra": {
+      "value": 42000,
+      "Growth Rate": 42,
+      "source_asset": "sources\\Cyber_Naruto_Big_Grid.png",
+      "source_sha256": "4ccdc74eb4c8d55e9031e5a8ee6cc03c214738da8eaeab08f15826957549c9dc"
+    },
+    "Agility": {
+      "value": 40000,
+      "Growth Rate": 40,
+      "source_asset": "sources\\Cyber_Naruto_Big_Grid.png",
+      "source_sha256": "4ccdc74eb4c8d55e9031e5a8ee6cc03c214738da8eaeab08f15826957549c9dc"
+    },
+    "HP": {
+      "value": 260000,
+      "Growth Rate": 26,
+      "source_asset": "sources\\Cyber_Naruto_Big_Grid.png",
+      "source_sha256": "4ccdc74eb4c8d55e9031e5a8ee6cc03c214738da8eaeab08f15826957549c9dc"
+    }
+  },
+  "card_titles": {
+    "Talent": "Daker matter",
+    "Skill": "Anti-Spiral Jade",
+    "source_asset": "sources\\Cyber_Naruto_Big_Grid.png",
+    "clipped_or_variant": true
+  },
+  "name_variants": {
+    "Release Order": "Cyber Naruto",
+    "role_thread": "Cyber Naruto",
+    "card": "Cyber Naruto",
+    "scope": "SOURCE_IDENTITY_VARIATION_ONLY; no global stat/effect aliases"
+  },
+  "skill_structure": {
+    "normal_skill": "MISSING / UNRESOLVED",
+    "special_skill": {
+      "name": "Heavy Magnetic · Anti-Spiral Jade",
+      "raw_section_title": "Heavy Magnetic · Anti-Spiral Jade",
+      "evidence": "Primary role message + card Skill field"
+    },
+    "no_arbitrary_simultaneous_variants": true
+  },
+  "structured_extraction": [
+    {
+      "ninja": "Cyber Naruto",
+      "release_year": 2023,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 1,
+      "raw_English": "Darker Matter",
+      "message_id": "1354138934497644630",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1354138934497644630",
+      "raw_English_file": "Assaulter\\Cyber Naruto\\sources\\1354138934497644630-raw-English.txt",
+      "section": "TALENT",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Cyber Naruto",
+      "release_year": 2023,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 2,
+      "raw_English": "Increases self agility, force, and chakra (60%), 86% speed, 75% damage rate, and 65% avoid injury.",
+      "message_id": "1354138934497644630",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1354138934497644630",
+      "raw_English_file": "Assaulter\\Cyber Naruto\\sources\\1354138934497644630-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "force",
+          "canonical_concept": "Force",
+          "current_application_identity": "stat:force",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "current_application_identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases self agility, force, and chakra (60%), 86% speed, 75% damage rate, and 65% avoid injury.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases self agility, force, and chakra (60%), 86% speed, 75% damage rate, and 65% avoid injury."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Cyber Naruto",
+      "release_year": 2023,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 116%, attack by 30%, hp by 35%, and damage rate by 30%.",
+      "message_id": "1354138934497644630",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1354138934497644630",
+      "raw_English_file": "Assaulter\\Cyber Naruto\\sources\\1354138934497644630-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases all allies' speed by 116%, attack by 30%, hp by 35%, and damage rate by 30%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases all allies' speed by 116%, attack by 30%, hp by 35%, and damage rate by 30%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Cyber Naruto",
+      "release_year": 2023,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 4,
+      "raw_English": "Increases ally assaulters' final damage by 20%, and ally supporters' control rate by 15%.",
+      "message_id": "1354138934497644630",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1354138934497644630",
+      "raw_English_file": "Assaulter\\Cyber Naruto\\sources\\1354138934497644630-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "final damage",
+          "canonical_concept": "Final Damage",
+          "current_application_identity": "stat:final_damage",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "Control Rate",
+          "current_application_identity": "stat:control_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases ally assaulters' final damage by 20%, and ally supporters' control rate by 15%.",
+        "roles": [
+          "assaulters",
+          "supporters"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases ally assaulters' final damage by 20%, and ally supporters' control rate by 15%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Cyber Naruto",
+      "release_year": 2023,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 5,
+      "raw_English": "Decreases enemies' attack by 20%.",
+      "message_id": "1354138934497644630",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1354138934497644630",
+      "raw_English_file": "Assaulter\\Cyber Naruto\\sources\\1354138934497644630-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Decreases enemies' attack by 20%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Decreases enemies' attack by 20%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Cyber Naruto",
+      "release_year": 2023,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 6,
+      "raw_English": "Decreases thunder chakra enemies' avoid injury by 30%.",
+      "message_id": "1354138934497644630",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1354138934497644630",
+      "raw_English_file": "Assaulter\\Cyber Naruto\\sources\\1354138934497644630-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Decreases thunder chakra enemies' avoid injury by 30%.",
+        "roles": [],
+        "natures": [
+          "THUNDER"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Decreases thunder chakra enemies' avoid injury by 30%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Cyber Naruto",
+      "release_year": 2023,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 7,
+      "raw_English": "Decreases water chakra enemies' defenses by 40%.",
+      "message_id": "1354138934497644630",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1354138934497644630",
+      "raw_English_file": "Assaulter\\Cyber Naruto\\sources\\1354138934497644630-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Decreases water chakra enemies' defenses by 40%.",
+        "roles": [],
+        "natures": [
+          "WATER"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Decreases water chakra enemies' defenses by 40%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Cyber Naruto",
+      "release_year": 2023,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 8,
+      "raw_English": "Decreases fire chakra enemies' final damage reduction by 20%.",
+      "message_id": "1354138934497644630",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1354138934497644630",
+      "raw_English_file": "Assaulter\\Cyber Naruto\\sources\\1354138934497644630-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "final damage reduction",
+          "canonical_concept": "Final Damage Reduction",
+          "current_application_identity": "stat:final_damage_reduction",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Decreases fire chakra enemies' final damage reduction by 20%.",
+        "roles": [],
+        "natures": [
+          "FIRE"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Decreases fire chakra enemies' final damage reduction by 20%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Cyber Naruto",
+      "release_year": 2023,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 9,
+      "raw_English": "Immune to 55% control rate, 150% reflect rate, super dodge, s-super dodge, blind, and death seed.",
+      "message_id": "1354138934497644630",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1354138934497644630",
+      "raw_English_file": "Assaulter\\Cyber Naruto\\sources\\1354138934497644630-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "150% reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "current_application_identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "s-super dodge",
+          "canonical_concept": "S-Super Dodge",
+          "current_application_identity": "status:s_super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "super dodge",
+          "canonical_concept": "Super Dodge",
+          "current_application_identity": "status:super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "current_application_identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "blind",
+          "canonical_concept": "Blind",
+          "current_application_identity": "status:blind",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "55% control rate",
+          "canonical_concept": "CC Resistance",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "magnitude_percentage_points": 55,
+          "evidence": "Existing Immune to X% control rate alias."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Immune to 55% control rate, 150% reflect rate, super dodge, s-super dodge, blind, and death seed.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Immune to 55% control rate, 150% reflect rate, super dodge, s-super dodge, blind, and death seed."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Cyber Naruto",
+      "release_year": 2023,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 12,
+      "raw_English": "Talent Awakening 1: Antiparticle Model",
+      "message_id": "1354138934497644630",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1354138934497644630",
+      "raw_English_file": "Assaulter\\Cyber Naruto\\sources\\1354138934497644630-raw-English.txt",
+      "section": "AWAKENING",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Cyber Naruto",
+      "release_year": 2023,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 14,
+      "raw_English": "Immune to weakened state and poisonous wind.",
+      "message_id": "1354138934497644630",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1354138934497644630",
+      "raw_English_file": "Assaulter\\Cyber Naruto\\sources\\1354138934497644630-raw-English.txt",
+      "section": "AWAKENING",
+      "awakening": "Talent Awakening 1: Antiparticle Model",
+      "recognized_terms": [
+        {
+          "raw_term": "weakened state",
+          "canonical_concept": "Weakened State",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "poisonous wind",
+          "canonical_concept": "Poisonous Wind",
+          "current_application_identity": "status:poisonous_wind",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Immune to weakened state and poisonous wind.",
+        "roles": [],
+        "natures": [
+          "WIND"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Immune to weakened state and poisonous wind."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Cyber Naruto",
+      "release_year": 2023,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 17,
+      "raw_English": "Heavy Magnetic · Anti-Spiral Jade",
+      "message_id": "1354138934497644630",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1354138934497644630",
+      "raw_English_file": "Assaulter\\Cyber Naruto\\sources\\1354138934497644630-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Cyber Naruto",
+      "release_year": 2023,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 18,
+      "raw_English": "Attacks all enemies with 350% growth rate.",
+      "message_id": "1354138934497644630",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1354138934497644630",
+      "raw_English_file": "Assaulter\\Cyber Naruto\\sources\\1354138934497644630-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Attacks all enemies with 350% growth rate.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "damage_component": {
+        "category": "DIRECT",
+        "coefficient_percent": 350,
+        "basis": "NORMAL_OFFENSIVE_BASIS",
+        "target_wording": "Attacks all enemies with 350% growth rate.",
+        "coefficient_is_skill_growth_not_a_stat": true
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Attacks all enemies with 350% growth rate."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Cyber Naruto",
+      "release_year": 2023,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 19,
+      "raw_English": "Deals a second strategy attack based hit to all enemies with 150% rate.",
+      "message_id": "1354138934497644630",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1354138934497644630",
+      "raw_English_file": "Assaulter\\Cyber Naruto\\sources\\1354138934497644630-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Deals a second strategy attack based hit to all enemies with 150% rate.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "damage_component": {
+        "category": "SECOND_DIRECT_ACTION",
+        "coefficient_percent": 150,
+        "basis": "Strategy Attack",
+        "target": "ALL_ENEMIES",
+        "timing": "AFTER_FIRST_PORTION",
+        "knowledge_status": "SOURCE_EXPLICIT + USER_CONFIRMED sequence"
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Deals a second strategy attack based hit to all enemies with 150% rate."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Cyber Naruto",
+      "release_year": 2023,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 20,
+      "raw_English": "Heals all allies with 50% rate.",
+      "message_id": "1354138934497644630",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1354138934497644630",
+      "raw_English_file": "Assaulter\\Cyber Naruto\\sources\\1354138934497644630-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Heals all allies with 50% rate.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "healing": {
+        "coefficient_percent": 50,
+        "base": "SOURCE_ATTACK",
+        "target": "ALL_ALLIES",
+        "application_chances_separate": [],
+        "not_Healing_Rate_stat": true,
+        "knowledge_status": "SOURCE_EXPLICIT + USER_CONFIRMED"
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Heals all allies with 50% rate."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Cyber Naruto",
+      "release_year": 2023,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 21,
+      "raw_English": "Dispels all allies' debuffs.",
+      "message_id": "1354138934497644630",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1354138934497644630",
+      "raw_English_file": "Assaulter\\Cyber Naruto\\sources\\1354138934497644630-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Dispels all allies' debuffs.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Dispels all allies' debuffs."
+      },
+      "cleanse_or_dispel": {
+        "category": "CLEANSE_DEBUFFS",
+        "target_wording": "Dispels all allies' debuffs.",
+        "not_Expel_Dispel_CC_identity": true
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Cyber Naruto",
+      "release_year": 2023,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 22,
+      "raw_English": "35% chance to put ally assaulters into superarmor for 2 rounds.",
+      "message_id": "1354138934497644630",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1354138934497644630",
+      "raw_English_file": "Assaulter\\Cyber Naruto\\sources\\1354138934497644630-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "superarmor",
+          "canonical_concept": "Superarmor State",
+          "current_application_identity": "status:superarmor",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [
+        {
+          "base_application_chance_percent": 35,
+          "chance_scope": "SHARED_ACTIVATION",
+          "effect": "Superarmor State",
+          "eligible_targets": "ALLY_ASSAULTERS",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "targets": {
+        "raw_wording": "35% chance to put ally assaulters into superarmor for 2 rounds.",
+        "roles": [
+          "assaulters"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "35% chance to put ally assaulters into superarmor for 2 rounds."
+      },
+      "paired_roll_relationship": {
+        "relationship": "INDEPENDENT_ROLLS",
+        "effects_lines": [
+          22,
+          23
+        ],
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      },
+      "resolved_review_items": [
+        "R2023-01",
+        "R2023-02"
+      ],
+      "reconciliation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      }
+    },
+    {
+      "ninja": "Cyber Naruto",
+      "release_year": 2023,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 23,
+      "raw_English": "30% chance to put ally supporters into s-super dodge for 2 rounds.",
+      "message_id": "1354138934497644630",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1354138934497644630",
+      "raw_English_file": "Assaulter\\Cyber Naruto\\sources\\1354138934497644630-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "s-super dodge",
+          "canonical_concept": "S-Super Dodge",
+          "current_application_identity": "status:s_super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [
+        {
+          "base_application_chance_percent": 30,
+          "chance_scope": "SHARED_ACTIVATION",
+          "effect": "S-Super Dodge",
+          "eligible_targets": "ALLY_SUPPORTERS",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "targets": {
+        "raw_wording": "30% chance to put ally supporters into s-super dodge for 2 rounds.",
+        "roles": [
+          "supporters"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "30% chance to put ally supporters into s-super dodge for 2 rounds."
+      },
+      "paired_roll_relationship": {
+        "relationship": "INDEPENDENT_ROLLS",
+        "effects_lines": [
+          22,
+          23
+        ],
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      },
+      "resolved_review_items": [
+        "R2023-01"
+      ],
+      "reconciliation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      }
+    },
+    {
+      "ninja": "Cyber Naruto",
+      "release_year": 2023,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 24,
+      "raw_English": "Enemy assaulters enter weakened state for 2 rounds.",
+      "message_id": "1354138934497644630",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1354138934497644630",
+      "raw_English_file": "Assaulter\\Cyber Naruto\\sources\\1354138934497644630-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "weakened state",
+          "canonical_concept": "Weakened State",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Enemy assaulters enter weakened state for 2 rounds.",
+        "roles": [
+          "assaulters"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Enemy assaulters enter weakened state for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Cyber Naruto",
+      "release_year": 2023,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 25,
+      "raw_English": "Enemy vanguard enters upwind state for 2 rounds.",
+      "message_id": "1354138934497644630",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1354138934497644630",
+      "raw_English_file": "Assaulter\\Cyber Naruto\\sources\\1354138934497644630-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "upwind state",
+          "canonical_concept": "Upwind State",
+          "current_application_identity": "status:upwind",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Enemy vanguard enters upwind state for 2 rounds.",
+        "roles": [
+          "vanguard"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Enemy vanguard enters upwind state for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Cyber Naruto",
+      "release_year": 2023,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 26,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1354138934497644630",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942793500819516/1354138934497644630",
+      "raw_English_file": "Assaulter\\Cyber Naruto\\sources\\1354138934497644630-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Restores 68 self fury, 30 for allies.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Restores 68 self fury, 30 for allies."
+      },
+      "Fury_resource_effect": {
+        "exact_raw_wording": "Restores 68 self fury, 30 for allies.",
+        "instant_resource_change": true,
+        "no_reset_consumption_rule_inferred": true
+      },
+      "resolved_review_items": []
+    }
+  ],
+  "carried_residual_items": [],
+  "review_provenance": {
+    "semantic_reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "administrative_acceptance": "ACCEPTED",
+    "date": "2026-10-02",
+    "evidence": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    }
+  },
+  "classification_policy": "Existing catalogue stats AND statuses lists read separately; existing identities only, no newly created ids.",
+  "resolved_review_items": [
+    "R2023-01",
+    "R2023-02"
+  ],
+  "reconciliation": {
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "date": "2026-10-02",
+    "user_acceptance": "ACCEPTED",
+    "knowledge_status": "USER_CONFIRMED_CURRENT",
+    "provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    },
+    "history_snapshot": "batches/2023/reconciliation/before/Assaulter\\Cyber Naruto\\manifest.json",
+    "active_review_questions": [],
+    "blocking_review_questions": 0,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "source_issues_preserved": true,
+    "no_application_import": true,
+    "acceptance_provenance": "batches/2023/acceptance/USER-ACCEPTANCE.json"
+  },
+  "reviewed_at": "2026-10-02"
+}

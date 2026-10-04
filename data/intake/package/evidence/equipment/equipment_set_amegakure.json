@@ -1,0 +1,838 @@
+{
+  "intake_schema_version": "equipment-intake/1.0",
+  "scope": "Equipment Batch 03: Pain exclusive, Amenonuhoko through Heroism inclusive; STOP at Heroism",
+  "batch_id": "equipment-batch-03",
+  "set_name": "Amegakure",
+  "slug": "amegakure",
+  "category": "EQUIPMENT",
+  "classification_confidence": "HIGH",
+  "classification_evidence": [
+    "Six Equipment stat cells / eight pieces / 2-4-6 bonuses",
+    "All additional images are Accessories, classified before stages"
+  ],
+  "release_status": {
+    "value": "RELEASED",
+    "basis": "Historical actual availability from archived event, actual Gear guide usage or CN use statement",
+    "evidence_source_ids": [
+      "release-context-1126607566668042371"
+    ],
+    "platform_scope": "CN historical use explicitly reported; other platforms unconfirmed",
+    "original_release_date": null
+  },
+  "source_context": {
+    "server_name": "Ninja World online",
+    "server_id": "606786856411201566",
+    "parent_channel_name_observed": "gear-and-accessories",
+    "parent_channel_id": "1351920147572719707",
+    "thread_name": "Amegakure",
+    "thread_id": "1370110505431072799",
+    "thread_url": "https://discord.com/channels/606786856411201566/1351920147572719707/threads/1370110505431072799",
+    "parent_thread_creation_date_utc": "2025-05-08T18:49:59.917Z",
+    "author_display_name": "瑪格麗塔",
+    "acquired_on": "2026-10-02",
+    "method": "Authenticated read-only Discord visible DOM; original attachment download; manual full-original extraction"
+  },
+  "source_dates": [
+    "2025-05-08T18:50:26.247Z"
+  ],
+  "sources": [
+    {
+      "source_id": "source-image-1",
+      "metadata_file": "sources/source-image-1.json",
+      "message_id": "1370110615867359355",
+      "message_url": "https://discord.com/channels/606786856411201566/1370110505431072799/1370110615867359355",
+      "source_date_utc": "2025-05-08T18:50:26.247Z",
+      "category": "EQUIPMENT",
+      "usage": "canonical_stage_data"
+    },
+    {
+      "source_id": "source-image-2",
+      "metadata_file": "sources/source-image-2.json",
+      "message_id": "1381181487545581651",
+      "message_url": "https://discord.com/channels/606786856411201566/1370110505431072799/1381181487545581651",
+      "source_date_utc": "2025-06-08T08:02:07.742Z",
+      "category": "ACCESSORY",
+      "usage": "excluded_accessory_classification_evidence"
+    }
+  ],
+  "release_context_sources": [
+    {
+      "source_id": "release-context-1126607566668042371",
+      "metadata_file": "sources/release-context-1126607566668042371.json",
+      "message_id": "1126607566668042371",
+      "message_url": "https://discord.com/channels/606786856411201566/824688909928759296/1126607566668042371",
+      "evidence_kind": "ACTUAL_USE_STATEMENT_CN"
+    },
+    {
+      "source_id": "release-context-1199641195576565800",
+      "metadata_file": "sources/release-context-1199641195576565800.json",
+      "message_id": "1199641195576565800",
+      "message_url": "https://discord.com/channels/606786856411201566/824688909928759296/1199641195576565800",
+      "evidence_kind": "UPCOMING_OR_CONTEXT_NOT_RELEASE_PROOF"
+    }
+  ],
+  "pieces": [
+    {
+      "piece_identity": "kunai",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:amegakure_kunai",
+      "asset": {
+        "filename": "amegakure-kunai.jpg",
+        "path": "assets/cropped/amegakure-kunai.jpg",
+        "application_asset_id": "asset:equipment:amegakure:kunai",
+        "application_relative_path": "images/equipment/amegakure-kunai.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "kunai",
+          "filename": "amegakure-kunai.jpg",
+          "path": "assets/cropped/amegakure-kunai.jpg",
+          "source": "assets/originals/1370110615867359355-1370110615741268148-Amegakure.png",
+          "box_xyxy_exclusive": [
+            184,
+            36,
+            290,
+            141
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "2f01a0c4c14f28f4e8023588d77b5f3461458c5a19ce05485ee45e442b4389bc",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Physical Attack"
+        }
+      }
+    },
+    {
+      "piece_identity": "shuriken",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:amegakure_shuriken",
+      "asset": {
+        "filename": "amegakure-shuriken.jpg",
+        "path": "assets/cropped/amegakure-shuriken.jpg",
+        "application_asset_id": "asset:equipment:amegakure:shuriken",
+        "application_relative_path": "images/equipment/amegakure-shuriken.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "shuriken",
+          "filename": "amegakure-shuriken.jpg",
+          "path": "assets/cropped/amegakure-shuriken.jpg",
+          "source": "assets/originals/1370110615867359355-1370110615741268148-Amegakure.png",
+          "box_xyxy_exclusive": [
+            303,
+            36,
+            409,
+            141
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "c8cafbc5dd3073baf5f5fe54103c86d7973bee89f0d1b584ef0d243963e8d5c1",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Physical Attack"
+        }
+      }
+    },
+    {
+      "piece_identity": "headband",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:amegakure_headband",
+      "asset": {
+        "filename": "amegakure-headband.jpg",
+        "path": "assets/cropped/amegakure-headband.jpg",
+        "application_asset_id": "asset:equipment:amegakure:headband",
+        "application_relative_path": "images/equipment/amegakure-headband.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "headband",
+          "filename": "amegakure-headband.jpg",
+          "path": "assets/cropped/amegakure-headband.jpg",
+          "source": "assets/originals/1370110615867359355-1370110615741268148-Amegakure.png",
+          "box_xyxy_exclusive": [
+            774,
+            36,
+            880,
+            141
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "1a9aa1dfe6ae4fa6c62ce0ed96fed6aba45c17fcadf8e4a492403ca78cb0d047",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Physical Defense"
+        }
+      }
+    },
+    {
+      "piece_identity": "armor",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:amegakure_armor",
+      "asset": {
+        "filename": "amegakure-armor.jpg",
+        "path": "assets/cropped/amegakure-armor.jpg",
+        "application_asset_id": "asset:equipment:amegakure:armor",
+        "application_relative_path": "images/equipment/amegakure-armor.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "armor",
+          "filename": "amegakure-armor.jpg",
+          "path": "assets/cropped/amegakure-armor.jpg",
+          "source": "assets/originals/1370110615867359355-1370110615741268148-Amegakure.png",
+          "box_xyxy_exclusive": [
+            893,
+            36,
+            999,
+            141
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "cd6c00430cccffd3eeba326116ed21a21a3e2bdaab5e2eedef55454f3011be1d",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Physical Defense"
+        }
+      }
+    },
+    {
+      "piece_identity": "scroll",
+      "piece_stat": "strategy_attack",
+      "source_stat_label": "Strategy Attack",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:amegakure_scroll",
+      "asset": {
+        "filename": "amegakure-scroll.jpg",
+        "path": "assets/cropped/amegakure-scroll.jpg",
+        "application_asset_id": "asset:equipment:amegakure:scroll",
+        "application_relative_path": "images/equipment/amegakure-scroll.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "scroll",
+          "filename": "amegakure-scroll.jpg",
+          "path": "assets/cropped/amegakure-scroll.jpg",
+          "source": "assets/originals/1370110615867359355-1370110615741268148-Amegakure.png",
+          "box_xyxy_exclusive": [
+            244,
+            280,
+            350,
+            385
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "1b4bbe7965fd1a89b8cb7bd328f17d641b662c809fd013c90007c47705e980d3",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Strategy Attack"
+        }
+      }
+    },
+    {
+      "piece_identity": "cloak",
+      "piece_stat": "strategy_defense",
+      "source_stat_label": "Strategy Defense",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:amegakure_cloak",
+      "asset": {
+        "filename": "amegakure-cloak.jpg",
+        "path": "assets/cropped/amegakure-cloak.jpg",
+        "application_asset_id": "asset:equipment:amegakure:cloak",
+        "application_relative_path": "images/equipment/amegakure-cloak.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "cloak",
+          "filename": "amegakure-cloak.jpg",
+          "path": "assets/cropped/amegakure-cloak.jpg",
+          "source": "assets/originals/1370110615867359355-1370110615741268148-Amegakure.png",
+          "box_xyxy_exclusive": [
+            833,
+            280,
+            939,
+            385
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "bb78ca0c39b298fe970556bc4cc98b4d619c30bbe89989a6df958421a2802187",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS_SOURCE_LIMITED",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": true,
+            "full_artwork_inside_source_tile": false,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Strategy Defense"
+        }
+      }
+    },
+    {
+      "piece_identity": "boots",
+      "piece_stat": "speed",
+      "source_stat_label": "Speed",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:amegakure_boots",
+      "asset": {
+        "filename": "amegakure-boots.jpg",
+        "path": "assets/cropped/amegakure-boots.jpg",
+        "application_asset_id": "asset:equipment:amegakure:boots",
+        "application_relative_path": "images/equipment/amegakure-boots.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "boots",
+          "filename": "amegakure-boots.jpg",
+          "path": "assets/cropped/amegakure-boots.jpg",
+          "source": "assets/originals/1370110615867359355-1370110615741268148-Amegakure.png",
+          "box_xyxy_exclusive": [
+            244,
+            524,
+            350,
+            629
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "0d72803d46e6332f8832d84f67eeb17dec02b301eb30ef8fb2fa6e7118c1619d",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Speed"
+        }
+      }
+    },
+    {
+      "piece_identity": "belt",
+      "piece_stat": "power",
+      "source_stat_label": "Power",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:amegakure_belt",
+      "asset": {
+        "filename": "amegakure-belt.jpg",
+        "path": "assets/cropped/amegakure-belt.jpg",
+        "application_asset_id": "asset:equipment:amegakure:belt",
+        "application_relative_path": "images/equipment/amegakure-belt.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "belt",
+          "filename": "amegakure-belt.jpg",
+          "path": "assets/cropped/amegakure-belt.jpg",
+          "source": "assets/originals/1370110615867359355-1370110615741268148-Amegakure.png",
+          "box_xyxy_exclusive": [
+            833,
+            524,
+            939,
+            629
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "680ef92ceee0fe2707c2e3f3a4baa434f26be7ffd1985ebea8f275225332e0c2",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Power"
+        }
+      }
+    }
+  ],
+  "stages": [
+    {
+      "stage": "BASE",
+      "source_id": "source-image-1",
+      "stage_origin": "One Equipment image after excluding Accessories; user confirms older range BASE/R1 only",
+      "piece_stats": [
+        {
+          "piece_identity": "kunai",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 59000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "shuriken",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 59000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "headband",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 59000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "armor",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 59000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "scroll",
+          "stage": "BASE",
+          "piece_stat": "strategy_attack",
+          "source_stat_label": "Strategy Attack",
+          "value": 59000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "cloak",
+          "stage": "BASE",
+          "piece_stat": "strategy_defense",
+          "source_stat_label": "Strategy Defense",
+          "value": 59000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "boots",
+          "stage": "BASE",
+          "piece_stat": "speed",
+          "source_stat_label": "Speed",
+          "value": 59000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "belt",
+          "stage": "BASE",
+          "piece_stat": "power",
+          "source_stat_label": "Power",
+          "value": 590000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "bonuses": [
+        {
+          "required_piece_count": 2,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Attack +25%, Damage Rate +20%, Punch Rate +30%",
+          "static_stats": [
+            {
+              "stat_id": "stat:attack",
+              "raw_term": "Attack",
+              "value": 25,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:damage_rate",
+              "raw_term": "Damage Rate",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:punch_rate",
+              "raw_term": "Punch Rate",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; layout wraps/spaces normalized, historical words/typos and values retained. Semantic/default interpretation stored separately."
+        },
+        {
+          "required_piece_count": 4,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Damage Rate +20%, Increase the success rate of control skills +40%, After release skill, has 80% chance to make 2 random enemies enter Frozen for 2 rounds",
+          "static_stats": [
+            {
+              "stat_id": "stat:damage_rate",
+              "raw_term": "Damage Rate",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:control_rate",
+              "raw_term": "Increase the success rate of control skills",
+              "value": 40,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            }
+          ],
+          "effects": [
+            {
+              "type": "APPLY_STATUS",
+              "raw_text": "After release skill, has 80% chance to make 2 random enemies enter Frozen for 2 rounds",
+              "raw_text_origin": "IMAGE_ONLY",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "timing": "AFTER_SKILL",
+              "trigger": "AFTER_SKILL",
+              "target": {
+                "side": "ENEMY",
+                "selection": "RANDOM",
+                "include_wearer": false,
+                "count": 2,
+                "replacement": "WITHOUT_REPLACEMENT",
+                "shortage_policy": "USE_ALL_AVAILABLE_ELIGIBLE_TARGETS"
+              },
+              "chance_percent": 80,
+              "chance_scope": "PER_ACTIVATION",
+              "duration_rounds": 2,
+              "normalization_provenance": [
+                {
+                  "authority": "LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES",
+                  "reference": "../../VOCABULARY.md",
+                  "limits": "Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null."
+                },
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-03-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "chance_scope",
+                    "roll_semantics"
+                  ],
+                  "resolved_review_ids": [
+                    "EQ-RQ-018"
+                  ]
+                },
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-03-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "target.replacement",
+                    "target.shortage_policy"
+                  ],
+                  "resolved_review_ids": [
+                    "EQ-RQ-018"
+                  ]
+                }
+              ],
+              "status_id": "status:freeze",
+              "explicit_magnitude_percent": null,
+              "magnitude_percent": null,
+              "raw_status_name": "Frozen",
+              "removal_policy": "UNCLEANSABLE",
+              "roll_semantics": {
+                "roll_count_per_activation": 1,
+                "failure": "NO_TARGET_AFFECTED",
+                "success": "APPLY_TO_ALL_SELECTED_ELIGIBLE_TARGETS",
+                "independent_application_roll_per_selected_target": false
+              },
+              "normalization_status": "USER_CONFIRMED",
+              "resolved_review_ids": [
+                "EQ-RQ-018"
+              ]
+            }
+          ],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; layout wraps/spaces normalized, historical words/typos and values retained. Semantic/default interpretation stored separately."
+        },
+        {
+          "required_piece_count": 6,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Agility +50000, Weaken enemies ATK +30%, After release skill, dispel 2 random allies debuff",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 50000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:weaken_enemy_attack",
+              "raw_term": "Weaken enemies ATK",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            }
+          ],
+          "effects": [
+            {
+              "type": "CLEANSE_DEBUFFS",
+              "raw_text": "After release skill, dispel 2 random allies debuff",
+              "raw_text_origin": "IMAGE_ONLY",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "timing": "AFTER_SKILL",
+              "trigger": "AFTER_SKILL",
+              "target": {
+                "side": "ALLY",
+                "selection": "RANDOM",
+                "include_wearer": true,
+                "count": 2,
+                "replacement": "WITHOUT_REPLACEMENT",
+                "shortage_policy": "USE_ALL_AVAILABLE_ELIGIBLE_TARGETS"
+              },
+              "chance_percent": null,
+              "chance_scope": null,
+              "duration_rounds": null,
+              "normalization_provenance": [
+                {
+                  "authority": "LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES",
+                  "reference": "../../VOCABULARY.md",
+                  "limits": "Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null."
+                },
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-03-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "debuff_selection",
+                    "exclude_uncleansable",
+                    "quantity_source",
+                    "target.replacement",
+                    "target.shortage_policy"
+                  ],
+                  "resolved_review_ids": [
+                    "EQ-RQ-024"
+                  ]
+                }
+              ],
+              "debuff_selection": "ALL_CLEANSABLE",
+              "exclude_uncleansable": true,
+              "quantity_source": "Direct user clarification for this clause: remove ALL currently cleansable debuffs per eligible/selected target",
+              "normalization_status": "USER_CONFIRMED",
+              "resolved_review_ids": [
+                "EQ-RQ-024"
+              ]
+            }
+          ],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; layout wraps/spaces normalized, historical words/typos and values retained. Semantic/default interpretation stored separately."
+        }
+      ],
+      "other_effects_raw": null
+    }
+  ],
+  "stage_detection": {
+    "observed": [
+      "BASE"
+    ],
+    "not_acquired": [
+      "R1"
+    ],
+    "known_stage_context": {
+      "authority": "DIRECT_USER_REQUEST",
+      "evidence_file": "../../batches/equipment-batch-03/scope.json",
+      "r2_exists": false,
+      "r1_exists": null,
+      "r1_note": "R1 possible in range; existence individual UNKNOWN, not inferred from Accessory versions"
+    },
+    "equipment_source_image_count": 1,
+    "no_values_inferred_for_missing_stages": true,
+    "accessory_image_not_used_as_equipment_stage": true
+  },
+  "excluded_material": [
+    {
+      "source_id": "source-image-2",
+      "category": "ACCESSORY",
+      "manifest_created": false,
+      "reason": "Classification evidence retained only; not Equipment R1"
+    }
+  ],
+  "asset_naming_convention": {
+    "pattern": "<lowercase-hyphenated-set-slug>-<english-piece>.jpg",
+    "stage_suffix": false,
+    "read_only_references": [
+      "data/assets.json",
+      "assets/images/equipment/izanami-kunai.jpg",
+      "assets/images/equipment/iron-will-kunai.jpg"
+    ],
+    "folder_slug_decision": "Observed English thread name lowercased; no invented voice-to-text name"
+  },
+  "issues": [
+    "EQ-SI-018",
+    "EQ-SI-022"
+  ],
+  "review_queue": [],
+  "domain_gaps": [],
+  "quality": {
+    "originals_sha256_verified": true,
+    "originals_full_and_untouched": true,
+    "crop_count": 8,
+    "visual_qa": "PASS_SOURCE_LIMITED",
+    "image_only_extraction": [
+      "piece stats",
+      "2/4/6 raw bonuses",
+      "effect percentages/durations/wording",
+      "eight piece artworks"
+    ],
+    "missing_information": [
+      "R1 Equipment source, if that set has R1",
+      "Original release date / platform",
+      "Explicit omitted fields recorded as null / UNKNOWN"
+    ],
+    "application_data_used_to_fill_missing_values": false
+  },
+  "source_metadata_index": "sources/source-register.json",
+  "review_resolutions": [
+    {
+      "id": "EQ-RQ-018",
+      "status": "RESOLVED",
+      "authority": "DIRECT_USER_CLARIFICATION",
+      "evidence_file": "../../reconciliations/batch-03-user-clarifications/user-clarifications.json"
+    },
+    {
+      "id": "EQ-RQ-024",
+      "status": "RESOLVED",
+      "authority": "DIRECT_USER_CLARIFICATION",
+      "evidence_file": "../../reconciliations/batch-03-user-clarifications/user-clarifications.json"
+    }
+  ],
+  "semantic_reconciliation": {
+    "id": "equipment-batch-03-user-reconciliation",
+    "date": "2026-10-02",
+    "status": "RESOLVED",
+    "evidence_file": "../../reconciliations/batch-03-user-clarifications/user-clarifications.json",
+    "raw_wording_preserved": true,
+    "images_crops_and_attachment_provenance_preserved": true,
+    "piece_stats_preserved": true
+  }
+}

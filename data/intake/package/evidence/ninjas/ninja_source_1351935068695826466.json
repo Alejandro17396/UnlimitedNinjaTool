@@ -1,0 +1,650 @@
+{
+  "release_month": 4,
+  "release_year": 2021,
+  "release_order_name": "Yugao Uzuki",
+  "intake_name": "Yugao Uzuki",
+  "role": "Supporter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457448641003720",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457448641003720",
+      "posted_at": "2025-10-16T18:59:55.212Z",
+      "raw_English_line": "Yugao Uzuki (April 2021)"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351935068695826466",
+      "message_id": "1356334882292236440",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935068695826466/1356334882292236440",
+      "posted_at": "2025-03-31T18:30:35.422Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351935068695826466",
+      "message_id": "1358711455926583492",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935068695826466/1358711455926583492",
+      "posted_at": "2025-04-07T07:54:14.731Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351935068695826466",
+      "message_id": "1358711691327570050",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935068695826466/1358711691327570050",
+      "posted_at": "2025-04-07T07:55:10.855Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "unknown.png",
+      "relative_path": "sources\\unknown.png",
+      "message_id": "1358711455926583492",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935068695826466/1358711455926583492",
+      "posted_at": "2025-04-07T07:54:14.731Z",
+      "attachment_id": "1358711456027250719",
+      "download_url": "https://cdn.discordapp.com/attachments/1351935068695826466/1358711456027250719/unknown.png?ex=6ac0b4a6&is=6abf6326&hm=a638b46d0a30c5f856c59b07fa46a564a6c2d32bf37198170f0da52b3d63d3f9&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351935068695826466/1358711456027250719/unknown.png",
+      "sha256": "e92607e3692e564b93643ce12b360921d7b58ca5eeee9b05aaf1201fdfb7cb1d",
+      "bytes": 243509,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\unknown.png",
+      "format": "PNG",
+      "width": 397,
+      "height": 388,
+      "frames": 1
+    },
+    {
+      "filename": "Yugao_Uzuki.gif",
+      "relative_path": "skill\\Yugao_Uzuki.gif",
+      "message_id": "1358711691327570050",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935068695826466/1358711691327570050",
+      "posted_at": "2025-04-07T07:55:10.855Z",
+      "attachment_id": "1358711690996355163",
+      "download_url": "https://cdn.discordapp.com/attachments/1351935068695826466/1358711690996355163/Yugao_Uzuki.gif?ex=6ac0b4de&is=6abf635e&hm=bc090571e6488c8fdc022c11a68d759b6c923095d909d46368b5fe6a6e044379&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351935068695826466/1358711690996355163/Yugao_Uzuki.gif",
+      "sha256": "ac710ea632f98a8f5110af941130d16fd51305f901e573371735f4872f352613",
+      "bytes": 19113471,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Yugao_Uzuki.gif",
+      "format": "GIF",
+      "width": 1248,
+      "height": 645,
+      "frames": 123
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-11"
+  ],
+  "source_issues": [
+    "S2021-01",
+    "S2021-02",
+    "S2021-07"
+  ],
+  "thread_name": "Yugao Uzuki",
+  "thread_id": "1351935068695826466",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900359312015431",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1356334882292236440",
+      "postedAt": "2025-03-31T18:30:35.422Z",
+      "downloads": [],
+      "messageLink": "https://discord.com/channels/606786856411201566/1351935068695826466/1356334882292236440",
+      "raw_English_file": "sources\\1356334882292236440-raw-English.txt",
+      "sha256": "f4ef33c68bbfaf317f25d12506db7d7400e358dc0e5c226639d26726f6268ef3",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "ninja": "Yugao Uzuki",
+      "release_year": 2021,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 2,
+      "raw_English": "Increases self agility, chakra, and hp, 92% speed, 65% damage rate, and 60% avoid injury.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935068695826466/1356334882292236440",
+      "message_id": "1356334882292236440",
+      "raw_English_file": "Supporter\\Yugao Uzuki\\sources\\1356334882292236440-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "Retained pilot clarification; VOCABULARY.md"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "chakra",
+          "canonical_concept": "Chakra",
+          "identity": "stat:chakra",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "92%",
+        "65%",
+        "60%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Yugao Uzuki",
+      "release_year": 2021,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 116%, s.attack by 35% (can exceed cap), and damage rate of vanguard/assaulters/support by 40/40/20%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935068695826466/1356334882292236440",
+      "message_id": "1356334882292236440",
+      "raw_English_file": "Supporter\\Yugao Uzuki\\sources\\1356334882292236440-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "s.attack",
+          "canonical_concept": "S.Attack",
+          "identity": "stat:s_attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K23",
+          "interpretation": "Block Rate is opposed by S.Attack, which is distinct from Attack and Strategy Attack. Explicit over-cap values are not clamped.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K23"
+        }
+      ],
+      "percent_literals": [
+        "116%",
+        "35%",
+        "40/40/20%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Yugao Uzuki",
+      "release_year": 2021,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 4,
+      "raw_English": "Increases all allies' hit rate by 70%, and decreases all enemies' avoid injury by 30%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935068695826466/1356334882292236440",
+      "message_id": "1356334882292236440",
+      "raw_English_file": "Supporter\\Yugao Uzuki\\sources\\1356334882292236440-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "Retained pilot clarification; VOCABULARY.md"
+        },
+        {
+          "raw_term": "hit rate",
+          "canonical_concept": "Hit Rate",
+          "identity": "stat:hit_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "70%",
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Yugao Uzuki",
+      "release_year": 2021,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 5,
+      "raw_English": "Immune to 150% reflect rate, freeze, chaos, and death seed.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935068695826466/1356334882292236440",
+      "message_id": "1356334882292236440",
+      "raw_English_file": "Supporter\\Yugao Uzuki\\sources\\1356334882292236440-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "freeze",
+          "canonical_concept": "Freeze",
+          "identity": "status:freeze",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "chaos",
+          "canonical_concept": "Chaos",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "K06"
+        },
+        {
+          "raw_term": "150% reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "Pilot confirmed reflect damage/rate wording; existing vocabulary"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K06",
+          "interpretation": "Chaos stays a distinct cleansable self-attack CC. Charm does not become Chaos identity.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K06"
+        }
+      ],
+      "percent_literals": [
+        "150%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Yugao Uzuki",
+      "release_year": 2021,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 8,
+      "raw_English": "Leaf Style Slay: Increases ally assaulters' strategy attack by 40%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935068695826466/1356334882292236440",
+      "message_id": "1356334882292236440",
+      "raw_English_file": "Supporter\\Yugao Uzuki\\sources\\1356334882292236440-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "strategy attack",
+          "canonical_concept": "Strategy Attack",
+          "identity": "stat:strategy_attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "40%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Yugao Uzuki",
+      "release_year": 2021,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 12,
+      "raw_English": "90% rate to expel enemies for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935068695826466/1356334882292236440",
+      "message_id": "1356334882292236440",
+      "raw_English_file": "Supporter\\Yugao Uzuki\\sources\\1356334882292236440-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "expel",
+          "canonical_concept": "Expel / Dispel CC",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "K14"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K05",
+          "interpretation": "Any stated CC application rate is BASE chance before Control Rate/CC Resistance; independent per target and per status. Preserve raw target/duration including chances above100%; do not clamp. Buff/penetration proc scopes separately unresolved.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K05"
+        },
+        {
+          "rule_id": "K14",
+          "interpretation": "Expel/Dispel CC is cleansable turn-loss CC; separate from DISPEL_BUFFS.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K14"
+        }
+      ],
+      "percent_literals": [
+        "90%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Yugao Uzuki",
+      "release_year": 2021,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 13,
+      "raw_English": "Puts enemy vanguard into weakened state for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935068695826466/1356334882292236440",
+      "message_id": "1356334882292236440",
+      "raw_English_file": "Supporter\\Yugao Uzuki\\sources\\1356334882292236440-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "weakened state",
+          "canonical_concept": "Weakened State",
+          "identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Yugao Uzuki",
+      "release_year": 2021,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 14,
+      "raw_English": "Makes ally assaulters enter shatter storm for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935068695826466/1356334882292236440",
+      "message_id": "1356334882292236440",
+      "raw_English_file": "Supporter\\Yugao Uzuki\\sources\\1356334882292236440-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "shatter storm",
+          "canonical_concept": "Shatter Storm",
+          "identity": "status:shatter_storm",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K33",
+          "interpretation": "Guide Shatter Storm/Breaking Wind default Attack/Defense +15%, unless source states another value. Preserve targets/duration.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K33"
+        }
+      ],
+      "percent_literals": [],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Yugao Uzuki",
+      "release_year": 2021,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 15,
+      "raw_English": "Decreases enemies' defenses by 40% for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935068695826466/1356334882292236440",
+      "message_id": "1356334882292236440",
+      "raw_English_file": "Supporter\\Yugao Uzuki\\sources\\1356334882292236440-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "Confirmed generic defensive modifier; ordinary plural normalization"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Generic Defense affects Physical Defense and Strategy Defense. Specific defense modifiers remain specific; no stat:defense created.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "Pilot / user2020section25 / DG-02"
+        }
+      ],
+      "percent_literals": [
+        "40%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Yugao Uzuki",
+      "release_year": 2021,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 17,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935068695826466/1356334882292236440",
+      "message_id": "1356334882292236440",
+      "raw_English_file": "Supporter\\Yugao Uzuki\\sources\\1356334882292236440-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Fury is a resource, not one of the six global damage modifiers; restoration/reduction numbers are resource amounts as stated.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "K26 / raw source"
+        }
+      ],
+      "percent_literals": [],
+      "duration_literal": []
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900359312015431",
+    "thread_id": "1351935068695826466",
+    "thread_name": "Yugao Uzuki",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900359312015431/1351935068695826466",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356335067454111926",
+      "postedAt": "2025-03-31T18:31:19.568Z",
+      "excludedLanguage": "Spanish duplicate",
+      "downloads": [],
+      "messageLink": "https://discord.com/channels/606786856411201566/1351935068695826466/1356335067454111926"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent",
+    "Talent Awakening 1",
+    "Skill"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND_IN_CHINESE_IMAGE / ENGLISH_TEXT_PARTIAL",
+    "stats": "FOUND_IN_CHINESE_IMAGE / ENGLISH_TEXT_PARTIAL",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "skill_name": "MISSING_ENGLISH_FIELD",
+    "talent_name": "MISSING_ENGLISH_FIELD",
+    "talent_awakening": "FOUND",
+    "skill_awakening": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "separate_awakening_image": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "core_source_set": "COMPLETE"
+  },
+  "portrait": {
+    "status": "EXTRACTED",
+    "relative_path": "portrait\\Yugao Uzuki portrait.png",
+    "source_relative_path": "sources\\unknown.png",
+    "source_sha256": "e92607e3692e564b93643ce12b360921d7b58ca5eeee9b05aaf1201fdfb7cb1d",
+    "sha256": "fe892344f32b77f7606d309a6c400871eb393f089eb062aabfee8bf21f84b9a3",
+    "crop_box": [
+      27,
+      27,
+      106,
+      94
+    ],
+    "method": "Individually inspected portrait region; PIL crop; no resizing or original rewrite.",
+    "derivative": true
+  },
+  "image_reading": {
+    "language": "Chinese",
+    "numeric_cells": {
+      "row_1_left": [
+        28000,
+        28
+      ],
+      "row_1_right": [
+        37000,
+        37
+      ],
+      "row_2_left": [
+        38000,
+        38
+      ],
+      "row_2_right": [
+        420000,
+        42
+      ]
+    },
+    "source_relative_path": "sources\\unknown.png",
+    "source_message_link": "https://discord.com/channels/606786856411201566/1351935068695826466/1358711455926583492",
+    "source_sha256": "e92607e3692e564b93643ce12b360921d7b58ca5eeee9b05aaf1201fdfb7cb1d",
+    "reading_method": "Manual visual inspection; original authoritative for every visible field.",
+    "rating": "SSS"
+  },
+  "captured_sections": [
+    {
+      "raw_heading": "Talent",
+      "kind": "TALENT",
+      "start_line": 1,
+      "end_line": 6,
+      "raw_English": "Talent\nIncreases self agility, chakra, and hp, 92% speed, 65% damage rate, and 60% avoid injury.\nIncreases all allies' speed by 116%, s.attack by 35% (can exceed cap), and damage rate of vanguard/assaulters/support by 40/40/20%.\nIncreases all allies' hit rate by 70%, and decreases all enemies' avoid injury by 30%.\nImmune to 150% reflect rate, freeze, chaos, and death seed.\n",
+      "source_message": "https://discord.com/channels/606786856411201566/1351935068695826466/1356334882292236440"
+    },
+    {
+      "raw_heading": "Talent Awakening 1",
+      "kind": "TALENT_AWAKENING",
+      "start_line": 7,
+      "end_line": 9,
+      "raw_English": "Talent Awakening 1\nLeaf Style Slay: Increases ally assaulters' strategy attack by 40%.\n",
+      "source_message": "https://discord.com/channels/606786856411201566/1351935068695826466/1356334882292236440"
+    },
+    {
+      "raw_heading": "Skill",
+      "kind": "SKILL",
+      "start_line": 10,
+      "end_line": 17,
+      "raw_English": "Skill\nAttacks enemy vanguard/assaulters/support with 500/300/300% growth rate.\n90% rate to expel enemies for 2 rounds.\nPuts enemy vanguard into weakened state for 2 rounds.\nMakes ally assaulters enter shatter storm for 2 rounds.\nDecreases enemies' defenses by 40% for 2 rounds.\nDispels all allies' debuffs.\nRestores 68 self fury, 30 for allies.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351935068695826466/1356334882292236440"
+    }
+  ],
+  "base_skill_names": [],
+  "image_skill_name": "MISSING_ENGLISH_FIELD",
+  "talent_name": "MISSING_ENGLISH_FIELD",
+  "residual_review_items": [],
+  "interpretation_status": "RECONCILED_CONFIRMED_SEMANTICS",
+  "review_status_reason": "User accepted the 2021 batch closure with non-blocking residual unknowns. Confirmed semantics and provisional interpretations retain their existing provenance.",
+  "recognized_term_count": 20,
+  "research_references": [
+    "batches\\2021\\research\\2021-auxiliary-evidence.json",
+    "batches\\2021\\vocabulary-evidence.json"
+  ],
+  "acquisition_review_items": [],
+  "resolved_review_items": [],
+  "partially_resolved_review_items": [],
+  "reconciliation": {
+    "run_id": "2021-RECONCILIATION-2026-10-02",
+    "date": "2026-10-02",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "user_acceptance": "ACCEPTED",
+    "provenance_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md",
+    "knowledge_rules_file": "batches/2021/reconciliation/confirmed-rules.json",
+    "original_question_history": "batches/2021/reconciliation/review-resolution-history.json",
+    "review_decisions": [],
+    "active_review_questions": [],
+    "active_residual_questions": 0,
+    "blocking_review_questions": 0,
+    "no_application_import": true,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "source_issues_preserved": [
+      "S2021-01",
+      "S2021-02",
+      "S2021-07"
+    ],
+    "general_normalization_rules": [
+      "C2021-10",
+      "C2021-12",
+      "C2021-13"
+    ],
+    "history_snapshot": "batches/2021/reconciliation/pre-reconciliation/Supporter\\Yugao Uzuki\\manifest.json",
+    "acceptance_provenance": {
+      "knowledge_status": "USER_CONFIRMED",
+      "source": "Direct user acceptance in current conversation",
+      "phase": "2021 ADMINISTRATIVE CLOSURE",
+      "date": "2026-10-02",
+      "recorded_at_utc": "2026-10-02T13:28:25.288971+00:00",
+      "user_acceptance": "ACCEPTED",
+      "acquisition": "COMPLETE",
+      "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+      "active_residual_2020_questions": 4,
+      "active_residual_2021_questions": 6,
+      "blocking_review_questions": 0,
+      "known_domain_gaps": 33,
+      "ready_to_proceed_to_2022_acquisition": "YES",
+      "next_year_authorized": false,
+      "next_year_started": false,
+      "residual_policy": "Keep residual UNKNOWN details and USER_PROVISIONAL interpretations separate from confirmed vocabulary. Do not investigate residuals separately. When future batch official evidence resolves a residual: capture evidence, resolve residual, update vocabulary if appropriate, retroactively patch affected Intake manifests, preserving provenance and history.",
+      "evidence_file": "batches/2021/acceptance/USER-ACCEPTANCE.md"
+    }
+  },
+  "reviewed_at": "2026-10-02"
+}

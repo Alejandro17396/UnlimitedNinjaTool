@@ -1,0 +1,286 @@
+{
+  "schema_version": "0.4",
+  "kind": "accessory_set_definition",
+  "id": "accessory_set:bloodfang",
+  "name": "Bloodfang",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "accessory_piece:bloodfang_headband",
+      "name": "Headband",
+      "slot": "HEADBAND",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 43000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:bloodfang_necklace",
+      "name": "Necklace",
+      "slot": "NECKLACE",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 43000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:bloodfang_pendant",
+      "name": "Pendant",
+      "slot": "PENDANT",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 43000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:bloodfang_amulet",
+      "name": "Amulet",
+      "slot": "AMULET",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 43000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:bloodfang_bangle",
+      "name": "Bangle",
+      "slot": "BANGLE",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 44000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:bloodfang_bracelet",
+      "name": "Bracelet",
+      "slot": "BRACELET",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 44000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:bloodfang_gloves",
+      "name": "Gloves",
+      "slot": "GLOVES",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 44000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:bloodfang_ring",
+      "name": "Ring",
+      "slot": "RING",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 44000
+        }
+      ]
+    }
+  ],
+  "pair_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Agility +12000\nBonus Damage after Attack +25%",
+      "display_text": "Agility +12000\nFinal Damage +25%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_bloodfang:ca3f73979ee13362:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 12000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:final_damage",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 25,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +12000\nBonus Damage after Attack +25%"
+        }
+      ],
+      "category": "FORCE",
+      "required_slots": [
+        "HEADBAND",
+        "NECKLACE"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Damage Rate +30%\nBonus Damage after Attack +25%",
+      "display_text": "Damage Rate +30%\nFinal Damage +25%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_bloodfang:1539fc2e152ee37e:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:final_damage",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 25,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Damage Rate +30%\nBonus Damage after Attack +25%"
+        }
+      ],
+      "category": "CHAKRA",
+      "required_slots": [
+        "PENDANT",
+        "AMULET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Punch Rate+20%\nBonus Damage after Attack+25%",
+      "display_text": "Punch Rate+20%\nFinal Damage+25%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_bloodfang:2feec8190b85eecc:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:punch_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:final_damage",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 25,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Punch Rate+20%\nBonus Damage after Attack+25%"
+        }
+      ],
+      "category": "AGILITY",
+      "required_slots": [
+        "BANGLE",
+        "BRACELET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Avoid-Injury Rate+30%\nBonus Damage after Attack+25%",
+      "display_text": "Avoid Injury Rate+30%\nFinal Damage+25%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_bloodfang:54afa08b40b3c4f5:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:final_damage",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 25,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Avoid-Injury Rate+30%\nBonus Damage after Attack+25%"
+        }
+      ],
+      "category": "POWER",
+      "required_slots": [
+        "GLOVES",
+        "RING"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    }
+  ],
+  "full_set_bonus": null,
+  "variants": [],
+  "official_name": "Bloodfang"
+}

@@ -1,0 +1,3222 @@
+{
+  "intake_format_version": "0.3",
+  "kind": "accessory_intake_manifest",
+  "entry_id": "accessory-intake:susano",
+  "requested_name": "Susano",
+  "source_name": "Susanoo",
+  "name_note": "Folder follows user-requested Susano; source spelling remains Susanoo. Not a global alias.",
+  "capture_date": "2026-10-02",
+  "capture_timezone": "Europe/Madrid",
+  "category": "ACCESSORY",
+  "category_confidence": "HIGH",
+  "source_existence": "DOCUMENTED",
+  "content_release_status": "RELEASED",
+  "release_evidence": {
+    "announcements": [
+      "E01",
+      "E02",
+      "E05",
+      "E07"
+    ],
+    "confirmed_availability": [],
+    "note": "Current RELEASED is user-confirmed, not newly proved by official Discord availability evidence. Earlier official-source-only assessment UNKNOWN retained; historical preview classifications unchanged.",
+    "user_confirmation": [
+      "U01"
+    ]
+  },
+  "intake_state": "RECONCILED_WITH_RESIDUAL_REVIEW",
+  "completeness": "NORMALIZED_DOCUMENTED_DATA_WITH_SOURCE_GAPS",
+  "source_ids": [
+    "S03",
+    "S04",
+    "E01",
+    "E02",
+    "E05",
+    "E07"
+  ],
+  "pieces": [
+    {
+      "piece_ref": "headband",
+      "source_piece_name": null,
+      "source_piece_name_status": "NOT_FOUND",
+      "slot": "HEADBAND",
+      "slot_assignment_status": "USER_CONFIRMED",
+      "attribute_family": "FORCE",
+      "source_icon_position": "top-left:left",
+      "source_ids": [
+        "S03",
+        "S04",
+        "E02"
+      ],
+      "piece_stats_status": "NORMALIZED_PER_INDIVIDUAL_PIECE_USER_CONFIRMED",
+      "individual_tooltip_stats": null,
+      "slot_assignment_evidence": "U01",
+      "asset": "assets/pieces/Headband.png",
+      "asset_provenance": "assets/pieces/CROP-PROVENANCE.json",
+      "local_asset_name": "Headband",
+      "local_asset_name_note": "Canonical slot filename confirmed by user; not a source-observed full item name.",
+      "stage_assets": {
+        "R1": "assets/pieces/R1/Headband.png"
+      },
+      "stage_asset_provenance": "assets/pieces/R1/CROP-PROVENANCE.json",
+      "normalized_internal_name": "Susanoo Headband",
+      "normalized_name_authority": "LOCAL_STRUCTURAL_NAME",
+      "official_observed_item_name": null,
+      "official_observed_item_name_status": "NOT_FOUND",
+      "individual_stats_by_snapshot": [
+        {
+          "snapshot_id": "JANUARY_UNLABELLED",
+          "stage_label": "UNLABELLED",
+          "stats": [
+            {
+              "stat": "Force",
+              "value": 67500,
+              "unit": "FLAT",
+              "source_id": "S03",
+              "source_header_raw": "Force: 67500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "snapshot_id": "JANUARY_R1",
+          "stage_label": "R1",
+          "stats": [
+            {
+              "stat": "Force",
+              "value": 69000,
+              "unit": "FLAT",
+              "source_id": "S04",
+              "source_header_raw": "Force: 69000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "snapshot_id": "SEPTEMBER_UNLABELLED",
+          "stage_label": "UNLABELLED",
+          "stats": [
+            {
+              "stat": "Force",
+              "value": 67500,
+              "unit": "FLAT",
+              "source_id": "E02",
+              "source_header_raw": "Force: 67500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        }
+      ],
+      "normalization_evidence": {
+        "authority": "USER_CONFIRMED",
+        "source_id": "U03",
+        "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+        "rule": "piece_stats"
+      }
+    },
+    {
+      "piece_ref": "necklace",
+      "source_piece_name": null,
+      "source_piece_name_status": "NOT_FOUND",
+      "slot": "NECKLACE",
+      "slot_assignment_status": "USER_CONFIRMED",
+      "attribute_family": "FORCE",
+      "source_icon_position": "top-left:right",
+      "source_ids": [
+        "S03",
+        "S04",
+        "E02"
+      ],
+      "piece_stats_status": "NORMALIZED_PER_INDIVIDUAL_PIECE_USER_CONFIRMED",
+      "individual_tooltip_stats": null,
+      "slot_assignment_evidence": "U01",
+      "asset": "assets/pieces/Necklace.png",
+      "asset_provenance": "assets/pieces/CROP-PROVENANCE.json",
+      "local_asset_name": "Necklace",
+      "local_asset_name_note": "Canonical slot filename confirmed by user; not a source-observed full item name.",
+      "stage_assets": {
+        "R1": "assets/pieces/R1/Necklace.png"
+      },
+      "stage_asset_provenance": "assets/pieces/R1/CROP-PROVENANCE.json",
+      "normalized_internal_name": "Susanoo Necklace",
+      "normalized_name_authority": "LOCAL_STRUCTURAL_NAME",
+      "official_observed_item_name": null,
+      "official_observed_item_name_status": "NOT_FOUND",
+      "individual_stats_by_snapshot": [
+        {
+          "snapshot_id": "JANUARY_UNLABELLED",
+          "stage_label": "UNLABELLED",
+          "stats": [
+            {
+              "stat": "Force",
+              "value": 67500,
+              "unit": "FLAT",
+              "source_id": "S03",
+              "source_header_raw": "Force: 67500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "snapshot_id": "JANUARY_R1",
+          "stage_label": "R1",
+          "stats": [
+            {
+              "stat": "Force",
+              "value": 69000,
+              "unit": "FLAT",
+              "source_id": "S04",
+              "source_header_raw": "Force: 69000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "snapshot_id": "SEPTEMBER_UNLABELLED",
+          "stage_label": "UNLABELLED",
+          "stats": [
+            {
+              "stat": "Force",
+              "value": 67500,
+              "unit": "FLAT",
+              "source_id": "E02",
+              "source_header_raw": "Force: 67500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        }
+      ],
+      "normalization_evidence": {
+        "authority": "USER_CONFIRMED",
+        "source_id": "U03",
+        "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+        "rule": "piece_stats"
+      }
+    },
+    {
+      "piece_ref": "pendant",
+      "source_piece_name": null,
+      "source_piece_name_status": "NOT_FOUND",
+      "slot": "PENDANT",
+      "slot_assignment_status": "USER_CONFIRMED",
+      "attribute_family": "CHAKRA",
+      "source_icon_position": "top-right:left",
+      "source_ids": [
+        "S03",
+        "S04",
+        "E02"
+      ],
+      "piece_stats_status": "NORMALIZED_PER_INDIVIDUAL_PIECE_USER_CONFIRMED",
+      "individual_tooltip_stats": null,
+      "slot_assignment_evidence": "U01",
+      "asset": "assets/pieces/Pendant.png",
+      "asset_provenance": "assets/pieces/CROP-PROVENANCE.json",
+      "local_asset_name": "Pendant",
+      "local_asset_name_note": "Canonical slot filename confirmed by user; not a source-observed full item name.",
+      "stage_assets": {
+        "R1": "assets/pieces/R1/Pendant.png"
+      },
+      "stage_asset_provenance": "assets/pieces/R1/CROP-PROVENANCE.json",
+      "normalized_internal_name": "Susanoo Pendant",
+      "normalized_name_authority": "LOCAL_STRUCTURAL_NAME",
+      "official_observed_item_name": null,
+      "official_observed_item_name_status": "NOT_FOUND",
+      "individual_stats_by_snapshot": [
+        {
+          "snapshot_id": "JANUARY_UNLABELLED",
+          "stage_label": "UNLABELLED",
+          "stats": [
+            {
+              "stat": "Chakra",
+              "value": 67500,
+              "unit": "FLAT",
+              "source_id": "S03",
+              "source_header_raw": "Chakra: 67500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "snapshot_id": "JANUARY_R1",
+          "stage_label": "R1",
+          "stats": [
+            {
+              "stat": "Chakra",
+              "value": 69000,
+              "unit": "FLAT",
+              "source_id": "S04",
+              "source_header_raw": "Chakra: 69000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "snapshot_id": "SEPTEMBER_UNLABELLED",
+          "stage_label": "UNLABELLED",
+          "stats": [
+            {
+              "stat": "Chakra",
+              "value": 67500,
+              "unit": "FLAT",
+              "source_id": "E02",
+              "source_header_raw": "Chakra: 67500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        }
+      ],
+      "normalization_evidence": {
+        "authority": "USER_CONFIRMED",
+        "source_id": "U03",
+        "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+        "rule": "piece_stats"
+      }
+    },
+    {
+      "piece_ref": "amulet",
+      "source_piece_name": null,
+      "source_piece_name_status": "NOT_FOUND",
+      "slot": "AMULET",
+      "slot_assignment_status": "USER_CONFIRMED",
+      "attribute_family": "CHAKRA",
+      "source_icon_position": "top-right:right",
+      "source_ids": [
+        "S03",
+        "S04",
+        "E02"
+      ],
+      "piece_stats_status": "NORMALIZED_PER_INDIVIDUAL_PIECE_USER_CONFIRMED",
+      "individual_tooltip_stats": null,
+      "slot_assignment_evidence": "U01",
+      "asset": "assets/pieces/Amulet.png",
+      "asset_provenance": "assets/pieces/CROP-PROVENANCE.json",
+      "local_asset_name": "Amulet",
+      "local_asset_name_note": "Canonical slot filename confirmed by user; not a source-observed full item name.",
+      "stage_assets": {
+        "R1": "assets/pieces/R1/Amulet.png"
+      },
+      "stage_asset_provenance": "assets/pieces/R1/CROP-PROVENANCE.json",
+      "normalized_internal_name": "Susanoo Amulet",
+      "normalized_name_authority": "LOCAL_STRUCTURAL_NAME",
+      "official_observed_item_name": null,
+      "official_observed_item_name_status": "NOT_FOUND",
+      "individual_stats_by_snapshot": [
+        {
+          "snapshot_id": "JANUARY_UNLABELLED",
+          "stage_label": "UNLABELLED",
+          "stats": [
+            {
+              "stat": "Chakra",
+              "value": 67500,
+              "unit": "FLAT",
+              "source_id": "S03",
+              "source_header_raw": "Chakra: 67500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "snapshot_id": "JANUARY_R1",
+          "stage_label": "R1",
+          "stats": [
+            {
+              "stat": "Chakra",
+              "value": 69000,
+              "unit": "FLAT",
+              "source_id": "S04",
+              "source_header_raw": "Chakra: 69000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "snapshot_id": "SEPTEMBER_UNLABELLED",
+          "stage_label": "UNLABELLED",
+          "stats": [
+            {
+              "stat": "Chakra",
+              "value": 67500,
+              "unit": "FLAT",
+              "source_id": "E02",
+              "source_header_raw": "Chakra: 67500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        }
+      ],
+      "normalization_evidence": {
+        "authority": "USER_CONFIRMED",
+        "source_id": "U03",
+        "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+        "rule": "piece_stats"
+      }
+    },
+    {
+      "piece_ref": "bangle",
+      "source_piece_name": null,
+      "source_piece_name_status": "NOT_FOUND",
+      "slot": "BANGLE",
+      "slot_assignment_status": "USER_CONFIRMED",
+      "attribute_family": "AGILITY",
+      "source_icon_position": "bottom-left:left",
+      "source_ids": [
+        "S03",
+        "S04",
+        "E02"
+      ],
+      "piece_stats_status": "NORMALIZED_PER_INDIVIDUAL_PIECE_USER_CONFIRMED",
+      "individual_tooltip_stats": null,
+      "slot_assignment_evidence": "U01",
+      "asset": "assets/pieces/Bangle.png",
+      "asset_provenance": "assets/pieces/CROP-PROVENANCE.json",
+      "local_asset_name": "Bangle",
+      "local_asset_name_note": "Canonical slot filename confirmed by user; not a source-observed full item name.",
+      "stage_assets": {
+        "R1": "assets/pieces/R1/Bangle.png"
+      },
+      "stage_asset_provenance": "assets/pieces/R1/CROP-PROVENANCE.json",
+      "normalized_internal_name": "Susanoo Bangle",
+      "normalized_name_authority": "LOCAL_STRUCTURAL_NAME",
+      "official_observed_item_name": null,
+      "official_observed_item_name_status": "NOT_FOUND",
+      "individual_stats_by_snapshot": [
+        {
+          "snapshot_id": "JANUARY_UNLABELLED",
+          "stage_label": "UNLABELLED",
+          "stats": [
+            {
+              "stat": "Agility",
+              "value": 67500,
+              "unit": "FLAT",
+              "source_id": "S03",
+              "source_header_raw": "Agility: 67500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "snapshot_id": "JANUARY_R1",
+          "stage_label": "R1",
+          "stats": [
+            {
+              "stat": "Agility",
+              "value": 69000,
+              "unit": "FLAT",
+              "source_id": "S04",
+              "source_header_raw": "Agility: 69000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "snapshot_id": "SEPTEMBER_UNLABELLED",
+          "stage_label": "UNLABELLED",
+          "stats": [
+            {
+              "stat": "Agility",
+              "value": 67500,
+              "unit": "FLAT",
+              "source_id": "E02",
+              "source_header_raw": "Agility: 67500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        }
+      ],
+      "normalization_evidence": {
+        "authority": "USER_CONFIRMED",
+        "source_id": "U03",
+        "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+        "rule": "piece_stats"
+      }
+    },
+    {
+      "piece_ref": "bracelet",
+      "source_piece_name": null,
+      "source_piece_name_status": "NOT_FOUND",
+      "slot": "BRACELET",
+      "slot_assignment_status": "USER_CONFIRMED",
+      "attribute_family": "AGILITY",
+      "source_icon_position": "bottom-left:right",
+      "source_ids": [
+        "S03",
+        "S04",
+        "E02"
+      ],
+      "piece_stats_status": "NORMALIZED_PER_INDIVIDUAL_PIECE_USER_CONFIRMED",
+      "individual_tooltip_stats": null,
+      "slot_assignment_evidence": "U01",
+      "asset": "assets/pieces/Bracelet.png",
+      "asset_provenance": "assets/pieces/CROP-PROVENANCE.json",
+      "local_asset_name": "Bracelet",
+      "local_asset_name_note": "Canonical slot filename confirmed by user; not a source-observed full item name.",
+      "stage_assets": {
+        "R1": "assets/pieces/R1/Bracelet.png"
+      },
+      "stage_asset_provenance": "assets/pieces/R1/CROP-PROVENANCE.json",
+      "normalized_internal_name": "Susanoo Bracelet",
+      "normalized_name_authority": "LOCAL_STRUCTURAL_NAME",
+      "official_observed_item_name": null,
+      "official_observed_item_name_status": "NOT_FOUND",
+      "individual_stats_by_snapshot": [
+        {
+          "snapshot_id": "JANUARY_UNLABELLED",
+          "stage_label": "UNLABELLED",
+          "stats": [
+            {
+              "stat": "Agility",
+              "value": 67500,
+              "unit": "FLAT",
+              "source_id": "S03",
+              "source_header_raw": "Agility: 67500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "snapshot_id": "JANUARY_R1",
+          "stage_label": "R1",
+          "stats": [
+            {
+              "stat": "Agility",
+              "value": 69000,
+              "unit": "FLAT",
+              "source_id": "S04",
+              "source_header_raw": "Agility: 69000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "snapshot_id": "SEPTEMBER_UNLABELLED",
+          "stage_label": "UNLABELLED",
+          "stats": [
+            {
+              "stat": "Agility",
+              "value": 67500,
+              "unit": "FLAT",
+              "source_id": "E02",
+              "source_header_raw": "Agility: 67500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        }
+      ],
+      "normalization_evidence": {
+        "authority": "USER_CONFIRMED",
+        "source_id": "U03",
+        "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+        "rule": "piece_stats"
+      }
+    },
+    {
+      "piece_ref": "gloves",
+      "source_piece_name": null,
+      "source_piece_name_status": "NOT_FOUND",
+      "slot": "GLOVES",
+      "slot_assignment_status": "USER_CONFIRMED",
+      "attribute_family": "POWER",
+      "source_icon_position": "bottom-right:left",
+      "source_ids": [
+        "S03",
+        "S04",
+        "E02"
+      ],
+      "piece_stats_status": "NORMALIZED_PER_INDIVIDUAL_PIECE_USER_CONFIRMED",
+      "individual_tooltip_stats": null,
+      "slot_assignment_evidence": "U01",
+      "asset": "assets/pieces/Gloves.png",
+      "asset_provenance": "assets/pieces/CROP-PROVENANCE.json",
+      "local_asset_name": "Gloves",
+      "local_asset_name_note": "Canonical slot filename confirmed by user; not a source-observed full item name.",
+      "stage_assets": {
+        "R1": "assets/pieces/R1/Gloves.png"
+      },
+      "stage_asset_provenance": "assets/pieces/R1/CROP-PROVENANCE.json",
+      "normalized_internal_name": "Susanoo Gloves",
+      "normalized_name_authority": "LOCAL_STRUCTURAL_NAME",
+      "official_observed_item_name": null,
+      "official_observed_item_name_status": "NOT_FOUND",
+      "individual_stats_by_snapshot": [
+        {
+          "snapshot_id": "JANUARY_UNLABELLED",
+          "stage_label": "UNLABELLED",
+          "stats": [
+            {
+              "stat": "Power",
+              "value": 675000,
+              "unit": "FLAT",
+              "source_id": "S03",
+              "source_header_raw": "Power: 675000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "snapshot_id": "JANUARY_R1",
+          "stage_label": "R1",
+          "stats": [
+            {
+              "stat": "Power",
+              "value": 690000,
+              "unit": "FLAT",
+              "source_id": "S04",
+              "source_header_raw": "Power: 690000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "snapshot_id": "SEPTEMBER_UNLABELLED",
+          "stage_label": "UNLABELLED",
+          "stats": [
+            {
+              "stat": "Power",
+              "value": 675000,
+              "unit": "FLAT",
+              "source_id": "E02",
+              "source_header_raw": "Power: 675000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        }
+      ],
+      "normalization_evidence": {
+        "authority": "USER_CONFIRMED",
+        "source_id": "U03",
+        "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+        "rule": "piece_stats"
+      }
+    },
+    {
+      "piece_ref": "ring",
+      "source_piece_name": null,
+      "source_piece_name_status": "NOT_FOUND",
+      "slot": "RING",
+      "slot_assignment_status": "USER_CONFIRMED",
+      "attribute_family": "POWER",
+      "source_icon_position": "bottom-right:right",
+      "source_ids": [
+        "S03",
+        "S04",
+        "E02"
+      ],
+      "piece_stats_status": "NORMALIZED_PER_INDIVIDUAL_PIECE_USER_CONFIRMED",
+      "individual_tooltip_stats": null,
+      "slot_assignment_evidence": "U01",
+      "asset": "assets/pieces/Ring.png",
+      "asset_provenance": "assets/pieces/CROP-PROVENANCE.json",
+      "local_asset_name": "Ring",
+      "local_asset_name_note": "Canonical slot filename confirmed by user; not a source-observed full item name.",
+      "stage_assets": {
+        "R1": "assets/pieces/R1/Ring.png"
+      },
+      "stage_asset_provenance": "assets/pieces/R1/CROP-PROVENANCE.json",
+      "normalized_internal_name": "Susanoo Ring",
+      "normalized_name_authority": "LOCAL_STRUCTURAL_NAME",
+      "official_observed_item_name": null,
+      "official_observed_item_name_status": "NOT_FOUND",
+      "individual_stats_by_snapshot": [
+        {
+          "snapshot_id": "JANUARY_UNLABELLED",
+          "stage_label": "UNLABELLED",
+          "stats": [
+            {
+              "stat": "Power",
+              "value": 675000,
+              "unit": "FLAT",
+              "source_id": "S03",
+              "source_header_raw": "Power: 675000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "snapshot_id": "JANUARY_R1",
+          "stage_label": "R1",
+          "stats": [
+            {
+              "stat": "Power",
+              "value": 690000,
+              "unit": "FLAT",
+              "source_id": "S04",
+              "source_header_raw": "Power: 690000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "snapshot_id": "SEPTEMBER_UNLABELLED",
+          "stage_label": "UNLABELLED",
+          "stats": [
+            {
+              "stat": "Power",
+              "value": 675000,
+              "unit": "FLAT",
+              "source_id": "E02",
+              "source_header_raw": "Power: 675000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        }
+      ],
+      "normalization_evidence": {
+        "authority": "USER_CONFIRMED",
+        "source_id": "U03",
+        "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+        "rule": "piece_stats"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "snapshot_id": "JANUARY_UNLABELLED",
+      "stage_label": "UNLABELLED",
+      "stage_identity_status": "UNKNOWN",
+      "source_id": "S03",
+      "content_release_status": "RELEASED",
+      "pair_headers": [
+        {
+          "attribute_family": "FORCE",
+          "raw_text": "Force: 67500",
+          "value": 67500,
+          "unit": "FLAT",
+          "scope": "SHARED_HEADER_OVER_TWO_ICONS",
+          "per_piece_assignment": "USER_CONFIRMED_HEADER_VALUE_APPLIES_TO_EACH_PIECE",
+          "value_scope": "PER_INDIVIDUAL_PIECE",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "CHAKRA",
+          "raw_text": "Chakra: 67500",
+          "value": 67500,
+          "unit": "FLAT",
+          "scope": "SHARED_HEADER_OVER_TWO_ICONS",
+          "per_piece_assignment": "USER_CONFIRMED_HEADER_VALUE_APPLIES_TO_EACH_PIECE",
+          "value_scope": "PER_INDIVIDUAL_PIECE",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "AGILITY",
+          "raw_text": "Agility: 67500",
+          "value": 67500,
+          "unit": "FLAT",
+          "scope": "SHARED_HEADER_OVER_TWO_ICONS",
+          "per_piece_assignment": "USER_CONFIRMED_HEADER_VALUE_APPLIES_TO_EACH_PIECE",
+          "value_scope": "PER_INDIVIDUAL_PIECE",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "POWER",
+          "raw_text": "Power: 675000",
+          "value": 675000,
+          "unit": "FLAT",
+          "scope": "SHARED_HEADER_OVER_TWO_ICONS",
+          "per_piece_assignment": "USER_CONFIRMED_HEADER_VALUE_APPLIES_TO_EACH_PIECE",
+          "value_scope": "PER_INDIVIDUAL_PIECE",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        }
+      ],
+      "pair_bonuses": [
+        {
+          "attribute_family": "FORCE",
+          "required_slots": [
+            "HEADBAND",
+            "NECKLACE"
+          ],
+          "composition_status": "USER_CONFIRMED_FIXED_LAYOUT",
+          "quadrant": "top-left",
+          "required_pieces": 2,
+          "source_label": "2 effect:",
+          "raw_english_text": "Damage rate +35%\nFinal DMG +20%",
+          "source_id": "S03",
+          "image_region": "top-left",
+          "stage_label": "UNLABELLED",
+          "extracted_numeric_clauses": {
+            "damage_rate_percent": 35,
+            "final_damage_percent": 20
+          },
+          "numeric_key_note": "Source-worded quantities, not committed application stat mapping.",
+          "composition_evidence": "U01",
+          "normalized_stats": [
+            {
+              "source_clause_raw": "Damage rate +35%",
+              "source_label_raw": "Damage rate",
+              "value": 35,
+              "source_unit": "PERCENT",
+              "stat": "Damage Rate",
+              "unit": "PERCENT",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "S03"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            },
+            {
+              "source_clause_raw": "Final DMG +20%",
+              "source_label_raw": "Final DMG",
+              "value": 20,
+              "source_unit": "PERCENT",
+              "stat": "Final Damage",
+              "unit": "PERCENT",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "S03"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            }
+          ]
+        },
+        {
+          "attribute_family": "CHAKRA",
+          "required_slots": [
+            "PENDANT",
+            "AMULET"
+          ],
+          "composition_status": "USER_CONFIRMED_FIXED_LAYOUT",
+          "quadrant": "top-right",
+          "required_pieces": 2,
+          "source_label": "2 effect:",
+          "raw_english_text": "Attack +30%\nDamage Rate +25%",
+          "source_id": "S03",
+          "image_region": "top-right",
+          "stage_label": "UNLABELLED",
+          "extracted_numeric_clauses": {
+            "attack_percent": 30,
+            "damage_rate_percent": 25
+          },
+          "numeric_key_note": "Source-worded quantities, not committed application stat mapping.",
+          "composition_evidence": "U01",
+          "normalized_stats": [
+            {
+              "source_clause_raw": "Attack +30%",
+              "source_label_raw": "Attack",
+              "value": 30,
+              "source_unit": "PERCENT",
+              "stat": "Attack",
+              "unit": "PERCENT",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "S03"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            },
+            {
+              "source_clause_raw": "Damage Rate +25%",
+              "source_label_raw": "Damage Rate",
+              "value": 25,
+              "source_unit": "PERCENT",
+              "stat": "Damage Rate",
+              "unit": "PERCENT",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "S03"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            }
+          ]
+        },
+        {
+          "attribute_family": "AGILITY",
+          "required_slots": [
+            "BANGLE",
+            "BRACELET"
+          ],
+          "composition_status": "USER_CONFIRMED_FIXED_LAYOUT",
+          "quadrant": "bottom-left",
+          "required_pieces": 2,
+          "source_label": "2 effect:",
+          "raw_english_text": "Final DMG +35%\nAfter releasing skill, ally with the highest damage rate enter\nStrong state(15%) for 2 rounds",
+          "source_id": "S03",
+          "image_region": "bottom-left",
+          "stage_label": "UNLABELLED",
+          "extracted_numeric_clauses": {
+            "final_damage_percent": 35,
+            "strong_state_strength_percent": 15,
+            "duration_rounds": 2
+          },
+          "numeric_key_note": "Source-worded quantities, not committed application stat mapping.",
+          "mechanic": {
+            "trigger": "After releasing skill",
+            "target": "ally with the highest damage rate",
+            "status_raw": "Strong state",
+            "strength_percent": 15,
+            "duration_rounds": 2,
+            "include_self": true,
+            "tie_break": "UNKNOWN",
+            "normalization_evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "post_skill_selection/allies/random_selection/status_reapplication"
+            },
+            "normalized_trigger": "AFTER_PRECEDING_SKILL_FULLY_RESOLVES",
+            "resolution_order": [
+              "RESOLVE_PRECEDING_SKILL_COMPLETELY",
+              "OBSERVE_RESULTING_BATTLE_STATE",
+              "SELECT_USING_CURRENT_RANKING_VALUE",
+              "RESOLVE_ACCESSORY_FOLLOW_UP"
+            ],
+            "target_team": "ALLIES",
+            "valid_target_pool": "SOURCE_CARRIER_AND_SURVIVING_VALID_ALLIES",
+            "self_inclusion_evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "allies"
+            },
+            "normalized_selector": {
+              "kind": "RANKED",
+              "team": "ALLIES",
+              "include_self": true,
+              "ranking_key": "Damage Rate",
+              "value_mode": "CURRENT",
+              "ranking_direction": "HIGHEST",
+              "selection_time": "ACCESSORY_EFFECT_RESOLUTION_AFTER_PRECEDING_SKILL",
+              "tie_break": "UNKNOWN",
+              "tie_residual": "RT01",
+              "evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "highest_damage_rate/post_skill_selection"
+              }
+            },
+            "normalized_status": "Strong State",
+            "status_reapplication": {
+              "stacks": false,
+              "duration": "RESET_TO_NEW_APPLICATION_DURATION",
+              "explicit_source_rule_overrides": true,
+              "evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "status_reapplication"
+              }
+            },
+            "canonical_status_id": "status:strong",
+            "status_kind": "BUFF",
+            "cleansable": false,
+            "removal_policy": "UNCLEANSABLE",
+            "definition_status": "CONFIRMED",
+            "definition_evidence": {
+              "authority": "GUIDE_CONFIRMED",
+              "source_id": "U05-GUIDE",
+              "source_file": "reconciliation/U05/GUIDE-STATUS-DEFINITIONS.json",
+              "canonical_id": "status:strong"
+            },
+            "intensity": {
+              "status": "EXPLICIT_SOURCE",
+              "value": 15,
+              "unit": "PERCENTAGE_POINTS",
+              "evidence": {
+                "authority": "OFFICIAL_SOURCE_EXPLICIT_MAGNITUDE",
+                "source_raw_preserved": true
+              }
+            },
+            "normalized_status_effects": [
+              {
+                "stat": "Avoid Injury Rate",
+                "stat_id": "stat:avoid_injury",
+                "value": 15,
+                "unit": "PERCENTAGE_POINTS",
+                "direction": "INCREASE",
+                "magnitude_policy": "USE_EXPLICIT_SOURCE"
+              },
+              {
+                "stat": "Final Damage Reduction",
+                "stat_id": "stat:final_damage_reduction",
+                "value": 15,
+                "unit": "PERCENTAGE_POINTS",
+                "direction": "INCREASE",
+                "magnitude_policy": "USE_EXPLICIT_SOURCE"
+              }
+            ]
+          },
+          "composition_evidence": "U01",
+          "normalized_stats": [
+            {
+              "source_clause_raw": "Final DMG +35%",
+              "source_label_raw": "Final DMG",
+              "value": 35,
+              "source_unit": "PERCENT",
+              "stat": "Final Damage",
+              "unit": "PERCENT",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "S03"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            }
+          ]
+        },
+        {
+          "attribute_family": "POWER",
+          "required_slots": [
+            "GLOVES",
+            "RING"
+          ],
+          "composition_status": "USER_CONFIRMED_FIXED_LAYOUT",
+          "quadrant": "bottom-right",
+          "required_pieces": 2,
+          "source_label": "2 effect:",
+          "raw_english_text": "Attack +20%\nDamage Rate +25%\nDecrease enemy CC rate +20%",
+          "source_id": "S03",
+          "image_region": "bottom-right",
+          "stage_label": "UNLABELLED",
+          "extracted_numeric_clauses": {
+            "attack_percent": 20,
+            "damage_rate_percent": 25,
+            "decrease_enemy_CC_rate_percent": 20
+          },
+          "numeric_key_note": "Source-worded quantities, not committed application stat mapping.",
+          "composition_evidence": "U01",
+          "normalized_stats": [
+            {
+              "source_clause_raw": "Attack +20%",
+              "source_label_raw": "Attack",
+              "value": 20,
+              "source_unit": "PERCENT",
+              "stat": "Attack",
+              "unit": "PERCENT",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "S03"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            },
+            {
+              "source_clause_raw": "Damage Rate +25%",
+              "source_label_raw": "Damage Rate",
+              "value": 25,
+              "source_unit": "PERCENT",
+              "stat": "Damage Rate",
+              "unit": "PERCENT",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "S03"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            },
+            {
+              "source_clause_raw": "Decrease enemy CC rate +20%",
+              "source_label_raw": "Decrease enemy CC rate",
+              "value": 20,
+              "source_unit": "PERCENT",
+              "stat": "CC Resistance",
+              "unit": "PERCENT",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "stat_aliases"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            }
+          ]
+        }
+      ],
+      "full_set_bonus": {
+        "required_pieces": 8,
+        "source_label": "8 effect:",
+        "raw_english_text": "Weaken enemy’s DEF +40%\nWeaken enemy’s ATK +25%\nStrategy Attack +15%\nAfter releasing skill, deal 55%\nPierce DMG(S.ATK) to the enemy\nwith the lowest HP",
+        "source_id": "S03",
+        "image_regions": [
+          "top-left",
+          "top-right",
+          "bottom-left",
+          "bottom-right"
+        ],
+        "repetition_count": 4,
+        "interpretation": "One identical full-set bonus repeated by layout; do not multiply by four.",
+        "stage_label": "UNLABELLED",
+        "extracted_numeric_clauses": {
+          "weaken_enemy_DEF_percent": 40,
+          "weaken_enemy_ATK_percent": 25,
+          "strategy_attack_percent": 15,
+          "pierce_damage_coefficient_percent": 55
+        },
+        "trigger_raw": "After releasing skill",
+        "damage_basis_raw": "S.ATK",
+        "target_raw": "the enemy with the lowest HP",
+        "target_tie_break": "UNKNOWN",
+        "normalized_stats": [
+          {
+            "source_clause_raw": "Weaken enemy’s DEF +40%",
+            "source_label_raw": "Weaken enemy’s DEF",
+            "value": 40,
+            "source_unit": "PERCENT",
+            "stat": "Ignore Defense",
+            "unit": "PERCENT",
+            "normalization_status": "USER_CONFIRMED",
+            "normalization_evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "stat_aliases"
+            },
+            "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+            "additional_trigger": "NONE"
+          },
+          {
+            "source_clause_raw": "Weaken enemy’s ATK +25%",
+            "source_label_raw": "Weaken enemy’s ATK",
+            "value": 25,
+            "source_unit": "PERCENT",
+            "stat": "Weaken Enemy Attack",
+            "unit": "PERCENT",
+            "normalization_status": "USER_CONFIRMED",
+            "normalization_evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "stat_aliases"
+            },
+            "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+            "additional_trigger": "NONE"
+          },
+          {
+            "source_clause_raw": "Strategy Attack +15%",
+            "source_label_raw": "Strategy Attack",
+            "value": 15,
+            "source_unit": "PERCENT",
+            "stat": "Strategy Attack",
+            "unit": "PERCENT",
+            "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+            "normalization_evidence": {
+              "authority": "EXISTING_LOCAL_TERMINOLOGY",
+              "source_id": "S03"
+            },
+            "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+            "additional_trigger": "NONE"
+          }
+        ],
+        "damage_type": "Pierce/Penetration Damage",
+        "damage_basis": "Strategy Attack",
+        "basis_owner": "SOURCE_CARRIER",
+        "basis_independent_of_carrier_attack_orientation": true,
+        "normalized_trigger": "AFTER_PRECEDING_SKILL_FULLY_RESOLVES",
+        "normalized_selector": {
+          "kind": "RANKED",
+          "team": "ENEMIES",
+          "ranking_key": "HP",
+          "value_mode": "CURRENT_ABSOLUTE",
+          "ranking_direction": "LOWEST",
+          "selection_time": "AFTER_PRECEDING_SKILL_FULLY_RESOLVES",
+          "tie_break": "UNKNOWN",
+          "empty_pool_behavior": "UNKNOWN",
+          "residual_ids": [
+            "RT03",
+            "RT04"
+          ]
+        },
+        "resolution_order": [
+          "RESOLVE_PRECEDING_SKILL_COMPLETELY",
+          "OBSERVE_RESULTING_BATTLE_STATE",
+          "SELECT_USING_CURRENT_RANKING_VALUE",
+          "RESOLVE_ACCESSORY_FOLLOW_UP"
+        ],
+        "normalized_damage": {
+          "damage_type": "Pierce/Penetration Damage",
+          "basis": "Strategy Attack",
+          "basis_owner": "SOURCE_CARRIER",
+          "coefficient_percent": 55,
+          "basis_independent_of_carrier_attack_orientation": true,
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "pierce_damage_satk/post_skill_selection"
+          }
+        }
+      },
+      "official_source_release_status": "UNKNOWN",
+      "release_status_authority": "USER_CONFIRMED",
+      "individual_piece_stats": [
+        {
+          "slot": "HEADBAND",
+          "normalized_internal_name": "Susanoo Headband",
+          "stats": [
+            {
+              "stat": "Force",
+              "value": 67500,
+              "unit": "FLAT",
+              "source_id": "S03",
+              "source_header_raw": "Force: 67500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "NECKLACE",
+          "normalized_internal_name": "Susanoo Necklace",
+          "stats": [
+            {
+              "stat": "Force",
+              "value": 67500,
+              "unit": "FLAT",
+              "source_id": "S03",
+              "source_header_raw": "Force: 67500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "PENDANT",
+          "normalized_internal_name": "Susanoo Pendant",
+          "stats": [
+            {
+              "stat": "Chakra",
+              "value": 67500,
+              "unit": "FLAT",
+              "source_id": "S03",
+              "source_header_raw": "Chakra: 67500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "AMULET",
+          "normalized_internal_name": "Susanoo Amulet",
+          "stats": [
+            {
+              "stat": "Chakra",
+              "value": 67500,
+              "unit": "FLAT",
+              "source_id": "S03",
+              "source_header_raw": "Chakra: 67500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "BANGLE",
+          "normalized_internal_name": "Susanoo Bangle",
+          "stats": [
+            {
+              "stat": "Agility",
+              "value": 67500,
+              "unit": "FLAT",
+              "source_id": "S03",
+              "source_header_raw": "Agility: 67500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "BRACELET",
+          "normalized_internal_name": "Susanoo Bracelet",
+          "stats": [
+            {
+              "stat": "Agility",
+              "value": 67500,
+              "unit": "FLAT",
+              "source_id": "S03",
+              "source_header_raw": "Agility: 67500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "GLOVES",
+          "normalized_internal_name": "Susanoo Gloves",
+          "stats": [
+            {
+              "stat": "Power",
+              "value": 675000,
+              "unit": "FLAT",
+              "source_id": "S03",
+              "source_header_raw": "Power: 675000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "RING",
+          "normalized_internal_name": "Susanoo Ring",
+          "stats": [
+            {
+              "stat": "Power",
+              "value": 675000,
+              "unit": "FLAT",
+              "source_id": "S03",
+              "source_header_raw": "Power: 675000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        }
+      ],
+      "pair_base_attribute_totals": [
+        {
+          "attribute_family": "FORCE",
+          "slots": [
+            "HEADBAND",
+            "NECKLACE"
+          ],
+          "value": 135000,
+          "unit": "FLAT",
+          "calculation": "2 * header value; each of the two pieces contributes the full value.",
+          "excludes_pair_and_full_set_bonus": true,
+          "source_id": "S03",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "CHAKRA",
+          "slots": [
+            "PENDANT",
+            "AMULET"
+          ],
+          "value": 135000,
+          "unit": "FLAT",
+          "calculation": "2 * header value; each of the two pieces contributes the full value.",
+          "excludes_pair_and_full_set_bonus": true,
+          "source_id": "S03",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "AGILITY",
+          "slots": [
+            "BANGLE",
+            "BRACELET"
+          ],
+          "value": 135000,
+          "unit": "FLAT",
+          "calculation": "2 * header value; each of the two pieces contributes the full value.",
+          "excludes_pair_and_full_set_bonus": true,
+          "source_id": "S03",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "POWER",
+          "slots": [
+            "GLOVES",
+            "RING"
+          ],
+          "value": 1350000,
+          "unit": "FLAT",
+          "calculation": "2 * header value; each of the two pieces contributes the full value.",
+          "excludes_pair_and_full_set_bonus": true,
+          "source_id": "S03",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        }
+      ]
+    },
+    {
+      "snapshot_id": "JANUARY_R1",
+      "stage_label": "R1",
+      "stage_identity_status": "USER_CONFIRMED_CORRECTION",
+      "source_id": "S04",
+      "content_release_status": "RELEASED",
+      "pair_headers": [
+        {
+          "attribute_family": "FORCE",
+          "raw_text": "Force: 69000",
+          "value": 69000,
+          "unit": "FLAT",
+          "scope": "SHARED_HEADER_OVER_TWO_ICONS",
+          "per_piece_assignment": "USER_CONFIRMED_HEADER_VALUE_APPLIES_TO_EACH_PIECE",
+          "value_scope": "PER_INDIVIDUAL_PIECE",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "CHAKRA",
+          "raw_text": "Chakra: 69000",
+          "value": 69000,
+          "unit": "FLAT",
+          "scope": "SHARED_HEADER_OVER_TWO_ICONS",
+          "per_piece_assignment": "USER_CONFIRMED_HEADER_VALUE_APPLIES_TO_EACH_PIECE",
+          "value_scope": "PER_INDIVIDUAL_PIECE",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "AGILITY",
+          "raw_text": "Agility: 69000",
+          "value": 69000,
+          "unit": "FLAT",
+          "scope": "SHARED_HEADER_OVER_TWO_ICONS",
+          "per_piece_assignment": "USER_CONFIRMED_HEADER_VALUE_APPLIES_TO_EACH_PIECE",
+          "value_scope": "PER_INDIVIDUAL_PIECE",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "POWER",
+          "raw_text": "Power: 690000",
+          "value": 690000,
+          "unit": "FLAT",
+          "scope": "SHARED_HEADER_OVER_TWO_ICONS",
+          "per_piece_assignment": "USER_CONFIRMED_HEADER_VALUE_APPLIES_TO_EACH_PIECE",
+          "value_scope": "PER_INDIVIDUAL_PIECE",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        }
+      ],
+      "pair_bonuses": [
+        {
+          "attribute_family": "FORCE",
+          "required_slots": [
+            "HEADBAND",
+            "NECKLACE"
+          ],
+          "composition_status": "USER_CONFIRMED_FIXED_LAYOUT",
+          "quadrant": "top-left",
+          "required_pieces": 2,
+          "source_label": "2 effect:",
+          "raw_english_text": "Damage rate +35%\nFinal DMG +25%",
+          "source_id": "S04",
+          "image_region": "top-left",
+          "stage_label": "R1",
+          "extracted_numeric_clauses": {
+            "damage_rate_percent": 35,
+            "final_damage_percent": 25
+          },
+          "numeric_key_note": "Source-worded quantities, not committed application stat mapping.",
+          "composition_evidence": "U01",
+          "source_stage_label": "R2",
+          "normalized_stats": [
+            {
+              "source_clause_raw": "Damage rate +35%",
+              "source_label_raw": "Damage rate",
+              "value": 35,
+              "source_unit": "PERCENT",
+              "stat": "Damage Rate",
+              "unit": "PERCENT",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "S04"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            },
+            {
+              "source_clause_raw": "Final DMG +25%",
+              "source_label_raw": "Final DMG",
+              "value": 25,
+              "source_unit": "PERCENT",
+              "stat": "Final Damage",
+              "unit": "PERCENT",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "S04"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            }
+          ]
+        },
+        {
+          "attribute_family": "CHAKRA",
+          "required_slots": [
+            "PENDANT",
+            "AMULET"
+          ],
+          "composition_status": "USER_CONFIRMED_FIXED_LAYOUT",
+          "quadrant": "top-right",
+          "required_pieces": 2,
+          "source_label": "2 effect:",
+          "raw_english_text": "Attack +30%\nDamage Rate +30%",
+          "source_id": "S04",
+          "image_region": "top-right",
+          "stage_label": "R1",
+          "extracted_numeric_clauses": {
+            "attack_percent": 30,
+            "damage_rate_percent": 30
+          },
+          "numeric_key_note": "Source-worded quantities, not committed application stat mapping.",
+          "composition_evidence": "U01",
+          "source_stage_label": "R2",
+          "normalized_stats": [
+            {
+              "source_clause_raw": "Attack +30%",
+              "source_label_raw": "Attack",
+              "value": 30,
+              "source_unit": "PERCENT",
+              "stat": "Attack",
+              "unit": "PERCENT",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "S04"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            },
+            {
+              "source_clause_raw": "Damage Rate +30%",
+              "source_label_raw": "Damage Rate",
+              "value": 30,
+              "source_unit": "PERCENT",
+              "stat": "Damage Rate",
+              "unit": "PERCENT",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "S04"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            }
+          ]
+        },
+        {
+          "attribute_family": "AGILITY",
+          "required_slots": [
+            "BANGLE",
+            "BRACELET"
+          ],
+          "composition_status": "USER_CONFIRMED_FIXED_LAYOUT",
+          "quadrant": "bottom-left",
+          "required_pieces": 2,
+          "source_label": "2 effect:",
+          "raw_english_text": "Final DMG +40%\nAfter releasing skill, ally with the highest damage rate enter\nStrong state(15%) for 2 rounds",
+          "source_id": "S04",
+          "image_region": "bottom-left",
+          "stage_label": "R1",
+          "extracted_numeric_clauses": {
+            "final_damage_percent": 40,
+            "strong_state_strength_percent": 15,
+            "duration_rounds": 2
+          },
+          "numeric_key_note": "Source-worded quantities, not committed application stat mapping.",
+          "mechanic": {
+            "trigger": "After releasing skill",
+            "target": "ally with the highest damage rate",
+            "status_raw": "Strong state",
+            "strength_percent": 15,
+            "duration_rounds": 2,
+            "include_self": true,
+            "tie_break": "UNKNOWN",
+            "normalization_evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "post_skill_selection/allies/random_selection/status_reapplication"
+            },
+            "normalized_trigger": "AFTER_PRECEDING_SKILL_FULLY_RESOLVES",
+            "resolution_order": [
+              "RESOLVE_PRECEDING_SKILL_COMPLETELY",
+              "OBSERVE_RESULTING_BATTLE_STATE",
+              "SELECT_USING_CURRENT_RANKING_VALUE",
+              "RESOLVE_ACCESSORY_FOLLOW_UP"
+            ],
+            "target_team": "ALLIES",
+            "valid_target_pool": "SOURCE_CARRIER_AND_SURVIVING_VALID_ALLIES",
+            "self_inclusion_evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "allies"
+            },
+            "normalized_selector": {
+              "kind": "RANKED",
+              "team": "ALLIES",
+              "include_self": true,
+              "ranking_key": "Damage Rate",
+              "value_mode": "CURRENT",
+              "ranking_direction": "HIGHEST",
+              "selection_time": "ACCESSORY_EFFECT_RESOLUTION_AFTER_PRECEDING_SKILL",
+              "tie_break": "UNKNOWN",
+              "tie_residual": "RT01",
+              "evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "highest_damage_rate/post_skill_selection"
+              }
+            },
+            "normalized_status": "Strong State",
+            "status_reapplication": {
+              "stacks": false,
+              "duration": "RESET_TO_NEW_APPLICATION_DURATION",
+              "explicit_source_rule_overrides": true,
+              "evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "status_reapplication"
+              }
+            },
+            "canonical_status_id": "status:strong",
+            "status_kind": "BUFF",
+            "cleansable": false,
+            "removal_policy": "UNCLEANSABLE",
+            "definition_status": "CONFIRMED",
+            "definition_evidence": {
+              "authority": "GUIDE_CONFIRMED",
+              "source_id": "U05-GUIDE",
+              "source_file": "reconciliation/U05/GUIDE-STATUS-DEFINITIONS.json",
+              "canonical_id": "status:strong"
+            },
+            "intensity": {
+              "status": "EXPLICIT_SOURCE",
+              "value": 15,
+              "unit": "PERCENTAGE_POINTS",
+              "evidence": {
+                "authority": "OFFICIAL_SOURCE_EXPLICIT_MAGNITUDE",
+                "source_raw_preserved": true
+              }
+            },
+            "normalized_status_effects": [
+              {
+                "stat": "Avoid Injury Rate",
+                "stat_id": "stat:avoid_injury",
+                "value": 15,
+                "unit": "PERCENTAGE_POINTS",
+                "direction": "INCREASE",
+                "magnitude_policy": "USE_EXPLICIT_SOURCE"
+              },
+              {
+                "stat": "Final Damage Reduction",
+                "stat_id": "stat:final_damage_reduction",
+                "value": 15,
+                "unit": "PERCENTAGE_POINTS",
+                "direction": "INCREASE",
+                "magnitude_policy": "USE_EXPLICIT_SOURCE"
+              }
+            ]
+          },
+          "composition_evidence": "U01",
+          "source_stage_label": "R2",
+          "normalized_stats": [
+            {
+              "source_clause_raw": "Final DMG +40%",
+              "source_label_raw": "Final DMG",
+              "value": 40,
+              "source_unit": "PERCENT",
+              "stat": "Final Damage",
+              "unit": "PERCENT",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "S04"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            }
+          ]
+        },
+        {
+          "attribute_family": "POWER",
+          "required_slots": [
+            "GLOVES",
+            "RING"
+          ],
+          "composition_status": "USER_CONFIRMED_FIXED_LAYOUT",
+          "quadrant": "bottom-right",
+          "required_pieces": 2,
+          "source_label": "2 effect:",
+          "raw_english_text": "Attack +20%\nDamage Rate +30%\nDecrease enemy CC rate +20%",
+          "source_id": "S04",
+          "image_region": "bottom-right",
+          "stage_label": "R1",
+          "extracted_numeric_clauses": {
+            "attack_percent": 20,
+            "damage_rate_percent": 30,
+            "decrease_enemy_CC_rate_percent": 20
+          },
+          "numeric_key_note": "Source-worded quantities, not committed application stat mapping.",
+          "composition_evidence": "U01",
+          "source_stage_label": "R2",
+          "normalized_stats": [
+            {
+              "source_clause_raw": "Attack +20%",
+              "source_label_raw": "Attack",
+              "value": 20,
+              "source_unit": "PERCENT",
+              "stat": "Attack",
+              "unit": "PERCENT",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "S04"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            },
+            {
+              "source_clause_raw": "Damage Rate +30%",
+              "source_label_raw": "Damage Rate",
+              "value": 30,
+              "source_unit": "PERCENT",
+              "stat": "Damage Rate",
+              "unit": "PERCENT",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "S04"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            },
+            {
+              "source_clause_raw": "Decrease enemy CC rate +20%",
+              "source_label_raw": "Decrease enemy CC rate",
+              "value": 20,
+              "source_unit": "PERCENT",
+              "stat": "CC Resistance",
+              "unit": "PERCENT",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "stat_aliases"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            }
+          ]
+        }
+      ],
+      "full_set_bonus": {
+        "required_pieces": 8,
+        "source_label": "8 effect:",
+        "raw_english_text": "Weaken enemy’s DEF +60%\nWeaken enemy’s ATK +25%\nStrategy Attack +15%\nAfter releasing skill, deal 55%\nPierce DMG(S.ATK) to the enemy\nwith the lowest HP",
+        "source_id": "S04",
+        "image_regions": [
+          "top-left",
+          "top-right",
+          "bottom-left",
+          "bottom-right"
+        ],
+        "repetition_count": 4,
+        "interpretation": "One identical full-set bonus repeated by layout; do not multiply by four.",
+        "stage_label": "R1",
+        "extracted_numeric_clauses": {
+          "weaken_enemy_DEF_percent": 60,
+          "weaken_enemy_ATK_percent": 25,
+          "strategy_attack_percent": 15,
+          "pierce_damage_coefficient_percent": 55
+        },
+        "trigger_raw": "After releasing skill",
+        "damage_basis_raw": "S.ATK",
+        "target_raw": "the enemy with the lowest HP",
+        "target_tie_break": "UNKNOWN",
+        "source_stage_label": "R2",
+        "normalized_stats": [
+          {
+            "source_clause_raw": "Weaken enemy’s DEF +60%",
+            "source_label_raw": "Weaken enemy’s DEF",
+            "value": 60,
+            "source_unit": "PERCENT",
+            "stat": "Ignore Defense",
+            "unit": "PERCENT",
+            "normalization_status": "USER_CONFIRMED",
+            "normalization_evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "stat_aliases"
+            },
+            "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+            "additional_trigger": "NONE"
+          },
+          {
+            "source_clause_raw": "Weaken enemy’s ATK +25%",
+            "source_label_raw": "Weaken enemy’s ATK",
+            "value": 25,
+            "source_unit": "PERCENT",
+            "stat": "Weaken Enemy Attack",
+            "unit": "PERCENT",
+            "normalization_status": "USER_CONFIRMED",
+            "normalization_evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "stat_aliases"
+            },
+            "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+            "additional_trigger": "NONE"
+          },
+          {
+            "source_clause_raw": "Strategy Attack +15%",
+            "source_label_raw": "Strategy Attack",
+            "value": 15,
+            "source_unit": "PERCENT",
+            "stat": "Strategy Attack",
+            "unit": "PERCENT",
+            "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+            "normalization_evidence": {
+              "authority": "EXISTING_LOCAL_TERMINOLOGY",
+              "source_id": "S04"
+            },
+            "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+            "additional_trigger": "NONE"
+          }
+        ],
+        "damage_type": "Pierce/Penetration Damage",
+        "damage_basis": "Strategy Attack",
+        "basis_owner": "SOURCE_CARRIER",
+        "basis_independent_of_carrier_attack_orientation": true,
+        "normalized_trigger": "AFTER_PRECEDING_SKILL_FULLY_RESOLVES",
+        "normalized_selector": {
+          "kind": "RANKED",
+          "team": "ENEMIES",
+          "ranking_key": "HP",
+          "value_mode": "CURRENT_ABSOLUTE",
+          "ranking_direction": "LOWEST",
+          "selection_time": "AFTER_PRECEDING_SKILL_FULLY_RESOLVES",
+          "tie_break": "UNKNOWN",
+          "empty_pool_behavior": "UNKNOWN",
+          "residual_ids": [
+            "RT03",
+            "RT04"
+          ]
+        },
+        "resolution_order": [
+          "RESOLVE_PRECEDING_SKILL_COMPLETELY",
+          "OBSERVE_RESULTING_BATTLE_STATE",
+          "SELECT_USING_CURRENT_RANKING_VALUE",
+          "RESOLVE_ACCESSORY_FOLLOW_UP"
+        ],
+        "normalized_damage": {
+          "damage_type": "Pierce/Penetration Damage",
+          "basis": "Strategy Attack",
+          "basis_owner": "SOURCE_CARRIER",
+          "coefficient_percent": 55,
+          "basis_independent_of_carrier_attack_orientation": true,
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "pierce_damage_satk/post_skill_selection"
+          }
+        }
+      },
+      "official_source_release_status": "UNKNOWN",
+      "release_status_authority": "USER_CONFIRMED",
+      "previous_snapshot_id": "JANUARY_R2",
+      "source_stage_label": "R2",
+      "stage_identity_evidence": "U01",
+      "visual_reverification": {
+        "date": "2026-10-02",
+        "source_original": "assets/accessory-r2.png",
+        "authority": "DIRECT_ORIGINAL_IMAGE_INSPECTION",
+        "correction_record": "sources/R1-VISUAL-CORRECTIONS.json"
+      },
+      "piece_assets": [
+        {
+          "slot": "HEADBAND",
+          "asset": "assets/pieces/R1/Headband.png"
+        },
+        {
+          "slot": "NECKLACE",
+          "asset": "assets/pieces/R1/Necklace.png"
+        },
+        {
+          "slot": "PENDANT",
+          "asset": "assets/pieces/R1/Pendant.png"
+        },
+        {
+          "slot": "AMULET",
+          "asset": "assets/pieces/R1/Amulet.png"
+        },
+        {
+          "slot": "BANGLE",
+          "asset": "assets/pieces/R1/Bangle.png"
+        },
+        {
+          "slot": "BRACELET",
+          "asset": "assets/pieces/R1/Bracelet.png"
+        },
+        {
+          "slot": "GLOVES",
+          "asset": "assets/pieces/R1/Gloves.png"
+        },
+        {
+          "slot": "RING",
+          "asset": "assets/pieces/R1/Ring.png"
+        }
+      ],
+      "individual_piece_stats": [
+        {
+          "slot": "HEADBAND",
+          "normalized_internal_name": "Susanoo Headband",
+          "stats": [
+            {
+              "stat": "Force",
+              "value": 69000,
+              "unit": "FLAT",
+              "source_id": "S04",
+              "source_header_raw": "Force: 69000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "NECKLACE",
+          "normalized_internal_name": "Susanoo Necklace",
+          "stats": [
+            {
+              "stat": "Force",
+              "value": 69000,
+              "unit": "FLAT",
+              "source_id": "S04",
+              "source_header_raw": "Force: 69000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "PENDANT",
+          "normalized_internal_name": "Susanoo Pendant",
+          "stats": [
+            {
+              "stat": "Chakra",
+              "value": 69000,
+              "unit": "FLAT",
+              "source_id": "S04",
+              "source_header_raw": "Chakra: 69000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "AMULET",
+          "normalized_internal_name": "Susanoo Amulet",
+          "stats": [
+            {
+              "stat": "Chakra",
+              "value": 69000,
+              "unit": "FLAT",
+              "source_id": "S04",
+              "source_header_raw": "Chakra: 69000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "BANGLE",
+          "normalized_internal_name": "Susanoo Bangle",
+          "stats": [
+            {
+              "stat": "Agility",
+              "value": 69000,
+              "unit": "FLAT",
+              "source_id": "S04",
+              "source_header_raw": "Agility: 69000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "BRACELET",
+          "normalized_internal_name": "Susanoo Bracelet",
+          "stats": [
+            {
+              "stat": "Agility",
+              "value": 69000,
+              "unit": "FLAT",
+              "source_id": "S04",
+              "source_header_raw": "Agility: 69000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "GLOVES",
+          "normalized_internal_name": "Susanoo Gloves",
+          "stats": [
+            {
+              "stat": "Power",
+              "value": 690000,
+              "unit": "FLAT",
+              "source_id": "S04",
+              "source_header_raw": "Power: 690000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "RING",
+          "normalized_internal_name": "Susanoo Ring",
+          "stats": [
+            {
+              "stat": "Power",
+              "value": 690000,
+              "unit": "FLAT",
+              "source_id": "S04",
+              "source_header_raw": "Power: 690000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        }
+      ],
+      "pair_base_attribute_totals": [
+        {
+          "attribute_family": "FORCE",
+          "slots": [
+            "HEADBAND",
+            "NECKLACE"
+          ],
+          "value": 138000,
+          "unit": "FLAT",
+          "calculation": "2 * header value; each of the two pieces contributes the full value.",
+          "excludes_pair_and_full_set_bonus": true,
+          "source_id": "S04",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "CHAKRA",
+          "slots": [
+            "PENDANT",
+            "AMULET"
+          ],
+          "value": 138000,
+          "unit": "FLAT",
+          "calculation": "2 * header value; each of the two pieces contributes the full value.",
+          "excludes_pair_and_full_set_bonus": true,
+          "source_id": "S04",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "AGILITY",
+          "slots": [
+            "BANGLE",
+            "BRACELET"
+          ],
+          "value": 138000,
+          "unit": "FLAT",
+          "calculation": "2 * header value; each of the two pieces contributes the full value.",
+          "excludes_pair_and_full_set_bonus": true,
+          "source_id": "S04",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "POWER",
+          "slots": [
+            "GLOVES",
+            "RING"
+          ],
+          "value": 1380000,
+          "unit": "FLAT",
+          "calculation": "2 * header value; each of the two pieces contributes the full value.",
+          "excludes_pair_and_full_set_bonus": true,
+          "source_id": "S04",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        }
+      ]
+    },
+    {
+      "snapshot_id": "SEPTEMBER_UNLABELLED",
+      "stage_label": "UNLABELLED",
+      "stage_identity_status": "UNKNOWN",
+      "source_id": "E02",
+      "content_release_status": "RELEASED",
+      "pair_headers": [
+        {
+          "attribute_family": "FORCE",
+          "raw_text": "Force: 67500",
+          "value": 67500,
+          "unit": "FLAT",
+          "scope": "SHARED_HEADER_OVER_TWO_ICONS",
+          "per_piece_assignment": "USER_CONFIRMED_HEADER_VALUE_APPLIES_TO_EACH_PIECE",
+          "value_scope": "PER_INDIVIDUAL_PIECE",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "CHAKRA",
+          "raw_text": "Chakra: 67500",
+          "value": 67500,
+          "unit": "FLAT",
+          "scope": "SHARED_HEADER_OVER_TWO_ICONS",
+          "per_piece_assignment": "USER_CONFIRMED_HEADER_VALUE_APPLIES_TO_EACH_PIECE",
+          "value_scope": "PER_INDIVIDUAL_PIECE",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "AGILITY",
+          "raw_text": "Agility: 67500",
+          "value": 67500,
+          "unit": "FLAT",
+          "scope": "SHARED_HEADER_OVER_TWO_ICONS",
+          "per_piece_assignment": "USER_CONFIRMED_HEADER_VALUE_APPLIES_TO_EACH_PIECE",
+          "value_scope": "PER_INDIVIDUAL_PIECE",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "POWER",
+          "raw_text": "Power: 675000",
+          "value": 675000,
+          "unit": "FLAT",
+          "scope": "SHARED_HEADER_OVER_TWO_ICONS",
+          "per_piece_assignment": "USER_CONFIRMED_HEADER_VALUE_APPLIES_TO_EACH_PIECE",
+          "value_scope": "PER_INDIVIDUAL_PIECE",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        }
+      ],
+      "pair_bonuses": [
+        {
+          "attribute_family": "FORCE",
+          "required_slots": [
+            "HEADBAND",
+            "NECKLACE"
+          ],
+          "composition_status": "USER_CONFIRMED_FIXED_LAYOUT",
+          "quadrant": "top-left",
+          "required_pieces": 2,
+          "source_label": "2 effect:",
+          "raw_english_text": "Damage rate +30%\nFinal DMG +25%",
+          "source_id": "E02",
+          "image_region": "top-left",
+          "stage_label": "UNLABELLED",
+          "extracted_numeric_clauses": {
+            "damage_rate_percent": 30,
+            "final_damage_percent": 25
+          },
+          "numeric_key_note": "Source-worded quantities, not committed application stat mapping.",
+          "composition_evidence": "U01",
+          "normalized_stats": [
+            {
+              "source_clause_raw": "Damage rate +30%",
+              "source_label_raw": "Damage rate",
+              "value": 30,
+              "source_unit": "PERCENT",
+              "stat": "Damage Rate",
+              "unit": "PERCENT",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "E02"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            },
+            {
+              "source_clause_raw": "Final DMG +25%",
+              "source_label_raw": "Final DMG",
+              "value": 25,
+              "source_unit": "PERCENT",
+              "stat": "Final Damage",
+              "unit": "PERCENT",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "E02"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            }
+          ]
+        },
+        {
+          "attribute_family": "CHAKRA",
+          "required_slots": [
+            "PENDANT",
+            "AMULET"
+          ],
+          "composition_status": "USER_CONFIRMED_FIXED_LAYOUT",
+          "quadrant": "top-right",
+          "required_pieces": 2,
+          "source_label": "2 effect:",
+          "raw_english_text": "Attack +30%\nDamage Rate +25%",
+          "source_id": "E02",
+          "image_region": "top-right",
+          "stage_label": "UNLABELLED",
+          "extracted_numeric_clauses": {
+            "attack_percent": 30,
+            "damage_rate_percent": 25
+          },
+          "numeric_key_note": "Source-worded quantities, not committed application stat mapping.",
+          "composition_evidence": "U01",
+          "normalized_stats": [
+            {
+              "source_clause_raw": "Attack +30%",
+              "source_label_raw": "Attack",
+              "value": 30,
+              "source_unit": "PERCENT",
+              "stat": "Attack",
+              "unit": "PERCENT",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "E02"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            },
+            {
+              "source_clause_raw": "Damage Rate +25%",
+              "source_label_raw": "Damage Rate",
+              "value": 25,
+              "source_unit": "PERCENT",
+              "stat": "Damage Rate",
+              "unit": "PERCENT",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "E02"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            }
+          ]
+        },
+        {
+          "attribute_family": "AGILITY",
+          "required_slots": [
+            "BANGLE",
+            "BRACELET"
+          ],
+          "composition_status": "USER_CONFIRMED_FIXED_LAYOUT",
+          "quadrant": "bottom-left",
+          "required_pieces": 2,
+          "source_label": "2 effect:",
+          "raw_english_text": "Final DMG +35%\nAfter releasing skill, ally with the highest damage rate enter\nStrong state(15%) for 2 rounds",
+          "source_id": "E02",
+          "image_region": "bottom-left",
+          "stage_label": "UNLABELLED",
+          "extracted_numeric_clauses": {
+            "final_damage_percent": 35,
+            "strong_state_strength_percent": 15,
+            "duration_rounds": 2
+          },
+          "numeric_key_note": "Source-worded quantities, not committed application stat mapping.",
+          "mechanic": {
+            "trigger": "After releasing skill",
+            "target": "ally with the highest damage rate",
+            "status_raw": "Strong state",
+            "strength_percent": 15,
+            "duration_rounds": 2,
+            "include_self": true,
+            "tie_break": "UNKNOWN",
+            "normalization_evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "post_skill_selection/allies/random_selection/status_reapplication"
+            },
+            "normalized_trigger": "AFTER_PRECEDING_SKILL_FULLY_RESOLVES",
+            "resolution_order": [
+              "RESOLVE_PRECEDING_SKILL_COMPLETELY",
+              "OBSERVE_RESULTING_BATTLE_STATE",
+              "SELECT_USING_CURRENT_RANKING_VALUE",
+              "RESOLVE_ACCESSORY_FOLLOW_UP"
+            ],
+            "target_team": "ALLIES",
+            "valid_target_pool": "SOURCE_CARRIER_AND_SURVIVING_VALID_ALLIES",
+            "self_inclusion_evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "allies"
+            },
+            "normalized_selector": {
+              "kind": "RANKED",
+              "team": "ALLIES",
+              "include_self": true,
+              "ranking_key": "Damage Rate",
+              "value_mode": "CURRENT",
+              "ranking_direction": "HIGHEST",
+              "selection_time": "ACCESSORY_EFFECT_RESOLUTION_AFTER_PRECEDING_SKILL",
+              "tie_break": "UNKNOWN",
+              "tie_residual": "RT01",
+              "evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "highest_damage_rate/post_skill_selection"
+              }
+            },
+            "normalized_status": "Strong State",
+            "status_reapplication": {
+              "stacks": false,
+              "duration": "RESET_TO_NEW_APPLICATION_DURATION",
+              "explicit_source_rule_overrides": true,
+              "evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "status_reapplication"
+              }
+            },
+            "canonical_status_id": "status:strong",
+            "status_kind": "BUFF",
+            "cleansable": false,
+            "removal_policy": "UNCLEANSABLE",
+            "definition_status": "CONFIRMED",
+            "definition_evidence": {
+              "authority": "GUIDE_CONFIRMED",
+              "source_id": "U05-GUIDE",
+              "source_file": "reconciliation/U05/GUIDE-STATUS-DEFINITIONS.json",
+              "canonical_id": "status:strong"
+            },
+            "intensity": {
+              "status": "EXPLICIT_SOURCE",
+              "value": 15,
+              "unit": "PERCENTAGE_POINTS",
+              "evidence": {
+                "authority": "OFFICIAL_SOURCE_EXPLICIT_MAGNITUDE",
+                "source_raw_preserved": true
+              }
+            },
+            "normalized_status_effects": [
+              {
+                "stat": "Avoid Injury Rate",
+                "stat_id": "stat:avoid_injury",
+                "value": 15,
+                "unit": "PERCENTAGE_POINTS",
+                "direction": "INCREASE",
+                "magnitude_policy": "USE_EXPLICIT_SOURCE"
+              },
+              {
+                "stat": "Final Damage Reduction",
+                "stat_id": "stat:final_damage_reduction",
+                "value": 15,
+                "unit": "PERCENTAGE_POINTS",
+                "direction": "INCREASE",
+                "magnitude_policy": "USE_EXPLICIT_SOURCE"
+              }
+            ]
+          },
+          "composition_evidence": "U01",
+          "normalized_stats": [
+            {
+              "source_clause_raw": "Final DMG +35%",
+              "source_label_raw": "Final DMG",
+              "value": 35,
+              "source_unit": "PERCENT",
+              "stat": "Final Damage",
+              "unit": "PERCENT",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "E02"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            }
+          ]
+        },
+        {
+          "attribute_family": "POWER",
+          "required_slots": [
+            "GLOVES",
+            "RING"
+          ],
+          "composition_status": "USER_CONFIRMED_FIXED_LAYOUT",
+          "quadrant": "bottom-right",
+          "required_pieces": 2,
+          "source_label": "2 effect:",
+          "raw_english_text": "Attack +25%\nDamage Rate +25%\nDecrease enemy CC rate +20%",
+          "source_id": "E02",
+          "image_region": "bottom-right",
+          "stage_label": "UNLABELLED",
+          "extracted_numeric_clauses": {
+            "attack_percent": 25,
+            "damage_rate_percent": 25,
+            "decrease_enemy_CC_rate_percent": 20
+          },
+          "numeric_key_note": "Source-worded quantities, not committed application stat mapping.",
+          "composition_evidence": "U01",
+          "normalized_stats": [
+            {
+              "source_clause_raw": "Attack +25%",
+              "source_label_raw": "Attack",
+              "value": 25,
+              "source_unit": "PERCENT",
+              "stat": "Attack",
+              "unit": "PERCENT",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "E02"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            },
+            {
+              "source_clause_raw": "Damage Rate +25%",
+              "source_label_raw": "Damage Rate",
+              "value": 25,
+              "source_unit": "PERCENT",
+              "stat": "Damage Rate",
+              "unit": "PERCENT",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "E02"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            },
+            {
+              "source_clause_raw": "Decrease enemy CC rate +20%",
+              "source_label_raw": "Decrease enemy CC rate",
+              "value": 20,
+              "source_unit": "PERCENT",
+              "stat": "CC Resistance",
+              "unit": "PERCENT",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "stat_aliases"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            }
+          ]
+        }
+      ],
+      "full_set_bonus": {
+        "required_pieces": 8,
+        "source_label": "8 effect:",
+        "raw_english_text": "Weaken enemy’s DEF +40%\nWeaken enemy’s ATK +25%\nStrategy Attack +15%\nAfter releasing skill, deal 55%\nPierce DMG(S.ATK) to the enemy\nwith the lowest HP",
+        "source_id": "E02",
+        "image_regions": [
+          "top-left",
+          "top-right",
+          "bottom-left",
+          "bottom-right"
+        ],
+        "repetition_count": 4,
+        "interpretation": "One identical full-set bonus repeated by layout; do not multiply by four.",
+        "stage_label": "UNLABELLED",
+        "extracted_numeric_clauses": {
+          "weaken_enemy_DEF_percent": 40,
+          "weaken_enemy_ATK_percent": 25,
+          "strategy_attack_percent": 15,
+          "pierce_damage_coefficient_percent": 55
+        },
+        "trigger_raw": "After releasing skill",
+        "damage_basis_raw": "S.ATK",
+        "target_raw": "the enemy with the lowest HP",
+        "target_tie_break": "UNKNOWN",
+        "normalized_stats": [
+          {
+            "source_clause_raw": "Weaken enemy’s DEF +40%",
+            "source_label_raw": "Weaken enemy’s DEF",
+            "value": 40,
+            "source_unit": "PERCENT",
+            "stat": "Ignore Defense",
+            "unit": "PERCENT",
+            "normalization_status": "USER_CONFIRMED",
+            "normalization_evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "stat_aliases"
+            },
+            "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+            "additional_trigger": "NONE"
+          },
+          {
+            "source_clause_raw": "Weaken enemy’s ATK +25%",
+            "source_label_raw": "Weaken enemy’s ATK",
+            "value": 25,
+            "source_unit": "PERCENT",
+            "stat": "Weaken Enemy Attack",
+            "unit": "PERCENT",
+            "normalization_status": "USER_CONFIRMED",
+            "normalization_evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "stat_aliases"
+            },
+            "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+            "additional_trigger": "NONE"
+          },
+          {
+            "source_clause_raw": "Strategy Attack +15%",
+            "source_label_raw": "Strategy Attack",
+            "value": 15,
+            "source_unit": "PERCENT",
+            "stat": "Strategy Attack",
+            "unit": "PERCENT",
+            "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+            "normalization_evidence": {
+              "authority": "EXISTING_LOCAL_TERMINOLOGY",
+              "source_id": "E02"
+            },
+            "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+            "additional_trigger": "NONE"
+          }
+        ],
+        "damage_type": "Pierce/Penetration Damage",
+        "damage_basis": "Strategy Attack",
+        "basis_owner": "SOURCE_CARRIER",
+        "basis_independent_of_carrier_attack_orientation": true,
+        "normalized_trigger": "AFTER_PRECEDING_SKILL_FULLY_RESOLVES",
+        "normalized_selector": {
+          "kind": "RANKED",
+          "team": "ENEMIES",
+          "ranking_key": "HP",
+          "value_mode": "CURRENT_ABSOLUTE",
+          "ranking_direction": "LOWEST",
+          "selection_time": "AFTER_PRECEDING_SKILL_FULLY_RESOLVES",
+          "tie_break": "UNKNOWN",
+          "empty_pool_behavior": "UNKNOWN",
+          "residual_ids": [
+            "RT03",
+            "RT04"
+          ]
+        },
+        "resolution_order": [
+          "RESOLVE_PRECEDING_SKILL_COMPLETELY",
+          "OBSERVE_RESULTING_BATTLE_STATE",
+          "SELECT_USING_CURRENT_RANKING_VALUE",
+          "RESOLVE_ACCESSORY_FOLLOW_UP"
+        ],
+        "normalized_damage": {
+          "damage_type": "Pierce/Penetration Damage",
+          "basis": "Strategy Attack",
+          "basis_owner": "SOURCE_CARRIER",
+          "coefficient_percent": 55,
+          "basis_independent_of_carrier_attack_orientation": true,
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "pierce_damage_satk/post_skill_selection"
+          }
+        }
+      },
+      "official_source_release_status": "UNKNOWN",
+      "release_status_authority": "USER_CONFIRMED",
+      "individual_piece_stats": [
+        {
+          "slot": "HEADBAND",
+          "normalized_internal_name": "Susanoo Headband",
+          "stats": [
+            {
+              "stat": "Force",
+              "value": 67500,
+              "unit": "FLAT",
+              "source_id": "E02",
+              "source_header_raw": "Force: 67500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "NECKLACE",
+          "normalized_internal_name": "Susanoo Necklace",
+          "stats": [
+            {
+              "stat": "Force",
+              "value": 67500,
+              "unit": "FLAT",
+              "source_id": "E02",
+              "source_header_raw": "Force: 67500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "PENDANT",
+          "normalized_internal_name": "Susanoo Pendant",
+          "stats": [
+            {
+              "stat": "Chakra",
+              "value": 67500,
+              "unit": "FLAT",
+              "source_id": "E02",
+              "source_header_raw": "Chakra: 67500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "AMULET",
+          "normalized_internal_name": "Susanoo Amulet",
+          "stats": [
+            {
+              "stat": "Chakra",
+              "value": 67500,
+              "unit": "FLAT",
+              "source_id": "E02",
+              "source_header_raw": "Chakra: 67500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "BANGLE",
+          "normalized_internal_name": "Susanoo Bangle",
+          "stats": [
+            {
+              "stat": "Agility",
+              "value": 67500,
+              "unit": "FLAT",
+              "source_id": "E02",
+              "source_header_raw": "Agility: 67500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "BRACELET",
+          "normalized_internal_name": "Susanoo Bracelet",
+          "stats": [
+            {
+              "stat": "Agility",
+              "value": 67500,
+              "unit": "FLAT",
+              "source_id": "E02",
+              "source_header_raw": "Agility: 67500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "GLOVES",
+          "normalized_internal_name": "Susanoo Gloves",
+          "stats": [
+            {
+              "stat": "Power",
+              "value": 675000,
+              "unit": "FLAT",
+              "source_id": "E02",
+              "source_header_raw": "Power: 675000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "RING",
+          "normalized_internal_name": "Susanoo Ring",
+          "stats": [
+            {
+              "stat": "Power",
+              "value": 675000,
+              "unit": "FLAT",
+              "source_id": "E02",
+              "source_header_raw": "Power: 675000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        }
+      ],
+      "pair_base_attribute_totals": [
+        {
+          "attribute_family": "FORCE",
+          "slots": [
+            "HEADBAND",
+            "NECKLACE"
+          ],
+          "value": 135000,
+          "unit": "FLAT",
+          "calculation": "2 * header value; each of the two pieces contributes the full value.",
+          "excludes_pair_and_full_set_bonus": true,
+          "source_id": "E02",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "CHAKRA",
+          "slots": [
+            "PENDANT",
+            "AMULET"
+          ],
+          "value": 135000,
+          "unit": "FLAT",
+          "calculation": "2 * header value; each of the two pieces contributes the full value.",
+          "excludes_pair_and_full_set_bonus": true,
+          "source_id": "E02",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "AGILITY",
+          "slots": [
+            "BANGLE",
+            "BRACELET"
+          ],
+          "value": 135000,
+          "unit": "FLAT",
+          "calculation": "2 * header value; each of the two pieces contributes the full value.",
+          "excludes_pair_and_full_set_bonus": true,
+          "source_id": "E02",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "POWER",
+          "slots": [
+            "GLOVES",
+            "RING"
+          ],
+          "value": 1350000,
+          "unit": "FLAT",
+          "calculation": "2 * header value; each of the two pieces contributes the full value.",
+          "excludes_pair_and_full_set_bonus": true,
+          "source_id": "E02",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        }
+      ]
+    }
+  ],
+  "stages": {
+    "source_labels_observed": [
+      "R2"
+    ],
+    "normalized_confirmed_stages": [
+      "R1"
+    ],
+    "confirmation_authority": "USER_CONFIRMED",
+    "confirmation_source": "U01",
+    "unlabelled_snapshots": [
+      "JANUARY_UNLABELLED",
+      "SEPTEMBER_UNLABELLED"
+    ],
+    "BASE": "NOT_FOUND_AS_EXPLICIT_LABEL",
+    "R1": "USER_CONFIRMED_CORRECTION_OF_S04_LABEL",
+    "higher_stages": "NONE_FOR_SUSANO_PER_USER",
+    "known_global_exception": "Warlords (not investigated)",
+    "progression_order": "UNLABELLED_BASE_IDENTITY_UNKNOWN",
+    "R1_release": "USER_CONFIRMED",
+    "original_source_stage_label": "R2"
+  },
+  "missing_information": [
+    "Exact eight piece names and individual tooltip confirmation.",
+    "BASE identity of the unlabelled images; R1 correction is user-confirmed.",
+    "Which January/September pair-bonus version is authoritative; no silent correction.",
+    "Official-source release date and platform/server scope; current availability is user-confirmed.",
+    "Required level, upgrade costs, enhancement/socket mechanics and any undocumented effects.",
+    "Residual semantic questions: RT01, RT03, RT04; see current REVIEW-QUEUE."
+  ],
+  "review_queue_ids": [
+    "RQ01",
+    "RQ02",
+    "RQ03",
+    "RQ04",
+    "RQ05"
+  ],
+  "source_issue_ids": [
+    "SI01",
+    "SI02",
+    "SI03",
+    "SI04",
+    "SI08"
+  ],
+  "domain_gap_ids": [
+    "DG01",
+    "DG02"
+  ],
+  "normalization_policy": "Official raw wording, original assets/crops and source provenance retained. Individual piece attributes and confirmed semantics normalized separately using user clarification U03. Source anomalies unchanged; unknown ranked ties retained. No provisional fallback applied as game behavior.",
+  "none_policy": "No absent feature marked NONE; null has a sibling NOT_FOUND/UNKNOWN status.",
+  "user_clarification_ids": [
+    "U01",
+    "U03",
+    "U05"
+  ],
+  "user_clarification_source": "sets/Susano/sources/USER-CLARIFICATIONS-2026-10-02.json",
+  "previous_official_source_release_assessment": "UNKNOWN",
+  "release_status_authority": "USER_CONFIRMED",
+  "derived_piece_asset_count": 16,
+  "reconciliation_source": "reconciliation/U03/USER-CLARIFICATIONS.json",
+  "confirmed_accessory_rules": {
+    "ally_pool": {
+      "authority": "USER_CONFIRMED",
+      "source_id": "U03",
+      "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+      "rule": "allies"
+    },
+    "random_selection": {
+      "user_excerpt": "cada ninja puede ser seleccionado como máximo una vez dentro de ESA selección concreta.",
+      "replacement": false,
+      "insufficient_valid_targets": "SELECT_ALL_AVAILABLE_VALID_TARGETS",
+      "independent_source_selections_may_overlap": true,
+      "scope_of_uniqueness": "ONE_SELECTION_INVOCATION",
+      "evidence": {
+        "authority": "USER_CONFIRMED",
+        "source_id": "U03",
+        "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+        "rule": "random_selection"
+      }
+    },
+    "status_reapplication": {
+      "user_excerpt": "same status reapplied → DOES NOT STACK → refreshes duration",
+      "explicitly_confirmed_statuses": [
+        "Bond",
+        "Strong",
+        "Dispirited"
+      ],
+      "general_default": "NO_STACK_REFRESH_DURATION",
+      "duration_update": "RESET_TO_NEW_APPLICATION_DURATION; DO_NOT_SUM_REMAINING_DURATION",
+      "explicit_source_stacking_rule_overrides": true,
+      "scope_limit": "Status reapplication, not a ban on adding distinct piece stats or separate static bonuses",
+      "evidence": {
+        "authority": "USER_CONFIRMED",
+        "source_id": "U03",
+        "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+        "rule": "status_reapplication"
+      }
+    },
+    "post_skill_selection": {
+      "order": [
+        "RESOLVE_PRECEDING_SKILL_COMPLETELY",
+        "OBSERVE_RESULTING_BATTLE_STATE",
+        "SELECT_USING_CURRENT_RANKING_VALUE",
+        "RESOLVE_ACCESSORY_FOLLOW_UP"
+      ],
+      "evidence": {
+        "authority": "USER_CONFIRMED",
+        "source_id": "U03",
+        "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+        "rule": "post_skill_selection"
+      }
+    }
+  },
+  "open_review_residual_ids": [
+    "RT01",
+    "RT03",
+    "RT04"
+  ],
+  "review_queue_status": {
+    "RQ01": {
+      "status": "RESOLVED",
+      "detail": "Slots/local names confirmed; absent official full names remain NOT_FOUND in source metadata."
+    },
+    "RQ02": {
+      "status": "RESOLVED",
+      "detail": "Header value applies to each individual piece; two-piece attribute sum = 2 × header."
+    },
+    "RQ03": {
+      "status": "PARTIALLY_RESOLVED",
+      "detail": "Self included and current Damage Rate at post-skill effect resolution; only exact tie remains.",
+      "residuals": [
+        "RT01"
+      ]
+    },
+    "RQ04": {
+      "status": "RESOLVED",
+      "detail": "Susano Weaken ATK/DEF and Decrease enemy CC rate aliases confirmed."
+    },
+    "RQ05": {
+      "status": "PARTIALLY_RESOLVED",
+      "detail": "Pierce basis Strategy Attack, post-skill selection by current absolute HP confirmed.",
+      "residuals": [
+        "RT03",
+        "RT04"
+      ]
+    }
+  },
+  "semantic_review_status": "PARTIALLY_RESOLVED",
+  "latest_reconciliation_source": "reconciliation/U05/USER-CLARIFICATIONS.json",
+  "guide_definition_source": "reconciliation/U05/GUIDE-STATUS-DEFINITIONS.json"
+}

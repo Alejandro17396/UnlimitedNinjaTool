@@ -1,0 +1,1125 @@
+{
+  "release_month": 6,
+  "release_year": 2021,
+  "release_order_name": "Sakon Ukon",
+  "intake_name": "Sakon Ukon",
+  "role": "Supporter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457448641003720",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457448641003720",
+      "posted_at": "2025-10-16T18:59:55.212Z",
+      "raw_English_line": "Sakon Ukon (June 2021)"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351935529788379219",
+      "message_id": "1356388731371651375",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935529788379219/1356388731371651375",
+      "posted_at": "2025-03-31T22:04:34.043Z",
+      "purpose": "Reused exact original asset"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351935529788379219",
+      "message_id": "1356388775520895090",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935529788379219/1356388775520895090",
+      "posted_at": "2025-03-31T22:04:44.569Z",
+      "purpose": "Reused exact original asset"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351935529788379219",
+      "message_id": "1356334434751746129",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935529788379219/1356334434751746129",
+      "posted_at": "2025-03-31T18:28:48.720Z",
+      "purpose": "Reused verified English kit text"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "unknown-3.png",
+      "relative_path": "sources\\unknown-3.png",
+      "message_id": "1356388731371651375",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935529788379219/1356388731371651375",
+      "posted_at": "2025-03-31T22:04:34.043Z",
+      "attachment_id": "1356388731527106720",
+      "download_url": "https://cdn.discordapp.com/attachments/1351935529788379219/1356388731527106720/unknown-3.png?ex=6ac02a72&is=6abed8f2&hm=644446c317ace13d3e732d191ff98602ea72d91ebec23559f84cb11d30fc33b3&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351935529788379219/1356388731527106720/unknown-3.png",
+      "sha256": "c3a0981f2de544507b567b08efef903bd7076ef047b5c3c1e1254c37b91a875a",
+      "bytes": 196782,
+      "original_intact": true,
+      "reused_from_pilot": "<local>\\UnlimitedNinjaIntake\\discord-pilot-ninjas\\Supporter\\Sakon Ukon\\sources\\unknown-3.png",
+      "format": "PNG",
+      "width": 391,
+      "height": 384,
+      "frames": 1
+    },
+    {
+      "filename": "sakon_and_ukon.gif",
+      "relative_path": "skill\\sakon_and_ukon.gif",
+      "message_id": "1356388775520895090",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935529788379219/1356388775520895090",
+      "posted_at": "2025-03-31T22:04:44.569Z",
+      "attachment_id": "1356388775122571415",
+      "download_url": "https://cdn.discordapp.com/attachments/1351935529788379219/1356388775122571415/sakon_and_ukon.gif?ex=6ac02a7c&is=6abed8fc&hm=dfd7cda69265564e4e09f661ec9bced376433fc7fc51d58626873917bb5d92fd&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351935529788379219/1356388775122571415/sakon_and_ukon.gif",
+      "sha256": "36239a647a0141bc89d7f832b1511899786a6443d313c907100ed6cae4186ac6",
+      "bytes": 14942461,
+      "original_intact": true,
+      "reused_from_pilot": "<local>\\UnlimitedNinjaIntake\\discord-pilot-ninjas\\Supporter\\Sakon Ukon\\skill\\sakon_and_ukon.gif",
+      "format": "GIF",
+      "width": 1236,
+      "height": 646,
+      "frames": 112
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-19",
+    "DG-29"
+  ],
+  "source_issues": [
+    "S2021-05",
+    "S2021-08",
+    "S2021-10"
+  ],
+  "thread_name": "Sakon Ukon",
+  "thread_id": "1351935529788379219",
+  "source_channel_id": "1351900359312015431",
+  "capture_date": "2026-10-02",
+  "source_priority": "Role channel primary; immutable pilot originals reused after current Discord verification.",
+  "raw_sources": [
+    {
+      "messageId": "1356334434751746129",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351935529788379219/1356334434751746129",
+      "postedAt": "2025-03-31T18:28:48.720Z",
+      "raw_English_file": "sources\\1356334434751746129-raw-English.txt",
+      "sha256": "ded5bb3d143f29288ce48237ab3c944ff5e2f21abb3e98cc172ecef975636f45",
+      "capture_method": "Rendered Discord message; English wording unchanged. Only accessibility commas, UI edit labels and surplus layout blank lines excluded. No translation, expansion, stat/effect creation or NinjaDefinition conversion.",
+      "reused_from_pilot": "<local>\\UnlimitedNinjaIntake\\discord-pilot-ninjas\\Supporter\\Sakon Ukon\\sources\\1356334434751746129-raw-English.txt"
+    }
+  ],
+  "normalized_notes": [
+    {
+      "ninja": "Sakon Ukon",
+      "release_year": 2021,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 2,
+      "raw_English": "Increases self agility, chakra, and hp (60%), 92% speed, 65% damage rate, and 65% avoid injury.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935529788379219/1356334434751746129",
+      "message_id": "1356334434751746129",
+      "raw_English_file": "Supporter\\Sakon Ukon\\sources\\1356334434751746129-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "Retained pilot clarification; VOCABULARY.md"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "chakra",
+          "canonical_concept": "Chakra",
+          "identity": "stat:chakra",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "60%",
+        "92%",
+        "65%",
+        "65%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Sakon Ukon",
+      "release_year": 2021,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 116%, avoid injury by 40%, and hp by 30%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935529788379219/1356334434751746129",
+      "message_id": "1356334434751746129",
+      "raw_English_file": "Supporter\\Sakon Ukon\\sources\\1356334434751746129-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "Retained pilot clarification; VOCABULARY.md"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "116%",
+        "40%",
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Sakon Ukon",
+      "release_year": 2021,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 4,
+      "raw_English": "Increases fire chakra allies' attack by 50%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935529788379219/1356334434751746129",
+      "message_id": "1356334434751746129",
+      "raw_English_file": "Supporter\\Sakon Ukon\\sources\\1356334434751746129-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "fire",
+          "canonical_concept": "Fire",
+          "identity": "Nature FIRE",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Attack is the generic modifier affecting Physical Attack and Strategy Attack; raw scalar/target retained. No application propagation implemented.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "Pilot / user2020section25 / DG-01"
+        }
+      ],
+      "percent_literals": [
+        "50%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Sakon Ukon",
+      "release_year": 2021,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 5,
+      "raw_English": "Increases earth chakra allies' defenses by 60% and final damage reduction by 30%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935529788379219/1356334434751746129",
+      "message_id": "1356334434751746129",
+      "raw_English_file": "Supporter\\Sakon Ukon\\sources\\1356334434751746129-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "final damage reduction",
+          "canonical_concept": "Final Damage Reduction",
+          "identity": "stat:final_damage_reduction",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "Confirmed generic defensive modifier; ordinary plural normalization"
+        },
+        {
+          "raw_term": "earth",
+          "canonical_concept": "Earth",
+          "identity": "Nature EARTH",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Generic Defense affects Physical Defense and Strategy Defense. Specific defense modifiers remain specific; no stat:defense created.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "Pilot / user2020section25 / DG-02"
+        }
+      ],
+      "percent_literals": [
+        "60%",
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Sakon Ukon",
+      "release_year": 2021,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 6,
+      "raw_English": "Decreases enemies' damage rate by 30%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935529788379219/1356334434751746129",
+      "message_id": "1356334434751746129",
+      "raw_English_file": "Supporter\\Sakon Ukon\\sources\\1356334434751746129-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Sakon Ukon",
+      "release_year": 2021,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 7,
+      "raw_English": "Decreases wind chakra enemies' control rate by 30%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935529788379219/1356334434751746129",
+      "message_id": "1356334434751746129",
+      "raw_English_file": "Supporter\\Sakon Ukon\\sources\\1356334434751746129-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "Control Rate",
+          "identity": "stat:control_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "wind",
+          "canonical_concept": "Wind",
+          "identity": "Nature WIND",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Sakon Ukon",
+      "release_year": 2021,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 8,
+      "raw_English": "Decreases fire chakra enemies' attack by 50%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935529788379219/1356334434751746129",
+      "message_id": "1356334434751746129",
+      "raw_English_file": "Supporter\\Sakon Ukon\\sources\\1356334434751746129-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "fire",
+          "canonical_concept": "Fire",
+          "identity": "Nature FIRE",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Attack is the generic modifier affecting Physical Attack and Strategy Attack; raw scalar/target retained. No application propagation implemented.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "Pilot / user2020section25 / DG-01"
+        }
+      ],
+      "percent_literals": [
+        "50%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Sakon Ukon",
+      "release_year": 2021,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 9,
+      "raw_English": "After being attacked, has a 40% chance to make earth chakra allies enter control-free state for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935529788379219/1356334434751746129",
+      "message_id": "1356334434751746129",
+      "raw_English_file": "Supporter\\Sakon Ukon\\sources\\1356334434751746129-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "control-free state",
+          "canonical_concept": "CC-free State",
+          "identity": "status:cc_free",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "Pilot/2020 confirmed vocabulary"
+        },
+        {
+          "raw_term": "earth",
+          "canonical_concept": "Earth",
+          "identity": "Nature EARTH",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Explicit absolute CC protection is CC-free State. Confirmed Control-free/Immune Control aliases; source chance/duration retained. Percentage CC Resistance is separate.",
+          "knowledge_status": "USER_CONFIRMED / PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / pilot / Guide CC-free"
+        },
+        {
+          "rule_id": "C2021-10",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          },
+          "interpretation": "Exact source effect now USER_CONFIRMED_CURRENT. Chance scope: PER_TARGET. No generalization to other cases.",
+          "confirmed_components": {
+            "status": "CC-free State",
+            "target": {
+              "side": "ALLY",
+              "natures": [
+                "EARTH"
+              ]
+            },
+            "base_chance_percent": 40,
+            "duration_rounds": 2
+          },
+          "chance_scope": "PER_TARGET",
+          "resolved_review_item": "U2021-03"
+        }
+      ],
+      "percent_literals": [
+        "40%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ],
+      "probability_metadata": {
+        "confirmed_components": {
+          "status": "CC-free State",
+          "target": {
+            "side": "ALLY",
+            "natures": [
+              "EARTH"
+            ]
+          },
+          "base_chance_percent": 40,
+          "duration_rounds": 2
+        },
+        "chance_scope": "PER_TARGET",
+        "provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        },
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "resolved_review_item": "U2021-03"
+      }
+    },
+    {
+      "ninja": "Sakon Ukon",
+      "release_year": 2021,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 10,
+      "raw_English": "Immune to 150% reflect rate, seal, charm, and death seed.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935529788379219/1356334434751746129",
+      "message_id": "1356334434751746129",
+      "raw_English_file": "Supporter\\Sakon Ukon\\sources\\1356334434751746129-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "charm",
+          "canonical_concept": "Charm",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "K07"
+        },
+        {
+          "raw_term": "seal",
+          "canonical_concept": "Seal",
+          "identity": "status:seal",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "K09"
+        },
+        {
+          "raw_term": "150% reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "Pilot confirmed reflect damage/rate wording; existing vocabulary"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K07",
+          "interpretation": "Charm is uncleansable self-attack/chaos-like CC. Offensive modifiers are source-specific; no universal strength.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K07"
+        },
+        {
+          "rule_id": "K09",
+          "interpretation": "Seal is uncleansable; prevents Special Skill and forces Normal behavior, distinct from Silence.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K09"
+        }
+      ],
+      "percent_literals": [
+        "150%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Sakon Ukon",
+      "release_year": 2021,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 12,
+      "raw_English": "Attack of the Twin Demons",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935529788379219/1356334434751746129",
+      "message_id": "1356334434751746129",
+      "raw_English_file": "Supporter\\Sakon Ukon\\sources\\1356334434751746129-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [],
+      "percent_literals": [],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Sakon Ukon",
+      "release_year": 2021,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 14,
+      "raw_English": "100% rate to seal fire and wind chakra enemies for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935529788379219/1356334434751746129",
+      "message_id": "1356334434751746129",
+      "raw_English_file": "Supporter\\Sakon Ukon\\sources\\1356334434751746129-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "seal",
+          "canonical_concept": "Seal",
+          "identity": "status:seal",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "K09"
+        },
+        {
+          "raw_term": "fire",
+          "canonical_concept": "Fire",
+          "identity": "Nature FIRE",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        },
+        {
+          "raw_term": "wind",
+          "canonical_concept": "Wind",
+          "identity": "Nature WIND",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K05",
+          "interpretation": "Any stated CC application rate is BASE chance before Control Rate/CC Resistance; independent per target and per status. Preserve raw target/duration including chances above100%; do not clamp. Buff/penetration proc scopes separately unresolved.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K05"
+        },
+        {
+          "rule_id": "K09",
+          "interpretation": "Seal is uncleansable; prevents Special Skill and forces Normal behavior, distinct from Silence.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K09"
+        }
+      ],
+      "percent_literals": [
+        "100%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Sakon Ukon",
+      "release_year": 2021,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 15,
+      "raw_English": "Shatter storm to fire chakra allies for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935529788379219/1356334434751746129",
+      "message_id": "1356334434751746129",
+      "raw_English_file": "Supporter\\Sakon Ukon\\sources\\1356334434751746129-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "Shatter storm",
+          "canonical_concept": "Shatter Storm",
+          "identity": "status:shatter_storm",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "fire",
+          "canonical_concept": "Fire",
+          "identity": "Nature FIRE",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K33",
+          "interpretation": "Guide Shatter Storm/Breaking Wind default Attack/Defense +15%, unless source states another value. Preserve targets/duration.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K33"
+        }
+      ],
+      "percent_literals": [],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Sakon Ukon",
+      "release_year": 2021,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 16,
+      "raw_English": "Decreases enemies' final damage by 30%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935529788379219/1356334434751746129",
+      "message_id": "1356334434751746129",
+      "raw_English_file": "Supporter\\Sakon Ukon\\sources\\1356334434751746129-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "final damage",
+          "canonical_concept": "Final Damage",
+          "identity": "stat:final_damage",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "C2021-13",
+          "knowledge_status": "USER_CONFIRMED",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2021 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              14
+            ],
+            "message_id": null,
+            "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+          },
+          "interpretation": "Applied Final Damage modifier has 2-round historical default duration; raw omission remains visible.",
+          "concept": "Final Damage",
+          "delta_pp": -30,
+          "target": {
+            "side": "ENEMY"
+          },
+          "duration_rounds": 2,
+          "duration_origin": "USER_CONFIRMED_HISTORICAL_DEFAULT",
+          "explicit_source_duration_for_this_component": false
+        }
+      ],
+      "percent_literals": [
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Sakon Ukon",
+      "release_year": 2021,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 17,
+      "raw_English": "Decreases fire chakra enemies' attack by 40%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935529788379219/1356334434751746129",
+      "message_id": "1356334434751746129",
+      "raw_English_file": "Supporter\\Sakon Ukon\\sources\\1356334434751746129-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "fire",
+          "canonical_concept": "Fire",
+          "identity": "Nature FIRE",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Attack is the generic modifier affecting Physical Attack and Strategy Attack; raw scalar/target retained. No application propagation implemented.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "Pilot / user2020section25 / DG-01"
+        },
+        {
+          "rule_id": "C2021-13",
+          "knowledge_status": "USER_CONFIRMED",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2021 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              14
+            ],
+            "message_id": null,
+            "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+          },
+          "interpretation": "Applied Attack modifier has 2-round historical default duration; raw omission remains visible.",
+          "concept": "Attack",
+          "delta_pp": -40,
+          "target": {
+            "side": "ENEMY",
+            "natures": [
+              "FIRE"
+            ]
+          },
+          "duration_rounds": 2,
+          "duration_origin": "USER_CONFIRMED_HISTORICAL_DEFAULT",
+          "explicit_source_duration_for_this_component": false
+        }
+      ],
+      "percent_literals": [
+        "40%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Sakon Ukon",
+      "release_year": 2021,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 18,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935529788379219/1356334434751746129",
+      "message_id": "1356334434751746129",
+      "raw_English_file": "Supporter\\Sakon Ukon\\sources\\1356334434751746129-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Fury is a resource, not one of the six global damage modifiers; restoration/reduction numbers are resource amounts as stated.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "K26 / raw source"
+        }
+      ],
+      "percent_literals": [],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Sakon Ukon",
+      "release_year": 2021,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 21,
+      "raw_English": "Incinerate wind chakra enemies with 150% rate for 2 rounds, and deals an additional 300% hit to fire chakra enemies.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935529788379219/1356334434751746129",
+      "message_id": "1356334434751746129",
+      "raw_English_file": "Supporter\\Sakon Ukon\\sources\\1356334434751746129-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "Incinerate",
+          "canonical_concept": "Incinerate",
+          "identity": "status:incinerate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "fire",
+          "canonical_concept": "Fire",
+          "identity": "Nature FIRE",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        },
+        {
+          "raw_term": "wind",
+          "canonical_concept": "Wind",
+          "identity": "Nature WIND",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K04",
+          "interpretation": "Distinct additional 300% damage action to Fire enemies, using normal offensive basis. Genjutsu source type maps to Strategy Attack.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K04",
+          "basis": "STRATEGY_ATTACK",
+          "coefficient_percent": 300,
+          "target": "FIRE_CHAKRA_ENEMIES",
+          "default_basis": "PRIMARY_ATTACK",
+          "basis_resolution_rule": "C2021-12",
+          "basis_resolution_provenance": {
+            "knowledge_status": "USER_CONFIRMED",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2021 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              13
+            ],
+            "message_id": null,
+            "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        },
+        {
+          "rule_id": "K20",
+          "interpretation": "DoT uses source Attack at affected turn start. Rate is damage coefficient, not CC application probability. Split/Scorching Flame/Burst/Safeguard/Bleed are cleansable; Incinerate uncleansable. Recovery ordering UNKNOWN.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K20"
+        },
+        {
+          "rule_id": "C2021-12",
+          "knowledge_status": "USER_CONFIRMED",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2021 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              13
+            ],
+            "message_id": null,
+            "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+          },
+          "interpretation": "The additional 300% hit to Fire enemies uses normal offensive basis. Sakon card Type Genjutsu makes this Strategy Attack.",
+          "action": "DISTINCT_SECOND_DAMAGE_HIT",
+          "target": {
+            "side": "ENEMY",
+            "natures": [
+              "FIRE"
+            ]
+          },
+          "coefficient_percent": 300,
+          "attack_basis": "STRATEGY_ATTACK",
+          "default_basis": "PRIMARY_ATTACK",
+          "basis_origin": "USER_DEFAULT_PLUS_PROJECT_EXISTING_TYPE_MAPPING",
+          "type_evidence": {
+            "type": "Genjutsu",
+            "source": "image_reading.fields.Type; original Sakon card",
+            "mapping": "docs/01-domain-model.md:62"
+          },
+          "sequence": "AFTER_FIRST_SKILL_PORTION_RESOLVED",
+          "is_Pierce": false
+        }
+      ],
+      "percent_literals": [
+        "150%",
+        "300%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900359312015431",
+    "thread_id": "1351935529788379219",
+    "thread_name": "Sakon Ukon",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900359312015431/threads/1351935529788379219",
+    "evidence": "Thread and English message verified in corresponding current role channel during 2021 acquisition."
+  },
+  "portrait": {
+    "relativePath": "portrait\\Sakon Ukon-portrait.png",
+    "sourceRelativePath": "sources\\unknown-3.png",
+    "sourceSha256": "c3a0981f2de544507b567b08efef903bd7076ef047b5c3c1e1254c37b91a875a",
+    "cropBoxLeftTopRightBottom": [
+      27,
+      28,
+      105,
+      96
+    ],
+    "method": "Individually inspected image; pixel crop without resampling.",
+    "sha256": "49a7896dac841e8c4784eb301626d341b0417764b70eb6835b5cbf76d24dcb00",
+    "width": 78,
+    "height": 68,
+    "reused_from_pilot": "<local>\\UnlimitedNinjaIntake\\discord-pilot-ninjas\\Supporter\\Sakon Ukon\\portrait\\Sakon Ukon-portrait.png"
+  },
+  "pilot_reference": {
+    "manifest": "<local>\\UnlimitedNinjaIntake\\discord-pilot-ninjas\\Supporter\\Sakon Ukon\\manifest.json",
+    "manifest_sha256": "79940571466da4a50125ed1f93efbc66b95d4b2be57ca76515a306e23bd00250",
+    "classification_notes_are_historical": true,
+    "current_Discord_verified": true,
+    "original_attachments_same_ids": true,
+    "notes": [
+      "Source image uses Sakon & Ukon; Release Order and thread use Sakon Ukon.",
+      "Image skill label is visibly truncated: Attack of the Twin Demo.",
+      "No separate talent/awakening image located. No separate Talent Awakening located; Skill Awakening 1 is present."
+    ]
+  },
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "skill_name": "FOUND",
+    "talent_name": "FOUND",
+    "talent_awakening": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "skill_awakening": "FOUND",
+    "separate_awakening_image": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "core_source_set": "COMPLETE"
+  },
+  "talent_name": "Parasitism Ghost",
+  "skill_name": "Attack of the Twin Demons",
+  "raw_section_headings": [
+    "Skill Awakening 1: Multiple Rakshasa"
+  ],
+  "portrait_verification": {
+    "status": "EXTRACTED",
+    "reused_from_pilot": true,
+    "sha256": "49a7896dac841e8c4784eb301626d341b0417764b70eb6835b5cbf76d24dcb00",
+    "relative_path": "portrait\\Sakon Ukon-portrait.png"
+  },
+  "image_reading": {
+    "name": "Sakon & Ukon",
+    "type": "Genjutsu",
+    "formation": "Support",
+    "bio": "Ok!!! Ok!!! I’LL KILL YOU RIGHT AWAY!!! DON’T BLAME ME FOR WINNING IN NUMBERS!!!",
+    "talent": "Parasitism Ghost",
+    "skill_visible": "Attack of the Twin Demo",
+    "skill_visibility": "TRUNCATED",
+    "language": "English",
+    "source_relative_path": "sources\\unknown-3.png",
+    "source_message_link": "https://discord.com/channels/606786856411201566/1351935529788379219/1356388731371651375",
+    "source_sha256": "c3a0981f2de544507b567b08efef903bd7076ef047b5c3c1e1254c37b91a875a",
+    "reading_method": "Manual visual inspection; original authoritative for every visible field.",
+    "rating": "SSS",
+    "base_stats": {
+      "Force": {
+        "value": 30000,
+        "Growth Rate": 30
+      },
+      "Chakra": {
+        "value": 32000,
+        "Growth Rate": 32
+      },
+      "Agility": {
+        "value": 38000,
+        "Growth Rate": 38
+      },
+      "HP": {
+        "value": 450000,
+        "Growth Rate": 45
+      }
+    }
+  },
+  "captured_sections": [
+    {
+      "raw_heading": "Parasitism Ghost",
+      "kind": "TALENT",
+      "start_line": 1,
+      "end_line": 11,
+      "raw_English": "Parasitism Ghost\nIncreases self agility, chakra, and hp (60%), 92% speed, 65% damage rate, and 65% avoid injury.\nIncreases all allies' speed by 116%, avoid injury by 40%, and hp by 30%.\nIncreases fire chakra allies' attack by 50%.\nIncreases earth chakra allies' defenses by 60% and final damage reduction by 30%.\nDecreases enemies' damage rate by 30%.\nDecreases wind chakra enemies' control rate by 30%.\nDecreases fire chakra enemies' attack by 50%.\nAfter being attacked, has a 40% chance to make earth chakra allies enter control-free state for 2 rounds.\nImmune to 150% reflect rate, seal, charm, and death seed.\n",
+      "source_message": "https://discord.com/channels/606786856411201566/1351935529788379219/1356334434751746129"
+    },
+    {
+      "raw_heading": "Attack of the Twin Demons",
+      "kind": "SKILL",
+      "start_line": 12,
+      "end_line": 19,
+      "raw_English": "Attack of the Twin Demons\nAttacks enemies with 300% growth rate.\n100% rate to seal fire and wind chakra enemies for 2 rounds.\nShatter storm to fire chakra allies for 2 rounds.\nDecreases enemies' final damage by 30%.\nDecreases fire chakra enemies' attack by 40%.\nRestores 68 self fury, 30 for allies.\n",
+      "source_message": "https://discord.com/channels/606786856411201566/1351935529788379219/1356334434751746129"
+    },
+    {
+      "raw_heading": "Skill Awakening 1: Multiple Rakshasa",
+      "kind": "SKILL_AWAKENING",
+      "start_line": 20,
+      "end_line": 21,
+      "raw_English": "Skill Awakening 1: Multiple Rakshasa\nIncinerate wind chakra enemies with 150% rate for 2 rounds, and deals an additional 300% hit to fire chakra enemies.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351935529788379219/1356334434751746129"
+    }
+  ],
+  "base_skill_names": [
+    "Attack of the Twin Demons"
+  ],
+  "image_skill_name": "Attack of the Twin Demo",
+  "residual_review_items": [],
+  "interpretation_status": "RECONCILED_CONFIRMED_CURRENT_SEMANTICS",
+  "review_status_reason": "Previously accepted batch remains REVIEWED. Latest 2023 user clarifications applied; active specific residuals: None. Earlier provisional decisions preserved in history.",
+  "recognized_term_count": 36,
+  "research_references": [
+    "batches\\2021\\research\\2021-auxiliary-evidence.json",
+    "batches\\2021\\vocabulary-evidence.json"
+  ],
+  "acquisition_review_items": [
+    "R2021-09"
+  ],
+  "resolved_review_items": [
+    "R2021-09"
+  ],
+  "partially_resolved_review_items": [],
+  "reconciliation": {
+    "run_id": "2021-RECONCILIATION-2026-10-02",
+    "date": "2026-10-02",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "user_acceptance": "ACCEPTED",
+    "provenance_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md",
+    "knowledge_rules_file": "batches/2021/reconciliation/confirmed-rules.json",
+    "original_question_history": "batches/2021/reconciliation/review-resolution-history.json",
+    "review_decisions": [
+      {
+        "id": "R2021-09",
+        "status": "RESOLVED",
+        "resolution_rule_ids": [
+          "C2021-09",
+          "C2021-10"
+        ],
+        "active_details": [],
+        "supplemental_resolution_provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      }
+    ],
+    "active_review_questions": [],
+    "active_residual_questions": 1,
+    "blocking_review_questions": 0,
+    "no_application_import": true,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "source_issues_preserved": [
+      "S2021-05",
+      "S2021-08",
+      "S2021-10"
+    ],
+    "general_normalization_rules": [
+      "C2021-10",
+      "C2021-12",
+      "C2021-13"
+    ],
+    "history_snapshot": "batches/2021/reconciliation/pre-reconciliation/Supporter\\Sakon Ukon\\manifest.json",
+    "acceptance_provenance": {
+      "knowledge_status": "USER_CONFIRMED",
+      "source": "Direct user acceptance in current conversation",
+      "phase": "2021 ADMINISTRATIVE CLOSURE",
+      "date": "2026-10-02",
+      "recorded_at_utc": "2026-10-02T13:28:25.288971+00:00",
+      "user_acceptance": "ACCEPTED",
+      "acquisition": "COMPLETE",
+      "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+      "active_residual_2020_questions": 4,
+      "active_residual_2021_questions": 6,
+      "blocking_review_questions": 0,
+      "known_domain_gaps": 33,
+      "ready_to_proceed_to_2022_acquisition": "YES",
+      "next_year_authorized": false,
+      "next_year_started": false,
+      "residual_policy": "Keep residual UNKNOWN details and USER_PROVISIONAL interpretations separate from confirmed vocabulary. Do not investigate residuals separately. When future batch official evidence resolves a residual: capture evidence, resolve residual, update vocabulary if appropriate, retroactively patch affected Intake manifests, preserving provenance and history.",
+      "evidence_file": "batches/2021/acceptance/USER-ACCEPTANCE.md"
+    },
+    "current_active_review_questions": [],
+    "subsequent_reconciliation_provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    }
+  },
+  "reviewed_at": "2026-10-02",
+  "subsequent_reconciliations": [
+    {
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      },
+      "before_manifest": "batches/2023/reconciliation/before/Supporter\\Sakon Ukon\\manifest.json",
+      "raw_and_assets_unchanged": true
+    }
+  ]
+}

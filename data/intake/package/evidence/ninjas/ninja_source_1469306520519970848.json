@@ -1,0 +1,1852 @@
+{
+  "release_month": 2,
+  "release_year": 2026,
+  "release_order_name": "Might Gai (Gate of Death)",
+  "intake_name": "Might Gai (Gate of Death)",
+  "role": "Assaulter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "NEEDS_REVIEW",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457505922748537",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+      "posted_at": "2025-10-16T19:00:08.869Z",
+      "edited_at_observed_local": "2026-09-07 13:17 Europe/Madrid",
+      "capture_date": "2026-10-03",
+      "raw_English_line": "Might Gai (Gate of Death) (February 2026)"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1469306520519970848",
+      "message_id": "1471177030379769932",
+      "message_link": "https://discord.com/channels/606786856411201566/1469306520519970848/1471177030379769932",
+      "posted_at": "2026-02-11T16:12:17.190Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1469306520519970848",
+      "message_id": "1471181071788806330",
+      "message_link": "https://discord.com/channels/606786856411201566/1469306520519970848/1471181071788806330",
+      "posted_at": "2026-02-11T16:28:20.737Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1469306520519970848",
+      "message_id": "1471181135206940765",
+      "message_link": "https://discord.com/channels/606786856411201566/1469306520519970848/1471181135206940765",
+      "posted_at": "2026-02-11T16:28:35.857Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1469306520519970848",
+      "message_id": "1471177099812409543",
+      "message_link": "https://discord.com/channels/606786856411201566/1469306520519970848/1471177099812409543",
+      "posted_at": "2026-02-11T16:12:33.744Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "image.png",
+      "relative_path": "sources\\image.png",
+      "message_id": "1471181071788806330",
+      "message_link": "https://discord.com/channels/606786856411201566/1469306520519970848/1471181071788806330",
+      "posted_at": "2026-02-11T16:28:20.737Z",
+      "attachment_id": "1471181071935737976",
+      "download_url": "https://cdn.discordapp.com/attachments/1469306520519970848/1471181071935737976/image.png?ex=6ac12d24&is=6abfdba4&hm=f278149e83dcd8548a3d36908275e97837124959d3d8a569c17e2a29a5e0220b&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1469306520519970848/1471181071935737976/image.png",
+      "sha256": "5f792050c387b5af661d379a428913568564d6281acc524ea8421f18d5825285",
+      "bytes": 140768,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\image (7).png",
+      "format": "PNG",
+      "width": 395,
+      "height": 388,
+      "frames": 1
+    },
+    {
+      "filename": "gai.gif",
+      "relative_path": "skill\\gai.gif",
+      "message_id": "1471181135206940765",
+      "message_link": "https://discord.com/channels/606786856411201566/1469306520519970848/1471181135206940765",
+      "posted_at": "2026-02-11T16:28:35.857Z",
+      "attachment_id": "1471181135403946077",
+      "download_url": "https://cdn.discordapp.com/attachments/1469306520519970848/1471181135403946077/gai.gif?ex=6ac12d33&is=6abfdbb3&hm=30b7900c0fc4b619dc24ba69c5d5a997f536531459fa9e6831b654075065758d&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1469306520519970848/1471181135403946077/gai.gif",
+      "sha256": "6d4b83598f9f410383705a4493061bb8bff6307af9b161c35ffd8597f5e20d45",
+      "bytes": 26147927,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\gai.gif",
+      "format": "GIF",
+      "width": 1240,
+      "height": 639,
+      "frames": 206
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-14",
+    "DG-18",
+    "DG-26"
+  ],
+  "source_issues": [
+    "S2026-01",
+    "S2026-02",
+    "S2026-07",
+    "S2026-08"
+  ],
+  "thread_name": "Might Gai (Gate of Death)",
+  "thread_id": "1469306520519970848",
+  "capture_date": "2026-10-03",
+  "source_channel_id": "1351900295592017944",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1471177030379769932",
+      "postedAt": "2026-02-11T16:12:17.190Z",
+      "rawFnv1a": "ba587b0a",
+      "rawLength": 1012,
+      "messageLink": "https://discord.com/channels/606786856411201566/1469306520519970848/1471177030379769932",
+      "downloads": [],
+      "raw_English_file": "sources\\1471177030379769932-raw-English.txt",
+      "sha256": "30d0f61f0fe8bb7af34cecd67298a317a55616f2366486a22e66ac3f06d9dd34",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "knowledge": "ACCUMULATED_CONFIRMED / SOURCE_EXPLICIT",
+      "scope": "2026 ACQUISITION; no2026 reconciliation",
+      "generic_Attack": "Both Physical and Strategy Attack",
+      "generic_Defense": "Both Physical and Strategy Defense",
+      "probability_scope": "Exact evidence only; remaining group cases UNKNOWN",
+      "raw_source_unchanged": true
+    },
+    {
+      "date": "2026-10-03",
+      "phase": "2026 RECONCILIATION",
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "resolved_case_scopes": [],
+      "scope_policy": "Exact cases only; five carried residuals unchanged; original sources intact.",
+      "batch_status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS; administrative acceptance pending"
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900295592017944",
+    "thread_id": "1469306520519970848",
+    "thread_name": "Might Gai (Gate of Death)",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900295592017944/1469306520519970848",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1471177099812409543",
+      "postedAt": "2026-02-11T16:12:33.744Z",
+      "excludedLanguage": "Spanish duplicate",
+      "messageLink": "https://discord.com/channels/606786856411201566/1469306520519970848/1471177099812409543"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1: Morning Peacock"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "MISSING / UNRESOLVED",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "normal_skill": "MISSING / UNRESOLVED",
+    "skill_name": "FOUND"
+  },
+  "base_information": {
+    "Type": "Taijutsu",
+    "Formation": "Assaulter",
+    "Rating": "SSR",
+    "Source": "Other",
+    "source_card_name": "Gai [Dead Gate]",
+    "source_asset": "sources\\image.png",
+    "sha256": "5f792050c387b5af661d379a428913568564d6281acc524ea8421f18d5825285",
+    "capture_method": "Manual reading of visible source card; source image authoritative. Source name typography preserved as transcribed."
+  },
+  "stats": {
+    "Force": {
+      "value": 46000,
+      "growth_rate": 46,
+      "source_asset": "sources\\image.png"
+    },
+    "Chakra": {
+      "value": 22500,
+      "growth_rate": 22.5,
+      "source_asset": "sources\\image.png"
+    },
+    "Agility": {
+      "value": 43500,
+      "growth_rate": 43.5,
+      "source_asset": "sources\\image.png"
+    },
+    "HP": {
+      "value": 430000,
+      "growth_rate": 43,
+      "source_asset": "sources\\image.png"
+    }
+  },
+  "card_titles": {
+    "Talent": "Gate of Death",
+    "Skill": "Evening Elephant",
+    "role_skill_heading": "Evening Elephant",
+    "title_discrepancy": false
+  },
+  "normal_skill_structure": {
+    "status": "MISSING / UNRESOLVED",
+    "note": "Normal Skill/normal attack not separately described in consulted role post; no fabricated section.",
+    "normal_offensive_basis": "PHYSICAL_ATTACK",
+    "basis_evidence": "Source card Type Taijutsu / Genjutsu; existing domain type convention"
+  },
+  "portrait": {
+    "relative_path": "portrait\\Might Gai (Gate of Death)-portrait.png",
+    "source_relative_path": "sources\\image.png",
+    "source_sha256": "5f792050c387b5af661d379a428913568564d6281acc524ea8421f18d5825285",
+    "sha256": "efac71256c1d709f513207c93efbfdfc6c9881e59dd1ed36978311cadc9bad61",
+    "crop_box": [
+      27,
+      25,
+      108,
+      99
+    ],
+    "width": 81,
+    "height": 74,
+    "method": "Individually visually inspected source card; pixel crop without resampling."
+  },
+  "source_set_status": "CORE_COMPLETE_WITH_EXPLICIT_SOURCE_LIMITATIONS",
+  "reconciliation": {
+    "phase": "2026 RECONCILIATION",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "date": "2026-10-03",
+    "user_acceptance": "PENDING",
+    "administrative_acceptance": "PENDING",
+    "provenance": "batches/2026/reconciliation/clarification-provenance.json",
+    "active_new2026_review_questions": 0,
+    "carried_residual_questions": 5,
+    "blocking_review_questions": 0,
+    "raw_sources_unchanged": true
+  },
+  "batch": {
+    "year": 2026,
+    "acquisition": "COMPLETE",
+    "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "ending_release": "Sasuke (Taka)"
+  },
+  "structured_extraction": [
+    {
+      "ninja": "Might Gai (Gate of Death)",
+      "release_year": 2026,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 1,
+      "raw_English": "Gate of Death",
+      "message_id": "1471177030379769932",
+      "message_link": "https://discord.com/channels/606786856411201566/1469306520519970848/1471177030379769932",
+      "raw_English_file": "Assaulter\\Might Gai (Gate of Death)\\sources\\1471177030379769932-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Gate of Death",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "Might Gai (Gate of Death)",
+      "release_year": 2026,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 2,
+      "raw_English": "Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, 75% avoid injury rate, and 50% punch rate.",
+      "message_id": "1471177030379769932",
+      "message_link": "https://discord.com/channels/606786856411201566/1469306520519970848/1471177030379769932",
+      "raw_English_file": "Assaulter\\Might Gai (Gate of Death)\\sources\\1471177030379769932-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Gate of Death",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury rate",
+          "canonical_concept": "Avoid Injury Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "punch rate",
+          "canonical_concept": "Punch Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:punch_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "category": "STAT",
+          "current_application_identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "force",
+          "canonical_concept": "Force",
+          "category": "STAT",
+          "current_application_identity": "stat:force",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, 75% avoid injury rate, and 50% punch rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          60.0,
+          87.0,
+          75.0,
+          75.0,
+          50.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Agility",
+                "Force",
+                "HP"
+              ],
+              "source_percent": 60,
+              "operation": "INCREASE",
+              "unit": "SOURCE_PERCENT",
+              "source_group_parentheses": true
+            },
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 87,
+              "operation": "INCREASE",
+              "raw_segment": "87% speed",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 75,
+              "operation": "INCREASE",
+              "raw_segment": "75% damage rate",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Avoid Injury Rate"
+              ],
+              "source_percent": 75,
+              "operation": "INCREASE",
+              "raw_segment": "75% avoid injury rate",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, 75% avoid injury rate, and 50% punch rate.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "SELF"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Might Gai (Gate of Death)",
+      "release_year": 2026,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 118%, final damage by 20%, attack by 30%, and hp by 40%.",
+      "message_id": "1471177030379769932",
+      "message_link": "https://discord.com/channels/606786856411201566/1469306520519970848/1471177030379769932",
+      "raw_English_file": "Assaulter\\Might Gai (Gate of Death)\\sources\\1471177030379769932-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Gate of Death",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "final damage",
+          "canonical_concept": "Final Damage",
+          "category": "STAT",
+          "current_application_identity": "stat:final_damage",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases all allies' speed by 118%, final damage by 20%, attack by 30%, and hp by 40%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          118.0,
+          20.0,
+          30.0,
+          40.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 118,
+              "operation": "INCREASE",
+              "raw_segment": " all allies' speed by 118%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Final Damage"
+              ],
+              "source_percent": 20,
+              "operation": "INCREASE",
+              "raw_segment": ", final damage by 20%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", attack by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "HP"
+              ],
+              "source_percent": 40,
+              "operation": "INCREASE",
+              "raw_segment": ", and hp by 40%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases all allies' speed by 118%, final damage by 20%, attack by 30%, and hp by 40%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Might Gai (Gate of Death)",
+      "release_year": 2026,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 4,
+      "raw_English": "Increases earth, fire, and thunder chakra allies' control rate by 30%, and punch rate by 25%.",
+      "message_id": "1471177030379769932",
+      "message_link": "https://discord.com/channels/606786856411201566/1469306520519970848/1471177030379769932",
+      "raw_English_file": "Assaulter\\Might Gai (Gate of Death)\\sources\\1471177030379769932-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Gate of Death",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "Control Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:control_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "punch rate",
+          "canonical_concept": "Punch Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:punch_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases earth, fire, and thunder chakra allies' control rate by 30%, and punch rate by 25%.",
+        "roles": [],
+        "nature_union": [
+          "Earth",
+          "Thunder",
+          "Fire"
+        ],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          30.0,
+          25.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Control Rate"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": " earth, fire, and thunder chakra allies' control rate by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Punch Rate"
+              ],
+              "source_percent": 25,
+              "operation": "INCREASE",
+              "raw_segment": ", and punch rate by 25%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases earth, fire, and thunder chakra allies' control rate by 30%, and punch rate by 25%.",
+            "roles": [],
+            "nature_union": [
+              "Earth",
+              "Thunder",
+              "Fire"
+            ],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Might Gai (Gate of Death)",
+      "release_year": 2026,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 5,
+      "raw_English": "Decreases all enemies' attack by 20%, defenses by 40%, and avoid injury by 45%.",
+      "message_id": "1471177030379769932",
+      "message_link": "https://discord.com/channels/606786856411201566/1469306520519970848/1471177030379769932",
+      "raw_English_file": "Assaulter\\Might Gai (Gate of Death)\\sources\\1471177030379769932-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Gate of Death",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "category": "STAT_MODIFIER",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "semantics": "Generic Defense modifies Physical Defense and Strategy Defense; do not expand the raw source.",
+          "evidence": "USER_CONFIRMED_CURRENT, prior batch rules"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases all enemies' attack by 20%, defenses by 40%, and avoid injury by 45%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          20.0,
+          40.0,
+          45.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 20,
+              "operation": "DECREASE",
+              "raw_segment": " all enemies' attack by 20%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Defense"
+              ],
+              "source_percent": 40,
+              "operation": "DECREASE",
+              "raw_segment": ", defenses by 40%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Avoid Injury Rate"
+              ],
+              "source_percent": 45,
+              "operation": "DECREASE",
+              "raw_segment": ", and avoid injury by 45%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases all enemies' attack by 20%, defenses by 40%, and avoid injury by 45%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Might Gai (Gate of Death)",
+      "release_year": 2026,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 6,
+      "raw_English": "Immune to 55% control rate, 150% reflect rate, super dodge, s-super dodge, death seed, fury reduction, weakened state, and poisonous wind.",
+      "message_id": "1471177030379769932",
+      "message_link": "https://discord.com/channels/606786856411201566/1469306520519970848/1471177030379769932",
+      "raw_English_file": "Assaulter\\Might Gai (Gate of Death)\\sources\\1471177030379769932-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Gate of Death",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "s-super dodge",
+          "source_span": [
+            60,
+            73
+          ],
+          "canonical_concept": "S-Super Dodge",
+          "category": "STATUS",
+          "current_application_identity": "status:s_super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "super dodge",
+          "source_span": [
+            47,
+            58
+          ],
+          "canonical_concept": "Super Dodge",
+          "category": "STATUS",
+          "current_application_identity": "status:super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "CLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "weakened state",
+          "source_span": [
+            103,
+            117
+          ],
+          "canonical_concept": "Weakened State",
+          "category": "STATUS",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "poisonous wind",
+          "source_span": [
+            123,
+            137
+          ],
+          "canonical_concept": "Poisonous Wind",
+          "category": "STATUS",
+          "current_application_identity": "status:poisonous_wind",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": true
+        },
+        {
+          "raw_term": "death seed",
+          "source_span": [
+            75,
+            85
+          ],
+          "canonical_concept": "Death Seed",
+          "category": "STATUS",
+          "current_application_identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "CC Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Immune to 55% control rate, 150% reflect rate, super dodge, s-super dodge, death seed, fury reduction, weakened state, and poisonous wind.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SOURCE_UNSPECIFIED"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          55.0,
+          150.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "IMMUNITY_OR_RESISTANCE",
+          "percentage_resistances": [
+            {
+              "raw_term": "reflect rate",
+              "canonical_concept": "Reflect Resistance",
+              "category": "STAT",
+              "current_application_identity": "stat:reflect_resistance",
+              "classification": "KNOWN_ALIAS",
+              "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+            },
+            {
+              "raw_term": "control rate",
+              "canonical_concept": "CC Resistance",
+              "category": "STAT",
+              "current_application_identity": "stat:control_resistance",
+              "classification": "KNOWN_ALIAS",
+              "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+            }
+          ],
+          "absolute_status_immunities": [
+            "Weakened State",
+            "Poisonous Wind",
+            "Death Seed"
+          ],
+          "attacker_bypass_states": [
+            "S-Super Dodge",
+            "Super Dodge"
+          ],
+          "absolute_mechanic_immunities": [
+            "FURY_REDUCTION"
+          ],
+          "bypass_note": "Immune to enemy Super Dodge/S-Super Dodge is the accepted attacking bypass mechanic, not an allied status immunity or Dodge Rate modifier.",
+          "do_not_convert_percent_resistance_to_absolute_state": true
+        }
+      ]
+    },
+    {
+      "ninja": "Might Gai (Gate of Death)",
+      "release_year": 2026,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 8,
+      "raw_English": "Talent Awakening 1: Morning Peacock",
+      "message_id": "1471177030379769932",
+      "message_link": "https://discord.com/channels/606786856411201566/1469306520519970848/1471177030379769932",
+      "raw_English_file": "Assaulter\\Might Gai (Gate of Death)\\sources\\1471177030379769932-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 1: Morning Peacock",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "Might Gai (Gate of Death)",
+      "release_year": 2026,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 9,
+      "raw_English": "After death, makes 1 random enemy enter corrosion state (40%) for 2 rounds.",
+      "message_id": "1471177030379769932",
+      "message_link": "https://discord.com/channels/606786856411201566/1469306520519970848/1471177030379769932",
+      "raw_English_file": "Assaulter\\Might Gai (Gate of Death)\\sources\\1471177030379769932-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 1: Morning Peacock",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "corrosion",
+          "source_span": [
+            40,
+            49
+          ],
+          "canonical_concept": "Corrosion State",
+          "category": "STATUS",
+          "current_application_identity": "status:corrosion",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "After death, makes 1 random enemy enter corrosion state (40%) for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 1,
+            "side": "ENEMY",
+            "raw": "1 random enemy"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          40.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "AFTER_SOURCE_DEATH",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Corrosion State",
+          "application_identity": "status:corrosion",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "After death, makes 1 random enemy enter corrosion state (40%) for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 1,
+                "side": "ENEMY",
+                "raw": "1 random enemy"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2,
+          "configured_magnitude_percent": 40,
+          "parameter_not_probability": true,
+          "magnitude_origin": "SOURCE_EXPLICIT"
+        }
+      ]
+    },
+    {
+      "ninja": "Might Gai (Gate of Death)",
+      "release_year": 2026,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 11,
+      "raw_English": "Evening Elephant",
+      "message_id": "1471177030379769932",
+      "message_link": "https://discord.com/channels/606786856411201566/1469306520519970848/1471177030379769932",
+      "raw_English_file": "Assaulter\\Might Gai (Gate of Death)\\sources\\1471177030379769932-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Evening Elephant",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "Might Gai (Gate of Death)",
+      "release_year": 2026,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 12,
+      "raw_English": "Attacks enemies with 280% growth rate.",
+      "message_id": "1471177030379769932",
+      "message_link": "https://discord.com/channels/606786856411201566/1469306520519970848/1471177030379769932",
+      "raw_English_file": "Assaulter\\Might Gai (Gate of Death)\\sources\\1471177030379769932-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Evening Elephant",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Attacks enemies with 280% growth rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          280.0
+        ],
+        "growth_coefficients": [
+          280.0
+        ]
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DIRECT_DAMAGE",
+          "coefficient_percent": 280.0,
+          "basis": "PHYSICAL_ATTACK",
+          "targets": {
+            "raw_wording": "Attacks enemies with 280% growth rate.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "coefficient_not_stat": "Skill Growth Rate",
+          "basis_evidence": "Main card offensive type; Hinata Physical basis confirmed in pilot",
+          "target": "SOURCE_ENEMIES"
+        }
+      ]
+    },
+    {
+      "ninja": "Might Gai (Gate of Death)",
+      "release_year": 2026,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 13,
+      "raw_English": "Heals all allies with 50% rate.",
+      "message_id": "1471177030379769932",
+      "message_link": "https://discord.com/channels/606786856411201566/1469306520519970848/1471177030379769932",
+      "raw_English_file": "Assaulter\\Might Gai (Gate of Death)\\sources\\1471177030379769932-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Evening Elephant",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Heals all allies with 50% rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          50.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DIRECT_HEAL",
+          "coefficient_percent": 50.0,
+          "basis": "APPLIER_ATTACK",
+          "target": "ALL_ALLIES",
+          "not_stat_healing_rate": true,
+          "evidence": "2020 USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja": "Might Gai (Gate of Death)",
+      "release_year": 2026,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 14,
+      "raw_English": "Makes ally assaulters and supporters enter (20%) shatter storm for 2 rounds.",
+      "message_id": "1471177030379769932",
+      "message_link": "https://discord.com/channels/606786856411201566/1469306520519970848/1471177030379769932",
+      "raw_English_file": "Assaulter\\Might Gai (Gate of Death)\\sources\\1471177030379769932-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Evening Elephant",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "shatter storm",
+          "source_span": [
+            49,
+            62
+          ],
+          "canonical_concept": "Shatter Storm",
+          "category": "STATUS",
+          "current_application_identity": "status:shatter_storm",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "Makes ally assaulters and supporters enter (20%) shatter storm for 2 rounds.",
+        "roles": [
+          "Assaulter",
+          "Supporter"
+        ],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          20.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Shatter Storm",
+          "application_identity": "status:shatter_storm",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Makes ally assaulters and supporters enter (20%) shatter storm for 2 rounds.",
+            "roles": [
+              "Assaulter",
+              "Supporter"
+            ],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 2,
+          "configured_magnitude_percent": 20,
+          "parameter_not_probability": true,
+          "magnitude_origin": "SOURCE_EXPLICIT"
+        }
+      ]
+    },
+    {
+      "ninja": "Might Gai (Gate of Death)",
+      "release_year": 2026,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 15,
+      "raw_English": "Makes 2 random enemies enter (20%) crit resistance reduction for 2 rounds.",
+      "message_id": "1471177030379769932",
+      "message_link": "https://discord.com/channels/606786856411201566/1469306520519970848/1471177030379769932",
+      "raw_English_file": "Assaulter\\Might Gai (Gate of Death)\\sources\\1471177030379769932-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Evening Elephant",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "crit resistance reduction",
+          "source_span": [
+            35,
+            60
+          ],
+          "canonical_concept": "Crit Resistance Reduction",
+          "category": "STATUS",
+          "current_application_identity": "status:crit_resistance_reduction",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "crit resistance",
+          "canonical_concept": "Crit Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:crit_resistance",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Makes 2 random enemies enter (20%) crit resistance reduction for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ENEMY",
+            "raw": "2 random enemies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          20.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Crit Resistance Reduction",
+          "application_identity": "status:crit_resistance_reduction",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Makes 2 random enemies enter (20%) crit resistance reduction for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ENEMY",
+                "raw": "2 random enemies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2,
+          "configured_magnitude_percent": 20,
+          "parameter_not_probability": true,
+          "magnitude_origin": "SOURCE_EXPLICIT"
+        }
+      ]
+    },
+    {
+      "ninja": "Might Gai (Gate of Death)",
+      "release_year": 2026,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 16,
+      "raw_English": "Makes ally assaulters enter (30%) fury shield state for 2 rounds.",
+      "message_id": "1471177030379769932",
+      "message_link": "https://discord.com/channels/606786856411201566/1469306520519970848/1471177030379769932",
+      "raw_English_file": "Assaulter\\Might Gai (Gate of Death)\\sources\\1471177030379769932-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Evening Elephant",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "fury shield",
+          "source_span": [
+            34,
+            45
+          ],
+          "canonical_concept": "Fury Shield",
+          "category": "STATUS",
+          "current_application_identity": "status:fury_shield",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "CLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "Makes ally assaulters enter (30%) fury shield state for 2 rounds.",
+        "roles": [
+          "Assaulter"
+        ],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Fury Shield",
+          "application_identity": "status:fury_shield",
+          "removal_policy": "CLEANSABLE",
+          "targets": {
+            "raw_wording": "Makes ally assaulters enter (30%) fury shield state for 2 rounds.",
+            "roles": [
+              "Assaulter"
+            ],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 2,
+          "configured_magnitude_percent": 30,
+          "parameter_not_probability": true,
+          "magnitude_origin": "SOURCE_EXPLICIT"
+        }
+      ]
+    },
+    {
+      "ninja": "Might Gai (Gate of Death)",
+      "release_year": 2026,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 17,
+      "raw_English": "Dispels enemies' buffs.",
+      "message_id": "1471177030379769932",
+      "message_link": "https://discord.com/channels/606786856411201566/1469306520519970848/1471177030379769932",
+      "raw_English_file": "Assaulter\\Might Gai (Gate of Death)\\sources\\1471177030379769932-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Evening Elephant",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Dispels enemies' buffs.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DISPEL_BUFFS",
+          "targets": {
+            "raw_wording": "Dispels enemies' buffs.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "chance_scope": "DETERMINISTIC",
+          "not_Expel_CC": true
+        }
+      ]
+    },
+    {
+      "ninja": "Might Gai (Gate of Death)",
+      "release_year": 2026,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 18,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1471177030379769932",
+      "message_link": "https://discord.com/channels/606786856411201566/1469306520519970848/1471177030379769932",
+      "raw_English_file": "Assaulter\\Might Gai (Gate of Death)\\sources\\1471177030379769932-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Evening Elephant",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Restores 68 self fury, 30 for allies.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF_AND_ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "FURY_RESTORATION",
+          "raw_targets_and_amounts": "Restores 68 self fury, 30 for allies.",
+          "amounts": [
+            68,
+            30
+          ],
+          "avoid_double_counting_self": "Separate self and allies portions retained; no new reset/consumption rule."
+        }
+      ]
+    }
+  ],
+  "kit_sections": [
+    {
+      "section": "TALENT",
+      "title": "Gate of Death",
+      "source_message": "https://discord.com/channels/606786856411201566/1469306520519970848/1471177030379769932",
+      "raw_clause_count": 5
+    },
+    {
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Morning Peacock",
+      "source_message": "https://discord.com/channels/606786856411201566/1469306520519970848/1471177030379769932",
+      "raw_clause_count": 1
+    },
+    {
+      "section": "SPECIAL_SKILL",
+      "title": "Evening Elephant",
+      "source_message": "https://discord.com/channels/606786856411201566/1469306520519970848/1471177030379769932",
+      "raw_clause_count": 7
+    }
+  ]
+}

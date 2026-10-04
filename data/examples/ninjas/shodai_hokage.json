@@ -3,6 +3,8 @@
   "kind": "ninja_definition",
   "id": "ninja:shodai_hokage",
   "name": "Shodai Hokage",
+  "release_year": 2023,
+  "release_month": 1,
   "franchise": "NARUTO",
   "role": "ASSAULTER",
   "combat_type": "TAIJUTSU",

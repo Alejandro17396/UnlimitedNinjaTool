@@ -1,0 +1,382 @@
+{
+  "schema_version": "0.3",
+  "kind": "ninja_definition",
+  "id": "ninja:source_1351939089397710938",
+  "name": "Pain Animal Path",
+  "role": "VANGUARD",
+  "combat_type": "NINJUTSU",
+  "base_attributes": {
+    "force": {
+      "value": 39000,
+      "growth": 39
+    },
+    "chakra": {
+      "value": 39000,
+      "growth": 39
+    },
+    "agility": {
+      "value": 28000,
+      "growth": 28
+    },
+    "power": {
+      "value": 390000,
+      "growth": 39
+    }
+  },
+  "talent": {
+    "name": "Summoning Rinnegan",
+    "original_text": {
+      "text": "Summoning Rinnegan\nIncreases self chakra, hp, and force (60%), 86% speed, 65% damage rate, and 65% avoid injury.\nIncreases all allies' speed by 112%, hp by 30%, and attack by 30%.\nIncreases thunder chakra nature allies' s.attack by 40% (can exceed cap), control rate by 30%, and final damage by 30%.\nIncreases water chakra allies' defenses by 60%, final damage reduction by 25%, and avoid injury by 40%.\nDecreases enemies' attack by 30%.\nImmune to 10% enemy attack, 55% control rate, 150% rate, chaos, charm, and death seed.",
+      "language": "en",
+      "provenance": "https://discord.com/channels/606786856411201566/1351939089397710938/1355932267402494074"
+    },
+    "effects": [
+      {
+        "id": "effect:intake:ninja_source_1351939089397710938:56db12c01708b3bc:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:force",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 86.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 65.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 65.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self chakra, hp, and force (60%), 86% speed, 65% damage rate, and 65% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351939089397710938:19acf79a7cf1fee2:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 112.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 112%, hp by 30%, and attack by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351939089397710938:c7f8e6bd4f70f41d:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 112%, hp by 30%, and attack by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351939089397710938:283db48459675d9a:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 112%, hp by 30%, and attack by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351939089397710938:bd5e8e7413e135b6:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "natures": [
+            "THUNDER"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40.0,
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": "CAN_EXCEED_CAP"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:s_attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40.0,
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": "CAN_EXCEED_CAP"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases thunder chakra nature allies' s.attack by 40% (can exceed cap), control rate by 30%, and final damage by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351939089397710938:f3629d25832e5781:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "natures": [
+            "WATER"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:physical_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:strategy_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases water chakra allies' defenses by 60%, final damage reduction by 25%, and avoid injury by 40%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351939089397710938:92b63a5338290660:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemies' attack by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351939089397710938:d47e10489f54e357:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 55.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Immune to 10% enemy attack, 55% control rate, 150% rate, chaos, charm, and death seed."
+      }
+    ],
+    "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown."
+  },
+  "skills": [
+    {
+      "name": "Normal Skill",
+      "original_text": {
+        "text": "Normal Skill\nAttacks enemies with 150% growth rate.\nHeals all allies with 120% rate.\nTriggers the following effects:\nEarth chakra enemies enter seal and upwind state for 2 rounds, and dispels their buffs.\nFire chakra enemies are dealt 100% rate physical penetration damage, and enter 120% rate incinerate, wind bound, and decreased control resistance by 30% for 2 rounds.\nWind chakra enemies are dealt 100% rate strategy penetration damage, and enter freeze, weakened state, and decreased control rate by 30% for 2 rounds.\nThunder, water, and inactivated chakra enemies enter blind and decreased attack and defenses by 30% for 2 rounds.\nThunder chakra allies enter upwind state and increased crit rate by 30% (can exceed cap) for 2 rounds, and dispels their debuffs.\nWater chakra allies enter bond state, wind shield state (10% rate), and increased defenses by 200% for 2 rounds.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351939089397710938/1355935609692094785"
+      },
+      "effects": [],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "id": "skill:ninja_source_1351939089397710938:1"
+    },
+    {
+      "name": "Special Skill",
+      "original_text": {
+        "text": "Special Skill\nAttacks enemies with 330% growth rate.\n30% chance to enter super dodge for 2 rounds.\n50% chance to make ally supporters enter super dodge for 3 rounds.\nIncreases all allies' damage rate and avoid injury by 50% for 3 rounds.\nDecreases enemies' damage rate and avoid injury by 50% for 3 rounds.\nDispels enemies' buffs and applies painful will for 3 rounds.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351939089397710938/1355935609692094785"
+      },
+      "effects": [],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "id": "skill:ninja_source_1351939089397710938:2"
+    }
+  ],
+  "talent_awakenings": [
+    {
+      "stage": "AW1",
+      "name": "Talent Awakening 1:",
+      "original_text": {
+        "text": "Talent Awakening 1:\nPsychic Panda\nIncreases self block rate by 30% (can exceed cap). Immune to blind.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351939089397710938/1355932267402494074"
+      },
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:ninja_source_1351939089397710938:aw1",
+          "effects": [
+            {
+              "id": "effect:intake:ninja_source_1351939089397710938:d80e0f0e38a547b1:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:block_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30.0,
+                  "stacking_rule": "ADDITIVE",
+                  "cap_policy": "CAN_EXCEED_CAP"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Increases self block rate by 30% (can exceed cap). Immune to blind."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "biography": "She is Ajisai of the Village Hidden in the Rain before death. She shared Lady Angel's vision and goal of peace. Following her death, she became the second Animal Path of the Six Paths of Pain.",
+  "catalogue_identity": {
+    "namespace": "discord-role-thread",
+    "key": "1351939089397710938"
+  },
+  "release_year": 2022,
+  "release_month": 1,
+  "rating": "SSS"
+}

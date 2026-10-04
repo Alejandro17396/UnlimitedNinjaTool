@@ -1,0 +1,3402 @@
+{
+  "intake_format_version": "0.3",
+  "kind": "accessory_intake_manifest",
+  "entry_id": "accessory-intake:iron-will",
+  "requested_name": "Iron Will",
+  "source_name": "Iron Will",
+  "name_note": "Source spelling from observed Discord thread. Voice-transcribed request spelling resolved locally by channel context; no global alias.",
+  "capture_date": "2026-10-02",
+  "batch_id": "2026-10-02-summoning-baryon",
+  "category": "ACCESSORY",
+  "category_confidence": "HIGH",
+  "classification_evidence": [
+    "Force/Chakra/Agility/Power four-pair layout",
+    "Canonical eight-slot left/right order explicitly confirmed by user",
+    "2 effect per pair; full-set 8 effect corroborates but is not a mandatory category criterion"
+  ],
+  "source_existence": "DOCUMENTED",
+  "content_release_status": "RELEASED",
+  "release_status_authority": "USER_CONFIRMED",
+  "official_source_release_status": "UNKNOWN",
+  "release_note": "Availability inherited from user statement of unreleased channel exceptions. No new release-status research performed.",
+  "intake_state": "RECONCILED_WITH_DOCUMENTARY_GAPS",
+  "completeness": "NORMALIZED_DOCUMENTED_DATA_WITH_SOURCE_GAPS",
+  "source_ids": [
+    "1418635576059629660",
+    "1418635675720355893"
+  ],
+  "user_instruction_source": "classification/USER-BATCH-INSTRUCTIONS-2026-10-02.json",
+  "pieces": [
+    {
+      "piece_ref": "headband",
+      "slot": "HEADBAND",
+      "attribute_family": "FORCE",
+      "slot_assignment_status": "USER_CONFIRMED_FIXED_LAYOUT",
+      "slot_assignment_evidence": "U01/U02",
+      "source_piece_name": null,
+      "source_piece_name_status": "NOT_FOUND",
+      "local_asset_name": "Headband",
+      "asset": "assets/pieces/Headband.png",
+      "asset_provenance": "assets/pieces/CROP-PROVENANCE.json",
+      "source_icon_position": "top-left:left",
+      "piece_stats_status": "NORMALIZED_PER_INDIVIDUAL_PIECE_USER_CONFIRMED",
+      "individual_tooltip_stats": null,
+      "individual_tooltip_stats_status": "NOT_FOUND",
+      "asset_used_for_stages": [
+        "BASE",
+        "R1"
+      ],
+      "asset_stage_reuse_authority": "USER_CONFIRMED U02",
+      "sources": [
+        "1418635576059629660",
+        "1418635675720355893"
+      ],
+      "normalized_internal_name": "Iron Will Headband",
+      "normalized_name_authority": "LOCAL_STRUCTURAL_NAME",
+      "official_observed_item_name": null,
+      "official_observed_item_name_status": "NOT_FOUND",
+      "individual_stats_by_snapshot": [
+        {
+          "snapshot_id": "BASE",
+          "stage_label": "BASE",
+          "stats": [
+            {
+              "stat": "Force",
+              "value": 66500,
+              "unit": "FLAT",
+              "source_id": "1418635576059629660",
+              "source_header_raw": "Force: 66500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "snapshot_id": "R1",
+          "stage_label": "R1",
+          "stats": [
+            {
+              "stat": "Force",
+              "value": 68000,
+              "unit": "FLAT",
+              "source_id": "1418635675720355893",
+              "source_header_raw": "Force: 68000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        }
+      ],
+      "normalization_evidence": {
+        "authority": "USER_CONFIRMED",
+        "source_id": "U03",
+        "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+        "rule": "piece_stats"
+      }
+    },
+    {
+      "piece_ref": "necklace",
+      "slot": "NECKLACE",
+      "attribute_family": "FORCE",
+      "slot_assignment_status": "USER_CONFIRMED_FIXED_LAYOUT",
+      "slot_assignment_evidence": "U01/U02",
+      "source_piece_name": null,
+      "source_piece_name_status": "NOT_FOUND",
+      "local_asset_name": "Necklace",
+      "asset": "assets/pieces/Necklace.png",
+      "asset_provenance": "assets/pieces/CROP-PROVENANCE.json",
+      "source_icon_position": "top-left:right",
+      "piece_stats_status": "NORMALIZED_PER_INDIVIDUAL_PIECE_USER_CONFIRMED",
+      "individual_tooltip_stats": null,
+      "individual_tooltip_stats_status": "NOT_FOUND",
+      "asset_used_for_stages": [
+        "BASE",
+        "R1"
+      ],
+      "asset_stage_reuse_authority": "USER_CONFIRMED U02",
+      "sources": [
+        "1418635576059629660",
+        "1418635675720355893"
+      ],
+      "normalized_internal_name": "Iron Will Necklace",
+      "normalized_name_authority": "LOCAL_STRUCTURAL_NAME",
+      "official_observed_item_name": null,
+      "official_observed_item_name_status": "NOT_FOUND",
+      "individual_stats_by_snapshot": [
+        {
+          "snapshot_id": "BASE",
+          "stage_label": "BASE",
+          "stats": [
+            {
+              "stat": "Force",
+              "value": 66500,
+              "unit": "FLAT",
+              "source_id": "1418635576059629660",
+              "source_header_raw": "Force: 66500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "snapshot_id": "R1",
+          "stage_label": "R1",
+          "stats": [
+            {
+              "stat": "Force",
+              "value": 68000,
+              "unit": "FLAT",
+              "source_id": "1418635675720355893",
+              "source_header_raw": "Force: 68000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        }
+      ],
+      "normalization_evidence": {
+        "authority": "USER_CONFIRMED",
+        "source_id": "U03",
+        "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+        "rule": "piece_stats"
+      }
+    },
+    {
+      "piece_ref": "pendant",
+      "slot": "PENDANT",
+      "attribute_family": "CHAKRA",
+      "slot_assignment_status": "USER_CONFIRMED_FIXED_LAYOUT",
+      "slot_assignment_evidence": "U01/U02",
+      "source_piece_name": null,
+      "source_piece_name_status": "NOT_FOUND",
+      "local_asset_name": "Pendant",
+      "asset": "assets/pieces/Pendant.png",
+      "asset_provenance": "assets/pieces/CROP-PROVENANCE.json",
+      "source_icon_position": "top-right:left",
+      "piece_stats_status": "NORMALIZED_PER_INDIVIDUAL_PIECE_USER_CONFIRMED",
+      "individual_tooltip_stats": null,
+      "individual_tooltip_stats_status": "NOT_FOUND",
+      "asset_used_for_stages": [
+        "BASE",
+        "R1"
+      ],
+      "asset_stage_reuse_authority": "USER_CONFIRMED U02",
+      "sources": [
+        "1418635576059629660",
+        "1418635675720355893"
+      ],
+      "normalized_internal_name": "Iron Will Pendant",
+      "normalized_name_authority": "LOCAL_STRUCTURAL_NAME",
+      "official_observed_item_name": null,
+      "official_observed_item_name_status": "NOT_FOUND",
+      "individual_stats_by_snapshot": [
+        {
+          "snapshot_id": "BASE",
+          "stage_label": "BASE",
+          "stats": [
+            {
+              "stat": "Chakra",
+              "value": 66500,
+              "unit": "FLAT",
+              "source_id": "1418635576059629660",
+              "source_header_raw": "Chakra: 66500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "snapshot_id": "R1",
+          "stage_label": "R1",
+          "stats": [
+            {
+              "stat": "Chakra",
+              "value": 68000,
+              "unit": "FLAT",
+              "source_id": "1418635675720355893",
+              "source_header_raw": "Chakra: 68000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        }
+      ],
+      "normalization_evidence": {
+        "authority": "USER_CONFIRMED",
+        "source_id": "U03",
+        "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+        "rule": "piece_stats"
+      }
+    },
+    {
+      "piece_ref": "amulet",
+      "slot": "AMULET",
+      "attribute_family": "CHAKRA",
+      "slot_assignment_status": "USER_CONFIRMED_FIXED_LAYOUT",
+      "slot_assignment_evidence": "U01/U02",
+      "source_piece_name": null,
+      "source_piece_name_status": "NOT_FOUND",
+      "local_asset_name": "Amulet",
+      "asset": "assets/pieces/Amulet.png",
+      "asset_provenance": "assets/pieces/CROP-PROVENANCE.json",
+      "source_icon_position": "top-right:right",
+      "piece_stats_status": "NORMALIZED_PER_INDIVIDUAL_PIECE_USER_CONFIRMED",
+      "individual_tooltip_stats": null,
+      "individual_tooltip_stats_status": "NOT_FOUND",
+      "asset_used_for_stages": [
+        "BASE",
+        "R1"
+      ],
+      "asset_stage_reuse_authority": "USER_CONFIRMED U02",
+      "sources": [
+        "1418635576059629660",
+        "1418635675720355893"
+      ],
+      "normalized_internal_name": "Iron Will Amulet",
+      "normalized_name_authority": "LOCAL_STRUCTURAL_NAME",
+      "official_observed_item_name": null,
+      "official_observed_item_name_status": "NOT_FOUND",
+      "individual_stats_by_snapshot": [
+        {
+          "snapshot_id": "BASE",
+          "stage_label": "BASE",
+          "stats": [
+            {
+              "stat": "Chakra",
+              "value": 66500,
+              "unit": "FLAT",
+              "source_id": "1418635576059629660",
+              "source_header_raw": "Chakra: 66500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "snapshot_id": "R1",
+          "stage_label": "R1",
+          "stats": [
+            {
+              "stat": "Chakra",
+              "value": 68000,
+              "unit": "FLAT",
+              "source_id": "1418635675720355893",
+              "source_header_raw": "Chakra: 68000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        }
+      ],
+      "normalization_evidence": {
+        "authority": "USER_CONFIRMED",
+        "source_id": "U03",
+        "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+        "rule": "piece_stats"
+      }
+    },
+    {
+      "piece_ref": "bangle",
+      "slot": "BANGLE",
+      "attribute_family": "AGILITY",
+      "slot_assignment_status": "USER_CONFIRMED_FIXED_LAYOUT",
+      "slot_assignment_evidence": "U01/U02",
+      "source_piece_name": null,
+      "source_piece_name_status": "NOT_FOUND",
+      "local_asset_name": "Bangle",
+      "asset": "assets/pieces/Bangle.png",
+      "asset_provenance": "assets/pieces/CROP-PROVENANCE.json",
+      "source_icon_position": "bottom-left:left",
+      "piece_stats_status": "NORMALIZED_PER_INDIVIDUAL_PIECE_USER_CONFIRMED",
+      "individual_tooltip_stats": null,
+      "individual_tooltip_stats_status": "NOT_FOUND",
+      "asset_used_for_stages": [
+        "BASE",
+        "R1"
+      ],
+      "asset_stage_reuse_authority": "USER_CONFIRMED U02",
+      "sources": [
+        "1418635576059629660",
+        "1418635675720355893"
+      ],
+      "normalized_internal_name": "Iron Will Bangle",
+      "normalized_name_authority": "LOCAL_STRUCTURAL_NAME",
+      "official_observed_item_name": null,
+      "official_observed_item_name_status": "NOT_FOUND",
+      "individual_stats_by_snapshot": [
+        {
+          "snapshot_id": "BASE",
+          "stage_label": "BASE",
+          "stats": [
+            {
+              "stat": "Agility",
+              "value": 66500,
+              "unit": "FLAT",
+              "source_id": "1418635576059629660",
+              "source_header_raw": "Agility: 66500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "snapshot_id": "R1",
+          "stage_label": "R1",
+          "stats": [
+            {
+              "stat": "Agility",
+              "value": 68000,
+              "unit": "FLAT",
+              "source_id": "1418635675720355893",
+              "source_header_raw": "Agility: 68000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        }
+      ],
+      "normalization_evidence": {
+        "authority": "USER_CONFIRMED",
+        "source_id": "U03",
+        "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+        "rule": "piece_stats"
+      }
+    },
+    {
+      "piece_ref": "bracelet",
+      "slot": "BRACELET",
+      "attribute_family": "AGILITY",
+      "slot_assignment_status": "USER_CONFIRMED_FIXED_LAYOUT",
+      "slot_assignment_evidence": "U01/U02",
+      "source_piece_name": null,
+      "source_piece_name_status": "NOT_FOUND",
+      "local_asset_name": "Bracelet",
+      "asset": "assets/pieces/Bracelet.png",
+      "asset_provenance": "assets/pieces/CROP-PROVENANCE.json",
+      "source_icon_position": "bottom-left:right",
+      "piece_stats_status": "NORMALIZED_PER_INDIVIDUAL_PIECE_USER_CONFIRMED",
+      "individual_tooltip_stats": null,
+      "individual_tooltip_stats_status": "NOT_FOUND",
+      "asset_used_for_stages": [
+        "BASE",
+        "R1"
+      ],
+      "asset_stage_reuse_authority": "USER_CONFIRMED U02",
+      "sources": [
+        "1418635576059629660",
+        "1418635675720355893"
+      ],
+      "normalized_internal_name": "Iron Will Bracelet",
+      "normalized_name_authority": "LOCAL_STRUCTURAL_NAME",
+      "official_observed_item_name": null,
+      "official_observed_item_name_status": "NOT_FOUND",
+      "individual_stats_by_snapshot": [
+        {
+          "snapshot_id": "BASE",
+          "stage_label": "BASE",
+          "stats": [
+            {
+              "stat": "Agility",
+              "value": 66500,
+              "unit": "FLAT",
+              "source_id": "1418635576059629660",
+              "source_header_raw": "Agility: 66500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "snapshot_id": "R1",
+          "stage_label": "R1",
+          "stats": [
+            {
+              "stat": "Agility",
+              "value": 68000,
+              "unit": "FLAT",
+              "source_id": "1418635675720355893",
+              "source_header_raw": "Agility: 68000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        }
+      ],
+      "normalization_evidence": {
+        "authority": "USER_CONFIRMED",
+        "source_id": "U03",
+        "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+        "rule": "piece_stats"
+      }
+    },
+    {
+      "piece_ref": "gloves",
+      "slot": "GLOVES",
+      "attribute_family": "POWER",
+      "slot_assignment_status": "USER_CONFIRMED_FIXED_LAYOUT",
+      "slot_assignment_evidence": "U01/U02",
+      "source_piece_name": null,
+      "source_piece_name_status": "NOT_FOUND",
+      "local_asset_name": "Gloves",
+      "asset": "assets/pieces/Gloves.png",
+      "asset_provenance": "assets/pieces/CROP-PROVENANCE.json",
+      "source_icon_position": "bottom-right:left",
+      "piece_stats_status": "NORMALIZED_PER_INDIVIDUAL_PIECE_USER_CONFIRMED",
+      "individual_tooltip_stats": null,
+      "individual_tooltip_stats_status": "NOT_FOUND",
+      "asset_used_for_stages": [
+        "BASE",
+        "R1"
+      ],
+      "asset_stage_reuse_authority": "USER_CONFIRMED U02",
+      "sources": [
+        "1418635576059629660",
+        "1418635675720355893"
+      ],
+      "normalized_internal_name": "Iron Will Gloves",
+      "normalized_name_authority": "LOCAL_STRUCTURAL_NAME",
+      "official_observed_item_name": null,
+      "official_observed_item_name_status": "NOT_FOUND",
+      "individual_stats_by_snapshot": [
+        {
+          "snapshot_id": "BASE",
+          "stage_label": "BASE",
+          "stats": [
+            {
+              "stat": "Power",
+              "value": 665000,
+              "unit": "FLAT",
+              "source_id": "1418635576059629660",
+              "source_header_raw": "Power: 665000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "snapshot_id": "R1",
+          "stage_label": "R1",
+          "stats": [
+            {
+              "stat": "Power",
+              "value": 680000,
+              "unit": "FLAT",
+              "source_id": "1418635675720355893",
+              "source_header_raw": "Power: 680000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        }
+      ],
+      "normalization_evidence": {
+        "authority": "USER_CONFIRMED",
+        "source_id": "U03",
+        "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+        "rule": "piece_stats"
+      }
+    },
+    {
+      "piece_ref": "ring",
+      "slot": "RING",
+      "attribute_family": "POWER",
+      "slot_assignment_status": "USER_CONFIRMED_FIXED_LAYOUT",
+      "slot_assignment_evidence": "U01/U02",
+      "source_piece_name": null,
+      "source_piece_name_status": "NOT_FOUND",
+      "local_asset_name": "Ring",
+      "asset": "assets/pieces/Ring.png",
+      "asset_provenance": "assets/pieces/CROP-PROVENANCE.json",
+      "source_icon_position": "bottom-right:right",
+      "piece_stats_status": "NORMALIZED_PER_INDIVIDUAL_PIECE_USER_CONFIRMED",
+      "individual_tooltip_stats": null,
+      "individual_tooltip_stats_status": "NOT_FOUND",
+      "asset_used_for_stages": [
+        "BASE",
+        "R1"
+      ],
+      "asset_stage_reuse_authority": "USER_CONFIRMED U02",
+      "sources": [
+        "1418635576059629660",
+        "1418635675720355893"
+      ],
+      "normalized_internal_name": "Iron Will Ring",
+      "normalized_name_authority": "LOCAL_STRUCTURAL_NAME",
+      "official_observed_item_name": null,
+      "official_observed_item_name_status": "NOT_FOUND",
+      "individual_stats_by_snapshot": [
+        {
+          "snapshot_id": "BASE",
+          "stage_label": "BASE",
+          "stats": [
+            {
+              "stat": "Power",
+              "value": 665000,
+              "unit": "FLAT",
+              "source_id": "1418635576059629660",
+              "source_header_raw": "Power: 665000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "snapshot_id": "R1",
+          "stage_label": "R1",
+          "stats": [
+            {
+              "stat": "Power",
+              "value": 680000,
+              "unit": "FLAT",
+              "source_id": "1418635675720355893",
+              "source_header_raw": "Power: 680000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        }
+      ],
+      "normalization_evidence": {
+        "authority": "USER_CONFIRMED",
+        "source_id": "U03",
+        "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+        "rule": "piece_stats"
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "snapshot_id": "BASE",
+      "stage_label": "BASE",
+      "source_stage_label": "UNLABELLED",
+      "stage_identity_status": "USER_CONTEXT_NORMALIZED_UNLABELLED",
+      "stage_identity_evidence": "U02",
+      "source_id": "1418635576059629660",
+      "original_asset": "assets/original-BASE.png",
+      "content_release_status": "RELEASED",
+      "release_status_authority": "USER_CONFIRMED",
+      "pair_headers": [
+        {
+          "attribute_family": "FORCE",
+          "raw_text": "Force: 66500",
+          "value": 66500,
+          "unit": "FLAT",
+          "scope": "SHARED_HEADER_OVER_TWO_ICONS",
+          "per_piece_assignment": "USER_CONFIRMED_HEADER_VALUE_APPLIES_TO_EACH_PIECE",
+          "image_region": "top-left",
+          "source_id": "1418635576059629660",
+          "value_scope": "PER_INDIVIDUAL_PIECE",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "CHAKRA",
+          "raw_text": "Chakra: 66500",
+          "value": 66500,
+          "unit": "FLAT",
+          "scope": "SHARED_HEADER_OVER_TWO_ICONS",
+          "per_piece_assignment": "USER_CONFIRMED_HEADER_VALUE_APPLIES_TO_EACH_PIECE",
+          "image_region": "top-right",
+          "source_id": "1418635576059629660",
+          "value_scope": "PER_INDIVIDUAL_PIECE",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "AGILITY",
+          "raw_text": "Agility: 66500",
+          "value": 66500,
+          "unit": "FLAT",
+          "scope": "SHARED_HEADER_OVER_TWO_ICONS",
+          "per_piece_assignment": "USER_CONFIRMED_HEADER_VALUE_APPLIES_TO_EACH_PIECE",
+          "image_region": "bottom-left",
+          "source_id": "1418635576059629660",
+          "value_scope": "PER_INDIVIDUAL_PIECE",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "POWER",
+          "raw_text": "Power: 665000",
+          "value": 665000,
+          "unit": "FLAT",
+          "scope": "SHARED_HEADER_OVER_TWO_ICONS",
+          "per_piece_assignment": "USER_CONFIRMED_HEADER_VALUE_APPLIES_TO_EACH_PIECE",
+          "image_region": "bottom-right",
+          "source_id": "1418635576059629660",
+          "value_scope": "PER_INDIVIDUAL_PIECE",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        }
+      ],
+      "pair_bonuses": [
+        {
+          "attribute_family": "FORCE",
+          "required_slots": [
+            "HEADBAND",
+            "NECKLACE"
+          ],
+          "composition_status": "USER_CONFIRMED_FIXED_LAYOUT",
+          "required_pieces": 2,
+          "source_label": "2 effect:",
+          "raw_english_text": "Decrease enemy CC Rate +30%\nHP +20%\nAfter released a skill, puts 2\nrandom allies into Bond\nState(10%) for 2 rounds",
+          "extracted_numeric_clauses": [
+            {
+              "label_raw": "Decrease enemy CC Rate",
+              "value": 30,
+              "unit": "PERCENT",
+              "application_stat_mapping": "CC Resistance",
+              "normalized_stat": "CC Resistance",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "stat_aliases"
+              }
+            },
+            {
+              "label_raw": "HP",
+              "value": 20,
+              "unit": "PERCENT",
+              "application_stat_mapping": "HP",
+              "normalized_stat": "HP",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "1418635576059629660"
+              }
+            }
+          ],
+          "stage_label": "BASE",
+          "source_id": "1418635576059629660",
+          "image_region": "top-left",
+          "mechanics": [
+            {
+              "scope": "FORCE_PAIR",
+              "trigger_raw": "After released a skill",
+              "target_raw": "2 random allies",
+              "target_count": 2,
+              "status_raw": "Bond State",
+              "strength_percent": 10,
+              "duration_rounds": 2,
+              "include_self": true,
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "post_skill_selection/allies/random_selection/status_reapplication"
+              },
+              "normalized_trigger": "AFTER_PRECEDING_SKILL_FULLY_RESOLVES",
+              "resolution_order": [
+                "RESOLVE_PRECEDING_SKILL_COMPLETELY",
+                "OBSERVE_RESULTING_BATTLE_STATE",
+                "SELECT_USING_CURRENT_RANKING_VALUE",
+                "RESOLVE_ACCESSORY_FOLLOW_UP"
+              ],
+              "target_team": "ALLIES",
+              "valid_target_pool": "SOURCE_CARRIER_AND_SURVIVING_VALID_ALLIES",
+              "self_inclusion_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "allies"
+              },
+              "normalized_selector": {
+                "kind": "RANDOM",
+                "team": "ALLIES",
+                "requested_count": 2,
+                "without_replacement": true,
+                "uniqueness_scope": "ONE_SELECTION_INVOCATION",
+                "insufficient_valid_targets": "SELECT_ALL_AVAILABLE_VALID_TARGETS",
+                "independent_source_selections_may_overlap": true,
+                "evidence": {
+                  "authority": "USER_CONFIRMED",
+                  "source_id": "U03",
+                  "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                  "rule": "random_selection"
+                }
+              },
+              "normalized_status": "Bond State",
+              "status_reapplication": {
+                "stacks": false,
+                "duration": "RESET_TO_NEW_APPLICATION_DURATION",
+                "explicit_source_rule_overrides": true,
+                "evidence": {
+                  "authority": "USER_CONFIRMED",
+                  "source_id": "U03",
+                  "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                  "rule": "status_reapplication"
+                }
+              },
+              "canonical_status_id": "status:bond",
+              "status_kind": "BUFF",
+              "cleansable": false,
+              "removal_policy": "UNCLEANSABLE",
+              "definition_status": "CONFIRMED",
+              "definition_evidence": {
+                "authority": "GUIDE_CONFIRMED",
+                "source_id": "U05-GUIDE",
+                "source_file": "reconciliation/U05/GUIDE-STATUS-DEFINITIONS.json",
+                "canonical_id": "status:bond"
+              },
+              "intensity": {
+                "status": "EXPLICIT_SOURCE",
+                "value": 10,
+                "unit": "PERCENTAGE_POINTS",
+                "evidence": {
+                  "authority": "OFFICIAL_SOURCE_EXPLICIT_MAGNITUDE",
+                  "source_raw_preserved": true
+                }
+              },
+              "normalized_status_effects": [
+                {
+                  "stat": "CC Resistance",
+                  "stat_id": "stat:control_resistance",
+                  "value": 10,
+                  "unit": "PERCENTAGE_POINTS"
+                },
+                {
+                  "stat": "Block Rate",
+                  "stat_id": "stat:block_rate",
+                  "value": 10,
+                  "unit": "PERCENTAGE_POINTS",
+                  "cap_policy": "MAY_EXCEED_CAP"
+                },
+                {
+                  "stat": "Avoid Injury Rate",
+                  "stat_id": "stat:avoid_injury",
+                  "value": 10,
+                  "unit": "PERCENTAGE_POINTS"
+                }
+              ]
+            }
+          ],
+          "normalized_stats": [
+            {
+              "source_clause_raw": "Decrease enemy CC Rate +30%",
+              "source_label_raw": "Decrease enemy CC Rate",
+              "value": 30,
+              "source_unit": "PERCENT",
+              "stat": "CC Resistance",
+              "unit": "PERCENT",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "stat_aliases"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            },
+            {
+              "source_clause_raw": "HP +20%",
+              "source_label_raw": "HP",
+              "value": 20,
+              "source_unit": "PERCENT",
+              "stat": "HP",
+              "unit": "PERCENT",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "1418635576059629660"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            }
+          ]
+        },
+        {
+          "attribute_family": "CHAKRA",
+          "required_slots": [
+            "PENDANT",
+            "AMULET"
+          ],
+          "composition_status": "USER_CONFIRMED_FIXED_LAYOUT",
+          "required_pieces": 2,
+          "source_label": "2 effect:",
+          "raw_english_text": "Decrease enemy CC Rate +30%\nStrat Def +20%\nPhys Def +20%\nAfter released a skill, puts 2\nrandom allies into Strong\nState(10%) for 2 rounds",
+          "extracted_numeric_clauses": [
+            {
+              "label_raw": "Decrease enemy CC Rate",
+              "value": 30,
+              "unit": "PERCENT",
+              "application_stat_mapping": "CC Resistance",
+              "normalized_stat": "CC Resistance",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "stat_aliases"
+              }
+            },
+            {
+              "label_raw": "Strat Def",
+              "value": 20,
+              "unit": "PERCENT",
+              "application_stat_mapping": "Strat Def",
+              "normalized_stat": "Strat Def",
+              "normalization_status": "SOURCE_LABEL_RETAINED",
+              "normalization_evidence": {
+                "authority": "SOURCE_LABEL_RETAINED",
+                "source_id": "1418635576059629660"
+              }
+            },
+            {
+              "label_raw": "Phys Def",
+              "value": 20,
+              "unit": "PERCENT",
+              "application_stat_mapping": "Phys Def",
+              "normalized_stat": "Phys Def",
+              "normalization_status": "SOURCE_LABEL_RETAINED",
+              "normalization_evidence": {
+                "authority": "SOURCE_LABEL_RETAINED",
+                "source_id": "1418635576059629660"
+              }
+            }
+          ],
+          "stage_label": "BASE",
+          "source_id": "1418635576059629660",
+          "image_region": "top-right",
+          "mechanics": [
+            {
+              "scope": "CHAKRA_PAIR",
+              "trigger_raw": "After released a skill",
+              "target_raw": "2 random allies",
+              "target_count": 2,
+              "status_raw": "Strong State",
+              "strength_percent": 10,
+              "duration_rounds": 2,
+              "include_self": true,
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "post_skill_selection/allies/random_selection/status_reapplication"
+              },
+              "normalized_trigger": "AFTER_PRECEDING_SKILL_FULLY_RESOLVES",
+              "resolution_order": [
+                "RESOLVE_PRECEDING_SKILL_COMPLETELY",
+                "OBSERVE_RESULTING_BATTLE_STATE",
+                "SELECT_USING_CURRENT_RANKING_VALUE",
+                "RESOLVE_ACCESSORY_FOLLOW_UP"
+              ],
+              "target_team": "ALLIES",
+              "valid_target_pool": "SOURCE_CARRIER_AND_SURVIVING_VALID_ALLIES",
+              "self_inclusion_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "allies"
+              },
+              "normalized_selector": {
+                "kind": "RANDOM",
+                "team": "ALLIES",
+                "requested_count": 2,
+                "without_replacement": true,
+                "uniqueness_scope": "ONE_SELECTION_INVOCATION",
+                "insufficient_valid_targets": "SELECT_ALL_AVAILABLE_VALID_TARGETS",
+                "independent_source_selections_may_overlap": true,
+                "evidence": {
+                  "authority": "USER_CONFIRMED",
+                  "source_id": "U03",
+                  "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                  "rule": "random_selection"
+                }
+              },
+              "normalized_status": "Strong State",
+              "status_reapplication": {
+                "stacks": false,
+                "duration": "RESET_TO_NEW_APPLICATION_DURATION",
+                "explicit_source_rule_overrides": true,
+                "evidence": {
+                  "authority": "USER_CONFIRMED",
+                  "source_id": "U03",
+                  "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                  "rule": "status_reapplication"
+                }
+              },
+              "canonical_status_id": "status:strong",
+              "status_kind": "BUFF",
+              "cleansable": false,
+              "removal_policy": "UNCLEANSABLE",
+              "definition_status": "CONFIRMED",
+              "definition_evidence": {
+                "authority": "GUIDE_CONFIRMED",
+                "source_id": "U05-GUIDE",
+                "source_file": "reconciliation/U05/GUIDE-STATUS-DEFINITIONS.json",
+                "canonical_id": "status:strong"
+              },
+              "intensity": {
+                "status": "EXPLICIT_SOURCE",
+                "value": 10,
+                "unit": "PERCENTAGE_POINTS",
+                "evidence": {
+                  "authority": "OFFICIAL_SOURCE_EXPLICIT_MAGNITUDE",
+                  "source_raw_preserved": true
+                }
+              },
+              "normalized_status_effects": [
+                {
+                  "stat": "Avoid Injury Rate",
+                  "stat_id": "stat:avoid_injury",
+                  "value": 10,
+                  "unit": "PERCENTAGE_POINTS",
+                  "direction": "INCREASE",
+                  "magnitude_policy": "USE_EXPLICIT_SOURCE"
+                },
+                {
+                  "stat": "Final Damage Reduction",
+                  "stat_id": "stat:final_damage_reduction",
+                  "value": 10,
+                  "unit": "PERCENTAGE_POINTS",
+                  "direction": "INCREASE",
+                  "magnitude_policy": "USE_EXPLICIT_SOURCE"
+                }
+              ]
+            }
+          ],
+          "normalized_stats": [
+            {
+              "source_clause_raw": "Decrease enemy CC Rate +30%",
+              "source_label_raw": "Decrease enemy CC Rate",
+              "value": 30,
+              "source_unit": "PERCENT",
+              "stat": "CC Resistance",
+              "unit": "PERCENT",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "stat_aliases"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            },
+            {
+              "source_clause_raw": "Strat Def +20%",
+              "source_label_raw": "Strat Def",
+              "value": 20,
+              "source_unit": "PERCENT",
+              "stat": "Strat Def",
+              "unit": "PERCENT",
+              "normalization_status": "SOURCE_LABEL_RETAINED",
+              "normalization_evidence": {
+                "authority": "SOURCE_LABEL_RETAINED",
+                "source_id": "1418635576059629660"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            },
+            {
+              "source_clause_raw": "Phys Def +20%",
+              "source_label_raw": "Phys Def",
+              "value": 20,
+              "source_unit": "PERCENT",
+              "stat": "Phys Def",
+              "unit": "PERCENT",
+              "normalization_status": "SOURCE_LABEL_RETAINED",
+              "normalization_evidence": {
+                "authority": "SOURCE_LABEL_RETAINED",
+                "source_id": "1418635576059629660"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            }
+          ]
+        },
+        {
+          "attribute_family": "AGILITY",
+          "required_slots": [
+            "BANGLE",
+            "BRACELET"
+          ],
+          "composition_status": "USER_CONFIRMED_FIXED_LAYOUT",
+          "required_pieces": 2,
+          "source_label": "2 effect:",
+          "raw_english_text": "Decrease enemy CC Rate +30%\nAvoid injury rate +17%\nAfter released a skill, puts 2\nrandom allies into Final DMG\nReduction(20%) for 2 rounds",
+          "extracted_numeric_clauses": [
+            {
+              "label_raw": "Decrease enemy CC Rate",
+              "value": 30,
+              "unit": "PERCENT",
+              "application_stat_mapping": "CC Resistance",
+              "normalized_stat": "CC Resistance",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "stat_aliases"
+              }
+            },
+            {
+              "label_raw": "Avoid injury rate",
+              "value": 17,
+              "unit": "PERCENT",
+              "application_stat_mapping": "Avoid Injury Rate",
+              "normalized_stat": "Avoid Injury Rate",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "stat_aliases"
+              }
+            }
+          ],
+          "stage_label": "BASE",
+          "source_id": "1418635576059629660",
+          "image_region": "bottom-left",
+          "mechanics": [
+            {
+              "scope": "AGILITY_PAIR",
+              "trigger_raw": "After released a skill",
+              "target_raw": "2 random allies",
+              "target_count": 2,
+              "effect_raw": "Final DMG Reduction",
+              "strength_percent": 20,
+              "duration_rounds": 2,
+              "include_self": true,
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "post_skill_selection/allies/random_selection/status_reapplication"
+              },
+              "normalized_trigger": "AFTER_PRECEDING_SKILL_FULLY_RESOLVES",
+              "resolution_order": [
+                "RESOLVE_PRECEDING_SKILL_COMPLETELY",
+                "OBSERVE_RESULTING_BATTLE_STATE",
+                "SELECT_USING_CURRENT_RANKING_VALUE",
+                "RESOLVE_ACCESSORY_FOLLOW_UP"
+              ],
+              "target_team": "ALLIES",
+              "valid_target_pool": "SOURCE_CARRIER_AND_SURVIVING_VALID_ALLIES",
+              "self_inclusion_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "allies"
+              },
+              "normalized_selector": {
+                "kind": "RANDOM",
+                "team": "ALLIES",
+                "requested_count": 2,
+                "without_replacement": true,
+                "uniqueness_scope": "ONE_SELECTION_INVOCATION",
+                "insufficient_valid_targets": "SELECT_ALL_AVAILABLE_VALID_TARGETS",
+                "independent_source_selections_may_overlap": true,
+                "evidence": {
+                  "authority": "USER_CONFIRMED",
+                  "source_id": "U03",
+                  "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                  "rule": "random_selection"
+                }
+              },
+              "normalized_effect_stat": "Final Damage Reduction"
+            }
+          ],
+          "normalized_stats": [
+            {
+              "source_clause_raw": "Decrease enemy CC Rate +30%",
+              "source_label_raw": "Decrease enemy CC Rate",
+              "value": 30,
+              "source_unit": "PERCENT",
+              "stat": "CC Resistance",
+              "unit": "PERCENT",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "stat_aliases"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            },
+            {
+              "source_clause_raw": "Avoid injury rate +17%",
+              "source_label_raw": "Avoid injury rate",
+              "value": 17,
+              "source_unit": "PERCENT",
+              "stat": "Avoid Injury Rate",
+              "unit": "PERCENT",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "stat_aliases"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            }
+          ]
+        },
+        {
+          "attribute_family": "POWER",
+          "required_slots": [
+            "GLOVES",
+            "RING"
+          ],
+          "composition_status": "USER_CONFIRMED_FIXED_LAYOUT",
+          "required_pieces": 2,
+          "source_label": "2 effect:",
+          "raw_english_text": "Decrease enemy CC Rate +30%\nFinal DMG Reduction +17%\nWeaken enemy’s ATK +20%",
+          "extracted_numeric_clauses": [
+            {
+              "label_raw": "Decrease enemy CC Rate",
+              "value": 30,
+              "unit": "PERCENT",
+              "application_stat_mapping": "CC Resistance",
+              "normalized_stat": "CC Resistance",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "stat_aliases"
+              }
+            },
+            {
+              "label_raw": "Final DMG Reduction",
+              "value": 17,
+              "unit": "PERCENT",
+              "application_stat_mapping": "Final Damage Reduction",
+              "normalized_stat": "Final Damage Reduction",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "1418635576059629660"
+              }
+            },
+            {
+              "label_raw": "Weaken enemy’s ATK",
+              "value": 20,
+              "unit": "PERCENT",
+              "application_stat_mapping": "Weaken Enemy Attack",
+              "normalized_stat": "Weaken Enemy Attack",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "stat_aliases"
+              }
+            }
+          ],
+          "stage_label": "BASE",
+          "source_id": "1418635576059629660",
+          "image_region": "bottom-right",
+          "mechanics": [],
+          "normalized_stats": [
+            {
+              "source_clause_raw": "Decrease enemy CC Rate +30%",
+              "source_label_raw": "Decrease enemy CC Rate",
+              "value": 30,
+              "source_unit": "PERCENT",
+              "stat": "CC Resistance",
+              "unit": "PERCENT",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "stat_aliases"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            },
+            {
+              "source_clause_raw": "Final DMG Reduction +17%",
+              "source_label_raw": "Final DMG Reduction",
+              "value": 17,
+              "source_unit": "PERCENT",
+              "stat": "Final Damage Reduction",
+              "unit": "PERCENT",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "1418635576059629660"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            },
+            {
+              "source_clause_raw": "Weaken enemy’s ATK +20%",
+              "source_label_raw": "Weaken enemy’s ATK",
+              "value": 20,
+              "source_unit": "PERCENT",
+              "stat": "Weaken Enemy Attack",
+              "unit": "PERCENT",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "stat_aliases"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            }
+          ]
+        }
+      ],
+      "full_set_bonus": {
+        "required_pieces": 8,
+        "source_label": "8 effect:",
+        "status": "DOCUMENTED",
+        "raw_english_text": "Weaken enemy’s ATK +3%\nAfter released a skill, dispels self\ndebuffs",
+        "extracted_numeric_clauses": [
+          {
+            "label_raw": "Weaken enemy’s ATK",
+            "value": 3,
+            "unit": "PERCENT",
+            "application_stat_mapping": "Weaken Enemy Attack",
+            "normalized_stat": "Weaken Enemy Attack",
+            "normalization_status": "USER_CONFIRMED",
+            "normalization_evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "stat_aliases"
+            }
+          }
+        ],
+        "stage_label": "BASE",
+        "source_id": "1418635576059629660",
+        "image_regions": [
+          "top-left",
+          "top-right",
+          "bottom-left",
+          "bottom-right"
+        ],
+        "repetition_count": 4,
+        "interpretation": "One full-set bonus repeated by image layout; do not multiply by four.",
+        "mechanics": [
+          {
+            "scope": "FULL_SET",
+            "trigger_raw": "After released a skill",
+            "action_raw": "dispels self debuffs",
+            "target_raw": "self",
+            "debuff_coverage": "ALL_CURRENTLY_CLEANSABLE_OR_DISPELLABLE_NEGATIVE_EFFECTS",
+            "normalization_evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "post_skill_selection/allies/random_selection/status_reapplication"
+            },
+            "normalized_trigger": "AFTER_PRECEDING_SKILL_FULLY_RESOLVES",
+            "resolution_order": [
+              "RESOLVE_PRECEDING_SKILL_COMPLETELY",
+              "OBSERVE_RESULTING_BATTLE_STATE",
+              "SELECT_USING_CURRENT_RANKING_VALUE",
+              "RESOLVE_ACCESSORY_FOLLOW_UP"
+            ],
+            "normalized_action": "REMOVE_NEGATIVE_EFFECTS",
+            "target": "SELF",
+            "cleanse_policy": {
+              "includes": [
+                "CLEANSABLE_NORMAL_DEBUFFS",
+                "CLEANSABLE_CC",
+                "CLEANSABLE_DOTS"
+              ],
+              "excludes": [
+                "UNCLEANSABLE_CC",
+                "UNCLEANSABLE_DEBUFFS",
+                "UNCLEANSABLE_DOTS"
+              ],
+              "eligibility_time": "EFFECT_RESOLUTION",
+              "source_specific_exception_overrides": true,
+              "evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "cleanse_dispel"
+              }
+            }
+          }
+        ],
+        "normalized_stats": [
+          {
+            "source_clause_raw": "Weaken enemy’s ATK +3%",
+            "source_label_raw": "Weaken enemy’s ATK",
+            "value": 3,
+            "source_unit": "PERCENT",
+            "stat": "Weaken Enemy Attack",
+            "unit": "PERCENT",
+            "normalization_status": "USER_CONFIRMED",
+            "normalization_evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "stat_aliases"
+            },
+            "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+            "additional_trigger": "NONE"
+          }
+        ]
+      },
+      "other_mechanics": [
+        {
+          "scope": "FORCE_PAIR",
+          "trigger_raw": "After released a skill",
+          "target_raw": "2 random allies",
+          "target_count": 2,
+          "status_raw": "Bond State",
+          "strength_percent": 10,
+          "duration_rounds": 2,
+          "include_self": true,
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "post_skill_selection/allies/random_selection/status_reapplication"
+          },
+          "normalized_trigger": "AFTER_PRECEDING_SKILL_FULLY_RESOLVES",
+          "resolution_order": [
+            "RESOLVE_PRECEDING_SKILL_COMPLETELY",
+            "OBSERVE_RESULTING_BATTLE_STATE",
+            "SELECT_USING_CURRENT_RANKING_VALUE",
+            "RESOLVE_ACCESSORY_FOLLOW_UP"
+          ],
+          "target_team": "ALLIES",
+          "valid_target_pool": "SOURCE_CARRIER_AND_SURVIVING_VALID_ALLIES",
+          "self_inclusion_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "allies"
+          },
+          "normalized_selector": {
+            "kind": "RANDOM",
+            "team": "ALLIES",
+            "requested_count": 2,
+            "without_replacement": true,
+            "uniqueness_scope": "ONE_SELECTION_INVOCATION",
+            "insufficient_valid_targets": "SELECT_ALL_AVAILABLE_VALID_TARGETS",
+            "independent_source_selections_may_overlap": true,
+            "evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "random_selection"
+            }
+          },
+          "normalized_status": "Bond State",
+          "status_reapplication": {
+            "stacks": false,
+            "duration": "RESET_TO_NEW_APPLICATION_DURATION",
+            "explicit_source_rule_overrides": true,
+            "evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "status_reapplication"
+            }
+          },
+          "canonical_status_id": "status:bond",
+          "status_kind": "BUFF",
+          "cleansable": false,
+          "removal_policy": "UNCLEANSABLE",
+          "definition_status": "CONFIRMED",
+          "definition_evidence": {
+            "authority": "GUIDE_CONFIRMED",
+            "source_id": "U05-GUIDE",
+            "source_file": "reconciliation/U05/GUIDE-STATUS-DEFINITIONS.json",
+            "canonical_id": "status:bond"
+          },
+          "intensity": {
+            "status": "EXPLICIT_SOURCE",
+            "value": 10,
+            "unit": "PERCENTAGE_POINTS",
+            "evidence": {
+              "authority": "OFFICIAL_SOURCE_EXPLICIT_MAGNITUDE",
+              "source_raw_preserved": true
+            }
+          },
+          "normalized_status_effects": [
+            {
+              "stat": "CC Resistance",
+              "stat_id": "stat:control_resistance",
+              "value": 10,
+              "unit": "PERCENTAGE_POINTS"
+            },
+            {
+              "stat": "Block Rate",
+              "stat_id": "stat:block_rate",
+              "value": 10,
+              "unit": "PERCENTAGE_POINTS",
+              "cap_policy": "MAY_EXCEED_CAP"
+            },
+            {
+              "stat": "Avoid Injury Rate",
+              "stat_id": "stat:avoid_injury",
+              "value": 10,
+              "unit": "PERCENTAGE_POINTS"
+            }
+          ]
+        },
+        {
+          "scope": "CHAKRA_PAIR",
+          "trigger_raw": "After released a skill",
+          "target_raw": "2 random allies",
+          "target_count": 2,
+          "status_raw": "Strong State",
+          "strength_percent": 10,
+          "duration_rounds": 2,
+          "include_self": true,
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "post_skill_selection/allies/random_selection/status_reapplication"
+          },
+          "normalized_trigger": "AFTER_PRECEDING_SKILL_FULLY_RESOLVES",
+          "resolution_order": [
+            "RESOLVE_PRECEDING_SKILL_COMPLETELY",
+            "OBSERVE_RESULTING_BATTLE_STATE",
+            "SELECT_USING_CURRENT_RANKING_VALUE",
+            "RESOLVE_ACCESSORY_FOLLOW_UP"
+          ],
+          "target_team": "ALLIES",
+          "valid_target_pool": "SOURCE_CARRIER_AND_SURVIVING_VALID_ALLIES",
+          "self_inclusion_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "allies"
+          },
+          "normalized_selector": {
+            "kind": "RANDOM",
+            "team": "ALLIES",
+            "requested_count": 2,
+            "without_replacement": true,
+            "uniqueness_scope": "ONE_SELECTION_INVOCATION",
+            "insufficient_valid_targets": "SELECT_ALL_AVAILABLE_VALID_TARGETS",
+            "independent_source_selections_may_overlap": true,
+            "evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "random_selection"
+            }
+          },
+          "normalized_status": "Strong State",
+          "status_reapplication": {
+            "stacks": false,
+            "duration": "RESET_TO_NEW_APPLICATION_DURATION",
+            "explicit_source_rule_overrides": true,
+            "evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "status_reapplication"
+            }
+          },
+          "canonical_status_id": "status:strong",
+          "status_kind": "BUFF",
+          "cleansable": false,
+          "removal_policy": "UNCLEANSABLE",
+          "definition_status": "CONFIRMED",
+          "definition_evidence": {
+            "authority": "GUIDE_CONFIRMED",
+            "source_id": "U05-GUIDE",
+            "source_file": "reconciliation/U05/GUIDE-STATUS-DEFINITIONS.json",
+            "canonical_id": "status:strong"
+          },
+          "intensity": {
+            "status": "EXPLICIT_SOURCE",
+            "value": 10,
+            "unit": "PERCENTAGE_POINTS",
+            "evidence": {
+              "authority": "OFFICIAL_SOURCE_EXPLICIT_MAGNITUDE",
+              "source_raw_preserved": true
+            }
+          },
+          "normalized_status_effects": [
+            {
+              "stat": "Avoid Injury Rate",
+              "stat_id": "stat:avoid_injury",
+              "value": 10,
+              "unit": "PERCENTAGE_POINTS",
+              "direction": "INCREASE",
+              "magnitude_policy": "USE_EXPLICIT_SOURCE"
+            },
+            {
+              "stat": "Final Damage Reduction",
+              "stat_id": "stat:final_damage_reduction",
+              "value": 10,
+              "unit": "PERCENTAGE_POINTS",
+              "direction": "INCREASE",
+              "magnitude_policy": "USE_EXPLICIT_SOURCE"
+            }
+          ]
+        },
+        {
+          "scope": "AGILITY_PAIR",
+          "trigger_raw": "After released a skill",
+          "target_raw": "2 random allies",
+          "target_count": 2,
+          "effect_raw": "Final DMG Reduction",
+          "strength_percent": 20,
+          "duration_rounds": 2,
+          "include_self": true,
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "post_skill_selection/allies/random_selection/status_reapplication"
+          },
+          "normalized_trigger": "AFTER_PRECEDING_SKILL_FULLY_RESOLVES",
+          "resolution_order": [
+            "RESOLVE_PRECEDING_SKILL_COMPLETELY",
+            "OBSERVE_RESULTING_BATTLE_STATE",
+            "SELECT_USING_CURRENT_RANKING_VALUE",
+            "RESOLVE_ACCESSORY_FOLLOW_UP"
+          ],
+          "target_team": "ALLIES",
+          "valid_target_pool": "SOURCE_CARRIER_AND_SURVIVING_VALID_ALLIES",
+          "self_inclusion_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "allies"
+          },
+          "normalized_selector": {
+            "kind": "RANDOM",
+            "team": "ALLIES",
+            "requested_count": 2,
+            "without_replacement": true,
+            "uniqueness_scope": "ONE_SELECTION_INVOCATION",
+            "insufficient_valid_targets": "SELECT_ALL_AVAILABLE_VALID_TARGETS",
+            "independent_source_selections_may_overlap": true,
+            "evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "random_selection"
+            }
+          },
+          "normalized_effect_stat": "Final Damage Reduction"
+        },
+        {
+          "scope": "FULL_SET",
+          "trigger_raw": "After released a skill",
+          "action_raw": "dispels self debuffs",
+          "target_raw": "self",
+          "debuff_coverage": "ALL_CURRENTLY_CLEANSABLE_OR_DISPELLABLE_NEGATIVE_EFFECTS",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "post_skill_selection/allies/random_selection/status_reapplication"
+          },
+          "normalized_trigger": "AFTER_PRECEDING_SKILL_FULLY_RESOLVES",
+          "resolution_order": [
+            "RESOLVE_PRECEDING_SKILL_COMPLETELY",
+            "OBSERVE_RESULTING_BATTLE_STATE",
+            "SELECT_USING_CURRENT_RANKING_VALUE",
+            "RESOLVE_ACCESSORY_FOLLOW_UP"
+          ],
+          "normalized_action": "REMOVE_NEGATIVE_EFFECTS",
+          "target": "SELF",
+          "cleanse_policy": {
+            "includes": [
+              "CLEANSABLE_NORMAL_DEBUFFS",
+              "CLEANSABLE_CC",
+              "CLEANSABLE_DOTS"
+            ],
+            "excludes": [
+              "UNCLEANSABLE_CC",
+              "UNCLEANSABLE_DEBUFFS",
+              "UNCLEANSABLE_DOTS"
+            ],
+            "eligibility_time": "EFFECT_RESOLUTION",
+            "source_specific_exception_overrides": true,
+            "evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "cleanse_dispel"
+            }
+          }
+        }
+      ],
+      "icon_overlay": null,
+      "icon_overlay_status": "NOT_FOUND",
+      "piece_asset_policy": "Shared canonical icons from BASE image for all stages; no R1 duplicate crops.",
+      "individual_piece_stats": [
+        {
+          "slot": "HEADBAND",
+          "normalized_internal_name": "Iron Will Headband",
+          "stats": [
+            {
+              "stat": "Force",
+              "value": 66500,
+              "unit": "FLAT",
+              "source_id": "1418635576059629660",
+              "source_header_raw": "Force: 66500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "NECKLACE",
+          "normalized_internal_name": "Iron Will Necklace",
+          "stats": [
+            {
+              "stat": "Force",
+              "value": 66500,
+              "unit": "FLAT",
+              "source_id": "1418635576059629660",
+              "source_header_raw": "Force: 66500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "PENDANT",
+          "normalized_internal_name": "Iron Will Pendant",
+          "stats": [
+            {
+              "stat": "Chakra",
+              "value": 66500,
+              "unit": "FLAT",
+              "source_id": "1418635576059629660",
+              "source_header_raw": "Chakra: 66500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "AMULET",
+          "normalized_internal_name": "Iron Will Amulet",
+          "stats": [
+            {
+              "stat": "Chakra",
+              "value": 66500,
+              "unit": "FLAT",
+              "source_id": "1418635576059629660",
+              "source_header_raw": "Chakra: 66500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "BANGLE",
+          "normalized_internal_name": "Iron Will Bangle",
+          "stats": [
+            {
+              "stat": "Agility",
+              "value": 66500,
+              "unit": "FLAT",
+              "source_id": "1418635576059629660",
+              "source_header_raw": "Agility: 66500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "BRACELET",
+          "normalized_internal_name": "Iron Will Bracelet",
+          "stats": [
+            {
+              "stat": "Agility",
+              "value": 66500,
+              "unit": "FLAT",
+              "source_id": "1418635576059629660",
+              "source_header_raw": "Agility: 66500",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "GLOVES",
+          "normalized_internal_name": "Iron Will Gloves",
+          "stats": [
+            {
+              "stat": "Power",
+              "value": 665000,
+              "unit": "FLAT",
+              "source_id": "1418635576059629660",
+              "source_header_raw": "Power: 665000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "RING",
+          "normalized_internal_name": "Iron Will Ring",
+          "stats": [
+            {
+              "stat": "Power",
+              "value": 665000,
+              "unit": "FLAT",
+              "source_id": "1418635576059629660",
+              "source_header_raw": "Power: 665000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        }
+      ],
+      "pair_base_attribute_totals": [
+        {
+          "attribute_family": "FORCE",
+          "slots": [
+            "HEADBAND",
+            "NECKLACE"
+          ],
+          "value": 133000,
+          "unit": "FLAT",
+          "calculation": "2 * header value; each of the two pieces contributes the full value.",
+          "excludes_pair_and_full_set_bonus": true,
+          "source_id": "1418635576059629660",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "CHAKRA",
+          "slots": [
+            "PENDANT",
+            "AMULET"
+          ],
+          "value": 133000,
+          "unit": "FLAT",
+          "calculation": "2 * header value; each of the two pieces contributes the full value.",
+          "excludes_pair_and_full_set_bonus": true,
+          "source_id": "1418635576059629660",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "AGILITY",
+          "slots": [
+            "BANGLE",
+            "BRACELET"
+          ],
+          "value": 133000,
+          "unit": "FLAT",
+          "calculation": "2 * header value; each of the two pieces contributes the full value.",
+          "excludes_pair_and_full_set_bonus": true,
+          "source_id": "1418635576059629660",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "POWER",
+          "slots": [
+            "GLOVES",
+            "RING"
+          ],
+          "value": 1330000,
+          "unit": "FLAT",
+          "calculation": "2 * header value; each of the two pieces contributes the full value.",
+          "excludes_pair_and_full_set_bonus": true,
+          "source_id": "1418635576059629660",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        }
+      ]
+    },
+    {
+      "snapshot_id": "R1",
+      "stage_label": "R1",
+      "source_stage_label": "R1 upgrade",
+      "stage_identity_status": "EXPLICIT_UPGRADE_CAPTION",
+      "stage_identity_evidence": "1418635675720355893",
+      "source_id": "1418635675720355893",
+      "original_asset": "assets/original-R1.png",
+      "content_release_status": "RELEASED",
+      "release_status_authority": "USER_CONFIRMED",
+      "pair_headers": [
+        {
+          "attribute_family": "FORCE",
+          "raw_text": "Force: 68000",
+          "value": 68000,
+          "unit": "FLAT",
+          "scope": "SHARED_HEADER_OVER_TWO_ICONS",
+          "per_piece_assignment": "USER_CONFIRMED_HEADER_VALUE_APPLIES_TO_EACH_PIECE",
+          "image_region": "top-left",
+          "source_id": "1418635675720355893",
+          "value_scope": "PER_INDIVIDUAL_PIECE",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "CHAKRA",
+          "raw_text": "Chakra: 68000",
+          "value": 68000,
+          "unit": "FLAT",
+          "scope": "SHARED_HEADER_OVER_TWO_ICONS",
+          "per_piece_assignment": "USER_CONFIRMED_HEADER_VALUE_APPLIES_TO_EACH_PIECE",
+          "image_region": "top-right",
+          "source_id": "1418635675720355893",
+          "value_scope": "PER_INDIVIDUAL_PIECE",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "AGILITY",
+          "raw_text": "Agility: 68000",
+          "value": 68000,
+          "unit": "FLAT",
+          "scope": "SHARED_HEADER_OVER_TWO_ICONS",
+          "per_piece_assignment": "USER_CONFIRMED_HEADER_VALUE_APPLIES_TO_EACH_PIECE",
+          "image_region": "bottom-left",
+          "source_id": "1418635675720355893",
+          "value_scope": "PER_INDIVIDUAL_PIECE",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "POWER",
+          "raw_text": "Power: 680000",
+          "value": 680000,
+          "unit": "FLAT",
+          "scope": "SHARED_HEADER_OVER_TWO_ICONS",
+          "per_piece_assignment": "USER_CONFIRMED_HEADER_VALUE_APPLIES_TO_EACH_PIECE",
+          "image_region": "bottom-right",
+          "source_id": "1418635675720355893",
+          "value_scope": "PER_INDIVIDUAL_PIECE",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        }
+      ],
+      "pair_bonuses": [
+        {
+          "attribute_family": "FORCE",
+          "required_slots": [
+            "HEADBAND",
+            "NECKLACE"
+          ],
+          "composition_status": "USER_CONFIRMED_FIXED_LAYOUT",
+          "required_pieces": 2,
+          "source_label": "2 effect:",
+          "raw_english_text": "Decrease enemy CC Rate +30%\nHP +25%\nAfter released a skill, puts 2\nrandom allies into Bond\nState(10%) for 2 rounds",
+          "extracted_numeric_clauses": [
+            {
+              "label_raw": "Decrease enemy CC Rate",
+              "value": 30,
+              "unit": "PERCENT",
+              "application_stat_mapping": "CC Resistance",
+              "normalized_stat": "CC Resistance",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "stat_aliases"
+              }
+            },
+            {
+              "label_raw": "HP",
+              "value": 25,
+              "unit": "PERCENT",
+              "application_stat_mapping": "HP",
+              "normalized_stat": "HP",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "1418635675720355893"
+              }
+            }
+          ],
+          "stage_label": "R1",
+          "source_id": "1418635675720355893",
+          "image_region": "top-left",
+          "mechanics": [
+            {
+              "scope": "FORCE_PAIR",
+              "trigger_raw": "After released a skill",
+              "target_raw": "2 random allies",
+              "target_count": 2,
+              "status_raw": "Bond State",
+              "strength_percent": 10,
+              "duration_rounds": 2,
+              "include_self": true,
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "post_skill_selection/allies/random_selection/status_reapplication"
+              },
+              "normalized_trigger": "AFTER_PRECEDING_SKILL_FULLY_RESOLVES",
+              "resolution_order": [
+                "RESOLVE_PRECEDING_SKILL_COMPLETELY",
+                "OBSERVE_RESULTING_BATTLE_STATE",
+                "SELECT_USING_CURRENT_RANKING_VALUE",
+                "RESOLVE_ACCESSORY_FOLLOW_UP"
+              ],
+              "target_team": "ALLIES",
+              "valid_target_pool": "SOURCE_CARRIER_AND_SURVIVING_VALID_ALLIES",
+              "self_inclusion_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "allies"
+              },
+              "normalized_selector": {
+                "kind": "RANDOM",
+                "team": "ALLIES",
+                "requested_count": 2,
+                "without_replacement": true,
+                "uniqueness_scope": "ONE_SELECTION_INVOCATION",
+                "insufficient_valid_targets": "SELECT_ALL_AVAILABLE_VALID_TARGETS",
+                "independent_source_selections_may_overlap": true,
+                "evidence": {
+                  "authority": "USER_CONFIRMED",
+                  "source_id": "U03",
+                  "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                  "rule": "random_selection"
+                }
+              },
+              "normalized_status": "Bond State",
+              "status_reapplication": {
+                "stacks": false,
+                "duration": "RESET_TO_NEW_APPLICATION_DURATION",
+                "explicit_source_rule_overrides": true,
+                "evidence": {
+                  "authority": "USER_CONFIRMED",
+                  "source_id": "U03",
+                  "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                  "rule": "status_reapplication"
+                }
+              },
+              "canonical_status_id": "status:bond",
+              "status_kind": "BUFF",
+              "cleansable": false,
+              "removal_policy": "UNCLEANSABLE",
+              "definition_status": "CONFIRMED",
+              "definition_evidence": {
+                "authority": "GUIDE_CONFIRMED",
+                "source_id": "U05-GUIDE",
+                "source_file": "reconciliation/U05/GUIDE-STATUS-DEFINITIONS.json",
+                "canonical_id": "status:bond"
+              },
+              "intensity": {
+                "status": "EXPLICIT_SOURCE",
+                "value": 10,
+                "unit": "PERCENTAGE_POINTS",
+                "evidence": {
+                  "authority": "OFFICIAL_SOURCE_EXPLICIT_MAGNITUDE",
+                  "source_raw_preserved": true
+                }
+              },
+              "normalized_status_effects": [
+                {
+                  "stat": "CC Resistance",
+                  "stat_id": "stat:control_resistance",
+                  "value": 10,
+                  "unit": "PERCENTAGE_POINTS"
+                },
+                {
+                  "stat": "Block Rate",
+                  "stat_id": "stat:block_rate",
+                  "value": 10,
+                  "unit": "PERCENTAGE_POINTS",
+                  "cap_policy": "MAY_EXCEED_CAP"
+                },
+                {
+                  "stat": "Avoid Injury Rate",
+                  "stat_id": "stat:avoid_injury",
+                  "value": 10,
+                  "unit": "PERCENTAGE_POINTS"
+                }
+              ]
+            }
+          ],
+          "normalized_stats": [
+            {
+              "source_clause_raw": "Decrease enemy CC Rate +30%",
+              "source_label_raw": "Decrease enemy CC Rate",
+              "value": 30,
+              "source_unit": "PERCENT",
+              "stat": "CC Resistance",
+              "unit": "PERCENT",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "stat_aliases"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            },
+            {
+              "source_clause_raw": "HP +25%",
+              "source_label_raw": "HP",
+              "value": 25,
+              "source_unit": "PERCENT",
+              "stat": "HP",
+              "unit": "PERCENT",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "1418635675720355893"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            }
+          ]
+        },
+        {
+          "attribute_family": "CHAKRA",
+          "required_slots": [
+            "PENDANT",
+            "AMULET"
+          ],
+          "composition_status": "USER_CONFIRMED_FIXED_LAYOUT",
+          "required_pieces": 2,
+          "source_label": "2 effect:",
+          "raw_english_text": "Decrease enemy CC Rate +30%\nStrat Def +25%\nPhys Def +20%\nAfter released a skill, puts 2\nrandom allies into Strong\nState(10%) for 2 rounds",
+          "extracted_numeric_clauses": [
+            {
+              "label_raw": "Decrease enemy CC Rate",
+              "value": 30,
+              "unit": "PERCENT",
+              "application_stat_mapping": "CC Resistance",
+              "normalized_stat": "CC Resistance",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "stat_aliases"
+              }
+            },
+            {
+              "label_raw": "Strat Def",
+              "value": 25,
+              "unit": "PERCENT",
+              "application_stat_mapping": "Strat Def",
+              "normalized_stat": "Strat Def",
+              "normalization_status": "SOURCE_LABEL_RETAINED",
+              "normalization_evidence": {
+                "authority": "SOURCE_LABEL_RETAINED",
+                "source_id": "1418635675720355893"
+              }
+            },
+            {
+              "label_raw": "Phys Def",
+              "value": 20,
+              "unit": "PERCENT",
+              "application_stat_mapping": "Phys Def",
+              "normalized_stat": "Phys Def",
+              "normalization_status": "SOURCE_LABEL_RETAINED",
+              "normalization_evidence": {
+                "authority": "SOURCE_LABEL_RETAINED",
+                "source_id": "1418635675720355893"
+              }
+            }
+          ],
+          "stage_label": "R1",
+          "source_id": "1418635675720355893",
+          "image_region": "top-right",
+          "mechanics": [
+            {
+              "scope": "CHAKRA_PAIR",
+              "trigger_raw": "After released a skill",
+              "target_raw": "2 random allies",
+              "target_count": 2,
+              "status_raw": "Strong State",
+              "strength_percent": 10,
+              "duration_rounds": 2,
+              "include_self": true,
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "post_skill_selection/allies/random_selection/status_reapplication"
+              },
+              "normalized_trigger": "AFTER_PRECEDING_SKILL_FULLY_RESOLVES",
+              "resolution_order": [
+                "RESOLVE_PRECEDING_SKILL_COMPLETELY",
+                "OBSERVE_RESULTING_BATTLE_STATE",
+                "SELECT_USING_CURRENT_RANKING_VALUE",
+                "RESOLVE_ACCESSORY_FOLLOW_UP"
+              ],
+              "target_team": "ALLIES",
+              "valid_target_pool": "SOURCE_CARRIER_AND_SURVIVING_VALID_ALLIES",
+              "self_inclusion_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "allies"
+              },
+              "normalized_selector": {
+                "kind": "RANDOM",
+                "team": "ALLIES",
+                "requested_count": 2,
+                "without_replacement": true,
+                "uniqueness_scope": "ONE_SELECTION_INVOCATION",
+                "insufficient_valid_targets": "SELECT_ALL_AVAILABLE_VALID_TARGETS",
+                "independent_source_selections_may_overlap": true,
+                "evidence": {
+                  "authority": "USER_CONFIRMED",
+                  "source_id": "U03",
+                  "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                  "rule": "random_selection"
+                }
+              },
+              "normalized_status": "Strong State",
+              "status_reapplication": {
+                "stacks": false,
+                "duration": "RESET_TO_NEW_APPLICATION_DURATION",
+                "explicit_source_rule_overrides": true,
+                "evidence": {
+                  "authority": "USER_CONFIRMED",
+                  "source_id": "U03",
+                  "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                  "rule": "status_reapplication"
+                }
+              },
+              "canonical_status_id": "status:strong",
+              "status_kind": "BUFF",
+              "cleansable": false,
+              "removal_policy": "UNCLEANSABLE",
+              "definition_status": "CONFIRMED",
+              "definition_evidence": {
+                "authority": "GUIDE_CONFIRMED",
+                "source_id": "U05-GUIDE",
+                "source_file": "reconciliation/U05/GUIDE-STATUS-DEFINITIONS.json",
+                "canonical_id": "status:strong"
+              },
+              "intensity": {
+                "status": "EXPLICIT_SOURCE",
+                "value": 10,
+                "unit": "PERCENTAGE_POINTS",
+                "evidence": {
+                  "authority": "OFFICIAL_SOURCE_EXPLICIT_MAGNITUDE",
+                  "source_raw_preserved": true
+                }
+              },
+              "normalized_status_effects": [
+                {
+                  "stat": "Avoid Injury Rate",
+                  "stat_id": "stat:avoid_injury",
+                  "value": 10,
+                  "unit": "PERCENTAGE_POINTS",
+                  "direction": "INCREASE",
+                  "magnitude_policy": "USE_EXPLICIT_SOURCE"
+                },
+                {
+                  "stat": "Final Damage Reduction",
+                  "stat_id": "stat:final_damage_reduction",
+                  "value": 10,
+                  "unit": "PERCENTAGE_POINTS",
+                  "direction": "INCREASE",
+                  "magnitude_policy": "USE_EXPLICIT_SOURCE"
+                }
+              ]
+            }
+          ],
+          "normalized_stats": [
+            {
+              "source_clause_raw": "Decrease enemy CC Rate +30%",
+              "source_label_raw": "Decrease enemy CC Rate",
+              "value": 30,
+              "source_unit": "PERCENT",
+              "stat": "CC Resistance",
+              "unit": "PERCENT",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "stat_aliases"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            },
+            {
+              "source_clause_raw": "Strat Def +25%",
+              "source_label_raw": "Strat Def",
+              "value": 25,
+              "source_unit": "PERCENT",
+              "stat": "Strat Def",
+              "unit": "PERCENT",
+              "normalization_status": "SOURCE_LABEL_RETAINED",
+              "normalization_evidence": {
+                "authority": "SOURCE_LABEL_RETAINED",
+                "source_id": "1418635675720355893"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            },
+            {
+              "source_clause_raw": "Phys Def +20%",
+              "source_label_raw": "Phys Def",
+              "value": 20,
+              "source_unit": "PERCENT",
+              "stat": "Phys Def",
+              "unit": "PERCENT",
+              "normalization_status": "SOURCE_LABEL_RETAINED",
+              "normalization_evidence": {
+                "authority": "SOURCE_LABEL_RETAINED",
+                "source_id": "1418635675720355893"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            }
+          ]
+        },
+        {
+          "attribute_family": "AGILITY",
+          "required_slots": [
+            "BANGLE",
+            "BRACELET"
+          ],
+          "composition_status": "USER_CONFIRMED_FIXED_LAYOUT",
+          "required_pieces": 2,
+          "source_label": "2 effect:",
+          "raw_english_text": "Decrease enemy CC Rate +30%\nAvoid injury rate +20%\nAfter released a skill, puts 2\nrandom allies into Final DMG\nReduction(20%) for 2 rounds",
+          "extracted_numeric_clauses": [
+            {
+              "label_raw": "Decrease enemy CC Rate",
+              "value": 30,
+              "unit": "PERCENT",
+              "application_stat_mapping": "CC Resistance",
+              "normalized_stat": "CC Resistance",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "stat_aliases"
+              }
+            },
+            {
+              "label_raw": "Avoid injury rate",
+              "value": 20,
+              "unit": "PERCENT",
+              "application_stat_mapping": "Avoid Injury Rate",
+              "normalized_stat": "Avoid Injury Rate",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "stat_aliases"
+              }
+            }
+          ],
+          "stage_label": "R1",
+          "source_id": "1418635675720355893",
+          "image_region": "bottom-left",
+          "mechanics": [
+            {
+              "scope": "AGILITY_PAIR",
+              "trigger_raw": "After released a skill",
+              "target_raw": "2 random allies",
+              "target_count": 2,
+              "effect_raw": "Final DMG Reduction",
+              "strength_percent": 20,
+              "duration_rounds": 2,
+              "include_self": true,
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "post_skill_selection/allies/random_selection/status_reapplication"
+              },
+              "normalized_trigger": "AFTER_PRECEDING_SKILL_FULLY_RESOLVES",
+              "resolution_order": [
+                "RESOLVE_PRECEDING_SKILL_COMPLETELY",
+                "OBSERVE_RESULTING_BATTLE_STATE",
+                "SELECT_USING_CURRENT_RANKING_VALUE",
+                "RESOLVE_ACCESSORY_FOLLOW_UP"
+              ],
+              "target_team": "ALLIES",
+              "valid_target_pool": "SOURCE_CARRIER_AND_SURVIVING_VALID_ALLIES",
+              "self_inclusion_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "allies"
+              },
+              "normalized_selector": {
+                "kind": "RANDOM",
+                "team": "ALLIES",
+                "requested_count": 2,
+                "without_replacement": true,
+                "uniqueness_scope": "ONE_SELECTION_INVOCATION",
+                "insufficient_valid_targets": "SELECT_ALL_AVAILABLE_VALID_TARGETS",
+                "independent_source_selections_may_overlap": true,
+                "evidence": {
+                  "authority": "USER_CONFIRMED",
+                  "source_id": "U03",
+                  "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                  "rule": "random_selection"
+                }
+              },
+              "normalized_effect_stat": "Final Damage Reduction"
+            }
+          ],
+          "normalized_stats": [
+            {
+              "source_clause_raw": "Decrease enemy CC Rate +30%",
+              "source_label_raw": "Decrease enemy CC Rate",
+              "value": 30,
+              "source_unit": "PERCENT",
+              "stat": "CC Resistance",
+              "unit": "PERCENT",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "stat_aliases"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            },
+            {
+              "source_clause_raw": "Avoid injury rate +20%",
+              "source_label_raw": "Avoid injury rate",
+              "value": 20,
+              "source_unit": "PERCENT",
+              "stat": "Avoid Injury Rate",
+              "unit": "PERCENT",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "stat_aliases"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            }
+          ]
+        },
+        {
+          "attribute_family": "POWER",
+          "required_slots": [
+            "GLOVES",
+            "RING"
+          ],
+          "composition_status": "USER_CONFIRMED_FIXED_LAYOUT",
+          "required_pieces": 2,
+          "source_label": "2 effect:",
+          "raw_english_text": "Decrease enemy CC Rate +30%\nFinal DMG Reduction +20%\nWeaken enemy’s ATK +20%",
+          "extracted_numeric_clauses": [
+            {
+              "label_raw": "Decrease enemy CC Rate",
+              "value": 30,
+              "unit": "PERCENT",
+              "application_stat_mapping": "CC Resistance",
+              "normalized_stat": "CC Resistance",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "stat_aliases"
+              }
+            },
+            {
+              "label_raw": "Final DMG Reduction",
+              "value": 20,
+              "unit": "PERCENT",
+              "application_stat_mapping": "Final Damage Reduction",
+              "normalized_stat": "Final Damage Reduction",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "1418635675720355893"
+              }
+            },
+            {
+              "label_raw": "Weaken enemy’s ATK",
+              "value": 20,
+              "unit": "PERCENT",
+              "application_stat_mapping": "Weaken Enemy Attack",
+              "normalized_stat": "Weaken Enemy Attack",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "stat_aliases"
+              }
+            }
+          ],
+          "stage_label": "R1",
+          "source_id": "1418635675720355893",
+          "image_region": "bottom-right",
+          "mechanics": [],
+          "normalized_stats": [
+            {
+              "source_clause_raw": "Decrease enemy CC Rate +30%",
+              "source_label_raw": "Decrease enemy CC Rate",
+              "value": 30,
+              "source_unit": "PERCENT",
+              "stat": "CC Resistance",
+              "unit": "PERCENT",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "stat_aliases"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            },
+            {
+              "source_clause_raw": "Final DMG Reduction +20%",
+              "source_label_raw": "Final DMG Reduction",
+              "value": 20,
+              "source_unit": "PERCENT",
+              "stat": "Final Damage Reduction",
+              "unit": "PERCENT",
+              "normalization_status": "EXISTING_LOCAL_TERMINOLOGY",
+              "normalization_evidence": {
+                "authority": "EXISTING_LOCAL_TERMINOLOGY",
+                "source_id": "1418635675720355893"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            },
+            {
+              "source_clause_raw": "Weaken enemy’s ATK +20%",
+              "source_label_raw": "Weaken enemy’s ATK",
+              "value": 20,
+              "source_unit": "PERCENT",
+              "stat": "Weaken Enemy Attack",
+              "unit": "PERCENT",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "stat_aliases"
+              },
+              "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+              "additional_trigger": "NONE"
+            }
+          ]
+        }
+      ],
+      "full_set_bonus": {
+        "required_pieces": 8,
+        "source_label": "8 effect:",
+        "status": "DOCUMENTED",
+        "raw_english_text": "Weaken enemy’s ATK +5%\nAfter released a skill, dispels self\ndebuffs",
+        "extracted_numeric_clauses": [
+          {
+            "label_raw": "Weaken enemy’s ATK",
+            "value": 5,
+            "unit": "PERCENT",
+            "application_stat_mapping": "Weaken Enemy Attack",
+            "normalized_stat": "Weaken Enemy Attack",
+            "normalization_status": "USER_CONFIRMED",
+            "normalization_evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "stat_aliases"
+            }
+          }
+        ],
+        "stage_label": "R1",
+        "source_id": "1418635675720355893",
+        "image_regions": [
+          "top-left",
+          "top-right",
+          "bottom-left",
+          "bottom-right"
+        ],
+        "repetition_count": 4,
+        "interpretation": "One full-set bonus repeated by image layout; do not multiply by four.",
+        "mechanics": [
+          {
+            "scope": "FULL_SET",
+            "trigger_raw": "After released a skill",
+            "action_raw": "dispels self debuffs",
+            "target_raw": "self",
+            "debuff_coverage": "ALL_CURRENTLY_CLEANSABLE_OR_DISPELLABLE_NEGATIVE_EFFECTS",
+            "normalization_evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "post_skill_selection/allies/random_selection/status_reapplication"
+            },
+            "normalized_trigger": "AFTER_PRECEDING_SKILL_FULLY_RESOLVES",
+            "resolution_order": [
+              "RESOLVE_PRECEDING_SKILL_COMPLETELY",
+              "OBSERVE_RESULTING_BATTLE_STATE",
+              "SELECT_USING_CURRENT_RANKING_VALUE",
+              "RESOLVE_ACCESSORY_FOLLOW_UP"
+            ],
+            "normalized_action": "REMOVE_NEGATIVE_EFFECTS",
+            "target": "SELF",
+            "cleanse_policy": {
+              "includes": [
+                "CLEANSABLE_NORMAL_DEBUFFS",
+                "CLEANSABLE_CC",
+                "CLEANSABLE_DOTS"
+              ],
+              "excludes": [
+                "UNCLEANSABLE_CC",
+                "UNCLEANSABLE_DEBUFFS",
+                "UNCLEANSABLE_DOTS"
+              ],
+              "eligibility_time": "EFFECT_RESOLUTION",
+              "source_specific_exception_overrides": true,
+              "evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "cleanse_dispel"
+              }
+            }
+          }
+        ],
+        "normalized_stats": [
+          {
+            "source_clause_raw": "Weaken enemy’s ATK +5%",
+            "source_label_raw": "Weaken enemy’s ATK",
+            "value": 5,
+            "source_unit": "PERCENT",
+            "stat": "Weaken Enemy Attack",
+            "unit": "PERCENT",
+            "normalization_status": "USER_CONFIRMED",
+            "normalization_evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "stat_aliases"
+            },
+            "stat_application": "STATIC_BONUS_WHEN_REQUIREMENT_MET",
+            "additional_trigger": "NONE"
+          }
+        ]
+      },
+      "other_mechanics": [
+        {
+          "scope": "FORCE_PAIR",
+          "trigger_raw": "After released a skill",
+          "target_raw": "2 random allies",
+          "target_count": 2,
+          "status_raw": "Bond State",
+          "strength_percent": 10,
+          "duration_rounds": 2,
+          "include_self": true,
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "post_skill_selection/allies/random_selection/status_reapplication"
+          },
+          "normalized_trigger": "AFTER_PRECEDING_SKILL_FULLY_RESOLVES",
+          "resolution_order": [
+            "RESOLVE_PRECEDING_SKILL_COMPLETELY",
+            "OBSERVE_RESULTING_BATTLE_STATE",
+            "SELECT_USING_CURRENT_RANKING_VALUE",
+            "RESOLVE_ACCESSORY_FOLLOW_UP"
+          ],
+          "target_team": "ALLIES",
+          "valid_target_pool": "SOURCE_CARRIER_AND_SURVIVING_VALID_ALLIES",
+          "self_inclusion_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "allies"
+          },
+          "normalized_selector": {
+            "kind": "RANDOM",
+            "team": "ALLIES",
+            "requested_count": 2,
+            "without_replacement": true,
+            "uniqueness_scope": "ONE_SELECTION_INVOCATION",
+            "insufficient_valid_targets": "SELECT_ALL_AVAILABLE_VALID_TARGETS",
+            "independent_source_selections_may_overlap": true,
+            "evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "random_selection"
+            }
+          },
+          "normalized_status": "Bond State",
+          "status_reapplication": {
+            "stacks": false,
+            "duration": "RESET_TO_NEW_APPLICATION_DURATION",
+            "explicit_source_rule_overrides": true,
+            "evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "status_reapplication"
+            }
+          },
+          "canonical_status_id": "status:bond",
+          "status_kind": "BUFF",
+          "cleansable": false,
+          "removal_policy": "UNCLEANSABLE",
+          "definition_status": "CONFIRMED",
+          "definition_evidence": {
+            "authority": "GUIDE_CONFIRMED",
+            "source_id": "U05-GUIDE",
+            "source_file": "reconciliation/U05/GUIDE-STATUS-DEFINITIONS.json",
+            "canonical_id": "status:bond"
+          },
+          "intensity": {
+            "status": "EXPLICIT_SOURCE",
+            "value": 10,
+            "unit": "PERCENTAGE_POINTS",
+            "evidence": {
+              "authority": "OFFICIAL_SOURCE_EXPLICIT_MAGNITUDE",
+              "source_raw_preserved": true
+            }
+          },
+          "normalized_status_effects": [
+            {
+              "stat": "CC Resistance",
+              "stat_id": "stat:control_resistance",
+              "value": 10,
+              "unit": "PERCENTAGE_POINTS"
+            },
+            {
+              "stat": "Block Rate",
+              "stat_id": "stat:block_rate",
+              "value": 10,
+              "unit": "PERCENTAGE_POINTS",
+              "cap_policy": "MAY_EXCEED_CAP"
+            },
+            {
+              "stat": "Avoid Injury Rate",
+              "stat_id": "stat:avoid_injury",
+              "value": 10,
+              "unit": "PERCENTAGE_POINTS"
+            }
+          ]
+        },
+        {
+          "scope": "CHAKRA_PAIR",
+          "trigger_raw": "After released a skill",
+          "target_raw": "2 random allies",
+          "target_count": 2,
+          "status_raw": "Strong State",
+          "strength_percent": 10,
+          "duration_rounds": 2,
+          "include_self": true,
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "post_skill_selection/allies/random_selection/status_reapplication"
+          },
+          "normalized_trigger": "AFTER_PRECEDING_SKILL_FULLY_RESOLVES",
+          "resolution_order": [
+            "RESOLVE_PRECEDING_SKILL_COMPLETELY",
+            "OBSERVE_RESULTING_BATTLE_STATE",
+            "SELECT_USING_CURRENT_RANKING_VALUE",
+            "RESOLVE_ACCESSORY_FOLLOW_UP"
+          ],
+          "target_team": "ALLIES",
+          "valid_target_pool": "SOURCE_CARRIER_AND_SURVIVING_VALID_ALLIES",
+          "self_inclusion_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "allies"
+          },
+          "normalized_selector": {
+            "kind": "RANDOM",
+            "team": "ALLIES",
+            "requested_count": 2,
+            "without_replacement": true,
+            "uniqueness_scope": "ONE_SELECTION_INVOCATION",
+            "insufficient_valid_targets": "SELECT_ALL_AVAILABLE_VALID_TARGETS",
+            "independent_source_selections_may_overlap": true,
+            "evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "random_selection"
+            }
+          },
+          "normalized_status": "Strong State",
+          "status_reapplication": {
+            "stacks": false,
+            "duration": "RESET_TO_NEW_APPLICATION_DURATION",
+            "explicit_source_rule_overrides": true,
+            "evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "status_reapplication"
+            }
+          },
+          "canonical_status_id": "status:strong",
+          "status_kind": "BUFF",
+          "cleansable": false,
+          "removal_policy": "UNCLEANSABLE",
+          "definition_status": "CONFIRMED",
+          "definition_evidence": {
+            "authority": "GUIDE_CONFIRMED",
+            "source_id": "U05-GUIDE",
+            "source_file": "reconciliation/U05/GUIDE-STATUS-DEFINITIONS.json",
+            "canonical_id": "status:strong"
+          },
+          "intensity": {
+            "status": "EXPLICIT_SOURCE",
+            "value": 10,
+            "unit": "PERCENTAGE_POINTS",
+            "evidence": {
+              "authority": "OFFICIAL_SOURCE_EXPLICIT_MAGNITUDE",
+              "source_raw_preserved": true
+            }
+          },
+          "normalized_status_effects": [
+            {
+              "stat": "Avoid Injury Rate",
+              "stat_id": "stat:avoid_injury",
+              "value": 10,
+              "unit": "PERCENTAGE_POINTS",
+              "direction": "INCREASE",
+              "magnitude_policy": "USE_EXPLICIT_SOURCE"
+            },
+            {
+              "stat": "Final Damage Reduction",
+              "stat_id": "stat:final_damage_reduction",
+              "value": 10,
+              "unit": "PERCENTAGE_POINTS",
+              "direction": "INCREASE",
+              "magnitude_policy": "USE_EXPLICIT_SOURCE"
+            }
+          ]
+        },
+        {
+          "scope": "AGILITY_PAIR",
+          "trigger_raw": "After released a skill",
+          "target_raw": "2 random allies",
+          "target_count": 2,
+          "effect_raw": "Final DMG Reduction",
+          "strength_percent": 20,
+          "duration_rounds": 2,
+          "include_self": true,
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "post_skill_selection/allies/random_selection/status_reapplication"
+          },
+          "normalized_trigger": "AFTER_PRECEDING_SKILL_FULLY_RESOLVES",
+          "resolution_order": [
+            "RESOLVE_PRECEDING_SKILL_COMPLETELY",
+            "OBSERVE_RESULTING_BATTLE_STATE",
+            "SELECT_USING_CURRENT_RANKING_VALUE",
+            "RESOLVE_ACCESSORY_FOLLOW_UP"
+          ],
+          "target_team": "ALLIES",
+          "valid_target_pool": "SOURCE_CARRIER_AND_SURVIVING_VALID_ALLIES",
+          "self_inclusion_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "allies"
+          },
+          "normalized_selector": {
+            "kind": "RANDOM",
+            "team": "ALLIES",
+            "requested_count": 2,
+            "without_replacement": true,
+            "uniqueness_scope": "ONE_SELECTION_INVOCATION",
+            "insufficient_valid_targets": "SELECT_ALL_AVAILABLE_VALID_TARGETS",
+            "independent_source_selections_may_overlap": true,
+            "evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "random_selection"
+            }
+          },
+          "normalized_effect_stat": "Final Damage Reduction"
+        },
+        {
+          "scope": "FULL_SET",
+          "trigger_raw": "After released a skill",
+          "action_raw": "dispels self debuffs",
+          "target_raw": "self",
+          "debuff_coverage": "ALL_CURRENTLY_CLEANSABLE_OR_DISPELLABLE_NEGATIVE_EFFECTS",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "post_skill_selection/allies/random_selection/status_reapplication"
+          },
+          "normalized_trigger": "AFTER_PRECEDING_SKILL_FULLY_RESOLVES",
+          "resolution_order": [
+            "RESOLVE_PRECEDING_SKILL_COMPLETELY",
+            "OBSERVE_RESULTING_BATTLE_STATE",
+            "SELECT_USING_CURRENT_RANKING_VALUE",
+            "RESOLVE_ACCESSORY_FOLLOW_UP"
+          ],
+          "normalized_action": "REMOVE_NEGATIVE_EFFECTS",
+          "target": "SELF",
+          "cleanse_policy": {
+            "includes": [
+              "CLEANSABLE_NORMAL_DEBUFFS",
+              "CLEANSABLE_CC",
+              "CLEANSABLE_DOTS"
+            ],
+            "excludes": [
+              "UNCLEANSABLE_CC",
+              "UNCLEANSABLE_DEBUFFS",
+              "UNCLEANSABLE_DOTS"
+            ],
+            "eligibility_time": "EFFECT_RESOLUTION",
+            "source_specific_exception_overrides": true,
+            "evidence": {
+              "authority": "USER_CONFIRMED",
+              "source_id": "U03",
+              "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+              "rule": "cleanse_dispel"
+            }
+          }
+        }
+      ],
+      "icon_overlay": null,
+      "icon_overlay_status": "NOT_FOUND",
+      "piece_asset_policy": "Shared canonical icons from BASE image for all stages; no R1 duplicate crops.",
+      "individual_piece_stats": [
+        {
+          "slot": "HEADBAND",
+          "normalized_internal_name": "Iron Will Headband",
+          "stats": [
+            {
+              "stat": "Force",
+              "value": 68000,
+              "unit": "FLAT",
+              "source_id": "1418635675720355893",
+              "source_header_raw": "Force: 68000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "NECKLACE",
+          "normalized_internal_name": "Iron Will Necklace",
+          "stats": [
+            {
+              "stat": "Force",
+              "value": 68000,
+              "unit": "FLAT",
+              "source_id": "1418635675720355893",
+              "source_header_raw": "Force: 68000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "PENDANT",
+          "normalized_internal_name": "Iron Will Pendant",
+          "stats": [
+            {
+              "stat": "Chakra",
+              "value": 68000,
+              "unit": "FLAT",
+              "source_id": "1418635675720355893",
+              "source_header_raw": "Chakra: 68000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "AMULET",
+          "normalized_internal_name": "Iron Will Amulet",
+          "stats": [
+            {
+              "stat": "Chakra",
+              "value": 68000,
+              "unit": "FLAT",
+              "source_id": "1418635675720355893",
+              "source_header_raw": "Chakra: 68000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "BANGLE",
+          "normalized_internal_name": "Iron Will Bangle",
+          "stats": [
+            {
+              "stat": "Agility",
+              "value": 68000,
+              "unit": "FLAT",
+              "source_id": "1418635675720355893",
+              "source_header_raw": "Agility: 68000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "BRACELET",
+          "normalized_internal_name": "Iron Will Bracelet",
+          "stats": [
+            {
+              "stat": "Agility",
+              "value": 68000,
+              "unit": "FLAT",
+              "source_id": "1418635675720355893",
+              "source_header_raw": "Agility: 68000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "GLOVES",
+          "normalized_internal_name": "Iron Will Gloves",
+          "stats": [
+            {
+              "stat": "Power",
+              "value": 680000,
+              "unit": "FLAT",
+              "source_id": "1418635675720355893",
+              "source_header_raw": "Power: 680000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        },
+        {
+          "slot": "RING",
+          "normalized_internal_name": "Iron Will Ring",
+          "stats": [
+            {
+              "stat": "Power",
+              "value": 680000,
+              "unit": "FLAT",
+              "source_id": "1418635675720355893",
+              "source_header_raw": "Power: 680000",
+              "normalization_evidence": {
+                "authority": "USER_CONFIRMED",
+                "source_id": "U03",
+                "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+                "rule": "piece_stats"
+              },
+              "scope": "INDIVIDUAL_PIECE"
+            }
+          ]
+        }
+      ],
+      "pair_base_attribute_totals": [
+        {
+          "attribute_family": "FORCE",
+          "slots": [
+            "HEADBAND",
+            "NECKLACE"
+          ],
+          "value": 136000,
+          "unit": "FLAT",
+          "calculation": "2 * header value; each of the two pieces contributes the full value.",
+          "excludes_pair_and_full_set_bonus": true,
+          "source_id": "1418635675720355893",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "CHAKRA",
+          "slots": [
+            "PENDANT",
+            "AMULET"
+          ],
+          "value": 136000,
+          "unit": "FLAT",
+          "calculation": "2 * header value; each of the two pieces contributes the full value.",
+          "excludes_pair_and_full_set_bonus": true,
+          "source_id": "1418635675720355893",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "AGILITY",
+          "slots": [
+            "BANGLE",
+            "BRACELET"
+          ],
+          "value": 136000,
+          "unit": "FLAT",
+          "calculation": "2 * header value; each of the two pieces contributes the full value.",
+          "excludes_pair_and_full_set_bonus": true,
+          "source_id": "1418635675720355893",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        },
+        {
+          "attribute_family": "POWER",
+          "slots": [
+            "GLOVES",
+            "RING"
+          ],
+          "value": 1360000,
+          "unit": "FLAT",
+          "calculation": "2 * header value; each of the two pieces contributes the full value.",
+          "excludes_pair_and_full_set_bonus": true,
+          "source_id": "1418635675720355893",
+          "normalization_evidence": {
+            "authority": "USER_CONFIRMED",
+            "source_id": "U03",
+            "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+            "rule": "piece_stats"
+          }
+        }
+      ]
+    }
+  ],
+  "stages": {
+    "normalized_documented": [
+      "BASE",
+      "R1"
+    ],
+    "BASE": "USER_CONTEXT_NORMALIZED_UNLABELLED",
+    "BASE_source_label": "UNLABELLED",
+    "R1": "EXPLICIT_UPGRADE_CAPTION",
+    "R1_existence_authority": "OFFICIAL_VISIBLE_MESSAGE",
+    "higher_stages": "NONE_PER_USER_FOR_THESE_ACCESSORIES",
+    "known_exception_excluded": "Warlord",
+    "stage_specific_crops": false
+  },
+  "derived_piece_asset_count": 8,
+  "review_queue_ids": [
+    "BQ01",
+    "BQ02",
+    "BQ03",
+    "BQ06"
+  ],
+  "source_issue_ids": [
+    "BI04",
+    "BI05"
+  ],
+  "domain_gap_ids": [
+    "DG02"
+  ],
+  "missing_information": [
+    "Individual full item names and item tooltips.",
+    "Required level, costs, enhancement/socket mechanics not documented in acquired graphics.",
+    "Official release date/platform/server scope not investigated at user request."
+  ],
+  "normalization_policy": "Official raw wording, original assets/crops and source provenance retained. Individual piece attributes and confirmed semantics normalized separately using user clarification U03. Source anomalies unchanged; unknown ranked ties retained. No provisional fallback applied as game behavior.",
+  "none_policy": "NONE requires explicit source or user confirmation with authority; absent documentation uses NOT_FOUND/UNKNOWN.",
+  "user_clarification_ids": [
+    "U03",
+    "U05"
+  ],
+  "reconciliation_source": "reconciliation/U03/USER-CLARIFICATIONS.json",
+  "confirmed_accessory_rules": {
+    "ally_pool": {
+      "authority": "USER_CONFIRMED",
+      "source_id": "U03",
+      "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+      "rule": "allies"
+    },
+    "random_selection": {
+      "user_excerpt": "cada ninja puede ser seleccionado como máximo una vez dentro de ESA selección concreta.",
+      "replacement": false,
+      "insufficient_valid_targets": "SELECT_ALL_AVAILABLE_VALID_TARGETS",
+      "independent_source_selections_may_overlap": true,
+      "scope_of_uniqueness": "ONE_SELECTION_INVOCATION",
+      "evidence": {
+        "authority": "USER_CONFIRMED",
+        "source_id": "U03",
+        "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+        "rule": "random_selection"
+      }
+    },
+    "status_reapplication": {
+      "user_excerpt": "same status reapplied → DOES NOT STACK → refreshes duration",
+      "explicitly_confirmed_statuses": [
+        "Bond",
+        "Strong",
+        "Dispirited"
+      ],
+      "general_default": "NO_STACK_REFRESH_DURATION",
+      "duration_update": "RESET_TO_NEW_APPLICATION_DURATION; DO_NOT_SUM_REMAINING_DURATION",
+      "explicit_source_stacking_rule_overrides": true,
+      "scope_limit": "Status reapplication, not a ban on adding distinct piece stats or separate static bonuses",
+      "evidence": {
+        "authority": "USER_CONFIRMED",
+        "source_id": "U03",
+        "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+        "rule": "status_reapplication"
+      }
+    },
+    "post_skill_selection": {
+      "order": [
+        "RESOLVE_PRECEDING_SKILL_COMPLETELY",
+        "OBSERVE_RESULTING_BATTLE_STATE",
+        "SELECT_USING_CURRENT_RANKING_VALUE",
+        "RESOLVE_ACCESSORY_FOLLOW_UP"
+      ],
+      "evidence": {
+        "authority": "USER_CONFIRMED",
+        "source_id": "U03",
+        "source_file": "reconciliation/U03/USER-CLARIFICATIONS.json",
+        "rule": "post_skill_selection"
+      }
+    }
+  },
+  "open_review_residual_ids": [],
+  "review_queue_status": {
+    "BQ01": {
+      "status": "RESOLVED",
+      "detail": "Per-piece attributes normalized for all snapshots; missing official names/tooltips are source gaps."
+    },
+    "BQ02": {
+      "status": "PARTIALLY_RESOLVED",
+      "detail": "Provided aliases confirmed; only isolated Decrease CC Rate in Summoning remains unadjudicated.",
+      "residuals": [
+        "RC01"
+      ]
+    },
+    "BQ03": {
+      "status": "RESOLVED",
+      "detail": "Remove all currently cleansable/dispelable negative effects; recurring qualifying attack triggers without implicit round limit."
+    },
+    "BQ06": {
+      "status": "RESOLVED",
+      "detail": "Self inclusion, random without replacement, undersupplied pools, independent overlaps and no-stack/duration refresh confirmed."
+    }
+  },
+  "semantic_review_status": "RESOLVED",
+  "latest_reconciliation_source": "reconciliation/U05/USER-CLARIFICATIONS.json",
+  "guide_definition_source": "reconciliation/U05/GUIDE-STATUS-DEFINITIONS.json"
+}

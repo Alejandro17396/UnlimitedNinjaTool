@@ -3,6 +3,8 @@
   "kind": "ninja_definition",
   "id": "ninja:natsu_dragneel",
   "name": "Natsu Dragneel",
+  "release_year": 2025,
+  "release_month": 11,
   "franchise": "FAIRY_TAIL",
   "role": "SUPPORT",
   "combat_type": "GENJUTSU",

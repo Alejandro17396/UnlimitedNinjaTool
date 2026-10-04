@@ -1,0 +1,348 @@
+{
+  "schema_version": "0.3",
+  "kind": "ninja_definition",
+  "id": "ninja:source_1351947392764743731",
+  "name": "Baryon Naruto",
+  "role": "SUPPORT",
+  "combat_type": "GENJUTSU",
+  "base_attributes": {
+    "force": {
+      "value": 25000,
+      "growth": 25
+    },
+    "chakra": {
+      "value": 38000,
+      "growth": 38
+    },
+    "agility": {
+      "value": 40000,
+      "growth": 40
+    },
+    "power": {
+      "value": 420000,
+      "growth": 42
+    }
+  },
+  "talent": {
+    "name": "Kurama Chakra",
+    "original_text": {
+      "text": "Kurama Chakra\nIncreases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury.\nIncreases all allies' speed by 116%, avoid injury and hp by 30%, ally assaulter and supporter punch rate by 25%, and all allies' attack by 30%.\nDecreases enemies' block rate by 30%, decreases vanguard and assaulter final damage reduction by 30%, and assaulters' and supporters' attack by 30%.\nImmune to 150% reflect rate, wind bound, freeze, and death seed.",
+      "language": "en",
+      "provenance": "https://discord.com/channels/606786856411201566/1351947392764743731/1356308761064771685"
+    },
+    "effects": [
+      {
+        "id": "effect:intake:ninja_source_1351947392764743731:f74e52d0f08fe017:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:agility",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 92.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 70.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 70.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351947392764743731:0e3cee885362fee4:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 116.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 116%, avoid injury and hp by 30%, ally assaulter and supporter punch rate by 25%, and all allies' attack by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351947392764743731:c253959e39c14a82:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 116%, avoid injury and hp by 30%, ally assaulter and supporter punch rate by 25%, and all allies' attack by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351947392764743731:2d2d02356f139e6b:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "roles": [
+            "SUPPORT",
+            "ASSAULTER"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:punch_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 116%, avoid injury and hp by 30%, ally assaulter and supporter punch rate by 25%, and all allies' attack by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351947392764743731:147ddc99265e1dab:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 116%, avoid injury and hp by 30%, ally assaulter and supporter punch rate by 25%, and all allies' attack by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351947392764743731:aebf6642f0d77b29:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:block_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemies' block rate by 30%, decreases vanguard and assaulter final damage reduction by 30%, and assaulters' and supporters' attack by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351947392764743731:1cd8680b46dae620:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL",
+          "roles": [
+            "SUPPORT",
+            "ASSAULTER"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemies' block rate by 30%, decreases vanguard and assaulter final damage reduction by 30%, and assaulters' and supporters' attack by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351947392764743731:4c872e92eb33bbae:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:reflect_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 150.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Immune to 150% reflect rate, wind bound, freeze, and death seed."
+      }
+    ],
+    "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown."
+  },
+  "skills": [
+    {
+      "name": "Ultra-Big Ball Rasengan",
+      "original_text": {
+        "text": "Ultra-Big Ball Rasengan\nAttacks enemy vanguard/assaulters/supporters with 200%/420%/200% growth rate.\n90% rate to wind bound enemies for 2 rounds, and 90% chance to imprison OR seal enemies for 2 rounds.\nMakes 2 random enemies enter weakened state for 2 rounds.\nMakes ally vanguard and assaulters enter pyroblast state for 2 rounds.\nDispels all allies' debuffs.\nHeals all allies with 50% rate.\nRestores 68 self fury, 30 for allies.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351947392764743731/1356308761064771685"
+      },
+      "effects": [],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "id": "skill:ninja_source_1351947392764743731:1"
+    }
+  ],
+  "talent_awakenings": [
+    {
+      "stage": "AW1",
+      "name": "Talent Awakening: Heavy Particle Mode",
+      "original_text": {
+        "text": "Talent Awakening: Heavy Particle Mode\nDecreases self hp by 30%. Ignore enemy defenses by 40% (not applicable to self). Immune to poisonous wind.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351947392764743731/1356308761064771685"
+      },
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:ninja_source_1351947392764743731:aw1",
+          "effects": [
+            {
+              "id": "effect:intake:ninja_source_1351947392764743731:a561cf8acba0540e:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:hp",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": -30.0,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Decreases self hp by 30%. Ignore enemy defenses by 40% (not applicable to self). Immune to poisonous wind."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "biography": "In order to fight against the Otsutsuki, 9 tails sacrifices his life force and fuses his Chakra with Naruto's Chakra to create a new red Chakra, which opens the Baryon mode and makes Naruto's power increase to the limit, suppressing the Otsutsuki.",
+  "catalogue_identity": {
+    "namespace": "discord-role-thread",
+    "key": "1351947392764743731"
+  },
+  "release_year": 2022,
+  "release_month": 9,
+  "rating": "SSS"
+}

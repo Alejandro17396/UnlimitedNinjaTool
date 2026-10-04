@@ -1,0 +1,1147 @@
+{
+  "release_month": 7,
+  "release_year": 2021,
+  "release_order_name": "Jiongu Kakuzu",
+  "intake_name": "Jiongu Kakuzu",
+  "role": "Vanguard",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457448641003720",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457448641003720",
+      "posted_at": "2025-10-16T18:59:55.212Z",
+      "raw_English_line": "Jiongu Kakuzu (July 2021)"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1351935954864046214",
+      "message_id": "1356205167795769347",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935954864046214/1356205167795769347",
+      "posted_at": "2025-03-31T09:55:09.076Z",
+      "purpose": "Reused exact original asset"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1351935954864046214",
+      "message_id": "1356205272434999419",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935954864046214/1356205272434999419",
+      "posted_at": "2025-03-31T09:55:34.024Z",
+      "purpose": "Reused exact original asset"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1351935954864046214",
+      "message_id": "1355938571906846853",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935954864046214/1355938571906846853",
+      "posted_at": "2025-03-30T16:15:47.663Z",
+      "purpose": "Reused verified English kit text"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "jio.png",
+      "relative_path": "sources\\jio.png",
+      "message_id": "1356205167795769347",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935954864046214/1356205167795769347",
+      "posted_at": "2025-03-31T09:55:09.076Z",
+      "attachment_id": "1356205167808348180",
+      "download_url": "https://cdn.discordapp.com/attachments/1351935954864046214/1356205167808348180/jio.png?ex=6ac0283d&is=6abed6bd&hm=aa98f06a9367d342139208f743192146d4642851342490f50d48bdc5c58c4bc0&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351935954864046214/1356205167808348180/jio.png",
+      "sha256": "c13830d0ecc451233b4ee3daea9191b1673a7c72588653a35eebfdd8f451a3e4",
+      "bytes": 252239,
+      "original_intact": true,
+      "reused_from_pilot": "<local>\\UnlimitedNinjaIntake\\discord-pilot-ninjas\\Vanguard\\Jiongu Kakuzu\\sources\\jio.png",
+      "format": "PNG",
+      "width": 400,
+      "height": 391,
+      "frames": 1
+    },
+    {
+      "filename": "Jiongu_Kakuzu.gif",
+      "relative_path": "skill\\Jiongu_Kakuzu.gif",
+      "message_id": "1356205272434999419",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935954864046214/1356205272434999419",
+      "posted_at": "2025-03-31T09:55:34.024Z",
+      "attachment_id": "1356205272204316682",
+      "download_url": "https://cdn.discordapp.com/attachments/1351935954864046214/1356205272204316682/Jiongu_Kakuzu.gif?ex=6ac02855&is=6abed6d5&hm=8b61152c2977a4f86705cf3114c1a41dbee041f15dfbbfdf3ddd9a5c62cd0165&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351935954864046214/1356205272204316682/Jiongu_Kakuzu.gif",
+      "sha256": "076575cd4b21b7294c87f146d33c83547ca8d5b7231bc45a1c064c16aa4aedb2",
+      "bytes": 5606719,
+      "original_intact": true,
+      "reused_from_pilot": "<local>\\UnlimitedNinjaIntake\\discord-pilot-ninjas\\Vanguard\\Jiongu Kakuzu\\skill\\Jiongu_Kakuzu.gif",
+      "format": "GIF",
+      "width": 480,
+      "height": 260,
+      "frames": 97
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-07",
+    "DG-14",
+    "DG-16",
+    "DG-33"
+  ],
+  "source_issues": [
+    "S2021-06"
+  ],
+  "thread_name": "Jiongu Kakuzu",
+  "thread_id": "1351935954864046214",
+  "source_channel_id": "1351896153473683478",
+  "capture_date": "2026-10-02",
+  "source_priority": "Role channel primary; immutable pilot originals reused after current Discord verification.",
+  "raw_sources": [
+    {
+      "messageId": "1355938571906846853",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351935954864046214/1355938571906846853",
+      "postedAt": "2025-03-30T16:15:47.663Z",
+      "raw_English_file": "sources\\1355938571906846853-raw-English.txt",
+      "sha256": "fb6e12274f7820314fe6b08ce027f66dc94afacba3403929c71f9768193f6b91",
+      "capture_method": "Rendered Discord message; English wording unchanged. Only accessibility commas, UI edit labels and surplus layout blank lines excluded. No translation, expansion, stat/effect creation or NinjaDefinition conversion.",
+      "reused_from_pilot": "<local>\\UnlimitedNinjaIntake\\discord-pilot-ninjas\\Vanguard\\Jiongu Kakuzu\\sources\\1355938571906846853-raw-English.txt"
+    }
+  ],
+  "normalized_notes": [
+    {
+      "ninja": "Jiongu Kakuzu",
+      "release_year": 2021,
+      "release_month": 7,
+      "role": "Vanguard",
+      "line": 2,
+      "raw_English": "Increases self agility, force, and hp (60%), 86% speed, 70% damage rate, and 65% avoid injury.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935954864046214/1355938571906846853",
+      "message_id": "1355938571906846853",
+      "raw_English_file": "Vanguard\\Jiongu Kakuzu\\sources\\1355938571906846853-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "Retained pilot clarification; VOCABULARY.md"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "force",
+          "canonical_concept": "Force",
+          "identity": "stat:force",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "60%",
+        "86%",
+        "70%",
+        "65%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Jiongu Kakuzu",
+      "release_year": 2021,
+      "release_month": 7,
+      "role": "Vanguard",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 112%, and hp by 30%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935954864046214/1355938571906846853",
+      "message_id": "1355938571906846853",
+      "raw_English_file": "Vanguard\\Jiongu Kakuzu\\sources\\1355938571906846853-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "112%",
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Jiongu Kakuzu",
+      "release_year": 2021,
+      "release_month": 7,
+      "role": "Vanguard",
+      "line": 4,
+      "raw_English": "Increases Eerth and wind chakra allies' avoid injury by 35%, and hp by 20%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935954864046214/1355938571906846853",
+      "message_id": "1355938571906846853",
+      "raw_English_file": "Vanguard\\Jiongu Kakuzu\\sources\\1355938571906846853-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "Retained pilot clarification; VOCABULARY.md"
+        },
+        {
+          "raw_term": "Eerth",
+          "canonical_concept": "Earth",
+          "identity": "Nature EARTH",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "Pilot confirmed historical Earth typo"
+        },
+        {
+          "raw_term": "wind",
+          "canonical_concept": "Wind",
+          "identity": "Nature WIND",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "35%",
+        "20%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Jiongu Kakuzu",
+      "release_year": 2021,
+      "release_month": 7,
+      "role": "Vanguard",
+      "line": 5,
+      "raw_English": "Increases thunder and fire chakra allies' damage rate by 40%, and punch rate by 20%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935954864046214/1355938571906846853",
+      "message_id": "1355938571906846853",
+      "raw_English_file": "Vanguard\\Jiongu Kakuzu\\sources\\1355938571906846853-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "punch rate",
+          "canonical_concept": "Punch Rate",
+          "identity": "stat:punch_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "thunder",
+          "canonical_concept": "Thunder",
+          "identity": "Nature THUNDER",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        },
+        {
+          "raw_term": "fire",
+          "canonical_concept": "Fire",
+          "identity": "Nature FIRE",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "40%",
+        "20%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Jiongu Kakuzu",
+      "release_year": 2021,
+      "release_month": 7,
+      "role": "Vanguard",
+      "line": 6,
+      "raw_English": "Increases water chakra allies' defenses by 35%, and attack by 35%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935954864046214/1355938571906846853",
+      "message_id": "1355938571906846853",
+      "raw_English_file": "Vanguard\\Jiongu Kakuzu\\sources\\1355938571906846853-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "Confirmed generic defensive modifier; ordinary plural normalization"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "water",
+          "canonical_concept": "Water",
+          "identity": "Nature WATER",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Attack is the generic modifier affecting Physical Attack and Strategy Attack; raw scalar/target retained. No application propagation implemented.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "Pilot / user2020section25 / DG-01"
+        },
+        {
+          "interpretation": "Generic Defense affects Physical Defense and Strategy Defense. Specific defense modifiers remain specific; no stat:defense created.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "Pilot / user2020section25 / DG-02"
+        }
+      ],
+      "percent_literals": [
+        "35%",
+        "35%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Jiongu Kakuzu",
+      "release_year": 2021,
+      "release_month": 7,
+      "role": "Vanguard",
+      "line": 7,
+      "raw_English": "For every 10% hp loss, increases all allies' (except self) attack by 5%, and defenses by 10%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935954864046214/1355938571906846853",
+      "message_id": "1355938571906846853",
+      "raw_English_file": "Vanguard\\Jiongu Kakuzu\\sources\\1355938571906846853-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "Confirmed generic defensive modifier; ordinary plural normalization"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Attack is the generic modifier affecting Physical Attack and Strategy Attack; raw scalar/target retained. No application propagation implemented.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "Pilot / user2020section25 / DG-01"
+        },
+        {
+          "interpretation": "Generic Defense affects Physical Defense and Strategy Defense. Specific defense modifiers remain specific; no stat:defense created.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "Pilot / user2020section25 / DG-02"
+        },
+        {
+          "rule_id": "K01",
+          "interpretation": "Current missing MAX HP threshold; floor(missing percent /10). Attack +5pp and Defense +10pp per active threshold to allies EXCEPT SELF. Healing removes no-longer-met thresholds. No historical stacks.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K01",
+          "threshold_percentage": 10,
+          "targets": "ALLIES_EXCEPT_SELF",
+          "dynamic": true
+        }
+      ],
+      "percent_literals": [
+        "10%",
+        "5%",
+        "10%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Jiongu Kakuzu",
+      "release_year": 2021,
+      "release_month": 7,
+      "role": "Vanguard",
+      "line": 8,
+      "raw_English": "Once per battle, reanimates with 80% hp.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935954864046214/1355938571906846853",
+      "message_id": "1355938571906846853",
+      "raw_English_file": "Vanguard\\Jiongu Kakuzu\\sources\\1355938571906846853-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Revival/reanimation once per battle at stated80% HP; known mechanic, application gap DG-07.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "Retained pilot / DG-07"
+        }
+      ],
+      "percent_literals": [
+        "80%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Jiongu Kakuzu",
+      "release_year": 2021,
+      "release_month": 7,
+      "role": "Vanguard",
+      "line": 9,
+      "raw_English": "After being attacked, has 50% chance to apply poisonous wind state to the attacker for 2 rounds, and has 50% chance to apply shatter storm to self for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935954864046214/1355938571906846853",
+      "message_id": "1355938571906846853",
+      "raw_English_file": "Vanguard\\Jiongu Kakuzu\\sources\\1355938571906846853-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "poisonous wind",
+          "canonical_concept": "Poisonous Wind",
+          "identity": "status:poisonous_wind",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "shatter storm",
+          "canonical_concept": "Shatter Storm",
+          "identity": "status:shatter_storm",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K33",
+          "interpretation": "Guide Shatter Storm/Breaking Wind default Attack/Defense +15%, unless source states another value. Preserve targets/duration.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K33"
+        },
+        {
+          "rule_id": "C2021-09",
+          "knowledge_status": "USER_CONFIRMED",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2021 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              10.5
+            ],
+            "message_id": null,
+            "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+          },
+          "interpretation": "January Pierce uses an independent 70% roll per enemy. Kakuzu Poisonous Wind 50% and Shatter Storm 50% use two independent rolls. These are case-specific confirmations, not a universal scope rule.",
+          "confirmed_components": {
+            "trigger": "AFTER_BEING_ATTACKED",
+            "relation": "INDEPENDENT_ROLLS",
+            "rolls": [
+              {
+                "status": "Poisonous Wind",
+                "target": "ATTACKER",
+                "base_chance_percent": 50,
+                "duration_rounds": 2
+              },
+              {
+                "status": "Shatter Storm",
+                "target": "SELF",
+                "base_chance_percent": 50,
+                "duration_rounds": 2
+              }
+            ],
+            "possible_outcomes": [
+              "BOTH",
+              "ONLY_POISONOUS_WIND",
+              "ONLY_SHATTER_STORM",
+              "NEITHER"
+            ]
+          },
+          "trigger": "AFTER_BEING_ATTACKED",
+          "relation": "INDEPENDENT_ROLLS",
+          "rolls": [
+            {
+              "status": "Poisonous Wind",
+              "target": "ATTACKER",
+              "base_chance_percent": 50,
+              "duration_rounds": 2
+            },
+            {
+              "status": "Shatter Storm",
+              "target": "SELF",
+              "base_chance_percent": 50,
+              "duration_rounds": 2
+            }
+          ],
+          "possible_outcomes": [
+            "BOTH",
+            "ONLY_POISONOUS_WIND",
+            "ONLY_SHATTER_STORM",
+            "NEITHER"
+          ]
+        }
+      ],
+      "percent_literals": [
+        "50%",
+        "50%"
+      ],
+      "duration_literal": [
+        "for 2 rounds",
+        "for 2 rounds"
+      ],
+      "probability_metadata": {
+        "trigger": "AFTER_BEING_ATTACKED",
+        "relation": "INDEPENDENT_ROLLS",
+        "rolls": [
+          {
+            "status": "Poisonous Wind",
+            "target": "ATTACKER",
+            "base_chance_percent": 50,
+            "duration_rounds": 2
+          },
+          {
+            "status": "Shatter Storm",
+            "target": "SELF",
+            "base_chance_percent": 50,
+            "duration_rounds": 2
+          }
+        ],
+        "possible_outcomes": [
+          "BOTH",
+          "ONLY_POISONOUS_WIND",
+          "ONLY_SHATTER_STORM",
+          "NEITHER"
+        ],
+        "knowledge_status": "USER_CONFIRMED",
+        "provenance": {
+          "knowledge_status": "USER_CONFIRMED",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2021 RECONCILIATION",
+          "date": "2026-10-02",
+          "user_sections": [
+            10,
+            11
+          ],
+          "message_id": null,
+          "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      }
+    },
+    {
+      "ninja": "Jiongu Kakuzu",
+      "release_year": 2021,
+      "release_month": 7,
+      "role": "Vanguard",
+      "line": 10,
+      "raw_English": "Immune to 60% control rate, 150% reflect damage, seal, fury reduction, and death seed.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935954864046214/1355938571906846853",
+      "message_id": "1355938571906846853",
+      "raw_English_file": "Vanguard\\Jiongu Kakuzu\\sources\\1355938571906846853-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "CC Resistance",
+          "identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "Confirmed immune to X% control rate template; control rate here is incoming control resistance, not wearer Control Rate."
+        },
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "seal",
+          "canonical_concept": "Seal",
+          "identity": "status:seal",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "K09"
+        },
+        {
+          "raw_term": "Immune to 60% control rate",
+          "canonical_concept": "CC Resistance",
+          "identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "PROJECT_EXISTING; confirmed template"
+        },
+        {
+          "raw_term": "150% reflect damage",
+          "canonical_concept": "Reflect Resistance",
+          "identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "Pilot confirmed reflect damage/rate wording; existing vocabulary"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K09",
+          "interpretation": "Seal is uncleansable; prevents Special Skill and forces Normal behavior, distinct from Silence.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K09"
+        },
+        {
+          "interpretation": "Fury is a resource, not one of the six global damage modifiers; restoration/reduction numbers are resource amounts as stated.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "K26 / raw source"
+        }
+      ],
+      "percent_literals": [
+        "60%",
+        "150%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Jiongu Kakuzu",
+      "release_year": 2021,
+      "release_month": 7,
+      "role": "Vanguard",
+      "line": 14,
+      "raw_English": "Increases self block rate and crit rate by 30% (both can exceed cap).",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935954864046214/1355938571906846853",
+      "message_id": "1355938571906846853",
+      "raw_English_file": "Vanguard\\Jiongu Kakuzu\\sources\\1355938571906846853-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "block rate",
+          "canonical_concept": "Block Rate",
+          "identity": "stat:block_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "crit rate",
+          "canonical_concept": "Crit Rate",
+          "identity": "stat:crit_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K21",
+          "interpretation": "Crit Rate is probability opposed by Counter Rate; preserve explicit over-cap mechanics.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K21"
+        },
+        {
+          "rule_id": "K23",
+          "interpretation": "Block Rate is opposed by S.Attack, which is distinct from Attack and Strategy Attack. Explicit over-cap values are not clamped.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K23"
+        }
+      ],
+      "percent_literals": [
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Jiongu Kakuzu",
+      "release_year": 2021,
+      "release_month": 7,
+      "role": "Vanguard",
+      "line": 17,
+      "raw_English": "Attacks wind/earth/fire/thunder/water chakra enemies with 450/450/300/300/400% growth rate.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935954864046214/1355938571906846853",
+      "message_id": "1355938571906846853",
+      "raw_English_file": "Vanguard\\Jiongu Kakuzu\\sources\\1355938571906846853-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "thunder",
+          "canonical_concept": "Thunder",
+          "identity": "Nature THUNDER",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        },
+        {
+          "raw_term": "water",
+          "canonical_concept": "Water",
+          "identity": "Nature WATER",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        },
+        {
+          "raw_term": "earth",
+          "canonical_concept": "Earth",
+          "identity": "Nature EARTH",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        },
+        {
+          "raw_term": "fire",
+          "canonical_concept": "Fire",
+          "identity": "Nature FIRE",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        },
+        {
+          "raw_term": "wind",
+          "canonical_concept": "Wind",
+          "identity": "Nature WIND",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "450/450/300/300/400%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Jiongu Kakuzu",
+      "release_year": 2021,
+      "release_month": 7,
+      "role": "Vanguard",
+      "line": 18,
+      "raw_English": "Attacks inactivated chakra enemies with 500% growth rate.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935954864046214/1355938571906846853",
+      "message_id": "1355938571906846853",
+      "raw_English_file": "Vanguard\\Jiongu Kakuzu\\sources\\1355938571906846853-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "inactivated chakra",
+          "canonical_concept": "Inactive Chakra",
+          "identity": "Nature NONE condition",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "Pilot; existing VOCABULARY retained knowledge"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "500%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Jiongu Kakuzu",
+      "release_year": 2021,
+      "release_month": 7,
+      "role": "Vanguard",
+      "line": 19,
+      "raw_English": "Applies split, scorching flame, and burst  with 120% rate to enemies for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935954864046214/1355938571906846853",
+      "message_id": "1355938571906846853",
+      "raw_English_file": "Vanguard\\Jiongu Kakuzu\\sources\\1355938571906846853-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "scorching flame",
+          "canonical_concept": "Scorching Flame",
+          "identity": "status:scorching_flame",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "split",
+          "canonical_concept": "Split",
+          "identity": "status:split",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "burst",
+          "canonical_concept": "Burst",
+          "identity": "status:burst",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K20",
+          "interpretation": "DoT uses source Attack at affected turn start. Rate is damage coefficient, not CC application probability. Split/Scorching Flame/Burst/Safeguard/Bleed are cleansable; Incinerate uncleansable. Recovery ordering UNKNOWN.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K20"
+        }
+      ],
+      "percent_literals": [
+        "120%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Jiongu Kakuzu",
+      "release_year": 2021,
+      "release_month": 7,
+      "role": "Vanguard",
+      "line": 20,
+      "raw_English": "Applies weakened state to thunder and wind chakra enemies for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935954864046214/1355938571906846853",
+      "message_id": "1355938571906846853",
+      "raw_English_file": "Vanguard\\Jiongu Kakuzu\\sources\\1355938571906846853-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "weakened state",
+          "canonical_concept": "Weakened State",
+          "identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "thunder",
+          "canonical_concept": "Thunder",
+          "identity": "Nature THUNDER",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        },
+        {
+          "raw_term": "wind",
+          "canonical_concept": "Wind",
+          "identity": "Nature WIND",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Jiongu Kakuzu",
+      "release_year": 2021,
+      "release_month": 7,
+      "role": "Vanguard",
+      "line": 22,
+      "raw_English": "Increases ally assaulters' and supporters' defenses by 80% for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935954864046214/1355938571906846853",
+      "message_id": "1355938571906846853",
+      "raw_English_file": "Vanguard\\Jiongu Kakuzu\\sources\\1355938571906846853-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "Confirmed generic defensive modifier; ordinary plural normalization"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Generic Defense affects Physical Defense and Strategy Defense. Specific defense modifiers remain specific; no stat:defense created.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "Pilot / user2020section25 / DG-02"
+        }
+      ],
+      "percent_literals": [
+        "80%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Jiongu Kakuzu",
+      "release_year": 2021,
+      "release_month": 7,
+      "role": "Vanguard",
+      "line": 23,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935954864046214/1355938571906846853",
+      "message_id": "1355938571906846853",
+      "raw_English_file": "Vanguard\\Jiongu Kakuzu\\sources\\1355938571906846853-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Fury is a resource, not one of the six global damage modifiers; restoration/reduction numbers are resource amounts as stated.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "K26 / raw source"
+        }
+      ],
+      "percent_literals": [],
+      "duration_literal": []
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351896153473683478",
+    "thread_id": "1351935954864046214",
+    "thread_name": "Jiongu Kakuzu",
+    "message_link": "https://discord.com/channels/606786856411201566/1351896153473683478/threads/1351935954864046214",
+    "evidence": "Thread and English message verified in corresponding current role channel during 2021 acquisition."
+  },
+  "portrait": {
+    "relativePath": "portrait\\Jiongu Kakuzu-portrait.png",
+    "sourceRelativePath": "sources\\jio.png",
+    "sourceSha256": "c13830d0ecc451233b4ee3daea9191b1673a7c72588653a35eebfdd8f451a3e4",
+    "cropBoxLeftTopRightBottom": [
+      31,
+      31,
+      108,
+      97
+    ],
+    "method": "Individually inspected image; pixel crop without resampling.",
+    "sha256": "b3fb46609f31b776fd33033ea1ba2d54f577dea2e778ab7257b67812b8c46746",
+    "width": 77,
+    "height": 66,
+    "reused_from_pilot": "<local>\\UnlimitedNinjaIntake\\discord-pilot-ninjas\\Vanguard\\Jiongu Kakuzu\\portrait\\Jiongu Kakuzu-portrait.png"
+  },
+  "pilot_reference": {
+    "manifest": "<local>\\UnlimitedNinjaIntake\\discord-pilot-ninjas\\Vanguard\\Jiongu Kakuzu\\manifest.json",
+    "manifest_sha256": "d163bf2763a6ab728f40c68867cf4b517fbca21bfb88b5dc9edbb83a1c444efb",
+    "classification_notes_are_historical": true,
+    "current_Discord_verified": true,
+    "original_attachments_same_ids": true,
+    "notes": [
+      "Source image skill label JionguKimen no Bakuen differs from English thread Jiongu Kimen no Baku; both preserved.",
+      "Eerth spelling and double space in burst  with are preserved from the English message.",
+      "No separate talent/awakening image located.",
+      "The historical GIF is 480 x 260; the other captured GIFs are approximately 1200 x 640. Original resolution retained."
+    ]
+  },
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "skill_name": "FOUND",
+    "talent_name": "FOUND",
+    "talent_awakening": "FOUND",
+    "skill_awakening": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "separate_awakening_image": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "core_source_set": "COMPLETE"
+  },
+  "talent_name": "Five Natures",
+  "skill_name": "Jiongu Kimen no Baku",
+  "raw_section_headings": [
+    "Talent Awakening 1: Immortal Fighter"
+  ],
+  "portrait_verification": {
+    "status": "EXTRACTED",
+    "reused_from_pilot": true,
+    "sha256": "b3fb46609f31b776fd33033ea1ba2d54f577dea2e778ab7257b67812b8c46746",
+    "relative_path": "portrait\\Jiongu Kakuzu-portrait.png"
+  },
+  "image_reading": {
+    "name": "Jiongu Kakuzu",
+    "type": "Great Jutsu",
+    "formation": "Vanguard",
+    "bio": "Money can also affect judgement in hell.",
+    "talent": "Five Natures",
+    "skill": "JionguKimen no Bakuen",
+    "language": "English",
+    "source_relative_path": "sources\\jio.png",
+    "source_message_link": "https://discord.com/channels/606786856411201566/1351935954864046214/1356205167795769347",
+    "source_sha256": "c13830d0ecc451233b4ee3daea9191b1673a7c72588653a35eebfdd8f451a3e4",
+    "reading_method": "Manual visual inspection; original authoritative for every visible field.",
+    "rating": "SSS",
+    "base_stats": {
+      "Force": {
+        "value": 39000,
+        "Growth Rate": 39
+      },
+      "Chakra": {
+        "value": 27000,
+        "Growth Rate": 27
+      },
+      "Agility": {
+        "value": 36000,
+        "Growth Rate": 36
+      },
+      "HP": {
+        "value": 430000,
+        "Growth Rate": 43
+      }
+    }
+  },
+  "captured_sections": [
+    {
+      "raw_heading": "Five Natures",
+      "kind": "TALENT",
+      "start_line": 1,
+      "end_line": 11,
+      "raw_English": "Five Natures\nIncreases self agility, force, and hp (60%), 86% speed, 70% damage rate, and 65% avoid injury.\nIncreases all allies' speed by 112%, and hp by 30%.\nIncreases Eerth and wind chakra allies' avoid injury by 35%, and hp by 20%.\nIncreases thunder and fire chakra allies' damage rate by 40%, and punch rate by 20%.\nIncreases water chakra allies' defenses by 35%, and attack by 35%.\nFor every 10% hp loss, increases all allies' (except self) attack by 5%, and defenses by 10%.\nOnce per battle, reanimates with 80% hp.\nAfter being attacked, has 50% chance to apply poisonous wind state to the attacker for 2 rounds, and has 50% chance to apply shatter storm to self for 2 rounds.\nImmune to 60% control rate, 150% reflect damage, seal, fury reduction, and death seed.\n",
+      "source_message": "https://discord.com/channels/606786856411201566/1351935954864046214/1355938571906846853"
+    },
+    {
+      "raw_heading": "Talent Awakening 1:",
+      "kind": "TALENT_AWAKENING",
+      "start_line": 12,
+      "end_line": 15,
+      "raw_English": "Talent Awakening 1:\nImmortal Fighter\nIncreases self block rate and crit rate by 30% (both can exceed cap).\n",
+      "source_message": "https://discord.com/channels/606786856411201566/1351935954864046214/1355938571906846853"
+    },
+    {
+      "raw_heading": "Jiongu Kimen no Baku",
+      "kind": "SKILL",
+      "start_line": 16,
+      "end_line": 23,
+      "raw_English": "Jiongu Kimen no Baku\nAttacks wind/earth/fire/thunder/water chakra enemies with 450/450/300/300/400% growth rate.\nAttacks inactivated chakra enemies with 500% growth rate.\nApplies split, scorching flame, and burst  with 120% rate to enemies for 2 rounds.\nApplies weakened state to thunder and wind chakra enemies for 2 rounds.\nDispels enemies' buffs.\nIncreases ally assaulters' and supporters' defenses by 80% for 2 rounds.\nRestores 68 self fury, 30 for allies.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351935954864046214/1355938571906846853"
+    }
+  ],
+  "base_skill_names": [
+    "Jiongu Kimen no Baku"
+  ],
+  "image_skill_name": "JionguKimen no Bakuen",
+  "residual_review_items": [],
+  "interpretation_status": "RECONCILED_CONFIRMED_CURRENT_SEMANTICS",
+  "review_status_reason": "Previously accepted batch remains REVIEWED. Latest 2023 user clarifications applied; active specific residuals: None. Earlier provisional decisions preserved in history.",
+  "recognized_term_count": 45,
+  "research_references": [
+    "batches\\2021\\research\\2021-auxiliary-evidence.json",
+    "batches\\2021\\vocabulary-evidence.json"
+  ],
+  "acquisition_review_items": [
+    "R2021-09"
+  ],
+  "resolved_review_items": [
+    "R2021-09"
+  ],
+  "partially_resolved_review_items": [],
+  "reconciliation": {
+    "run_id": "2021-RECONCILIATION-2026-10-02",
+    "date": "2026-10-02",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "user_acceptance": "ACCEPTED",
+    "provenance_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md",
+    "knowledge_rules_file": "batches/2021/reconciliation/confirmed-rules.json",
+    "original_question_history": "batches/2021/reconciliation/review-resolution-history.json",
+    "review_decisions": [
+      {
+        "id": "R2021-09",
+        "status": "RESOLVED",
+        "resolution_rule_ids": [
+          "C2021-09",
+          "C2021-10"
+        ],
+        "active_details": [],
+        "supplemental_resolution_provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      }
+    ],
+    "active_review_questions": [],
+    "active_residual_questions": 0,
+    "blocking_review_questions": 0,
+    "no_application_import": true,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "source_issues_preserved": [
+      "S2021-06"
+    ],
+    "general_normalization_rules": [
+      "C2021-10",
+      "C2021-12",
+      "C2021-13"
+    ],
+    "history_snapshot": "batches/2021/reconciliation/pre-reconciliation/Vanguard\\Jiongu Kakuzu\\manifest.json",
+    "acceptance_provenance": {
+      "knowledge_status": "USER_CONFIRMED",
+      "source": "Direct user acceptance in current conversation",
+      "phase": "2021 ADMINISTRATIVE CLOSURE",
+      "date": "2026-10-02",
+      "recorded_at_utc": "2026-10-02T13:28:25.288971+00:00",
+      "user_acceptance": "ACCEPTED",
+      "acquisition": "COMPLETE",
+      "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+      "active_residual_2020_questions": 4,
+      "active_residual_2021_questions": 6,
+      "blocking_review_questions": 0,
+      "known_domain_gaps": 33,
+      "ready_to_proceed_to_2022_acquisition": "YES",
+      "next_year_authorized": false,
+      "next_year_started": false,
+      "residual_policy": "Keep residual UNKNOWN details and USER_PROVISIONAL interpretations separate from confirmed vocabulary. Do not investigate residuals separately. When future batch official evidence resolves a residual: capture evidence, resolve residual, update vocabulary if appropriate, retroactively patch affected Intake manifests, preserving provenance and history.",
+      "evidence_file": "batches/2021/acceptance/USER-ACCEPTANCE.md"
+    },
+    "current_active_review_questions": [],
+    "subsequent_reconciliation_provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    }
+  },
+  "reviewed_at": "2026-10-02",
+  "subsequent_reconciliations": [
+    {
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      },
+      "before_manifest": "batches/2023/reconciliation/before/Vanguard\\Jiongu Kakuzu\\manifest.json",
+      "raw_and_assets_unchanged": true
+    }
+  ]
+}

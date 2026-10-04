@@ -1,0 +1,1989 @@
+{
+  "release_month": 10,
+  "release_year": 2023,
+  "release_order_name": "Kamado Nezuko",
+  "intake_name": "Kamado Nezuko",
+  "role": "Supporter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457505922748537",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+      "posted_at": "2025-10-16T19:00:08.869Z",
+      "capture_scope": "January–December 2023 excerpt",
+      "capture_method": "read-only rendered Discord DOM; accessibility separator-only comma lines excluded",
+      "raw_file": "batches\\2023\\research\\Release Order 2023 raw English.txt",
+      "raw_sha256": "49d2cff4d97b43948b0da78448f20240abf92a07bb887382edd01010be2980bd",
+      "raw_English_line": "Kamado Nezuko (October 2023)"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351949584322265098",
+      "message_id": "1352375617827377259",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1352375617827377259",
+      "posted_at": "2025-03-20T20:17:53.214Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351949584322265098",
+      "message_id": "1356377719281160332",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1356377719281160332",
+      "posted_at": "2025-03-31T21:20:48.556Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351949584322265098",
+      "message_id": "1356377758812602479",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1356377758812602479",
+      "posted_at": "2025-03-31T21:20:57.981Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "824688909928759296",
+      "message_id": "1160260696949399672",
+      "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1160260696949399672",
+      "posted_at": "2023-10-07T17:01:46.754Z",
+      "purpose": "Auxiliary official evidence"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "image-89.png",
+      "relative_path": "sources\\image-89.png",
+      "message_id": "1356377719281160332",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1356377719281160332",
+      "posted_at": "2025-03-31T21:20:48.556Z",
+      "attachment_id": "1356377718953869312",
+      "download_url": "https://cdn.discordapp.com/attachments/1351949584322265098/1356377718953869312/image-89.png?ex=6ac0c8f0&is=6abf7770&hm=a84904ff13e27c13c05dbd9a19f1d176dbfe53ae944b205a737bcb2a1ef32175&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351949584322265098/1356377718953869312/image-89.png",
+      "sha256": "80123511d83ef8b93f1738851e6cad5577b592b3daca922a9d1ee81f3a00a4e0",
+      "bytes": 154346,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\image-89.png",
+      "format": "PNG",
+      "width": 389,
+      "height": 386,
+      "frames": 1
+    },
+    {
+      "filename": "Nezuko.gif",
+      "relative_path": "skill\\Nezuko.gif",
+      "message_id": "1356377758812602479",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1356377758812602479",
+      "posted_at": "2025-03-31T21:20:57.981Z",
+      "attachment_id": "1356377758422270083",
+      "download_url": "https://cdn.discordapp.com/attachments/1351949584322265098/1356377758422270083/Nezuko.gif?ex=6ac0c8f9&is=6abf7779&hm=90f79e5d5bd91ba6182ec943c0928191b9293d61b7be7058c297e1c02dcccb2f&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351949584322265098/1356377758422270083/Nezuko.gif",
+      "sha256": "1839cca947a711807315fd5c10325a9ac2e81bed5e81a442cff6a1647bc3267f",
+      "bytes": 16565608,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Nezuko.gif",
+      "format": "GIF",
+      "width": 1000,
+      "height": 514,
+      "frames": 72
+    },
+    {
+      "filename": "nezukonw.jpg",
+      "relative_path": "sources\\nezukonw.jpg",
+      "message_id": "1160260696949399672",
+      "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1160260696949399672",
+      "posted_at": "2023-10-07T17:01:46.754Z",
+      "attachment_id": "1160260696173453362",
+      "download_url": "https://cdn.discordapp.com/attachments/824688909928759296/1160260696173453362/nezukonw.jpg?ex=6ac134fa&is=6abfe37a&hm=2cafc862e53c25174b784cfce277f3265486b50a5c166350d6e1711872eaa4d6&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/824688909928759296/1160260696173453362/nezukonw.jpg",
+      "sha256": "43a0068b4d17b451bb9e34c2d9cc1ab97c5993819814f628becb101137d28763",
+      "bytes": 93445,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\nezukonw.jpg",
+      "purpose": null,
+      "format": "JPEG",
+      "width": 991,
+      "height": 558,
+      "frames": 1,
+      "asset_purpose": "CONTEXT_ONLY; Chinese Halloween event, not ninja kit."
+    },
+    {
+      "filename": "nezukonww.jpg",
+      "relative_path": "sources\\nezukonww.jpg",
+      "message_id": "1160260696949399672",
+      "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1160260696949399672",
+      "posted_at": "2023-10-07T17:01:46.754Z",
+      "attachment_id": "1160260696446074890",
+      "download_url": "https://cdn.discordapp.com/attachments/824688909928759296/1160260696446074890/nezukonww.jpg?ex=6ac134fa&is=6abfe37a&hm=c811cf953296152fe43dda59fadcffc23a644c23674a1ddf07ed5fedb00e93ec&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/824688909928759296/1160260696446074890/nezukonww.jpg",
+      "sha256": "83bbc2a118cfeb83e3ef97732deacce0467146993d807b688c8ab294979176cd",
+      "bytes": 138162,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\nezukonww.jpg",
+      "purpose": null,
+      "format": "JPEG",
+      "width": 997,
+      "height": 1099,
+      "frames": 1,
+      "asset_purpose": "CONTEXT_ONLY; Chinese Halloween event, not ninja kit."
+    },
+    {
+      "filename": "nezuukonw.jpg",
+      "relative_path": "sources\\nezuukonw.jpg",
+      "message_id": "1160260696949399672",
+      "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1160260696949399672",
+      "posted_at": "2023-10-07T17:01:46.754Z",
+      "attachment_id": "1160260696722903072",
+      "download_url": "https://cdn.discordapp.com/attachments/824688909928759296/1160260696722903072/nezuukonw.jpg?ex=6ac134fa&is=6abfe37a&hm=afe0be07943b1a10448745031660384a0a59a63fd8536a4ec1dd143a7ad104d6&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/824688909928759296/1160260696722903072/nezuukonw.jpg",
+      "sha256": "ba408a30b43e77a80ad47d533822d40dd02d3fd53fa5f5944999971f6509355d",
+      "bytes": 67302,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\nezuukonw.jpg",
+      "purpose": null,
+      "format": "JPEG",
+      "width": 980,
+      "height": 543,
+      "frames": 1,
+      "asset_purpose": "CONTEXT_ONLY; Chinese Halloween event, not ninja kit."
+    }
+  ],
+  "unresolved_review_items": [
+    "R2023-05",
+    "R2023-11"
+  ],
+  "domain_gaps": [
+    "DG-01",
+    "DG-17",
+    "DG-29",
+    "DG-33"
+  ],
+  "source_issues": [
+    "S2023-04",
+    "S2023-05",
+    "S2023-06",
+    "S2023-15"
+  ],
+  "thread_name": "Kamado Nezuko",
+  "thread_id": "1351949584322265098",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900359312015431",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1352375617827377259",
+      "postedAt": "2025-03-20T20:17:53.214Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351949584322265098/1352375617827377259",
+      "downloads": [],
+      "raw_English_file": "sources\\1352375617827377259-raw-English.txt",
+      "sha256": "57da2c8d392299bee5df129004a2b3fc3c83243b7c7be10774ead7af2ec492fa",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    },
+    {
+      "messageId": "1160260696949399672",
+      "postedAt": "2023-10-07T17:01:46.754Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/824688909928759296/1160260696949399672",
+      "raw_English_file": "sources\\1160260696949399672-raw-English.txt",
+      "sha256": "d0cac51f603d8e2511c9236ffda77fc2735cfe27d45cdeaeecff41f39b48819b",
+      "capture_method": "Rendered English auxiliary message; localized edit marker/date and separator-only accessibility comma lines excluded.",
+      "source_channel_id": "824688909928759296",
+      "purpose": "auxiliary official evidence"
+    }
+  ],
+  "normalized_notes": [
+    {
+      "interpretation": "Resistance to Ignore Defense is the existing stat:resistance_to_ignore_defense; do not confuse it with Ignore Defense or Reduce Defense.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "S.Attack is stat:s_attack, not Strategy Attack.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Highest damage metric remains UNKNOWN. Highest avoid control metric / percentage avoid control wording remains lexical review; existing project maps the percentage case to CC Resistance but this is recorded as PROJECT_EXISTING, not fresh official proof.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Highest/lowest Speed and lowest Control Rate are explicit ranked metrics; live selection and tie behavior remain explicit source omissions.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Awakening healing coefficient 40% is source-Attack based; its application chance is separately 40%. Relation to 40% Shatter Storm and both 35% skill rolls UNKNOWN.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900359312015431",
+    "thread_id": "1351949584322265098",
+    "thread_name": "Kamado Nezuko",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900359312015431/1351949584322265098",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "raw_section_headings": [
+    "Talent Awakening 1: Complete Ghost"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 4,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "normal_skill": "MISSING / UNRESOLVED",
+    "full_skill_name": "FOUND",
+    "core_source_set": "COMPLETE",
+    "core_source_set_definition": "English kit + main stats card + original GIF + derived portrait; source omissions still explicit."
+  },
+  "portrait": {
+    "relative_path": "portrait\\Kamado Nezuko portrait.png",
+    "sha256": "03ceba6114701ef128849f79c9a539a1c343d5256ad2c461472dba65fc870a86",
+    "original_relative_path": "sources\\image-89.png",
+    "original_sha256": "80123511d83ef8b93f1738851e6cad5577b592b3daca922a9d1ee81f3a00a4e0",
+    "original_message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1356377719281160332",
+    "crop_box_xyxy": [
+      25,
+      31,
+      102,
+      95
+    ],
+    "method": "Lossless derivative crop; coordinates individually selected after visual inspection of each source layout. Original unchanged."
+  },
+  "base_information": {
+    "card_name": "Kamado Nezuko",
+    "Type": "Genjutsu",
+    "Formation": "Support",
+    "Rating": "SR",
+    "Source": "Other",
+    "evidence": "sources\\image-89.png",
+    "source_sha256": "80123511d83ef8b93f1738851e6cad5577b592b3daca922a9d1ee81f3a00a4e0",
+    "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1356377719281160332",
+    "capture_method": "Manual image reading verified with enlarged source stat rows; role additionally demonstrated by role-channel thread."
+  },
+  "stats": {
+    "Force": {
+      "value": 22000,
+      "Growth Rate": 22,
+      "source_asset": "sources\\image-89.png",
+      "source_sha256": "80123511d83ef8b93f1738851e6cad5577b592b3daca922a9d1ee81f3a00a4e0"
+    },
+    "Chakra": {
+      "value": 43000,
+      "Growth Rate": 43,
+      "source_asset": "sources\\image-89.png",
+      "source_sha256": "80123511d83ef8b93f1738851e6cad5577b592b3daca922a9d1ee81f3a00a4e0"
+    },
+    "Agility": {
+      "value": 43000,
+      "Growth Rate": 43,
+      "source_asset": "sources\\image-89.png",
+      "source_sha256": "80123511d83ef8b93f1738851e6cad5577b592b3daca922a9d1ee81f3a00a4e0"
+    },
+    "HP": {
+      "value": 420000,
+      "Growth Rate": 42,
+      "source_asset": "sources\\image-89.png",
+      "source_sha256": "80123511d83ef8b93f1738851e6cad5577b592b3daca922a9d1ee81f3a00a4e0"
+    }
+  },
+  "card_titles": {
+    "Talent": "Ghostification",
+    "Skill": "Bloodghost.Bloodburst",
+    "source_asset": "sources\\image-89.png",
+    "clipped_or_variant": false
+  },
+  "name_variants": {
+    "Release Order": "Kamado Nezuko",
+    "role_thread": "Kamado Nezuko",
+    "card": "Kamado Nezuko",
+    "scope": "SOURCE_IDENTITY_VARIATION_ONLY; no global stat/effect aliases"
+  },
+  "skill_structure": {
+    "normal_skill": "MISSING / UNRESOLVED",
+    "special_skill": {
+      "name": "Bloodghost. Bloodburst",
+      "raw_section_title": "Bloodghost. Bloodburst",
+      "evidence": "Primary role message + card Skill field"
+    },
+    "no_arbitrary_simultaneous_variants": true
+  },
+  "structured_extraction": [
+    {
+      "ninja": "Kamado Nezuko",
+      "release_year": 2023,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 1,
+      "raw_English": "Ghostification",
+      "message_id": "1352375617827377259",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1352375617827377259",
+      "raw_English_file": "Supporter\\Kamado Nezuko\\sources\\1352375617827377259-raw-English.txt",
+      "section": "TALENT",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Kamado Nezuko",
+      "release_year": 2023,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 2,
+      "raw_English": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury.",
+      "message_id": "1352375617827377259",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1352375617827377259",
+      "raw_English_file": "Supporter\\Kamado Nezuko\\sources\\1352375617827377259-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "current_application_identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "chakra",
+          "canonical_concept": "Chakra",
+          "current_application_identity": "stat:chakra",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Kamado Nezuko",
+      "release_year": 2023,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 116%, health by 30%, and attack by 30%.",
+      "message_id": "1352375617827377259",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1352375617827377259",
+      "raw_English_file": "Supporter\\Kamado Nezuko\\sources\\1352375617827377259-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "health",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases all allies' speed by 116%, health by 30%, and attack by 30%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases all allies' speed by 116%, health by 30%, and attack by 30%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Kamado Nezuko",
+      "release_year": 2023,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 4,
+      "raw_English": "Increases water, wind, and thunder chakra allies' control rate by 25%.",
+      "message_id": "1352375617827377259",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1352375617827377259",
+      "raw_English_file": "Supporter\\Kamado Nezuko\\sources\\1352375617827377259-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "Control Rate",
+          "current_application_identity": "stat:control_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases water, wind, and thunder chakra allies' control rate by 25%.",
+        "roles": [],
+        "natures": [
+          "WATER",
+          "WIND",
+          "THUNDER"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases water, wind, and thunder chakra allies' control rate by 25%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Kamado Nezuko",
+      "release_year": 2023,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 5,
+      "raw_English": "Increases water, fire, and earth chakra allies' avoid control rate by 25%.",
+      "message_id": "1352375617827377259",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1352375617827377259",
+      "raw_English_file": "Supporter\\Kamado Nezuko\\sources\\1352375617827377259-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "avoid control",
+          "canonical_concept": "CC Resistance",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "resolved_review_item": "R2023-04",
+          "evidence": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases water, fire, and earth chakra allies' avoid control rate by 25%.",
+        "roles": [],
+        "natures": [
+          "WATER",
+          "FIRE",
+          "EARTH"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases water, fire, and earth chakra allies' avoid control rate by 25%."
+      },
+      "stat_modifiers_confirmed": [
+        {
+          "raw_term": "avoid control rate",
+          "canonical_concept": "CC Resistance",
+          "identity": "stat:control_resistance",
+          "delta_percentage_points": 25,
+          "target_natures": [
+            "WATER",
+            "FIRE",
+            "EARTH"
+          ],
+          "target_side": "ALLY",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "resolved_review_items": [
+        "R2023-04"
+      ],
+      "reconciliation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      }
+    },
+    {
+      "ninja": "Kamado Nezuko",
+      "release_year": 2023,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 6,
+      "raw_English": "Increases fire and wind chakra allies' damage rate by 40% and s.attack by 30%.",
+      "message_id": "1352375617827377259",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1352375617827377259",
+      "raw_English_file": "Supporter\\Kamado Nezuko\\sources\\1352375617827377259-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "s.attack",
+          "canonical_concept": "S.Attack",
+          "current_application_identity": "stat:s_attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases fire and wind chakra allies' damage rate by 40% and s.attack by 30%.",
+        "roles": [],
+        "natures": [
+          "FIRE",
+          "WIND"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases fire and wind chakra allies' damage rate by 40% and s.attack by 30%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Kamado Nezuko",
+      "release_year": 2023,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 7,
+      "raw_English": "Increases earth and thunder chakra allies' avoid injury by 40% and resistance to ignore defense by 30%.",
+      "message_id": "1352375617827377259",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1352375617827377259",
+      "raw_English_file": "Supporter\\Kamado Nezuko\\sources\\1352375617827377259-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "resistance to ignore defense",
+          "canonical_concept": "Resistance to Ignore Defense",
+          "current_application_identity": "stat:resistance_to_ignore_defense",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases earth and thunder chakra allies' avoid injury by 40% and resistance to ignore defense by 30%.",
+        "roles": [],
+        "natures": [
+          "EARTH",
+          "THUNDER"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases earth and thunder chakra allies' avoid injury by 40% and resistance to ignore defense by 30%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Kamado Nezuko",
+      "release_year": 2023,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 8,
+      "raw_English": "Increases water chakra allies' damage rate, avoid injury, s.attack, and resistance to ignore defense by 30%.",
+      "message_id": "1352375617827377259",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1352375617827377259",
+      "raw_English_file": "Supporter\\Kamado Nezuko\\sources\\1352375617827377259-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "resistance to ignore defense",
+          "canonical_concept": "Resistance to Ignore Defense",
+          "current_application_identity": "stat:resistance_to_ignore_defense",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "s.attack",
+          "canonical_concept": "S.Attack",
+          "current_application_identity": "stat:s_attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases water chakra allies' damage rate, avoid injury, s.attack, and resistance to ignore defense by 30%.",
+        "roles": [],
+        "natures": [
+          "WATER"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases water chakra allies' damage rate, avoid injury, s.attack, and resistance to ignore defense by 30%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Kamado Nezuko",
+      "release_year": 2023,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 9,
+      "raw_English": "Increases the highest damage ally's final damage by 25%, and the highest avoid control ally's final damage reduction by 25%.",
+      "message_id": "1352375617827377259",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1352375617827377259",
+      "raw_English_file": "Supporter\\Kamado Nezuko\\sources\\1352375617827377259-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "final damage reduction",
+          "canonical_concept": "Final Damage Reduction",
+          "current_application_identity": "stat:final_damage_reduction",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "final damage",
+          "canonical_concept": "Final Damage",
+          "current_application_identity": "stat:final_damage",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "avoid control",
+          "canonical_concept": "CC Resistance",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "resolved_review_item": "R2023-04",
+          "evidence": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases the highest damage ally's final damage by 25%, and the highest avoid control ally's final damage reduction by 25%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": [
+          "highest damage ally",
+          "highest avoid control ally"
+        ]
+      },
+      "review_items": [
+        "R2023-05"
+      ],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases the highest damage ally's final damage by 25%, and the highest avoid control ally's final damage reduction by 25%."
+      },
+      "ranked_selectors": [
+        {
+          "raw_label": "highest avoid control",
+          "ranking_stat": "stat:control_resistance",
+          "order": "DESCENDING",
+          "exact_tie_behavior": "UNKNOWN",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        },
+        {
+          "raw_label": "highest damage ally",
+          "target_side": "ALLY",
+          "ranking_keys": [
+            {
+              "concept": "Normal offensive Attack",
+              "basis": "PHYSICAL_ATTACK_OR_STRATEGY_ATTACK_ACCORDING_TO_NINJA_NORMAL_OFFENSIVE_BASIS",
+              "order": "DESCENDING"
+            },
+            {
+              "concept": "Damage Rate",
+              "identity": "stat:damage_rate",
+              "order": "DESCENDING",
+              "applies": "ONLY_IF_ATTACK_TIED"
+            }
+          ],
+          "final_exact_tie_behavior": "UNKNOWN",
+          "residual_review_item": "R2023-05",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "resolved_review_items": [
+        "R2023-04"
+      ],
+      "reconciliation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      }
+    },
+    {
+      "ninja": "Kamado Nezuko",
+      "release_year": 2023,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 10,
+      "raw_English": "Decreases enemies' attack by 30%.",
+      "message_id": "1352375617827377259",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1352375617827377259",
+      "raw_English_file": "Supporter\\Kamado Nezuko\\sources\\1352375617827377259-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Decreases enemies' attack by 30%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Decreases enemies' attack by 30%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Kamado Nezuko",
+      "release_year": 2023,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 11,
+      "raw_English": "Immune to 150% reflect rate, s-super dodge, poisonous wind, weakened state, fury reduction, and death seed.",
+      "message_id": "1352375617827377259",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1352375617827377259",
+      "raw_English_file": "Supporter\\Kamado Nezuko\\sources\\1352375617827377259-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "150% reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "current_application_identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "s-super dodge",
+          "canonical_concept": "S-Super Dodge",
+          "current_application_identity": "status:s_super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "weakened state",
+          "canonical_concept": "Weakened State",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "poisonous wind",
+          "canonical_concept": "Poisonous Wind",
+          "current_application_identity": "status:poisonous_wind",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "current_application_identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Immune to 150% reflect rate, s-super dodge, poisonous wind, weakened state, fury reduction, and death seed.",
+        "roles": [],
+        "natures": [
+          "WIND"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Immune to 150% reflect rate, s-super dodge, poisonous wind, weakened state, fury reduction, and death seed."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Kamado Nezuko",
+      "release_year": 2023,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 14,
+      "raw_English": "Talent Awakening 1: Complete Ghost",
+      "message_id": "1352375617827377259",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1352375617827377259",
+      "raw_English_file": "Supporter\\Kamado Nezuko\\sources\\1352375617827377259-raw-English.txt",
+      "section": "AWAKENING",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Kamado Nezuko",
+      "release_year": 2023,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 15,
+      "raw_English": "When attacked, has a 40% chance to heal all allies with 40% rate, and a 40% chance to make the lowest control rate ally ninja enter shatter storm for 2 rounds.",
+      "message_id": "1352375617827377259",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1352375617827377259",
+      "raw_English_file": "Supporter\\Kamado Nezuko\\sources\\1352375617827377259-raw-English.txt",
+      "section": "AWAKENING",
+      "awakening": "Talent Awakening 1: Complete Ghost",
+      "recognized_terms": [
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "Control Rate",
+          "current_application_identity": "stat:control_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "shatter storm",
+          "canonical_concept": "Shatter Storm",
+          "current_application_identity": "status:shatter_storm",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [
+        {
+          "base_application_chance_percent": 40,
+          "chance_scope": "PER_TARGET",
+          "effect": "HEAL_40_PERCENT_SOURCE_ATTACK",
+          "eligible_targets": "ALL_ALLIES",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        },
+        {
+          "base_application_chance_percent": 40,
+          "chance_scope": "UNKNOWN"
+        }
+      ],
+      "targets": {
+        "raw_wording": "When attacked, has a 40% chance to heal all allies with 40% rate, and a 40% chance to make the lowest control rate ally ninja enter shatter storm for 2 rounds.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": [
+          "lowest control rate ally"
+        ]
+      },
+      "review_items": [
+        "R2023-11"
+      ],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "AFTER_BEING_ATTACKED",
+        "exact_raw_clause": "When attacked, has a 40% chance to heal all allies with 40% rate, and a 40% chance to make the lowest control rate ally ninja enter shatter storm for 2 rounds."
+      },
+      "paired_roll_relationship": {
+        "relationship": "INDEPENDENT_ROLLS",
+        "effects_lines": [
+          15,
+          15
+        ],
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      },
+      "ranked_selectors": [
+        {
+          "ranking_stat": "stat:control_rate",
+          "order": "ASCENDING",
+          "exact_tie_behavior": "UNKNOWN",
+          "residual_review_item": "R2023-11",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "healing": {
+        "coefficient_percent": 40,
+        "base": "SOURCE_APPLIER_ATTACK",
+        "application_chance_percent": 40,
+        "chance_scope": "PER_TARGET",
+        "provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      },
+      "resolved_review_items": [
+        "R2023-01",
+        "R2023-02"
+      ],
+      "reconciliation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      }
+    },
+    {
+      "ninja": "Kamado Nezuko",
+      "release_year": 2023,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 19,
+      "raw_English": "Bloodghost. Bloodburst",
+      "message_id": "1352375617827377259",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1352375617827377259",
+      "raw_English_file": "Supporter\\Kamado Nezuko\\sources\\1352375617827377259-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Kamado Nezuko",
+      "release_year": 2023,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 20,
+      "raw_English": "Attacks enemy assaulters with a 390% growth rate.",
+      "message_id": "1352375617827377259",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1352375617827377259",
+      "raw_English_file": "Supporter\\Kamado Nezuko\\sources\\1352375617827377259-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Attacks enemy assaulters with a 390% growth rate.",
+        "roles": [
+          "assaulters"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "damage_component": {
+        "category": "DIRECT",
+        "coefficient_percent": 390,
+        "basis": "NORMAL_OFFENSIVE_BASIS",
+        "target_wording": "Attacks enemy assaulters with a 390% growth rate.",
+        "coefficient_is_skill_growth_not_a_stat": true
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Attacks enemy assaulters with a 390% growth rate."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Kamado Nezuko",
+      "release_year": 2023,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 21,
+      "raw_English": "90% rate to seal and freeze enemies for 2 rounds.",
+      "message_id": "1352375617827377259",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1352375617827377259",
+      "raw_English_file": "Supporter\\Kamado Nezuko\\sources\\1352375617827377259-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "seal",
+          "canonical_concept": "Seal",
+          "current_application_identity": "status:seal",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "freeze",
+          "canonical_concept": "Freeze",
+          "current_application_identity": "status:freeze",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "90% rate to seal and freeze enemies for 2 rounds.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "90% rate to seal and freeze enemies for 2 rounds."
+      },
+      "CC_applications": [
+        {
+          "status": "Seal",
+          "base_application_chance_percent": 90,
+          "scope": "PER_TARGET",
+          "independent_from_other_CC_rolls": true,
+          "duration_rounds": 2,
+          "duration_source": "EXPLICIT",
+          "target_wording": "enemies",
+          "evidence": "Source + confirmed independent per-target/per-status CC checks."
+        },
+        {
+          "status": "Freeze",
+          "base_application_chance_percent": 90,
+          "scope": "PER_TARGET",
+          "independent_from_other_CC_rolls": true,
+          "duration_rounds": 2,
+          "duration_source": "EXPLICIT",
+          "target_wording": "enemies",
+          "evidence": "Source + confirmed independent per-target/per-status CC checks."
+        }
+      ],
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Kamado Nezuko",
+      "release_year": 2023,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 22,
+      "raw_English": "Makes 1 random enemy enter poisonous wind state for 2 rounds.",
+      "message_id": "1352375617827377259",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1352375617827377259",
+      "raw_English_file": "Supporter\\Kamado Nezuko\\sources\\1352375617827377259-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "poisonous wind state",
+          "canonical_concept": "Poisonous Wind",
+          "current_application_identity": "status:poisonous_wind",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Makes 1 random enemy enter poisonous wind state for 2 rounds.",
+        "roles": [],
+        "natures": [
+          "WIND"
+        ],
+        "random_quantity_mentions": [
+          1
+        ],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Makes 1 random enemy enter poisonous wind state for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Kamado Nezuko",
+      "release_year": 2023,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 23,
+      "raw_English": "Has a 35% chance to make the highest speed ally enter position interchange state for 2 rounds.",
+      "message_id": "1352375617827377259",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1352375617827377259",
+      "raw_English_file": "Supporter\\Kamado Nezuko\\sources\\1352375617827377259-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "position interchange",
+          "canonical_concept": "Position Interchange",
+          "current_application_identity": "status:position_interchange",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [
+        {
+          "base_application_chance_percent": 35,
+          "chance_scope": "SINGLE_SELECTED_TARGET"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Has a 35% chance to make the highest speed ally enter position interchange state for 2 rounds.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": [
+          "highest speed ally"
+        ]
+      },
+      "review_items": [
+        "R2023-11"
+      ],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Has a 35% chance to make the highest speed ally enter position interchange state for 2 rounds."
+      },
+      "paired_roll_relationship": {
+        "relationship": "INDEPENDENT_ROLLS",
+        "effects_lines": [
+          23,
+          24
+        ],
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      },
+      "ranked_selectors": [
+        {
+          "ranking_stat": "stat:speed",
+          "order": "DESCENDING",
+          "exact_tie_behavior": "UNKNOWN",
+          "residual_review_item": "R2023-11",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "resolved_review_items": [
+        "R2023-02"
+      ],
+      "reconciliation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      }
+    },
+    {
+      "ninja": "Kamado Nezuko",
+      "release_year": 2023,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 24,
+      "raw_English": "Has a 35% chance to make the lowest speed ally enter superarmor state for 2 rounds.",
+      "message_id": "1352375617827377259",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1352375617827377259",
+      "raw_English_file": "Supporter\\Kamado Nezuko\\sources\\1352375617827377259-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "superarmor state",
+          "canonical_concept": "Superarmor State",
+          "current_application_identity": "status:superarmor",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [
+        {
+          "base_application_chance_percent": 35,
+          "chance_scope": "SINGLE_SELECTED_TARGET"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Has a 35% chance to make the lowest speed ally enter superarmor state for 2 rounds.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": [
+          "lowest speed ally"
+        ]
+      },
+      "review_items": [
+        "R2023-11"
+      ],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Has a 35% chance to make the lowest speed ally enter superarmor state for 2 rounds."
+      },
+      "paired_roll_relationship": {
+        "relationship": "INDEPENDENT_ROLLS",
+        "effects_lines": [
+          23,
+          24
+        ],
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      },
+      "ranked_selectors": [
+        {
+          "ranking_stat": "stat:speed",
+          "order": "ASCENDING",
+          "exact_tie_behavior": "UNKNOWN",
+          "residual_review_item": "R2023-11",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "resolved_review_items": [],
+      "reconciliation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      }
+    },
+    {
+      "ninja": "Kamado Nezuko",
+      "release_year": 2023,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 25,
+      "raw_English": "Makes ally vanguard and assaulters enter pyroblast state for 2 rounds.",
+      "message_id": "1352375617827377259",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1352375617827377259",
+      "raw_English_file": "Supporter\\Kamado Nezuko\\sources\\1352375617827377259-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "pyroblast state",
+          "canonical_concept": "Pyroblast State",
+          "current_application_identity": "status:pyroblast",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Makes ally vanguard and assaulters enter pyroblast state for 2 rounds.",
+        "roles": [
+          "vanguard",
+          "assaulters"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Makes ally vanguard and assaulters enter pyroblast state for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Kamado Nezuko",
+      "release_year": 2023,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 26,
+      "raw_English": "Increases all allies' attack by 30% for 2 rounds.",
+      "message_id": "1352375617827377259",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1352375617827377259",
+      "raw_English_file": "Supporter\\Kamado Nezuko\\sources\\1352375617827377259-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases all allies' attack by 30% for 2 rounds.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Increases all allies' attack by 30% for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Kamado Nezuko",
+      "release_year": 2023,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 27,
+      "raw_English": "Decreases enemies' attack by 30% for 2 rounds.",
+      "message_id": "1352375617827377259",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1352375617827377259",
+      "raw_English_file": "Supporter\\Kamado Nezuko\\sources\\1352375617827377259-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Decreases enemies' attack by 30% for 2 rounds.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Decreases enemies' attack by 30% for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Kamado Nezuko",
+      "release_year": 2023,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 28,
+      "raw_English": "Dispels enemies' buffs.",
+      "message_id": "1352375617827377259",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1352375617827377259",
+      "raw_English_file": "Supporter\\Kamado Nezuko\\sources\\1352375617827377259-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Dispels enemies' buffs.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Dispels enemies' buffs."
+      },
+      "cleanse_or_dispel": {
+        "category": "DISPEL_BUFFS",
+        "target_wording": "Dispels enemies' buffs.",
+        "not_Expel_Dispel_CC_identity": true
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Kamado Nezuko",
+      "release_year": 2023,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 29,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1352375617827377259",
+      "message_link": "https://discord.com/channels/606786856411201566/1351949584322265098/1352375617827377259",
+      "raw_English_file": "Supporter\\Kamado Nezuko\\sources\\1352375617827377259-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Restores 68 self fury, 30 for allies.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Restores 68 self fury, 30 for allies."
+      },
+      "Fury_resource_effect": {
+        "exact_raw_wording": "Restores 68 self fury, 30 for allies.",
+        "instant_resource_change": true,
+        "no_reset_consumption_rule_inferred": true
+      },
+      "resolved_review_items": []
+    }
+  ],
+  "carried_residual_items": [],
+  "review_provenance": {
+    "semantic_reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "administrative_acceptance": "ACCEPTED",
+    "date": "2026-10-02",
+    "evidence": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    }
+  },
+  "classification_policy": "Existing catalogue stats AND statuses lists read separately; existing identities only, no newly created ids.",
+  "resolved_review_items": [
+    "R2023-01",
+    "R2023-02",
+    "R2023-04"
+  ],
+  "reconciliation": {
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "date": "2026-10-02",
+    "user_acceptance": "ACCEPTED",
+    "knowledge_status": "USER_CONFIRMED_CURRENT",
+    "provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    },
+    "history_snapshot": "batches/2023/reconciliation/before/Supporter\\Kamado Nezuko\\manifest.json",
+    "active_review_questions": [
+      "R2023-05",
+      "R2023-11"
+    ],
+    "blocking_review_questions": 0,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "source_issues_preserved": true,
+    "no_application_import": true,
+    "acceptance_provenance": "batches/2023/acceptance/USER-ACCEPTANCE.json"
+  },
+  "reviewed_at": "2026-10-02"
+}

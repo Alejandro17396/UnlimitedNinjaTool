@@ -1,0 +1,338 @@
+{
+  "schema_version": "0.3",
+  "kind": "ninja_definition",
+  "id": "ninja:source_1351940933733715979",
+  "name": "Warlord Sakura",
+  "role": "ASSAULTER",
+  "combat_type": "TAIJUTSU",
+  "base_attributes": {
+    "force": {
+      "value": 41000,
+      "growth": 41
+    },
+    "chakra": {
+      "value": 25000,
+      "growth": 25
+    },
+    "agility": {
+      "value": 39000,
+      "growth": 39
+    },
+    "power": {
+      "value": 400000,
+      "growth": 40
+    }
+  },
+  "talent": {
+    "name": "Sakura Illusion-Burst",
+    "original_text": {
+      "text": "Sakura Illusion-Burst\nIncreases self force, agility, and hp (60%), 86% speed, 65% damage rate, and 65% avoid injury.\nIncreases all allies' speed by 112%, final damage reduction by 30%, and final damage dealt by 30%.\nIncreases ally vanguard/assaulters/supporters hp by 30%/50%/50%.\nDecreases enemies' attack and damage rate by 30%.\nEvery 10% hp loss increases all allies' ignore defense by 10%, and crit rate by 5% (can exceed cap).\nAfter being attacked, 40% chance to remove all enemies' buffs, and 30% chance to make self and vanguard enter bond state for 2 rounds.\nImmune to 55% control rate, 150% reflect rate, chaos, charm, and death seed.",
+      "language": "en",
+      "provenance": "https://discord.com/channels/606786856411201566/1351940933733715979/1354160221924364420"
+    },
+    "effects": [
+      {
+        "id": "effect:intake:ninja_source_1351940933733715979:df1be8a2647d8ac4:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:force",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:agility",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 86.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 65.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 65.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self force, agility, and hp (60%), 86% speed, 65% damage rate, and 65% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351940933733715979:e4bcacab6f053a9e:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 112.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 112%, final damage reduction by 30%, and final damage dealt by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351940933733715979:8150688542976edc:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:final_damage_reduction",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 112%, final damage reduction by 30%, and final damage dealt by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351940933733715979:240de9959c41b714:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:final_damage",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 112%, final damage reduction by 30%, and final damage dealt by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351940933733715979:c53948b0f421c266:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemies' attack and damage rate by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351940933733715979:088a921baa997d77:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 55.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:reflect_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 150.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Immune to 55% control rate, 150% reflect rate, chaos, charm, and death seed."
+      }
+    ],
+    "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown."
+  },
+  "skills": [
+    {
+      "name": "Sakura Illusion-Slash",
+      "original_text": {
+        "text": "Sakura Illusion-Slash\nAttacks all enemies with 320% growth rate.\n90% rate to chaos enemies for 2 rounds.\n100% rate to charm enemy assaulters for 2 rounds.\nMakes self and ally vanguard enter shatter storm for 2 rounds.\nDispels all allies' debuffs.\nDecreases enemies' attack and damage rate by 30% for 2 rounds.\nRestores 68 self fury, and 30 for allies.\n\nCharm\n\nUncleansable chaos effect, and increases 120% final damage and damage rate.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351940933733715979/1354160221924364420"
+      },
+      "effects": [],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "id": "skill:ninja_source_1351940933733715979:1"
+    }
+  ],
+  "talent_awakenings": [
+    {
+      "stage": "AW1",
+      "name": "Talent Awakening 1",
+      "original_text": {
+        "text": "Talent Awakening 1\n\nIncreases ally vanguard's speed by 8%, and attack by 30%.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351940933733715979/1354160221924364420"
+      },
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:ninja_source_1351940933733715979:aw1",
+          "effects": [
+            {
+              "id": "effect:intake:ninja_source_1351940933733715979:c52d8547e1252afc:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "ALLY",
+                "selection": "ALL",
+                "include_self": true,
+                "roles": [
+                  "VANGUARD"
+                ]
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:speed",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 8.0,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Increases ally vanguard's speed by 8%, and attack by 30%."
+            },
+            {
+              "id": "effect:intake:ninja_source_1351940933733715979:d7c2ae933abb24bf:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "ALLY",
+                "selection": "ALL",
+                "include_self": true,
+                "roles": [
+                  "VANGUARD"
+                ]
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30.0,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Increases ally vanguard's speed by 8%, and attack by 30%."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "editorial_notes": [
+    {
+      "field": "effects",
+      "source": "Intake + user import policy, 2026-10-03",
+      "validation": "Source retained; pending mechanics excluded from static totals",
+      "note": "These source clauses require additional representation. Their supported contributions are structured; remaining target/stat semantics stay documented and are excluded from static totals: Increases ally vanguard/assaulters/supporters hp by 30%/50%/50%."
+    }
+  ],
+  "biography": "This is the fusion of beauty and power, I am ready to accept any challenge!",
+  "catalogue_identity": {
+    "namespace": "discord-role-thread",
+    "key": "1351940933733715979"
+  },
+  "release_year": 2022,
+  "release_month": 4,
+  "rating": "SSS"
+}

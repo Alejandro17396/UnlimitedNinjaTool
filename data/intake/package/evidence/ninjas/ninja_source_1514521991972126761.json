@@ -1,0 +1,2722 @@
+{
+  "release_month": 6,
+  "release_year": 2026,
+  "release_order_name": "Hinata (Soccer Star)",
+  "intake_name": "Hinata (Soccer Star)",
+  "role": "Vanguard",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "NEEDS_REVIEW",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457505922748537",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+      "posted_at": "2025-10-16T19:00:08.869Z",
+      "edited_at_observed_local": "2026-09-07 13:17 Europe/Madrid",
+      "capture_date": "2026-10-03",
+      "raw_English_line": "Hinata (Soccer Star) (June 2026)"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1514521991972126761",
+      "message_id": "1514580708369367190",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "posted_at": "2026-06-11T10:43:00.424Z",
+      "purpose": "English kit text reused from pilot"
+    },
+    {
+      "message_id": "1533043715831107676",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1533043715831107676",
+      "posted_at": "2026-08-01T09:28:24.429Z",
+      "purpose": "Original role asset",
+      "reused_from_pilot": true
+    },
+    {
+      "message_id": "1533043771460288592",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1533043771460288592",
+      "posted_at": "2026-08-01T09:28:37.692Z",
+      "purpose": "Original role asset",
+      "reused_from_pilot": true
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "1.png",
+      "relative_path": "sources\\1.png",
+      "message_id": "1533043715831107676",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1533043715831107676",
+      "posted_at": "2026-08-01T09:28:24.429Z",
+      "attachment_id": "1533043715923378196",
+      "download_url": "https://cdn.discordapp.com/attachments/1514521991972126761/1533043715923378196/1.png?ex=6ac021f8&is=6abed078&hm=0e6f50d5fa5128768a819fc111968d4af8923637bd582ea44df6d267cdaf8a09&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1514521991972126761/1533043715923378196/1.png",
+      "sha256": "66dce0ed91f9a6f3735e58eaecdca2f88861df44659018b54280880ecea508fe",
+      "bytes": 194588,
+      "original_intact": true,
+      "format": "PNG",
+      "width": 395,
+      "height": 385,
+      "frames": 1,
+      "reused_from_pilot": true,
+      "pilot_source": "<local>\\UnlimitedNinjaIntake\\discord-pilot-ninjas\\Vanguard\\Hinata (Soccer Star)\\sources\\1.png",
+      "purpose": "Original role asset"
+    },
+    {
+      "filename": "hinatasoccer.gif",
+      "relative_path": "skill\\hinatasoccer.gif",
+      "message_id": "1533043771460288592",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1533043771460288592",
+      "posted_at": "2026-08-01T09:28:37.692Z",
+      "attachment_id": "1533043771179143258",
+      "download_url": "https://cdn.discordapp.com/attachments/1514521991972126761/1533043771179143258/hinatasoccer.gif?ex=6ac02205&is=6abed085&hm=9131ba78332204abecf9f87d286045869819c8ebe21885a62aa99d8b858897eb&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1514521991972126761/1533043771179143258/hinatasoccer.gif",
+      "sha256": "0de215f113b19b21c46f4fe8490e10d57eceaf982ec7140334913fc921b32732",
+      "bytes": 11362660,
+      "original_intact": true,
+      "format": "GIF",
+      "width": 1249,
+      "height": 640,
+      "frames": 154,
+      "reused_from_pilot": true,
+      "pilot_source": "<local>\\UnlimitedNinjaIntake\\discord-pilot-ninjas\\Vanguard\\Hinata (Soccer Star)\\skill\\hinatasoccer.gif",
+      "purpose": "Original role asset"
+    }
+  ],
+  "unresolved_review_items": [
+    "R2023-11"
+  ],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-14",
+    "DG-16",
+    "DG-18",
+    "DG-19",
+    "DG-26"
+  ],
+  "source_issues": [
+    "S2026-01",
+    "S2026-02",
+    "S2026-07"
+  ],
+  "thread_name": "Hinata (Soccer Star)",
+  "thread_id": "1514521991972126761",
+  "capture_date": "2026-10-03",
+  "source_channel_id": "1351896153473683478",
+  "source_priority": "Role channel primary; supplementary official assets and discrepancies preserved.",
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351896153473683478",
+    "thread_id": "1514521991972126761",
+    "thread_name": "Hinata (Soccer Star)",
+    "message_link": "https://discord.com/channels/606786856411201566/1351896153473683478/threads/1514521991972126761",
+    "evidence": "Pilot role-channel evidence, reverified live during2026 acquisition"
+  },
+  "raw_sources": [
+    {
+      "messageId": "1514580708369367190",
+      "messageLink": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "postedAt": "2026-06-11T10:43:00.424Z",
+      "raw_English_file": "sources\\1514580708369367190-raw-English.txt",
+      "sha256": "3b8b248c32f893fadc57e577fb2b97f54df6650bdbe6cd2205f855ec86bb12df",
+      "capture_method": "Rendered Discord message; English wording unchanged. Only accessibility commas, UI edit labels and surplus layout blank lines excluded. No translation, expansion, stat/effect creation or NinjaDefinition conversion.",
+      "reused_from_pilot": true,
+      "pilot_normalized_fnv1a": "853c700e"
+    }
+  ],
+  "normalized_notes": [
+    "Pilot raw files/originals/portrait reused byte-for-byte; accumulated vocabulary supersedes only interpretation, never raw evidence.",
+    {
+      "knowledge": "ACCUMULATED_CONFIRMED / SOURCE_EXPLICIT",
+      "scope": "2026 ACQUISITION; no2026 reconciliation",
+      "generic_Attack": "Both Physical and Strategy Attack",
+      "generic_Defense": "Both Physical and Strategy Defense",
+      "probability_scope": "Exact evidence only; remaining group cases UNKNOWN",
+      "raw_source_unchanged": true
+    },
+    {
+      "date": "2026-10-03",
+      "phase": "2026 RECONCILIATION",
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "resolved_case_scopes": [],
+      "scope_policy": "Exact cases only; five carried residuals unchanged; original sources intact.",
+      "batch_status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS; administrative acceptance pending"
+    }
+  ],
+  "excluded_duplicate_messages": [
+    {
+      "id": "1514628476609626186",
+      "link": "https://discord.com/channels/606786856411201566/1514521991972126761/1514628476609626186",
+      "reason": "Spanish duplicate excluded; English source retained."
+    }
+  ],
+  "raw_section_headings": [
+    "Mystical Palm",
+    "Talent awakening 1: Twin Lion Fists",
+    "Talent awakening 2: Twin Lion Strike",
+    "Eight Trigrams: Rift"
+  ],
+  "pilot_evidence": "batches/2026/research/pilot-evidence/Hinata (Soccer Star)/manifest.json",
+  "source_comparison_notes": [],
+  "reconciliation": {
+    "phase": "2026 RECONCILIATION",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "date": "2026-10-03",
+    "user_acceptance": "PENDING",
+    "administrative_acceptance": "PENDING",
+    "provenance": "batches/2026/reconciliation/clarification-provenance.json",
+    "active_new2026_review_questions": 0,
+    "carried_residual_questions": 5,
+    "blocking_review_questions": 0,
+    "raw_sources_unchanged": true
+  },
+  "batch": {
+    "year": 2026,
+    "acquisition": "COMPLETE",
+    "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "ending_release": "Sasuke (Taka)"
+  },
+  "portrait": {
+    "relative_path": "portrait\\Hinata (Soccer Star)-portrait.png",
+    "source_relative_path": "sources\\1.png",
+    "source_sha256": "66dce0ed91f9a6f3735e58eaecdca2f88861df44659018b54280880ecea508fe",
+    "crop_box": [
+      27,
+      26,
+      106,
+      95
+    ],
+    "method": "Individually inspected image; pixel crop without resampling.",
+    "sha256": "ccca981a9e16e32f4ef7576e337e7c01d4fbb031b2e34d187c147e374f5b8c64",
+    "width": 79,
+    "height": 69,
+    "reused_from_pilot": true
+  },
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "other_animation_GIFs": 0,
+    "portrait": "EXTRACTED",
+    "normal_skill": "MISSING / UNRESOLVED",
+    "skill_name": "FOUND"
+  },
+  "base_information": {
+    "Type": "Great Jutsu",
+    "Formation": "Vanguard",
+    "Rating": "SSR",
+    "Source": "Other",
+    "source_card_name": "Hinata [SoccerStar]",
+    "source_asset": "sources\\1.png",
+    "sha256": "66dce0ed91f9a6f3735e58eaecdca2f88861df44659018b54280880ecea508fe",
+    "capture_method": "Manual reading of visible source card; source image authoritative. Source name typography preserved as transcribed."
+  },
+  "stats": {
+    "Force": {
+      "value": 44000,
+      "growth_rate": 44,
+      "source_asset": "sources\\1.png"
+    },
+    "Chakra": {
+      "value": 34500,
+      "growth_rate": 34.5,
+      "source_asset": "sources\\1.png"
+    },
+    "Agility": {
+      "value": 43500,
+      "growth_rate": 43.5,
+      "source_asset": "sources\\1.png"
+    },
+    "HP": {
+      "value": 330000,
+      "growth_rate": 33,
+      "source_asset": "sources\\1.png"
+    }
+  },
+  "card_titles": {
+    "Talent": "Mystical Palm",
+    "Skill": "Eight Trigrams: Rift",
+    "role_skill_heading": "Skill: Eight Trigrams: Rift",
+    "title_discrepancy": false
+  },
+  "normal_skill_structure": {
+    "status": "MISSING / UNRESOLVED",
+    "note": "Normal Skill/normal attack not separately described in consulted role post; no fabricated section.",
+    "normal_offensive_basis": "PHYSICAL_ATTACK",
+    "basis_evidence": "User-confirmed Hinata primary Physical Attack in pilot"
+  },
+  "source_set_status": "CORE_COMPLETE_WITH_EXPLICIT_SOURCE_LIMITATIONS",
+  "structured_extraction": [
+    {
+      "ninja": "Hinata (Soccer Star)",
+      "release_year": 2026,
+      "release_month": 6,
+      "role": "Vanguard",
+      "line": 1,
+      "raw_English": "Mystical Palm",
+      "message_id": "1514580708369367190",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_English_file": "Vanguard\\Hinata (Soccer Star)\\sources\\1514580708369367190-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Mystical Palm",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "Hinata (Soccer Star)",
+      "release_year": 2026,
+      "release_month": 6,
+      "role": "Vanguard",
+      "line": 2,
+      "raw_English": "Increases self force, chakra, agility (60%), power (80%), 87% speed, 75% damage rate, 75% avoid injury, and attack by 10%.",
+      "message_id": "1514580708369367190",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_English_file": "Vanguard\\Hinata (Soccer Star)\\sources\\1514580708369367190-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Mystical Palm",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "power",
+          "canonical_concept": "Power",
+          "category": "STAT",
+          "current_application_identity": "stat:power",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "category": "STAT",
+          "current_application_identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "force",
+          "canonical_concept": "Force",
+          "category": "STAT",
+          "current_application_identity": "stat:force",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "chakra",
+          "canonical_concept": "Chakra",
+          "category": "STAT",
+          "current_application_identity": "stat:chakra",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases self force, chakra, agility (60%), power (80%), 87% speed, 75% damage rate, 75% avoid injury, and attack by 10%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          60.0,
+          80.0,
+          87.0,
+          75.0,
+          75.0,
+          10.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Force",
+                "Chakra",
+                "Agility"
+              ],
+              "source_percent": 60,
+              "operation": "INCREASE",
+              "unit": "SOURCE_PERCENT",
+              "source_group_parentheses": true
+            },
+            {
+              "concepts": [
+                "Power",
+                "Avoid Injury Rate",
+                "Damage Rate",
+                "Speed",
+                "Agility",
+                "Force",
+                "Chakra",
+                "Attack"
+              ],
+              "source_percent": 10,
+              "operation": "INCREASE",
+              "raw_segment": " self force, chakra, agility (60%), power (80%), 87% speed, 75% damage rate, 75% avoid injury, and attack by 10%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 87,
+              "operation": "INCREASE",
+              "raw_segment": "87% speed",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 75,
+              "operation": "INCREASE",
+              "raw_segment": "75% damage rate",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Avoid Injury Rate"
+              ],
+              "source_percent": 75,
+              "operation": "INCREASE",
+              "raw_segment": "75% avoid injury",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Power"
+              ],
+              "source_percent": 80,
+              "operation": "INCREASE",
+              "unit": "SOURCE_PERCENT",
+              "raw_segment": "power (80%)"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases self force, chakra, agility (60%), power (80%), 87% speed, 75% damage rate, 75% avoid injury, and attack by 10%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "SELF"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Hinata (Soccer Star)",
+      "release_year": 2026,
+      "release_month": 6,
+      "role": "Vanguard",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 118%, attack by 30%, damage rate by 30%, final damage by 30%, final damage reduction by 30%, and hp by 40%.",
+      "message_id": "1514580708369367190",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_English_file": "Vanguard\\Hinata (Soccer Star)\\sources\\1514580708369367190-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Mystical Palm",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "final damage reduction",
+          "canonical_concept": "Final Damage Reduction",
+          "category": "STAT",
+          "current_application_identity": "stat:final_damage_reduction",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "final damage",
+          "canonical_concept": "Final Damage",
+          "category": "STAT",
+          "current_application_identity": "stat:final_damage",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases all allies' speed by 118%, attack by 30%, damage rate by 30%, final damage by 30%, final damage reduction by 30%, and hp by 40%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          118.0,
+          30.0,
+          30.0,
+          30.0,
+          30.0,
+          40.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 118,
+              "operation": "INCREASE",
+              "raw_segment": " all allies' speed by 118%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", attack by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", damage rate by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Final Damage"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", final damage by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Final Damage Reduction"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", final damage reduction by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "HP"
+              ],
+              "source_percent": 40,
+              "operation": "INCREASE",
+              "raw_segment": ", and hp by 40%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases all allies' speed by 118%, attack by 30%, damage rate by 30%, final damage by 30%, final damage reduction by 30%, and hp by 40%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Hinata (Soccer Star)",
+      "release_year": 2026,
+      "release_month": 6,
+      "role": "Vanguard",
+      "line": 4,
+      "raw_English": "Increases self total damage received by 50%.",
+      "message_id": "1514580708369367190",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_English_file": "Vanguard\\Hinata (Soccer Star)\\sources\\1514580708369367190-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Mystical Palm",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Increases self total damage received by 50%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          50.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIER",
+          "concept": "Final Damage Reduction",
+          "application_stat_identity": "stat:final_damage_reduction",
+          "target": "SELF",
+          "percentage_points": -50,
+          "negative_FDR_valid": true,
+          "evidence": "USER_CONFIRMED pilot and accepted2020 domain rule; raw retained"
+        }
+      ]
+    },
+    {
+      "ninja": "Hinata (Soccer Star)",
+      "release_year": 2026,
+      "release_month": 6,
+      "role": "Vanguard",
+      "line": 5,
+      "raw_English": "Decreases the highest control resistance enemy's control resistance by 5%, and increases the highest control resistance ally's control resistance by 5%.",
+      "message_id": "1514580708369367190",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_English_file": "Vanguard\\Hinata (Soccer Star)\\sources\\1514580708369367190-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Mystical Palm",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [
+        "R2023-11"
+      ],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "control resistance",
+          "canonical_concept": "CC Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "control resistance",
+          "canonical_concept": "CC Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "control resistance",
+          "canonical_concept": "CC Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "control resistance",
+          "canonical_concept": "CC Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases the highest control resistance enemy's control resistance by 5%, and increases the highest control resistance ally's control resistance by 5%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [
+          {
+            "raw_selector": "highest control resistance",
+            "ranking_metric": "CC_RESISTANCE",
+            "direction": "MAX",
+            "exact_tie": "UNKNOWN",
+            "residual": "R2023-11"
+          }
+        ],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY_AND_ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          5.0,
+          5.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "CC Resistance"
+              ],
+              "source_percent": 5,
+              "operation": "DECREASE",
+              "raw_segment": " the highest control resistance enemy's control resistance by 5%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "CC Resistance"
+              ],
+              "source_percent": 5,
+              "operation": "INCREASE",
+              "raw_segment": " the highest control resistance ally's control resistance by 5%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases the highest control resistance enemy's control resistance by 5%, and increases the highest control resistance ally's control resistance by 5%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [
+              {
+                "raw_selector": "highest control resistance",
+                "ranking_metric": "CC_RESISTANCE",
+                "direction": "MAX",
+                "exact_tie": "UNKNOWN",
+                "residual": "R2023-11"
+              }
+            ],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY_AND_ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Hinata (Soccer Star)",
+      "release_year": 2026,
+      "release_month": 6,
+      "role": "Vanguard",
+      "line": 6,
+      "raw_English": "Decreases all enemies' aid rate by 15%.",
+      "message_id": "1514580708369367190",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_English_file": "Vanguard\\Hinata (Soccer Star)\\sources\\1514580708369367190-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Mystical Palm",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "aid rate",
+          "canonical_concept": "Aid Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:aid_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases all enemies' aid rate by 15%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          15.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Aid Rate"
+              ],
+              "source_percent": 15,
+              "operation": "DECREASE",
+              "raw_segment": " all enemies' aid rate by 15%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases all enemies' aid rate by 15%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Hinata (Soccer Star)",
+      "release_year": 2026,
+      "release_month": 6,
+      "role": "Vanguard",
+      "line": 7,
+      "raw_English": "For every 10% self hp loss, increases all allies' attack by 3% and final damage reduction by 5%.",
+      "message_id": "1514580708369367190",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_English_file": "Vanguard\\Hinata (Soccer Star)\\sources\\1514580708369367190-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Mystical Palm",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "final damage reduction",
+          "canonical_concept": "Final Damage Reduction",
+          "category": "STAT",
+          "current_application_identity": "stat:final_damage_reduction",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "For every 10% self hp loss, increases all allies' attack by 3% and final damage reduction by 5%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF_AND_ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          10.0,
+          3.0,
+          5.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [
+        {
+          "kind": "CURRENT_MISSING_MAX_HP_THRESHOLDS",
+          "threshold_percentage": 10,
+          "active_count": "floor(((MAX_HP-CURRENT_HP)/MAX_HP*100)/10)",
+          "historical_permanent_stacks": false,
+          "healing_deactivates_thresholds": true,
+          "evidence": "2020 USER_CONFIRMED; exact targets from source retained"
+        }
+      ],
+      "trigger": "DYNAMIC_HP_THRESHOLD_REEVALUATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 3,
+              "operation": "INCREASE",
+              "raw_segment": " all allies' attack by 3%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Final Damage Reduction"
+              ],
+              "source_percent": 5,
+              "operation": "INCREASE",
+              "raw_segment": " and final damage reduction by 5%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "For every 10% self hp loss, increases all allies' attack by 3% and final damage reduction by 5%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "SELF_AND_ALLY"
+          },
+          "raw_target_groups_retained": true
+        },
+        {
+          "kind": "DYNAMIC_THRESHOLD_MODIFIERS",
+          "basis": "CURRENT_MISSING_MAX_HP",
+          "threshold_percent": 10,
+          "targets_and_bonuses": "For every 10% self hp loss, increases all allies' attack by 3% and final damage reduction by 5%.",
+          "healing_reduces_active_threshold_count": true
+        }
+      ]
+    },
+    {
+      "ninja": "Hinata (Soccer Star)",
+      "release_year": 2026,
+      "release_month": 6,
+      "role": "Vanguard",
+      "line": 8,
+      "raw_English": "Immune to 55% control rate, 150% reflect rate, super dodge, s-super dodge, death seed, fury reduction, upwind state, weakened state, poisonous wind, and corrosion state.",
+      "message_id": "1514580708369367190",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_English_file": "Vanguard\\Hinata (Soccer Star)\\sources\\1514580708369367190-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Mystical Palm",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "s-super dodge",
+          "source_span": [
+            60,
+            73
+          ],
+          "canonical_concept": "S-Super Dodge",
+          "category": "STATUS",
+          "current_application_identity": "status:s_super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "super dodge",
+          "source_span": [
+            47,
+            58
+          ],
+          "canonical_concept": "Super Dodge",
+          "category": "STATUS",
+          "current_application_identity": "status:super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "CLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "upwind",
+          "source_span": [
+            103,
+            109
+          ],
+          "canonical_concept": "Upwind State",
+          "category": "STATUS",
+          "current_application_identity": "status:upwind",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "weakened state",
+          "source_span": [
+            117,
+            131
+          ],
+          "canonical_concept": "Weakened State",
+          "category": "STATUS",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "corrosion",
+          "source_span": [
+            153,
+            162
+          ],
+          "canonical_concept": "Corrosion State",
+          "category": "STATUS",
+          "current_application_identity": "status:corrosion",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "poisonous wind",
+          "source_span": [
+            133,
+            147
+          ],
+          "canonical_concept": "Poisonous Wind",
+          "category": "STATUS",
+          "current_application_identity": "status:poisonous_wind",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": true
+        },
+        {
+          "raw_term": "death seed",
+          "source_span": [
+            75,
+            85
+          ],
+          "canonical_concept": "Death Seed",
+          "category": "STATUS",
+          "current_application_identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "CC Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Immune to 55% control rate, 150% reflect rate, super dodge, s-super dodge, death seed, fury reduction, upwind state, weakened state, poisonous wind, and corrosion state.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SOURCE_UNSPECIFIED"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          55.0,
+          150.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "IMMUNITY_OR_RESISTANCE",
+          "percentage_resistances": [
+            {
+              "raw_term": "reflect rate",
+              "canonical_concept": "Reflect Resistance",
+              "category": "STAT",
+              "current_application_identity": "stat:reflect_resistance",
+              "classification": "KNOWN_ALIAS",
+              "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+            },
+            {
+              "raw_term": "control rate",
+              "canonical_concept": "CC Resistance",
+              "category": "STAT",
+              "current_application_identity": "stat:control_resistance",
+              "classification": "KNOWN_ALIAS",
+              "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+            }
+          ],
+          "absolute_status_immunities": [
+            "Upwind State",
+            "Weakened State",
+            "Corrosion State",
+            "Poisonous Wind",
+            "Death Seed"
+          ],
+          "attacker_bypass_states": [
+            "S-Super Dodge",
+            "Super Dodge"
+          ],
+          "absolute_mechanic_immunities": [
+            "FURY_REDUCTION"
+          ],
+          "bypass_note": "Immune to enemy Super Dodge/S-Super Dodge is the accepted attacking bypass mechanic, not an allied status immunity or Dodge Rate modifier.",
+          "do_not_convert_percent_resistance_to_absolute_state": true
+        }
+      ]
+    },
+    {
+      "ninja": "Hinata (Soccer Star)",
+      "release_year": 2026,
+      "release_month": 6,
+      "role": "Vanguard",
+      "line": 10,
+      "raw_English": "Talent awakening 1: Twin Lion Fists",
+      "message_id": "1514580708369367190",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_English_file": "Vanguard\\Hinata (Soccer Star)\\sources\\1514580708369367190-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent awakening 1: Twin Lion Fists",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "Hinata (Soccer Star)",
+      "release_year": 2026,
+      "release_month": 6,
+      "role": "Vanguard",
+      "line": 11,
+      "raw_English": "Increases all allies' attack by 5%, punch rate by 25%, and control rate by 30%.",
+      "message_id": "1514580708369367190",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_English_file": "Vanguard\\Hinata (Soccer Star)\\sources\\1514580708369367190-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent awakening 1: Twin Lion Fists",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "Control Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:control_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "punch rate",
+          "canonical_concept": "Punch Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:punch_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases all allies' attack by 5%, punch rate by 25%, and control rate by 30%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          5.0,
+          25.0,
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "AWAKENING_ACTIVE",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 5,
+              "operation": "INCREASE",
+              "raw_segment": " all allies' attack by 5%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Punch Rate"
+              ],
+              "source_percent": 25,
+              "operation": "INCREASE",
+              "raw_segment": ", punch rate by 25%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Control Rate"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", and control rate by 30%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases all allies' attack by 5%, punch rate by 25%, and control rate by 30%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Hinata (Soccer Star)",
+      "release_year": 2026,
+      "release_month": 6,
+      "role": "Vanguard",
+      "line": 12,
+      "raw_English": "Decreases all enemies' attack by 15%, aid rate by 15%, and defenses by 40%.",
+      "message_id": "1514580708369367190",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_English_file": "Vanguard\\Hinata (Soccer Star)\\sources\\1514580708369367190-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent awakening 1: Twin Lion Fists",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "aid rate",
+          "canonical_concept": "Aid Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:aid_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "category": "STAT_MODIFIER",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "semantics": "Generic Defense modifies Physical Defense and Strategy Defense; do not expand the raw source.",
+          "evidence": "USER_CONFIRMED_CURRENT, prior batch rules"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases all enemies' attack by 15%, aid rate by 15%, and defenses by 40%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          15.0,
+          15.0,
+          40.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "AWAKENING_ACTIVE",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 15,
+              "operation": "DECREASE",
+              "raw_segment": " all enemies' attack by 15%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Aid Rate"
+              ],
+              "source_percent": 15,
+              "operation": "DECREASE",
+              "raw_segment": ", aid rate by 15%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Defense"
+              ],
+              "source_percent": 40,
+              "operation": "DECREASE",
+              "raw_segment": ", and defenses by 40%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases all enemies' attack by 15%, aid rate by 15%, and defenses by 40%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Hinata (Soccer Star)",
+      "release_year": 2026,
+      "release_month": 6,
+      "role": "Vanguard",
+      "line": 14,
+      "raw_English": "Talent awakening 2: Twin Lion Strike",
+      "message_id": "1514580708369367190",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_English_file": "Vanguard\\Hinata (Soccer Star)\\sources\\1514580708369367190-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent awakening 2: Twin Lion Strike",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "Hinata (Soccer Star)",
+      "release_year": 2026,
+      "release_month": 6,
+      "role": "Vanguard",
+      "line": 15,
+      "raw_English": "Increases all allies' control resistance by 25%, defenses by 30%, and resistance to ignore defense by 30%.",
+      "message_id": "1514580708369367190",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_English_file": "Vanguard\\Hinata (Soccer Star)\\sources\\1514580708369367190-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent awakening 2: Twin Lion Strike",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "resistance to ignore defense",
+          "canonical_concept": "Resistance to Ignore Defense",
+          "category": "STAT",
+          "current_application_identity": "stat:resistance_to_ignore_defense",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "control resistance",
+          "canonical_concept": "CC Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "category": "STAT_MODIFIER",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "semantics": "Generic Defense modifies Physical Defense and Strategy Defense; do not expand the raw source.",
+          "evidence": "USER_CONFIRMED_CURRENT, prior batch rules"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases all allies' control resistance by 25%, defenses by 30%, and resistance to ignore defense by 30%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          25.0,
+          30.0,
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "AWAKENING_ACTIVE",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "CC Resistance"
+              ],
+              "source_percent": 25,
+              "operation": "INCREASE",
+              "raw_segment": " all allies' control resistance by 25%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Defense"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", defenses by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Resistance to Ignore Defense"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", and resistance to ignore defense by 30%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases all allies' control resistance by 25%, defenses by 30%, and resistance to ignore defense by 30%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Hinata (Soccer Star)",
+      "release_year": 2026,
+      "release_month": 6,
+      "role": "Vanguard",
+      "line": 16,
+      "raw_English": "Decreases all enemies' attack by 30%, punch rate by 45%, and damage rate by 50%.",
+      "message_id": "1514580708369367190",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_English_file": "Vanguard\\Hinata (Soccer Star)\\sources\\1514580708369367190-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent awakening 2: Twin Lion Strike",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "punch rate",
+          "canonical_concept": "Punch Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:punch_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases all enemies' attack by 30%, punch rate by 45%, and damage rate by 50%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          30.0,
+          45.0,
+          50.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "AWAKENING_ACTIVE",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 30,
+              "operation": "DECREASE",
+              "raw_segment": " all enemies' attack by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Punch Rate"
+              ],
+              "source_percent": 45,
+              "operation": "DECREASE",
+              "raw_segment": ", punch rate by 45%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 50,
+              "operation": "DECREASE",
+              "raw_segment": ", and damage rate by 50%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases all enemies' attack by 30%, punch rate by 45%, and damage rate by 50%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Hinata (Soccer Star)",
+      "release_year": 2026,
+      "release_month": 6,
+      "role": "Vanguard",
+      "line": 18,
+      "raw_English": "(NOTE: The effects of Lvl 2 awakening replace the effects of Lvl 1 awakening)",
+      "message_id": "1514580708369367190",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_English_file": "Vanguard\\Hinata (Soccer Star)\\sources\\1514580708369367190-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent awakening 2: Twin Lion Strike",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "(NOTE: The effects of Lvl 2 awakening replace the effects of Lvl 1 awakening)",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SOURCE_UNSPECIFIED"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "AWAKENING_ACTIVE",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "AWAKENING_REPLACEMENT",
+          "relationship": "TALENT_LEVEL_2_REPLACES_LEVEL_1",
+          "not_double_application": true,
+          "evidence": "SOURCE_EXPLICIT"
+        }
+      ]
+    },
+    {
+      "ninja": "Hinata (Soccer Star)",
+      "release_year": 2026,
+      "release_month": 6,
+      "role": "Vanguard",
+      "line": 20,
+      "raw_English": "Skill: Eight Trigrams: Rift",
+      "message_id": "1514580708369367190",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_English_file": "Vanguard\\Hinata (Soccer Star)\\sources\\1514580708369367190-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Skill: Eight Trigrams: Rift",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "Hinata (Soccer Star)",
+      "release_year": 2026,
+      "release_month": 6,
+      "role": "Vanguard",
+      "line": 21,
+      "raw_English": "Attacks all enemies with 300% growth rate.",
+      "message_id": "1514580708369367190",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_English_file": "Vanguard\\Hinata (Soccer Star)\\sources\\1514580708369367190-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Skill: Eight Trigrams: Rift",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Attacks all enemies with 300% growth rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          300.0
+        ],
+        "growth_coefficients": [
+          300.0
+        ]
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DIRECT_DAMAGE",
+          "coefficient_percent": 300.0,
+          "basis": "PHYSICAL_ATTACK",
+          "targets": {
+            "raw_wording": "Attacks all enemies with 300% growth rate.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "coefficient_not_stat": "Skill Growth Rate",
+          "basis_evidence": "Main card offensive type; Hinata Physical basis confirmed in pilot",
+          "target": "ALL_ENEMIES"
+        }
+      ]
+    },
+    {
+      "ninja": "Hinata (Soccer Star)",
+      "release_year": 2026,
+      "release_month": 6,
+      "role": "Vanguard",
+      "line": 22,
+      "raw_English": "Deals an additional strategy attack based hit to all enemies with 150% growth rate.",
+      "message_id": "1514580708369367190",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_English_file": "Vanguard\\Hinata (Soccer Star)\\sources\\1514580708369367190-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Skill: Eight Trigrams: Rift",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Deals an additional strategy attack based hit to all enemies with 150% growth rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          150.0
+        ],
+        "growth_coefficients": [
+          150.0
+        ]
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DISTINCT_SEQUENTIAL_SECOND_HIT",
+          "basis": "STRATEGY_ATTACK",
+          "coefficient_percent": 150,
+          "target": "ALL_ENEMIES",
+          "timing": "AFTER_FIRST_SKILL_PORTION; selector evaluated at second action",
+          "not_Pierce": true,
+          "evidence": "Explicit source plus confirmed second-hit semantics"
+        }
+      ]
+    },
+    {
+      "ninja": "Hinata (Soccer Star)",
+      "release_year": 2026,
+      "release_month": 6,
+      "role": "Vanguard",
+      "line": 23,
+      "raw_English": "Heals all allies with 50% rate.",
+      "message_id": "1514580708369367190",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_English_file": "Vanguard\\Hinata (Soccer Star)\\sources\\1514580708369367190-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Skill: Eight Trigrams: Rift",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Heals all allies with 50% rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          50.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DIRECT_HEAL",
+          "coefficient_percent": 50.0,
+          "basis": "APPLIER_ATTACK",
+          "target": "ALL_ALLIES",
+          "not_stat_healing_rate": true,
+          "evidence": "2020 USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja": "Hinata (Soccer Star)",
+      "release_year": 2026,
+      "release_month": 6,
+      "role": "Vanguard",
+      "line": 24,
+      "raw_English": "Ally vanguard and assaulters enter pyroblast state for 2 rounds.",
+      "message_id": "1514580708369367190",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_English_file": "Vanguard\\Hinata (Soccer Star)\\sources\\1514580708369367190-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Skill: Eight Trigrams: Rift",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "pyroblast",
+          "source_span": [
+            35,
+            44
+          ],
+          "canonical_concept": "Pyroblast State",
+          "category": "STATUS",
+          "current_application_identity": "status:pyroblast",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "Ally vanguard and assaulters enter pyroblast state for 2 rounds.",
+        "roles": [
+          "Vanguard",
+          "Assaulter"
+        ],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Pyroblast State",
+          "application_identity": "status:pyroblast",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Ally vanguard and assaulters enter pyroblast state for 2 rounds.",
+            "roles": [
+              "Vanguard",
+              "Assaulter"
+            ],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 2
+        }
+      ]
+    },
+    {
+      "ninja": "Hinata (Soccer Star)",
+      "release_year": 2026,
+      "release_month": 6,
+      "role": "Vanguard",
+      "line": 25,
+      "raw_English": "2 random allies enter (20%) Strong state for 2 rounds.",
+      "message_id": "1514580708369367190",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_English_file": "Vanguard\\Hinata (Soccer Star)\\sources\\1514580708369367190-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Skill: Eight Trigrams: Rift",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "Strong state",
+          "source_span": [
+            28,
+            40
+          ],
+          "canonical_concept": "Strong State",
+          "category": "STATUS",
+          "current_application_identity": "status:strong",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "2 random allies enter (20%) Strong state for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ALLY",
+            "raw": "2 random allies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          20.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Strong State",
+          "application_identity": "status:strong",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "2 random allies enter (20%) Strong state for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ALLY",
+                "raw": "2 random allies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 2,
+          "configured_magnitude_percent": 20,
+          "parameter_not_probability": true,
+          "magnitude_origin": "SOURCE_EXPLICIT"
+        }
+      ]
+    },
+    {
+      "ninja": "Hinata (Soccer Star)",
+      "release_year": 2026,
+      "release_month": 6,
+      "role": "Vanguard",
+      "line": 26,
+      "raw_English": "2 random enemies enter (30%) Corrosion state for 2 rounds.",
+      "message_id": "1514580708369367190",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_English_file": "Vanguard\\Hinata (Soccer Star)\\sources\\1514580708369367190-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Skill: Eight Trigrams: Rift",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "Corrosion",
+          "source_span": [
+            29,
+            38
+          ],
+          "canonical_concept": "Corrosion State",
+          "category": "STATUS",
+          "current_application_identity": "status:corrosion",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "2 random enemies enter (30%) Corrosion state for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ENEMY",
+            "raw": "2 random enemies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Corrosion State",
+          "application_identity": "status:corrosion",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "2 random enemies enter (30%) Corrosion state for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ENEMY",
+                "raw": "2 random enemies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2,
+          "configured_magnitude_percent": 30,
+          "parameter_not_probability": true,
+          "magnitude_origin": "SOURCE_EXPLICIT"
+        }
+      ]
+    },
+    {
+      "ninja": "Hinata (Soccer Star)",
+      "release_year": 2026,
+      "release_month": 6,
+      "role": "Vanguard",
+      "line": 27,
+      "raw_English": "Dispels all allies' debuffs.",
+      "message_id": "1514580708369367190",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_English_file": "Vanguard\\Hinata (Soccer Star)\\sources\\1514580708369367190-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Skill: Eight Trigrams: Rift",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Dispels all allies' debuffs.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "CLEANSE_DEBUFFS",
+          "targets": {
+            "raw_wording": "Dispels all allies' debuffs.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "chance_scope": "DETERMINISTIC",
+          "not_Expel_CC": true
+        }
+      ]
+    },
+    {
+      "ninja": "Hinata (Soccer Star)",
+      "release_year": 2026,
+      "release_month": 6,
+      "role": "Vanguard",
+      "line": 28,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1514580708369367190",
+      "message_link": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_English_file": "Vanguard\\Hinata (Soccer Star)\\sources\\1514580708369367190-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Skill: Eight Trigrams: Rift",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Restores 68 self fury, 30 for allies.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF_AND_ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "FURY_RESTORATION",
+          "raw_targets_and_amounts": "Restores 68 self fury, 30 for allies.",
+          "amounts": [
+            68,
+            30
+          ],
+          "avoid_double_counting_self": "Separate self and allies portions retained; no new reset/consumption rule."
+        }
+      ]
+    }
+  ],
+  "kit_sections": [
+    {
+      "section": "TALENT",
+      "title": "Mystical Palm",
+      "source_message": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_clause_count": 7
+    },
+    {
+      "section": "TALENT_AWAKENING",
+      "title": "Talent awakening 1: Twin Lion Fists",
+      "source_message": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_clause_count": 2
+    },
+    {
+      "section": "TALENT_AWAKENING",
+      "title": "Talent awakening 2: Twin Lion Strike",
+      "source_message": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_clause_count": 3
+    },
+    {
+      "section": "SPECIAL_SKILL",
+      "title": "Skill: Eight Trigrams: Rift",
+      "source_message": "https://discord.com/channels/606786856411201566/1514521991972126761/1514580708369367190",
+      "raw_clause_count": 8
+    }
+  ]
+}

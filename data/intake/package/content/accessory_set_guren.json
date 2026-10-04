@@ -1,0 +1,593 @@
+{
+  "schema_version": "0.4",
+  "kind": "accessory_set_definition",
+  "id": "accessory_set:guren",
+  "name": "Guren",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "accessory_piece:guren_headband",
+      "name": "Guren Headband",
+      "slot": "HEADBAND",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 57500
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:guren_necklace",
+      "name": "Guren Necklace",
+      "slot": "NECKLACE",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 57500
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:guren_pendant",
+      "name": "Guren Pendant",
+      "slot": "PENDANT",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 57500
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:guren_amulet",
+      "name": "Guren Amulet",
+      "slot": "AMULET",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 57500
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:guren_bangle",
+      "name": "Guren Bangle",
+      "slot": "BANGLE",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 57500
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:guren_bracelet",
+      "name": "Guren Bracelet",
+      "slot": "BRACELET",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 57500
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:guren_gloves",
+      "name": "Guren Gloves",
+      "slot": "GLOVES",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 575000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:guren_ring",
+      "name": "Guren Ring",
+      "slot": "RING",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 575000
+        }
+      ]
+    }
+  ],
+  "pair_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Decrease enemy CC Rate +30%\nAfter release skill, 40% chance to make all water ninjas enter immune Control State 2 rounds\nAfter been attacked, 30% chance to make ally water ninjas enter Bond State 2 rounds.",
+      "display_text": "CC Resistance +30%.\nAfter using a skill, has a 40% chance to grant CC-free State to all allied Water ninjas for 2 rounds.\nAfter being attacked, has a 30% chance to grant Bond State to all allied Water ninjas for 2 rounds.",
+      "effects": [
+        {
+          "id": "effect:seed:29",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL"
+        },
+        {
+          "id": "effect:seed:27",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "AFTER_SKILL",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ALLY",
+            "selection": "ALL",
+            "include_self": true,
+            "natures": [
+              "WATER"
+            ]
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:cc_free",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "chance": 40,
+          "chance_scope": "PER_ACTIVATION"
+        },
+        {
+          "id": "effect:seed:28",
+          "trigger": "ON_ATTACKED",
+          "resolution_timing": "AFTER_ATTACK_ACTION",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ALLY",
+            "selection": "ALL",
+            "include_self": true,
+            "natures": [
+              "WATER"
+            ]
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:bond",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "chance": 30,
+          "chance_scope": "PER_ACTIVATION",
+          "requires_source_alive": true,
+          "activation_scope": "PER_ATTACK_ACTION"
+        }
+      ],
+      "category": "FORCE",
+      "required_slots": [
+        "HEADBAND",
+        "NECKLACE"
+      ],
+      "editorial_notes": [
+        {
+          "field": "source_text",
+          "source": "Guren BASE user-supplied screenshot",
+          "validation": "User confirmed extraction, 2026-09-28",
+          "note": "Literal source retained independently from normalized display and mechanics."
+        },
+        {
+          "field": "Water targets",
+          "source": "User validation",
+          "validation": "2026-09-28",
+          "note": "All allied Water ninjas includes the wearer only when its Nature is Water."
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Attack +30%\nAfter release skill, 50% chance to make enemies enter Upwind state 2 rounds\nAfter been attacked, 30% chance to make ally water ninjas enter Wind Release 8% 2 rounds.",
+      "display_text": "Attack +30%.\nAfter using a skill, has a 50% chance to inflict Upwind State on all enemies for 2 rounds.\nAfter being attacked, has a 30% chance to grant Wind Release (8%) to all allied Water ninjas for 2 rounds.",
+      "effects": [
+        {
+          "id": "effect:seed:32",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL"
+        },
+        {
+          "id": "effect:seed:30",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "AFTER_SKILL",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:upwind",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "chance": 50,
+          "chance_scope": "PER_ACTIVATION"
+        },
+        {
+          "id": "effect:seed:31",
+          "trigger": "ON_ATTACKED",
+          "resolution_timing": "AFTER_ATTACK_ACTION",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ALLY",
+            "selection": "ALL",
+            "include_self": true,
+            "natures": [
+              "WATER"
+            ]
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:wind_release",
+              "duration_rounds": 2,
+              "magnitude": 8
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "chance": 30,
+          "chance_scope": "PER_ACTIVATION",
+          "requires_source_alive": true,
+          "activation_scope": "PER_ATTACK_ACTION"
+        }
+      ],
+      "editorial_notes": [
+        {
+          "field": "Upwind target",
+          "source": "Guren BASE screenshot",
+          "validation": "User validation, 2026-09-28",
+          "note": "All enemies is supported by wording and accepted by the user; no independent empirical verification."
+        },
+        {
+          "field": "source_text",
+          "source": "Guren BASE user-supplied screenshot",
+          "validation": "User confirmed extraction, 2026-09-28",
+          "note": "Literal source retained independently from normalized display and mechanics."
+        },
+        {
+          "field": "Water targets",
+          "source": "User validation",
+          "validation": "2026-09-28",
+          "note": "All allied Water ninjas includes the wearer only when its Nature is Water."
+        }
+      ],
+      "category": "CHAKRA",
+      "required_slots": [
+        "PENDANT",
+        "AMULET"
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Decrease enemy CC Rate +30%\nAfter release skill, 50% chance to dispel all enemy buffs.\nAfter be attacked, increase ally water ninjas Defence +40% 2 rounds.",
+      "display_text": "CC Resistance +30%.\nAfter using a skill, has a 50% chance to dispel all removable buffs from all enemies.\nAfter being attacked, increases all allied Water ninjas’ Physical Defense and Strategy Defense by 40% for 2 rounds.",
+      "effects": [
+        {
+          "id": "effect:seed:35",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL"
+        },
+        {
+          "id": "effect:seed:33",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "AFTER_SKILL",
+          "lifetime": {
+            "type": "INSTANT"
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "DISPEL_BUFFS",
+              "scope": "ALL_REMOVABLE",
+              "respect_removal_policy": true
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "chance": 50,
+          "chance_scope": "PER_ACTIVATION"
+        },
+        {
+          "id": "effect:seed:34",
+          "trigger": "ON_ATTACKED",
+          "resolution_timing": "AFTER_ATTACK_ACTION",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ALLY",
+            "selection": "ALL",
+            "include_self": true,
+            "natures": [
+              "WATER"
+            ]
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:physical_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 40,
+              "stacking_rule": "ADDITIVE",
+              "removal_policy": "CLEANSABLE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:strategy_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 40,
+              "stacking_rule": "ADDITIVE",
+              "removal_policy": "CLEANSABLE"
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "requires_source_alive": true,
+          "activation_scope": "PER_ATTACK_ACTION"
+        }
+      ],
+      "category": "AGILITY",
+      "required_slots": [
+        "BANGLE",
+        "BRACELET"
+      ],
+      "editorial_notes": [
+        {
+          "field": "source_text",
+          "source": "Guren BASE user-supplied screenshot",
+          "validation": "User confirmed extraction, 2026-09-28",
+          "note": "Literal source retained independently from normalized display and mechanics."
+        },
+        {
+          "field": "Water targets",
+          "source": "User validation",
+          "validation": "2026-09-28",
+          "note": "All allied Water ninjas includes the wearer only when its Nature is Water."
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "HP +30%\nAfter release skill, make ally water ninjas enter Fury Shield 2 rounds.\nAfter be attacked, increase ally water ninjas Damage Rate +50% 2 rounds.",
+      "display_text": "HP +30%.\nAfter using a skill, grants Fury Shield to all allied Water ninjas for 2 rounds.\nAfter being attacked, increases all allied Water ninjas’ Damage Rate by 50% for 2 rounds.",
+      "effects": [
+        {
+          "id": "effect:seed:38",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL"
+        },
+        {
+          "id": "effect:seed:36",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "AFTER_SKILL",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ALLY",
+            "selection": "ALL",
+            "include_self": true,
+            "natures": [
+              "WATER"
+            ]
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:fury_shield",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL"
+        },
+        {
+          "id": "effect:seed:37",
+          "trigger": "ON_ATTACKED",
+          "resolution_timing": "AFTER_ATTACK_ACTION",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ALLY",
+            "selection": "ALL",
+            "include_self": true,
+            "natures": [
+              "WATER"
+            ]
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 50,
+              "stacking_rule": "ADDITIVE",
+              "removal_policy": "CLEANSABLE"
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "requires_source_alive": true,
+          "activation_scope": "PER_ATTACK_ACTION"
+        }
+      ],
+      "category": "POWER",
+      "required_slots": [
+        "GLOVES",
+        "RING"
+      ],
+      "editorial_notes": [
+        {
+          "field": "source_text",
+          "source": "Guren BASE user-supplied screenshot",
+          "validation": "User confirmed extraction, 2026-09-28",
+          "note": "Literal source retained independently from normalized display and mechanics."
+        },
+        {
+          "field": "Water targets",
+          "source": "User validation",
+          "validation": "2026-09-28",
+          "note": "All allied Water ninjas includes the wearer only when its Nature is Water."
+        }
+      ]
+    }
+  ],
+  "full_set_bonus": {
+    "required_pieces": 8,
+    "stage": "BASE",
+    "source_text": "Weaken enemy ATK +30%\nAvoid-Injury Rate +40%",
+    "display_text": "Weaken Enemy Attack +30%, Avoid Injury Rate +40%.",
+    "effects": [
+      {
+        "id": "effect:seed:39",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:weaken_enemy_attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL"
+      }
+    ],
+    "editorial_notes": [
+      {
+        "field": "source_text",
+        "source": "Guren BASE user-supplied screenshot",
+        "validation": "User confirmed extraction, 2026-09-28",
+        "note": "Literal source retained independently from normalized display and mechanics."
+      },
+      {
+        "field": "Water targets",
+        "source": "User validation",
+        "validation": "2026-09-28",
+        "note": "All allied Water ninjas includes the wearer only when its Nature is Water."
+      }
+    ]
+  }
+}

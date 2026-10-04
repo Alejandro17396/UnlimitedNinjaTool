@@ -1,0 +1,967 @@
+{
+  "release_month": 5,
+  "release_year": 2021,
+  "release_order_name": "Gekko Hayate",
+  "intake_name": "Gekko Hayate",
+  "role": "Assaulter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457448641003720",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457448641003720",
+      "posted_at": "2025-10-16T18:59:55.212Z",
+      "raw_English_line": "Gekko Hayate (May 2021)"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351935266020917358",
+      "message_id": "1354180935834145011",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935266020917358/1354180935834145011",
+      "posted_at": "2025-03-25T19:51:34.568Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351935266020917358",
+      "message_id": "1356543670287077446",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935266020917358/1356543670287077446",
+      "posted_at": "2025-04-01T08:20:14.359Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351935266020917358",
+      "message_id": "1356543781784260618",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935266020917358/1356543781784260618",
+      "posted_at": "2025-04-01T08:20:40.942Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "image.png",
+      "relative_path": "sources\\image.png",
+      "message_id": "1356543670287077446",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935266020917358/1356543670287077446",
+      "posted_at": "2025-04-01T08:20:14.359Z",
+      "attachment_id": "1356543669917712444",
+      "download_url": "https://cdn.discordapp.com/attachments/1351935266020917358/1356543669917712444/image.png?ex=6ac0babe&is=6abf693e&hm=741e33b57a676cdffe113c53084da65bf9d2a139cb86e57e5d20e3f953d11b76&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351935266020917358/1356543669917712444/image.png",
+      "sha256": "769f746c0ec66eb9472ced5925fb5e3f3984767bb5296a003ba8e960bf6f2659",
+      "bytes": 198392,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\image.png",
+      "format": "PNG",
+      "width": 394,
+      "height": 391,
+      "frames": 1
+    },
+    {
+      "filename": "hayate.gif",
+      "relative_path": "skill\\hayate.gif",
+      "message_id": "1356543781784260618",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935266020917358/1356543781784260618",
+      "posted_at": "2025-04-01T08:20:40.942Z",
+      "attachment_id": "1356543781385535498",
+      "download_url": "https://cdn.discordapp.com/attachments/1351935266020917358/1356543781385535498/hayate.gif?ex=6ac0bad8&is=6abf6958&hm=5aaa1ab1db02f8152f7e3e8c2793d332b34e01a2280308683ce901cbaadfef82&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351935266020917358/1356543781385535498/hayate.gif",
+      "sha256": "f7123feb086211597347b85def5c4e5efc364a31828a2c0e35801dc552eb012d",
+      "bytes": 14049812,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\hayate.gif",
+      "format": "GIF",
+      "width": 1243,
+      "height": 638,
+      "frames": 104
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-14",
+    "DG-19",
+    "DG-28",
+    "DG-32"
+  ],
+  "source_issues": [
+    "S2021-10"
+  ],
+  "thread_name": "Gekko Hayate",
+  "thread_id": "1351935266020917358",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900295592017944",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1354180935834145011",
+      "postedAt": "2025-03-25T19:51:34.568Z",
+      "downloads": [],
+      "messageLink": "https://discord.com/channels/606786856411201566/1351935266020917358/1354180935834145011",
+      "raw_English_file": "sources\\1354180935834145011-raw-English.txt",
+      "sha256": "6ca2da3fe5cc5d7f699bc506bbbc4d0e6d39891503e4095b54113573eba79b22",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "ninja": "Gekko Hayate",
+      "release_year": 2021,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 2,
+      "raw_English": "Increases self chakra, agility, and force (60%), 86% speed, 75% damage rate, and 50% avoid injury.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935266020917358/1354180935834145011",
+      "message_id": "1354180935834145011",
+      "raw_English_file": "Assaulter\\Gekko Hayate\\sources\\1354180935834145011-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "Retained pilot clarification; VOCABULARY.md"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "chakra",
+          "canonical_concept": "Chakra",
+          "identity": "stat:chakra",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "force",
+          "canonical_concept": "Force",
+          "identity": "stat:force",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "60%",
+        "86%",
+        "75%",
+        "50%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Gekko Hayate",
+      "release_year": 2021,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 112%, attack by 30%, and final damage by 25%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935266020917358/1354180935834145011",
+      "message_id": "1354180935834145011",
+      "raw_English_file": "Assaulter\\Gekko Hayate\\sources\\1354180935834145011-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "final damage",
+          "canonical_concept": "Final Damage",
+          "identity": "stat:final_damage",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Attack is the generic modifier affecting Physical Attack and Strategy Attack; raw scalar/target retained. No application propagation implemented.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "Pilot / user2020section25 / DG-01"
+        }
+      ],
+      "percent_literals": [
+        "112%",
+        "30%",
+        "25%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Gekko Hayate",
+      "release_year": 2021,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 4,
+      "raw_English": "Increases ally assaulters' and supporters' punch rate by 15%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935266020917358/1354180935834145011",
+      "message_id": "1354180935834145011",
+      "raw_English_file": "Assaulter\\Gekko Hayate\\sources\\1354180935834145011-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "punch rate",
+          "canonical_concept": "Punch Rate",
+          "identity": "stat:punch_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "15%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Gekko Hayate",
+      "release_year": 2021,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 5,
+      "raw_English": "Decreases enemy assaulters' control resistance by 15%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935266020917358/1354180935834145011",
+      "message_id": "1354180935834145011",
+      "raw_English_file": "Assaulter\\Gekko Hayate\\sources\\1354180935834145011-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "control resistance",
+          "canonical_concept": "CC Resistance",
+          "identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "15%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Gekko Hayate",
+      "release_year": 2021,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 6,
+      "raw_English": "Immune to 50% control rate and defenses, 150% reflect rate, disable, fury reduction, and death seed.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935266020917358/1354180935834145011",
+      "message_id": "1354180935834145011",
+      "raw_English_file": "Assaulter\\Gekko Hayate\\sources\\1354180935834145011-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "CC Resistance",
+          "identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "Confirmed immune to X% control rate template; control rate here is incoming control resistance, not wearer Control Rate."
+        },
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "Immune to 50% control rate",
+          "canonical_concept": "CC Resistance",
+          "identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "PROJECT_EXISTING; confirmed template"
+        },
+        {
+          "raw_term": "150% reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "Pilot confirmed reflect damage/rate wording; existing vocabulary"
+        },
+        {
+          "raw_term": "Immune to 50% control rate and defenses",
+          "canonical_concept": "CC Resistance + Ignore Defense",
+          "identity": null,
+          "classification": "KNOWN_CONTEXT_CONFIRMED_WORDING",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "C2021-02; 2021 RECONCILIATION"
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Ignore Defense",
+          "identity": "stat:ignore_defense",
+          "classification": "KNOWN_CONTEXT_CONFIRMED_WORDING",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "C2021-02; 2021 RECONCILIATION"
+        },
+        {
+          "raw_term": "disable",
+          "canonical_concept": "Petrification",
+          "identity": null,
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "C2021-05; 2021 RECONCILIATION"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Fury is a resource, not one of the six global damage modifiers; restoration/reduction numbers are resource amounts as stated.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "K26 / raw source"
+        },
+        {
+          "rule_id": "C2021-02",
+          "knowledge_status": "USER_CONFIRMED",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2021 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              3,
+              20
+            ],
+            "message_id": null,
+            "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+          },
+          "interpretation": "The defective compound wording contributes two independent SELF modifiers: CC Resistance +50 pp and Ignore Defense +50 pp.",
+          "components": [
+            {
+              "concept": "CC Resistance",
+              "identity": "stat:control_resistance",
+              "delta_pp": 50,
+              "target": "SELF"
+            },
+            {
+              "concept": "Ignore Defense",
+              "identity": "stat:ignore_defense",
+              "delta_pp": 50,
+              "target": "SELF",
+              "mechanic": "OFFENSIVE_DEFENSE_BYPASS",
+              "not_enemy_stat_reduction": true
+            }
+          ],
+          "source_translation_defect_preserved": true
+        },
+        {
+          "rule_id": "C2021-05",
+          "knowledge_status": "USER_CONFIRMED",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2021 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              6
+            ],
+            "message_id": null,
+            "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+          },
+          "interpretation": "Petrification is a distinct cleansable turn-loss crowd-control status. Preserve source immunity/application context.",
+          "canonical_status": "Petrification",
+          "removal_policy": "CLEANSABLE",
+          "turn_behavior": "LOSE_TURN",
+          "source_action": "IMMUNITY"
+        }
+      ],
+      "percent_literals": [
+        "50%",
+        "150%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Gekko Hayate",
+      "release_year": 2021,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 10,
+      "raw_English": "Decreases enemies' healing rate by 40%, and gains immunity to petrification.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935266020917358/1354180935834145011",
+      "message_id": "1354180935834145011",
+      "raw_English_file": "Assaulter\\Gekko Hayate\\sources\\1354180935834145011-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "healing rate",
+          "canonical_concept": "Healing Rate",
+          "identity": "stat:healing_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "petrification",
+          "canonical_concept": "Petrification",
+          "identity": null,
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "C2021-05; 2021 RECONCILIATION"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "C2021-05",
+          "knowledge_status": "USER_CONFIRMED",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2021 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              6
+            ],
+            "message_id": null,
+            "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+          },
+          "interpretation": "Petrification is a distinct cleansable turn-loss crowd-control status. Preserve source immunity/application context.",
+          "canonical_status": "Petrification",
+          "removal_policy": "CLEANSABLE",
+          "turn_behavior": "LOSE_TURN",
+          "source_action": "IMMUNITY"
+        }
+      ],
+      "percent_literals": [
+        "40%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Gekko Hayate",
+      "release_year": 2021,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 14,
+      "raw_English": "Deals a second strategy attack based hit with 170% rate.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935266020917358/1354180935834145011",
+      "message_id": "1354180935834145011",
+      "raw_English_file": "Assaulter\\Gekko Hayate\\sources\\1354180935834145011-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "strategy attack",
+          "canonical_concept": "Strategy Attack",
+          "identity": "stat:strategy_attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K04",
+          "interpretation": "Distinct sequential second damage action; explicit Strategy Attack basis preserved. Omitted target resolved to ALL_ENEMIES by C2021-08.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K04",
+          "basis": "STRATEGY_ATTACK",
+          "coefficient_percent": 170,
+          "target": "ALL_ENEMIES",
+          "target_resolution_provenance": {
+            "knowledge_status": "USER_CONFIRMED",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2021 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              9
+            ],
+            "message_id": null,
+            "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+          },
+          "target_resolution_rule": "C2021-08"
+        },
+        {
+          "rule_id": "C2021-08",
+          "knowledge_status": "USER_CONFIRMED",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2021 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              9
+            ],
+            "message_id": null,
+            "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+          },
+          "interpretation": "A distinct sequential Strategy Attack second hit targets all enemies after resolving the first portion.",
+          "action": "DISTINCT_SECOND_DAMAGE_HIT",
+          "sequence": "AFTER_FIRST_SKILL_PORTION_RESOLVED",
+          "attack_basis": "STRATEGY_ATTACK",
+          "basis_origin": "EXPLICIT_SOURCE",
+          "target": "ALL_ENEMIES",
+          "target_selection_timing": "AT_SECOND_HIT",
+          "coefficient_percent": 170,
+          "is_Pierce": false
+        }
+      ],
+      "percent_literals": [
+        "170%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Gekko Hayate",
+      "release_year": 2021,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 16,
+      "raw_English": "Applies split to enemies with 130% rate for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935266020917358/1354180935834145011",
+      "message_id": "1354180935834145011",
+      "raw_English_file": "Assaulter\\Gekko Hayate\\sources\\1354180935834145011-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "split",
+          "canonical_concept": "Split",
+          "identity": "status:split",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K20",
+          "interpretation": "DoT uses source Attack at affected turn start. Rate is damage coefficient, not CC application probability. Split/Scorching Flame/Burst/Safeguard/Bleed are cleansable; Incinerate uncleansable. Recovery ordering UNKNOWN.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K20"
+        }
+      ],
+      "percent_literals": [
+        "130%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Gekko Hayate",
+      "release_year": 2021,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 17,
+      "raw_English": "Enemy vanguard and assaulters enter upwind state for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935266020917358/1354180935834145011",
+      "message_id": "1354180935834145011",
+      "raw_English_file": "Assaulter\\Gekko Hayate\\sources\\1354180935834145011-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "upwind state",
+          "canonical_concept": "Upwind State",
+          "identity": "status:upwind",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Gekko Hayate",
+      "release_year": 2021,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 18,
+      "raw_English": "Ally assaulters enter super dodge for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935266020917358/1354180935834145011",
+      "message_id": "1354180935834145011",
+      "raw_English_file": "Assaulter\\Gekko Hayate\\sources\\1354180935834145011-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "super dodge",
+          "canonical_concept": "Super Dodge",
+          "identity": "status:super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K17",
+          "interpretation": "Super Dodge and S-Super Dodge are protection states, distinct from Dodge Rate. Documented protection/removal/bypass applies; source chance/duration retained.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K17"
+        }
+      ],
+      "percent_literals": [],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Gekko Hayate",
+      "release_year": 2021,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 19,
+      "raw_English": "30% chance for ally supporters to enter s-super dodge for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935266020917358/1354180935834145011",
+      "message_id": "1354180935834145011",
+      "raw_English_file": "Assaulter\\Gekko Hayate\\sources\\1354180935834145011-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "s-super dodge",
+          "canonical_concept": "S-Super Dodge",
+          "identity": "status:s_super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K17",
+          "interpretation": "Super Dodge and S-Super Dodge are protection states, distinct from Dodge Rate. Documented protection/removal/bypass applies; source chance/duration retained.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K17"
+        },
+        {
+          "rule_id": "C2021-10",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          },
+          "interpretation": "Exact source effect now USER_CONFIRMED_CURRENT. Chance scope: SHARED_ACTIVATION. No generalization to other cases.",
+          "confirmed_components": {
+            "status": "S-Super Dodge",
+            "target": {
+              "side": "ALLY",
+              "role": "Supporter"
+            },
+            "base_chance_percent": 30,
+            "duration_rounds": 2
+          },
+          "chance_scope": "SHARED_ACTIVATION",
+          "resolved_review_item": "U2021-02"
+        }
+      ],
+      "percent_literals": [
+        "30%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ],
+      "probability_metadata": {
+        "confirmed_components": {
+          "status": "S-Super Dodge",
+          "target": {
+            "side": "ALLY",
+            "role": "Supporter"
+          },
+          "base_chance_percent": 30,
+          "duration_rounds": 2
+        },
+        "chance_scope": "SHARED_ACTIVATION",
+        "provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        },
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "resolved_review_item": "U2021-02"
+      }
+    },
+    {
+      "ninja": "Gekko Hayate",
+      "release_year": 2021,
+      "release_month": 5,
+      "role": "Assaulter",
+      "line": 20,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351935266020917358/1354180935834145011",
+      "message_id": "1354180935834145011",
+      "raw_English_file": "Assaulter\\Gekko Hayate\\sources\\1354180935834145011-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Fury is a resource, not one of the six global damage modifiers; restoration/reduction numbers are resource amounts as stated.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "K26 / raw source"
+        }
+      ],
+      "percent_literals": [],
+      "duration_literal": []
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900295592017944",
+    "thread_id": "1351935266020917358",
+    "thread_name": "Gekko Hayate",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900295592017944/1351935266020917358",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356205568402002110",
+      "postedAt": "2025-03-31T09:56:44.588Z",
+      "excludedLanguage": "Spanish duplicate",
+      "downloads": [],
+      "messageLink": "https://discord.com/channels/606786856411201566/1351935266020917358/1356205568402002110"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "skill_name": "FOUND",
+    "talent_name": "FOUND",
+    "talent_awakening": "FOUND",
+    "skill_awakening": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "separate_awakening_image": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "core_source_set": "COMPLETE"
+  },
+  "portrait": {
+    "status": "EXTRACTED",
+    "relative_path": "portrait\\Gekko Hayate portrait.png",
+    "source_relative_path": "sources\\image.png",
+    "source_sha256": "769f746c0ec66eb9472ced5925fb5e3f3984767bb5296a003ba8e960bf6f2659",
+    "sha256": "c95ae8467eb6bea714ce4c6ef2650e5ec9c00a85a016ebdd2d6c44a3a066e273",
+    "crop_box": [
+      27,
+      28,
+      106,
+      96
+    ],
+    "method": "Individually inspected portrait region; PIL crop; no resizing or original rewrite.",
+    "derivative": true
+  },
+  "image_reading": {
+    "name": "Gekkou Hayate",
+    "type": "Taijutsu",
+    "formation": "Assaulter",
+    "bio": "Yugao, We will always protect each other.",
+    "talent": "Shadow Clone",
+    "skill": "Secret Sword- Moonlight",
+    "language": "English",
+    "source_relative_path": "sources\\image.png",
+    "source_message_link": "https://discord.com/channels/606786856411201566/1351935266020917358/1356543670287077446",
+    "source_sha256": "769f746c0ec66eb9472ced5925fb5e3f3984767bb5296a003ba8e960bf6f2659",
+    "reading_method": "Manual visual inspection; original authoritative for every visible field.",
+    "rating": "SSS",
+    "base_stats": {
+      "Force": {
+        "value": 39000,
+        "Growth Rate": 39
+      },
+      "Chakra": {
+        "value": 39000,
+        "Growth Rate": 39
+      },
+      "Agility": {
+        "value": 38000,
+        "Growth Rate": 38
+      },
+      "HP": {
+        "value": 290000,
+        "Growth Rate": 29
+      }
+    }
+  },
+  "captured_sections": [
+    {
+      "raw_heading": "Shadow Clone",
+      "kind": "TALENT",
+      "start_line": 1,
+      "end_line": 7,
+      "raw_English": "Shadow Clone\nIncreases self chakra, agility, and force (60%), 86% speed, 75% damage rate, and 50% avoid injury.\nIncreases all allies' speed by 112%, attack by 30%, and final damage by 25%.\nIncreases ally assaulters' and supporters' punch rate by 15%.\nDecreases enemy assaulters' control resistance by 15%.\nImmune to 50% control rate and defenses, 150% reflect rate, disable, fury reduction, and death seed.\n",
+      "source_message": "https://discord.com/channels/606786856411201566/1351935266020917358/1354180935834145011"
+    },
+    {
+      "raw_heading": "Talent Awakening 1",
+      "kind": "TALENT_AWAKENING",
+      "start_line": 8,
+      "end_line": 11,
+      "raw_English": "Talent Awakening 1\n\nDecreases enemies' healing rate by 40%, and gains immunity to petrification.\n",
+      "source_message": "https://discord.com/channels/606786856411201566/1351935266020917358/1354180935834145011"
+    },
+    {
+      "raw_heading": "Secret Sword: Moonlight",
+      "kind": "SKILL",
+      "start_line": 12,
+      "end_line": 20,
+      "raw_English": "Secret Sword: Moonlight\nAttacks all enemies with 300% growth rate.\nDeals a second strategy attack based hit with 170% rate.\nDispels enemies' buffs.\nApplies split to enemies with 130% rate for 2 rounds.\nEnemy vanguard and assaulters enter upwind state for 2 rounds.\nAlly assaulters enter super dodge for 2 rounds.\n30% chance for ally supporters to enter s-super dodge for 2 rounds.\nRestores 68 self fury, 30 for allies.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351935266020917358/1354180935834145011"
+    }
+  ],
+  "base_skill_names": [
+    "Secret Sword: Moonlight"
+  ],
+  "image_skill_name": "Secret Sword- Moonlight",
+  "talent_name": "Shadow Clone",
+  "residual_review_items": [],
+  "interpretation_status": "RECONCILED_CONFIRMED_CURRENT_SEMANTICS",
+  "review_status_reason": "Previously accepted batch remains REVIEWED. Latest 2023 user clarifications applied; active specific residuals: None. Earlier provisional decisions preserved in history.",
+  "recognized_term_count": 25,
+  "research_references": [
+    "batches\\2021\\research\\2021-auxiliary-evidence.json",
+    "batches\\2021\\vocabulary-evidence.json"
+  ],
+  "acquisition_review_items": [
+    "R2021-02",
+    "R2021-05",
+    "R2021-08",
+    "R2021-09"
+  ],
+  "resolved_review_items": [
+    "R2021-02",
+    "R2021-05",
+    "R2021-08",
+    "R2021-09"
+  ],
+  "partially_resolved_review_items": [],
+  "reconciliation": {
+    "run_id": "2021-RECONCILIATION-2026-10-02",
+    "date": "2026-10-02",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "user_acceptance": "ACCEPTED",
+    "provenance_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md",
+    "knowledge_rules_file": "batches/2021/reconciliation/confirmed-rules.json",
+    "original_question_history": "batches/2021/reconciliation/review-resolution-history.json",
+    "review_decisions": [
+      {
+        "id": "R2021-02",
+        "status": "RESOLVED",
+        "resolution_rule_ids": [
+          "C2021-02"
+        ],
+        "active_details": []
+      },
+      {
+        "id": "R2021-05",
+        "status": "RESOLVED",
+        "resolution_rule_ids": [
+          "C2021-05"
+        ],
+        "active_details": []
+      },
+      {
+        "id": "R2021-08",
+        "status": "RESOLVED",
+        "resolution_rule_ids": [
+          "C2021-08"
+        ],
+        "active_details": []
+      },
+      {
+        "id": "R2021-09",
+        "status": "RESOLVED",
+        "resolution_rule_ids": [
+          "C2021-09",
+          "C2021-10"
+        ],
+        "active_details": [],
+        "supplemental_resolution_provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      }
+    ],
+    "active_review_questions": [],
+    "active_residual_questions": 1,
+    "blocking_review_questions": 0,
+    "no_application_import": true,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "source_issues_preserved": [
+      "S2021-10"
+    ],
+    "general_normalization_rules": [
+      "C2021-10",
+      "C2021-12",
+      "C2021-13"
+    ],
+    "history_snapshot": "batches/2021/reconciliation/pre-reconciliation/Assaulter\\Gekko Hayate\\manifest.json",
+    "acceptance_provenance": {
+      "knowledge_status": "USER_CONFIRMED",
+      "source": "Direct user acceptance in current conversation",
+      "phase": "2021 ADMINISTRATIVE CLOSURE",
+      "date": "2026-10-02",
+      "recorded_at_utc": "2026-10-02T13:28:25.288971+00:00",
+      "user_acceptance": "ACCEPTED",
+      "acquisition": "COMPLETE",
+      "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+      "active_residual_2020_questions": 4,
+      "active_residual_2021_questions": 6,
+      "blocking_review_questions": 0,
+      "known_domain_gaps": 33,
+      "ready_to_proceed_to_2022_acquisition": "YES",
+      "next_year_authorized": false,
+      "next_year_started": false,
+      "residual_policy": "Keep residual UNKNOWN details and USER_PROVISIONAL interpretations separate from confirmed vocabulary. Do not investigate residuals separately. When future batch official evidence resolves a residual: capture evidence, resolve residual, update vocabulary if appropriate, retroactively patch affected Intake manifests, preserving provenance and history.",
+      "evidence_file": "batches/2021/acceptance/USER-ACCEPTANCE.md"
+    },
+    "current_active_review_questions": [],
+    "subsequent_reconciliation_provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    }
+  },
+  "reviewed_at": "2026-10-02",
+  "subsequent_reconciliations": [
+    {
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      },
+      "before_manifest": "batches/2023/reconciliation/before/Assaulter\\Gekko Hayate\\manifest.json",
+      "raw_and_assets_unchanged": true
+    }
+  ]
+}

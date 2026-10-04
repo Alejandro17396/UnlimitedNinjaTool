@@ -1,0 +1,4029 @@
+{
+  "definitions": 185,
+  "intake_definitions": 181,
+  "by_kind": {
+    "ninja_definition": 81,
+    "equipment_set_definition": 55,
+    "accessory_set_definition": 49
+  },
+  "batches": [
+    {
+      "batch": 1,
+      "entries": [
+        {
+          "area": "ninjas",
+          "source_identity": "1351924134757535806",
+          "id": "ninja:source_1351924134757535806",
+          "name": "Naraka Path Pain",
+          "manifest": "ninjas/Supporter/Naraka Path Pain/manifest.json",
+          "source_sha256": "2c91bcb424bd95cabc4b1d3ea7dd1dc9aac116dafce785a039c88a6150125b32",
+          "evidence": "evidence/ninjas/ninja_source_1351924134757535806.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351924604968501370",
+          "id": "ninja:source_1351924604968501370",
+          "name": "1-Tail Gaara",
+          "manifest": "ninjas/Assaulter/1-Tail Gaara/manifest.json",
+          "source_sha256": "7baf5d1b3b416b03d18df036b727b0d32076a3a5a2c4d5187c64f3fcab6b5df1",
+          "evidence": "evidence/ninjas/ninja_source_1351924604968501370.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351925123506241647",
+          "id": "ninja:source_1351925123506241647",
+          "name": "Cursed Tayuya",
+          "manifest": "ninjas/Supporter/Cursed Tayuya/manifest.json",
+          "source_sha256": "7a01b94118b3883fbce8014f2e4d1e22cd1201b9463d855eed2cc63a439d2187",
+          "evidence": "evidence/ninjas/ninja_source_1351925123506241647.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351930912606261249",
+          "id": "ninja:source_1351930912606261249",
+          "name": "4-Tail Roshi",
+          "manifest": "ninjas/Assaulter/4-Tail Roshi/manifest.json",
+          "source_sha256": "38aab78ff3fcc62d20dcc62c0042f7252b2038f210c0e2ffd60f98c1b0837716",
+          "evidence": "evidence/ninjas/ninja_source_1351930912606261249.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351931160669720666",
+          "id": "ninja:source_1351931160669720666",
+          "name": "Sage Dragon Kabuto",
+          "manifest": "ninjas/Supporter/Sage Dragon Kabuto/manifest.json",
+          "source_sha256": "5b9a91b4815ac8a1f612f28c799d12bfa993380ca7eb9a53e6559f2c1b7cd71e",
+          "evidence": "evidence/ninjas/ninja_source_1351931160669720666.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351931641114656798",
+          "id": "ninja:source_1351931641114656798",
+          "name": "Jugo Sage",
+          "manifest": "ninjas/Vanguard/Jugo Sage/manifest.json",
+          "source_sha256": "c2ceb37fb0d2a5494c7f2501656bc6fbf7244b3651cb370f8986994768277618",
+          "evidence": "evidence/ninjas/ninja_source_1351931641114656798.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351931845633245286",
+          "id": "ninja:source_1351931845633245286",
+          "name": "Boa Hancock",
+          "manifest": "ninjas/Vanguard/Boa Hancock/manifest.json",
+          "source_sha256": "eb5fd852cfe296e6557cb304e3139e0e39dc5efc77565161974d4cb12a544ed4",
+          "evidence": "evidence/ninjas/ninja_source_1351931845633245286.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351932159199547463",
+          "id": "ninja:source_1351932159199547463",
+          "name": "Miko Shion",
+          "manifest": "ninjas/Supporter/Miko Shion/manifest.json",
+          "source_sha256": "b6c1dae1f6c04d1918864d568e368daaa7d17bd14b78637d36e038e3615dedf4",
+          "evidence": "evidence/ninjas/ninja_source_1351932159199547463.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351932391379439738",
+          "id": "ninja:source_1351932391379439738",
+          "name": "Armored Jiraiya",
+          "manifest": "ninjas/Assaulter/Armored Jiraiya/manifest.json",
+          "source_sha256": "76f549ad6daf04601a464ec06e7a684b3cd27ec6f7ee0d462b5fecb4d6c10141",
+          "evidence": "evidence/ninjas/ninja_source_1351932391379439738.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351932709391437925",
+          "id": "ninja:source_1351932709391437925",
+          "name": "Shizuka",
+          "manifest": "ninjas/Assaulter/Shizuka/manifest.json",
+          "source_sha256": "3d33e222945af31a5776cef221e76c439c0171ddd79d4eb0cb3bcdcc195a09c0",
+          "evidence": "evidence/ninjas/ninja_source_1351932709391437925.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351932901050159244",
+          "id": "ninja:source_1351932901050159244",
+          "name": "Mitsuki",
+          "manifest": "ninjas/Supporter/Mitsuki/manifest.json",
+          "source_sha256": "17a8d9f34066e1a1ed2ad39464413afa50fc5504c526d374cb1e59d175281345",
+          "evidence": "evidence/ninjas/ninja_source_1351932901050159244.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351933290550136873",
+          "id": "ninja:source_1351933290550136873",
+          "name": "Kimono Kurenai",
+          "manifest": "ninjas/Supporter/Kimono Kurenai/manifest.json",
+          "source_sha256": "c52f76aae3a5bbc1fd179d622a97a503b62040cdc269ff2228edc0fc9713d01b",
+          "evidence": "evidence/ninjas/ninja_source_1351933290550136873.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351933791827922944",
+          "id": "ninja:source_1351933791827922944",
+          "name": "7th hokage & shadow",
+          "manifest": "ninjas/Vanguard/7th hokage & shadow/manifest.json",
+          "source_sha256": "e7a21bcec48e1986e01b04f79a80a95672e79406844f215192925475ad52d6a6",
+          "evidence": "evidence/ninjas/ninja_source_1351933791827922944.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351933968085418096",
+          "id": "ninja:source_1351933968085418096",
+          "name": "Uzumaki Naruko",
+          "manifest": "ninjas/Supporter/Uzumaki Naruko/manifest.json",
+          "source_sha256": "fab48af18879997ac4f26ed22055a11e02774726dd387b8d279fca1727192ca2",
+          "evidence": "evidence/ninjas/ninja_source_1351933968085418096.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:susano",
+          "id": "accessory_set:susano",
+          "name": "Susanoo",
+          "manifest": "accessories/sets/Susano/manifest.json",
+          "source_sha256": "1de143332fe400096cd0c6f66b137c6b8ffa3c5a4d1b3dd4b21b5448adb441b2",
+          "evidence": "evidence/accessories/accessory_set_susano.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:summoning",
+          "id": "accessory_set:summoning",
+          "name": "Summoning",
+          "manifest": "accessories/sets/Summoning/manifest.json",
+          "source_sha256": "00c66b561b2df137f0e41707714face439143ad5e0143760a2e54e780d34fc2e",
+          "evidence": "evidence/accessories/accessory_set_summoning.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:truth-seeking",
+          "id": "accessory_set:truth_seeking",
+          "name": "Truth-Seeking",
+          "manifest": "accessories/sets/Truth-Seeking/manifest.json",
+          "source_sha256": "3456c74edfe9b5b1fe8bae6c26be9be3a3a545f641ee661a02e8774e27b2bf68",
+          "evidence": "evidence/accessories/accessory_set_truth_seeking.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:crystalys",
+          "id": "accessory_set:crystalys",
+          "name": "Crystalys",
+          "manifest": "accessories/sets/Crystalys/manifest.json",
+          "source_sha256": "da5e3cf0acdfb5b0fe200a61fb4f507fb875fa4179fb689cd397308adf888b24",
+          "evidence": "evidence/accessories/accessory_set_crystalys.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:iron-will",
+          "id": "accessory_set:iron_will",
+          "name": "Iron Will",
+          "manifest": "accessories/sets/Iron Will/manifest.json",
+          "source_sha256": "f576ad4a968691bd298bfe5647b4936d8558c24f0dfcdac0807a2cdc7f2d7809",
+          "evidence": "evidence/accessories/accessory_set_iron_will.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:sange",
+          "id": "accessory_set:sange",
+          "name": "Sange",
+          "manifest": "accessories/sets/Sange/manifest.json",
+          "source_sha256": "6719a1ec76b28dc0316b98671222ba068a7fbfd686116ed6e0d379c1cef79108",
+          "evidence": "evidence/accessories/accessory_set_sange.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:sand-burial",
+          "id": "accessory_set:sand_burial",
+          "name": "Sand Burial",
+          "manifest": "accessories/sets/Sand Burial/manifest.json",
+          "source_sha256": "d59cc4b9dc6b1bcd666d41ee68b24b8ab54d8dfc60386ad5a22195e9ddaddda7",
+          "evidence": "evidence/accessories/accessory_set_sand_burial.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:baryon",
+          "id": "accessory_set:baryon",
+          "name": "Baryon",
+          "manifest": "accessories/sets/Baryon/manifest.json",
+          "source_sha256": "9078fcfef2fd91bee3c78749dd853496c9163ae0460b8e5cbbc6e5cffc0796cd",
+          "evidence": "evidence/accessories/accessory_set_baryon.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "yin-yang",
+          "id": "equipment_set:yin_yang",
+          "name": "Yin-Yang",
+          "manifest": "equipment/sets/yin-yang/manifest.json",
+          "source_sha256": "f08f07baa9ada8529759053b7d6d21738cdb7bcb4d5e36eebe8fa10593f1380b",
+          "evidence": "evidence/equipment/equipment_set_yin_yang.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "summoning",
+          "id": "equipment_set:summoning",
+          "name": "Summoning",
+          "manifest": "equipment/sets/summoning/manifest.json",
+          "source_sha256": "99d1746e1f0fc74d1d06635db95dda3c17392f3992a51974093f3eb5a3b50c11",
+          "evidence": "evidence/equipment/equipment_set_summoning.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "truth-seeking",
+          "id": "equipment_set:truth_seeking",
+          "name": "Truth-Seeking",
+          "manifest": "equipment/sets/truth-seeking/manifest.json",
+          "source_sha256": "e716bf731b505eb8b78a57a766c4a2343badd1ac60693721af8490fb7ec336c5",
+          "evidence": "evidence/equipment/equipment_set_truth_seeking.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "susanoo",
+          "id": "equipment_set:susanoo",
+          "name": "Susanoo",
+          "manifest": "equipment/sets/susanoo/manifest.json",
+          "source_sha256": "5e6e5b76ac933d1e45aa25de7dec710c368eca36fdf7d57f149cd81671d1c858",
+          "evidence": "evidence/equipment/equipment_set_susanoo.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "crystalys",
+          "id": "equipment_set:crystalys",
+          "name": "Crystalys",
+          "manifest": "equipment/sets/crystalys/manifest.json",
+          "source_sha256": "c6b7a9e6f294c93363d9f94f3bc2dbe607076c967f425ebc07fb0dfc313826ce",
+          "evidence": "evidence/equipment/equipment_set_crystalys.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "sange",
+          "id": "equipment_set:sange",
+          "name": "Sange",
+          "manifest": "equipment/sets/sange/manifest.json",
+          "source_sha256": "a8222f3b3bbf43b0e6faafefe7e2eb9b8ee900c7fbd6a1bbbf13ed6b4302e56b",
+          "evidence": "evidence/equipment/equipment_set_sange.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "sand-burial",
+          "id": "equipment_set:sand_burial",
+          "name": "Sand Burial",
+          "manifest": "equipment/sets/sand-burial/manifest.json",
+          "source_sha256": "2feb9e37216d4c00bd738e457fac0d6667cedeea81e0f9c23db199d7d60f3b6f",
+          "evidence": "evidence/equipment/equipment_set_sand_burial.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "baryon",
+          "id": "equipment_set:baryon",
+          "name": "Baryon",
+          "manifest": "equipment/sets/baryon/manifest.json",
+          "source_sha256": "d364d13637e63cb5a68c3641cd6438aab8a00a24de046478b3bb1ae3941a9015",
+          "evidence": "evidence/equipment/equipment_set_baryon.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "tarrasque",
+          "id": "equipment_set:tarrasque",
+          "name": "Tarrasque",
+          "manifest": "equipment/sets/tarrasque/manifest.json",
+          "source_sha256": "d4284cf583a4491c16e10d9655104d94a3fd41034e88612f17c2b6fafd1c5c2f",
+          "evidence": "evidence/equipment/equipment_set_tarrasque.json"
+        }
+      ],
+      "manifest": "batch-01.json",
+      "cumulative_definitions": 41
+    },
+    {
+      "batch": 2,
+      "entries": [
+        {
+          "area": "ninjas",
+          "source_identity": "1351934881961082971",
+          "id": "ninja:source_1351934881961082971",
+          "name": "Uchiha Mikoto",
+          "manifest": "ninjas/Assaulter/Uchiha Mikoto/manifest.json",
+          "source_sha256": "8f6723b477f394d2228b1cd3ab52acb691f1a25d4105586994fd0a9da8e74ef5",
+          "evidence": "evidence/ninjas/ninja_source_1351934881961082971.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351935068695826466",
+          "id": "ninja:source_1351935068695826466",
+          "name": "Yugao Uzuki",
+          "manifest": "ninjas/Supporter/Yugao Uzuki/manifest.json",
+          "source_sha256": "c04204e797bce2d905ae22e442af45db59244a87d306d9705896c7b08f77cead",
+          "evidence": "evidence/ninjas/ninja_source_1351935068695826466.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351935266020917358",
+          "id": "ninja:source_1351935266020917358",
+          "name": "Gekko Hayate",
+          "manifest": "ninjas/Assaulter/Gekko Hayate/manifest.json",
+          "source_sha256": "11423e181375dcbd8033ea6776892bd75b8404f423209f7f7e56d7c794ad8bf3",
+          "evidence": "evidence/ninjas/ninja_source_1351935266020917358.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351935529788379219",
+          "id": "ninja:source_1351935529788379219",
+          "name": "Sakon Ukon",
+          "manifest": "ninjas/Supporter/Sakon Ukon/manifest.json",
+          "source_sha256": "070885bb3472f4fd4162469883de1fb053b0afa7506558cf81f127864d3d8e5b",
+          "evidence": "evidence/ninjas/ninja_source_1351935529788379219.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351935954864046214",
+          "id": "ninja:source_1351935954864046214",
+          "name": "Jiongu Kakuzu",
+          "manifest": "ninjas/Vanguard/Jiongu Kakuzu/manifest.json",
+          "source_sha256": "4b614979cc1ef5259e1cc90c4727f8dc3e7425943bc69c08a36295b2b3063b04",
+          "evidence": "evidence/ninjas/ninja_source_1351935954864046214.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351936227234025584",
+          "id": "ninja:source_1351936227234025584",
+          "name": "Daiguren Toshiro",
+          "manifest": "ninjas/Assaulter/Daiguren Toshiro/manifest.json",
+          "source_sha256": "d679d350e6da3f8ae24281f4f42827ed810cde69e5a96aebfee2d6932e6b035d",
+          "evidence": "evidence/ninjas/ninja_source_1351936227234025584.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351936885945012224",
+          "id": "ninja:source_1351936885945012224",
+          "name": "Hotaru",
+          "manifest": "ninjas/Assaulter/Hotaru/manifest.json",
+          "source_sha256": "350f3a727d6c784dc0f4f6d423d0b97b82104c5d0a8a5b96b3af056fede6e1d9",
+          "evidence": "evidence/ninjas/ninja_source_1351936885945012224.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351937620304728124",
+          "id": "ninja:source_1351937620304728124",
+          "name": "Christmas Mito",
+          "manifest": "ninjas/Supporter/Christmas Mito/manifest.json",
+          "source_sha256": "6f3b60b0da3641a5fd4ea065307ba0ba36752a22e121bd3dd8502e2a3e6ac8a7",
+          "evidence": "evidence/ninjas/ninja_source_1351937620304728124.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351937905966448660",
+          "id": "ninja:source_1351937905966448660",
+          "name": "Reanimated Hidan",
+          "manifest": "ninjas/Supporter/Reanimated Hidan/manifest.json",
+          "source_sha256": "dc07cdec35ba0ee3aa3282e45f17335a4cd4d5f6a207a8a28d752d25bc4630d0",
+          "evidence": "evidence/ninjas/ninja_source_1351937905966448660.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351938243528232992",
+          "id": "ninja:source_1351938243528232992",
+          "name": "Urashiki Ōtsutsuki",
+          "manifest": "ninjas/Assaulter/Urashiki Ōtsutsuki/manifest.json",
+          "source_sha256": "f95bac89690b83d8d441499f21acdabc1fd63983501faee6df8b28c2b29a95e1",
+          "evidence": "evidence/ninjas/ninja_source_1351938243528232992.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351939089397710938",
+          "id": "ninja:source_1351939089397710938",
+          "name": "Pain Animal Path",
+          "manifest": "ninjas/Vanguard/Pain Animal Path/manifest.json",
+          "source_sha256": "6b669dfe33192796e8306fb8f41f138868b49e15aff8a3c271b8b4bdbbba6780",
+          "evidence": "evidence/ninjas/ninja_source_1351939089397710938.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351946562183364729",
+          "id": "ninja:source_1351946562183364729",
+          "name": "Hyakki Sasori",
+          "manifest": "ninjas/Supporter/Hyakki Sasori/manifest.json",
+          "source_sha256": "1edfcde52918449c16efff72769f6100525bc8ec3dc42a3998437e1a349d9248",
+          "evidence": "evidence/ninjas/ninja_source_1351946562183364729.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351946726608736328",
+          "id": "ninja:source_1351946726608736328",
+          "name": "Kurotsuchi",
+          "manifest": "ninjas/Supporter/Kurotsuchi/manifest.json",
+          "source_sha256": "9cd8a5e26c8d540ce917c10a11b69147ac7577f4109fb8f3295ad40c9d1f4371",
+          "evidence": "evidence/ninjas/ninja_source_1351946726608736328.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351940933733715979",
+          "id": "ninja:source_1351940933733715979",
+          "name": "Warlord Sakura",
+          "manifest": "ninjas/Assaulter/Warlord Sakura/manifest.json",
+          "source_sha256": "33a0c5f39f1b4aea2b58cac0a2cb73ad11392f5ad46bb544052700a590ed75aa",
+          "evidence": "evidence/ninjas/ninja_source_1351940933733715979.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:tarrasque",
+          "id": "accessory_set:tarrasque",
+          "name": "Tarrasque",
+          "manifest": "accessories/sets/Tarrasque/manifest.json",
+          "source_sha256": "4978109a3e9509da395bd8bb131b0f02b3353ba541c6429380354487d199e1ff",
+          "evidence": "evidence/accessories/accessory_set_tarrasque.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:defiance",
+          "id": "accessory_set:defiance",
+          "name": "Defiance",
+          "manifest": "accessories/sets/Defiance/manifest.json",
+          "source_sha256": "d4b1ee97f54e04b75d852ea9405368e8371c14584e18c9d3b5aee93234e829ba",
+          "evidence": "evidence/accessories/accessory_set_defiance.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:branded",
+          "id": "accessory_set:branded",
+          "name": "Branded",
+          "manifest": "accessories/sets/Branded/manifest.json",
+          "source_sha256": "9caaf28bd6d40098240615b51c4b9bf5ef9392ea8a5b2c46b7345e19651a54f9",
+          "evidence": "evidence/accessories/accessory_set_branded.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:black-feather",
+          "id": "accessory_set:black_feather",
+          "name": "Black Feather",
+          "manifest": "accessories/sets/Black Feather/manifest.json",
+          "source_sha256": "87b2450b41cab52d54b05eff581b0373b9d648a9d3c6e51ff61f30387d6b17f7",
+          "evidence": "evidence/accessories/accessory_set_black_feather.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:radiance",
+          "id": "accessory_set:radiance",
+          "name": "Radiance",
+          "manifest": "accessories/sets/Radiance/manifest.json",
+          "source_sha256": "f001ac69cd9e83c4073898d9d97bf3e890e0b470baf62130c3ed5402a2edda9f",
+          "evidence": "evidence/accessories/accessory_set_radiance.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:flamvell",
+          "id": "accessory_set:flamvell",
+          "name": "Flamvell",
+          "manifest": "accessories/sets/Flamvell/manifest.json",
+          "source_sha256": "5929a15cdbd5ee951e2002e3c7b23f4e974968db64a6a75d4be4c63f4fe16b31",
+          "evidence": "evidence/accessories/accessory_set_flamvell.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:mekansm",
+          "id": "accessory_set:mekansm",
+          "name": "Mekansm",
+          "manifest": "accessories/sets/Mekansm/manifest.json",
+          "source_sha256": "7ab35ac0b6e20bc5c412c16104653bf5128f12874fa2c73427a935351ff626d8",
+          "evidence": "evidence/accessories/accessory_set_mekansm.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:arcane",
+          "id": "accessory_set:arcane",
+          "name": "Arcane",
+          "manifest": "accessories/sets/Arcane/manifest.json",
+          "source_sha256": "061f0630a118e332edafff30447f3adbd876d1a35d74602f6ce32f285de79119",
+          "evidence": "evidence/accessories/accessory_set_arcane.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "defiance",
+          "id": "equipment_set:defiance",
+          "name": "Defiance",
+          "manifest": "equipment/sets/defiance/manifest.json",
+          "source_sha256": "9dcd614dbd08a34c9aab4b036db05ad7fbd2206d9e610fd9e5dbe736af772190",
+          "evidence": "evidence/equipment/equipment_set_defiance.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "branded",
+          "id": "equipment_set:branded",
+          "name": "Branded",
+          "manifest": "equipment/sets/branded/manifest.json",
+          "source_sha256": "f3fc65c626f8e7e52edd96b5466a5bf0d5ea2be7b702a53265f8f249d4e320c2",
+          "evidence": "evidence/equipment/equipment_set_branded.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "black-feather",
+          "id": "equipment_set:black_feather",
+          "name": "Black Feather",
+          "manifest": "equipment/sets/black-feather/manifest.json",
+          "source_sha256": "e57444c00b7096241a9a4197198550d777dbec6e9a86fa5a7c9302f1f215b4a6",
+          "evidence": "evidence/equipment/equipment_set_black_feather.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "radiance",
+          "id": "equipment_set:radiance",
+          "name": "Radiance",
+          "manifest": "equipment/sets/radiance/manifest.json",
+          "source_sha256": "18ee2572a131a4531b651d3ab6f5cba9e85bccf801ccf1b02fd629de08cb9248",
+          "evidence": "evidence/equipment/equipment_set_radiance.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "flamvell",
+          "id": "equipment_set:flamvell",
+          "name": "Flamvell",
+          "manifest": "equipment/sets/flamvell/manifest.json",
+          "source_sha256": "8d2be871654a134cd150ce9b2fd7c4074c21a6a79d2cd458fe6421ffe80612e5",
+          "evidence": "evidence/equipment/equipment_set_flamvell.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "mekansm",
+          "id": "equipment_set:mekansm",
+          "name": "Mekansm",
+          "manifest": "equipment/sets/mekansm/manifest.json",
+          "source_sha256": "a8a52b9005998cfc70886e850afeba27dfcd09ad30a31bf83cf09d78213f291e",
+          "evidence": "evidence/equipment/equipment_set_mekansm.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "arcane",
+          "id": "equipment_set:arcane",
+          "name": "Arcane",
+          "manifest": "equipment/sets/arcane/manifest.json",
+          "source_sha256": "7690d436bdc2e5ce47e299605ec558c77ca1a625a9311d8e835e08a59f3fd14d",
+          "evidence": "evidence/equipment/equipment_set_arcane.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "butterfly",
+          "id": "equipment_set:butterfly",
+          "name": "Butterfly",
+          "manifest": "equipment/sets/butterfly/manifest.json",
+          "source_sha256": "39f91de143a7b770bf1f14d02143a221a1a89d3f86d4ccdd35b6133ea1288241",
+          "evidence": "evidence/equipment/equipment_set_butterfly.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "infernity",
+          "id": "equipment_set:infernity",
+          "name": "Infernity",
+          "manifest": "equipment/sets/infernity/manifest.json",
+          "source_sha256": "ed461ca1d70bdfdd7e1a292a07bad799984a03799f2f956427fa983b046e24b9",
+          "evidence": "evidence/equipment/equipment_set_infernity.json"
+        }
+      ],
+      "manifest": "batch-02.json",
+      "cumulative_definitions": 71
+    },
+    {
+      "batch": 3,
+      "entries": [
+        {
+          "area": "ninjas",
+          "source_identity": "1351946999146217552",
+          "id": "ninja:source_1351946999146217552",
+          "name": "Utakata",
+          "manifest": "ninjas/Supporter/Utakata/manifest.json",
+          "source_sha256": "c1da496a6f2bd7bb131d163b781913381e1b05fe716aa62bc93d074a191d81a6",
+          "evidence": "evidence/ninjas/ninja_source_1351946999146217552.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351941695708594207",
+          "id": "ninja:source_1351941695708594207",
+          "name": "6th Mizukage Chojuro",
+          "manifest": "ninjas/Assaulter/6th Mizukage Chojuro/manifest.json",
+          "source_sha256": "ddb648dbda59263292ed46754fe39bba6915d76096b8a33d5a96d970b0222b31",
+          "evidence": "evidence/ninjas/ninja_source_1351941695708594207.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351947244949078026",
+          "id": "ninja:source_1351947244949078026",
+          "name": "Terumi Mei",
+          "manifest": "ninjas/Supporter/Terumi Mei/manifest.json",
+          "source_sha256": "c61afcb6aac8dd8c89642e979bb24eb1120fbd8d9230c1ae0b269231234704a5",
+          "evidence": "evidence/ninjas/ninja_source_1351947244949078026.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351939429043798128",
+          "id": "ninja:source_1351939429043798128",
+          "name": "Reanimated Hanzo",
+          "manifest": "ninjas/Vanguard/Reanimated Hanzo/manifest.json",
+          "source_sha256": "6b0abc217f487e3dabadc9870a3e3ccfa54fa6b2ed8bb250275b620d1e64fee4",
+          "evidence": "evidence/ninjas/ninja_source_1351939429043798128.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351947392764743731",
+          "id": "ninja:source_1351947392764743731",
+          "name": "Baryon Naruto",
+          "manifest": "ninjas/Supporter/Baryon Naruto/manifest.json",
+          "source_sha256": "a04149a7070312168beefebd473fa0b57faacc8a773cb9abe09d5814fe3f0226",
+          "evidence": "evidence/ninjas/ninja_source_1351947392764743731.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351941918854090752",
+          "id": "ninja:source_1351941918854090752",
+          "name": "Hades",
+          "manifest": "ninjas/Assaulter/Hades/manifest.json",
+          "source_sha256": "c9ef8b4acec19e9055ea19b60a27b216b858468a64a44d9e739a70f5bfd8a30a",
+          "evidence": "evidence/ninjas/ninja_source_1351941918854090752.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351947548633333840",
+          "id": "ninja:source_1351947548633333840",
+          "name": "Snow Sakura",
+          "manifest": "ninjas/Supporter/Snow Sakura/manifest.json",
+          "source_sha256": "fd994a2867af91f205d2a672fe788d540b063ef0d054047f49a29c72fb3416ed",
+          "evidence": "evidence/ninjas/ninja_source_1351947548633333840.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351942057715044382",
+          "id": "ninja:source_1351942057715044382",
+          "name": "Kawaki",
+          "manifest": "ninjas/Assaulter/Kawaki/manifest.json",
+          "source_sha256": "5d18aba41037284dd4036a8553c7c68a9282c3007827a8c995c2236a54659e9c",
+          "evidence": "evidence/ninjas/ninja_source_1351942057715044382.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351942466969931907",
+          "id": "ninja:shodai_hokage",
+          "name": "Shodai Hokage",
+          "manifest": "ninjas/Assaulter/First Hokage/manifest.json",
+          "source_sha256": "79475c8370e42abb1058358acc7a2907e79576b4e02e0ac071d57632155abebd",
+          "evidence": "evidence/ninjas/ninja_shodai_hokage.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351939668798734396",
+          "id": "ninja:source_1351939668798734396",
+          "name": "Uzumaki Boruto",
+          "manifest": "ninjas/Vanguard/Uzumaki Boruto/manifest.json",
+          "source_sha256": "665d76107266dbbe780a04981e535e50fbdcdbd38dbc8b2f04505e39fb4d141b",
+          "evidence": "evidence/ninjas/ninja_source_1351939668798734396.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351947773494296671",
+          "id": "ninja:source_1351947773494296671",
+          "name": "Hyūga Neji",
+          "manifest": "ninjas/Supporter/Hyūga Neji/manifest.json",
+          "source_sha256": "60dd5a1f408975ef5108e1c7c4f1f7d994102377d525d22cc57eda58a542bec8",
+          "evidence": "evidence/ninjas/ninja_source_1351947773494296671.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351948016864722954",
+          "id": "ninja:source_1351948016864722954",
+          "name": "Uzumaki Menma",
+          "manifest": "ninjas/Supporter/Uzumaki Menma/manifest.json",
+          "source_sha256": "17c979e528bc1c1a2128253c5d84913e4b630c0d4c86fa58bb0ce86bb278e2a8",
+          "evidence": "evidence/ninjas/ninja_source_1351948016864722954.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351942793500819516",
+          "id": "ninja:source_1351942793500819516",
+          "name": "Cyber Naruto",
+          "manifest": "ninjas/Assaulter/Cyber Naruto/manifest.json",
+          "source_sha256": "391c0993fbe0351447bc982f5691a8b6b038284c6c18de2f28b3c18ec96de0a9",
+          "evidence": "evidence/ninjas/ninja_source_1351942793500819516.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351948300554735719",
+          "id": "ninja:source_1351948300554735719",
+          "name": "Summer Pain",
+          "manifest": "ninjas/Supporter/Summer Pain/manifest.json",
+          "source_sha256": "2ee01aaee6fe09009853830907ec8b58e257f5d0d7d62160f9a328ea1aa873b7",
+          "evidence": "evidence/ninjas/ninja_source_1351948300554735719.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:butterfly",
+          "id": "accessory_set:butterfly",
+          "name": "Butterfly",
+          "manifest": "accessories/sets/Butterfly/manifest.json",
+          "source_sha256": "44706ab2757911114bef0a5582af288192f183e847b9b864c22c43f4cf3bb27c",
+          "evidence": "evidence/accessories/accessory_set_butterfly.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:infernity",
+          "id": "accessory_set:infernity",
+          "name": "Infernity",
+          "manifest": "accessories/sets/Infernity/manifest.json",
+          "source_sha256": "189178dd5e0764a2977b72b0b1eeb096abd501a6b44127f3bb9c779ef4b16b4e",
+          "evidence": "evidence/accessories/accessory_set_infernity.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:vylon",
+          "id": "accessory_set:vylon",
+          "name": "Vylon",
+          "manifest": "accessories/sets/Vylon/manifest.json",
+          "source_sha256": "de91fabdb9984c53ad980822d64fea4c2b8a8859f72f270e09dcbb9861b95994",
+          "evidence": "evidence/accessories/accessory_set_vylon.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:moonlit",
+          "id": "accessory_set:moonlit",
+          "name": "Moonlit",
+          "manifest": "accessories/sets/Moonlit/manifest.json",
+          "source_sha256": "0e24f9386da27a03ff93bd44d9025e1a355162942054e56ea190ba572de61835",
+          "evidence": "evidence/accessories/accessory_set_moonlit.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:yaksa",
+          "id": "accessory_set:yaksa",
+          "name": "Yaksa",
+          "manifest": "accessories/sets/Yaksa/manifest.json",
+          "source_sha256": "1598bd3ff91fe46f3530ca2064ab13145ea7bcab13db04fcd4f4aedf157af9e5",
+          "evidence": "evidence/accessories/accessory_set_yaksa.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:sunfire",
+          "id": "accessory_set:sunfire",
+          "name": "Sunfire",
+          "manifest": "accessories/sets/Sunfire/manifest.json",
+          "source_sha256": "0b5f90687e8c77cee85197d23df58b34f94a39520c8cf546647f28c227e40587",
+          "evidence": "evidence/accessories/accessory_set_sunfire.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:guren",
+          "id": "accessory_set:guren",
+          "name": "Guren",
+          "manifest": "accessories/sets/Guren/manifest.json",
+          "source_sha256": "458d1c35103e94a335578b9da9c094ddb67e9fbaa8bffc01f93fb963640a02db",
+          "evidence": "evidence/accessories/accessory_set_guren.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:guard",
+          "id": "accessory_set:guard",
+          "name": "Guard",
+          "manifest": "accessories/sets/Guard/manifest.json",
+          "source_sha256": "47a9474959352470b263ad4699a6b064b9f538b82d8c66720924b640071faf0a",
+          "evidence": "evidence/accessories/accessory_set_guard.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "vylon",
+          "id": "equipment_set:vylon",
+          "name": "Vylon",
+          "manifest": "equipment/sets/vylon/manifest.json",
+          "source_sha256": "c30097721d5fb61fd8c0f7c70ed823685cedec314f2c8bf181c1bbb986c9b6f8",
+          "evidence": "evidence/equipment/equipment_set_vylon.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "moonlit",
+          "id": "equipment_set:moonlit",
+          "name": "Moonlit",
+          "manifest": "equipment/sets/moonlit/manifest.json",
+          "source_sha256": "39507a7ae823207ea752da7c23fe24a5bed0ca23f26882eeee8c8d58f2eee74c",
+          "evidence": "evidence/equipment/equipment_set_moonlit.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "yaksa",
+          "id": "equipment_set:yaksa",
+          "name": "Yaksa",
+          "manifest": "equipment/sets/yaksa/manifest.json",
+          "source_sha256": "41c9a9f1d48ec154f52508497bb8be94b074732547ce2f0332f9f9e93b2ab725",
+          "evidence": "evidence/equipment/equipment_set_yaksa.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "sunfire",
+          "id": "equipment_set:sunfire",
+          "name": "Sunfire",
+          "manifest": "equipment/sets/sunfire/manifest.json",
+          "source_sha256": "f274be6a8cbe9914f8990cf319d26b369085569fa7689db6dc1d099f04af0b4a",
+          "evidence": "evidence/equipment/equipment_set_sunfire.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "guren",
+          "id": "equipment_set:guren",
+          "name": "Guren",
+          "manifest": "equipment/sets/guren/manifest.json",
+          "source_sha256": "cdc3fb99423ddd7c13893cfd5a0b98d86924a9502f692e5d459565339eb0e4cc",
+          "evidence": "evidence/equipment/equipment_set_guren.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "guard",
+          "id": "equipment_set:guard",
+          "name": "Guard",
+          "manifest": "equipment/sets/guard/manifest.json",
+          "source_sha256": "adabf1fa9ed54f9f9d51ae35f8d93c8559cedb4bfad3d932039fe766f3ffc099",
+          "evidence": "evidence/equipment/equipment_set_guard.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "pain",
+          "id": "equipment_set:pain",
+          "name": "Pain",
+          "manifest": "equipment/sets/pain/manifest.json",
+          "source_sha256": "76a04d0cc3adde18ac42fee86a8e367b58d0150be59687da6b03339fff70cba9",
+          "evidence": "evidence/equipment/equipment_set_pain.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "amenonuhoko",
+          "id": "equipment_set:amenonuhoko",
+          "name": "Amenonuhoko",
+          "manifest": "equipment/sets/amenonuhoko/manifest.json",
+          "source_sha256": "e5f28a1c2a384fa24e95dac0790ec12a378ff6d049dfc93ed80cc4091f09a59e",
+          "evidence": "evidence/equipment/equipment_set_amenonuhoko.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "reanimated",
+          "id": "equipment_set:reanimated",
+          "name": "Reanimated",
+          "manifest": "equipment/sets/reanimated/manifest.json",
+          "source_sha256": "70a2e236e5e8452378ab5dd2ac6f36ce5058bf74e9f0b987252423a51df21ded",
+          "evidence": "evidence/equipment/equipment_set_reanimated.json"
+        }
+      ],
+      "manifest": "batch-03.json",
+      "cumulative_definitions": 100
+    },
+    {
+      "batch": 4,
+      "entries": [
+        {
+          "area": "ninjas",
+          "source_identity": "1351943094152597567",
+          "id": "ninja:source_1351943094152597567",
+          "name": "Uzumaki Kushina (Summer)",
+          "manifest": "ninjas/Assaulter/Uzumaki Kushina (Summer)/manifest.json",
+          "source_sha256": "fc818a5457b65e5e4ec55723937e24d698402b02172c40ebd201367242a10e1b",
+          "evidence": "evidence/ninjas/ninja_source_1351943094152597567.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351949231635693700",
+          "id": "ninja:source_1351949231635693700",
+          "name": "Kyūbi Minato",
+          "manifest": "ninjas/Supporter/Kyūbi Minato/manifest.json",
+          "source_sha256": "91f21926157cb972405c1a0021588bf82a5d024be6e1576fc4541fd84dfdfeda",
+          "evidence": "evidence/ninjas/ninja_source_1351949231635693700.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351940010458218598",
+          "id": "ninja:source_1351940010458218598",
+          "name": "5-tail Han",
+          "manifest": "ninjas/Vanguard/5-tail Han/manifest.json",
+          "source_sha256": "96b5dceddff46e3b07301c9140d5163bcd880b4bcca07d7094cf4c8df6e2a9c1",
+          "evidence": "evidence/ninjas/ninja_source_1351940010458218598.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351949584322265098",
+          "id": "ninja:kamado_nezuko",
+          "name": "Kamado Nezuko",
+          "manifest": "ninjas/Supporter/Kamado Nezuko/manifest.json",
+          "source_sha256": "7e8733fc7f2703a87806241f76dda459ffc7621d8ec8242a2c4b63281df7f8b5",
+          "evidence": "evidence/ninjas/ninja_kamado_nezuko.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351950523980316724",
+          "id": "ninja:source_1351950523980316724",
+          "name": "Orochimaru from Boruto",
+          "manifest": "ninjas/Supporter/Orochimaru from Boruto/manifest.json",
+          "source_sha256": "10d7998b8476d606917d5587acf25c7bf6e6c40fd050b00bf4ad88c46b33b091",
+          "evidence": "evidence/ninjas/ninja_source_1351950523980316724.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351943486869344297",
+          "id": "ninja:source_1351943486869344297",
+          "name": "Hashirama-Madara",
+          "manifest": "ninjas/Assaulter/Hashirama-Madara/manifest.json",
+          "source_sha256": "11db99de3ce1c78715181697b172eb78f25e93b3e3007844f07a7b8f8d721853",
+          "evidence": "evidence/ninjas/ninja_source_1351943486869344297.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351950795557568573",
+          "id": "ninja:source_1351950795557568573",
+          "name": "Uchiha Hikari",
+          "manifest": "ninjas/Supporter/Uchiha Hikari/manifest.json",
+          "source_sha256": "a15cf8e6f5cf8bce6ef9ee79a48210a292ca4f39f45f533966f614859cd85f11",
+          "evidence": "evidence/ninjas/ninja_source_1351950795557568573.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351944185657163776",
+          "id": "ninja:otsutsuki_jigen",
+          "name": "Otsutsuki Jigen",
+          "manifest": "ninjas/Assaulter/Ōtsutsuki Jigen/manifest.json",
+          "source_sha256": "ee4ff44f3a57cad85f96f777817a384c8efb4b282953b3d9c9d73a3e6e3f4f33",
+          "evidence": "evidence/ninjas/ninja_otsutsuki_jigen.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351951647026319371",
+          "id": "ninja:source_1351951647026319371",
+          "name": "Ōtsutsuki Isshiki",
+          "manifest": "ninjas/Supporter/Ōtsutsuki Isshiki/manifest.json",
+          "source_sha256": "5abe05ff8cc224e236a35fad91ebf25f06cf733a30fdd9fdb0a3e28c2865d366",
+          "evidence": "evidence/ninjas/ninja_source_1351951647026319371.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351940289958383636",
+          "id": "ninja:source_1351940289958383636",
+          "name": "Warrior Sakura",
+          "manifest": "ninjas/Vanguard/Warrior Sakura/manifest.json",
+          "source_sha256": "d8d7561c3a023d45b967e581d4c8ca7a49474049ea8054111ff9142c6c609bfd",
+          "evidence": "evidence/ninjas/ninja_source_1351940289958383636.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351952318282731550",
+          "id": "ninja:source_1351952318282731550",
+          "name": "Indra&Ashura",
+          "manifest": "ninjas/Supporter/Indra&Ashura/manifest.json",
+          "source_sha256": "eb3b8f5306d2ba1d16a04457e5339062e75f39c92b419b368cdeeb551e19fb22",
+          "evidence": "evidence/ninjas/ninja_source_1351952318282731550.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351944401437462682",
+          "id": "ninja:source_1351944401437462682",
+          "name": "Human Path Pain",
+          "manifest": "ninjas/Assaulter/Human Path Pain/manifest.json",
+          "source_sha256": "5cedbde8a6510518eba97db3a238299582776d8b6af93272b95da815d27b86c7",
+          "evidence": "evidence/ninjas/ninja_source_1351944401437462682.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351952803161047125",
+          "id": "ninja:source_1351952803161047125",
+          "name": "Hinata the Last",
+          "manifest": "ninjas/Supporter/Hinata the Last/manifest.json",
+          "source_sha256": "9be662263410d60884732226265387012299d8c1a7cd2fabe6ed991cfcf1ac7f",
+          "evidence": "evidence/ninjas/ninja_source_1351952803161047125.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:pain",
+          "id": "accessory_set:pain",
+          "name": "Pain",
+          "manifest": "accessories/sets/Pain/manifest.json",
+          "source_sha256": "255ce9655dbced4f9adaefaad7b84740e59cc4873e3ec5f70df3ed994917a2cb",
+          "evidence": "evidence/accessories/accessory_set_pain.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:amenonuhoko",
+          "id": "accessory_set:amenonuhoko",
+          "name": "Amenonuhoko",
+          "manifest": "accessories/sets/Amenonuhoko/manifest.json",
+          "source_sha256": "f86e3fafcce7d6504a2828a428737b528f4ca03555b353fa57abdfe534c3d4e8",
+          "evidence": "evidence/accessories/accessory_set_amenonuhoko.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:reanimated",
+          "id": "accessory_set:reanimated",
+          "name": "Reanimated",
+          "manifest": "accessories/sets/Reanimated/manifest.json",
+          "source_sha256": "d7951d0871eafefd343650cd9e3e9225f7f4c5364796dee1881fe706f0b02b59",
+          "evidence": "evidence/accessories/accessory_set_reanimated.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:sunagakure",
+          "id": "accessory_set:sunagakure",
+          "name": "Sunagakure",
+          "manifest": "accessories/sets/Sunagakure/manifest.json",
+          "source_sha256": "1ed0a77c9e2ccaa4aab6ee95e52811acae47265deaa053981558368de39a2162",
+          "evidence": "evidence/accessories/accessory_set_sunagakure.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:sakura",
+          "id": "accessory_set:sakura",
+          "name": "Sakura",
+          "manifest": "accessories/sets/Sakura/manifest.json",
+          "source_sha256": "9f2a1f8cfc22e96a0fea1c82c610f73d9ef2882b6ad210182567a5c4af4f0426",
+          "evidence": "evidence/accessories/accessory_set_sakura.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:amegakure",
+          "id": "accessory_set:amegakure",
+          "name": "Amegakure",
+          "manifest": "accessories/sets/Amegakure/manifest.json",
+          "source_sha256": "94ee571a73daccd792f293d779163f966788bae6e5a110a2ae595f28173587d6",
+          "evidence": "evidence/accessories/accessory_set_amegakure.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:longen",
+          "id": "accessory_set:longen",
+          "name": "Longen",
+          "manifest": "accessories/sets/Longen/manifest.json",
+          "source_sha256": "578a0a210dfa43418b3bde7a90473e6024a0e4d06b9b9d227e1a94a4d7e65ba1",
+          "evidence": "evidence/accessories/accessory_set_longen.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:kumogakure-strategy",
+          "id": "accessory_set:kumogakure_strategy",
+          "name": "Kumogakure · Strategy",
+          "manifest": "accessories/sets/Kumogakure-Strategy/manifest.json",
+          "source_sha256": "17db9a1d8e519f543ca6beff2905879b810f1effa525fdb5405fd00d8e4f7fca",
+          "evidence": "evidence/accessories/accessory_set_kumogakure_strategy.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "sunagakure",
+          "id": "equipment_set:sunagakure",
+          "name": "Sunagakure",
+          "manifest": "equipment/sets/sunagakure/manifest.json",
+          "source_sha256": "66a6249bcf06b3bae745991f4b8a7eaece02f99d57b7f2f1305fae71f120baf3",
+          "evidence": "evidence/equipment/equipment_set_sunagakure.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "sakura",
+          "id": "equipment_set:sakura",
+          "name": "Sakura",
+          "manifest": "equipment/sets/sakura/manifest.json",
+          "source_sha256": "4a5f1e52de9ab158fcb267c23e629f3124c86e6d33286fc8f27dd8a33f4724f3",
+          "evidence": "evidence/equipment/equipment_set_sakura.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "amegakure",
+          "id": "equipment_set:amegakure",
+          "name": "Amegakure",
+          "manifest": "equipment/sets/amegakure/manifest.json",
+          "source_sha256": "1a1181b31af908602c3519963dfd937ec30e5d9e139577170aadf662a5bd1f56",
+          "evidence": "evidence/equipment/equipment_set_amegakure.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "longen",
+          "id": "equipment_set:longen",
+          "name": "Longen",
+          "manifest": "equipment/sets/longen/manifest.json",
+          "source_sha256": "7965758ac664693e8cdce5d32fbb9056a57a15e2dbb06114adac0d3492cbe740",
+          "evidence": "evidence/equipment/equipment_set_longen.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "kumogakure",
+          "id": "equipment_set:kumogakure",
+          "name": "Kumogakure",
+          "manifest": "equipment/sets/kumogakure/manifest.json",
+          "source_sha256": "532f090bf8524266039435f89e3892aa7cc3bc71b5de158a82eeb7fe7a7c67a6",
+          "evidence": "evidence/equipment/equipment_set_kumogakure.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "kirigakure",
+          "id": "equipment_set:kirigakure",
+          "name": "Kirigakure",
+          "manifest": "equipment/sets/kirigakure/manifest.json",
+          "source_sha256": "6f59a8f96858b49892d0b345266f3f723554092cb63e21ac93a7343a65bf5e05",
+          "evidence": "evidence/equipment/equipment_set_kirigakure.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "cursed",
+          "id": "equipment_set:cursed",
+          "name": "Cursed",
+          "manifest": "equipment/sets/cursed/manifest.json",
+          "source_sha256": "783b277b09c12d9fd72b40501bf33ca1f237a9d0814699f8551d68eb4ba8845f",
+          "evidence": "evidence/equipment/equipment_set_cursed.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "sarutobi",
+          "id": "equipment_set:sarutobi",
+          "name": "Sarutobi",
+          "manifest": "equipment/sets/sarutobi/manifest.json",
+          "source_sha256": "0429ff5fa1ca6a84a391154ea1914b16e244abc4a702b0eade2dab734bdae78f",
+          "evidence": "evidence/equipment/equipment_set_sarutobi.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "uzumaki",
+          "id": "equipment_set:uzumaki",
+          "name": "Uzumaki",
+          "manifest": "equipment/sets/uzumaki/manifest.json",
+          "source_sha256": "c972e5511416e944121c3acb57d97533259249c825e748b0039c57beb8ada272",
+          "evidence": "evidence/equipment/equipment_set_uzumaki.json"
+        }
+      ],
+      "manifest": "batch-04.json",
+      "cumulative_definitions": 128
+    },
+    {
+      "batch": 5,
+      "entries": [
+        {
+          "area": "ninjas",
+          "source_identity": "1351944766249500713",
+          "id": "ninja:source_1351944766249500713",
+          "name": "Reanimated Deidara",
+          "manifest": "ninjas/Assaulter/Reanimated Deidara/manifest.json",
+          "source_sha256": "350317d9fc4b73219e67d06bda109d08fc7dea1181069914d63e15d556d9469a",
+          "evidence": "evidence/ninjas/ninja_source_1351944766249500713.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351953128878112869",
+          "id": "ninja:source_1351953128878112869",
+          "name": "Susano Itachi&Sasuke",
+          "manifest": "ninjas/Supporter/Susano Itachi&Sasuke/manifest.json",
+          "source_sha256": "479ab21fcccbea887562bcb0973ad48574d030d6aed365a1cefded4f09eccc7d",
+          "evidence": "evidence/ninjas/ninja_source_1351953128878112869.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351940546137948191",
+          "id": "ninja:source_1351940546137948191",
+          "name": "Kashin Koji",
+          "manifest": "ninjas/Vanguard/Kashin Koji/manifest.json",
+          "source_sha256": "9a5a2ea2471b856470afa701290f706352349278b0ad7bf97e12e4505ab559b7",
+          "evidence": "evidence/ninjas/ninja_source_1351940546137948191.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351945358875557960",
+          "id": "ninja:source_1351945358875557960",
+          "name": "Kusanagi Kyo",
+          "manifest": "ninjas/Assaulter/Kusanagi Kyo/manifest.json",
+          "source_sha256": "716962f1b3a7ff86ada44d161b195e0c713bb3edcd598ce5131de9f21200cc97",
+          "evidence": "evidence/ninjas/ninja_source_1351945358875557960.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351953362115100805",
+          "id": "ninja:source_1351953362115100805",
+          "name": "Mitarashi Anko",
+          "manifest": "ninjas/Supporter/Mitarashi Anko/manifest.json",
+          "source_sha256": "00593d5a8b195dd41b4b869dc4de00e75d607a509dd08597ce6f0d61d53f9ab2",
+          "evidence": "evidence/ninjas/ninja_source_1351953362115100805.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351953526049472674",
+          "id": "ninja:source_1351953526049472674",
+          "name": "Uchiha Sarada",
+          "manifest": "ninjas/Supporter/Uchiha Sarada/manifest.json",
+          "source_sha256": "22f2a71dcab72a91fe7453fe2601352213f07e535925231ca6f25590a55ac63d",
+          "evidence": "evidence/ninjas/ninja_source_1351953526049472674.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351945614606205018",
+          "id": "ninja:source_1351945614606205018",
+          "name": "Hayate&Yugao",
+          "manifest": "ninjas/Assaulter/Hayate&Yugao/manifest.json",
+          "source_sha256": "152fd1e5145c8ad5c64b1d55f3daf863686c1f35f1b78787375db3f5f0c88f14",
+          "evidence": "evidence/ninjas/ninja_source_1351945614606205018.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1351945792109412412",
+          "id": "ninja:source_1351945792109412412",
+          "name": "7-tail Fuu",
+          "manifest": "ninjas/Assaulter/7-tail Fuu/manifest.json",
+          "source_sha256": "eecce711285bb8c3e333c469a0d1a9fe61f2caca30d4b51ebfee394b95326897",
+          "evidence": "evidence/ninjas/ninja_source_1351945792109412412.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1363867265832980490",
+          "id": "ninja:source_1363867265832980490",
+          "name": "Legend Madara",
+          "manifest": "ninjas/Supporter/Legend Madara/manifest.json",
+          "source_sha256": "345cf16a6f202167c3de977dfcea966991f81db944c166f17c2ef14ca10c319e",
+          "evidence": "evidence/ninjas/ninja_source_1363867265832980490.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1373338905251938404",
+          "id": "ninja:source_1373338905251938404",
+          "name": "Awakened Mitsuki",
+          "manifest": "ninjas/Supporter/Awakened Mitsuki/manifest.json",
+          "source_sha256": "18b3b10d9aa7803263c3dbf16a42389d79de861ecc5a1b67907c25f806954905",
+          "evidence": "evidence/ninjas/ninja_source_1373338905251938404.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1383018124906860677",
+          "id": "ninja:source_1383018124906860677",
+          "name": "Hiruko Sasori",
+          "manifest": "ninjas/Assaulter/Hiruko Sasori/manifest.json",
+          "source_sha256": "103d27239b42734e584701518aef586c03f2f7a5cbc332fedfa211b72d8fcf62",
+          "evidence": "evidence/ninjas/ninja_source_1383018124906860677.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1394654274012840076",
+          "id": "ninja:source_1394654274012840076",
+          "name": "Hokage Candidate Danzo",
+          "manifest": "ninjas/Assaulter/Hokage Candidate Danzo/manifest.json",
+          "source_sha256": "f2989c56e313872c38fb55390eb447304a5b351b5cc37843fe045d530c2a15c8",
+          "evidence": "evidence/ninjas/ninja_source_1394654274012840076.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1407337625219764324",
+          "id": "ninja:source_1407337625219764324",
+          "name": "Sai (Errant Knight)",
+          "manifest": "ninjas/Vanguard/Sai (Errant Knight)/manifest.json",
+          "source_sha256": "6c0c23a1b523d41c32f716ac603abe9558d435643115bdb300d19574f5317da1",
+          "evidence": "evidence/ninjas/ninja_source_1407337625219764324.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:kumogakure-physical",
+          "id": "accessory_set:kumogakure_physical",
+          "name": "Kumogakure · Physical",
+          "manifest": "accessories/sets/Kumogakure-Physical/manifest.json",
+          "source_sha256": "ff57c6c76d738791bde3b024e3076f1f0e317c424dbfe772f20851d1b82a86f3",
+          "evidence": "evidence/accessories/accessory_set_kumogakure_physical.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:kirigakure",
+          "id": "accessory_set:kirigakure",
+          "name": "Kirigakure",
+          "manifest": "accessories/sets/Kirigakure/manifest.json",
+          "source_sha256": "358e554b6da77cf15c93fa9efc400a331614acf9585aa920fb61f443e83d6acf",
+          "evidence": "evidence/accessories/accessory_set_kirigakure.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:cursed",
+          "id": "accessory_set:cursed",
+          "name": "Cursed",
+          "manifest": "accessories/sets/Cursed/manifest.json",
+          "source_sha256": "616ea64103f9be2b95c509e499d3b7e403d4389c7224ba898da717bfa081578c",
+          "evidence": "evidence/accessories/accessory_set_cursed.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:sarutobi-attack",
+          "id": "accessory_set:sarutobi_attack",
+          "name": "Sarutobi · Attack",
+          "manifest": "accessories/sets/Sarutobi-Attack/manifest.json",
+          "source_sha256": "773a6c105e4b578c03b02395a99365e0f91465c34a502ce3f4c83762b34e181d",
+          "evidence": "evidence/accessories/accessory_set_sarutobi_attack.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:sarutobi-def",
+          "id": "accessory_set:sarutobi_def",
+          "name": "Sarutobi · DEF",
+          "manifest": "accessories/sets/Sarutobi-DEF/manifest.json",
+          "source_sha256": "e913097fc68afd74591cb43c7af45f4d5a7cfeb863db634275808b555b3acbb8",
+          "evidence": "evidence/accessories/accessory_set_sarutobi_def.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:uzumaki",
+          "id": "accessory_set:uzumaki",
+          "name": "Uzumaki",
+          "manifest": "accessories/sets/Uzumaki/manifest.json",
+          "source_sha256": "9264133d803aa31dadb1d5d59b7ee45460e02a7a3b7f144e3b5b300219dbfdb7",
+          "evidence": "evidence/accessories/accessory_set_uzumaki.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:hyuga",
+          "id": "accessory_set:hyuga",
+          "name": "Hyuga",
+          "manifest": "accessories/sets/Hyuga/manifest.json",
+          "source_sha256": "671a5ae85f58884258cc32174a80dc70b274aee22e60b85f97f9d073f8963c7e",
+          "evidence": "evidence/accessories/accessory_set_hyuga.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:uchiha",
+          "id": "accessory_set:uchiha",
+          "name": "Uchiha",
+          "manifest": "accessories/sets/Uchiha/manifest.json",
+          "source_sha256": "c1044b784a5cc035067d1903c9d235673be67a3759ae7cc7a57aeb4d8a4b7619",
+          "evidence": "evidence/accessories/accessory_set_uchiha.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "hyuga",
+          "id": "equipment_set:hyuga",
+          "name": "Hyuga",
+          "manifest": "equipment/sets/hyuga/manifest.json",
+          "source_sha256": "6ede6f74965f8d3d16fe70d685819b68c6b4bac99d6a44fff12bc7155eed10b5",
+          "evidence": "evidence/equipment/equipment_set_hyuga.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "uchiha",
+          "id": "equipment_set:uchiha",
+          "name": "Uchiha",
+          "manifest": "equipment/sets/uchiha/manifest.json",
+          "source_sha256": "0425d7f9fc74a36be38ca3ef0829bd4903c6642b4b77e7c55dcb2fe50f435b16",
+          "evidence": "evidence/equipment/equipment_set_uchiha.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "saint",
+          "id": "equipment_set:saint",
+          "name": "Saint",
+          "manifest": "equipment/sets/saint/manifest.json",
+          "source_sha256": "ba06a380c1d3eb8b174dab015fda9b80cfe948ea77699a521a20f8f8f7f98a96",
+          "evidence": "evidence/equipment/equipment_set_saint.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "senju",
+          "id": "equipment_set:senju",
+          "name": "Senju",
+          "manifest": "equipment/sets/senju/manifest.json",
+          "source_sha256": "94d6a3093635a1c40ba8959b7e3562a257117cff4da47be7a5b06cd6929cc445",
+          "evidence": "evidence/equipment/equipment_set_senju.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "ashura",
+          "id": "equipment_set:ashura",
+          "name": "Ashura",
+          "manifest": "equipment/sets/ashura/manifest.json",
+          "source_sha256": "6f5014afd511402d75c551541b6749e0253e9a81af124b504de5c23a3e8d31aa",
+          "evidence": "evidence/equipment/equipment_set_ashura.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "indora",
+          "id": "equipment_set:indora",
+          "name": "Indora",
+          "manifest": "equipment/sets/indora/manifest.json",
+          "source_sha256": "4ea042bcd098e4cddcb99db348dd0995314202c9f3a1d1cd0ee49b14c53025fc",
+          "evidence": "evidence/equipment/equipment_set_indora.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "bloodfang",
+          "id": "equipment_set:bloodfang",
+          "name": "Bloodfang",
+          "manifest": "equipment/sets/bloodfang/manifest.json",
+          "source_sha256": "e28ddaa9e3084d401847eb6c1a02c7619395c441e2c9dd0833c25c81315ba5b7",
+          "evidence": "evidence/equipment/equipment_set_bloodfang.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "otsutsuki",
+          "id": "equipment_set:otsutsuki",
+          "name": "Otsutsuki",
+          "manifest": "equipment/sets/otsutsuki/manifest.json",
+          "source_sha256": "e43f7053f68ec54a74fc8db18fc8ef5c77aaec1196ac70a6a11ed86c52647258",
+          "evidence": "evidence/equipment/equipment_set_otsutsuki.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "heroism",
+          "id": "equipment_set:heroism",
+          "name": "Heroism",
+          "manifest": "equipment/sets/heroism/manifest.json",
+          "source_sha256": "5611b82f8fb76b34b12275d28ae063f12c514319fa87d270a979b36c613736bb",
+          "evidence": "evidence/equipment/equipment_set_heroism.json"
+        }
+      ],
+      "manifest": "batch-05.json",
+      "cumulative_definitions": 158
+    },
+    {
+      "batch": 6,
+      "entries": [
+        {
+          "area": "ninjas",
+          "source_identity": "1416489052500136048",
+          "id": "ninja:source_1416489052500136048",
+          "name": "Karin (Guyver)",
+          "manifest": "ninjas/Vanguard/Karin (Guyver)/manifest.json",
+          "source_sha256": "00ef6c77f0ddfe81a13a0dd54fefcd95d17f581429eb8385023574f374fa712c",
+          "evidence": "evidence/ninjas/ninja_source_1416489052500136048.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1428447856230006797",
+          "id": "ninja:source_1428447856230006797",
+          "name": "Awakened Kawaki",
+          "manifest": "ninjas/Assaulter/Awakened Kawaki/manifest.json",
+          "source_sha256": "337df39fddade8c6757a385dc370dcac71396f4ae9acecc83faadb2a2fc6d192",
+          "evidence": "evidence/ninjas/ninja_source_1428447856230006797.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1439966452374573107",
+          "id": "ninja:natsu_dragneel",
+          "name": "Natsu Dragneel",
+          "manifest": "ninjas/Supporter/Natsu Dragneel/manifest.json",
+          "source_sha256": "c7ffbc06b08392373c517a072bc4c618afa8d9e65c690676f3d394de434a308f",
+          "evidence": "evidence/ninjas/ninja_natsu_dragneel.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1450502498853851228",
+          "id": "ninja:source_1450502498853851228",
+          "name": "Xmas Temari",
+          "manifest": "ninjas/Supporter/Xmas Temari/manifest.json",
+          "source_sha256": "a174df86a3e2c850cc24642cfa8340d41f060bb3c05625bf6f883b4b69850ca6",
+          "evidence": "evidence/ninjas/ninja_source_1450502498853851228.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1459202198096580812",
+          "id": "ninja:source_1459202198096580812",
+          "name": "Shikamaru Nara",
+          "manifest": "ninjas/Supporter/Shikamaru Nara/manifest.json",
+          "source_sha256": "304028393391a942dd97ca2bee8c3027f7f531ade6ed6e63721bda64c072d789",
+          "evidence": "evidence/ninjas/ninja_source_1459202198096580812.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1469306520519970848",
+          "id": "ninja:source_1469306520519970848",
+          "name": "Might Gai (Gate of Death)",
+          "manifest": "ninjas/Assaulter/Might Gai (Gate of Death)/manifest.json",
+          "source_sha256": "e785bd4781d84a12b88ddeab5338ab27f72813c3bb2e603dd986d67c778d50fb",
+          "evidence": "evidence/ninjas/ninja_source_1469306520519970848.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1481677300767658074",
+          "id": "ninja:source_1481677300767658074",
+          "name": "Uchiha Madara (Moon's Eye)",
+          "manifest": "ninjas/Supporter/Uchiha Madara (Moon's Eye)/manifest.json",
+          "source_sha256": "57af023edc5bfac3486ba855c0580c50383f27a36beb8a52745fed4ddd508a6c",
+          "evidence": "evidence/ninjas/ninja_source_1481677300767658074.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1494300025134518292",
+          "id": "ninja:source_1494300025134518292",
+          "name": "Kakashi (Kamui)",
+          "manifest": "ninjas/Assaulter/Kakashi (Kamui)/manifest.json",
+          "source_sha256": "d471b07392012c7107ffdad9b1a2dd138f2367bf030f6f8c39d10e0a90c8c9d9",
+          "evidence": "evidence/ninjas/ninja_source_1494300025134518292.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1503359563213050017",
+          "id": "ninja:source_1503359563213050017",
+          "name": "Naruto (6-tails mode)",
+          "manifest": "ninjas/Assaulter/Naruto (6-tails mode)/manifest.json",
+          "source_sha256": "fef15487ac24876b55234ada98ee9d485b058bffce4f639542415f8d5f96b4af",
+          "evidence": "evidence/ninjas/ninja_source_1503359563213050017.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1514521991972126761",
+          "id": "ninja:source_1514521991972126761",
+          "name": "Hinata (Soccer Star)",
+          "manifest": "ninjas/Vanguard/Hinata (Soccer Star)/manifest.json",
+          "source_sha256": "93abbca9dad83a6bda45292cecb0774f4dedc406c6de5d268f8cfc7e2bd969b7",
+          "evidence": "evidence/ninjas/ninja_source_1514521991972126761.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1526990927174832210",
+          "id": "ninja:source_1526990927174832210",
+          "name": "Tsunade-Sakura (Summer)",
+          "manifest": "ninjas/Supporter/Tsunade-Sakura (Summer)/manifest.json",
+          "source_sha256": "67a7abcb09cdae43dcfc5192c0342d7e446ffb9ea65422f2dd11f1c64df6df70",
+          "evidence": "evidence/ninjas/ninja_source_1526990927174832210.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1535242673688944792",
+          "id": "ninja:source_1535242673688944792",
+          "name": "Orochimaru (Akatsuki)",
+          "manifest": "ninjas/Supporter/Orochimaru (Akatsuki)/manifest.json",
+          "source_sha256": "ab708aa4937f17e8bbb6ae666057f407cf3187bf61b58f731590516701ec6a43",
+          "evidence": "evidence/ninjas/ninja_source_1535242673688944792.json"
+        },
+        {
+          "area": "ninjas",
+          "source_identity": "1546481101789208637",
+          "id": "ninja:source_1546481101789208637",
+          "name": "Sasuke (Taka)",
+          "manifest": "ninjas/Assaulter/Sasuke (Taka)/manifest.json",
+          "source_sha256": "261dbdf5a9d4276464a8d4c993d33203af1e318429c4569a6781e383c0ce4889",
+          "evidence": "evidence/ninjas/ninja_source_1546481101789208637.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:saint",
+          "id": "accessory_set:saint",
+          "name": "Saint",
+          "manifest": "accessories/sets/Saint/manifest.json",
+          "source_sha256": "6f0a42558b0622bbcede634817c5a14096ed3f7bee92f30dc5ad6d0336d131f4",
+          "evidence": "evidence/accessories/accessory_set_saint.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:ashura",
+          "id": "accessory_set:ashura",
+          "name": "Ashura",
+          "manifest": "accessories/sets/Ashura/manifest.json",
+          "source_sha256": "00266d77f63bde7007688e71c8fc5d5761d6b66e993b08b963b088ab40948db2",
+          "evidence": "evidence/accessories/accessory_set_ashura.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:indora",
+          "id": "accessory_set:indora",
+          "name": "Indora",
+          "manifest": "accessories/sets/Indora/manifest.json",
+          "source_sha256": "4e95479fa080929d997d0e4bd98ed472c8862fd85ce2e744c49e699c70c96923",
+          "evidence": "evidence/accessories/accessory_set_indora.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:bloodfang",
+          "id": "accessory_set:bloodfang",
+          "name": "Bloodfang",
+          "manifest": "accessories/sets/Bloodfang/manifest.json",
+          "source_sha256": "8bc88e43d869a920a632759809fa3a21faa1351db6ce457c08978afb34fa4e31",
+          "evidence": "evidence/accessories/accessory_set_bloodfang.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:otsutsuki",
+          "id": "accessory_set:otsutsuki",
+          "name": "Otsutsuki",
+          "manifest": "accessories/sets/Otsutsuki/manifest.json",
+          "source_sha256": "0c8ebda3e8173f4eaac9d7717bad6f3da4acf6162cac1a535bc497ab01ac1c9f",
+          "evidence": "evidence/accessories/accessory_set_otsutsuki.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:heroism",
+          "id": "accessory_set:heroism",
+          "name": "Heroism",
+          "manifest": "accessories/sets/Heroism/manifest.json",
+          "source_sha256": "aef08798befc82fd64060390d3e001ae3d08102c9878ece68d496b337858fafa",
+          "evidence": "evidence/accessories/accessory_set_heroism.json"
+        },
+        {
+          "area": "accessories",
+          "source_identity": "accessory-intake:devout",
+          "id": "accessory_set:devout",
+          "name": "Devout",
+          "manifest": "accessories/sets/Devout/manifest.json",
+          "source_sha256": "fff76fec8c1997405cbe23f30eeef8e6041ff6c4e9b6a21740ca6badfc8345f4",
+          "evidence": "evidence/accessories/accessory_set_devout.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "devout",
+          "id": "equipment_set:devout",
+          "name": "Devout",
+          "manifest": "equipment/sets/devout/manifest.json",
+          "source_sha256": "81e88e5a20e40c95d17cf3cfaaada1075933d2955d340814fcbfd4874b440c9f",
+          "evidence": "evidence/equipment/equipment_set_devout.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "hallowed",
+          "id": "equipment_set:hallowed",
+          "name": "Hallowed",
+          "manifest": "equipment/sets/hallowed/manifest.json",
+          "source_sha256": "f82563dd19e4c609b78e2b4e307a02d0e546053c280116f1a6778801c988b5b6",
+          "evidence": "evidence/equipment/equipment_set_hallowed.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "skyshatter",
+          "id": "equipment_set:skyshatter",
+          "name": "Skyshatter",
+          "manifest": "equipment/sets/skyshatter/manifest.json",
+          "source_sha256": "9a6424cf4f50f0affcaec70e838ea563b8afd3b14c47192f32a07231a69380de",
+          "evidence": "evidence/equipment/equipment_set_skyshatter.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "darkmantle",
+          "id": "equipment_set:darkmantle",
+          "name": "Darkmantle",
+          "manifest": "equipment/sets/darkmantle/manifest.json",
+          "source_sha256": "dace48066720fb928e07f2efdc5e8ba2b01c7835916a42066c566d070fd8eb07",
+          "evidence": "evidence/equipment/equipment_set_darkmantle.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "deatbone",
+          "id": "equipment_set:deatbone",
+          "name": "Deatbone",
+          "manifest": "equipment/sets/deatbone/manifest.json",
+          "source_sha256": "54078117b24196c833e46f3dddea99d8f20db8212e7b6a4a8d32fde866512c8f",
+          "evidence": "evidence/equipment/equipment_set_deatbone.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "corruptor",
+          "id": "equipment_set:corruptor",
+          "name": "Corruptor",
+          "manifest": "equipment/sets/corruptor/manifest.json",
+          "source_sha256": "aba0908b339e59291c974b9b9a8d16e9f3f38dfb08745e14233aa9fe7f55a30b",
+          "evidence": "evidence/equipment/equipment_set_corruptor.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "oblivion",
+          "id": "equipment_set:oblivion",
+          "name": "Oblivion",
+          "manifest": "equipment/sets/oblivion/manifest.json",
+          "source_sha256": "13291a2aa9ba60b4099b2115d6c6ce83da102990f1a5b22e4175e555e34ac6b1",
+          "evidence": "evidence/equipment/equipment_set_oblivion.json"
+        },
+        {
+          "area": "equipment",
+          "source_identity": "stormrage",
+          "id": "equipment_set:stormrage",
+          "name": "Stormrage",
+          "manifest": "equipment/sets/stormrage/manifest.json",
+          "source_sha256": "6cd8d467beaac09c635a8b2e6394ea12fe7220d8c9096671e883728f27ebf4e1",
+          "evidence": "evidence/equipment/equipment_set_stormrage.json"
+        }
+      ],
+      "manifest": "batch-06.json",
+      "cumulative_definitions": 185
+    }
+  ],
+  "coverage": [
+    {
+      "id": "ninja:source_1351924134757535806",
+      "section": "TALENT",
+      "title": "Talent / Passive",
+      "static_effects": 4,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351924134757535806",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Awaken Religious Leader",
+      "static_effects": 1,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351924134757535806",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 2: Awaken Sentence of King of Hell",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351924134757535806",
+      "section": "SPECIAL_SKILL",
+      "title": "Skill",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351924604968501370",
+      "section": "TALENT",
+      "title": "Talent / Passive",
+      "static_effects": 8,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351924604968501370",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1",
+      "static_effects": 1,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351924604968501370",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 2",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351924604968501370",
+      "section": "SPECIAL_SKILL",
+      "title": "Skill",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351925123506241647",
+      "section": "TALENT",
+      "title": "Talent / Passive",
+      "static_effects": 8,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351925123506241647",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1",
+      "static_effects": 1,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351925123506241647",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 2",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351925123506241647",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 3 (Special Tayuya Card Awakening)",
+      "static_effects": 3,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351925123506241647",
+      "section": "SPECIAL_SKILL",
+      "title": "Skill",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351930912606261249",
+      "section": "TALENT",
+      "title": "Talent / Passive",
+      "static_effects": 7,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351930912606261249",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1",
+      "static_effects": 1,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351930912606261249",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 2",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351930912606261249",
+      "section": "SPECIAL_SKILL",
+      "title": "Skill",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351931160669720666",
+      "section": "TALENT",
+      "title": "Talent / Passive",
+      "static_effects": 6,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351931160669720666",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351931160669720666",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 2",
+      "static_effects": 1,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351931160669720666",
+      "section": "SPECIAL_SKILL",
+      "title": "Skill",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351931641114656798",
+      "section": "TALENT",
+      "title": "Talent / Passive",
+      "static_effects": 7,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351931641114656798",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Immune to super dodge and s-super dodge.",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351931641114656798",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 2: Decreases enemies' attack by 30%. After being attacked, increases self speed by 20%.",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351931641114656798",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 3 (Special Jugo Card Awakening):",
+      "static_effects": 3,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351931641114656798",
+      "section": "SPECIAL_SKILL",
+      "title": "Skill",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351931641114656798",
+      "section": "SKILL_AWAKENING",
+      "title": "Skill Awakening 1 (Special Jugo Card Awakening):",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351931845633245286",
+      "section": "TALENT",
+      "title": "Talent / Passive",
+      "static_effects": 6,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351931845633245286",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1:",
+      "static_effects": 1,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351931845633245286",
+      "section": "SPECIAL_SKILL",
+      "title": "Skill",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351932159199547463",
+      "section": "TALENT",
+      "title": "Talent / Passive",
+      "static_effects": 4,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351932159199547463",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351932159199547463",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 2",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351932159199547463",
+      "section": "SPECIAL_SKILL",
+      "title": "Skill",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351932391379439738",
+      "section": "TALENT",
+      "title": "Talent / Passive",
+      "static_effects": 7,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351932391379439738",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Decreases female enemies' defenses and control resistance by 30%.",
+        "Increases male allies' attack by 25%."
+      ]
+    },
+    {
+      "id": "ninja:source_1351932391379439738",
+      "section": "SPECIAL_SKILL",
+      "title": "Skill",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351932709391437925",
+      "section": "TALENT",
+      "title": "Talent / Passive",
+      "static_effects": 5,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases ally female ninjas' attack by 30%.",
+        "Decreases enemy male ninjas' avoid injury and defenses by 40%."
+      ]
+    },
+    {
+      "id": "ninja:source_1351932709391437925",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351932709391437925",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 2",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351932709391437925",
+      "section": "SPECIAL_SKILL",
+      "title": "Skill",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351932901050159244",
+      "section": "TALENT",
+      "title": "Talent / Passive",
+      "static_effects": 7,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351932901050159244",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351932901050159244",
+      "section": "SPECIAL_SKILL",
+      "title": "Skill",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351933290550136873",
+      "section": "TALENT",
+      "title": "Talent / Passive",
+      "static_effects": 4,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases all allies' immunity to CC by 25%, and decreases enemy assaulters' and supporters' punch rate by 30%."
+      ]
+    },
+    {
+      "id": "ninja:source_1351933290550136873",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1",
+      "static_effects": 2,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351933290550136873",
+      "section": "SPECIAL_SKILL",
+      "title": "Skill",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351933791827922944",
+      "section": "TALENT",
+      "title": "Ying-Yang Power",
+      "static_effects": 6,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351933791827922944",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1:",
+      "static_effects": 1,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351933791827922944",
+      "section": "SPECIAL_SKILL",
+      "title": "Majestic Attire: Susano",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351933791827922944",
+      "section": "NORMAL_SKILL",
+      "title": "Scorch Release: Halo Hurricane Jet Black Arrow Style Zero",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351933968085418096",
+      "section": "TALENT",
+      "title": "Sexy Technique",
+      "static_effects": 4,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases male allies' final damage by 40%, control rate by 30%, and attack by 30%.",
+        "Decreases male enemies' defenses by 30%, and final damage reduction by 30%.",
+        "Decreases female enemies' speed by 5%, but increases their defenses by 20%."
+      ]
+    },
+    {
+      "id": "ninja:source_1351933968085418096",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351933968085418096",
+      "section": "SKILL",
+      "title": "Harem Technique",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351934881961082971",
+      "section": "TALENT",
+      "title": "Magic Death of the Phoenix",
+      "static_effects": 7,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351934881961082971",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1",
+      "static_effects": 1,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351934881961082971",
+      "section": "SKILL",
+      "title": "Magic Mirror",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351935068695826466",
+      "section": "TALENT",
+      "title": "Talent",
+      "static_effects": 6,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351935068695826466",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351935068695826466",
+      "section": "SKILL",
+      "title": "Skill",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351935266020917358",
+      "section": "TALENT",
+      "title": "Shadow Clone",
+      "static_effects": 7,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351935266020917358",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1",
+      "static_effects": 1,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351935266020917358",
+      "section": "SKILL",
+      "title": "Secret Sword: Moonlight",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351935529788379219",
+      "section": "TALENT",
+      "title": "Parasitism Ghost",
+      "static_effects": 10,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351935529788379219",
+      "section": "SKILL",
+      "title": "Attack of the Twin Demons",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351935529788379219",
+      "section": "SKILL_AWAKENING",
+      "title": "Skill Awakening 1: Multiple Rakshasa",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351935954864046214",
+      "section": "TALENT",
+      "title": "Five Natures",
+      "static_effects": 7,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351935954864046214",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1:",
+      "static_effects": 1,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351935954864046214",
+      "section": "SKILL",
+      "title": "Jiongu Kimen no Baku",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351936227234025584",
+      "section": "TALENT",
+      "title": "Daiguren",
+      "static_effects": 6,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351936227234025584",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351936227234025584",
+      "section": "SKILL",
+      "title": "Sennen Hyoro",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351936227234025584",
+      "section": "STATUS_DETAIL",
+      "title": "Charm",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351936885945012224",
+      "section": "TALENT",
+      "title": "Wild Water Wave",
+      "static_effects": 7,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351936885945012224",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1",
+      "static_effects": 1,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351936885945012224",
+      "section": "NORMAL_SKILL",
+      "title": "Normal Skill",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351936885945012224",
+      "section": "STATUS_DETAIL",
+      "title": "Charm",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351936885945012224",
+      "section": "SPECIAL_SKILL",
+      "title": "Special Skill",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351937620304728124",
+      "section": "TALENT",
+      "title": "Fuinjutsu",
+      "static_effects": 8,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351937620304728124",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1",
+      "static_effects": 3,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351937620304728124",
+      "section": "NORMAL_SKILL",
+      "title": "Normal Skill",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351937620304728124",
+      "section": "SPECIAL_SKILL",
+      "title": "Special Skill",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351937905966448660",
+      "section": "TALENT",
+      "title": "Immortality",
+      "static_effects": 8,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351937905966448660",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1",
+      "static_effects": 1,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351937905966448660",
+      "section": "SKILL",
+      "title": "Jujutsu: Shiji Hyketsu",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351938243528232992",
+      "section": "TALENT",
+      "title": "Yomotsu Hirasaka",
+      "static_effects": 6,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351938243528232992",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351938243528232992",
+      "section": "NORMAL_SKILL",
+      "title": "Normal Skill",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351938243528232992",
+      "section": "SPECIAL_SKILL",
+      "title": "Special Skill",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351939089397710938",
+      "section": "TALENT",
+      "title": "Summoning Rinnegan",
+      "static_effects": 8,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351939089397710938",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1:",
+      "static_effects": 1,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351939089397710938",
+      "section": "NORMAL_SKILL",
+      "title": "Normal Skill",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351939089397710938",
+      "section": "SPECIAL_SKILL",
+      "title": "Special Skill",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351946562183364729",
+      "section": "TALENT",
+      "title": "Red Secret Technique",
+      "static_effects": 7,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351946562183364729",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1:",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases block rate by 30% (can exceed cap). Immune to charm."
+      ]
+    },
+    {
+      "id": "ninja:source_1351946562183364729",
+      "section": "NORMAL_SKILL",
+      "title": "Normal Skill",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351946562183364729",
+      "section": "SPECIAL_SKILL",
+      "title": "Special Skill",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351946726608736328",
+      "section": "TALENT",
+      "title": "Lava Release",
+      "static_effects": 2,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases assaulters' and supporters' resistance to penetration damage with 30% rate."
+      ]
+    },
+    {
+      "id": "ninja:source_1351946726608736328",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351946726608736328",
+      "section": "SKILL",
+      "title": "Skill",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351940933733715979",
+      "section": "TALENT",
+      "title": "Sakura Illusion-Burst",
+      "static_effects": 6,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases ally vanguard/assaulters/supporters hp by 30%/50%/50%."
+      ]
+    },
+    {
+      "id": "ninja:source_1351940933733715979",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1",
+      "static_effects": 2,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351940933733715979",
+      "section": "SKILL",
+      "title": "Sakura Illusion-Slash",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351940933733715979",
+      "section": "STATUS_DETAIL",
+      "title": "Charm",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351946999146217552",
+      "section": "TALENT",
+      "title": "Bubbles Technique",
+      "static_effects": 5,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351946999146217552",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Wisdom Wolf Decay",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases self defenses and resistance to ignore defense by 40%."
+      ]
+    },
+    {
+      "id": "ninja:source_1351946999146217552",
+      "section": "SKILL",
+      "title": "Shabondama",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351941695708594207",
+      "section": "TALENT",
+      "title": "Bloody Mist Sword Art",
+      "static_effects": 10,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases all allies' P.DEF shield by 70%, and self defenses by 30%."
+      ]
+    },
+    {
+      "id": "ninja:source_1351941695708594207",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351941695708594207",
+      "section": "SKILL",
+      "title": "Hiramekarei Twinsword",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351947244949078026",
+      "section": "TALENT",
+      "title": "Boil Release - Fog",
+      "static_effects": 7,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351947244949078026",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Boil Release - Fog",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351947244949078026",
+      "section": "SKILL",
+      "title": "Water Release: Water Dragon",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351939429043798128",
+      "section": "TALENT",
+      "title": "Blade Dance",
+      "static_effects": 7,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351939429043798128",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1:",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases self resistance to ignore defense by 50%. After being attacked, 80% chance to add 30 fury to water chakra allies, and dispels 2 random allies' debuffs."
+      ]
+    },
+    {
+      "id": "ninja:source_1351939429043798128",
+      "section": "SKILL",
+      "title": "Sanshoyu Bifu",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351947392764743731",
+      "section": "TALENT",
+      "title": "Kurama Chakra",
+      "static_effects": 8,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351947392764743731",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening: Heavy Particle Mode",
+      "static_effects": 1,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351947392764743731",
+      "section": "SKILL",
+      "title": "Ultra-Big Ball Rasengan",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351941918854090752",
+      "section": "TALENT",
+      "title": "Hades Sanctions",
+      "static_effects": 9,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351941918854090752",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1",
+      "static_effects": 1,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351941918854090752",
+      "section": "NORMAL_SKILL",
+      "title": "Sword of Hell",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351941918854090752",
+      "section": "SPECIAL_SKILL",
+      "title": "Great Eclipse of the Sun",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351947548633333840",
+      "section": "TALENT",
+      "title": "Cherry Blossoms Blowing Snow",
+      "static_effects": 8,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases male allies' damage rate by 30%."
+      ]
+    },
+    {
+      "id": "ninja:source_1351947548633333840",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Yin Seal. Release",
+      "static_effects": 1,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351947548633333840",
+      "section": "SKILL",
+      "title": "Cherry Blossom Array",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351942057715044382",
+      "section": "TALENT",
+      "title": "[Talent]",
+      "static_effects": 8,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases avoid injury by 30% and defenses by 40% for Baryon Naruto, Naruko, Daiguren Tōshirō, Yasaka Itachi, Snow Sakura, and Yugao Uzuki."
+      ]
+    },
+    {
+      "id": "ninja:source_1351942057715044382",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351942057715044382",
+      "section": "SKILL",
+      "title": "[Skill]",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351939668798734396",
+      "section": "TALENT",
+      "title": "TALENT",
+      "static_effects": 12,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351939668798734396",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1:",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351939668798734396",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 2:",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351939668798734396",
+      "section": "SPECIAL_SKILL",
+      "title": "SPECIAL_SKILL",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351947773494296671",
+      "section": "TALENT",
+      "title": "TALENT",
+      "static_effects": 6,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351947773494296671",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Light of a Firefly",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351947773494296671",
+      "section": "SPECIAL_SKILL",
+      "title": "SPECIAL_SKILL",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351948016864722954",
+      "section": "TALENT",
+      "title": "TALENT",
+      "static_effects": 7,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351948016864722954",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Kumen Sowaka",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351948016864722954",
+      "section": "SPECIAL_SKILL",
+      "title": "SPECIAL_SKILL",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351942793500819516",
+      "section": "TALENT",
+      "title": "TALENT",
+      "static_effects": 12,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351942793500819516",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Antiparticle Model",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351942793500819516",
+      "section": "SPECIAL_SKILL",
+      "title": "SPECIAL_SKILL",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351948300554735719",
+      "section": "TALENT",
+      "title": "TALENT",
+      "static_effects": 6,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases all allies' speed by 116%, hp by 30%, avoid injury by 30%, and strategy defense shield by 50%.",
+        "Increases assaulters' attack and damage rate by 35%."
+      ]
+    },
+    {
+      "id": "ninja:source_1351948300554735719",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: The Art of Turning Images",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351948300554735719",
+      "section": "SPECIAL_SKILL",
+      "title": "SPECIAL_SKILL",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351943094152597567",
+      "section": "TALENT",
+      "title": "TALENT",
+      "static_effects": 10,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351943094152597567",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Uzumaki Clan",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases Naruto allies' control resistance by 20%."
+      ]
+    },
+    {
+      "id": "ninja:source_1351943094152597567",
+      "section": "NORMAL_SKILL",
+      "title": "NORMAL_SKILL",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351943094152597567",
+      "section": "SPECIAL_SKILL",
+      "title": "SPECIAL_SKILL",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351949231635693700",
+      "section": "TALENT",
+      "title": "TALENT",
+      "static_effects": 8,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351949231635693700",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Complete Family",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases ally Kushina's damage rate by 30%, and ally Naruto's defenses by 40%."
+      ]
+    },
+    {
+      "id": "ninja:source_1351949231635693700",
+      "section": "SPECIAL_SKILL",
+      "title": "SPECIAL_SKILL",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351940010458218598",
+      "section": "TALENT",
+      "title": "TALENT",
+      "static_effects": 10,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351940010458218598",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1:",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases Jinchuriki allies' control resistance by 20% and defenses by 40%."
+      ]
+    },
+    {
+      "id": "ninja:source_1351940010458218598",
+      "section": "SPECIAL_SKILL",
+      "title": "SPECIAL_SKILL",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351950523980316724",
+      "section": "TALENT",
+      "title": "TALENT",
+      "static_effects": 8,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351950523980316724",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Four Black Snakes Formation",
+      "static_effects": 1,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351950523980316724",
+      "section": "SPECIAL_SKILL",
+      "title": "SPECIAL_SKILL",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351943486869344297",
+      "section": "TALENT",
+      "title": "TALENT",
+      "static_effects": 9,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases ally vanguard and assaulters' physical defense shield by 60%, and supporters' strategy defense shield by 60%."
+      ]
+    },
+    {
+      "id": "ninja:source_1351943486869344297",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Seal of Reconciliation",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351943486869344297",
+      "section": "SPECIAL_SKILL",
+      "title": "SPECIAL_SKILL",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351950795557568573",
+      "section": "TALENT",
+      "title": "Eight Thousand Spear",
+      "static_effects": 9,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases thunder, water, and earth allies' control resistance by 25%, defenses by 50%, and resistance to ignore defense by 45%."
+      ]
+    },
+    {
+      "id": "ninja:source_1351950795557568573",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Pupil Technique",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351950795557568573",
+      "section": "SPECIAL_SKILL",
+      "title": "Unlimited Engraving Tsukuyomi",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351951647026319371",
+      "section": "TALENT",
+      "title": "Kunguna",
+      "static_effects": 7,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Decreases the highest damage enemy's control resistance by 10%, and increases the highest damage rate ally's speed by 5%."
+      ]
+    },
+    {
+      "id": "ninja:source_1351951647026319371",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Parasite",
+      "static_effects": 1,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351951647026319371",
+      "section": "SPECIAL_SKILL",
+      "title": "Big Box Sky",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351940289958383636",
+      "section": "TALENT",
+      "title": "Sakura·Yin Seal",
+      "static_effects": 12,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351940289958383636",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1:",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351940289958383636",
+      "section": "TALENT_AWAKENING",
+      "title": "Sakura Regeneration",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351940289958383636",
+      "section": "SPECIAL_SKILL",
+      "title": "Sakura·Storm",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351952318282731550",
+      "section": "TALENT",
+      "title": "Predestination",
+      "static_effects": 10,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351952318282731550",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Ōtsutsuki Power",
+      "static_effects": 2,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351952318282731550",
+      "section": "SPECIAL_SKILL",
+      "title": "Sage Art: Susanoo Dashing Wind Slash",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351944401437462682",
+      "section": "TALENT",
+      "title": "Memory Absorption",
+      "static_effects": 8,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351944401437462682",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Chakra Transfer",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351944401437462682",
+      "section": "SPECIAL_SKILL",
+      "title": "Absorption Soul·Impale",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351952803161047125",
+      "section": "TALENT",
+      "title": "The Gentle Fist",
+      "static_effects": 9,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351952803161047125",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Eight Trigrams Air Palm",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases speed by 5% for the highest damage rate ally."
+      ]
+    },
+    {
+      "id": "ninja:source_1351952803161047125",
+      "section": "SPECIAL_SKILL",
+      "title": "Eight Trigrams Twin Lion Surging Shot",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351944766249500713",
+      "section": "TALENT",
+      "title": "Kibaku Nendo",
+      "static_effects": 10,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351944766249500713",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Ningyo Kibaku Nendo",
+      "static_effects": 1,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351944766249500713",
+      "section": "SPECIAL_SKILL",
+      "title": "C2 Dragon",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351953128878112869",
+      "section": "TALENT",
+      "title": "Amaterasu: Futae",
+      "static_effects": 8,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases water, earth, and thunder allies' avoid injury by 40%, and resistance to ignore defense by 20%.",
+        "Increases the highest avoid injury ally’s hp by 30%."
+      ]
+    },
+    {
+      "id": "ninja:source_1351953128878112869",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Susanoo",
+      "static_effects": 1,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351953128878112869",
+      "section": "SPECIAL_SKILL",
+      "title": "Susanoo: Sojin Rairin",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351940546137948191",
+      "section": "TALENT",
+      "title": "Magic",
+      "static_effects": 10,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases all allies' speed by 116%, attack by 30%, final damage reduction by 30%, and resistance to ignore defense by 20%."
+      ]
+    },
+    {
+      "id": "ninja:source_1351940546137948191",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Sage Mode",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351940546137948191",
+      "section": "SPECIAL_SKILL",
+      "title": "Spiritual Communication: Fire of Flame Mountain",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351945358875557960",
+      "section": "TALENT",
+      "title": "Red Flame",
+      "static_effects": 8,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351945358875557960",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Poisonous Bite",
+      "static_effects": 3,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases water, earth, and fire allies' control resistance by 25%, and resistance to ignore defense by 40%."
+      ]
+    },
+    {
+      "id": "ninja:source_1351945358875557960",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 2: Sin Chant",
+      "static_effects": 3,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351945358875557960",
+      "section": "SPECIAL_SKILL",
+      "title": "Orochanagi",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351953362115100805",
+      "section": "TALENT",
+      "title": "Shadow Snake Hand",
+      "static_effects": 10,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351953362115100805",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Double Snake Killing",
+      "static_effects": 1,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351953362115100805",
+      "section": "SPECIAL_SKILL",
+      "title": "Fierce Snake Ravage",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351953526049472674",
+      "section": "TALENT",
+      "title": "Lightning&Super Strength",
+      "static_effects": 10,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases all allies' speed by 118%, hp by 40%, attack by 30%, final damage reduction by 30%, and resistance to ignore defense by 40%."
+      ]
+    },
+    {
+      "id": "ninja:source_1351953526049472674",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Sharingan",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases main character's resistance to ignore defense by 40%."
+      ]
+    },
+    {
+      "id": "ninja:source_1351953526049472674",
+      "section": "SPECIAL_SKILL",
+      "title": "Thuderbolt",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351945614606205018",
+      "section": "TALENT",
+      "title": "Talent",
+      "static_effects": 11,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351945614606205018",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351945614606205018",
+      "section": "SPECIAL_SKILL",
+      "title": "Skill",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351945792109412412",
+      "section": "TALENT",
+      "title": "Scales",
+      "static_effects": 10,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases all allies' speed by 118%, final damage by 25%, attack by 30%, and resistance to ignore defense by 35%."
+      ]
+    },
+    {
+      "id": "ninja:source_1351945792109412412",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Insect Bite",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1351945792109412412",
+      "section": "SPECIAL_SKILL",
+      "title": "Scale Powder Burst",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1363867265832980490",
+      "section": "TALENT",
+      "title": "Yasaka Jade",
+      "static_effects": 10,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases all allies' speed by 118%, hp by 30%, attack by 30%, damage rate by 35%, ignore defense by 35%, and resistance to penetration by 20%."
+      ]
+    },
+    {
+      "id": "ninja:source_1363867265832980490",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1:",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1363867265832980490",
+      "section": "TALENT_AWAKENING",
+      "title": "Complete Susano",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases the highest damage rate ally's speed by 5%."
+      ]
+    },
+    {
+      "id": "ninja:source_1363867265832980490",
+      "section": "SPECIAL_SKILL",
+      "title": "Susano Divine Dharma Realm",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1373338905251938404",
+      "section": "TALENT",
+      "title": "Sage Mode",
+      "static_effects": 10,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases all allies' speed by 118%, hp by 40%, attack by 25%, final damage reduction by 35%, and resistance to ignore defense by 30%."
+      ]
+    },
+    {
+      "id": "ninja:source_1373338905251938404",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Ray Escape: After being attacked, recover all allies hp by 30% rate, and 60% chance to dispels 1 random enemy's buffs.",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1373338905251938404",
+      "section": "SPECIAL_SKILL",
+      "title": "Great Serpent Biting Explosion",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1383018124906860677",
+      "section": "TALENT",
+      "title": "Eight Waves of Needles",
+      "static_effects": 10,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1383018124906860677",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Sand Clone",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1383018124906860677",
+      "section": "SPECIAL_SKILL",
+      "title": "Prosthetic Arm Senbon",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1394654274012840076",
+      "section": "TALENT",
+      "title": "Four Symbols Sea: Reverse Four Symbols Sealing",
+      "static_effects": 11,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases all allies' speed by 118%, hp by 30%, resistance to ignore defense by 30%, and attack by 30%."
+      ]
+    },
+    {
+      "id": "ninja:source_1394654274012840076",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Raging Eye",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1394654274012840076",
+      "section": "SPECIAL_SKILL",
+      "title": "Izanagi",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1394654274012840076",
+      "section": "SOURCE_STATUS_DEFINITION",
+      "title": "Izanagi",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1407337625219764324",
+      "section": "TALENT",
+      "title": "Talent: Ink Flush",
+      "static_effects": 10,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases earth, fire, and thunder chakra allies' control resistance by 25%, and resistance to ignore defense by 30%."
+      ]
+    },
+    {
+      "id": "ninja:source_1407337625219764324",
+      "section": "TALENT_AWAKENING",
+      "title": "Awakening 1: Ink Clone  ",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1407337625219764324",
+      "section": "SPECIAL_SKILL",
+      "title": "Skill: Choshin Giga",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1416489052500136048",
+      "section": "TALENT",
+      "title": "Mind Disturbance",
+      "static_effects": 13,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1416489052500136048",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent awakening 1: Energy Disruption Shield",
+      "static_effects": 1,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1416489052500136048",
+      "section": "SPECIAL_SKILL",
+      "title": "Railgun",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1428447856230006797",
+      "section": "TALENT",
+      "title": "Black Eye - Mahakala",
+      "static_effects": 9,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases all allies' speed by 118%, hp by 35%, attack by 30%, and resistance to ignore defense by 35%."
+      ]
+    },
+    {
+      "id": "ninja:source_1428447856230006797",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1:",
+      "static_effects": 1,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1428447856230006797",
+      "section": "SPECIAL_SKILL",
+      "title": "Chakra Stick",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1450502498853851228",
+      "section": "TALENT",
+      "title": "Wind Slash",
+      "static_effects": 10,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases all allies' speed by 118%, hp by 40%, final damage reduction by 40%, resistance to ignore defense by 30%, and attack by 35%."
+      ]
+    },
+    {
+      "id": "ninja:source_1450502498853851228",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1:",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1450502498853851228",
+      "section": "SPECIAL_SKILL",
+      "title": "Ice Dragon Tornado",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1459202198096580812",
+      "section": "TALENT",
+      "title": "Shadow Tendrils",
+      "static_effects": 10,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1459202198096580812",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Shadow Stitching",
+      "static_effects": 1,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1459202198096580812",
+      "section": "SPECIAL_SKILL",
+      "title": "Shadow Fang",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1469306520519970848",
+      "section": "TALENT",
+      "title": "Gate of Death",
+      "static_effects": 10,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1469306520519970848",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Morning Peacock",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1469306520519970848",
+      "section": "SPECIAL_SKILL",
+      "title": "Evening Elephant",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1481677300767658074",
+      "section": "TALENT",
+      "title": "Infinite Tsukuyomi",
+      "static_effects": 10,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases all allies' speed by 118%, hp by 40%, attack by 25%, final damage reduction by 40%, and resistance to ignore defense by 30%."
+      ]
+    },
+    {
+      "id": "ninja:source_1481677300767658074",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Limbo · Border Jail",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1481677300767658074",
+      "section": "SPECIAL_SKILL",
+      "title": "Truth-Seeking Pierce",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1494300025134518292",
+      "section": "TALENT",
+      "title": "Raikiri",
+      "static_effects": 12,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases all allies' speed by 118%, hp by 35%, attack by 30%, final damage reduction by 30%, and resistance to ignore defense by 30%."
+      ]
+    },
+    {
+      "id": "ninja:source_1494300025134518292",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Shiden",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1494300025134518292",
+      "section": "SPECIAL_SKILL",
+      "title": "Susanoo: Kamui Strike",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1503359563213050017",
+      "section": "TALENT",
+      "title": "Tailed Beast Mode",
+      "static_effects": 10,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1503359563213050017",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Violent Nature",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1503359563213050017",
+      "section": "SPECIAL_SKILL",
+      "title": "Tailed Beast Bomb",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1514521991972126761",
+      "section": "TALENT",
+      "title": "Mystical Palm",
+      "static_effects": 9,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases self total damage received by 50%.",
+        "Decreases the highest control resistance enemy's control resistance by 5%, and increases the highest control resistance ally's control resistance by 5%."
+      ]
+    },
+    {
+      "id": "ninja:source_1514521991972126761",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent awakening 1: Twin Lion Fists",
+      "static_effects": 6,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1514521991972126761",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent awakening 2: Twin Lion Strike",
+      "static_effects": 5,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases all allies' control resistance by 25%, defenses by 30%, and resistance to ignore defense by 30%."
+      ]
+    },
+    {
+      "id": "ninja:source_1514521991972126761",
+      "section": "SPECIAL_SKILL",
+      "title": "Skill: Eight Trigrams: Rift",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1526990927174832210",
+      "section": "TALENT",
+      "title": "Summoning: Katsuyu",
+      "static_effects": 10,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1526990927174832210",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Yin Seal",
+      "static_effects": 1,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1526990927174832210",
+      "section": "SPECIAL_SKILL",
+      "title": "Byakugo: Beach Spike",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1535242673688944792",
+      "section": "TALENT",
+      "title": "Yamata no Jutsu",
+      "static_effects": 10,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases all allies' speed by 118%, hp by 40%, final damage reduction by 40%, resistance to ignore defense by 20%, attack by 35%, and defenses by 50%.",
+        "Increases the avoid injury of the lowest hp ally by 50%."
+      ]
+    },
+    {
+      "id": "ninja:source_1535242673688944792",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Clone Technique",
+      "static_effects": 1,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1535242673688944792",
+      "section": "SPECIAL_SKILL",
+      "title": "Summoning: Manda",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1546481101789208637",
+      "section": "TALENT",
+      "title": "Amaterasu",
+      "static_effects": 13,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": [
+        "Increases all allies' speed by 118%, hp by 40%, attack by 30%, final damage by 25%, control resistance by 25%, defenses by 30%, and resistance to ignore defense by 20%."
+      ]
+    },
+    {
+      "id": "ninja:source_1546481101789208637",
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Rinnegan",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    },
+    {
+      "id": "ninja:source_1546481101789208637",
+      "section": "SPECIAL_SKILL",
+      "title": "Susanoo Arrow",
+      "static_effects": 0,
+      "source_retained": true,
+      "permanent_stat_clauses_pending": []
+    }
+  ],
+  "sources": {
+    "equipment/MASTER-INDEX.json": "c98a9b208c192ba45765bc523eea480e60da0bd0ec0e1fdc0340582535523c5c",
+    "equipment/sets/yin-yang/manifest.json": "f08f07baa9ada8529759053b7d6d21738cdb7bcb4d5e36eebe8fa10593f1380b",
+    "equipment/sets/summoning/manifest.json": "99d1746e1f0fc74d1d06635db95dda3c17392f3992a51974093f3eb5a3b50c11",
+    "equipment/sets/truth-seeking/manifest.json": "e716bf731b505eb8b78a57a766c4a2343badd1ac60693721af8490fb7ec336c5",
+    "equipment/sets/susanoo/manifest.json": "5e6e5b76ac933d1e45aa25de7dec710c368eca36fdf7d57f149cd81671d1c858",
+    "equipment/sets/crystalys/manifest.json": "c6b7a9e6f294c93363d9f94f3bc2dbe607076c967f425ebc07fb0dfc313826ce",
+    "equipment/sets/sange/manifest.json": "a8222f3b3bbf43b0e6faafefe7e2eb9b8ee900c7fbd6a1bbbf13ed6b4302e56b",
+    "equipment/sets/sand-burial/manifest.json": "2feb9e37216d4c00bd738e457fac0d6667cedeea81e0f9c23db199d7d60f3b6f",
+    "equipment/sets/baryon/manifest.json": "d364d13637e63cb5a68c3641cd6438aab8a00a24de046478b3bb1ae3941a9015",
+    "equipment/sets/tarrasque/manifest.json": "d4284cf583a4491c16e10d9655104d94a3fd41034e88612f17c2b6fafd1c5c2f",
+    "equipment/sets/defiance/manifest.json": "9dcd614dbd08a34c9aab4b036db05ad7fbd2206d9e610fd9e5dbe736af772190",
+    "equipment/sets/branded/manifest.json": "f3fc65c626f8e7e52edd96b5466a5bf0d5ea2be7b702a53265f8f249d4e320c2",
+    "equipment/sets/black-feather/manifest.json": "e57444c00b7096241a9a4197198550d777dbec6e9a86fa5a7c9302f1f215b4a6",
+    "equipment/sets/radiance/manifest.json": "18ee2572a131a4531b651d3ab6f5cba9e85bccf801ccf1b02fd629de08cb9248",
+    "equipment/sets/flamvell/manifest.json": "8d2be871654a134cd150ce9b2fd7c4074c21a6a79d2cd458fe6421ffe80612e5",
+    "equipment/sets/mekansm/manifest.json": "a8a52b9005998cfc70886e850afeba27dfcd09ad30a31bf83cf09d78213f291e",
+    "equipment/sets/arcane/manifest.json": "7690d436bdc2e5ce47e299605ec558c77ca1a625a9311d8e835e08a59f3fd14d",
+    "equipment/sets/butterfly/manifest.json": "39f91de143a7b770bf1f14d02143a221a1a89d3f86d4ccdd35b6133ea1288241",
+    "equipment/sets/infernity/manifest.json": "ed461ca1d70bdfdd7e1a292a07bad799984a03799f2f956427fa983b046e24b9",
+    "equipment/sets/vylon/manifest.json": "c30097721d5fb61fd8c0f7c70ed823685cedec314f2c8bf181c1bbb986c9b6f8",
+    "equipment/sets/moonlit/manifest.json": "39507a7ae823207ea752da7c23fe24a5bed0ca23f26882eeee8c8d58f2eee74c",
+    "equipment/sets/yaksa/manifest.json": "41c9a9f1d48ec154f52508497bb8be94b074732547ce2f0332f9f9e93b2ab725",
+    "equipment/sets/sunfire/manifest.json": "f274be6a8cbe9914f8990cf319d26b369085569fa7689db6dc1d099f04af0b4a",
+    "equipment/sets/guren/manifest.json": "cdc3fb99423ddd7c13893cfd5a0b98d86924a9502f692e5d459565339eb0e4cc",
+    "equipment/sets/guard/manifest.json": "adabf1fa9ed54f9f9d51ae35f8d93c8559cedb4bfad3d932039fe766f3ffc099",
+    "equipment/sets/pain/manifest.json": "76a04d0cc3adde18ac42fee86a8e367b58d0150be59687da6b03339fff70cba9",
+    "equipment/sets/amenonuhoko/manifest.json": "e5f28a1c2a384fa24e95dac0790ec12a378ff6d049dfc93ed80cc4091f09a59e",
+    "equipment/sets/reanimated/manifest.json": "70a2e236e5e8452378ab5dd2ac6f36ce5058bf74e9f0b987252423a51df21ded",
+    "equipment/sets/sunagakure/manifest.json": "66a6249bcf06b3bae745991f4b8a7eaece02f99d57b7f2f1305fae71f120baf3",
+    "equipment/sets/sakura/manifest.json": "4a5f1e52de9ab158fcb267c23e629f3124c86e6d33286fc8f27dd8a33f4724f3",
+    "equipment/sets/amegakure/manifest.json": "1a1181b31af908602c3519963dfd937ec30e5d9e139577170aadf662a5bd1f56",
+    "equipment/sets/longen/manifest.json": "7965758ac664693e8cdce5d32fbb9056a57a15e2dbb06114adac0d3492cbe740",
+    "equipment/sets/kumogakure/manifest.json": "532f090bf8524266039435f89e3892aa7cc3bc71b5de158a82eeb7fe7a7c67a6",
+    "equipment/sets/kirigakure/manifest.json": "6f59a8f96858b49892d0b345266f3f723554092cb63e21ac93a7343a65bf5e05",
+    "equipment/sets/cursed/manifest.json": "783b277b09c12d9fd72b40501bf33ca1f237a9d0814699f8551d68eb4ba8845f",
+    "equipment/sets/sarutobi/manifest.json": "0429ff5fa1ca6a84a391154ea1914b16e244abc4a702b0eade2dab734bdae78f",
+    "equipment/sets/uzumaki/manifest.json": "c972e5511416e944121c3acb57d97533259249c825e748b0039c57beb8ada272",
+    "equipment/sets/hyuga/manifest.json": "6ede6f74965f8d3d16fe70d685819b68c6b4bac99d6a44fff12bc7155eed10b5",
+    "equipment/sets/uchiha/manifest.json": "0425d7f9fc74a36be38ca3ef0829bd4903c6642b4b77e7c55dcb2fe50f435b16",
+    "equipment/sets/saint/manifest.json": "ba06a380c1d3eb8b174dab015fda9b80cfe948ea77699a521a20f8f8f7f98a96",
+    "equipment/sets/senju/manifest.json": "94d6a3093635a1c40ba8959b7e3562a257117cff4da47be7a5b06cd6929cc445",
+    "equipment/sets/ashura/manifest.json": "6f5014afd511402d75c551541b6749e0253e9a81af124b504de5c23a3e8d31aa",
+    "equipment/sets/indora/manifest.json": "4ea042bcd098e4cddcb99db348dd0995314202c9f3a1d1cd0ee49b14c53025fc",
+    "equipment/sets/bloodfang/manifest.json": "e28ddaa9e3084d401847eb6c1a02c7619395c441e2c9dd0833c25c81315ba5b7",
+    "equipment/sets/otsutsuki/manifest.json": "e43f7053f68ec54a74fc8db18fc8ef5c77aaec1196ac70a6a11ed86c52647258",
+    "equipment/sets/heroism/manifest.json": "5611b82f8fb76b34b12275d28ae063f12c514319fa87d270a979b36c613736bb",
+    "equipment/sets/devout/manifest.json": "81e88e5a20e40c95d17cf3cfaaada1075933d2955d340814fcbfd4874b440c9f",
+    "equipment/sets/hallowed/manifest.json": "f82563dd19e4c609b78e2b4e307a02d0e546053c280116f1a6778801c988b5b6",
+    "equipment/sets/skyshatter/manifest.json": "9a6424cf4f50f0affcaec70e838ea563b8afd3b14c47192f32a07231a69380de",
+    "equipment/sets/darkmantle/manifest.json": "dace48066720fb928e07f2efdc5e8ba2b01c7835916a42066c566d070fd8eb07",
+    "equipment/sets/deatbone/manifest.json": "54078117b24196c833e46f3dddea99d8f20db8212e7b6a4a8d32fde866512c8f",
+    "equipment/sets/corruptor/manifest.json": "aba0908b339e59291c974b9b9a8d16e9f3f38dfb08745e14233aa9fe7f55a30b",
+    "equipment/sets/oblivion/manifest.json": "13291a2aa9ba60b4099b2115d6c6ce83da102990f1a5b22e4175e555e34ac6b1",
+    "equipment/sets/stormrage/manifest.json": "6cd8d467beaac09c635a8b2e6394ea12fe7220d8c9096671e883728f27ebf4e1",
+    "accessories/MASTER-INDEX.json": "a9bcf7c04671931bda3bf2293a4ce939ab2f6e38c3340db7d107c6d97b983027",
+    "accessories/sets/Susano/manifest.json": "1de143332fe400096cd0c6f66b137c6b8ffa3c5a4d1b3dd4b21b5448adb441b2",
+    "accessories/sets/Summoning/manifest.json": "00c66b561b2df137f0e41707714face439143ad5e0143760a2e54e780d34fc2e",
+    "accessories/sets/Truth-Seeking/manifest.json": "3456c74edfe9b5b1fe8bae6c26be9be3a3a545f641ee661a02e8774e27b2bf68",
+    "accessories/sets/Crystalys/manifest.json": "da5e3cf0acdfb5b0fe200a61fb4f507fb875fa4179fb689cd397308adf888b24",
+    "accessories/sets/Iron Will/manifest.json": "f576ad4a968691bd298bfe5647b4936d8558c24f0dfcdac0807a2cdc7f2d7809",
+    "accessories/sets/Sange/manifest.json": "6719a1ec76b28dc0316b98671222ba068a7fbfd686116ed6e0d379c1cef79108",
+    "accessories/sets/Sand Burial/manifest.json": "d59cc4b9dc6b1bcd666d41ee68b24b8ab54d8dfc60386ad5a22195e9ddaddda7",
+    "accessories/sets/Baryon/manifest.json": "9078fcfef2fd91bee3c78749dd853496c9163ae0460b8e5cbbc6e5cffc0796cd",
+    "accessories/sets/Tarrasque/manifest.json": "4978109a3e9509da395bd8bb131b0f02b3353ba541c6429380354487d199e1ff",
+    "accessories/sets/Defiance/manifest.json": "d4b1ee97f54e04b75d852ea9405368e8371c14584e18c9d3b5aee93234e829ba",
+    "accessories/sets/Branded/manifest.json": "9caaf28bd6d40098240615b51c4b9bf5ef9392ea8a5b2c46b7345e19651a54f9",
+    "accessories/sets/Black Feather/manifest.json": "87b2450b41cab52d54b05eff581b0373b9d648a9d3c6e51ff61f30387d6b17f7",
+    "accessories/sets/Radiance/manifest.json": "f001ac69cd9e83c4073898d9d97bf3e890e0b470baf62130c3ed5402a2edda9f",
+    "accessories/sets/Flamvell/manifest.json": "5929a15cdbd5ee951e2002e3c7b23f4e974968db64a6a75d4be4c63f4fe16b31",
+    "accessories/sets/Mekansm/manifest.json": "7ab35ac0b6e20bc5c412c16104653bf5128f12874fa2c73427a935351ff626d8",
+    "accessories/sets/Arcane/manifest.json": "061f0630a118e332edafff30447f3adbd876d1a35d74602f6ce32f285de79119",
+    "accessories/sets/Butterfly/manifest.json": "44706ab2757911114bef0a5582af288192f183e847b9b864c22c43f4cf3bb27c",
+    "accessories/sets/Infernity/manifest.json": "189178dd5e0764a2977b72b0b1eeb096abd501a6b44127f3bb9c779ef4b16b4e",
+    "accessories/sets/Vylon/manifest.json": "de91fabdb9984c53ad980822d64fea4c2b8a8859f72f270e09dcbb9861b95994",
+    "accessories/sets/Moonlit/manifest.json": "0e24f9386da27a03ff93bd44d9025e1a355162942054e56ea190ba572de61835",
+    "accessories/sets/Yaksa/manifest.json": "1598bd3ff91fe46f3530ca2064ab13145ea7bcab13db04fcd4f4aedf157af9e5",
+    "accessories/sets/Sunfire/manifest.json": "0b5f90687e8c77cee85197d23df58b34f94a39520c8cf546647f28c227e40587",
+    "accessories/sets/Guren/manifest.json": "458d1c35103e94a335578b9da9c094ddb67e9fbaa8bffc01f93fb963640a02db",
+    "accessories/sets/Guard/manifest.json": "47a9474959352470b263ad4699a6b064b9f538b82d8c66720924b640071faf0a",
+    "accessories/sets/Pain/manifest.json": "255ce9655dbced4f9adaefaad7b84740e59cc4873e3ec5f70df3ed994917a2cb",
+    "accessories/sets/Amenonuhoko/manifest.json": "f86e3fafcce7d6504a2828a428737b528f4ca03555b353fa57abdfe534c3d4e8",
+    "accessories/sets/Reanimated/manifest.json": "d7951d0871eafefd343650cd9e3e9225f7f4c5364796dee1881fe706f0b02b59",
+    "accessories/sets/Sunagakure/manifest.json": "1ed0a77c9e2ccaa4aab6ee95e52811acae47265deaa053981558368de39a2162",
+    "accessories/sets/Sakura/manifest.json": "9f2a1f8cfc22e96a0fea1c82c610f73d9ef2882b6ad210182567a5c4af4f0426",
+    "accessories/sets/Amegakure/manifest.json": "94ee571a73daccd792f293d779163f966788bae6e5a110a2ae595f28173587d6",
+    "accessories/sets/Longen/manifest.json": "578a0a210dfa43418b3bde7a90473e6024a0e4d06b9b9d227e1a94a4d7e65ba1",
+    "accessories/sets/Kumogakure-Strategy/manifest.json": "17db9a1d8e519f543ca6beff2905879b810f1effa525fdb5405fd00d8e4f7fca",
+    "accessories/sets/Kumogakure-Physical/manifest.json": "ff57c6c76d738791bde3b024e3076f1f0e317c424dbfe772f20851d1b82a86f3",
+    "accessories/sets/Kirigakure/manifest.json": "358e554b6da77cf15c93fa9efc400a331614acf9585aa920fb61f443e83d6acf",
+    "accessories/sets/Cursed/manifest.json": "616ea64103f9be2b95c509e499d3b7e403d4389c7224ba898da717bfa081578c",
+    "accessories/sets/Sarutobi-Attack/manifest.json": "773a6c105e4b578c03b02395a99365e0f91465c34a502ce3f4c83762b34e181d",
+    "accessories/sets/Sarutobi-DEF/manifest.json": "e913097fc68afd74591cb43c7af45f4d5a7cfeb863db634275808b555b3acbb8",
+    "accessories/sets/Uzumaki/manifest.json": "9264133d803aa31dadb1d5d59b7ee45460e02a7a3b7f144e3b5b300219dbfdb7",
+    "accessories/sets/Hyuga/manifest.json": "671a5ae85f58884258cc32174a80dc70b274aee22e60b85f97f9d073f8963c7e",
+    "accessories/sets/Uchiha/manifest.json": "c1044b784a5cc035067d1903c9d235673be67a3759ae7cc7a57aeb4d8a4b7619",
+    "accessories/sets/Saint/manifest.json": "6f0a42558b0622bbcede634817c5a14096ed3f7bee92f30dc5ad6d0336d131f4",
+    "accessories/sets/Ashura/manifest.json": "00266d77f63bde7007688e71c8fc5d5761d6b66e993b08b963b088ab40948db2",
+    "accessories/sets/Indora/manifest.json": "4e95479fa080929d997d0e4bd98ed472c8862fd85ce2e744c49e699c70c96923",
+    "accessories/sets/Bloodfang/manifest.json": "8bc88e43d869a920a632759809fa3a21faa1351db6ce457c08978afb34fa4e31",
+    "accessories/sets/Otsutsuki/manifest.json": "0c8ebda3e8173f4eaac9d7717bad6f3da4acf6162cac1a535bc497ab01ac1c9f",
+    "accessories/sets/Heroism/manifest.json": "aef08798befc82fd64060390d3e001ae3d08102c9878ece68d496b337858fafa",
+    "accessories/sets/Devout/manifest.json": "fff76fec8c1997405cbe23f30eeef8e6041ff6c4e9b6a21740ca6badfc8345f4",
+    "ninjas/MASTER-INDEX.json": "70b085270a38ee48c529218ff7b4fed4c06a4fada1a4d48d2f3a6dbeb5385642",
+    "ninjas/Supporter/Naraka Path Pain/manifest.json": "2c91bcb424bd95cabc4b1d3ea7dd1dc9aac116dafce785a039c88a6150125b32",
+    "ninjas/Assaulter/1-Tail Gaara/manifest.json": "7baf5d1b3b416b03d18df036b727b0d32076a3a5a2c4d5187c64f3fcab6b5df1",
+    "ninjas/Supporter/Cursed Tayuya/manifest.json": "7a01b94118b3883fbce8014f2e4d1e22cd1201b9463d855eed2cc63a439d2187",
+    "ninjas/Assaulter/4-Tail Roshi/manifest.json": "38aab78ff3fcc62d20dcc62c0042f7252b2038f210c0e2ffd60f98c1b0837716",
+    "ninjas/Supporter/Sage Dragon Kabuto/manifest.json": "5b9a91b4815ac8a1f612f28c799d12bfa993380ca7eb9a53e6559f2c1b7cd71e",
+    "ninjas/Vanguard/Jugo Sage/manifest.json": "c2ceb37fb0d2a5494c7f2501656bc6fbf7244b3651cb370f8986994768277618",
+    "ninjas/Vanguard/Boa Hancock/manifest.json": "eb5fd852cfe296e6557cb304e3139e0e39dc5efc77565161974d4cb12a544ed4",
+    "ninjas/Supporter/Miko Shion/manifest.json": "b6c1dae1f6c04d1918864d568e368daaa7d17bd14b78637d36e038e3615dedf4",
+    "ninjas/Assaulter/Armored Jiraiya/manifest.json": "76f549ad6daf04601a464ec06e7a684b3cd27ec6f7ee0d462b5fecb4d6c10141",
+    "ninjas/Assaulter/Shizuka/manifest.json": "3d33e222945af31a5776cef221e76c439c0171ddd79d4eb0cb3bcdcc195a09c0",
+    "ninjas/Supporter/Mitsuki/manifest.json": "17a8d9f34066e1a1ed2ad39464413afa50fc5504c526d374cb1e59d175281345",
+    "ninjas/Supporter/Kimono Kurenai/manifest.json": "c52f76aae3a5bbc1fd179d622a97a503b62040cdc269ff2228edc0fc9713d01b",
+    "ninjas/Vanguard/7th hokage & shadow/manifest.json": "e7a21bcec48e1986e01b04f79a80a95672e79406844f215192925475ad52d6a6",
+    "ninjas/Supporter/Uzumaki Naruko/manifest.json": "fab48af18879997ac4f26ed22055a11e02774726dd387b8d279fca1727192ca2",
+    "ninjas/Assaulter/Uchiha Mikoto/manifest.json": "8f6723b477f394d2228b1cd3ab52acb691f1a25d4105586994fd0a9da8e74ef5",
+    "ninjas/Supporter/Yugao Uzuki/manifest.json": "c04204e797bce2d905ae22e442af45db59244a87d306d9705896c7b08f77cead",
+    "ninjas/Assaulter/Gekko Hayate/manifest.json": "11423e181375dcbd8033ea6776892bd75b8404f423209f7f7e56d7c794ad8bf3",
+    "ninjas/Supporter/Sakon Ukon/manifest.json": "070885bb3472f4fd4162469883de1fb053b0afa7506558cf81f127864d3d8e5b",
+    "ninjas/Vanguard/Jiongu Kakuzu/manifest.json": "4b614979cc1ef5259e1cc90c4727f8dc3e7425943bc69c08a36295b2b3063b04",
+    "ninjas/Assaulter/Daiguren Toshiro/manifest.json": "d679d350e6da3f8ae24281f4f42827ed810cde69e5a96aebfee2d6932e6b035d",
+    "ninjas/Assaulter/Hotaru/manifest.json": "350f3a727d6c784dc0f4f6d423d0b97b82104c5d0a8a5b96b3af056fede6e1d9",
+    "ninjas/Supporter/Christmas Mito/manifest.json": "6f3b60b0da3641a5fd4ea065307ba0ba36752a22e121bd3dd8502e2a3e6ac8a7",
+    "ninjas/Supporter/Reanimated Hidan/manifest.json": "dc07cdec35ba0ee3aa3282e45f17335a4cd4d5f6a207a8a28d752d25bc4630d0",
+    "ninjas/Assaulter/Urashiki Ōtsutsuki/manifest.json": "f95bac89690b83d8d441499f21acdabc1fd63983501faee6df8b28c2b29a95e1",
+    "ninjas/Vanguard/Pain Animal Path/manifest.json": "6b669dfe33192796e8306fb8f41f138868b49e15aff8a3c271b8b4bdbbba6780",
+    "ninjas/Supporter/Hyakki Sasori/manifest.json": "1edfcde52918449c16efff72769f6100525bc8ec3dc42a3998437e1a349d9248",
+    "ninjas/Supporter/Kurotsuchi/manifest.json": "9cd8a5e26c8d540ce917c10a11b69147ac7577f4109fb8f3295ad40c9d1f4371",
+    "ninjas/Assaulter/Warlord Sakura/manifest.json": "33a0c5f39f1b4aea2b58cac0a2cb73ad11392f5ad46bb544052700a590ed75aa",
+    "ninjas/Supporter/Utakata/manifest.json": "c1da496a6f2bd7bb131d163b781913381e1b05fe716aa62bc93d074a191d81a6",
+    "ninjas/Assaulter/6th Mizukage Chojuro/manifest.json": "ddb648dbda59263292ed46754fe39bba6915d76096b8a33d5a96d970b0222b31",
+    "ninjas/Supporter/Terumi Mei/manifest.json": "c61afcb6aac8dd8c89642e979bb24eb1120fbd8d9230c1ae0b269231234704a5",
+    "ninjas/Vanguard/Reanimated Hanzo/manifest.json": "6b0abc217f487e3dabadc9870a3e3ccfa54fa6b2ed8bb250275b620d1e64fee4",
+    "ninjas/Supporter/Baryon Naruto/manifest.json": "a04149a7070312168beefebd473fa0b57faacc8a773cb9abe09d5814fe3f0226",
+    "ninjas/Assaulter/Hades/manifest.json": "c9ef8b4acec19e9055ea19b60a27b216b858468a64a44d9e739a70f5bfd8a30a",
+    "ninjas/Supporter/Snow Sakura/manifest.json": "fd994a2867af91f205d2a672fe788d540b063ef0d054047f49a29c72fb3416ed",
+    "ninjas/Assaulter/Kawaki/manifest.json": "5d18aba41037284dd4036a8553c7c68a9282c3007827a8c995c2236a54659e9c",
+    "ninjas/Assaulter/First Hokage/manifest.json": "79475c8370e42abb1058358acc7a2907e79576b4e02e0ac071d57632155abebd",
+    "ninjas/Vanguard/Uzumaki Boruto/manifest.json": "665d76107266dbbe780a04981e535e50fbdcdbd38dbc8b2f04505e39fb4d141b",
+    "ninjas/Supporter/Hyūga Neji/manifest.json": "60dd5a1f408975ef5108e1c7c4f1f7d994102377d525d22cc57eda58a542bec8",
+    "ninjas/Supporter/Uzumaki Menma/manifest.json": "17c979e528bc1c1a2128253c5d84913e4b630c0d4c86fa58bb0ce86bb278e2a8",
+    "ninjas/Assaulter/Cyber Naruto/manifest.json": "391c0993fbe0351447bc982f5691a8b6b038284c6c18de2f28b3c18ec96de0a9",
+    "ninjas/Supporter/Summer Pain/manifest.json": "2ee01aaee6fe09009853830907ec8b58e257f5d0d7d62160f9a328ea1aa873b7",
+    "ninjas/Assaulter/Uzumaki Kushina (Summer)/manifest.json": "fc818a5457b65e5e4ec55723937e24d698402b02172c40ebd201367242a10e1b",
+    "ninjas/Supporter/Kyūbi Minato/manifest.json": "91f21926157cb972405c1a0021588bf82a5d024be6e1576fc4541fd84dfdfeda",
+    "ninjas/Vanguard/5-tail Han/manifest.json": "96b5dceddff46e3b07301c9140d5163bcd880b4bcca07d7094cf4c8df6e2a9c1",
+    "ninjas/Supporter/Kamado Nezuko/manifest.json": "7e8733fc7f2703a87806241f76dda459ffc7621d8ec8242a2c4b63281df7f8b5",
+    "ninjas/Supporter/Orochimaru from Boruto/manifest.json": "10d7998b8476d606917d5587acf25c7bf6e6c40fd050b00bf4ad88c46b33b091",
+    "ninjas/Assaulter/Hashirama-Madara/manifest.json": "11db99de3ce1c78715181697b172eb78f25e93b3e3007844f07a7b8f8d721853",
+    "ninjas/Supporter/Uchiha Hikari/manifest.json": "a15cf8e6f5cf8bce6ef9ee79a48210a292ca4f39f45f533966f614859cd85f11",
+    "ninjas/Assaulter/Ōtsutsuki Jigen/manifest.json": "ee4ff44f3a57cad85f96f777817a384c8efb4b282953b3d9c9d73a3e6e3f4f33",
+    "ninjas/Supporter/Ōtsutsuki Isshiki/manifest.json": "5abe05ff8cc224e236a35fad91ebf25f06cf733a30fdd9fdb0a3e28c2865d366",
+    "ninjas/Vanguard/Warrior Sakura/manifest.json": "d8d7561c3a023d45b967e581d4c8ca7a49474049ea8054111ff9142c6c609bfd",
+    "ninjas/Supporter/Indra&Ashura/manifest.json": "eb3b8f5306d2ba1d16a04457e5339062e75f39c92b419b368cdeeb551e19fb22",
+    "ninjas/Assaulter/Human Path Pain/manifest.json": "5cedbde8a6510518eba97db3a238299582776d8b6af93272b95da815d27b86c7",
+    "ninjas/Supporter/Hinata the Last/manifest.json": "9be662263410d60884732226265387012299d8c1a7cd2fabe6ed991cfcf1ac7f",
+    "ninjas/Assaulter/Reanimated Deidara/manifest.json": "350317d9fc4b73219e67d06bda109d08fc7dea1181069914d63e15d556d9469a",
+    "ninjas/Supporter/Susano Itachi&Sasuke/manifest.json": "479ab21fcccbea887562bcb0973ad48574d030d6aed365a1cefded4f09eccc7d",
+    "ninjas/Vanguard/Kashin Koji/manifest.json": "9a5a2ea2471b856470afa701290f706352349278b0ad7bf97e12e4505ab559b7",
+    "ninjas/Assaulter/Kusanagi Kyo/manifest.json": "716962f1b3a7ff86ada44d161b195e0c713bb3edcd598ce5131de9f21200cc97",
+    "ninjas/Supporter/Mitarashi Anko/manifest.json": "00593d5a8b195dd41b4b869dc4de00e75d607a509dd08597ce6f0d61d53f9ab2",
+    "ninjas/Supporter/Uchiha Sarada/manifest.json": "22f2a71dcab72a91fe7453fe2601352213f07e535925231ca6f25590a55ac63d",
+    "ninjas/Assaulter/Hayate&Yugao/manifest.json": "152fd1e5145c8ad5c64b1d55f3daf863686c1f35f1b78787375db3f5f0c88f14",
+    "ninjas/Assaulter/7-tail Fuu/manifest.json": "eecce711285bb8c3e333c469a0d1a9fe61f2caca30d4b51ebfee394b95326897",
+    "ninjas/Supporter/Legend Madara/manifest.json": "345cf16a6f202167c3de977dfcea966991f81db944c166f17c2ef14ca10c319e",
+    "ninjas/Supporter/Awakened Mitsuki/manifest.json": "18b3b10d9aa7803263c3dbf16a42389d79de861ecc5a1b67907c25f806954905",
+    "ninjas/Assaulter/Hiruko Sasori/manifest.json": "103d27239b42734e584701518aef586c03f2f7a5cbc332fedfa211b72d8fcf62",
+    "ninjas/Assaulter/Hokage Candidate Danzo/manifest.json": "f2989c56e313872c38fb55390eb447304a5b351b5cc37843fe045d530c2a15c8",
+    "ninjas/Vanguard/Sai (Errant Knight)/manifest.json": "6c0c23a1b523d41c32f716ac603abe9558d435643115bdb300d19574f5317da1",
+    "ninjas/Vanguard/Karin (Guyver)/manifest.json": "00ef6c77f0ddfe81a13a0dd54fefcd95d17f581429eb8385023574f374fa712c",
+    "ninjas/Assaulter/Awakened Kawaki/manifest.json": "337df39fddade8c6757a385dc370dcac71396f4ae9acecc83faadb2a2fc6d192",
+    "ninjas/Supporter/Natsu Dragneel/manifest.json": "c7ffbc06b08392373c517a072bc4c618afa8d9e65c690676f3d394de434a308f",
+    "ninjas/Supporter/Xmas Temari/manifest.json": "a174df86a3e2c850cc24642cfa8340d41f060bb3c05625bf6f883b4b69850ca6",
+    "ninjas/Supporter/Shikamaru Nara/manifest.json": "304028393391a942dd97ca2bee8c3027f7f531ade6ed6e63721bda64c072d789",
+    "ninjas/Assaulter/Might Gai (Gate of Death)/manifest.json": "e785bd4781d84a12b88ddeab5338ab27f72813c3bb2e603dd986d67c778d50fb",
+    "ninjas/Supporter/Uchiha Madara (Moon's Eye)/manifest.json": "57af023edc5bfac3486ba855c0580c50383f27a36beb8a52745fed4ddd508a6c",
+    "ninjas/Assaulter/Kakashi (Kamui)/manifest.json": "d471b07392012c7107ffdad9b1a2dd138f2367bf030f6f8c39d10e0a90c8c9d9",
+    "ninjas/Assaulter/Naruto (6-tails mode)/manifest.json": "fef15487ac24876b55234ada98ee9d485b058bffce4f639542415f8d5f96b4af",
+    "ninjas/Vanguard/Hinata (Soccer Star)/manifest.json": "93abbca9dad83a6bda45292cecb0774f4dedc406c6de5d268f8cfc7e2bd969b7",
+    "ninjas/Supporter/Tsunade-Sakura (Summer)/manifest.json": "67a7abcb09cdae43dcfc5192c0342d7e446ffb9ea65422f2dd11f1c64df6df70",
+    "ninjas/Supporter/Orochimaru (Akatsuki)/manifest.json": "ab708aa4937f17e8bbb6ae666057f407cf3187bf61b58f731590516701ec6a43",
+    "ninjas/Assaulter/Sasuke (Taka)/manifest.json": "261dbdf5a9d4276464a8d4c993d33203af1e318429c4569a6781e383c0ce4889"
+  },
+  "policy": "Preserve original sources; static-first; unknown combat explicitly pending; immutable Intake."
+}

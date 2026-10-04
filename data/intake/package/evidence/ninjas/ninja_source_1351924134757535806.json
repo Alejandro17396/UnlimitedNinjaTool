@@ -1,0 +1,991 @@
+{
+  "release_month": 1,
+  "release_year": 2020,
+  "release_order_name": "Naraka Path Pain",
+  "intake_name": "Naraka Path Pain",
+  "role": "Supporter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457448641003720",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457448641003720",
+      "posted_at": "2025-10-16T18:59:55.212Z",
+      "raw_English_line": "Naraka Path Pain (January 2020)"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351924134757535806",
+      "message_id": "1356338193238327429",
+      "message_link": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "posted_at": "2025-03-31T18:43:44.813Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351924134757535806",
+      "message_id": "1356544390956322861",
+      "message_link": "https://discord.com/channels/606786856411201566/1351924134757535806/1356544390956322861",
+      "posted_at": "2025-04-01T08:23:06.180Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351924134757535806",
+      "message_id": "1356544499358105631",
+      "message_link": "https://discord.com/channels/606786856411201566/1351924134757535806/1356544499358105631",
+      "posted_at": "2025-04-01T08:23:32.025Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "image.png",
+      "relative_path": "sources\\image.png",
+      "message_id": "1356544390956322861",
+      "message_link": "https://discord.com/channels/606786856411201566/1351924134757535806/1356544390956322861",
+      "posted_at": "2025-04-01T08:23:06.180Z",
+      "attachment_id": "1356544391077953677",
+      "download_url": "https://cdn.discordapp.com/attachments/1351924134757535806/1356544391077953677/image.png?ex=6ac012aa&is=6abec12a&hm=db62799e07533250c279abd999b267525e0e08d5942b269f1536b5e8e68a39b3&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351924134757535806/1356544391077953677/image.png",
+      "sha256": "72222fb01c54d1a7575f64ff16d8427ef7e5d42bb27c2b60e6497271c614f1f0",
+      "bytes": 194118,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\image.png",
+      "format": "PNG",
+      "width": 394,
+      "height": 384,
+      "frames": 1
+    },
+    {
+      "filename": "naraka.gif",
+      "relative_path": "skill\\naraka.gif",
+      "message_id": "1356544499358105631",
+      "message_link": "https://discord.com/channels/606786856411201566/1351924134757535806/1356544499358105631",
+      "posted_at": "2025-04-01T08:23:32.025Z",
+      "attachment_id": "1356544499194658826",
+      "download_url": "https://cdn.discordapp.com/attachments/1351924134757535806/1356544499194658826/naraka.gif?ex=6ac012c3&is=6abec143&hm=4c3ae7326c49195836dc7b841475337526c72c9bd6443d79d2866b1f8cfff33f&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351924134757535806/1356544499194658826/naraka.gif",
+      "sha256": "68b06b9141d9c94d98ee98c77020a32bef00867b4eabf95710cb012e1e1ae2aa",
+      "bytes": 9376164,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\naraka.gif",
+      "format": "GIF",
+      "width": 1243,
+      "height": 638,
+      "frames": 83
+    }
+  ],
+  "unresolved_review_items": [
+    "U2020-01"
+  ],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-08",
+    "DG-09",
+    "DG-14",
+    "DG-17",
+    "DG-18"
+  ],
+  "source_issues": [
+    "SI-02"
+  ],
+  "thread_name": "Naraka Path Pain",
+  "thread_id": "1351924134757535806",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900359312015431",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1356338193238327429",
+      "postedAt": "2025-03-31T18:43:44.813Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_English_file": "sources\\1356338193238327429-raw-English.txt",
+      "sha256": "a27c1276d1d4979e736516bb2aa2f70db1349075068ec5cc8066cacc2d27578e",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "raw_term": "Chakra",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:chakra",
+      "category": "ATTRIBUTE",
+      "raw_English": "Increases self agility and chakra, 87% speed, 55% damage rate, and 70% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Agility",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:agility",
+      "category": "ATTRIBUTE",
+      "raw_English": "Increases self agility and chakra, 87% speed, 55% damage rate, and 70% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases self agility and chakra, 87% speed, 55% damage rate, and 70% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases all allies' speed by 112%, and hp and avoid injury by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 3,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases all allies' speed by 112%, and hp and avoid injury by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 3,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "After being hit, if self hp is higher than the attacker's, increases ally supporters' defenses by 120%. If lower, increases self avoid injury by 60%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 5,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:attack",
+      "category": "RATE_STAT",
+      "raw_English": "Increases ally assaulters' and supporters' punch rate and attack by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 20,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Damage Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:damage_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases self agility and chakra, 87% speed, 55% damage rate, and 70% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Damage Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:damage_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Decreases enemy assaulters' and supporters' damage rate by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 4,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Control Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:control_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Decreases enemies control rate by 30% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 19,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Punch Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:punch_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases ally assaulters' and supporters' punch rate and attack by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 20,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Healing Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:healing_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases allies' healing rate by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 10,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Blind",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:blind",
+      "category": "STATUS",
+      "raw_English": "Immune to blind, death seed, and chaos.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 7,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "canonical_concept": "Blind",
+        "removal_policy": "UNCLEANSABLE",
+        "knowledge_status": "USER_CONFIRMED / GUIDE_CONFIRMED",
+        "rule": "K33"
+      }
+    },
+    {
+      "raw_term": "Blind",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:blind",
+      "category": "STATUS",
+      "raw_English": "100% rate to chaos, silence, and blind enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 17,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "canonical_concept": "Blind",
+        "removal_policy": "UNCLEANSABLE",
+        "knowledge_status": "USER_CONFIRMED / GUIDE_CONFIRMED",
+        "rule": "K33"
+      }
+    },
+    {
+      "raw_term": "Death Seed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:death_seed",
+      "category": "STATUS",
+      "raw_English": "Immune to blind, death seed, and chaos.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 7,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Death Seed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:death_seed",
+      "category": "STATUS",
+      "raw_English": "After death, 85% chance to apply death seed to 1 random enemy, and 15% chance to apply death seed to 2 random enemies.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 13,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Avoid Injury",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:avoid_injury",
+      "category": "STAT",
+      "raw_English": "Increases self agility and chakra, 87% speed, 55% damage rate, and 70% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 2,
+      "evidence": "Explicit user confirmation; pilot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Avoid Injury",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:avoid_injury",
+      "category": "STAT",
+      "raw_English": "Increases all allies' speed by 112%, and hp and avoid injury by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 3,
+      "evidence": "Explicit user confirmation; pilot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Avoid Injury",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:avoid_injury",
+      "category": "STAT",
+      "raw_English": "After being hit, if self hp is higher than the attacker's, increases ally supporters' defenses by 120%. If lower, increases self avoid injury by 60%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 5,
+      "evidence": "Explicit user confirmation; pilot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Attack affects Physical Attack and Strategy Attack; specific Attack stats affect only themselves.",
+      "domain_gap": "DG-01",
+      "raw_English": "Increases ally assaulters' and supporters' punch rate and attack by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 20,
+      "evidence": "User batch instruction 25; pilot/application audit.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Defense",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Defense affects Physical Defense and Strategy Defense.",
+      "domain_gap": "DG-02",
+      "raw_English": "After being hit, if self hp is higher than the attacker's, increases ally supporters' defenses by 120%. If lower, increases self avoid injury by 60%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 5,
+      "evidence": "User batch instruction 25.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Chaos",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Cleansable; affected ninja attacks itself. Distinct from uncleansable Charm. Undocumented historical passive interactions are not assumed.",
+      "domain_gap": "DG-08",
+      "raw_English": "Immune to blind, death seed, and chaos.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 7,
+      "evidence": "https://discord.com/channels/606786856411201566/1068576616122429610/1074300747157614632",
+      "knowledge_status": "USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Chaos",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Cleansable; affected ninja attacks itself. Distinct from uncleansable Charm. Undocumented historical passive interactions are not assumed.",
+      "domain_gap": "DG-08",
+      "raw_English": "100% rate to chaos, silence, and blind enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 17,
+      "evidence": "https://discord.com/channels/606786856411201566/1068576616122429610/1074300747157614632",
+      "knowledge_status": "USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Silence",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Cleansable; prevents Special Skill and forces Normal Skill/normal attack behavior.",
+      "domain_gap": "DG-09",
+      "raw_English": "100% rate to chaos, silence, and blind enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 17,
+      "evidence": "https://discord.com/channels/606786856411201566/1068576616122429610/1074301301384548362",
+      "knowledge_status": "USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Punch Rate extra-turn mechanic",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Punch Rate is a known stat associated with extra turns/actions to compatible allies.",
+      "domain_gap": "DG-14",
+      "raw_English": "Increases ally assaulters' and supporters' punch rate and attack by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 20,
+      "evidence": "docs/02-mechanics-glossary.md Pack 0.6.0, read-only.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "HP comparison / highest HP",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-02",
+      "raw_English": "After being hit, if self hp is higher than the attacker's, increases ally supporters' defenses by 120%. If lower, increases self avoid injury by 60%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 5,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Both rank by CURRENT ABSOLUTE HP. Exact tie-break UNKNOWN. No percentage tie-break is adopted.",
+      "review_resolution_status": "PARTIALLY_RESOLVED",
+      "active_review_questions": [
+        "U2020-01"
+      ],
+      "reconciliation_rule": "K02",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          3
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "Direct healing percentage",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-03",
+      "raw_English": "After being hit, heals all allies with 50% rate.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 6,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Base heal uses Attack of the ninja producing the heal times the stated coefficient. Receiver modifiers may affect received healing. This coefficient is not Healing Rate unless the raw clause explicitly modifies that stat.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K03",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          4
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "CC application rate and roll scope",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-05",
+      "raw_English": "100% rate to chaos, silence, and blind enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 17,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Stated rate is BASE APPLICATION CHANCE before Control Rate and CC Resistance. Each target and each different status on a target rolls independently. Preserve chance, status, target and duration; no final CC formula is implemented.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K05",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          6
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "Chaos detailed mechanics",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-06",
+      "raw_English": "Immune to blind, death seed, and chaos.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 7,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Cleansable; affected ninja attacks itself. Distinct from uncleansable Charm. Undocumented historical passive interactions are not assumed.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K06",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          7
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "Chaos detailed mechanics",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-06",
+      "raw_English": "100% rate to chaos, silence, and blind enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 17,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Cleansable; affected ninja attacks itself. Distinct from uncleansable Charm. Undocumented historical passive interactions are not assumed.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K06",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          7
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "Silence detailed mechanics",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-07",
+      "raw_English": "100% rate to chaos, silence, and blind enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "raw_line": 17,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Cleansable; prevents Special Skill and forces Normal Skill/normal attack behavior.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K08",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          8
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "Exact HP ties / equality",
+      "classification": "NEEDS_REVIEW",
+      "knowledge_status": "UNKNOWN",
+      "current_mapping": null,
+      "active_review_item": "U2020-01",
+      "parent_review_item": "R2020-02",
+      "raw_English": "After being hit, if self hp is higher than the attacker's, increases ally supporters' defenses by 120%. If lower, increases self avoid injury by 60%.",
+      "raw_line": 5,
+      "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+      "note": "Exact ranked highest/lowest HP tie-break is UNKNOWN. Equal-HP behavior of Naraka's higher/lower comparison is not explicitly established; no tie/equality bonus invented."
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900359312015431",
+    "thread_id": "1351924134757535806",
+    "thread_name": "Naraka Path Pain",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900359312015431/1351924134757535806",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356338413636419789",
+      "postedAt": "2025-03-31T18:44:37.360Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338413636419789",
+      "excludedLanguage": "Spanish duplicate; English source retained"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent",
+    "Talent Awakening 1: Awaken Religious Leader",
+    "Talent Awakening 2: Awaken Sentence of King of Hell",
+    "Skill"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "raw_English_kit": "FOUND",
+    "biography_transcription": "VISIBLE_ENGLISH_TEXT_TRANSCRIBED",
+    "base_stats_normalization": "READABLE_ENGLISH_FIELDS",
+    "core_source_set": "COMPLETE",
+    "parameter_complete": false
+  },
+  "portrait": {
+    "relative_path": "portrait\\Naraka Path Pain-portrait.png",
+    "source_relative_path": "sources/image.png",
+    "source_sha256": "72222fb01c54d1a7575f64ff16d8427ef7e5d42bb27c2b60e6497271c614f1f0",
+    "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356544390956322861",
+    "crop_box_left_top_right_bottom": [
+      28,
+      28,
+      107,
+      95
+    ],
+    "width": 79,
+    "height": 67,
+    "sha256": "5399b236a7176d175f16582c1a41d70ab776a5295ef8eb2086a24c8cc9e74c8d",
+    "method": "Individually inspected source layout; pixel crop without resampling; original unchanged."
+  },
+  "talent_name": "Cycle of resurrection",
+  "skill_name": "King of Hell",
+  "source_image_language": "English",
+  "image_reading": {
+    "source": "sources/image.png",
+    "source_sha256": "72222fb01c54d1a7575f64ff16d8427ef7e5d42bb27c2b60e6497271c614f1f0",
+    "language": "English",
+    "reading_only": true,
+    "biography": "Visible English text manually transcribed with source line wrapping. Roshi and Miko visibly end mid-sentence; no completion invented. Original remains authoritative.",
+    "English_visible_fields": {
+      "Type": "Genjutsu",
+      "Formation": "Support",
+      "Force": [
+        29000,
+        29
+      ],
+      "Chakra": [
+        35000,
+        35
+      ],
+      "Agility": [
+        35000,
+        35
+      ],
+      "HP": [
+        350000,
+        35
+      ],
+      "Talent": "Cycle of resurrection",
+      "Skill": "King of Hell",
+      "Rating": "SSS",
+      "Source": "Other",
+      "Name": "Naraka Path Pain"
+    },
+    "transcription_note": "Manual visible-field reading; list values are [Value, Growth Rate]. Not a full biography transcription. Role source remains primary for kit names; card variants retained separately.",
+    "raw_English_visible_biography": "He was an unknown religious leader.Jiraiya had met in his\ntravel, a man who only teaches people to avoid disasters by\npraying in troubled times.He believed in Ah Q spiritual.After\ndeath, Nagato made him to Naraka Path.",
+    "English_reading_file": "sources\\Naraka Path Pain-image-English-reading.md",
+    "English_reading_sha256": "01f3fd6e25b98f9ec460d4e4d050388ebd29415e37c686a8b2ac71701bc34c03"
+  },
+  "acquisition_scope": "Primary role thread: every English kit post and every directly relevant image/GIF located in that thread; duplicate Spanish translation excluded. Guide/Resources consulted for mechanics. Fallback asset hunting not necessary because primary original image and GIF found.",
+  "GIF_verification": "SHA256, format, animation frame count, and visually inspected middle-frame contact sheet; no recompression.",
+  "auxiliary_research_reference": "batches/2020/research/2020-auxiliary-evidence.json",
+  "raw_sections": [
+    {
+      "section": "Talent / Passive",
+      "raw_English": "Talent\nIncreases self agility and chakra, 87% speed, 55% damage rate, and 70% avoid injury.\nIncreases all allies' speed by 112%, and hp and avoid injury by 30%.\nDecreases enemy assaulters' and supporters' damage rate by 30%.\nAfter being hit, if self hp is higher than the attacker's, increases ally supporters' defenses by 120%. If lower, increases self avoid injury by 60%.\nAfter being hit, heals all allies with 50% rate.\nImmune to blind, death seed, and chaos.\n",
+      "line_start": 1,
+      "line_end": 8
+    },
+    {
+      "section": "Talent Awakening 1: Awaken Religious Leader",
+      "raw_English": "Talent Awakening 1: Awaken Religious Leader\nIncreases allies' healing rate by 30%.\n",
+      "line_start": 9,
+      "line_end": 11
+    },
+    {
+      "section": "Talent Awakening 2: Awaken Sentence of King of Hell",
+      "raw_English": "Talent Awakening 2: Awaken Sentence of King of Hell\nAfter death, 85% chance to apply death seed to 1 random enemy, and 15% chance to apply death seed to 2 random enemies.\n",
+      "line_start": 12,
+      "line_end": 14
+    },
+    {
+      "section": "Skill",
+      "source_heading": "Skill",
+      "raw_English": "Skill\nAttacks enemies with 300% growth rate.\n100% rate to chaos, silence, and blind enemies for 2 rounds.\nDecreases enemy assaulters' fury by 100, and dispels their buffs.\nDecreases enemies control rate by 30% for 2 rounds.\nIncreases ally assaulters' and supporters' punch rate and attack by 30%.\nRestores 68 self fury, 30 for allies.",
+      "line_start": 15,
+      "line_end": 21
+    }
+  ],
+  "name_field_provenance": {
+    "release_order": "source_messages[0]",
+    "primary_kit_names": "Main source image for Naraka Path Pain; English role message headings for the other eleven. Card naming variants remain separate.",
+    "intake_name": "Release Order spelling; documented official thread-name variants do not rewrite either source."
+  },
+  "reconciliation": {
+    "run_id": "2020-RECONCILIATION-2026-10-02",
+    "date": "2026-10-02",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "user_acceptance": "ACCEPTED",
+    "provenance_file": "batches/2020/reconciliation/USER-CLARIFICATIONS.md",
+    "knowledge_rules_file": "batches/2020/reconciliation/confirmed-rules.json",
+    "original_question_history": "batches/2020/reconciliation/review-resolution-history.json",
+    "review_decisions": [
+      {
+        "id": "R2020-02",
+        "status": "PARTIALLY_RESOLVED",
+        "rule": "K02",
+        "active_details": [
+          "U2020-01"
+        ]
+      },
+      {
+        "id": "R2020-03",
+        "status": "RESOLVED",
+        "rule": "K03",
+        "active_details": []
+      },
+      {
+        "id": "R2020-05",
+        "status": "RESOLVED",
+        "rule": "K05",
+        "active_details": []
+      },
+      {
+        "id": "R2020-06",
+        "status": "RESOLVED",
+        "rule": "K06",
+        "active_details": []
+      },
+      {
+        "id": "R2020-07",
+        "status": "RESOLVED",
+        "rule": "K08",
+        "active_details": []
+      }
+    ],
+    "normalized_clauses": [
+      {
+        "raw_English": "After being hit, if self hp is higher than the attacker's, increases ally supporters' defenses by 120%. If lower, increases self avoid injury by 60%.",
+        "raw_line": 5,
+        "raw_English_file": "Supporter\\Naraka Path Pain\\sources\\1356338193238327429-raw-English.txt",
+        "message_id": "1356338193238327429",
+        "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K02",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                3
+              ],
+              "message_id": null
+            },
+            "interpretation": "Both rank by CURRENT ABSOLUTE HP. Exact tie-break UNKNOWN. No percentage tie-break is adopted.",
+            "HP_basis": "CURRENT_ABSOLUTE_HP",
+            "tie_or_equal_HP_behavior": "UNKNOWN",
+            "comparison_or_selector": "SELF_HP vs ATTACKER_HP",
+            "branches": [
+              {
+                "condition": "self HP higher than attacker HP",
+                "target": "ally supporters",
+                "concept": "Defense",
+                "delta_percent": 120
+              },
+              {
+                "condition": "self HP lower than attacker HP",
+                "target": "self",
+                "concept": "Avoid Injury Rate",
+                "delta_pp": 60
+              }
+            ]
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-02"
+        ]
+      },
+      {
+        "raw_English": "After being hit, heals all allies with 50% rate.",
+        "raw_line": 6,
+        "raw_English_file": "Supporter\\Naraka Path Pain\\sources\\1356338193238327429-raw-English.txt",
+        "message_id": "1356338193238327429",
+        "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K03",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                4
+              ],
+              "message_id": null
+            },
+            "interpretation": "Base heal uses Attack of the ninja producing the heal times the stated coefficient. Receiver modifiers may affect received healing. This coefficient is not Healing Rate unless the raw clause explicitly modifies that stat.",
+            "coefficient_percent": 50,
+            "basis": "SOURCE_HEALER_ATTACK",
+            "target": "all allies",
+            "activation": "AFTER_BEING_HIT",
+            "not_Healing_Rate_stat": true
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-03"
+        ]
+      },
+      {
+        "raw_English": "Immune to blind, death seed, and chaos.",
+        "raw_line": 7,
+        "raw_English_file": "Supporter\\Naraka Path Pain\\sources\\1356338193238327429-raw-English.txt",
+        "message_id": "1356338193238327429",
+        "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K06",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                7
+              ],
+              "message_id": null
+            },
+            "interpretation": "Cleansable; affected ninja attacks itself. Distinct from uncleansable Charm. Undocumented historical passive interactions are not assumed.",
+            "canonical_status": "Chaos",
+            "removal_policy": "CLEANSABLE",
+            "behavior": "SELF_ATTACK",
+            "source_use": "IMMUNITY / NO_STATUS_APPLIED"
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-06"
+        ]
+      },
+      {
+        "raw_English": "100% rate to chaos, silence, and blind enemies for 2 rounds.",
+        "raw_line": 17,
+        "raw_English_file": "Supporter\\Naraka Path Pain\\sources\\1356338193238327429-raw-English.txt",
+        "message_id": "1356338193238327429",
+        "source_message": "https://discord.com/channels/606786856411201566/1351924134757535806/1356338193238327429",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K05",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                6
+              ],
+              "message_id": null
+            },
+            "interpretation": "Stated rate is BASE APPLICATION CHANCE before Control Rate and CC Resistance. Each target and each different status on a target rolls independently. Preserve chance, status, target and duration; no final CC formula is implemented.",
+            "CC_applications": [
+              {
+                "status": "Chaos",
+                "source_wording": "chaos",
+                "base_chance_percent": 100,
+                "target": "enemies",
+                "duration_rounds": 2,
+                "roll_scope": "PER_TARGET",
+                "different_status_rolls": "INDEPENDENT",
+                "removal_policy": "CLEANSABLE",
+                "mechanics_rule": "K06"
+              },
+              {
+                "status": "Silence",
+                "source_wording": "silence",
+                "base_chance_percent": 100,
+                "target": "enemies",
+                "duration_rounds": 2,
+                "roll_scope": "PER_TARGET",
+                "different_status_rolls": "INDEPENDENT",
+                "removal_policy": "CLEANSABLE",
+                "mechanics_rule": "K08"
+              },
+              {
+                "status": "Blind",
+                "source_wording": "blind",
+                "base_chance_percent": 100,
+                "target": "enemies",
+                "duration_rounds": 2,
+                "roll_scope": "PER_TARGET",
+                "different_status_rolls": "INDEPENDENT",
+                "removal_policy": "UNCLEANSABLE",
+                "mechanics_rule": "K33"
+              }
+            ],
+            "base_chance_before_Control_Rate_and_CC_Resistance": true,
+            "OR_choice_rule": null
+          },
+          {
+            "rule_id": "K06",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                7
+              ],
+              "message_id": null
+            },
+            "interpretation": "Cleansable; affected ninja attacks itself. Distinct from uncleansable Charm. Undocumented historical passive interactions are not assumed.",
+            "canonical_status": "Chaos",
+            "removal_policy": "CLEANSABLE",
+            "behavior": "SELF_ATTACK",
+            "source_use": "STATUS_APPLICATION"
+          },
+          {
+            "rule_id": "K08",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                8
+              ],
+              "message_id": null
+            },
+            "interpretation": "Cleansable; prevents Special Skill and forces Normal Skill/normal attack behavior.",
+            "canonical_status": "Silence",
+            "removal_policy": "CLEANSABLE",
+            "behavior": "FORCE_NORMAL_BEHAVIOR",
+            "source_use": "STATUS_APPLICATION"
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-05",
+          "R2020-06",
+          "R2020-07"
+        ]
+      }
+    ],
+    "active_review_questions": [
+      "U2020-01"
+    ],
+    "general_knowledge_rules": [
+      "K05",
+      "K09",
+      "K17",
+      "K18",
+      "K20",
+      "K21",
+      "K23",
+      "K26",
+      "K33"
+    ],
+    "no_application_import": true,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "acceptance_provenance": {
+      "knowledge_status": "USER_CONFIRMED",
+      "source": "Direct user acceptance and batch-state correction in current conversation",
+      "date": "2026-10-02",
+      "phase": "2020 RECONCILIATION CLOSURE",
+      "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+      "active_residual_questions": 6,
+      "blocking_review_questions": 0,
+      "ready_to_proceed_to_2021_acquisition": "YES",
+      "next_year_authorized": false,
+      "next_year_started": false,
+      "future_evidence_policy": "When official evidence encountered in future batches resolves a residual item, update VOCABULARY, resolve the open item and retroactively patch affected Intake manifests. Do not separately research or infer answers now."
+    },
+    "blocking_review_questions": 0,
+    "active_residual_questions": 1
+  },
+  "resolved_review_items": [
+    "R2020-03",
+    "R2020-05",
+    "R2020-06",
+    "R2020-07"
+  ],
+  "partially_resolved_review_items": [
+    "R2020-02"
+  ],
+  "review_status_reason": "User accepted reconciliation with residual UNKNOWN details. These details and known application gaps do not block Intake or the next year."
+}

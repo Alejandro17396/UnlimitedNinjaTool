@@ -1,0 +1,673 @@
+{
+  "schema_version": "0.3",
+  "kind": "ninja_definition",
+  "id": "ninja:natsu_dragneel",
+  "name": "Natsu Dragneel",
+  "release_year": 2025,
+  "release_month": 11,
+  "franchise": "FAIRY_TAIL",
+  "role": "SUPPORT",
+  "combat_type": "GENJUTSU",
+  "base_attributes": {
+    "force": {
+      "value": 24500,
+      "growth": 24.5
+    },
+    "chakra": {
+      "value": 46000,
+      "growth": 46
+    },
+    "agility": {
+      "value": 44500,
+      "growth": 44.5
+    },
+    "power": {
+      "value": 400000,
+      "growth": 40
+    }
+  },
+  "talent": {
+    "name": "Blaze Dragon King Mode",
+    "effects": [
+      {
+        "id": "effect:natsu:self_core",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:agility",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 93,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 75,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 75,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL"
+      },
+      {
+        "id": "effect:natsu:allies_core",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 118,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL"
+      },
+      {
+        "id": "effect:natsu:enemies_base_debuff",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -20,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -20,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL"
+      },
+      {
+        "id": "effect:natsu:immunities",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:reflect_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 150,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:super_dodge"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:s_super_dodge"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:death_seed"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:disable"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:fury_reduction"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:weakened_state"
+          }
+        ],
+        "calculation_support": "FULL"
+      }
+    ],
+    "original_text": {
+      "text": "Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury.\nIncreases all allies' speed by 118%, hp by 30%, attack by 30%, control rate by 25%, and control resistance by 25%.\nDecreases all enemies' damage rate by 20%, and avoid injury by 20%.\nImmune to 150% damage reflection, super dodge, s-super dodge, death seed, disable, fury reduction, and weakened state.",
+      "language": "en",
+      "provenance": "User-supplied original game text, Milestone 4"
+    }
+  },
+  "talent_awakenings": [
+    {
+      "stage": "AW1",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:natsu_talent_awakening",
+          "effects": [
+            {
+              "id": "effect:natsu:aw1:element_allies",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "ALLY",
+                "selection": "ALL",
+                "include_self": true,
+                "natures": [
+                  "EARTH",
+                  "FIRE",
+                  "THUNDER"
+                ]
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:control_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 5,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:final_damage",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 25,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:punch_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL"
+            },
+            {
+              "id": "effect:natsu:aw1:enemy_debuff",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "ENEMY",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": -12,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:physical_defense",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": -30,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:strategy_defense",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": -30,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL"
+            }
+          ]
+        }
+      ],
+      "name": "Fire Dragon's Iron Fist",
+      "original_text": {
+        "text": "Increases earth, fire, and thunder allies' control rate by 5%, final damage by 25%, and punch rate by 30%.\nDecreases all enemies' attack by 12% and defenses by 30%.",
+        "language": "en",
+        "provenance": "User-supplied original game text, Milestone 4"
+      }
+    },
+    {
+      "stage": "AW2",
+      "source_text": "Talent Awakening 2 replaces Talent Awakening 1.",
+      "operations": [
+        {
+          "type": "REPLACE_EFFECT_GROUP",
+          "group_id": "group:natsu_talent_awakening",
+          "effects": [
+            {
+              "id": "effect:natsu:aw2:element_allies",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "ALLY",
+                "selection": "ALL",
+                "include_self": true,
+                "natures": [
+                  "EARTH",
+                  "FIRE",
+                  "THUNDER"
+                ]
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:final_damage_reduction",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 25,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL"
+            },
+            {
+              "id": "effect:natsu:aw2:enemy_debuff",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "ENEMY",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": -30,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:physical_defense",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": -15,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:strategy_defense",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": -15,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:punch_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": -40,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL"
+            }
+          ]
+        }
+      ],
+      "name": "Fire Dragon's Talon",
+      "original_text": {
+        "text": "Increases earth, fire, and thunder allies' final damage reduction by 25%.\nDecreases all enemies' attack by 30%, defenses by 15%, and punch rate by 40%.\n\nThe effects of Talent Awakening 2 replace those of Talent Awakening 1.",
+        "language": "en",
+        "provenance": "User-supplied original game text, Milestone 4"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "id": "skill:natsu_fire_dragons_roar",
+      "name": "Fire Dragon's Roar",
+      "effects": [
+        {
+          "id": "effect:natsu:skill:damage",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "INSTANT"
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "DEAL_DAMAGE",
+              "basis": "PRIMARY_ATTACK",
+              "coefficient": 330,
+              "damage_type": "NORMAL"
+            }
+          ],
+          "calculation_support": "PARTIAL"
+        },
+        {
+          "id": "effect:natsu:skill:shatter",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ALLY",
+            "selection": "ALL",
+            "include_self": true,
+            "roles": [
+              "VANGUARD",
+              "ASSAULTER"
+            ]
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:shatter_storm",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "FULL"
+        },
+        {
+          "id": "effect:natsu:skill:superarmor",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ALLY",
+            "selection": "RANDOM",
+            "include_self": true,
+            "quantity": 1
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:superarmor",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "FULL"
+        },
+        {
+          "id": "effect:natsu:skill:armor_break",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "RANDOM",
+            "quantity": 3
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:armor_break",
+              "duration_rounds": 2,
+              "magnitude": 30,
+              "removal_policy": "UNCLEANSABLE"
+            }
+          ],
+          "calculation_support": "FULL"
+        },
+        {
+          "id": "effect:natsu:skill:crit_res_down",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "RANDOM",
+            "quantity": 1
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:crit_resistance_reduction",
+              "duration_rounds": 2,
+              "magnitude": 20,
+              "removal_policy": "UNCLEANSABLE"
+            }
+          ],
+          "calculation_support": "FULL"
+        },
+        {
+          "id": "effect:natsu:skill:painful_will",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "RANDOM",
+            "quantity": 2
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:painful_will",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "FULL"
+        },
+        {
+          "id": "effect:natsu:skill:cleanse",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "INSTANT"
+          },
+          "target": {
+            "side": "ALLY",
+            "selection": "ALL",
+            "include_self": true
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "CLEANSE_DEBUFFS",
+              "count": "ALL"
+            }
+          ],
+          "calculation_support": "FULL"
+        },
+        {
+          "id": "effect:natsu:skill:fury_self",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "INSTANT"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "RESTORE_FURY",
+              "value": 68
+            }
+          ],
+          "calculation_support": "FULL"
+        },
+        {
+          "id": "effect:natsu:skill:fury_allies",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "INSTANT"
+          },
+          "target": {
+            "side": "ALLY",
+            "selection": "ALL",
+            "include_self": false
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "RESTORE_FURY",
+              "value": 30
+            }
+          ],
+          "calculation_support": "FULL"
+        }
+      ],
+      "awakenings": [
+        {
+          "stage": "AW1",
+          "source_text": "Replaces growth rate and target of base skill.",
+          "operations": [
+            {
+              "type": "PATCH_SKILL",
+              "patch": {
+                "effect_id": "effect:natsu:skill:damage",
+                "target": {
+                  "side": "ENEMY",
+                  "selection": "RANDOM",
+                  "quantity": 1
+                },
+                "action_patch": {
+                  "type": "DEAL_DAMAGE",
+                  "basis": "PRIMARY_ATTACK",
+                  "coefficient": 550,
+                  "damage_type": "NORMAL"
+                }
+              }
+            }
+          ],
+          "original_text": {
+            "text": "Attacks one random enemy with 550% growth rate.\n(This skill awakening replaces the growth rate and target of the base skill)",
+            "language": "en",
+            "provenance": "User-supplied original game text, Milestone 4"
+          }
+        }
+      ],
+      "original_text": {
+        "text": "Attacks all enemies with 330% growth rate.\nMakes ally vanguard and assaulters enter shatter storm for 2 rounds.\nMakes 1 random ally enter superarmor for 2 rounds.\nApplies (30%) armor break to 3 random enemies for 2 rounds.\nApplies crit resistance reduction (20%) to 1 random enemy for 2 rounds.\nMakes 2 random enemies enter painful will for 2 rounds.\nDispels all allies' debuffs.\nRestores 68 self fury, 30 for allies.\n\nArmor Break: reduces enemy defenses by 30% (uncleansable).\nCrit Resistance Reduction: reduces enemy crit resistance by 20%. (uncleansable).",
+        "language": "en",
+        "provenance": "User-supplied original game text, Milestone 4"
+      }
+    }
+  ],
+  "notes": [
+    "Catalogue attributes supplied by the user; the Stats Card labels the Power display slot HP. No conversion formula is inferred.",
+    "Reflect Resistance normalized in pack 0.6.0: the 150% \"damage reflection\" wording was recorded as an immunity mechanic with a value and is now stat:reflect_resistance."
+  ],
+  "rating": "SSR",
+  "catalog_source": "Other"
+}

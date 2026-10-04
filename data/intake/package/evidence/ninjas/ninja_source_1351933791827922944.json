@@ -1,0 +1,1101 @@
+{
+  "release_month": 1,
+  "release_year": 2021,
+  "release_order_name": "7th hokage & shadow",
+  "intake_name": "7th hokage & shadow",
+  "role": "Vanguard",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457448641003720",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457448641003720",
+      "posted_at": "2025-10-16T18:59:55.212Z",
+      "raw_English_line": "7th hokage & shadow (January 2021)"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1351933791827922944",
+      "message_id": "1355940131361521825",
+      "message_link": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825",
+      "posted_at": "2025-03-30T16:21:59.466Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1351933791827922944",
+      "message_id": "1356204360744308748",
+      "message_link": "https://discord.com/channels/606786856411201566/1351933791827922944/1356204360744308748",
+      "posted_at": "2025-03-31T09:51:56.660Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1351933791827922944",
+      "message_id": "1356204462099796018",
+      "message_link": "https://discord.com/channels/606786856411201566/1351933791827922944/1356204462099796018",
+      "posted_at": "2025-03-31T09:52:20.825Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "latest.png",
+      "relative_path": "sources\\latest.png",
+      "message_id": "1356204360744308748",
+      "message_link": "https://discord.com/channels/606786856411201566/1351933791827922944/1356204360744308748",
+      "posted_at": "2025-03-31T09:51:56.660Z",
+      "attachment_id": "1356204360836579338",
+      "download_url": "https://cdn.discordapp.com/attachments/1351933791827922944/1356204360836579338/latest.png?ex=6ac0d03c&is=6abf7ebc&hm=a5527adfdb8ad644665f85bcbb6ca58c1750cc537e6c7c73c72fb3abcfd5f267&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351933791827922944/1356204360836579338/latest.png",
+      "sha256": "6a08cf6a90a9b9a83c4f046dc6b6f94a2253ab8326ba1069d05bb0fa42ef1e98",
+      "bytes": 226900,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\latest.png",
+      "format": "PNG",
+      "width": 385,
+      "height": 377,
+      "frames": 1
+    },
+    {
+      "filename": "7thsas.gif",
+      "relative_path": "skill\\7thsas.gif",
+      "message_id": "1356204462099796018",
+      "message_link": "https://discord.com/channels/606786856411201566/1351933791827922944/1356204462099796018",
+      "posted_at": "2025-03-31T09:52:20.825Z",
+      "attachment_id": "1356204461621514341",
+      "download_url": "https://cdn.discordapp.com/attachments/1351933791827922944/1356204461621514341/7thsas.gif?ex=6ac0d054&is=6abf7ed4&hm=66414752d87b5f2b93949bdf970b73b63a4af9697088b072ea574b78668a266e&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351933791827922944/1356204461621514341/7thsas.gif",
+      "sha256": "cd862cfc0f8a4fd2b893a02603c10134539eb6040a60c82217daabab50f3cc46",
+      "bytes": 13294849,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\7thsas.gif",
+      "format": "GIF",
+      "width": 1245,
+      "height": 641,
+      "frames": 93
+    }
+  ],
+  "unresolved_review_items": [
+    "U2020-01"
+  ],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-17",
+    "DG-18",
+    "DG-26",
+    "DG-33"
+  ],
+  "source_issues": [
+    "S2021-02",
+    "S2021-04",
+    "S2021-09",
+    "S2021-10"
+  ],
+  "thread_name": "7th Hokage & Sasuke",
+  "thread_id": "1351933791827922944",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351896153473683478",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1355940131361521825",
+      "postedAt": "2025-03-30T16:21:59.466Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825",
+      "downloads": [],
+      "raw_English_file": "sources\\1355940131361521825-raw-English.txt",
+      "sha256": "30a749ec82b5826b59d53ab204fd40376429bac5e40c8c6ac401f2f1bc79db94",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "ninja": "7th hokage & shadow",
+      "release_year": 2021,
+      "release_month": 1,
+      "role": "Vanguard",
+      "line": 1,
+      "raw_English": "Ying-Yang Power",
+      "message_link": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825",
+      "message_id": "1355940131361521825",
+      "raw_English_file": "Vanguard\\7th hokage & shadow\\sources\\1355940131361521825-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [],
+      "percent_literals": [],
+      "duration_literal": []
+    },
+    {
+      "ninja": "7th hokage & shadow",
+      "release_year": 2021,
+      "release_month": 1,
+      "role": "Vanguard",
+      "line": 2,
+      "raw_English": "Increases self agility and hp, 86% speed, 70% damage rate, and 60% avoid injury rate.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825",
+      "message_id": "1355940131361521825",
+      "raw_English_file": "Vanguard\\7th hokage & shadow\\sources\\1355940131361521825-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury rate",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "86%",
+        "70%",
+        "60%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "7th hokage & shadow",
+      "release_year": 2021,
+      "release_month": 1,
+      "role": "Vanguard",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 110%, hp by 40%, and attack by 30%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825",
+      "message_id": "1355940131361521825",
+      "raw_English_file": "Vanguard\\7th hokage & shadow\\sources\\1355940131361521825-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Attack is the generic modifier affecting Physical Attack and Strategy Attack; raw scalar/target retained. No application propagation implemented.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "Pilot / user2020section25 / DG-01"
+        }
+      ],
+      "percent_literals": [
+        "110%",
+        "40%",
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "7th hokage & shadow",
+      "release_year": 2021,
+      "release_month": 1,
+      "role": "Vanguard",
+      "line": 4,
+      "raw_English": "Decreases all enemies' attack by 30%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825",
+      "message_id": "1355940131361521825",
+      "raw_English_file": "Vanguard\\7th hokage & shadow\\sources\\1355940131361521825-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Attack is the generic modifier affecting Physical Attack and Strategy Attack; raw scalar/target retained. No application propagation implemented.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "Pilot / user2020section25 / DG-01"
+        }
+      ],
+      "percent_literals": [
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "7th hokage & shadow",
+      "release_year": 2021,
+      "release_month": 1,
+      "role": "Vanguard",
+      "line": 5,
+      "raw_English": "After being attacked, self and lowest hp ally enter bond state for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825",
+      "message_id": "1355940131361521825",
+      "raw_English_file": "Vanguard\\7th hokage & shadow\\sources\\1355940131361521825-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "bond state",
+          "canonical_concept": "Bond State",
+          "identity": "status:bond",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K02",
+          "interpretation": "Rank by CURRENT ABSOLUTE HP at the stated selection event; exact tie behavior UNKNOWN.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K02",
+          "tie_behavior": "UNKNOWN",
+          "residual": "U2020-01"
+        },
+        {
+          "rule_id": "K33",
+          "interpretation": "Guide Bond State: CC Resistance, Block Rate (can exceed cap), Avoid Injury +35%. Preserve targets/duration.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K33"
+        }
+      ],
+      "percent_literals": [],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "7th hokage & shadow",
+      "release_year": 2021,
+      "release_month": 1,
+      "role": "Vanguard",
+      "line": 6,
+      "raw_English": "Immune to 55% control rate, 150% reflect rate, imprison, blind, and death seed.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825",
+      "message_id": "1355940131361521825",
+      "raw_English_file": "Vanguard\\7th hokage & shadow\\sources\\1355940131361521825-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "CC Resistance",
+          "identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "Confirmed immune to X% control rate template; control rate here is incoming control resistance, not wearer Control Rate."
+        },
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "imprison",
+          "canonical_concept": "Imprison",
+          "identity": "status:imprison",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "blind",
+          "canonical_concept": "Blind",
+          "identity": "status:blind",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "Immune to 55% control rate",
+          "canonical_concept": "CC Resistance",
+          "identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "PROJECT_EXISTING; confirmed template"
+        },
+        {
+          "raw_term": "150% reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "Pilot confirmed reflect damage/rate wording; existing vocabulary"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "55%",
+        "150%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "7th hokage & shadow",
+      "release_year": 2021,
+      "release_month": 1,
+      "role": "Vanguard",
+      "line": 9,
+      "raw_English": "Will of Fire",
+      "message_link": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825",
+      "message_id": "1355940131361521825",
+      "raw_English_file": "Vanguard\\7th hokage & shadow\\sources\\1355940131361521825-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [],
+      "percent_literals": [],
+      "duration_literal": []
+    },
+    {
+      "ninja": "7th hokage & shadow",
+      "release_year": 2021,
+      "release_month": 1,
+      "role": "Vanguard",
+      "line": 10,
+      "raw_English": "Increases self attack and damage rate by 10%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825",
+      "message_id": "1355940131361521825",
+      "raw_English_file": "Vanguard\\7th hokage & shadow\\sources\\1355940131361521825-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Attack is the generic modifier affecting Physical Attack and Strategy Attack; raw scalar/target retained. No application propagation implemented.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "Pilot / user2020section25 / DG-01"
+        }
+      ],
+      "percent_literals": [
+        "10%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "7th hokage & shadow",
+      "release_year": 2021,
+      "release_month": 1,
+      "role": "Vanguard",
+      "line": 14,
+      "raw_English": "70% chance to deal 50% penetration damage to enemies.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825",
+      "message_id": "1355940131361521825",
+      "raw_English_file": "Vanguard\\7th hokage & shadow\\sources\\1355940131361521825-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "penetration damage",
+          "canonical_concept": "Pierce / Penetration Damage",
+          "identity": "PIERCE mechanic",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "K18"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K18",
+          "interpretation": "Immediate Pierce/Penetration damage when attacking, based on attacker Attack. Coefficient is separate from ordinary skill growth and DoT.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K18",
+          "basis": "SOURCE_ATTACK / no Physical-Strategy default assigned",
+          "coefficient_literal": "50%"
+        },
+        {
+          "rule_id": "C2021-09",
+          "knowledge_status": "USER_CONFIRMED",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2021 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              10.1
+            ],
+            "message_id": null,
+            "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+          },
+          "interpretation": "January Pierce uses an independent 70% roll per enemy. Kakuzu Poisonous Wind 50% and Shatter Storm 50% use two independent rolls. These are case-specific confirmations, not a universal scope rule.",
+          "confirmed_components": {
+            "action": "PIERCE_DAMAGE",
+            "target": "ALL_ENEMIES",
+            "base_chance_percent": 70,
+            "coefficient_percent": 50,
+            "chance_scope": "PER_TARGET",
+            "rolls_independent_between_targets": true
+          },
+          "action": "PIERCE_DAMAGE",
+          "target": "ALL_ENEMIES",
+          "base_chance_percent": 70,
+          "coefficient_percent": 50,
+          "chance_scope": "PER_TARGET",
+          "rolls_independent_between_targets": true
+        }
+      ],
+      "percent_literals": [
+        "70%",
+        "50%"
+      ],
+      "duration_literal": [],
+      "probability_metadata": {
+        "action": "PIERCE_DAMAGE",
+        "target": "ALL_ENEMIES",
+        "base_chance_percent": 70,
+        "coefficient_percent": 50,
+        "chance_scope": "PER_TARGET",
+        "rolls_independent_between_targets": true,
+        "knowledge_status": "USER_CONFIRMED",
+        "provenance": {
+          "knowledge_status": "USER_CONFIRMED",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2021 RECONCILIATION",
+          "date": "2026-10-02",
+          "user_sections": [
+            10,
+            11
+          ],
+          "message_id": null,
+          "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      }
+    },
+    {
+      "ninja": "7th hokage & shadow",
+      "release_year": 2021,
+      "release_month": 1,
+      "role": "Vanguard",
+      "line": 16,
+      "raw_English": "Heals all allies with 150% rate.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825",
+      "message_id": "1355940131361521825",
+      "raw_English_file": "Vanguard\\7th hokage & shadow\\sources\\1355940131361521825-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K03",
+          "interpretation": "Direct heal = source/applier Attack x stated coefficient, before other healing modifiers. Not a Healing Rate stat modification.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K03",
+          "coefficient_percent": 150,
+          "basis": "SOURCE_ATTACK"
+        }
+      ],
+      "percent_literals": [
+        "150%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "7th hokage & shadow",
+      "release_year": 2021,
+      "release_month": 1,
+      "role": "Vanguard",
+      "line": 17,
+      "raw_English": "Decreases enemies' speed by 20%, and avoid injury rate by 40% for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825",
+      "message_id": "1355940131361521825",
+      "raw_English_file": "Vanguard\\7th hokage & shadow\\sources\\1355940131361521825-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury rate",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "20%",
+        "40%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "7th hokage & shadow",
+      "release_year": 2021,
+      "release_month": 1,
+      "role": "Vanguard",
+      "line": 18,
+      "raw_English": "Increases all allies' aid rate and defenses by 30% for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825",
+      "message_id": "1355940131361521825",
+      "raw_English_file": "Vanguard\\7th hokage & shadow\\sources\\1355940131361521825-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "aid rate",
+          "canonical_concept": "Aid Rate",
+          "identity": "stat:aid_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "Confirmed generic defensive modifier; ordinary plural normalization"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Generic Defense affects Physical Defense and Strategy Defense. Specific defense modifiers remain specific; no stat:defense created.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "Pilot / user2020section25 / DG-02"
+        }
+      ],
+      "percent_literals": [
+        "30%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "7th hokage & shadow",
+      "release_year": 2021,
+      "release_month": 1,
+      "role": "Vanguard",
+      "line": 19,
+      "raw_English": "Restores 50 fury for self, 30 for allies.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825",
+      "message_id": "1355940131361521825",
+      "raw_English_file": "Vanguard\\7th hokage & shadow\\sources\\1355940131361521825-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Fury is a resource, not one of the six global damage modifiers; restoration/reduction numbers are resource amounts as stated.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "K26 / raw source"
+        }
+      ],
+      "percent_literals": [],
+      "duration_literal": []
+    },
+    {
+      "ninja": "7th hokage & shadow",
+      "release_year": 2021,
+      "release_month": 1,
+      "role": "Vanguard",
+      "line": 23,
+      "raw_English": "100% chance to apply death seed to 2 random enemies and 25% chance to apply to another.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825",
+      "message_id": "1355940131361521825",
+      "raw_English_file": "Vanguard\\7th hokage & shadow\\sources\\1355940131361521825-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "100%",
+        "25%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "7th hokage & shadow",
+      "release_year": 2021,
+      "release_month": 1,
+      "role": "Vanguard",
+      "line": 25,
+      "raw_English": "Enemy vanguard enters heal forbid state for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825",
+      "message_id": "1355940131361521825",
+      "raw_English_file": "Vanguard\\7th hokage & shadow\\sources\\1355940131361521825-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "heal forbid",
+          "canonical_concept": "Untreatment State",
+          "identity": "status:heal_forbid",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "7th hokage & shadow",
+      "release_year": 2021,
+      "release_month": 1,
+      "role": "Vanguard",
+      "line": 26,
+      "raw_English": "Increases self speed by 50%, and allies gain fury shield for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825",
+      "message_id": "1355940131361521825",
+      "raw_English_file": "Vanguard\\7th hokage & shadow\\sources\\1355940131361521825-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "fury shield",
+          "canonical_concept": "Fury Shield",
+          "identity": "status:fury_shield",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Fury is a resource, not one of the six global damage modifiers; restoration/reduction numbers are resource amounts as stated.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "K26 / raw source"
+        },
+        {
+          "rule_id": "C2021-13",
+          "knowledge_status": "USER_CONFIRMED",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2021 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              14
+            ],
+            "message_id": null,
+            "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+          },
+          "interpretation": "Applied Speed modifier has 2-round historical default duration; raw omission remains visible.",
+          "concept": "Speed",
+          "delta_pp": 50,
+          "target": {
+            "side": "SELF"
+          },
+          "duration_rounds": 2,
+          "duration_origin": "USER_CONFIRMED_HISTORICAL_DEFAULT",
+          "explicit_source_duration_for_this_component": false
+        }
+      ],
+      "percent_literals": [
+        "50%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "7th hokage & shadow",
+      "release_year": 2021,
+      "release_month": 1,
+      "role": "Vanguard",
+      "line": 27,
+      "raw_English": "Restores allies' fury by 50 (except self).",
+      "message_link": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825",
+      "message_id": "1355940131361521825",
+      "raw_English_file": "Vanguard\\7th hokage & shadow\\sources\\1355940131361521825-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Fury is a resource, not one of the six global damage modifiers; restoration/reduction numbers are resource amounts as stated.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "K26 / raw source"
+        }
+      ],
+      "percent_literals": [],
+      "duration_literal": []
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351896153473683478",
+    "thread_id": "1351933791827922944",
+    "thread_name": "7th Hokage & Sasuke",
+    "message_link": "https://discord.com/channels/606786856411201566/1351896153473683478/1351933791827922944",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356170232049303826",
+      "postedAt": "2025-03-31T07:36:19.745Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351933791827922944/1356170232049303826",
+      "excludedLanguage": "Spanish duplicate",
+      "downloads": []
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1:"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "skill_name": "FOUND",
+    "talent_name": "FOUND",
+    "talent_awakening": "FOUND",
+    "skill_awakening": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "separate_awakening_image": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "core_source_set": "COMPLETE"
+  },
+  "portrait": {
+    "status": "EXTRACTED",
+    "relative_path": "portrait\\7th hokage & shadow portrait.png",
+    "source_relative_path": "sources\\latest.png",
+    "source_sha256": "6a08cf6a90a9b9a83c4f046dc6b6f94a2253ab8326ba1069d05bb0fa42ef1e98",
+    "sha256": "0b03471144055ab1bf109fdaf93a27172339c7670eec68f2c4339a8d95094769",
+    "crop_box": [
+      21,
+      20,
+      105,
+      96
+    ],
+    "method": "Individually inspected portrait region; PIL crop; no resizing or original rewrite.",
+    "derivative": true
+  },
+  "image_reading": {
+    "name": "7th Hokage & Shadow",
+    "type": "Great Jutsu",
+    "formation": "Vanguard",
+    "bio": "In the dance of the hidden leaf, the flame will burn on. The will of fire will never be extinguished!",
+    "talent": "Yin-Yang Power",
+    "skill": "Majestic Attire: Susano",
+    "language": "English",
+    "source_relative_path": "sources\\latest.png",
+    "source_message_link": "https://discord.com/channels/606786856411201566/1351933791827922944/1356204360744308748",
+    "source_sha256": "6a08cf6a90a9b9a83c4f046dc6b6f94a2253ab8326ba1069d05bb0fa42ef1e98",
+    "reading_method": "Manual visual inspection; original authoritative for every visible field.",
+    "rating": "SSS",
+    "base_stats": {
+      "Force": {
+        "value": 38000,
+        "Growth Rate": 38
+      },
+      "Chakra": {
+        "value": 27000,
+        "Growth Rate": 27
+      },
+      "Agility": {
+        "value": 35000,
+        "Growth Rate": 35
+      },
+      "HP": {
+        "value": 450000,
+        "Growth Rate": 45
+      }
+    }
+  },
+  "captured_sections": [
+    {
+      "raw_heading": "Ying-Yang Power",
+      "kind": "TALENT",
+      "start_line": 1,
+      "end_line": 7,
+      "raw_English": "Ying-Yang Power\nIncreases self agility and hp, 86% speed, 70% damage rate, and 60% avoid injury rate.\nIncreases all allies' speed by 110%, hp by 40%, and attack by 30%.\nDecreases all enemies' attack by 30%.\nAfter being attacked, self and lowest hp ally enter bond state for 2 rounds.\nImmune to 55% control rate, 150% reflect rate, imprison, blind, and death seed.\n",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825"
+    },
+    {
+      "raw_heading": "Talent Awakening 1:",
+      "kind": "TALENT_AWAKENING",
+      "start_line": 8,
+      "end_line": 11,
+      "raw_English": "Talent Awakening 1:\nWill of Fire\nIncreases self attack and damage rate by 10%.\n",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825"
+    },
+    {
+      "raw_heading": "Majestic Attire: Susano",
+      "kind": "SPECIAL_SKILL",
+      "start_line": 12,
+      "end_line": 20,
+      "raw_English": "Majestic Attire: Susano\nAttacks enemies with 330% growth rate.\n70% chance to deal 50% penetration damage to enemies.\nDispels all allies' debuffs.\nHeals all allies with 150% rate.\nDecreases enemies' speed by 20%, and avoid injury rate by 40% for 2 rounds.\nIncreases all allies' aid rate and defenses by 30% for 2 rounds.\nRestores 50 fury for self, 30 for allies.\n",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825",
+      "acquisition_kind": "SKILL",
+      "kind_provenance": {
+        "knowledge_status": "USER_CONFIRMED",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2021 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          8
+        ],
+        "message_id": null,
+        "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+      },
+      "source_explicitly_labeled": false
+    },
+    {
+      "raw_heading": "Scorch Release: Halo Hurricane Jet Black Arrow Style Zero",
+      "kind": "NORMAL_SKILL",
+      "start_line": 21,
+      "end_line": 27,
+      "raw_English": "Scorch Release: Halo Hurricane Jet Black Arrow Style Zero\nAttacks enemies with 330% growth rate.\n100% chance to apply death seed to 2 random enemies and 25% chance to apply to another.\nDispels enemies' buffs.\nEnemy vanguard enters heal forbid state for 2 rounds.\nIncreases self speed by 50%, and allies gain fury shield for 2 rounds.\nRestores allies' fury by 50 (except self).",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825",
+      "acquisition_kind": "UNLABELED_DAMAGE_SECTION",
+      "kind_provenance": {
+        "knowledge_status": "USER_CONFIRMED",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2021 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          8
+        ],
+        "message_id": null,
+        "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+      },
+      "source_explicitly_labeled": false
+    }
+  ],
+  "base_skill_names": [
+    "Majestic Attire: Susano"
+  ],
+  "image_skill_name": "Majestic Attire: Susano",
+  "talent_name": "Ying-Yang Power",
+  "residual_review_items": [
+    "U2020-01"
+  ],
+  "interpretation_status": "RECONCILED_WITH_EXPLICIT_RESIDUAL_UNKNOWNS",
+  "review_status_reason": "Previously accepted batch remains REVIEWED. Latest 2023 user clarifications applied; active specific residuals: U2020-01. Earlier provisional decisions preserved in history.",
+  "recognized_term_count": 28,
+  "research_references": [
+    "batches\\2021\\research\\2021-auxiliary-evidence.json",
+    "batches\\2021\\vocabulary-evidence.json"
+  ],
+  "skill_variants": [
+    {
+      "kind": "NORMAL_SKILL",
+      "canonical_name": "Scorch Release: Halo Hurricane Jet Black Arrow Style Zero",
+      "raw_heading": "Scorch Release: Halo Hurricane Jet Black Arrow Style Zero",
+      "start_line": 21,
+      "source_message": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825",
+      "relationship_status": "USER_CONFIRMED",
+      "provenance": {
+        "knowledge_status": "USER_CONFIRMED",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2021 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          8
+        ],
+        "message_id": null,
+        "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+      },
+      "source_explicitly_labeled": false
+    },
+    {
+      "kind": "SPECIAL_SKILL",
+      "canonical_name": "Majestic Attire: Susanoo",
+      "raw_heading": "Majestic Attire: Susano",
+      "start_line": 12,
+      "source_message": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825",
+      "relationship_status": "USER_CONFIRMED",
+      "provenance": {
+        "knowledge_status": "USER_CONFIRMED",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2021 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          8
+        ],
+        "message_id": null,
+        "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+      },
+      "source_explicitly_labeled": false,
+      "raw_spelling_preserved": true
+    }
+  ],
+  "skill_structure_resolution": {
+    "rule_id": "C2021-07",
+    "knowledge_status": "USER_CONFIRMED",
+    "provenance": {
+      "knowledge_status": "USER_CONFIRMED",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2021 RECONCILIATION",
+      "date": "2026-10-02",
+      "user_sections": [
+        8
+      ],
+      "message_id": null,
+      "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+    },
+    "source_issue_preserved": "S2021-09",
+    "normal_and_special_not_simultaneous": true
+  },
+  "acquisition_review_items": [
+    "R2021-07",
+    "R2021-09"
+  ],
+  "resolved_review_items": [
+    "R2021-07",
+    "R2021-09"
+  ],
+  "partially_resolved_review_items": [],
+  "reconciliation": {
+    "run_id": "2021-RECONCILIATION-2026-10-02",
+    "date": "2026-10-02",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "user_acceptance": "ACCEPTED",
+    "provenance_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md",
+    "knowledge_rules_file": "batches/2021/reconciliation/confirmed-rules.json",
+    "original_question_history": "batches/2021/reconciliation/review-resolution-history.json",
+    "review_decisions": [
+      {
+        "id": "R2021-07",
+        "status": "RESOLVED",
+        "resolution_rule_ids": [
+          "C2021-07"
+        ],
+        "active_details": []
+      },
+      {
+        "id": "R2021-09",
+        "status": "RESOLVED",
+        "resolution_rule_ids": [
+          "C2021-09",
+          "C2021-10"
+        ],
+        "active_details": [],
+        "supplemental_resolution_provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      }
+    ],
+    "active_review_questions": [
+      "U2020-01"
+    ],
+    "active_residual_questions": 1,
+    "blocking_review_questions": 0,
+    "no_application_import": true,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "source_issues_preserved": [
+      "S2021-02",
+      "S2021-04",
+      "S2021-09",
+      "S2021-10"
+    ],
+    "general_normalization_rules": [
+      "C2021-10",
+      "C2021-12",
+      "C2021-13"
+    ],
+    "history_snapshot": "batches/2021/reconciliation/pre-reconciliation/Vanguard\\7th hokage & shadow\\manifest.json",
+    "acceptance_provenance": {
+      "knowledge_status": "USER_CONFIRMED",
+      "source": "Direct user acceptance in current conversation",
+      "phase": "2021 ADMINISTRATIVE CLOSURE",
+      "date": "2026-10-02",
+      "recorded_at_utc": "2026-10-02T13:28:25.288971+00:00",
+      "user_acceptance": "ACCEPTED",
+      "acquisition": "COMPLETE",
+      "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+      "active_residual_2020_questions": 4,
+      "active_residual_2021_questions": 6,
+      "blocking_review_questions": 0,
+      "known_domain_gaps": 33,
+      "ready_to_proceed_to_2022_acquisition": "YES",
+      "next_year_authorized": false,
+      "next_year_started": false,
+      "residual_policy": "Keep residual UNKNOWN details and USER_PROVISIONAL interpretations separate from confirmed vocabulary. Do not investigate residuals separately. When future batch official evidence resolves a residual: capture evidence, resolve residual, update vocabulary if appropriate, retroactively patch affected Intake manifests, preserving provenance and history.",
+      "evidence_file": "batches/2021/acceptance/USER-ACCEPTANCE.md"
+    },
+    "current_active_review_questions": [
+      "U2020-01"
+    ],
+    "subsequent_reconciliation_provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    }
+  },
+  "reviewed_at": "2026-10-02",
+  "subsequent_reconciliations": [
+    {
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      },
+      "before_manifest": "batches/2023/reconciliation/before/Vanguard\\7th hokage & shadow\\manifest.json",
+      "raw_and_assets_unchanged": true
+    }
+  ]
+}

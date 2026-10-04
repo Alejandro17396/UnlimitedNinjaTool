@@ -1,0 +1,852 @@
+{
+  "intake_schema_version": "equipment-intake/1.0",
+  "scope": "Equipment Batch 03: Pain exclusive, Amenonuhoko through Heroism inclusive; STOP at Heroism",
+  "batch_id": "equipment-batch-03",
+  "set_name": "Sakura",
+  "slug": "sakura",
+  "category": "EQUIPMENT",
+  "classification_confidence": "HIGH",
+  "classification_evidence": [
+    "Six Equipment stat cells / eight pieces / 2-4-6 bonuses",
+    "All additional images are Accessories, classified before stages"
+  ],
+  "release_status": {
+    "value": "UNKNOWN",
+    "basis": "No sufficient Equipment actual availability confirmation in acquired context; upcoming/Accessory posts not proof",
+    "evidence_source_ids": [],
+    "platform_scope": null,
+    "original_release_date": null
+  },
+  "source_context": {
+    "server_name": "Ninja World online",
+    "server_id": "606786856411201566",
+    "parent_channel_name_observed": "gear-and-accessories",
+    "parent_channel_id": "1351920147572719707",
+    "thread_name": "Sakura",
+    "thread_id": "1370112760033054731",
+    "thread_url": "https://discord.com/channels/606786856411201566/1351920147572719707/threads/1370112760033054731",
+    "parent_thread_creation_date_utc": "2025-05-08T18:58:57.456Z",
+    "author_display_name": "瑪格麗塔",
+    "acquired_on": "2026-10-02",
+    "method": "Authenticated read-only Discord visible DOM; original attachment download; manual full-original extraction"
+  },
+  "source_dates": [
+    "2025-05-08T18:59:13.249Z"
+  ],
+  "sources": [
+    {
+      "source_id": "source-image-1",
+      "metadata_file": "sources/source-image-1.json",
+      "message_id": "1370112826273824819",
+      "message_url": "https://discord.com/channels/606786856411201566/1370112760033054731/1370112826273824819",
+      "source_date_utc": "2025-05-08T18:59:13.249Z",
+      "category": "EQUIPMENT",
+      "usage": "canonical_stage_data"
+    },
+    {
+      "source_id": "source-image-2",
+      "metadata_file": "sources/source-image-2.json",
+      "message_id": "1381181437432299520",
+      "message_url": "https://discord.com/channels/606786856411201566/1370112760033054731/1381181437432299520",
+      "source_date_utc": "2025-06-08T08:01:55.794Z",
+      "category": "ACCESSORY",
+      "usage": "excluded_accessory_classification_evidence"
+    }
+  ],
+  "release_context_sources": [
+    {
+      "source_id": "release-context-1357021817491165206",
+      "metadata_file": "sources/release-context-1357021817491165206.json",
+      "message_id": "1357021817491165206",
+      "message_url": "https://discord.com/channels/606786856411201566/844242950887964692/1357021817491165206",
+      "evidence_kind": "UPCOMING_OR_CONTEXT_NOT_RELEASE_PROOF"
+    }
+  ],
+  "pieces": [
+    {
+      "piece_identity": "kunai",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:sakura_kunai",
+      "asset": {
+        "filename": "sakura-kunai.jpg",
+        "path": "assets/cropped/sakura-kunai.jpg",
+        "application_asset_id": "asset:equipment:sakura:kunai",
+        "application_relative_path": "images/equipment/sakura-kunai.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "kunai",
+          "filename": "sakura-kunai.jpg",
+          "path": "assets/cropped/sakura-kunai.jpg",
+          "source": "assets/originals/1370112826273824819-1370112825716117524-Sakura.png",
+          "box_xyxy_exclusive": [
+            184,
+            36,
+            290,
+            141
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "59012febbe2fe2e44710a917d519827e4abce6e23bf1d0801670d0de483e3216",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS_SOURCE_LIMITED",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": true,
+            "full_artwork_inside_source_tile": false,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Physical Attack"
+        }
+      }
+    },
+    {
+      "piece_identity": "shuriken",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:sakura_shuriken",
+      "asset": {
+        "filename": "sakura-shuriken.jpg",
+        "path": "assets/cropped/sakura-shuriken.jpg",
+        "application_asset_id": "asset:equipment:sakura:shuriken",
+        "application_relative_path": "images/equipment/sakura-shuriken.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "shuriken",
+          "filename": "sakura-shuriken.jpg",
+          "path": "assets/cropped/sakura-shuriken.jpg",
+          "source": "assets/originals/1370112826273824819-1370112825716117524-Sakura.png",
+          "box_xyxy_exclusive": [
+            303,
+            36,
+            409,
+            141
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "7838ab5d5cc29e3d2eb7f1beb331fc53a5d01210474eaa8e431babb4393a45a0",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Physical Attack"
+        }
+      }
+    },
+    {
+      "piece_identity": "headband",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:sakura_headband",
+      "asset": {
+        "filename": "sakura-headband.jpg",
+        "path": "assets/cropped/sakura-headband.jpg",
+        "application_asset_id": "asset:equipment:sakura:headband",
+        "application_relative_path": "images/equipment/sakura-headband.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "headband",
+          "filename": "sakura-headband.jpg",
+          "path": "assets/cropped/sakura-headband.jpg",
+          "source": "assets/originals/1370112826273824819-1370112825716117524-Sakura.png",
+          "box_xyxy_exclusive": [
+            774,
+            36,
+            880,
+            141
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "8ab4fe445aee1544689e0522d94c460f201ec3c2d29a4ebc3413113cc0e53f69",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Physical Defense"
+        }
+      }
+    },
+    {
+      "piece_identity": "armor",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:sakura_armor",
+      "asset": {
+        "filename": "sakura-armor.jpg",
+        "path": "assets/cropped/sakura-armor.jpg",
+        "application_asset_id": "asset:equipment:sakura:armor",
+        "application_relative_path": "images/equipment/sakura-armor.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "armor",
+          "filename": "sakura-armor.jpg",
+          "path": "assets/cropped/sakura-armor.jpg",
+          "source": "assets/originals/1370112826273824819-1370112825716117524-Sakura.png",
+          "box_xyxy_exclusive": [
+            893,
+            36,
+            999,
+            141
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "23be42a0287705eabadff1cd88b5de1aafd6cd60fccb81600352577487d32f7c",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Physical Defense"
+        }
+      }
+    },
+    {
+      "piece_identity": "scroll",
+      "piece_stat": "strategy_attack",
+      "source_stat_label": "Strategy Attack",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:sakura_scroll",
+      "asset": {
+        "filename": "sakura-scroll.jpg",
+        "path": "assets/cropped/sakura-scroll.jpg",
+        "application_asset_id": "asset:equipment:sakura:scroll",
+        "application_relative_path": "images/equipment/sakura-scroll.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "scroll",
+          "filename": "sakura-scroll.jpg",
+          "path": "assets/cropped/sakura-scroll.jpg",
+          "source": "assets/originals/1370112826273824819-1370112825716117524-Sakura.png",
+          "box_xyxy_exclusive": [
+            244,
+            280,
+            350,
+            385
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "266b5d9ca5ce763eb8a128ad224a6f510c45f034cf1663f113b80ec20dc4c59d",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS_SOURCE_LIMITED",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": true,
+            "full_artwork_inside_source_tile": false,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Strategy Attack"
+        }
+      }
+    },
+    {
+      "piece_identity": "cloak",
+      "piece_stat": "strategy_defense",
+      "source_stat_label": "Strategy Defense",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:sakura_cloak",
+      "asset": {
+        "filename": "sakura-cloak.jpg",
+        "path": "assets/cropped/sakura-cloak.jpg",
+        "application_asset_id": "asset:equipment:sakura:cloak",
+        "application_relative_path": "images/equipment/sakura-cloak.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "cloak",
+          "filename": "sakura-cloak.jpg",
+          "path": "assets/cropped/sakura-cloak.jpg",
+          "source": "assets/originals/1370112826273824819-1370112825716117524-Sakura.png",
+          "box_xyxy_exclusive": [
+            833,
+            280,
+            939,
+            385
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "33d93402e4d3456aee466a0fbce9a02e7adab3c9246e7e79d3d52c705e864a77",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS_SOURCE_LIMITED",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": true,
+            "full_artwork_inside_source_tile": false,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Strategy Defense"
+        }
+      }
+    },
+    {
+      "piece_identity": "boots",
+      "piece_stat": "speed",
+      "source_stat_label": "Speed",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:sakura_boots",
+      "asset": {
+        "filename": "sakura-boots.jpg",
+        "path": "assets/cropped/sakura-boots.jpg",
+        "application_asset_id": "asset:equipment:sakura:boots",
+        "application_relative_path": "images/equipment/sakura-boots.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "boots",
+          "filename": "sakura-boots.jpg",
+          "path": "assets/cropped/sakura-boots.jpg",
+          "source": "assets/originals/1370112826273824819-1370112825716117524-Sakura.png",
+          "box_xyxy_exclusive": [
+            244,
+            524,
+            350,
+            629
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "0766ed1feb7ef33c881cd64516eac5c9e9aca7ce8e1d434629aea32123996719",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Speed"
+        }
+      }
+    },
+    {
+      "piece_identity": "belt",
+      "piece_stat": "power",
+      "source_stat_label": "Power",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:sakura_belt",
+      "asset": {
+        "filename": "sakura-belt.jpg",
+        "path": "assets/cropped/sakura-belt.jpg",
+        "application_asset_id": "asset:equipment:sakura:belt",
+        "application_relative_path": "images/equipment/sakura-belt.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "belt",
+          "filename": "sakura-belt.jpg",
+          "path": "assets/cropped/sakura-belt.jpg",
+          "source": "assets/originals/1370112826273824819-1370112825716117524-Sakura.png",
+          "box_xyxy_exclusive": [
+            833,
+            524,
+            939,
+            629
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "e41883c2aaaf76906f14bd3e6b28bf33c8981cd5e9e986fc71ca42df4767149f",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Power"
+        }
+      }
+    }
+  ],
+  "stages": [
+    {
+      "stage": "BASE",
+      "source_id": "source-image-1",
+      "stage_origin": "One Equipment image after excluding Accessories; user confirms older range BASE/R1 only",
+      "piece_stats": [
+        {
+          "piece_identity": "kunai",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 60000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "shuriken",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 60000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "headband",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 60000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "armor",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 60000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "scroll",
+          "stage": "BASE",
+          "piece_stat": "strategy_attack",
+          "source_stat_label": "Strategy Attack",
+          "value": 60000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "cloak",
+          "stage": "BASE",
+          "piece_stat": "strategy_defense",
+          "source_stat_label": "Strategy Defense",
+          "value": 60000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "boots",
+          "stage": "BASE",
+          "piece_stat": "speed",
+          "source_stat_label": "Speed",
+          "value": 60000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "belt",
+          "stage": "BASE",
+          "piece_stat": "power",
+          "source_stat_label": "Power",
+          "value": 600000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "bonuses": [
+        {
+          "required_piece_count": 2,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Damage Rate +40%, Agility +22000, After releasing skill give 2 random ally Fury Shield 2 rounds.",
+          "static_stats": [
+            {
+              "stat_id": "stat:damage_rate",
+              "raw_term": "Damage Rate",
+              "value": 40,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 22000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            }
+          ],
+          "effects": [
+            {
+              "type": "APPLY_STATUS",
+              "raw_text": "After releasing skill give 2 random ally Fury Shield 2 rounds.",
+              "raw_text_origin": "IMAGE_ONLY",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "timing": "AFTER_SKILL",
+              "trigger": "AFTER_SKILL",
+              "target": {
+                "side": "ALLY",
+                "selection": "RANDOM",
+                "include_wearer": true,
+                "count": 2
+              },
+              "chance_percent": null,
+              "chance_scope": null,
+              "duration_rounds": 2,
+              "normalization_provenance": [
+                {
+                  "authority": "LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES",
+                  "reference": "../../VOCABULARY.md",
+                  "limits": "Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null."
+                }
+              ],
+              "status_id": "status:fury_shield",
+              "explicit_magnitude_percent": null,
+              "magnitude_percent": 30,
+              "magnitude_origin": "GUIDE_DEFAULT_AUTHORIZED_BY_EQ-RQ-016_GENERAL_RULE",
+              "removal_policy": "CLEANSABLE",
+              "default_mechanics": [
+                {
+                  "stat_id": "stat:final_damage",
+                  "value": 30,
+                  "unit": "PERCENT_POINTS"
+                }
+              ]
+            }
+          ],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; layout wraps/spaces normalized, historical words/typos and values retained. Semantic/default interpretation stored separately."
+        },
+        {
+          "required_piece_count": 4,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Attack +20%, After releasing skill Incinerate 2 random enemies (dot-120%) 2 rounds and increase 2 random ally Crit +40% (break limit)",
+          "static_stats": [
+            {
+              "stat_id": "stat:attack",
+              "raw_term": "Attack",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            }
+          ],
+          "effects": [
+            {
+              "type": "APPLY_DOT",
+              "raw_text": "After releasing skill Incinerate 2 random enemies (dot-120%) 2 rounds",
+              "raw_text_origin": "IMAGE_ONLY",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "timing": "AFTER_SKILL",
+              "trigger": "AFTER_SKILL",
+              "target": {
+                "side": "ENEMY",
+                "selection": "RANDOM",
+                "include_wearer": false,
+                "count": 2
+              },
+              "chance_percent": null,
+              "chance_scope": null,
+              "duration_rounds": 2,
+              "normalization_provenance": [
+                {
+                  "authority": "LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES",
+                  "reference": "../../VOCABULARY.md",
+                  "limits": "Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null."
+                }
+              ],
+              "status_id": "status:incinerate",
+              "coefficient_percent": 120,
+              "damage_base": "SOURCE_PRIMARY_ATTACK",
+              "basis_origin": "Ninja confirmed named DoT mechanics K20; value120 from image",
+              "removal_policy": "UNCLEANSABLE",
+              "dot_timing": "AFFECTED_TURN_START",
+              "hyphen_in_dot_label": "Separator, not negative damage"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "raw_text": "and increase 2 random ally Crit +40% (break limit)",
+              "raw_text_origin": "IMAGE_ONLY",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "timing": "AFTER_SKILL",
+              "trigger": "AFTER_SKILL",
+              "target": {
+                "side": "ALLY",
+                "selection": "RANDOM",
+                "include_wearer": true,
+                "count": 2
+              },
+              "chance_percent": null,
+              "chance_scope": null,
+              "duration_rounds": null,
+              "normalization_provenance": [
+                {
+                  "authority": "LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES",
+                  "reference": "../../VOCABULARY.md",
+                  "limits": "Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null."
+                }
+              ],
+              "stat_id": "stat:crit_rate",
+              "value": 40,
+              "unit": "PERCENT_POINTS",
+              "cap_policy": "CAN_EXCEED_CAP",
+              "source_issue_id": "EQ-SI-021"
+            }
+          ],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; layout wraps/spaces normalized, historical words/typos and values retained. Semantic/default interpretation stored separately."
+        },
+        {
+          "required_piece_count": 6,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Agility +30000, Weaken enemy attack +25%, After releasing skill Make 2 random enemy enter Pain Will (can't add buffs) 2 rounds and have 50% chance to make self enter Shielding State (ignore enemy damage can't be dispelled) 2 rounds",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 30000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:weaken_enemy_attack",
+              "raw_term": "Weaken enemy attack",
+              "value": 25,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            }
+          ],
+          "effects": [
+            {
+              "type": "APPLY_STATUS",
+              "raw_text": "After releasing skill Make 2 random enemy enter Pain Will (can't add buffs) 2 rounds",
+              "raw_text_origin": "IMAGE_ONLY",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "timing": "AFTER_SKILL",
+              "trigger": "AFTER_SKILL",
+              "target": {
+                "side": "ENEMY",
+                "selection": "RANDOM",
+                "include_wearer": false,
+                "count": 2
+              },
+              "chance_percent": null,
+              "chance_scope": null,
+              "duration_rounds": 2,
+              "normalization_provenance": [
+                {
+                  "authority": "LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES",
+                  "reference": "../../VOCABULARY.md",
+                  "limits": "Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null."
+                }
+              ],
+              "status_id": "status:painful_will",
+              "explicit_magnitude_percent": null,
+              "magnitude_percent": null,
+              "raw_status_name": "Pain Will",
+              "identity_basis": "Read-only Guide Painful Will: Unable to add buffs + registry PREVENT ADD_BUFF; same description, local lexical normalization",
+              "removal_policy": "CLEANSABLE",
+              "mechanics": [
+                {
+                  "type": "PREVENT",
+                  "action": "ADD_BUFF"
+                }
+              ]
+            },
+            {
+              "type": "APPLY_STATUS",
+              "raw_text": "and have 50% chance to make self enter Shielding State (ignore enemy damage can't be dispelled) 2 rounds",
+              "raw_text_origin": "IMAGE_ONLY",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "timing": "AFTER_SKILL",
+              "trigger": "AFTER_SKILL",
+              "target": {
+                "side": "SELF",
+                "selection": "ALL",
+                "include_wearer": true
+              },
+              "chance_percent": 50,
+              "chance_scope": "PER_ACTIVATION",
+              "duration_rounds": 2,
+              "normalization_provenance": [
+                {
+                  "authority": "LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES",
+                  "reference": "../../VOCABULARY.md",
+                  "limits": "Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null."
+                }
+              ],
+              "status_id": "status:position_interchange",
+              "explicit_magnitude_percent": null,
+              "magnitude_percent": null,
+              "removal_policy": "UNCLEANSABLE",
+              "protection_scope": "DIRECT_ENEMY_SKILL_DAMAGE",
+              "exclusions": [
+                "S_CRIT",
+                "S_BLOCK",
+                "PIERCE",
+                "DOT",
+                "POISONOUS_WIND"
+              ],
+              "identity_basis": "Existing Shielding State alias; source generic ignore enemy damage not broadened"
+            }
+          ],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; layout wraps/spaces normalized, historical words/typos and values retained. Semantic/default interpretation stored separately."
+        }
+      ],
+      "other_effects_raw": null
+    }
+  ],
+  "stage_detection": {
+    "observed": [
+      "BASE"
+    ],
+    "not_acquired": [
+      "R1"
+    ],
+    "known_stage_context": {
+      "authority": "DIRECT_USER_REQUEST",
+      "evidence_file": "../../batches/equipment-batch-03/scope.json",
+      "r2_exists": false,
+      "r1_exists": null,
+      "r1_note": "R1 possible in range; existence individual UNKNOWN, not inferred from Accessory versions"
+    },
+    "equipment_source_image_count": 1,
+    "no_values_inferred_for_missing_stages": true,
+    "accessory_image_not_used_as_equipment_stage": true
+  },
+  "excluded_material": [
+    {
+      "source_id": "source-image-2",
+      "category": "ACCESSORY",
+      "manifest_created": false,
+      "reason": "Classification evidence retained only; not Equipment R1"
+    }
+  ],
+  "asset_naming_convention": {
+    "pattern": "<lowercase-hyphenated-set-slug>-<english-piece>.jpg",
+    "stage_suffix": false,
+    "read_only_references": [
+      "data/assets.json",
+      "assets/images/equipment/izanami-kunai.jpg",
+      "assets/images/equipment/iron-will-kunai.jpg"
+    ],
+    "folder_slug_decision": "Observed English thread name lowercased; no invented voice-to-text name"
+  },
+  "issues": [
+    "EQ-SI-018",
+    "EQ-SI-019",
+    "EQ-SI-021",
+    "EQ-SI-022"
+  ],
+  "review_queue": [],
+  "domain_gaps": [],
+  "quality": {
+    "originals_sha256_verified": true,
+    "originals_full_and_untouched": true,
+    "crop_count": 8,
+    "visual_qa": "PASS_SOURCE_LIMITED",
+    "image_only_extraction": [
+      "piece stats",
+      "2/4/6 raw bonuses",
+      "effect percentages/durations/wording",
+      "eight piece artworks"
+    ],
+    "missing_information": [
+      "R1 Equipment source, if that set has R1",
+      "Original release date / platform",
+      "Explicit omitted fields recorded as null / UNKNOWN"
+    ],
+    "application_data_used_to_fill_missing_values": false
+  },
+  "source_metadata_index": "sources/source-register.json"
+}

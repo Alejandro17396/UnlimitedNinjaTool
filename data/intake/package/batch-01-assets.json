@@ -1,0 +1,2387 @@
+{
+  "schema_version": "0.1",
+  "entity_assets": [
+    {
+      "entity_id": "ninja:natsu_dragneel",
+      "role": "PORTRAIT",
+      "asset_id": "asset:natsu:portrait"
+    },
+    {
+      "entity_id": "ninja:natsu_dragneel",
+      "role": "STATS_CARD",
+      "asset_id": "asset:natsu:stats_card"
+    },
+    {
+      "entity_id": "ninja:natsu_dragneel",
+      "role": "SKILL_PREVIEW",
+      "asset_id": "asset:natsu:skill_preview"
+    },
+    {
+      "entity_id": "accessory_piece:senju_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:senju:headband"
+    },
+    {
+      "entity_id": "accessory_piece:senju_necklace",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:senju:necklace"
+    },
+    {
+      "entity_id": "accessory_piece:senju_pendant",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:senju:pendant"
+    },
+    {
+      "entity_id": "accessory_piece:senju_amulet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:senju:amulet"
+    },
+    {
+      "entity_id": "accessory_piece:senju_bangle",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:senju:bangle"
+    },
+    {
+      "entity_id": "accessory_piece:senju_bracelet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:senju:bracelet"
+    },
+    {
+      "entity_id": "accessory_piece:senju_gloves",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:senju:gloves"
+    },
+    {
+      "entity_id": "accessory_piece:senju_ring",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:senju:ring"
+    },
+    {
+      "entity_id": "ninja:otsutsuki_jigen",
+      "role": "PORTRAIT",
+      "asset_id": "asset:jigen:portrait"
+    },
+    {
+      "entity_id": "ninja:otsutsuki_jigen",
+      "role": "SKILL_PREVIEW",
+      "asset_id": "asset:jigen:skill_preview"
+    },
+    {
+      "entity_id": "ninja:otsutsuki_jigen",
+      "role": "STATS_CARD",
+      "asset_id": "asset:jigen:stats_card"
+    },
+    {
+      "entity_id": "ninja:kamado_nezuko",
+      "role": "PORTRAIT",
+      "asset_id": "asset:nezuko:portrait"
+    },
+    {
+      "entity_id": "ninja:kamado_nezuko",
+      "role": "SKILL_PREVIEW",
+      "asset_id": "asset:nezuko:skill_preview"
+    },
+    {
+      "entity_id": "ninja:kamado_nezuko",
+      "role": "STATS_CARD",
+      "asset_id": "asset:nezuko:stats_card"
+    },
+    {
+      "entity_id": "ninja:shodai_hokage",
+      "role": "PORTRAIT",
+      "asset_id": "asset:shodai:portrait"
+    },
+    {
+      "entity_id": "ninja:shodai_hokage",
+      "role": "SKILL_PREVIEW",
+      "asset_id": "asset:shodai:skill_preview"
+    },
+    {
+      "entity_id": "ninja:shodai_hokage",
+      "role": "STATS_CARD",
+      "asset_id": "asset:shodai:stats_card"
+    },
+    {
+      "entity_id": "equipment_piece:iron_will_armor",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:iron_will:armor"
+    },
+    {
+      "entity_id": "equipment_piece:iron_will_belt",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:iron_will:belt"
+    },
+    {
+      "entity_id": "equipment_piece:iron_will_boots",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:iron_will:boots"
+    },
+    {
+      "entity_id": "equipment_piece:iron_will_cloak",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:iron_will:cloak"
+    },
+    {
+      "entity_id": "equipment_piece:iron_will_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:iron_will:headband"
+    },
+    {
+      "entity_id": "equipment_piece:iron_will_kunai",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:iron_will:kunai"
+    },
+    {
+      "entity_id": "equipment_piece:iron_will_scroll",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:iron_will:scroll"
+    },
+    {
+      "entity_id": "equipment_piece:iron_will_shuriken",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:iron_will:shuriken"
+    },
+    {
+      "entity_id": "equipment_piece:izanami_armor",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:izanami:armor"
+    },
+    {
+      "entity_id": "equipment_piece:izanami_belt",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:izanami:belt"
+    },
+    {
+      "entity_id": "equipment_piece:izanami_boots",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:izanami:boots"
+    },
+    {
+      "entity_id": "equipment_piece:izanami_cloak",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:izanami:cloak"
+    },
+    {
+      "entity_id": "equipment_piece:izanami_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:izanami:headband"
+    },
+    {
+      "entity_id": "equipment_piece:izanami_kunai",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:izanami:kunai"
+    },
+    {
+      "entity_id": "equipment_piece:izanami_scroll",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:izanami:scroll"
+    },
+    {
+      "entity_id": "equipment_piece:izanami_shuriken",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:izanami:shuriken"
+    },
+    {
+      "entity_id": "equipment_piece:yin_yang_armor",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:yin_yang:armor"
+    },
+    {
+      "entity_id": "equipment_piece:yin_yang_belt",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:yin_yang:belt"
+    },
+    {
+      "entity_id": "equipment_piece:yin_yang_boots",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:yin_yang:boots"
+    },
+    {
+      "entity_id": "equipment_piece:yin_yang_cloak",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:yin_yang:cloak"
+    },
+    {
+      "entity_id": "equipment_piece:yin_yang_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:yin_yang:headband"
+    },
+    {
+      "entity_id": "equipment_piece:yin_yang_kunai",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:yin_yang:kunai"
+    },
+    {
+      "entity_id": "equipment_piece:yin_yang_scroll",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:yin_yang:scroll"
+    },
+    {
+      "entity_id": "equipment_piece:yin_yang_shuriken",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:equipment:yin_yang:shuriken"
+    },
+    {
+      "entity_id": "accessory_piece:guren_amulet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:guren:amulet"
+    },
+    {
+      "entity_id": "accessory_piece:guren_bangle",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:guren:bangle"
+    },
+    {
+      "entity_id": "accessory_piece:guren_bracelet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:guren:bracelet"
+    },
+    {
+      "entity_id": "accessory_piece:guren_gloves",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:guren:gloves"
+    },
+    {
+      "entity_id": "accessory_piece:guren_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:guren:headband"
+    },
+    {
+      "entity_id": "accessory_piece:guren_necklace",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:guren:necklace"
+    },
+    {
+      "entity_id": "accessory_piece:guren_pendant",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:guren:pendant"
+    },
+    {
+      "entity_id": "accessory_piece:guren_ring",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:guren:ring"
+    },
+    {
+      "entity_id": "accessory_piece:izanami_amulet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:izanami:amulet"
+    },
+    {
+      "entity_id": "accessory_piece:izanami_bangle",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:izanami:bangle"
+    },
+    {
+      "entity_id": "accessory_piece:izanami_bracelet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:izanami:bracelet"
+    },
+    {
+      "entity_id": "accessory_piece:izanami_gloves",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:izanami:gloves"
+    },
+    {
+      "entity_id": "accessory_piece:izanami_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:izanami:headband"
+    },
+    {
+      "entity_id": "accessory_piece:izanami_necklace",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:izanami:necklace"
+    },
+    {
+      "entity_id": "accessory_piece:izanami_pendant",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:izanami:pendant"
+    },
+    {
+      "entity_id": "accessory_piece:izanami_ring",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:izanami:ring"
+    },
+    {
+      "entity_id": "accessory_piece:radiance_amulet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:radiance:amulet"
+    },
+    {
+      "entity_id": "accessory_piece:radiance_bangle",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:radiance:bangle"
+    },
+    {
+      "entity_id": "accessory_piece:radiance_bracelet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:radiance:bracelet"
+    },
+    {
+      "entity_id": "accessory_piece:radiance_gloves",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:radiance:gloves"
+    },
+    {
+      "entity_id": "accessory_piece:radiance_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:radiance:headband"
+    },
+    {
+      "entity_id": "accessory_piece:radiance_necklace",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:radiance:necklace"
+    },
+    {
+      "entity_id": "accessory_piece:radiance_pendant",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:radiance:pendant"
+    },
+    {
+      "entity_id": "accessory_piece:radiance_ring",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:accessory:radiance:ring"
+    },
+    {
+      "entity_id": "equipment_piece:summoning_kunai",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_summoning_kunai:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:summoning_shuriken",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_summoning_shuriken:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:summoning_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_summoning_headband:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:summoning_armor",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_summoning_armor:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:summoning_scroll",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_summoning_scroll:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:summoning_cloak",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_summoning_cloak:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:summoning_boots",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_summoning_boots:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:summoning_belt",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_summoning_belt:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:truth_seeking_kunai",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_truth_seeking_kunai:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:truth_seeking_shuriken",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_truth_seeking_shuriken:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:truth_seeking_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_truth_seeking_headband:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:truth_seeking_armor",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_truth_seeking_armor:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:truth_seeking_scroll",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_truth_seeking_scroll:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:truth_seeking_cloak",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_truth_seeking_cloak:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:truth_seeking_boots",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_truth_seeking_boots:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:truth_seeking_belt",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_truth_seeking_belt:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:susanoo_kunai",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_susanoo_kunai:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:susanoo_shuriken",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_susanoo_shuriken:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:susanoo_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_susanoo_headband:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:susanoo_armor",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_susanoo_armor:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:susanoo_scroll",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_susanoo_scroll:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:susanoo_cloak",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_susanoo_cloak:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:susanoo_boots",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_susanoo_boots:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:susanoo_belt",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_susanoo_belt:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:crystalys_kunai",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_crystalys_kunai:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:crystalys_shuriken",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_crystalys_shuriken:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:crystalys_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_crystalys_headband:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:crystalys_armor",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_crystalys_armor:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:crystalys_scroll",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_crystalys_scroll:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:crystalys_cloak",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_crystalys_cloak:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:crystalys_boots",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_crystalys_boots:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:crystalys_belt",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_crystalys_belt:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:sange_kunai",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_sange_kunai:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:sange_shuriken",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_sange_shuriken:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:sange_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_sange_headband:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:sange_armor",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_sange_armor:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:sange_scroll",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_sange_scroll:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:sange_cloak",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_sange_cloak:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:sange_boots",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_sange_boots:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:sange_belt",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_sange_belt:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:sand_burial_kunai",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_sand_burial_kunai:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:sand_burial_shuriken",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_sand_burial_shuriken:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:sand_burial_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_sand_burial_headband:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:sand_burial_armor",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_sand_burial_armor:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:sand_burial_scroll",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_sand_burial_scroll:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:sand_burial_cloak",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_sand_burial_cloak:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:sand_burial_boots",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_sand_burial_boots:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:sand_burial_belt",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_sand_burial_belt:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:baryon_kunai",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_baryon_kunai:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:baryon_shuriken",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_baryon_shuriken:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:baryon_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_baryon_headband:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:baryon_armor",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_baryon_armor:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:baryon_scroll",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_baryon_scroll:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:baryon_cloak",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_baryon_cloak:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:baryon_boots",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_baryon_boots:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:baryon_belt",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_baryon_belt:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:tarrasque_kunai",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_tarrasque_kunai:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:tarrasque_shuriken",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_tarrasque_shuriken:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:tarrasque_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_tarrasque_headband:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:tarrasque_armor",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_tarrasque_armor:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:tarrasque_scroll",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_tarrasque_scroll:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:tarrasque_cloak",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_tarrasque_cloak:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:tarrasque_boots",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_tarrasque_boots:item_image"
+    },
+    {
+      "entity_id": "equipment_piece:tarrasque_belt",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:equipment_piece_tarrasque_belt:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:susano_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_susano_headband:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:susano_necklace",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_susano_necklace:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:susano_pendant",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_susano_pendant:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:susano_amulet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_susano_amulet:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:susano_bangle",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_susano_bangle:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:susano_bracelet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_susano_bracelet:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:susano_gloves",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_susano_gloves:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:susano_ring",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_susano_ring:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:summoning_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_summoning_headband:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:summoning_necklace",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_summoning_necklace:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:summoning_pendant",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_summoning_pendant:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:summoning_amulet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_summoning_amulet:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:summoning_bangle",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_summoning_bangle:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:summoning_bracelet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_summoning_bracelet:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:summoning_gloves",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_summoning_gloves:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:summoning_ring",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_summoning_ring:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:truth_seeking_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_truth_seeking_headband:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:truth_seeking_necklace",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_truth_seeking_necklace:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:truth_seeking_pendant",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_truth_seeking_pendant:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:truth_seeking_amulet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_truth_seeking_amulet:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:truth_seeking_bangle",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_truth_seeking_bangle:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:truth_seeking_bracelet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_truth_seeking_bracelet:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:truth_seeking_gloves",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_truth_seeking_gloves:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:truth_seeking_ring",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_truth_seeking_ring:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:crystalys_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_crystalys_headband:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:crystalys_necklace",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_crystalys_necklace:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:crystalys_pendant",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_crystalys_pendant:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:crystalys_amulet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_crystalys_amulet:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:crystalys_bangle",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_crystalys_bangle:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:crystalys_bracelet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_crystalys_bracelet:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:crystalys_gloves",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_crystalys_gloves:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:crystalys_ring",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_crystalys_ring:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:iron_will_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_iron_will_headband:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:iron_will_necklace",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_iron_will_necklace:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:iron_will_pendant",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_iron_will_pendant:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:iron_will_amulet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_iron_will_amulet:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:iron_will_bangle",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_iron_will_bangle:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:iron_will_bracelet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_iron_will_bracelet:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:iron_will_gloves",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_iron_will_gloves:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:iron_will_ring",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_iron_will_ring:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:sange_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_sange_headband:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:sange_necklace",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_sange_necklace:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:sange_pendant",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_sange_pendant:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:sange_amulet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_sange_amulet:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:sange_bangle",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_sange_bangle:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:sange_bracelet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_sange_bracelet:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:sange_gloves",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_sange_gloves:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:sange_ring",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_sange_ring:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:sand_burial_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_sand_burial_headband:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:sand_burial_necklace",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_sand_burial_necklace:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:sand_burial_pendant",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_sand_burial_pendant:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:sand_burial_amulet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_sand_burial_amulet:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:sand_burial_bangle",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_sand_burial_bangle:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:sand_burial_bracelet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_sand_burial_bracelet:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:sand_burial_gloves",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_sand_burial_gloves:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:sand_burial_ring",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_sand_burial_ring:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:baryon_headband",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_baryon_headband:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:baryon_necklace",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_baryon_necklace:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:baryon_pendant",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_baryon_pendant:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:baryon_amulet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_baryon_amulet:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:baryon_bangle",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_baryon_bangle:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:baryon_bracelet",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_baryon_bracelet:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:baryon_gloves",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_baryon_gloves:item_image"
+    },
+    {
+      "entity_id": "accessory_piece:baryon_ring",
+      "role": "ITEM_IMAGE",
+      "asset_id": "asset:intake:accessory_piece_baryon_ring:item_image"
+    },
+    {
+      "entity_id": "ninja:source_1351924134757535806",
+      "role": "PORTRAIT",
+      "asset_id": "asset:intake:ninja_source_1351924134757535806:portrait"
+    },
+    {
+      "entity_id": "ninja:source_1351924134757535806",
+      "role": "STATS_CARD",
+      "asset_id": "asset:intake:ninja_source_1351924134757535806:stats_card"
+    },
+    {
+      "entity_id": "ninja:source_1351924134757535806",
+      "role": "SKILL_PREVIEW",
+      "asset_id": "asset:intake:ninja_source_1351924134757535806:skill_preview"
+    },
+    {
+      "entity_id": "ninja:source_1351924604968501370",
+      "role": "PORTRAIT",
+      "asset_id": "asset:intake:ninja_source_1351924604968501370:portrait"
+    },
+    {
+      "entity_id": "ninja:source_1351924604968501370",
+      "role": "STATS_CARD",
+      "asset_id": "asset:intake:ninja_source_1351924604968501370:stats_card"
+    },
+    {
+      "entity_id": "ninja:source_1351924604968501370",
+      "role": "SKILL_PREVIEW",
+      "asset_id": "asset:intake:ninja_source_1351924604968501370:skill_preview"
+    },
+    {
+      "entity_id": "ninja:source_1351925123506241647",
+      "role": "PORTRAIT",
+      "asset_id": "asset:intake:ninja_source_1351925123506241647:portrait"
+    },
+    {
+      "entity_id": "ninja:source_1351925123506241647",
+      "role": "STATS_CARD",
+      "asset_id": "asset:intake:ninja_source_1351925123506241647:stats_card"
+    },
+    {
+      "entity_id": "ninja:source_1351925123506241647",
+      "role": "SKILL_PREVIEW",
+      "asset_id": "asset:intake:ninja_source_1351925123506241647:skill_preview"
+    },
+    {
+      "entity_id": "ninja:source_1351930912606261249",
+      "role": "PORTRAIT",
+      "asset_id": "asset:intake:ninja_source_1351930912606261249:portrait"
+    },
+    {
+      "entity_id": "ninja:source_1351930912606261249",
+      "role": "STATS_CARD",
+      "asset_id": "asset:intake:ninja_source_1351930912606261249:stats_card"
+    },
+    {
+      "entity_id": "ninja:source_1351930912606261249",
+      "role": "SKILL_PREVIEW",
+      "asset_id": "asset:intake:ninja_source_1351930912606261249:skill_preview"
+    },
+    {
+      "entity_id": "ninja:source_1351931160669720666",
+      "role": "PORTRAIT",
+      "asset_id": "asset:intake:ninja_source_1351931160669720666:portrait"
+    },
+    {
+      "entity_id": "ninja:source_1351931160669720666",
+      "role": "STATS_CARD",
+      "asset_id": "asset:intake:ninja_source_1351931160669720666:stats_card"
+    },
+    {
+      "entity_id": "ninja:source_1351931160669720666",
+      "role": "SKILL_PREVIEW",
+      "asset_id": "asset:intake:ninja_source_1351931160669720666:skill_preview"
+    },
+    {
+      "entity_id": "ninja:source_1351931641114656798",
+      "role": "PORTRAIT",
+      "asset_id": "asset:intake:ninja_source_1351931641114656798:portrait"
+    },
+    {
+      "entity_id": "ninja:source_1351931641114656798",
+      "role": "STATS_CARD",
+      "asset_id": "asset:intake:ninja_source_1351931641114656798:stats_card"
+    },
+    {
+      "entity_id": "ninja:source_1351931641114656798",
+      "role": "SKILL_PREVIEW",
+      "asset_id": "asset:intake:ninja_source_1351931641114656798:skill_preview"
+    },
+    {
+      "entity_id": "ninja:source_1351931845633245286",
+      "role": "PORTRAIT",
+      "asset_id": "asset:intake:ninja_source_1351931845633245286:portrait"
+    },
+    {
+      "entity_id": "ninja:source_1351931845633245286",
+      "role": "STATS_CARD",
+      "asset_id": "asset:intake:ninja_source_1351931845633245286:stats_card"
+    },
+    {
+      "entity_id": "ninja:source_1351931845633245286",
+      "role": "SKILL_PREVIEW",
+      "asset_id": "asset:intake:ninja_source_1351931845633245286:skill_preview"
+    },
+    {
+      "entity_id": "ninja:source_1351932159199547463",
+      "role": "PORTRAIT",
+      "asset_id": "asset:intake:ninja_source_1351932159199547463:portrait"
+    },
+    {
+      "entity_id": "ninja:source_1351932159199547463",
+      "role": "STATS_CARD",
+      "asset_id": "asset:intake:ninja_source_1351932159199547463:stats_card"
+    },
+    {
+      "entity_id": "ninja:source_1351932159199547463",
+      "role": "SKILL_PREVIEW",
+      "asset_id": "asset:intake:ninja_source_1351932159199547463:skill_preview"
+    },
+    {
+      "entity_id": "ninja:source_1351932391379439738",
+      "role": "PORTRAIT",
+      "asset_id": "asset:intake:ninja_source_1351932391379439738:portrait"
+    },
+    {
+      "entity_id": "ninja:source_1351932391379439738",
+      "role": "STATS_CARD",
+      "asset_id": "asset:intake:ninja_source_1351932391379439738:stats_card"
+    },
+    {
+      "entity_id": "ninja:source_1351932391379439738",
+      "role": "SKILL_PREVIEW",
+      "asset_id": "asset:intake:ninja_source_1351932391379439738:skill_preview"
+    },
+    {
+      "entity_id": "ninja:source_1351932709391437925",
+      "role": "PORTRAIT",
+      "asset_id": "asset:intake:ninja_source_1351932709391437925:portrait"
+    },
+    {
+      "entity_id": "ninja:source_1351932709391437925",
+      "role": "STATS_CARD",
+      "asset_id": "asset:intake:ninja_source_1351932709391437925:stats_card"
+    },
+    {
+      "entity_id": "ninja:source_1351932709391437925",
+      "role": "SKILL_PREVIEW",
+      "asset_id": "asset:intake:ninja_source_1351932709391437925:skill_preview"
+    },
+    {
+      "entity_id": "ninja:source_1351932901050159244",
+      "role": "PORTRAIT",
+      "asset_id": "asset:intake:ninja_source_1351932901050159244:portrait"
+    },
+    {
+      "entity_id": "ninja:source_1351932901050159244",
+      "role": "STATS_CARD",
+      "asset_id": "asset:intake:ninja_source_1351932901050159244:stats_card"
+    },
+    {
+      "entity_id": "ninja:source_1351932901050159244",
+      "role": "SKILL_PREVIEW",
+      "asset_id": "asset:intake:ninja_source_1351932901050159244:skill_preview"
+    },
+    {
+      "entity_id": "ninja:source_1351933290550136873",
+      "role": "PORTRAIT",
+      "asset_id": "asset:intake:ninja_source_1351933290550136873:portrait"
+    },
+    {
+      "entity_id": "ninja:source_1351933290550136873",
+      "role": "STATS_CARD",
+      "asset_id": "asset:intake:ninja_source_1351933290550136873:stats_card"
+    },
+    {
+      "entity_id": "ninja:source_1351933290550136873",
+      "role": "SKILL_PREVIEW",
+      "asset_id": "asset:intake:ninja_source_1351933290550136873:skill_preview"
+    },
+    {
+      "entity_id": "ninja:source_1351933791827922944",
+      "role": "PORTRAIT",
+      "asset_id": "asset:intake:ninja_source_1351933791827922944:portrait"
+    },
+    {
+      "entity_id": "ninja:source_1351933791827922944",
+      "role": "STATS_CARD",
+      "asset_id": "asset:intake:ninja_source_1351933791827922944:stats_card"
+    },
+    {
+      "entity_id": "ninja:source_1351933791827922944",
+      "role": "SKILL_PREVIEW",
+      "asset_id": "asset:intake:ninja_source_1351933791827922944:skill_preview"
+    },
+    {
+      "entity_id": "ninja:source_1351933968085418096",
+      "role": "PORTRAIT",
+      "asset_id": "asset:intake:ninja_source_1351933968085418096:portrait"
+    },
+    {
+      "entity_id": "ninja:source_1351933968085418096",
+      "role": "STATS_CARD",
+      "asset_id": "asset:intake:ninja_source_1351933968085418096:stats_card"
+    },
+    {
+      "entity_id": "ninja:source_1351933968085418096",
+      "role": "SKILL_PREVIEW",
+      "asset_id": "asset:intake:ninja_source_1351933968085418096:skill_preview"
+    }
+  ],
+  "assets": [
+    {
+      "id": "asset:natsu:portrait",
+      "relative_path": "images/ninjas/natsu-face.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:natsu:stats_card",
+      "relative_path": "images/ninjas/natsu.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:natsu:skill_preview",
+      "relative_path": "images/ninjas/natsu-skill.gif",
+      "media_type": "image/gif"
+    },
+    {
+      "id": "asset:senju:headband",
+      "relative_path": "images/accessories/senju-headband.webp",
+      "media_type": "image/webp"
+    },
+    {
+      "id": "asset:senju:necklace",
+      "relative_path": "images/accessories/senju-necklace.webp",
+      "media_type": "image/webp"
+    },
+    {
+      "id": "asset:senju:pendant",
+      "relative_path": "images/accessories/senju-pendant.webp",
+      "media_type": "image/webp"
+    },
+    {
+      "id": "asset:senju:amulet",
+      "relative_path": "images/accessories/senju-amulet.webp",
+      "media_type": "image/webp"
+    },
+    {
+      "id": "asset:senju:bangle",
+      "relative_path": "images/accessories/senju-bangle.webp",
+      "media_type": "image/webp"
+    },
+    {
+      "id": "asset:senju:bracelet",
+      "relative_path": "images/accessories/senju-bracelet.webp",
+      "media_type": "image/webp"
+    },
+    {
+      "id": "asset:senju:gloves",
+      "relative_path": "images/accessories/senju-gloves.webp",
+      "media_type": "image/webp"
+    },
+    {
+      "id": "asset:senju:ring",
+      "relative_path": "images/accessories/senju-ring.webp",
+      "media_type": "image/webp"
+    },
+    {
+      "id": "asset:jigen:portrait",
+      "relative_path": "images/ninjas/jigen-face.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:jigen:skill_preview",
+      "relative_path": "images/ninjas/jigen-skill.gif",
+      "media_type": "image/gif"
+    },
+    {
+      "id": "asset:jigen:stats_card",
+      "relative_path": "images/ninjas/jigen.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:nezuko:portrait",
+      "relative_path": "images/ninjas/nezuko-face.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:nezuko:skill_preview",
+      "relative_path": "images/ninjas/nezuko-skill.gif",
+      "media_type": "image/gif"
+    },
+    {
+      "id": "asset:nezuko:stats_card",
+      "relative_path": "images/ninjas/nezuko.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:shodai:portrait",
+      "relative_path": "images/ninjas/shodai-face.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:shodai:skill_preview",
+      "relative_path": "images/ninjas/shodai-skill.gif",
+      "media_type": "image/gif"
+    },
+    {
+      "id": "asset:shodai:stats_card",
+      "relative_path": "images/ninjas/shodai.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:equipment:iron_will:armor",
+      "relative_path": "images/equipment/iron-will-armor.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:iron_will:belt",
+      "relative_path": "images/equipment/iron-will-belt.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:iron_will:boots",
+      "relative_path": "images/equipment/iron-will-boots.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:iron_will:cloak",
+      "relative_path": "images/equipment/iron-will-cloak.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:iron_will:headband",
+      "relative_path": "images/equipment/iron-will-headband.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:iron_will:kunai",
+      "relative_path": "images/equipment/iron-will-kunai.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:iron_will:scroll",
+      "relative_path": "images/equipment/iron-will-scroll.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:iron_will:shuriken",
+      "relative_path": "images/equipment/iron-will-shuriken.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:izanami:armor",
+      "relative_path": "images/equipment/izanami-armor.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:izanami:belt",
+      "relative_path": "images/equipment/izanami-belt.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:izanami:boots",
+      "relative_path": "images/equipment/izanami-boots.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:izanami:cloak",
+      "relative_path": "images/equipment/izanami-cloak.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:izanami:headband",
+      "relative_path": "images/equipment/izanami-headband.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:izanami:kunai",
+      "relative_path": "images/equipment/izanami-kunai.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:izanami:scroll",
+      "relative_path": "images/equipment/izanami-scroll.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:izanami:shuriken",
+      "relative_path": "images/equipment/izanami-shuriken.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:yin_yang:armor",
+      "relative_path": "images/equipment/yin-yang-armor.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:yin_yang:belt",
+      "relative_path": "images/equipment/yin-yang-belt.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:yin_yang:boots",
+      "relative_path": "images/equipment/yin-yang-boots.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:yin_yang:cloak",
+      "relative_path": "images/equipment/yin-yang-cloak.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:yin_yang:headband",
+      "relative_path": "images/equipment/yin-yang-headband.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:yin_yang:kunai",
+      "relative_path": "images/equipment/yin-yang-kunai.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:yin_yang:scroll",
+      "relative_path": "images/equipment/yin-yang-scroll.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:equipment:yin_yang:shuriken",
+      "relative_path": "images/equipment/yin-yang-shuriken.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:guren:amulet",
+      "relative_path": "images/accessories/guren-amulet.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:guren:bangle",
+      "relative_path": "images/accessories/guren-bangle.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:guren:bracelet",
+      "relative_path": "images/accessories/guren-bracelet.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:guren:gloves",
+      "relative_path": "images/accessories/guren-gloves.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:guren:headband",
+      "relative_path": "images/accessories/guren-headband.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:guren:necklace",
+      "relative_path": "images/accessories/guren-necklace.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:guren:pendant",
+      "relative_path": "images/accessories/guren-pendant.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:guren:ring",
+      "relative_path": "images/accessories/guren-ring.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:izanami:amulet",
+      "relative_path": "images/accessories/izanami-amulet.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:izanami:bangle",
+      "relative_path": "images/accessories/izanami-bangle.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:izanami:bracelet",
+      "relative_path": "images/accessories/izanami-bracelet.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:izanami:gloves",
+      "relative_path": "images/accessories/izanami-gloves.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:izanami:headband",
+      "relative_path": "images/accessories/izanami-headband.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:izanami:necklace",
+      "relative_path": "images/accessories/izanami-necklace.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:izanami:pendant",
+      "relative_path": "images/accessories/izanami-pendant.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:izanami:ring",
+      "relative_path": "images/accessories/izanami-ring.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:radiance:amulet",
+      "relative_path": "images/accessories/radiance-amulet.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:radiance:bangle",
+      "relative_path": "images/accessories/radiance-bangle.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:radiance:bracelet",
+      "relative_path": "images/accessories/radiance-bracelet.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:radiance:gloves",
+      "relative_path": "images/accessories/radiance-gloves.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:radiance:headband",
+      "relative_path": "images/accessories/radiance-headband.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:radiance:necklace",
+      "relative_path": "images/accessories/radiance-necklace.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:radiance:pendant",
+      "relative_path": "images/accessories/radiance-pendant.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:accessory:radiance:ring",
+      "relative_path": "images/accessories/radiance-ring.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_summoning_kunai:item_image",
+      "relative_path": "intake/5576d2396c8e5d4430b5c5f59a12ac1a884bd91104453b74bc0c57b815f07672.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_summoning_shuriken:item_image",
+      "relative_path": "intake/4f3410ccf9cd245f4f71d5c6eb546a38c9f6d288a5cebb608da6b67400a4de6a.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_summoning_headband:item_image",
+      "relative_path": "intake/b950ce7be233cd0cc4534fc44d51c264d2a88df2fcc69fffcb946244f136ce62.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_summoning_armor:item_image",
+      "relative_path": "intake/6f32b45f703a91aaedc2172d163b70cf9add529216a81061dcf727aa1ee388fb.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_summoning_scroll:item_image",
+      "relative_path": "intake/971936cb090c963cdd5696710ef163f37ec23c1f4f139321464aa9fb20395d9f.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_summoning_cloak:item_image",
+      "relative_path": "intake/8a20588565725f27797b13ec35935c77709c2558fc27fd9c8015baa1357fa94d.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_summoning_boots:item_image",
+      "relative_path": "intake/e3dc57580e4d29613b47dd3e4594769fe75912e8d18f449ebbffdfbbfcb10e8b.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_summoning_belt:item_image",
+      "relative_path": "intake/d8204b30c70622dce953287937520eb0010d4e8fbdc0dc928c718b6a07fd8fe4.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_truth_seeking_kunai:item_image",
+      "relative_path": "intake/c08c734246c3398dee3a9649f2e1cbc0afcb70c0b308005d6a1b4552ad31a10b.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_truth_seeking_shuriken:item_image",
+      "relative_path": "intake/6c799bf018934f4f67dad71bb1ac70884b9a3ce9e5d110b65d12992be2906e57.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_truth_seeking_headband:item_image",
+      "relative_path": "intake/8c8f00b59812708aa684bfc641fdb2ddcf519169c9a37b0472f5b985b3b37a8d.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_truth_seeking_armor:item_image",
+      "relative_path": "intake/34283ad5aadc2c6fe518190be54329780cc18f1c3ed348f1c4d61806dd570348.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_truth_seeking_scroll:item_image",
+      "relative_path": "intake/bb1546f576447a03ac34248c9be250caa14079fd52b0e0b35ff11d2a71bea9f1.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_truth_seeking_cloak:item_image",
+      "relative_path": "intake/f3e2b75d1de9badd5c8cfbf0a54dfc8acbd4536a4f03228abcdb18874fcac5aa.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_truth_seeking_boots:item_image",
+      "relative_path": "intake/8c89335aa075c0931c04c37f0e169eb5b151f492b1828cdbf82c68a83d8af4b8.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_truth_seeking_belt:item_image",
+      "relative_path": "intake/1e471d1562fce6e5ff51f4f5ef34cc9fa21013208e439f962ad71add5204395a.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_susanoo_kunai:item_image",
+      "relative_path": "intake/e8ebbbebaa8e3e16dcc295154b9afa4d9876fdad52e9a509fbec96083267f043.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_susanoo_shuriken:item_image",
+      "relative_path": "intake/510021e8dfb4f7b6627a0234808b5555383f02c25760e33523f52387f4dc6d85.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_susanoo_headband:item_image",
+      "relative_path": "intake/9388c60d989de4cceca4a32f2a209c09396c23492cf51cfe9d17016c75a95dfa.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_susanoo_armor:item_image",
+      "relative_path": "intake/1d9e755187e20f1942eb2e6b254c80a3ec6ba52d5b2a1223ac312dc4653f22fb.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_susanoo_scroll:item_image",
+      "relative_path": "intake/5db1b610751a76ab0a87c3158c6e2975aea21c0aa0e4a7194b277f06a70f3988.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_susanoo_cloak:item_image",
+      "relative_path": "intake/f6ee6d12a3a91610a22ccc5257e68a8e1f41aa275f32bbdb0bcedfdbc819585f.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_susanoo_boots:item_image",
+      "relative_path": "intake/ae68b6dc52c059dc0cda7ea4cfca807a9b36f0895a85da51e5e51ded58a3a809.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_susanoo_belt:item_image",
+      "relative_path": "intake/c7fe8d4886d0c3b29f34b9ffdff50cb490c7cc8e017637e52900088763f79d3a.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_crystalys_kunai:item_image",
+      "relative_path": "intake/5e8a3a00a2054798c107ed5b6fec8f5851f64367e4fc04f5fdcafa592eaef132.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_crystalys_shuriken:item_image",
+      "relative_path": "intake/9475d90f2609789ed3418877b128f9bc86eef268cce6249a877d14c797f588ff.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_crystalys_headband:item_image",
+      "relative_path": "intake/72ab7cd099ee6e5855f7353d744ab66ec1180e2b2f8f2b3c36b780d4782876c9.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_crystalys_armor:item_image",
+      "relative_path": "intake/452a7f7b2a06c264ba79450ce64e02251b2ec8ec7758cc12ceed7c838ef14ea7.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_crystalys_scroll:item_image",
+      "relative_path": "intake/ca634283c7d43e048593a45b79a6fb93f1d7e8e38f3909ca1e1e62b4a418af5d.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_crystalys_cloak:item_image",
+      "relative_path": "intake/89e407647e6aceb9de722445b100205e64bc6f64f9bd7c3cce613ce642f8a888.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_crystalys_boots:item_image",
+      "relative_path": "intake/21f21c04f9adf9a42017b21ff11c4ead5066ca5142c41e0e130a863882bcc912.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_crystalys_belt:item_image",
+      "relative_path": "intake/907586782904eef0682a6a3b361317670c3ac0830e3cdf7d9d454e18797de81c.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_sange_kunai:item_image",
+      "relative_path": "intake/979ee2d608904fcd7d1f18fad1af704aea1d8e352dc801c6fe419dbd0bea3065.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_sange_shuriken:item_image",
+      "relative_path": "intake/4298388f42cb389ce2cdba6f31eeeb352721b628ff992ce04644a3fcb8e7f7ae.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_sange_headband:item_image",
+      "relative_path": "intake/0e70540d790a1a7311817f8ecfbdda52c50f097937dfd2057fdcb9551fe5ba27.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_sange_armor:item_image",
+      "relative_path": "intake/3d59ad14b7f8013bb658fa2a1fd4a2c4b2de0836d7e6de3cd29c71ec0f81ab89.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_sange_scroll:item_image",
+      "relative_path": "intake/fcba7513a7d3b946d7f7278f84614fbe6221c8f4f0192325b7c78dcd2e94b1b4.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_sange_cloak:item_image",
+      "relative_path": "intake/f29c5b89354ab241a6b46f20329254899b8308729bc18fdabbd1ef9cf5f5badf.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_sange_boots:item_image",
+      "relative_path": "intake/7d882a532587c8d25420327f63922c50880034b8d9c73e3e4deaa1f2a58fe782.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_sange_belt:item_image",
+      "relative_path": "intake/8296c8d6ac30e0af98a535a0c57fc5039959f840a9f0dd3c22fad236fca42fa9.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_sand_burial_kunai:item_image",
+      "relative_path": "intake/057d76ddfc40f5ac6490f89a212cc21197cb0e7ffa62a5b379e61234e1871d00.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_sand_burial_shuriken:item_image",
+      "relative_path": "intake/7a66cd002e0dadc27ba83bdc402105a992da4f379abbdee3f4859116ed72a941.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_sand_burial_headband:item_image",
+      "relative_path": "intake/12131c2767c15b67be5a8a620bcaa4e2c5afa572ae4b4d59939c13a8648b1550.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_sand_burial_armor:item_image",
+      "relative_path": "intake/2d289ba8650b30da00c36d5d7393fdf83f415f8b94250e632f7bca491c07f5fe.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_sand_burial_scroll:item_image",
+      "relative_path": "intake/f7ff605ed407b633913d5728e42509b87e86145f8ae02673431694fa32ccc668.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_sand_burial_cloak:item_image",
+      "relative_path": "intake/67bb497d503ce4bdf600c9621cbebc3c79bf39f127c27a1d59e6790a7c86f5a9.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_sand_burial_boots:item_image",
+      "relative_path": "intake/ec0176ed3d3049f055a53f0e6f9b58dc64c83cc8229aee520b7cf77d6d3ca05c.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_sand_burial_belt:item_image",
+      "relative_path": "intake/f0d9390dd1ce21e1be77f0aa30f643b581565bfe451b8cd0aa3a1be9fd422b82.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_baryon_kunai:item_image",
+      "relative_path": "intake/5dc3e389e3d8792418d9688786a14b343d8502ec295d7803a5b3744a47236966.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_baryon_shuriken:item_image",
+      "relative_path": "intake/fd2406663e7e62cccdf4da12169b120f2b619f7b60046329ec741ca97508e040.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_baryon_headband:item_image",
+      "relative_path": "intake/58b32abc279e18f734fd96936b8dc5acf9a3f49b2b4a101d136478bfd4bdd6e4.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_baryon_armor:item_image",
+      "relative_path": "intake/bb0443409fe4bf703039e83ff8c6bfc1edfab88e286a4e66f778886e047eadae.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_baryon_scroll:item_image",
+      "relative_path": "intake/f57a1ee338179f5942e5d741a80ac33ba331e2ecd35a728e925bae4d3c0427cf.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_baryon_cloak:item_image",
+      "relative_path": "intake/616ea2c73c65aa2a8eb40d3f5fccc4d6867bcaef1c0bc1c3efaf94aa7b462549.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_baryon_boots:item_image",
+      "relative_path": "intake/9f06e4c581db22301fb4529e02a2d9643ae050f37bd74f93b295abe2251826f7.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_baryon_belt:item_image",
+      "relative_path": "intake/9cfd49e29039853b8ac5820a92c114850a3b4f44356b30494389473c01fd94bc.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_tarrasque_kunai:item_image",
+      "relative_path": "intake/141eb2e60884e0e2db96fa7f93b5669dfdb9c4630138461fcc36e8da980323ba.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_tarrasque_shuriken:item_image",
+      "relative_path": "intake/75cc7af6e9cef945d034559829cebae92bcc259aa1a63903b9a34cefffa8f0b5.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_tarrasque_headband:item_image",
+      "relative_path": "intake/6e4ed08ca7a8e88e7545957e442cc45c6f61486bdfb59f2451e2ad912c8e52ea.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_tarrasque_armor:item_image",
+      "relative_path": "intake/d4836bd7b1c64c11eb3297b2fae08407ff16d13fae597861c3e726fd6e512058.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_tarrasque_scroll:item_image",
+      "relative_path": "intake/93a2ee8cfe3f4df0c45e4f696a37df03bc86ae1882d6d25299f4299f034ec003.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_tarrasque_cloak:item_image",
+      "relative_path": "intake/8589e324a880585f2dd3e7eab7335495c55ad95dc9b9450e052821b0d8e6db4f.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_tarrasque_boots:item_image",
+      "relative_path": "intake/3670eddbd779b3c9cf306610d896814e9f7c730edc1764cdb52f2570243e5d8f.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:equipment_piece_tarrasque_belt:item_image",
+      "relative_path": "intake/3e310a7692e73d3e36c14e27efacc6d009cbd4418be0683c5ccbe6f7f41e5085.jpg",
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "asset:intake:accessory_piece_susano_headband:item_image",
+      "relative_path": "intake/9eb12eacf6159072581d0646c445e75994af17dfde0688355debb247d986503a.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_susano_necklace:item_image",
+      "relative_path": "intake/58d8611641139459fad6c9796f2b5b670e801bae7c141fac5df94995c79df238.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_susano_pendant:item_image",
+      "relative_path": "intake/79bc93f59aafd008109e285095e4f28a2731029021767533ffed0f0023c0b08c.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_susano_amulet:item_image",
+      "relative_path": "intake/cf55f6f4f6fa92286f6748e510ccede8d8d3559fe037cc19e900a4ff21c4a97f.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_susano_bangle:item_image",
+      "relative_path": "intake/f224e145171fdc9ebe8dc3145639fb8b27f1bcf5a080c7bdc4e3bb3cb7132572.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_susano_bracelet:item_image",
+      "relative_path": "intake/a91b22ec7f109cceaec50f2ca4ab8823fdb92c72cfc15addbc8f66e615570df9.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_susano_gloves:item_image",
+      "relative_path": "intake/380fe200f10e10498897a1dafcc0ecb2268a4d6ba06dd7f1f128b0315187d427.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_susano_ring:item_image",
+      "relative_path": "intake/5977564ccb7d7da3be302380a3d884e17d6716589d73f88fd316426052ecdebc.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_summoning_headband:item_image",
+      "relative_path": "intake/4ac27cbafca55eec4a91541526b92206b28b828d90670fe1700a0a1d66d13fbe.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_summoning_necklace:item_image",
+      "relative_path": "intake/58536bee0e86268fcd291f5ccd6cc01da55d2d51a5a06d59588bd1c23f70d3bb.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_summoning_pendant:item_image",
+      "relative_path": "intake/e653f5ae5f34dc735e6a1d2e55d6db7ca2eae84c1dc91f3daee07b5f86a33b2b.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_summoning_amulet:item_image",
+      "relative_path": "intake/3eaacac777b0a8d9fa1c131a52a6dc357f783218b6837c9f1992381f37c8db15.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_summoning_bangle:item_image",
+      "relative_path": "intake/155c157d9c38148600181e70cb4175b1750cd1526ad9c941762409bb8657379d.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_summoning_bracelet:item_image",
+      "relative_path": "intake/10965fa48cd730c66047d16e3288d4fc410f55858efd4abb2b962213971dde68.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_summoning_gloves:item_image",
+      "relative_path": "intake/76a27ecfca34261f2235b9eee91d1b211dd0c65e9890365eb55a6df5e485ab93.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_summoning_ring:item_image",
+      "relative_path": "intake/961977032dd9aa90db0e5731e5e6369ee1109334f436898cd5e468bebaadf04e.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_truth_seeking_headband:item_image",
+      "relative_path": "intake/00a351286e1e99b7b82057e3906dcfa87931b7950dc6b3619fd9a1dbb4eba445.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_truth_seeking_necklace:item_image",
+      "relative_path": "intake/c97af219b4fa57bbb4c494ee1c39b066cf188e5810801ad6662a2fca849d04ee.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_truth_seeking_pendant:item_image",
+      "relative_path": "intake/0998b115b3df80e5a231ef3333a6ac7f95c165292649281a7dc558156ccb818f.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_truth_seeking_amulet:item_image",
+      "relative_path": "intake/622f0b8e7d7758dd4f5107480c95b559358bd69bf02051ad72faee2f9f5f1b0d.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_truth_seeking_bangle:item_image",
+      "relative_path": "intake/97d3fa3e06dc404a324a003f9a575cc834d6d49dd23dcb0045b400a4a3eeeca5.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_truth_seeking_bracelet:item_image",
+      "relative_path": "intake/3ffcb1c195541b146eb6e3071dded2b2080e608db1981157f3b718ae47de5d3f.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_truth_seeking_gloves:item_image",
+      "relative_path": "intake/4e0e01f48367b900457e8afed23539c094b4e950c67c7ca0ca1f0324c3a5a628.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_truth_seeking_ring:item_image",
+      "relative_path": "intake/27ef43d23b0797a0b60aee09bba6cedc9be664feedd10a9bffd2b8b1261b663c.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_crystalys_headband:item_image",
+      "relative_path": "intake/79d5cfdd48d6914aa84e3675b56e3b44edf9ddd2ca48eb31226f09f8c9bffb6e.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_crystalys_necklace:item_image",
+      "relative_path": "intake/8206c5ad82fd5af14ddf0bd15ae2320df988448e04aabfbf1a407fcba15cb9cc.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_crystalys_pendant:item_image",
+      "relative_path": "intake/95140375707801aa48f59e26145bf61aef789706247e293ac462a99ebd02009d.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_crystalys_amulet:item_image",
+      "relative_path": "intake/07c479689ac6e67644e800b94de9e0afe3ab065ffff51f4fe3ce44d8d1ffda4c.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_crystalys_bangle:item_image",
+      "relative_path": "intake/a227702e7fb6511d89b93c55940adaebc3d47cb237c2b6466f394945be618cd7.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_crystalys_bracelet:item_image",
+      "relative_path": "intake/e3f13bade7110fe6d6fc8b2189f3ac765c2fcc561b4f31de1759dc7f36c848ce.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_crystalys_gloves:item_image",
+      "relative_path": "intake/5f7d3793191b95ae84f5feef4508e262f079ed281ca9d15bbf4fcaea87a427cf.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_crystalys_ring:item_image",
+      "relative_path": "intake/47710228ee6f9d6f2f941942a09848f8ff2930b2c8c275eaa916e0ce1270b956.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_iron_will_headband:item_image",
+      "relative_path": "intake/38f5a53f314934849ab23bb2835087bbf41ab568c2b9ff192a028589f618f780.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_iron_will_necklace:item_image",
+      "relative_path": "intake/fddc8255f041786ba32ad72a0ab902fda505daf49c2cefd143c6872d0dcc4ad5.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_iron_will_pendant:item_image",
+      "relative_path": "intake/a20acd8a4563be332a287ecc32e1ccfa086345c3219032453ed1946aae3d618b.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_iron_will_amulet:item_image",
+      "relative_path": "intake/25cefd22e934f7d539ae8c1cdefb93c7ae119a9541c0f6cef0684654e3751abb.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_iron_will_bangle:item_image",
+      "relative_path": "intake/1c9434b8b93a03b02eb4fab2a755a1e4760f64c56c972dd3c75dbd4267933aa6.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_iron_will_bracelet:item_image",
+      "relative_path": "intake/3ef0538588757b9e54aa32b3ce5a00c34263fe870c0840bac6f129d11cf1c144.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_iron_will_gloves:item_image",
+      "relative_path": "intake/dee64d0df2ee95568e0dd551a21e0dc24916dedb33f28432b1a3bac9e1f91344.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_iron_will_ring:item_image",
+      "relative_path": "intake/0e75f1dde398a10934f099151c9fd38684c62811cc1169ca107353c6710e984e.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_sange_headband:item_image",
+      "relative_path": "intake/87c3c59501503afee0424a16f7fd54611a1050367cdaf31c3716e088b9a4c0f9.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_sange_necklace:item_image",
+      "relative_path": "intake/5513f715684f212a7f68c004896ed54cc4a4f105e6a4ee41bcbecaffbc5a304f.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_sange_pendant:item_image",
+      "relative_path": "intake/93831b366e2904365e05f61ab3f4c194b23ad502be940195f8c2a48c1a991d34.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_sange_amulet:item_image",
+      "relative_path": "intake/b6732b39884e54a7445307961e65101d2a3b350f6cca7ed59e3af088544200c5.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_sange_bangle:item_image",
+      "relative_path": "intake/446feeed40ae17a75363ee9e3d2ce86255350923be7b557dc397c4427b3dd5eb.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_sange_bracelet:item_image",
+      "relative_path": "intake/bbed2cd23ec1f637b0ab06015588abe47f0bfbadc37961b130d8628b99fa4f86.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_sange_gloves:item_image",
+      "relative_path": "intake/49fce3f2373ddb1aeb6d6dc3a7fc65787998f618c6cc247422c3ece370c23e9c.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_sange_ring:item_image",
+      "relative_path": "intake/2999957ca25dab19705e792203ec19505dccc5c9c325b0826365757dca5c3dd6.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_sand_burial_headband:item_image",
+      "relative_path": "intake/88ef7a8450356b0ab5267ee3c9f141dee0fbd01b8a7c08328d37588d6bde241e.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_sand_burial_necklace:item_image",
+      "relative_path": "intake/2a596b6fcadbc25ef34567ed6626cd004481ce31b22699c9c979d067a10fae7e.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_sand_burial_pendant:item_image",
+      "relative_path": "intake/d307e3db3fcd085c6284a322f553a56108caa33ce91726a836de5d511758a6a3.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_sand_burial_amulet:item_image",
+      "relative_path": "intake/b0739c7305c3c31f54854938f4951329439c3da852afd41ec92403b51376a042.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_sand_burial_bangle:item_image",
+      "relative_path": "intake/f3871aa2dfb3f31a39fd4ef3d4b3a9f403ffaa187e43a46d801627a16309c4a2.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_sand_burial_bracelet:item_image",
+      "relative_path": "intake/ec18a86f50d05a9836d556bb09c6b4bd00cab88265d91c074e0ebc33c877ff58.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_sand_burial_gloves:item_image",
+      "relative_path": "intake/b31282777441f961bc1a89c0a62d14b14897907ac2342b41e016a60c92a194ad.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_sand_burial_ring:item_image",
+      "relative_path": "intake/115fe3f3077f4ee25e116b1d5021de57e39e9d6ab841e1dc5a8a2d00a6eb7f0b.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_baryon_headband:item_image",
+      "relative_path": "intake/93fb97c8443a60be000ab39e2500f28fc51a95d41514c7de258ad5ef25283c8c.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_baryon_necklace:item_image",
+      "relative_path": "intake/2ebbe60c735ff2ff5b9a4a13b9b13ec0a3cb4404f7e3226176e9efaa86fbe7a3.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_baryon_pendant:item_image",
+      "relative_path": "intake/cae3b6a141b79e90c363435689c7f00fe04fe047b54d4096deb953bcf215f0d9.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_baryon_amulet:item_image",
+      "relative_path": "intake/598048037b86bbdc5a7ce1812c54104f07b26ba1eec7ad4fc4df5a8e8441efd5.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_baryon_bangle:item_image",
+      "relative_path": "intake/5982c1fb45bbfa7ae3677eb0bc8af2c7d1198e78e1ec899fbb1c03dff78c1189.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_baryon_bracelet:item_image",
+      "relative_path": "intake/a02f7e3cb1c5394b5f3cedaae242a6001bf1e9aaa5031bcf22da2dbeff79a692.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_baryon_gloves:item_image",
+      "relative_path": "intake/ea115b30072dab3eb2d699993132739770f41a776aa29dd2814b080292ed4a60.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:accessory_piece_baryon_ring:item_image",
+      "relative_path": "intake/d94b710e4b7ff8d2874fe690a4ba0a4b67207b24893686f2cb99296d2cdbea72.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351924134757535806:portrait",
+      "relative_path": "intake/5399b236a7176d175f16582c1a41d70ab776a5295ef8eb2086a24c8cc9e74c8d.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351924134757535806:stats_card",
+      "relative_path": "intake/72222fb01c54d1a7575f64ff16d8427ef7e5d42bb27c2b60e6497271c614f1f0.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351924134757535806:skill_preview",
+      "relative_path": "intake/68b06b9141d9c94d98ee98c77020a32bef00867b4eabf95710cb012e1e1ae2aa.gif",
+      "media_type": "image/gif"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351924604968501370:portrait",
+      "relative_path": "intake/e74e64cc6349162ae39b0691c5284fc500d8f7f72d320fd17dc93025163ddb4c.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351924604968501370:stats_card",
+      "relative_path": "intake/97fa2cc192aa8098078b88e1fa9fb5ef29f5406312397aac07e97842ae57c940.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351924604968501370:skill_preview",
+      "relative_path": "intake/e54fa455e1a2c764c58178e4bf52e103b28816f77708d29928acc59f6bd4b09d.gif",
+      "media_type": "image/gif"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351925123506241647:portrait",
+      "relative_path": "intake/3acd72b500f04088073d874d3cd96f53230116f81a509c4d56a68d8bc6db9c1f.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351925123506241647:stats_card",
+      "relative_path": "intake/d04f2578f32a19fb9e9f96aa7ccc3d3040adc22d0000dfca156a649eb7557b08.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351925123506241647:skill_preview",
+      "relative_path": "intake/20c16e797415f6a01cbb48a902388a77f9bac4c1f37ab1ef28c4b92e1c916060.gif",
+      "media_type": "image/gif"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351930912606261249:portrait",
+      "relative_path": "intake/390e9c3a26707fe7bffcd258f3b321c08fdce066c7579d276e557cbbaf48dbc7.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351930912606261249:stats_card",
+      "relative_path": "intake/5d5c7ef41b54251c542a112cd57e037fbe549ec43e60b0dcda4250df9fa81821.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351930912606261249:skill_preview",
+      "relative_path": "intake/c04facc3f62e49ff1cd4a2fb0d96a409ae2d113f94749ad7f6e90443d28ba74f.gif",
+      "media_type": "image/gif"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351931160669720666:portrait",
+      "relative_path": "intake/e246cf1e2e933e9b88e6635a4802c9088932052d83eadfd50529fa681da305fd.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351931160669720666:stats_card",
+      "relative_path": "intake/3c5e0cc2c913d434ff692187d556a34da39155e780a9203ddbb6285ef3f30e89.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351931160669720666:skill_preview",
+      "relative_path": "intake/32bd4f5fe3b7b16be5bb3eafc19c3a5270e19ac462ade871b880fb85fc251b55.gif",
+      "media_type": "image/gif"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351931641114656798:portrait",
+      "relative_path": "intake/8cd8e561990fc8b64d9e15f101802472776519dfd1b6071acb299a5b039592e9.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351931641114656798:stats_card",
+      "relative_path": "intake/a8811ffee0a7f8c9cfe580183d2b60aa9dae71079b2e1b48b0876574f772ddfc.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351931641114656798:skill_preview",
+      "relative_path": "intake/cf254ed4756a2f7f632b6a8bb57f5c4b184ffcb3015cfbcb9ad23756d55c53f9.gif",
+      "media_type": "image/gif"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351931845633245286:portrait",
+      "relative_path": "intake/b04c2e03688ea65520db5a266a78265d161e804bcb2f032cf5843bc620b9b125.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351931845633245286:stats_card",
+      "relative_path": "intake/2121790ef39bd42f2bb18ae115e78baf387bc9aaf20304799231eca981aad14b.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351931845633245286:skill_preview",
+      "relative_path": "intake/04780fcf8897d8ad02522909a328683baec79c1b9a5bf77c76f116066d60a527.gif",
+      "media_type": "image/gif"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351932159199547463:portrait",
+      "relative_path": "intake/a41e1cc029a9f2c0f60ed18e4698c01942903013e4001b08ade94f6b09ae285c.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351932159199547463:stats_card",
+      "relative_path": "intake/3272f732c235082693f9f9756be329db56c765e9d1dbbf5cf3e7719ad68645b4.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351932159199547463:skill_preview",
+      "relative_path": "intake/0dbb8a9826080593a686d5e54fe46d772957694e0b3c8800947721d18c463e83.gif",
+      "media_type": "image/gif"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351932391379439738:portrait",
+      "relative_path": "intake/f3121a07f3b7f357a1560fb61bda664f24429a3d57a712f00337956883f9ac04.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351932391379439738:stats_card",
+      "relative_path": "intake/d61bc44784bc87fc6831a82b0591db4159f9fa5a36289bc78e28d3a72c543ccf.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351932391379439738:skill_preview",
+      "relative_path": "intake/ec188006f8bbf2c8c2dc7eaf54ea9a9ad58b5919f21a776e3e01787754ad0cf2.gif",
+      "media_type": "image/gif"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351932709391437925:portrait",
+      "relative_path": "intake/f558685e1ff434e5612004161f72a29c0bbfdecd127203b9c01a5e4b8f605774.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351932709391437925:stats_card",
+      "relative_path": "intake/bc86737890db9ea724f46672f122a4b84a6ab53930aef80c4900bef51476a80e.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351932709391437925:skill_preview",
+      "relative_path": "intake/2fa402fbb229234a7380399f70fcb849b3fe0433bd5b4ba193bbaf5e6f8ba921.gif",
+      "media_type": "image/gif"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351932901050159244:portrait",
+      "relative_path": "intake/c5ebb1da9237566b444d0b7687c148eebce35c2eb4c0097419c93d2c4c8465b3.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351932901050159244:stats_card",
+      "relative_path": "intake/a5002773e59d7c9725f7afac43018f7607f9de17883dcce84257d5d8716637c0.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351932901050159244:skill_preview",
+      "relative_path": "intake/248c01184c958ca72a4d11e64edc8cb4b4630dcbc8dc1d31e02e71df933663e5.gif",
+      "media_type": "image/gif"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351933290550136873:portrait",
+      "relative_path": "intake/8ead8f95f011564195e5ba421a2e7950347de602c10c5f5745e7791b08e91f9f.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351933290550136873:stats_card",
+      "relative_path": "intake/7ca4ba9c31ab1d4e22a5546f742cce71a68f54a09cfd7f767e7e000b8736f0ca.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351933290550136873:skill_preview",
+      "relative_path": "intake/6e79c019904e6fe559f5daa0bb69effdf812ef5c9e57ddc1c8d9a05fd41979eb.gif",
+      "media_type": "image/gif"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351933791827922944:portrait",
+      "relative_path": "intake/0b03471144055ab1bf109fdaf93a27172339c7670eec68f2c4339a8d95094769.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351933791827922944:stats_card",
+      "relative_path": "intake/6a08cf6a90a9b9a83c4f046dc6b6f94a2253ab8326ba1069d05bb0fa42ef1e98.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351933791827922944:skill_preview",
+      "relative_path": "intake/cd862cfc0f8a4fd2b893a02603c10134539eb6040a60c82217daabab50f3cc46.gif",
+      "media_type": "image/gif"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351933968085418096:portrait",
+      "relative_path": "intake/2aba8040512693ddfb49ee2b9c164eb45ac80f1090e92fee655b41e804084b1b.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351933968085418096:stats_card",
+      "relative_path": "intake/8a0fdeec67dc3ddbb43b043e1f67e5964db8e098a7671a300c25f79be97b6022.png",
+      "media_type": "image/png"
+    },
+    {
+      "id": "asset:intake:ninja_source_1351933968085418096:skill_preview",
+      "relative_path": "intake/d2b3d76910bdf943478b822a96b5bd6d654f3ff074b342911af89d4e4981bcd7.gif",
+      "media_type": "image/gif"
+    }
+  ]
+}

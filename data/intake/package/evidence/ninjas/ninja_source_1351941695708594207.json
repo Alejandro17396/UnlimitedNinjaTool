@@ -1,0 +1,2523 @@
+{
+  "release_month": 6,
+  "release_year": 2022,
+  "release_order_name": "6th Mizukage Chojuro",
+  "user_seed_name": "6th Mizukage Chojuro",
+  "intake_name": "6th Mizukage Chojuro",
+  "role": "Assaulter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457448641003720",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457448641003720",
+      "posted_at": "2025-10-16T18:59:55.212Z",
+      "raw_English_line": "6th Mizukage Chojuro (June 2022)"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351941695708594207",
+      "message_id": "1354149241810845698",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1354149241810845698",
+      "posted_at": "2025-03-25T17:45:38.124Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351941695708594207",
+      "message_id": "1356389644048142357",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1356389644048142357",
+      "posted_at": "2025-03-31T22:08:11.642Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351941695708594207",
+      "message_id": "1356389665157939293",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1356389665157939293",
+      "posted_at": "2025-03-31T22:08:16.675Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351941695708594207",
+      "message_id": "1409777590616719370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1409777590616719370",
+      "posted_at": "2025-08-26T05:52:50.004Z",
+      "purpose": "English kit text"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "Chojuro_Grid_EN.png",
+      "relative_path": "sources\\Chojuro_Grid_EN.png",
+      "message_id": "1356389644048142357",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1356389644048142357",
+      "posted_at": "2025-03-31T22:08:11.642Z",
+      "attachment_id": "1356389643783766167",
+      "download_url": "https://cdn.discordapp.com/attachments/1351941695708594207/1356389643783766167/Chojuro_Grid_EN.png?ex=6ac0d40b&is=6abf828b&hm=0017f487d1041168eede1bffebdf23c87d28a8996bc575304b6b40c4e5e5ef7d&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351941695708594207/1356389643783766167/Chojuro_Grid_EN.png",
+      "sha256": "975a75803ebd9dbde1bfcc408008030024043bdbeda9ab7b71641f4286492e4f",
+      "bytes": 197287,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Chojuro_Grid_EN.png",
+      "format": "PNG",
+      "width": 389,
+      "height": 386,
+      "frames": 1
+    },
+    {
+      "filename": "Chojuro_S.Atk.gif",
+      "relative_path": "skill\\Chojuro_S.Atk.gif",
+      "message_id": "1356389665157939293",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1356389665157939293",
+      "posted_at": "2025-03-31T22:08:16.675Z",
+      "attachment_id": "1356389665086902332",
+      "download_url": "https://cdn.discordapp.com/attachments/1351941695708594207/1356389665086902332/Chojuro_S.Atk.gif?ex=6ac0d410&is=6abf8290&hm=c6187102a2578ca42b65e45f1f33499275efd98beee761790aed99c13e43d399&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351941695708594207/1356389665086902332/Chojuro_S.Atk.gif",
+      "sha256": "b0a6902b210fff315ea4f786bec08b8c4013384fd67259d59f19d32c4f02c93a",
+      "bytes": 6261798,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Chojuro_S.Atk.gif",
+      "format": "GIF",
+      "width": 914,
+      "height": 468,
+      "frames": 90
+    }
+  ],
+  "unresolved_review_items": [
+    "U2020-01",
+    "U2020-03"
+  ],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-17",
+    "DG-22",
+    "DG-33",
+    "DG-36",
+    "DG-37"
+  ],
+  "source_issues": [
+    "S2022-01",
+    "S2022-02",
+    "S2022-09",
+    "S2022-11",
+    "S2022-12"
+  ],
+  "thread_name": "6th Mizukage Chojuro",
+  "thread_id": "1351941695708594207",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900295592017944",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1354149241810845698",
+      "postedAt": "2025-03-25T17:45:38.124Z",
+      "downloads": [],
+      "messageLink": "https://discord.com/channels/606786856411201566/1351941695708594207/1354149241810845698",
+      "raw_English_file": "sources\\1354149241810845698-raw-English.txt",
+      "sha256": "9204243c7d526e4ef71fdab6e548109c77030c7c45c36d9a22fe1ef13eaa1417",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    },
+    {
+      "messageId": "1409777590616719370",
+      "postedAt": "2025-08-26T05:52:50.004Z",
+      "downloads": [],
+      "messageLink": "https://discord.com/channels/606786856411201566/1351941695708594207/1409777590616719370",
+      "raw_English_file": "sources\\1409777590616719370-raw-English.txt",
+      "sha256": "05a1cf0581eb6ad12d53d971abccd2e6d2b27703fec8596727bae3c2182e3a96",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 2,
+      "raw_English": "Increases self agility, force, and hp (60%), 86% speed, 65% damage rate, and 65% avoid injury.",
+      "message_id": "1354149241810845698",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1354149241810845698",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1354149241810845698-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "pilot"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "force",
+          "canonical_concept": "Force",
+          "identity": "stat:force",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER"
+      },
+      "percent_literals": [
+        "60%",
+        "86%",
+        "65%",
+        "65%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 112%, and hp by 40%.",
+      "message_id": "1354149241810845698",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1354149241810845698",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1354149241810845698-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER"
+      },
+      "percent_literals": [
+        "112%",
+        "40%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 4,
+      "raw_English": "Increases ally water chakra allies' heal rate by 40%, avoid injury rate by 40%, and attack by 30%.",
+      "message_id": "1354149241810845698",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1354149241810845698",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1354149241810845698-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury rate",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "water chakra",
+          "canonical_concept": "Water",
+          "identity": "Nature WATER",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "Existing Nature enum / cumulative Intake"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "heal rate",
+          "canonical_concept": "Healing Rate",
+          "identity": "stat:healing_rate",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "evidence": "batches/2022/reconciliation/confirmed-rules.json#C2022-R03"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Generic Attack modifies Physical Attack and Strategy Attack; preserve target/value without application propagation.",
+          "evidence": "confirmed domain / DG-01",
+          "knowledge_status": "CONFIRMED"
+        },
+        {
+          "rule_id": "C2022-R03",
+          "interpretation": "heal rate == Healing Rate. +40% modifies received healing quantity; conceptual H ->1.40H. Recovery coefficient remains separate. No undocumented stacking rule.",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "evidence": "batches/2022/reconciliation/confirmed-rules.json#C2022-R03",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification",
+            "phase": "2022 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              5
+            ],
+            "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+          }
+        }
+      ],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER",
+        "Healing_Rate_modifier": {
+          "target": "WATER_NATURE_ALLIES",
+          "stat": "stat:healing_rate",
+          "delta_percent": 40,
+          "conceptual_received_heal_multiplier": 1.4,
+          "stacking_rule": "NOT_INFERRED",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification",
+            "phase": "2022 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              5
+            ],
+            "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+          }
+        }
+      },
+      "percent_literals": [
+        "40%",
+        "40%",
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 5,
+      "raw_English": "Increases ally vanguard's DoT damage by 30% (Poison/ Ignite/ Power Loss/ Orochi Poison/ Vein Damage/ Bleed/ Split/ Unification/ Safeguard).",
+      "message_id": "1354149241810845698",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1354149241810845698",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1354149241810845698-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "Orochi Poison",
+          "canonical_concept": "Orochi Poison",
+          "identity": "status:orochi_poison",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "Vein Damage",
+          "canonical_concept": "Vein Damage",
+          "identity": "status:vein_damage",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "Unification",
+          "canonical_concept": "Unification",
+          "identity": "status:unification",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "Power Loss",
+          "canonical_concept": "Power Loss",
+          "identity": "status:power_loss",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "Safeguard",
+          "canonical_concept": "Safeguard",
+          "identity": "status:safeguard",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "Poison",
+          "canonical_concept": "Poison",
+          "identity": "status:poison",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "Ignite",
+          "canonical_concept": "Ignite",
+          "identity": "status:ignite",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "Bleed",
+          "canonical_concept": "Bleed",
+          "identity": "status:bleed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "Split",
+          "canonical_concept": "Split",
+          "identity": "status:split",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Named DoT is periodic source-Attack damage at affected turn; preserve coefficient/duration. Incinerate uncleansable; listed Poison/Bleed/Unification/Burst cleansable. Poisonous Wind is a distinct status.",
+          "evidence": "K20 / Guide",
+          "knowledge_status": "CONFIRMED"
+        },
+        {
+          "interpretation": "Outgoing component coefficient changes by signed percentage points. DoT coefficient <=0 produces no DoT damage. Multiple-modifier ordering/stacking not inferred.",
+          "rule_id": "C2023-U22-02",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "normalized_fields": {
+        "DoT_vs_Continuous_Recovery_ordering": "UNKNOWN",
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER",
+        "component_modifier": {
+          "component": "DoT",
+          "direction": "INCREASE",
+          "raw_magnitude_percent": 30,
+          "affected_targets": "ALLY_VANGUARD",
+          "confirmed_arithmetic_model": "COEFFICIENT_ADDITIVE_SUBTRACTIVE_PERCENTAGE_POINTS",
+          "arithmetic_knowledge": "USER_CONFIRMED_CURRENT",
+          "lower_bound": 0,
+          "negative_coefficient_handling": "EFFECTIVE_COEFFICIENT_LE_ZERO_NO_DoT_DAMAGE",
+          "stacking_order": "UNKNOWN_UNLESS_EXPLICITLY_ESTABLISHED",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          },
+          "resolved_review_item": "U2022-02"
+        }
+      },
+      "percent_literals": [
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 6,
+      "raw_English": "Decreases fire chakra enemies' avoid injury rate by 40%, and control resistance by 30%.",
+      "message_id": "1354149241810845698",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1354149241810845698",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1354149241810845698-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "control resistance",
+          "canonical_concept": "CC Resistance",
+          "identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "avoid injury rate",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "fire chakra",
+          "canonical_concept": "Fire",
+          "identity": "Nature FIRE",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "Existing Nature enum / cumulative Intake"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER"
+      },
+      "percent_literals": [
+        "40%",
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 7,
+      "raw_English": "Decreases enemies' attack and damage rate by 30%.",
+      "message_id": "1354149241810845698",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1354149241810845698",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1354149241810845698-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Generic Attack modifies Physical Attack and Strategy Attack; preserve target/value without application propagation.",
+          "evidence": "confirmed domain / DG-01",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER"
+      },
+      "percent_literals": [
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 8,
+      "raw_English": "Increases all allies' P.DEF shield by 70%, and self defenses by 30%.",
+      "message_id": "1354149241810845698",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1354149241810845698",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1354149241810845698-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "P.DEF shield",
+          "canonical_concept": "Physical Defense Shield",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "C2022-03; numeric interpretation R2022-08"
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "confirmed ordinary plural"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Defense affects Physical Defense and Strategy Defense, not Ignore Defense.",
+          "evidence": "confirmed domain / DG-02",
+          "knowledge_status": "CONFIRMED"
+        },
+        {
+          "interpretation": "Recipient Physical Defense calculation and post-damage mitigation remain confirmed. Shield persists while provider ninja is active; not consumed by one hit and no independent fixed-duration expiry.",
+          "rule_id": "C2023-U22-01",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER",
+        "Physical_Defense_Shield": {
+          "target": "ALL_ALLIES",
+          "basis": "RECIPIENT_PHYSICAL_DEFENSE",
+          "coefficient_percent": 70,
+          "placement": "AFTER_ORDINARY_FINAL_DAMAGE",
+          "duration_rounds": null,
+          "consumption_policy": "NOT_CONSUMED_BY_SINGLE_HIT",
+          "reset_policy": "NO_INDEPENDENT_TIMED_RESET_IN_THIS_PROVIDER_EFFECT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification",
+            "phase": "2022 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              10
+            ],
+            "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+          },
+          "lifecycle": "WHILE_PROVIDER_NINJA_ACTIVE",
+          "duration_condition": "PROVIDER_NINJA_ACTIVE",
+          "lifecycle_provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md#supplemental-shield-lifecycle",
+            "clarification": "User explicitly confirmed that provider-active lifecycle also applies to Strategy Defense Shield"
+          },
+          "resolved_review_item": "U2022-01"
+        }
+      },
+      "percent_literals": [
+        "70%",
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 9,
+      "raw_English": "Immune to 55% control rate, 150% reflect rate, freeze, death seed, and weakened state.",
+      "message_id": "1354149241810845698",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1354149241810845698",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1354149241810845698-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "weakened state",
+          "canonical_concept": "Weakened State",
+          "identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "CC Resistance",
+          "identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "Confirmed Immune to X% control rate template"
+        },
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "freeze",
+          "canonical_concept": "Freeze",
+          "identity": "status:freeze",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "150% reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "pilot confirmed reflect wording"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {},
+      "percent_literals": [
+        "55%",
+        "150%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 14,
+      "raw_English": "After being attacked, 40% chance for water chakra allies to enter 50% rate healing state for 2 rounds.",
+      "message_id": "1354149241810845698",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1354149241810845698",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1354149241810845698-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "healing state",
+          "canonical_concept": "Continuous Recovery",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "K15"
+        },
+        {
+          "raw_term": "water chakra",
+          "canonical_concept": "Water",
+          "identity": "Nature WATER",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "Existing Nature enum / cumulative Intake"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "C2022-R12",
+          "interpretation": "Use explicit current2022 kit decisions: P2022-06. No scope inferred from plural/group wording.",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "evidence": "batches/2022/reconciliation/confirmed-rules.json#C2022-R12",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification",
+            "phase": "2022 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              3,
+              11,
+              19
+            ],
+            "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+          }
+        },
+        {
+          "interpretation": "Continuous Recovery is cleansable by default; original-applier Attack coefficient and stated duration retained. Explicit non-removable wording overrides. DoT ordering remains UNKNOWN.",
+          "rule_id": "C2023-U20-06",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "normalized_fields": {
+        "status": "Continuous Recovery",
+        "healing_basis": "ORIGINAL_APPLIER_ATTACK",
+        "removal_policy": "CLEANSABLE",
+        "turn_start_ordering": "UNKNOWN",
+        "explicit_duration_rounds": 2,
+        "probability_effects": [
+          {
+            "id": "P2022-06",
+            "effect": "Continuous Recovery",
+            "chance_percent": 40,
+            "chance_scope": "PER_TARGET",
+            "target": "WATER_NATURE_ALLIES",
+            "status": "Continuous Recovery",
+            "coefficient_percent": 50,
+            "healing_basis": "ORIGINAL_APPLIER_ATTACK",
+            "source": "6th Mizukage Chojuro",
+            "duration_rounds": 2,
+            "roll_relation": "INDEPENDENT_OF_TWO_ALLY_CLEANSE_ROLLS",
+            "provenance": {
+              "knowledge_status": "USER_CONFIRMED_CURRENT",
+              "source": "Direct user clarification",
+              "phase": "2022 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                3.4
+              ],
+              "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+            },
+            "removal_policy": "CLEANSABLE",
+            "removal_default_exception": "Explicit source non-removable clause overrides",
+            "removal_provenance": {
+              "knowledge_status": "USER_CONFIRMED_CURRENT",
+              "source": "Direct user clarification in current conversation",
+              "phase": "2023 RECONCILIATION",
+              "date": "2026-10-02",
+              "message_id": null,
+              "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+            },
+            "turn_start_ordering": "UNKNOWN",
+            "ordering_recollection": {
+              "knowledge_status": "USER_PROVISIONAL",
+              "interpretation": "DoT before Continuous Recovery",
+              "canonical": false,
+              "provenance": {
+                "knowledge_status": "USER_PROVISIONAL",
+                "source": "Direct user clarification in current conversation",
+                "phase": "2023 RECONCILIATION",
+                "date": "2026-10-02",
+                "message_id": null,
+                "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+              }
+            }
+          }
+        ],
+        "coefficient_percent": 50,
+        "healing_source": "6th Mizukage Chojuro",
+        "removal_default_exception": "Explicit source non-removable clause overrides",
+        "removal_provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        },
+        "ordering_recollection": {
+          "knowledge_status": "USER_PROVISIONAL",
+          "interpretation": "DoT before Continuous Recovery",
+          "canonical": false,
+          "provenance": {
+            "knowledge_status": "USER_PROVISIONAL",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      },
+      "percent_literals": [
+        "40%",
+        "50%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 15,
+      "raw_English": "30% chance to dispel 2 random allies' debuffs.",
+      "message_id": "1354149241810845698",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1354149241810845698",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1354149241810845698-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "rule_id": "C2022-R12",
+          "interpretation": "Use explicit current2022 kit decisions: P2022-07. No scope inferred from plural/group wording.",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "evidence": "batches/2022/reconciliation/confirmed-rules.json#C2022-R12",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification",
+            "phase": "2022 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              3,
+              11,
+              19
+            ],
+            "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+          }
+        }
+      ],
+      "normalized_fields": {
+        "probability_effects": [
+          {
+            "id": "P2022-07",
+            "effect": "Two-ally cleanse",
+            "chance_percent": 30,
+            "chance_scope": "PER_TARGET",
+            "target": "TWO_RANDOM_ALLIES",
+            "selection_before_roll": true,
+            "action": "CLEANSE_DEBUFFS",
+            "roll_relation": "INDEPENDENT_OF_CONTINUOUS_RECOVERY_ROLLS",
+            "provenance": {
+              "knowledge_status": "USER_CONFIRMED_CURRENT",
+              "source": "Direct user clarification",
+              "phase": "2022 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                3.5
+              ],
+              "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+            }
+          }
+        ]
+      },
+      "percent_literals": [
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 20,
+      "raw_English": "Deals 50% physical penetration damage.",
+      "message_id": "1354149241810845698",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1354149241810845698",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1354149241810845698-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "penetration damage",
+          "canonical_concept": "Pierce / Penetration Damage",
+          "identity": "PIERCE mechanic",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "K18"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Immediate Attack-based Pierce on attacking hit; preserve explicit base/coefficient/target. Separate from DoT and second action.",
+          "evidence": "K18",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "damage_category": "PIERCE",
+        "pierce_basis": "PHYSICAL_ATTACK"
+      },
+      "percent_literals": [
+        "50%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 21,
+      "raw_English": "Freezes the highest hp enemy for 2 rounds.",
+      "message_id": "1354149241810845698",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1354149241810845698",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1354149241810845698-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Select ranked current absolute HP at the relevant damage-action event. Ties remain UNKNOWN.",
+          "evidence": "K02 / U2020-01",
+          "knowledge_status": "CONFIRMED"
+        },
+        {
+          "interpretation": "CC chance is base before Control Rate/CC Resistance, independent per target/status; values such as150% Charm stay unclamped.",
+          "evidence": "K05 / C2021-05 / Guide",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "ranking_key": "CURRENT_ABSOLUTE_HP",
+        "tie_behavior": "UNKNOWN",
+        "explicit_duration_rounds": 2,
+        "CC_components": [
+          {
+            "canonical_status": "Freeze",
+            "removal_policy": "UNCLEANSEABLE",
+            "known_behavior": "GUIDE_CONFIRMED_CC"
+          }
+        ],
+        "CC_roll_scope": "INDEPENDENT_PER_TARGET_AND_STATUS",
+        "CC_base_chance_literals": []
+      },
+      "percent_literals": [],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 22,
+      "raw_English": "90% rate to blind enemies for 2 rounds.",
+      "message_id": "1354149241810845698",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1354149241810845698",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1354149241810845698-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "blind",
+          "canonical_concept": "Blind",
+          "identity": "status:blind",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "CC chance is base before Control Rate/CC Resistance, independent per target/status; values such as150% Charm stay unclamped.",
+          "evidence": "K05 / C2021-05 / Guide",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "explicit_duration_rounds": 2,
+        "CC_components": [
+          {
+            "canonical_status": "Blind",
+            "removal_policy": "UNCLEANSEABLE",
+            "known_behavior": "GUIDE_CONFIRMED_CC"
+          }
+        ],
+        "CC_roll_scope": "INDEPENDENT_PER_TARGET_AND_STATUS",
+        "CC_base_chance_literals": [
+          "90"
+        ]
+      },
+      "percent_literals": [
+        "90%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 23,
+      "raw_English": "40% chance to make self and vanguard enter shielding state for 2 rounds.",
+      "message_id": "1354149241810845698",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1354149241810845698",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1354149241810845698-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "shielding state",
+          "canonical_concept": "Position Interchange",
+          "identity": "status:position_interchange",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "C2022-R12",
+          "interpretation": "Use explicit current2022 kit decisions: P2022-08. No scope inferred from plural/group wording.",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "evidence": "batches/2022/reconciliation/confirmed-rules.json#C2022-R12",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification",
+            "phase": "2022 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              3,
+              11,
+              19
+            ],
+            "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+          }
+        }
+      ],
+      "normalized_fields": {
+        "explicit_duration_rounds": 2,
+        "probability_effects": [
+          {
+            "id": "P2022-08",
+            "effect": "Shielding State",
+            "chance_percent": 40,
+            "chance_scope": "PER_TARGET",
+            "target": "SELF_AND_ALLY_VANGUARD",
+            "status": "Shielding State",
+            "duration_rounds": 2,
+            "roll_outcome": "NONE_SELF_ONLY_VANGUARD_ONLY_BOTH",
+            "provenance": {
+              "knowledge_status": "USER_CONFIRMED_CURRENT",
+              "source": "Direct user clarification",
+              "phase": "2022 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                3.6
+              ],
+              "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+            }
+          }
+        ]
+      },
+      "percent_literals": [
+        "40%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 24,
+      "raw_English": "Increases all allies' defenses by 50% for 2 rounds.",
+      "message_id": "1354149241810845698",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1354149241810845698",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1354149241810845698-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "confirmed ordinary plural"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Defense affects Physical Defense and Strategy Defense, not Ignore Defense.",
+          "evidence": "confirmed domain / DG-02",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "explicit_duration_rounds": 2
+      },
+      "percent_literals": [
+        "50%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 25,
+      "raw_English": "Decreases all enemies' attack and damage rate by 30% for 2 rounds.",
+      "message_id": "1354149241810845698",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1354149241810845698",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1354149241810845698-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Generic Attack modifies Physical Attack and Strategy Attack; preserve target/value without application propagation.",
+          "evidence": "confirmed domain / DG-01",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "explicit_duration_rounds": 2
+      },
+      "percent_literals": [
+        "30%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 26,
+      "raw_English": "Restores 68 self fury, and 30 for allies.",
+      "message_id": "1354149241810845698",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1354149241810845698",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1354149241810845698-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Fury changes are resource amounts; no reset/consumption invented.",
+          "evidence": "K26",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {},
+      "percent_literals": [],
+      "duration_literal": []
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 2,
+      "raw_English": "Increases self agility, force, and hp (60%), 86% speed, 65% damage rate, and 65% avoid injury.",
+      "message_id": "1409777590616719370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1409777590616719370",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1409777590616719370-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "pilot"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "force",
+          "canonical_concept": "Force",
+          "identity": "stat:force",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {},
+      "percent_literals": [
+        "60%",
+        "86%",
+        "65%",
+        "65%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 112%, and hp by 40%.",
+      "message_id": "1409777590616719370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1409777590616719370",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1409777590616719370-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {},
+      "percent_literals": [
+        "112%",
+        "40%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 4,
+      "raw_English": "Increases ally water chakra allies' heal rate by 40%, avoid injury rate by 40%, and attack by 30%.",
+      "message_id": "1409777590616719370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1409777590616719370",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1409777590616719370-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury rate",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "water chakra",
+          "canonical_concept": "Water",
+          "identity": "Nature WATER",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "Existing Nature enum / cumulative Intake"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "heal rate",
+          "canonical_concept": "Healing Rate",
+          "identity": "stat:healing_rate",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "evidence": "batches/2022/reconciliation/confirmed-rules.json#C2022-R03"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Generic Attack modifies Physical Attack and Strategy Attack; preserve target/value without application propagation.",
+          "evidence": "confirmed domain / DG-01",
+          "knowledge_status": "CONFIRMED"
+        },
+        {
+          "rule_id": "C2022-R03",
+          "interpretation": "heal rate == Healing Rate. +40% modifies received healing quantity; conceptual H ->1.40H. Recovery coefficient remains separate. No undocumented stacking rule.",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "evidence": "batches/2022/reconciliation/confirmed-rules.json#C2022-R03",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification",
+            "phase": "2022 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              5
+            ],
+            "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+          }
+        }
+      ],
+      "normalized_fields": {
+        "Healing_Rate_modifier": {
+          "target": "WATER_NATURE_ALLIES",
+          "stat": "stat:healing_rate",
+          "delta_percent": 40,
+          "conceptual_received_heal_multiplier": 1.4,
+          "stacking_rule": "NOT_INFERRED",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification",
+            "phase": "2022 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              5
+            ],
+            "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+          }
+        }
+      },
+      "percent_literals": [
+        "40%",
+        "40%",
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 5,
+      "raw_English": "Increases ally vanguard's DoT damage by 30% (Poison/ Ignite/ Power Loss/ Orochi Poison/ Vein Damage/ Bleed/ Split/ Unification/ Safeguard).",
+      "message_id": "1409777590616719370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1409777590616719370",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1409777590616719370-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "Orochi Poison",
+          "canonical_concept": "Orochi Poison",
+          "identity": "status:orochi_poison",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "Vein Damage",
+          "canonical_concept": "Vein Damage",
+          "identity": "status:vein_damage",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "Unification",
+          "canonical_concept": "Unification",
+          "identity": "status:unification",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "Power Loss",
+          "canonical_concept": "Power Loss",
+          "identity": "status:power_loss",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "Safeguard",
+          "canonical_concept": "Safeguard",
+          "identity": "status:safeguard",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "Poison",
+          "canonical_concept": "Poison",
+          "identity": "status:poison",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "Ignite",
+          "canonical_concept": "Ignite",
+          "identity": "status:ignite",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "Bleed",
+          "canonical_concept": "Bleed",
+          "identity": "status:bleed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "Split",
+          "canonical_concept": "Split",
+          "identity": "status:split",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Named DoT is periodic source-Attack damage at affected turn; preserve coefficient/duration. Incinerate uncleansable; listed Poison/Bleed/Unification/Burst cleansable. Poisonous Wind is a distinct status.",
+          "evidence": "K20 / Guide",
+          "knowledge_status": "CONFIRMED"
+        },
+        {
+          "interpretation": "Outgoing component coefficient changes by signed percentage points. DoT coefficient <=0 produces no DoT damage. Multiple-modifier ordering/stacking not inferred.",
+          "rule_id": "C2023-U22-02",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "normalized_fields": {
+        "DoT_vs_Continuous_Recovery_ordering": "UNKNOWN",
+        "component_modifier": {
+          "component": "DoT",
+          "direction": "INCREASE",
+          "raw_magnitude_percent": 30,
+          "affected_targets": "ALLY_VANGUARD",
+          "confirmed_arithmetic_model": "COEFFICIENT_ADDITIVE_SUBTRACTIVE_PERCENTAGE_POINTS",
+          "arithmetic_knowledge": "USER_CONFIRMED_CURRENT",
+          "lower_bound": 0,
+          "negative_coefficient_handling": "EFFECTIVE_COEFFICIENT_LE_ZERO_NO_DoT_DAMAGE",
+          "stacking_order": "UNKNOWN_UNLESS_EXPLICITLY_ESTABLISHED",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          },
+          "resolved_review_item": "U2022-02"
+        }
+      },
+      "percent_literals": [
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 6,
+      "raw_English": "Decreases fire chakra enemies' avoid injury rate by 40%, and control resistance by 30%.",
+      "message_id": "1409777590616719370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1409777590616719370",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1409777590616719370-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "control resistance",
+          "canonical_concept": "CC Resistance",
+          "identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "avoid injury rate",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "fire chakra",
+          "canonical_concept": "Fire",
+          "identity": "Nature FIRE",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "Existing Nature enum / cumulative Intake"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {},
+      "percent_literals": [
+        "40%",
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 7,
+      "raw_English": "Decreases enemies' attack and damage rate by 30%.",
+      "message_id": "1409777590616719370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1409777590616719370",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1409777590616719370-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Generic Attack modifies Physical Attack and Strategy Attack; preserve target/value without application propagation.",
+          "evidence": "confirmed domain / DG-01",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {},
+      "percent_literals": [
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 8,
+      "raw_English": "Increases all allies' P.DEF shield by 70%, and self defenses by 30%.",
+      "message_id": "1409777590616719370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1409777590616719370",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1409777590616719370-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "P.DEF shield",
+          "canonical_concept": "Physical Defense Shield",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "C2022-03; numeric interpretation R2022-08"
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "confirmed ordinary plural"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Defense affects Physical Defense and Strategy Defense, not Ignore Defense.",
+          "evidence": "confirmed domain / DG-02",
+          "knowledge_status": "CONFIRMED"
+        },
+        {
+          "interpretation": "Recipient Physical Defense calculation and post-damage mitigation remain confirmed. Shield persists while provider ninja is active; not consumed by one hit and no independent fixed-duration expiry.",
+          "rule_id": "C2023-U22-01",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "normalized_fields": {
+        "Physical_Defense_Shield": {
+          "target": "ALL_ALLIES",
+          "basis": "RECIPIENT_PHYSICAL_DEFENSE",
+          "coefficient_percent": 70,
+          "placement": "AFTER_ORDINARY_FINAL_DAMAGE",
+          "duration_rounds": null,
+          "consumption_policy": "NOT_CONSUMED_BY_SINGLE_HIT",
+          "reset_policy": "NO_INDEPENDENT_TIMED_RESET_IN_THIS_PROVIDER_EFFECT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification",
+            "phase": "2022 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              10
+            ],
+            "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+          },
+          "lifecycle": "WHILE_PROVIDER_NINJA_ACTIVE",
+          "duration_condition": "PROVIDER_NINJA_ACTIVE",
+          "lifecycle_provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md#supplemental-shield-lifecycle",
+            "clarification": "User explicitly confirmed that provider-active lifecycle also applies to Strategy Defense Shield"
+          },
+          "resolved_review_item": "U2022-01"
+        }
+      },
+      "percent_literals": [
+        "70%",
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 9,
+      "raw_English": "Immune to 55% control rate, 150% reflect rate, freeze, death seed, and weakened state.",
+      "message_id": "1409777590616719370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1409777590616719370",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1409777590616719370-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "weakened state",
+          "canonical_concept": "Weakened State",
+          "identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "CC Resistance",
+          "identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "Confirmed Immune to X% control rate template"
+        },
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "freeze",
+          "canonical_concept": "Freeze",
+          "identity": "status:freeze",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "150% reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "pilot confirmed reflect wording"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {},
+      "percent_literals": [
+        "55%",
+        "150%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 10,
+      "raw_English": " > Talent Awakening 1   > - After being attacked, 40% chance for water chakra allies to enter 50% rate healing state for 2 rounds.   > - 30% chance to dispel 2 random allies' debuffs.  Hiramekarei Twinsword",
+      "message_id": "1409777590616719370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1409777590616719370",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1409777590616719370-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "healing state",
+          "canonical_concept": "Continuous Recovery",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "K15"
+        },
+        {
+          "raw_term": "water chakra",
+          "canonical_concept": "Water",
+          "identity": "Nature WATER",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "Existing Nature enum / cumulative Intake"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "C2022-R12",
+          "interpretation": "Use explicit current2022 kit decisions: P2022-06, P2022-07. No scope inferred from plural/group wording.",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "evidence": "batches/2022/reconciliation/confirmed-rules.json#C2022-R12",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification",
+            "phase": "2022 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              3,
+              11,
+              19
+            ],
+            "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+          }
+        },
+        {
+          "interpretation": "Continuous Recovery is cleansable by default; original-applier Attack coefficient and stated duration retained. Explicit non-removable wording overrides. DoT ordering remains UNKNOWN.",
+          "rule_id": "C2023-U20-06",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "normalized_fields": {
+        "status": "Continuous Recovery",
+        "healing_basis": "ORIGINAL_APPLIER_ATTACK",
+        "removal_policy": "CLEANSABLE",
+        "turn_start_ordering": "UNKNOWN",
+        "explicit_duration_rounds": 2,
+        "probability_effects": [
+          {
+            "id": "P2022-06",
+            "effect": "Continuous Recovery",
+            "chance_percent": 40,
+            "chance_scope": "PER_TARGET",
+            "target": "WATER_NATURE_ALLIES",
+            "status": "Continuous Recovery",
+            "coefficient_percent": 50,
+            "healing_basis": "ORIGINAL_APPLIER_ATTACK",
+            "source": "6th Mizukage Chojuro",
+            "duration_rounds": 2,
+            "roll_relation": "INDEPENDENT_OF_TWO_ALLY_CLEANSE_ROLLS",
+            "provenance": {
+              "knowledge_status": "USER_CONFIRMED_CURRENT",
+              "source": "Direct user clarification",
+              "phase": "2022 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                3.4
+              ],
+              "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+            },
+            "removal_policy": "CLEANSABLE",
+            "removal_default_exception": "Explicit source non-removable clause overrides",
+            "removal_provenance": {
+              "knowledge_status": "USER_CONFIRMED_CURRENT",
+              "source": "Direct user clarification in current conversation",
+              "phase": "2023 RECONCILIATION",
+              "date": "2026-10-02",
+              "message_id": null,
+              "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+            },
+            "turn_start_ordering": "UNKNOWN",
+            "ordering_recollection": {
+              "knowledge_status": "USER_PROVISIONAL",
+              "interpretation": "DoT before Continuous Recovery",
+              "canonical": false,
+              "provenance": {
+                "knowledge_status": "USER_PROVISIONAL",
+                "source": "Direct user clarification in current conversation",
+                "phase": "2023 RECONCILIATION",
+                "date": "2026-10-02",
+                "message_id": null,
+                "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+              }
+            }
+          },
+          {
+            "id": "P2022-07",
+            "effect": "Two-ally cleanse",
+            "chance_percent": 30,
+            "chance_scope": "PER_TARGET",
+            "target": "TWO_RANDOM_ALLIES",
+            "selection_before_roll": true,
+            "action": "CLEANSE_DEBUFFS",
+            "roll_relation": "INDEPENDENT_OF_CONTINUOUS_RECOVERY_ROLLS",
+            "provenance": {
+              "knowledge_status": "USER_CONFIRMED_CURRENT",
+              "source": "Direct user clarification",
+              "phase": "2022 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                3.5
+              ],
+              "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+            }
+          }
+        ],
+        "coefficient_percent": 50,
+        "healing_source": "6th Mizukage Chojuro",
+        "removal_default_exception": "Explicit source non-removable clause overrides",
+        "removal_provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        },
+        "ordering_recollection": {
+          "knowledge_status": "USER_PROVISIONAL",
+          "interpretation": "DoT before Continuous Recovery",
+          "canonical": false,
+          "provenance": {
+            "knowledge_status": "USER_PROVISIONAL",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      },
+      "percent_literals": [
+        "40%",
+        "50%",
+        "30%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 12,
+      "raw_English": "Deals 50% physical penetration damage.",
+      "message_id": "1409777590616719370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1409777590616719370",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1409777590616719370-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "penetration damage",
+          "canonical_concept": "Pierce / Penetration Damage",
+          "identity": "PIERCE mechanic",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "K18"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Immediate Attack-based Pierce on attacking hit; preserve explicit base/coefficient/target. Separate from DoT and second action.",
+          "evidence": "K18",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "damage_category": "PIERCE",
+        "pierce_basis": "PHYSICAL_ATTACK"
+      },
+      "percent_literals": [
+        "50%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 13,
+      "raw_English": "Freezes the highest hp enemy for 2 rounds.",
+      "message_id": "1409777590616719370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1409777590616719370",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1409777590616719370-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Select ranked current absolute HP at the relevant damage-action event. Ties remain UNKNOWN.",
+          "evidence": "K02 / U2020-01",
+          "knowledge_status": "CONFIRMED"
+        },
+        {
+          "interpretation": "CC chance is base before Control Rate/CC Resistance, independent per target/status; values such as150% Charm stay unclamped.",
+          "evidence": "K05 / C2021-05 / Guide",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "ranking_key": "CURRENT_ABSOLUTE_HP",
+        "tie_behavior": "UNKNOWN",
+        "explicit_duration_rounds": 2,
+        "CC_components": [
+          {
+            "canonical_status": "Freeze",
+            "removal_policy": "UNCLEANSEABLE",
+            "known_behavior": "GUIDE_CONFIRMED_CC"
+          }
+        ],
+        "CC_roll_scope": "INDEPENDENT_PER_TARGET_AND_STATUS",
+        "CC_base_chance_literals": []
+      },
+      "percent_literals": [],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 14,
+      "raw_English": "90% rate to blind enemies for 2 rounds.",
+      "message_id": "1409777590616719370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1409777590616719370",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1409777590616719370-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "blind",
+          "canonical_concept": "Blind",
+          "identity": "status:blind",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "CC chance is base before Control Rate/CC Resistance, independent per target/status; values such as150% Charm stay unclamped.",
+          "evidence": "K05 / C2021-05 / Guide",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "explicit_duration_rounds": 2,
+        "CC_components": [
+          {
+            "canonical_status": "Blind",
+            "removal_policy": "UNCLEANSEABLE",
+            "known_behavior": "GUIDE_CONFIRMED_CC"
+          }
+        ],
+        "CC_roll_scope": "INDEPENDENT_PER_TARGET_AND_STATUS",
+        "CC_base_chance_literals": [
+          "90"
+        ]
+      },
+      "percent_literals": [
+        "90%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 15,
+      "raw_English": "40% chance to make self and vanguard enter shielding state for 2 rounds.",
+      "message_id": "1409777590616719370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1409777590616719370",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1409777590616719370-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "shielding state",
+          "canonical_concept": "Position Interchange",
+          "identity": "status:position_interchange",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "C2022-R12",
+          "interpretation": "Use explicit current2022 kit decisions: P2022-08. No scope inferred from plural/group wording.",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "evidence": "batches/2022/reconciliation/confirmed-rules.json#C2022-R12",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification",
+            "phase": "2022 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              3,
+              11,
+              19
+            ],
+            "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+          }
+        }
+      ],
+      "normalized_fields": {
+        "explicit_duration_rounds": 2,
+        "probability_effects": [
+          {
+            "id": "P2022-08",
+            "effect": "Shielding State",
+            "chance_percent": 40,
+            "chance_scope": "PER_TARGET",
+            "target": "SELF_AND_ALLY_VANGUARD",
+            "status": "Shielding State",
+            "duration_rounds": 2,
+            "roll_outcome": "NONE_SELF_ONLY_VANGUARD_ONLY_BOTH",
+            "provenance": {
+              "knowledge_status": "USER_CONFIRMED_CURRENT",
+              "source": "Direct user clarification",
+              "phase": "2022 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                3.6
+              ],
+              "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+            }
+          }
+        ]
+      },
+      "percent_literals": [
+        "40%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 16,
+      "raw_English": "Increases all allies' defenses by 50% for 2 rounds.",
+      "message_id": "1409777590616719370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1409777590616719370",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1409777590616719370-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "confirmed ordinary plural"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Defense affects Physical Defense and Strategy Defense, not Ignore Defense.",
+          "evidence": "confirmed domain / DG-02",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "explicit_duration_rounds": 2
+      },
+      "percent_literals": [
+        "50%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 17,
+      "raw_English": "Decreases all enemies' attack and damage rate by 30% for 2 rounds.",
+      "message_id": "1409777590616719370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1409777590616719370",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1409777590616719370-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Generic Attack modifies Physical Attack and Strategy Attack; preserve target/value without application propagation.",
+          "evidence": "confirmed domain / DG-01",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "explicit_duration_rounds": 2
+      },
+      "percent_literals": [
+        "30%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "6th Mizukage Chojuro",
+      "release_year": 2022,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 18,
+      "raw_English": "Restores 68 self fury, and 30 for allies.",
+      "message_id": "1409777590616719370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1409777590616719370",
+      "raw_English_file": "Assaulter\\6th Mizukage Chojuro\\sources\\1409777590616719370-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Fury changes are resource amounts; no reset/consumption invented.",
+          "evidence": "K26",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {},
+      "percent_literals": [],
+      "duration_literal": []
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900295592017944",
+    "thread_id": "1351941695708594207",
+    "thread_name": "6th Mizukage Chojuro",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900295592017944/1351941695708594207",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356202659408908432",
+      "postedAt": "2025-03-31T09:45:11.030Z",
+      "downloads": [],
+      "excludedLanguage": "Spanish duplicate",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351941695708594207/1356202659408908432"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "core_source_set": "COMPLETE",
+    "separate_awakening_image": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "skill_name": "FOUND",
+    "talent_name": "FOUND",
+    "talent_awakening": "FOUND",
+    "skill_awakening": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "source_parameter_completeness": "AS_STATED"
+  },
+  "portrait": {
+    "status": "EXTRACTED",
+    "relative_path": "portrait\\6th Mizukage Chojuro portrait.png",
+    "source_relative_path": "sources\\Chojuro_Grid_EN.png",
+    "source_sha256": "975a75803ebd9dbde1bfcc408008030024043bdbeda9ab7b71641f4286492e4f",
+    "sha256": "e7429076f261f26af2adf9f044eab528d5c730f7f45dbbd88a5da4bfd56b6e29",
+    "crop_box": [
+      27,
+      30,
+      103,
+      95
+    ],
+    "method": "Individual visual inspection; crop without resizing; original untouched.",
+    "derivative": true
+  },
+  "image_reading": {
+    "name": "Sixth Mizukage",
+    "type": "Taijutsu",
+    "formation": "Assaulter",
+    "talent": "Bloody Mist Sword Art",
+    "skill_visible": "Hiramekarei Twinsword",
+    "skill_visibility": "TRUNCATED",
+    "bio": "Chojuro once served as the Fifth Mizukage, Mei Terumi's bodyguard. He is Kirigakure's kenjutsu genius, shy personality, clear minded, and great battle tactics, he is one of the last Seven Ninja Swordsmen of the Mist.",
+    "language": "English",
+    "rating": "SSS",
+    "source": "Other",
+    "source_relative_path": "sources\\Chojuro_Grid_EN.png",
+    "source_message_link": "https://discord.com/channels/606786856411201566/1351941695708594207/1356389644048142357",
+    "source_sha256": "975a75803ebd9dbde1bfcc408008030024043bdbeda9ab7b71641f4286492e4f",
+    "reading_method": "Manual visual transcription; original authoritative; line wraps omitted in biography transcription, clipped strings remain clipped.",
+    "base_stats": {
+      "Force": 40000,
+      "Chakra": 25000,
+      "Agility": 38000,
+      "HP": 420000
+    },
+    "growth_rates": {
+      "Force": 40,
+      "Chakra": 25,
+      "Agility": 38,
+      "HP": 42
+    },
+    "right_edge_glyph": "UNREADABLE / CLIPPED; original image authoritative"
+  },
+  "captured_sections": [
+    {
+      "raw_heading": "Bloody Mist Sword Art",
+      "kind": "TALENT",
+      "start_line": 1,
+      "source_message": "https://discord.com/channels/606786856411201566/1351941695708594207/1354149241810845698",
+      "raw_English_file": "sources\\1354149241810845698-raw-English.txt",
+      "end_line": 11,
+      "raw_English": "Bloody Mist Sword Art\nIncreases self agility, force, and hp (60%), 86% speed, 65% damage rate, and 65% avoid injury.\nIncreases all allies' speed by 112%, and hp by 40%.\nIncreases ally water chakra allies' heal rate by 40%, avoid injury rate by 40%, and attack by 30%.\nIncreases ally vanguard's DoT damage by 30% (Poison/ Ignite/ Power Loss/ Orochi Poison/ Vein Damage/ Bleed/ Split/ Unification/ Safeguard).\nDecreases fire chakra enemies' avoid injury rate by 40%, and control resistance by 30%.\nDecreases enemies' attack and damage rate by 30%.\nIncreases all allies' P.DEF shield by 70%, and self defenses by 30%.\nImmune to 55% control rate, 150% reflect rate, freeze, death seed, and weakened state.\n\n"
+    },
+    {
+      "raw_heading": "Talent Awakening 1",
+      "kind": "TALENT_AWAKENING",
+      "start_line": 12,
+      "source_message": "https://discord.com/channels/606786856411201566/1351941695708594207/1354149241810845698",
+      "raw_English_file": "sources\\1354149241810845698-raw-English.txt",
+      "end_line": 17,
+      "raw_English": "Talent Awakening 1\n\nAfter being attacked, 40% chance for water chakra allies to enter 50% rate healing state for 2 rounds.\n30% chance to dispel 2 random allies' debuffs.\n\n"
+    },
+    {
+      "raw_heading": "Hiramekarei Twinsword",
+      "kind": "SKILL",
+      "start_line": 18,
+      "source_message": "https://discord.com/channels/606786856411201566/1351941695708594207/1354149241810845698",
+      "raw_English_file": "sources\\1354149241810845698-raw-English.txt",
+      "end_line": 26,
+      "raw_English": "Hiramekarei Twinsword\nAttacks enemies with 330% growth rate.\nDeals 50% physical penetration damage.\nFreezes the highest hp enemy for 2 rounds.\n90% rate to blind enemies for 2 rounds.\n40% chance to make self and vanguard enter shielding state for 2 rounds.\nIncreases all allies' defenses by 50% for 2 rounds.\nDecreases all enemies' attack and damage rate by 30% for 2 rounds.\nRestores 68 self fury, and 30 for allies."
+    }
+  ],
+  "talent_name": "Bloody Mist Sword Art",
+  "image_skill_name": "Hiramekarei Twinsword",
+  "base_skill_names": [
+    "Hiramekarei Twinsword"
+  ],
+  "residual_review_items": [
+    "U2020-01",
+    "U2020-03"
+  ],
+  "interpretation_status": "RECONCILED_WITH_EXPLICIT_RESIDUAL_UNKNOWNS",
+  "research_references": [
+    "batches/2022/research/2022-auxiliary-evidence.json",
+    "batches/2022/vocabulary-evidence.json",
+    "batches/2022/reconciliation/confirmed-rules.json"
+  ],
+  "raw_and_original_integrity": "SHA256_VERIFIED",
+  "confirmed_skill_name_evidence": {
+    "role_names": [
+      "Hiramekarei Twinsword"
+    ],
+    "image_name": "Hiramekarei Twinsword",
+    "individual_Normal_Special_assignment": "AS_STATED"
+  },
+  "resolved_review_items": [
+    "R2022-01",
+    "R2022-03",
+    "R2022-08",
+    "R2022-09"
+  ],
+  "partially_resolved_review_items": [],
+  "reconciliation": {
+    "run_id": "2022-RECONCILIATION-2026-10-02",
+    "date": "2026-10-02",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "knowledge_status": "USER_CONFIRMED_CURRENT",
+    "provenance_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt",
+    "confirmed_rules_file": "batches/2022/reconciliation/confirmed-rules.json",
+    "probability_decisions_file": "batches/2022/reconciliation/probability-case-decisions.json",
+    "history_file": "batches/2022/reconciliation/review-resolution-history.json",
+    "original_manifest_snapshot": "batches/2022/reconciliation/before/Assaulter\\6th Mizukage Chojuro\\manifest.json",
+    "changed_normalized_clauses": [
+      {
+        "message_id": "1354149241810845698",
+        "line": 4,
+        "raw_English_unchanged": true
+      },
+      {
+        "message_id": "1354149241810845698",
+        "line": 5,
+        "raw_English_unchanged": true
+      },
+      {
+        "message_id": "1354149241810845698",
+        "line": 8,
+        "raw_English_unchanged": true
+      },
+      {
+        "message_id": "1354149241810845698",
+        "line": 14,
+        "raw_English_unchanged": true
+      },
+      {
+        "message_id": "1354149241810845698",
+        "line": 15,
+        "raw_English_unchanged": true
+      },
+      {
+        "message_id": "1354149241810845698",
+        "line": 23,
+        "raw_English_unchanged": true
+      },
+      {
+        "message_id": "1409777590616719370",
+        "line": 4,
+        "raw_English_unchanged": true
+      },
+      {
+        "message_id": "1409777590616719370",
+        "line": 5,
+        "raw_English_unchanged": true
+      },
+      {
+        "message_id": "1409777590616719370",
+        "line": 8,
+        "raw_English_unchanged": true
+      },
+      {
+        "message_id": "1409777590616719370",
+        "line": 10,
+        "raw_English_unchanged": true
+      },
+      {
+        "message_id": "1409777590616719370",
+        "line": 15,
+        "raw_English_unchanged": true
+      }
+    ],
+    "active_review_questions": [
+      "U2020-01",
+      "U2020-03"
+    ],
+    "blocking_review_questions": 0,
+    "user_closure_acceptance": "ACCEPTED",
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "acceptance_provenance": "batches/2022/acceptance/USER-ACCEPTANCE.json",
+    "current_active_review_questions": [
+      "U2020-01",
+      "U2020-03"
+    ],
+    "subsequent_reconciliation_provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    }
+  },
+  "subsequent_reconciliations": [
+    {
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      },
+      "before_manifest": "batches/2023/reconciliation/before/Assaulter\\6th Mizukage Chojuro\\manifest.json",
+      "raw_and_assets_unchanged": true
+    }
+  ],
+  "review_status_reason": "Previously accepted batch remains REVIEWED. Latest 2023 user clarifications applied; active specific residuals: U2020-01, U2020-03. Earlier provisional decisions preserved in history."
+}

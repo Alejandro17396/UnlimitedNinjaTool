@@ -1,0 +1,287 @@
+{
+  "schema_version": "0.4",
+  "kind": "accessory_set_definition",
+  "id": "accessory_set:otsutsuki",
+  "name": "Otsutsuki",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "accessory_piece:otsutsuki_headband",
+      "name": "Headband",
+      "slot": "HEADBAND",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 42000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:otsutsuki_necklace",
+      "name": "Necklace",
+      "slot": "NECKLACE",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 42000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:otsutsuki_pendant",
+      "name": "Pendant",
+      "slot": "PENDANT",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 42000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:otsutsuki_amulet",
+      "name": "Amulet",
+      "slot": "AMULET",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 42000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:otsutsuki_bangle",
+      "name": "Bangle",
+      "slot": "BANGLE",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 42000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:otsutsuki_bracelet",
+      "name": "Bracelet",
+      "slot": "BRACELET",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 42000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:otsutsuki_gloves",
+      "name": "Gloves",
+      "slot": "GLOVES",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 420000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:otsutsuki_ring",
+      "name": "Ring",
+      "slot": "RING",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 420000
+        }
+      ]
+    }
+  ],
+  "pair_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Avoid-Injury Rate +22%\nAfter receiving attack, increase SPD by 20% for 1 round",
+      "display_text": "Avoid Injury Rate +22%\nAfter receiving attack, increase SPD by 20% for 1 round",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_otsutsuki:788214d370f9b569:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 22,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Avoid-Injury Rate +22%\nAfter receiving attack, increase SPD by 20% for 1 round"
+        }
+      ],
+      "category": "FORCE",
+      "required_slots": [
+        "HEADBAND",
+        "NECKLACE"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": [{\"raw_source_clause\": \"After receiving attack, increase SPD by 20% for 1 round\", \"source_id\": \"1381180311475585135\", \"trigger\": \"AFTER_BEING_ATTACKED\", \"chance_percent\": null, \"chance_status\": \"NOT_STATED\", \"duration_rounds\": 1, \"duration_status\": \"EXPLICIT_SOURCE\", \"normalization_status\": \"USER_CONFIRMED_U09\", \"review_queue_ids\": [], \"resolution_order\": [\"RESOLVE_RECEIVED_ATTACK\", \"ACTIVATION_ROLL_IF_STATED\", \"RESOLVE_ACCESSORY_EFFECT\"], \"kind\": \"MODIFY_STAT\", \"normalized_stat_modifiers\": [{\"stat_id\": \"stat:speed\", \"value\": 20, \"unit\": \"PERCENTAGE_POINTS\"}], \"target\": {\"side\": \"SELF\", \"selector\": \"WEARER\", \"evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U09\", \"source_file\": \"reconciliation/U09/USER-CLARIFICATIONS.json\", \"rule\": \"AQ02\"}}, \"resolved_review_ids\": [\"AQ02\"], \"interpretation_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U09\", \"source_file\": \"reconciliation/U09/USER-CLARIFICATIONS.json\", \"rule\": \"AQ02\"}, \"trigger_interpretation\": {\"timing\": \"AFTER_RECEIVED_ATTACK_RESOLVES\", \"user_confirmed_wording\": \"AFTER_ATTACKED\", \"canonical_intake_trigger\": \"AFTER_BEING_ATTACKED\", \"evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U09\", \"source_file\": \"reconciliation/U09/USER-CLARIFICATIONS.json\", \"rule\": \"AQ02\"}}}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Avoid-Injury Rate +22%\nAfter receiving attack, increase SPD by 20% for 1 round"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +22000\nAttack +20%",
+      "display_text": "Agility +22000\nAttack +20%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_otsutsuki:c2f2dd981dffa965:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 22000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +22000\nAttack +20%"
+        }
+      ],
+      "category": "CHAKRA",
+      "required_slots": [
+        "PENDANT",
+        "AMULET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Power +50000\nWeaken enemy DEF +20%",
+      "display_text": "Power +50000\nIgnore Defense +20%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_otsutsuki:1c4957f29ad1ea3f:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:power",
+              "operation": "ADD_FLAT",
+              "value": 50000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:ignore_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Power +50000\nWeaken enemy DEF +20%"
+        }
+      ],
+      "category": "AGILITY",
+      "required_slots": [
+        "BANGLE",
+        "BRACELET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Damage Rate +25%\nDecrease enemy CC Success Rate +20%",
+      "display_text": "Damage Rate +25%\nCC Resistance +20%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_otsutsuki:9ad5119cc2fe530e:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 25,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Damage Rate +25%\nDecrease enemy CC Success Rate +20%"
+        }
+      ],
+      "category": "POWER",
+      "required_slots": [
+        "GLOVES",
+        "RING"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    }
+  ],
+  "full_set_bonus": null,
+  "variants": [],
+  "official_name": "Otsutsuki"
+}

@@ -1,0 +1,1214 @@
+{
+  "intake_schema_version": "equipment-intake/1.0",
+  "scope": "Equipment classification + Yin-Yang pilot only",
+  "set_name": "Yin-Yang",
+  "requested_name": "Yin Yang",
+  "slug": "yin-yang",
+  "category": "EQUIPMENT",
+  "classification_confidence": "HIGH",
+  "classification_evidence": [
+    "Eight icons distributed into six stat cells; two Physical Attack weapons and two Physical Defense alternatives.",
+    "Physical/Strategy Attack/Defense, Speed, Power labels.",
+    "Explicit 2 effect / 4 effect / 6 effect structure in all four images.",
+    "No four Accessory pairs or Full Set/8-piece bonus in acquired images.",
+    "Named Yin-Yang thread under gear-and-accessories; whats-new announcement names Yin-Yang Set."
+  ],
+  "release_status": {
+    "value": "UNKNOWN",
+    "announcement_observed": true,
+    "announcement_source_id": "announcement",
+    "available_in_game_explicitly_confirmed": false,
+    "likely_released_context": "Official stats-broken report and planned fix suggest operational content, but do not explicitly assert availability, platform, or launch/event date.",
+    "evidence_source_ids": [
+      "announcement",
+      "stats-broken-follow-up",
+      "equipment-base",
+      "equipment-r2"
+    ],
+    "reason": "No explicit released/available/purchase/event statement observed; no coming-soon/unreleased wording either. Existence of posts is insufficient."
+  },
+  "source_context": {
+    "server_name": "Ninja World online",
+    "server_id": "606786856411201566",
+    "parent_channel_name_observed": "gear-and-accessories",
+    "parent_channel_id": "1351920147572719707",
+    "thread_name": "Yin-Yang",
+    "thread_id": "1484867350976004280",
+    "author_display_name": "瑪格麗塔",
+    "acquired_on": "2026-10-02",
+    "acquisition_timezone": "Europe/Madrid",
+    "method": "Authenticated Discord UI read-only DOM observation + original attachment downloadMedia; manual visual transcription"
+  },
+  "source_dates": [
+    "2026-08-15",
+    "2026-08-20"
+  ],
+  "sources": [
+    {
+      "source_id": "equipment-base",
+      "metadata_file": "sources/equipment-base.json",
+      "message_id": "1540032873917317212",
+      "message_url": "https://discord.com/channels/606786856411201566/1484867350976004280/1540032873917317212",
+      "source_date_utc": "2026-08-20T16:20:49.569Z",
+      "usage": "canonical_stage_data"
+    },
+    {
+      "source_id": "equipment-r2",
+      "metadata_file": "sources/equipment-r2.json",
+      "message_id": "1540032969958494229",
+      "message_url": "https://discord.com/channels/606786856411201566/1484867350976004280/1540032969958494229",
+      "source_date_utc": "2026-08-20T16:21:12.467Z",
+      "usage": "canonical_stage_data"
+    },
+    {
+      "source_id": "announcement",
+      "metadata_file": "sources/announcement.json",
+      "message_id": "1538217807387566162",
+      "message_url": "https://discord.com/channels/606786856411201566/824688909928759296/1538217807387566162",
+      "source_date_utc": "2026-08-15T16:08:23.986Z",
+      "usage": "historical_conflicting_source"
+    },
+    {
+      "source_id": "stats-broken-follow-up",
+      "metadata_file": "sources/stats-broken-follow-up.json",
+      "message_id": "1538221434869129356",
+      "message_url": "https://discord.com/channels/606786856411201566/824688909928759296/1538221434869129356",
+      "source_date_utc": "2026-08-15T16:22:48.845Z",
+      "usage": "historical_conflicting_source"
+    }
+  ],
+  "pieces": [
+    {
+      "piece_identity": "kunai",
+      "application_piece_id": "equipment_piece:yin_yang_kunai",
+      "application_slot": "WEAPON",
+      "application_weapon_kind": "KUNAI",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": {
+        "source_ids": [
+          "equipment-base",
+          "equipment-r2"
+        ],
+        "layout_position": "top-left cell, left icon",
+        "rule": "User-specified Equipment layout, corroborated by visible artwork and 2/4/6 structure; same stat in a cell assigned to both pictured alternatives."
+      },
+      "asset": {
+        "filename": "yin-yang-kunai.jpg",
+        "path": "assets/cropped/yin-yang-kunai.jpg",
+        "application_asset_id": "asset:equipment:yin_yang:kunai",
+        "application_relative_path": "images/equipment/yin-yang-kunai.jpg",
+        "reusable_stages": [
+          "BASE",
+          "R2"
+        ],
+        "R1_reuse": "Expected under user rule but R1 image not observed",
+        "crop_evidence": {
+          "piece": "kunai",
+          "filename": "yin-yang-kunai.jpg",
+          "source": "assets/originals/1540032873917317212-1540032873590030356-image.png",
+          "box_xyxy_exclusive": [
+            139,
+            27,
+            214,
+            102
+          ],
+          "dimensions": [
+            75,
+            75
+          ],
+          "sha256": "bf385e6b3c4c14213cf31b855774987c339b1756acfd9669f895656575a644ac",
+          "base_r2_pixels_identical": false,
+          "artwork_changes_observed": false,
+          "processing": "Crop only, native resolution; JPEG quality=98, subsampling=0; original frame retained.",
+          "base_r2_mean_absolute_channel_difference_0_255": 0.0046,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "full_artwork_inside_frame": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "same_artwork_across_base_r2": true,
+            "note": "Minor pixel differences do not imply changed artwork; raster/compression cause is not independently established."
+          }
+        }
+      },
+      "stat_evidence_bbox_xyxy": [
+        1,
+        1,
+        435,
+        176
+      ]
+    },
+    {
+      "piece_identity": "shuriken",
+      "application_piece_id": "equipment_piece:yin_yang_shuriken",
+      "application_slot": "WEAPON",
+      "application_weapon_kind": "SHURIKEN",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": {
+        "source_ids": [
+          "equipment-base",
+          "equipment-r2"
+        ],
+        "layout_position": "top-left cell, right icon",
+        "rule": "User-specified Equipment layout, corroborated by visible artwork and 2/4/6 structure; same stat in a cell assigned to both pictured alternatives."
+      },
+      "asset": {
+        "filename": "yin-yang-shuriken.jpg",
+        "path": "assets/cropped/yin-yang-shuriken.jpg",
+        "application_asset_id": "asset:equipment:yin_yang:shuriken",
+        "application_relative_path": "images/equipment/yin-yang-shuriken.jpg",
+        "reusable_stages": [
+          "BASE",
+          "R2"
+        ],
+        "R1_reuse": "Expected under user rule but R1 image not observed",
+        "crop_evidence": {
+          "piece": "shuriken",
+          "filename": "yin-yang-shuriken.jpg",
+          "source": "assets/originals/1540032873917317212-1540032873590030356-image.png",
+          "box_xyxy_exclusive": [
+            225,
+            27,
+            300,
+            102
+          ],
+          "dimensions": [
+            75,
+            75
+          ],
+          "sha256": "41e118b0bae566f168b7ebeb6866baa164a731d614627eb27e4714ef8fd0bad6",
+          "base_r2_pixels_identical": false,
+          "artwork_changes_observed": false,
+          "processing": "Crop only, native resolution; JPEG quality=98, subsampling=0; original frame retained.",
+          "base_r2_mean_absolute_channel_difference_0_255": 0.0009,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "full_artwork_inside_frame": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "same_artwork_across_base_r2": true,
+            "note": "Minor pixel differences do not imply changed artwork; raster/compression cause is not independently established."
+          }
+        }
+      },
+      "stat_evidence_bbox_xyxy": [
+        1,
+        1,
+        435,
+        176
+      ]
+    },
+    {
+      "piece_identity": "headband",
+      "application_piece_id": "equipment_piece:yin_yang_headband",
+      "application_slot": "HEADBAND",
+      "application_weapon_kind": null,
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": {
+        "source_ids": [
+          "equipment-base",
+          "equipment-r2"
+        ],
+        "layout_position": "top-right cell, left icon",
+        "rule": "User-specified Equipment layout, corroborated by visible artwork and 2/4/6 structure; same stat in a cell assigned to both pictured alternatives."
+      },
+      "asset": {
+        "filename": "yin-yang-headband.jpg",
+        "path": "assets/cropped/yin-yang-headband.jpg",
+        "application_asset_id": "asset:equipment:yin_yang:headband",
+        "application_relative_path": "images/equipment/yin-yang-headband.jpg",
+        "reusable_stages": [
+          "BASE",
+          "R2"
+        ],
+        "R1_reuse": "Expected under user rule but R1 image not observed",
+        "crop_evidence": {
+          "piece": "headband",
+          "filename": "yin-yang-headband.jpg",
+          "source": "assets/originals/1540032873917317212-1540032873590030356-image.png",
+          "box_xyxy_exclusive": [
+            573,
+            27,
+            648,
+            102
+          ],
+          "dimensions": [
+            75,
+            75
+          ],
+          "sha256": "c1b89f7f814aa5e2204182467fa135aba0f19a08ddade61e6e0a2905c19faa15",
+          "base_r2_pixels_identical": false,
+          "artwork_changes_observed": false,
+          "processing": "Crop only, native resolution; JPEG quality=98, subsampling=0; original frame retained.",
+          "base_r2_mean_absolute_channel_difference_0_255": 0.0039,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "full_artwork_inside_frame": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "same_artwork_across_base_r2": true,
+            "note": "Minor pixel differences do not imply changed artwork; raster/compression cause is not independently established."
+          }
+        }
+      },
+      "stat_evidence_bbox_xyxy": [
+        436,
+        1,
+        871,
+        176
+      ]
+    },
+    {
+      "piece_identity": "armor",
+      "application_piece_id": "equipment_piece:yin_yang_armor",
+      "application_slot": "ARMOR",
+      "application_weapon_kind": null,
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": {
+        "source_ids": [
+          "equipment-base",
+          "equipment-r2"
+        ],
+        "layout_position": "top-right cell, right icon",
+        "rule": "User-specified Equipment layout, corroborated by visible artwork and 2/4/6 structure; same stat in a cell assigned to both pictured alternatives."
+      },
+      "asset": {
+        "filename": "yin-yang-armor.jpg",
+        "path": "assets/cropped/yin-yang-armor.jpg",
+        "application_asset_id": "asset:equipment:yin_yang:armor",
+        "application_relative_path": "images/equipment/yin-yang-armor.jpg",
+        "reusable_stages": [
+          "BASE",
+          "R2"
+        ],
+        "R1_reuse": "Expected under user rule but R1 image not observed",
+        "crop_evidence": {
+          "piece": "armor",
+          "filename": "yin-yang-armor.jpg",
+          "source": "assets/originals/1540032873917317212-1540032873590030356-image.png",
+          "box_xyxy_exclusive": [
+            659,
+            27,
+            734,
+            102
+          ],
+          "dimensions": [
+            75,
+            75
+          ],
+          "sha256": "d0fa4f37ba5ac01dd7b18b15d7f2d48e3878982753254b73bc61294cf9f79721",
+          "base_r2_pixels_identical": false,
+          "artwork_changes_observed": false,
+          "processing": "Crop only, native resolution; JPEG quality=98, subsampling=0; original frame retained.",
+          "base_r2_mean_absolute_channel_difference_0_255": 0.0008,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "full_artwork_inside_frame": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "same_artwork_across_base_r2": true,
+            "note": "Minor pixel differences do not imply changed artwork; raster/compression cause is not independently established."
+          }
+        }
+      },
+      "stat_evidence_bbox_xyxy": [
+        436,
+        1,
+        871,
+        176
+      ]
+    },
+    {
+      "piece_identity": "scroll",
+      "application_piece_id": "equipment_piece:yin_yang_scroll",
+      "application_slot": "WEAPON",
+      "application_weapon_kind": "SCROLL",
+      "piece_stat": "strategy_attack",
+      "source_stat_label": "Strategy Attack",
+      "identity_evidence": {
+        "source_ids": [
+          "equipment-base",
+          "equipment-r2"
+        ],
+        "layout_position": "middle-left cell",
+        "rule": "User-specified Equipment layout, corroborated by visible artwork and 2/4/6 structure; same stat in a cell assigned to both pictured alternatives."
+      },
+      "asset": {
+        "filename": "yin-yang-scroll.jpg",
+        "path": "assets/cropped/yin-yang-scroll.jpg",
+        "application_asset_id": "asset:equipment:yin_yang:scroll",
+        "application_relative_path": "images/equipment/yin-yang-scroll.jpg",
+        "reusable_stages": [
+          "BASE",
+          "R2"
+        ],
+        "R1_reuse": "Expected under user rule but R1 image not observed",
+        "crop_evidence": {
+          "piece": "scroll",
+          "filename": "yin-yang-scroll.jpg",
+          "source": "assets/originals/1540032873917317212-1540032873590030356-image.png",
+          "box_xyxy_exclusive": [
+            182,
+            201,
+            257,
+            276
+          ],
+          "dimensions": [
+            75,
+            75
+          ],
+          "sha256": "cee481d841e5c5806ee63d5f8004711aa13305519aac3cf622d5dc7f11971f2f",
+          "base_r2_pixels_identical": false,
+          "artwork_changes_observed": false,
+          "processing": "Crop only, native resolution; JPEG quality=98, subsampling=0; original frame retained.",
+          "base_r2_mean_absolute_channel_difference_0_255": 0.0146,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "full_artwork_inside_frame": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "same_artwork_across_base_r2": true,
+            "note": "Minor pixel differences do not imply changed artwork; raster/compression cause is not independently established."
+          }
+        }
+      },
+      "stat_evidence_bbox_xyxy": [
+        1,
+        177,
+        435,
+        350
+      ]
+    },
+    {
+      "piece_identity": "cloak",
+      "application_piece_id": "equipment_piece:yin_yang_cloak",
+      "application_slot": "CLOAK",
+      "application_weapon_kind": null,
+      "piece_stat": "strategy_defense",
+      "source_stat_label": "Strategy Defense",
+      "identity_evidence": {
+        "source_ids": [
+          "equipment-base",
+          "equipment-r2"
+        ],
+        "layout_position": "middle-right cell",
+        "rule": "User-specified Equipment layout, corroborated by visible artwork and 2/4/6 structure; same stat in a cell assigned to both pictured alternatives."
+      },
+      "asset": {
+        "filename": "yin-yang-cloak.jpg",
+        "path": "assets/cropped/yin-yang-cloak.jpg",
+        "application_asset_id": "asset:equipment:yin_yang:cloak",
+        "application_relative_path": "images/equipment/yin-yang-cloak.jpg",
+        "reusable_stages": [
+          "BASE",
+          "R2"
+        ],
+        "R1_reuse": "Expected under user rule but R1 image not observed",
+        "crop_evidence": {
+          "piece": "cloak",
+          "filename": "yin-yang-cloak.jpg",
+          "source": "assets/originals/1540032873917317212-1540032873590030356-image.png",
+          "box_xyxy_exclusive": [
+            616,
+            201,
+            691,
+            276
+          ],
+          "dimensions": [
+            75,
+            75
+          ],
+          "sha256": "5e12dcba62c385e50dcc01002df8d13271d0433a7fbb8917dfb19d113471e826",
+          "base_r2_pixels_identical": false,
+          "artwork_changes_observed": false,
+          "processing": "Crop only, native resolution; JPEG quality=98, subsampling=0; original frame retained.",
+          "base_r2_mean_absolute_channel_difference_0_255": 0.0136,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "full_artwork_inside_frame": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "same_artwork_across_base_r2": true,
+            "note": "Minor pixel differences do not imply changed artwork; raster/compression cause is not independently established."
+          }
+        }
+      },
+      "stat_evidence_bbox_xyxy": [
+        436,
+        177,
+        871,
+        350
+      ]
+    },
+    {
+      "piece_identity": "boots",
+      "application_piece_id": "equipment_piece:yin_yang_boots",
+      "application_slot": "BOOTS",
+      "application_weapon_kind": null,
+      "piece_stat": "speed",
+      "source_stat_label": "Speed",
+      "identity_evidence": {
+        "source_ids": [
+          "equipment-base",
+          "equipment-r2"
+        ],
+        "layout_position": "bottom-left stat cell",
+        "rule": "User-specified Equipment layout, corroborated by visible artwork and 2/4/6 structure; same stat in a cell assigned to both pictured alternatives."
+      },
+      "asset": {
+        "filename": "yin-yang-boots.jpg",
+        "path": "assets/cropped/yin-yang-boots.jpg",
+        "application_asset_id": "asset:equipment:yin_yang:boots",
+        "application_relative_path": "images/equipment/yin-yang-boots.jpg",
+        "reusable_stages": [
+          "BASE",
+          "R2"
+        ],
+        "R1_reuse": "Expected under user rule but R1 image not observed",
+        "crop_evidence": {
+          "piece": "boots",
+          "filename": "yin-yang-boots.jpg",
+          "source": "assets/originals/1540032873917317212-1540032873590030356-image.png",
+          "box_xyxy_exclusive": [
+            182,
+            376,
+            257,
+            451
+          ],
+          "dimensions": [
+            75,
+            75
+          ],
+          "sha256": "31068aad056bed3d1dda8a6d2f94cefac59199b009007327c576443e3f1494c5",
+          "base_r2_pixels_identical": false,
+          "artwork_changes_observed": false,
+          "processing": "Crop only, native resolution; JPEG quality=98, subsampling=0; original frame retained.",
+          "base_r2_mean_absolute_channel_difference_0_255": 0.0129,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "full_artwork_inside_frame": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "same_artwork_across_base_r2": true,
+            "note": "Minor pixel differences do not imply changed artwork; raster/compression cause is not independently established."
+          }
+        }
+      },
+      "stat_evidence_bbox_xyxy": [
+        1,
+        351,
+        435,
+        525
+      ]
+    },
+    {
+      "piece_identity": "belt",
+      "application_piece_id": "equipment_piece:yin_yang_belt",
+      "application_slot": "BELT",
+      "application_weapon_kind": null,
+      "piece_stat": "power",
+      "source_stat_label": "Power",
+      "identity_evidence": {
+        "source_ids": [
+          "equipment-base",
+          "equipment-r2"
+        ],
+        "layout_position": "bottom-right stat cell",
+        "rule": "User-specified Equipment layout, corroborated by visible artwork and 2/4/6 structure; same stat in a cell assigned to both pictured alternatives."
+      },
+      "asset": {
+        "filename": "yin-yang-belt.jpg",
+        "path": "assets/cropped/yin-yang-belt.jpg",
+        "application_asset_id": "asset:equipment:yin_yang:belt",
+        "application_relative_path": "images/equipment/yin-yang-belt.jpg",
+        "reusable_stages": [
+          "BASE",
+          "R2"
+        ],
+        "R1_reuse": "Expected under user rule but R1 image not observed",
+        "crop_evidence": {
+          "piece": "belt",
+          "filename": "yin-yang-belt.jpg",
+          "source": "assets/originals/1540032873917317212-1540032873590030356-image.png",
+          "box_xyxy_exclusive": [
+            616,
+            376,
+            691,
+            451
+          ],
+          "dimensions": [
+            75,
+            75
+          ],
+          "sha256": "fc0ecf3f2db151fe0c36b1416179e504f1a7c8d2ed6856df1b5a2f7b5179a655",
+          "base_r2_pixels_identical": false,
+          "artwork_changes_observed": false,
+          "processing": "Crop only, native resolution; JPEG quality=98, subsampling=0; original frame retained.",
+          "base_r2_mean_absolute_channel_difference_0_255": 0.0149,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "full_artwork_inside_frame": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "same_artwork_across_base_r2": true,
+            "note": "Minor pixel differences do not imply changed artwork; raster/compression cause is not independently established."
+          }
+        }
+      },
+      "stat_evidence_bbox_xyxy": [
+        436,
+        351,
+        871,
+        525
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "stage": "BASE",
+      "source_id": "equipment-base",
+      "source_image": "assets/originals/1540032873917317212-1540032873590030356-image.png",
+      "identification_method": "Lower stats of two coherent same-set versions => BASE under user operational rule",
+      "confidence": "HIGH_OPERATIONAL",
+      "piece_stats": [
+        {
+          "piece_identity": "kunai",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 78500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "source_bbox_xyxy": [
+            1,
+            1,
+            435,
+            176
+          ],
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "shuriken",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 78500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "source_bbox_xyxy": [
+            1,
+            1,
+            435,
+            176
+          ],
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "headband",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 78500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "source_bbox_xyxy": [
+            436,
+            1,
+            871,
+            176
+          ],
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "armor",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 78500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "source_bbox_xyxy": [
+            436,
+            1,
+            871,
+            176
+          ],
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "scroll",
+          "stage": "BASE",
+          "piece_stat": "strategy_attack",
+          "source_stat_label": "Strategy Attack",
+          "value": 78500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "source_bbox_xyxy": [
+            1,
+            177,
+            435,
+            350
+          ],
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "cloak",
+          "stage": "BASE",
+          "piece_stat": "strategy_defense",
+          "source_stat_label": "Strategy Defense",
+          "value": 78500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "source_bbox_xyxy": [
+            436,
+            177,
+            871,
+            350
+          ],
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "boots",
+          "stage": "BASE",
+          "piece_stat": "speed",
+          "source_stat_label": "Speed",
+          "value": 78500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "source_bbox_xyxy": [
+            1,
+            351,
+            435,
+            525
+          ],
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "belt",
+          "stage": "BASE",
+          "piece_stat": "power",
+          "source_stat_label": "Power",
+          "value": 785000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "source_bbox_xyxy": [
+            436,
+            351,
+            871,
+            525
+          ],
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "set_bonuses": [
+        {
+          "required_pieces": 2,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_label": "2 effect",
+          "raw_english_text": "Agility +25000, Attack +20%, Damage rate +20%",
+          "static_stats": [
+            {
+              "stat": "agility",
+              "value": 25000,
+              "unit": "FLAT",
+              "scope_raw": "Set wearer (contextual Equipment bonus interpretation)",
+              "origin": "IMAGE_ONLY"
+            },
+            {
+              "stat": "attack",
+              "value": 20,
+              "unit": "PERCENT",
+              "scope_raw": "Set wearer (contextual Equipment bonus interpretation)",
+              "origin": "IMAGE_ONLY"
+            },
+            {
+              "stat": "damage_rate",
+              "value": 20,
+              "unit": "PERCENT",
+              "scope_raw": "Set wearer (contextual Equipment bonus interpretation)",
+              "origin": "IMAGE_ONLY"
+            }
+          ],
+          "other_effects_mechanics": [],
+          "trigger_raw": null,
+          "source_bbox_xyxy": [
+            1,
+            526,
+            871,
+            590
+          ],
+          "normalization_note": "Numbers and stated targets preserved. Raw wording remains authoritative; unresolved trigger/duration scope kept in REVIEW-QUEUE."
+        },
+        {
+          "required_pieces": 4,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_label": "4 effect",
+          "raw_english_text": "Strategy Attack +15%, Final DMG +10%\nAfter a skill, decreases enemy Assaulters Damage Rate by 30%, makes all allies except\nSELF enter Wind Release state (10%) for 2 rounds",
+          "static_stats": [
+            {
+              "stat": "strategy_attack",
+              "value": 15,
+              "unit": "PERCENT",
+              "scope_raw": "Set wearer (contextual Equipment bonus interpretation)",
+              "origin": "IMAGE_ONLY"
+            },
+            {
+              "stat": "final_damage",
+              "value": 10,
+              "unit": "PERCENT",
+              "scope_raw": "Set wearer (contextual Equipment bonus interpretation)",
+              "origin": "IMAGE_ONLY"
+            }
+          ],
+          "other_effects_mechanics": [
+            {
+              "raw_clause": "decreases enemy Assaulters Damage Rate by 30%",
+              "target_side": "ENEMY",
+              "target_role": "ASSAULTER",
+              "stat": "damage_rate",
+              "change_percent_points": -30,
+              "duration_rounds": null,
+              "duration_note": "The final for 2 rounds phrase could scope the entire coordinated clause; not forced. See EQ-RQ-001."
+            },
+            {
+              "raw_clause": "makes all allies except SELF enter Wind Release state (10%) for 2 rounds",
+              "target_side": "ALLY",
+              "selection": "ALL",
+              "exclude_self": true,
+              "state_raw": "Wind Release",
+              "explicit_magnitude_percent": 10,
+              "duration_rounds": 2
+            }
+          ],
+          "trigger_raw": "After a skill",
+          "source_bbox_xyxy": [
+            1,
+            591,
+            871,
+            694
+          ],
+          "normalization_note": "Numbers and stated targets preserved. Raw wording remains authoritative; unresolved trigger/duration scope kept in REVIEW-QUEUE."
+        },
+        {
+          "required_pieces": 6,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_label": "6 effect",
+          "raw_english_text": "Agility +35000, Attack +20%, Damage rate +15%, Weaken enemy's ATK +30%\nAfter a skill, makes SELF enter Position Interchange state for 2 rounds, makes 3 random\nenemies enter Armor Break (30%) for 2 rounds",
+          "static_stats": [
+            {
+              "stat": "agility",
+              "value": 35000,
+              "unit": "FLAT",
+              "scope_raw": "Set wearer (contextual Equipment bonus interpretation)",
+              "origin": "IMAGE_ONLY"
+            },
+            {
+              "stat": "attack",
+              "value": 20,
+              "unit": "PERCENT",
+              "scope_raw": "Set wearer (contextual Equipment bonus interpretation)",
+              "origin": "IMAGE_ONLY"
+            },
+            {
+              "stat": "damage_rate",
+              "value": 15,
+              "unit": "PERCENT",
+              "scope_raw": "Set wearer (contextual Equipment bonus interpretation)",
+              "origin": "IMAGE_ONLY"
+            },
+            {
+              "stat": "weaken_enemy_attack",
+              "value": 30,
+              "unit": "PERCENT",
+              "scope_raw": "Set wearer (contextual Equipment bonus interpretation)",
+              "origin": "IMAGE_ONLY"
+            }
+          ],
+          "other_effects_mechanics": [
+            {
+              "raw_clause": "makes SELF enter Position Interchange state for 2 rounds",
+              "target_side": "SELF",
+              "state_raw": "Position Interchange",
+              "explicit_magnitude_percent": null,
+              "duration_rounds": 2
+            },
+            {
+              "raw_clause": "makes 3 random enemies enter Armor Break (30%) for 2 rounds",
+              "target_side": "ENEMY",
+              "selection": "RANDOM",
+              "quantity": 3,
+              "state_raw": "Armor Break",
+              "explicit_magnitude_percent": 30,
+              "duration_rounds": 2
+            }
+          ],
+          "trigger_raw": "After a skill",
+          "source_bbox_xyxy": [
+            1,
+            695,
+            871,
+            797
+          ],
+          "normalization_note": "Numbers and stated targets preserved. Raw wording remains authoritative; unresolved trigger/duration scope kept in REVIEW-QUEUE."
+        }
+      ]
+    },
+    {
+      "stage": "R2",
+      "source_id": "equipment-r2",
+      "source_image": "assets/originals/1540032969958494229-1540032969618759690-image.png",
+      "identification_method": "Explicit R2 message label plus higher same-set stats",
+      "confidence": "HIGH_EXPLICIT",
+      "piece_stats": [
+        {
+          "piece_identity": "kunai",
+          "stage": "R2",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 86500,
+          "unit": "FLAT",
+          "source_id": "equipment-r2",
+          "source_bbox_xyxy": [
+            1,
+            1,
+            435,
+            176
+          ],
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "shuriken",
+          "stage": "R2",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 86500,
+          "unit": "FLAT",
+          "source_id": "equipment-r2",
+          "source_bbox_xyxy": [
+            1,
+            1,
+            435,
+            176
+          ],
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "headband",
+          "stage": "R2",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 86500,
+          "unit": "FLAT",
+          "source_id": "equipment-r2",
+          "source_bbox_xyxy": [
+            436,
+            1,
+            871,
+            176
+          ],
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "armor",
+          "stage": "R2",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 86500,
+          "unit": "FLAT",
+          "source_id": "equipment-r2",
+          "source_bbox_xyxy": [
+            436,
+            1,
+            871,
+            176
+          ],
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "scroll",
+          "stage": "R2",
+          "piece_stat": "strategy_attack",
+          "source_stat_label": "Strategy Attack",
+          "value": 86500,
+          "unit": "FLAT",
+          "source_id": "equipment-r2",
+          "source_bbox_xyxy": [
+            1,
+            177,
+            435,
+            350
+          ],
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "cloak",
+          "stage": "R2",
+          "piece_stat": "strategy_defense",
+          "source_stat_label": "Strategy Defense",
+          "value": 86500,
+          "unit": "FLAT",
+          "source_id": "equipment-r2",
+          "source_bbox_xyxy": [
+            436,
+            177,
+            871,
+            350
+          ],
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "boots",
+          "stage": "R2",
+          "piece_stat": "speed",
+          "source_stat_label": "Speed",
+          "value": 86500,
+          "unit": "FLAT",
+          "source_id": "equipment-r2",
+          "source_bbox_xyxy": [
+            1,
+            351,
+            435,
+            525
+          ],
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "belt",
+          "stage": "R2",
+          "piece_stat": "power",
+          "source_stat_label": "Power",
+          "value": 865000,
+          "unit": "FLAT",
+          "source_id": "equipment-r2",
+          "source_bbox_xyxy": [
+            436,
+            351,
+            871,
+            525
+          ],
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "set_bonuses": [
+        {
+          "required_pieces": 2,
+          "stage": "R2",
+          "source_id": "equipment-r2",
+          "raw_label": "2 effect",
+          "raw_english_text": "Agility +25000, Attack +20%, Damage rate +30%",
+          "static_stats": [
+            {
+              "stat": "agility",
+              "value": 25000,
+              "unit": "FLAT",
+              "scope_raw": "Set wearer (contextual Equipment bonus interpretation)",
+              "origin": "IMAGE_ONLY"
+            },
+            {
+              "stat": "attack",
+              "value": 20,
+              "unit": "PERCENT",
+              "scope_raw": "Set wearer (contextual Equipment bonus interpretation)",
+              "origin": "IMAGE_ONLY"
+            },
+            {
+              "stat": "damage_rate",
+              "value": 30,
+              "unit": "PERCENT",
+              "scope_raw": "Set wearer (contextual Equipment bonus interpretation)",
+              "origin": "IMAGE_ONLY"
+            }
+          ],
+          "other_effects_mechanics": [],
+          "trigger_raw": null,
+          "source_bbox_xyxy": [
+            1,
+            526,
+            871,
+            590
+          ],
+          "normalization_note": "Numbers and stated targets preserved. Raw wording remains authoritative; unresolved trigger/duration scope kept in REVIEW-QUEUE."
+        },
+        {
+          "required_pieces": 4,
+          "stage": "R2",
+          "source_id": "equipment-r2",
+          "raw_label": "4 effect",
+          "raw_english_text": "Strategy Attack +15%, Final DMG +20%\nAfter a skill, decreases enemy Assaulters Damage Rate by 30%, makes all allies except\nSELF enter Wind Release state (10%) for 2 rounds",
+          "static_stats": [
+            {
+              "stat": "strategy_attack",
+              "value": 15,
+              "unit": "PERCENT",
+              "scope_raw": "Set wearer (contextual Equipment bonus interpretation)",
+              "origin": "IMAGE_ONLY"
+            },
+            {
+              "stat": "final_damage",
+              "value": 20,
+              "unit": "PERCENT",
+              "scope_raw": "Set wearer (contextual Equipment bonus interpretation)",
+              "origin": "IMAGE_ONLY"
+            }
+          ],
+          "other_effects_mechanics": [
+            {
+              "raw_clause": "decreases enemy Assaulters Damage Rate by 30%",
+              "target_side": "ENEMY",
+              "target_role": "ASSAULTER",
+              "stat": "damage_rate",
+              "change_percent_points": -30,
+              "duration_rounds": null,
+              "duration_note": "The final for 2 rounds phrase could scope the entire coordinated clause; not forced. See EQ-RQ-001."
+            },
+            {
+              "raw_clause": "makes all allies except SELF enter Wind Release state (10%) for 2 rounds",
+              "target_side": "ALLY",
+              "selection": "ALL",
+              "exclude_self": true,
+              "state_raw": "Wind Release",
+              "explicit_magnitude_percent": 10,
+              "duration_rounds": 2
+            }
+          ],
+          "trigger_raw": "After a skill",
+          "source_bbox_xyxy": [
+            1,
+            591,
+            871,
+            694
+          ],
+          "normalization_note": "Numbers and stated targets preserved. Raw wording remains authoritative; unresolved trigger/duration scope kept in REVIEW-QUEUE."
+        },
+        {
+          "required_pieces": 6,
+          "stage": "R2",
+          "source_id": "equipment-r2",
+          "raw_label": "6 effect",
+          "raw_english_text": "Agility +35000, Attack +20%, Damage rate +20%, Weaken enemy's ATK +30%\nAfter a skill, makes SELF enter Position Interchange state for 2 rounds, makes 3 random\nenemies enter Armor Break (30%) for 2 rounds",
+          "static_stats": [
+            {
+              "stat": "agility",
+              "value": 35000,
+              "unit": "FLAT",
+              "scope_raw": "Set wearer (contextual Equipment bonus interpretation)",
+              "origin": "IMAGE_ONLY"
+            },
+            {
+              "stat": "attack",
+              "value": 20,
+              "unit": "PERCENT",
+              "scope_raw": "Set wearer (contextual Equipment bonus interpretation)",
+              "origin": "IMAGE_ONLY"
+            },
+            {
+              "stat": "damage_rate",
+              "value": 20,
+              "unit": "PERCENT",
+              "scope_raw": "Set wearer (contextual Equipment bonus interpretation)",
+              "origin": "IMAGE_ONLY"
+            },
+            {
+              "stat": "weaken_enemy_attack",
+              "value": 30,
+              "unit": "PERCENT",
+              "scope_raw": "Set wearer (contextual Equipment bonus interpretation)",
+              "origin": "IMAGE_ONLY"
+            }
+          ],
+          "other_effects_mechanics": [
+            {
+              "raw_clause": "makes SELF enter Position Interchange state for 2 rounds",
+              "target_side": "SELF",
+              "state_raw": "Position Interchange",
+              "explicit_magnitude_percent": null,
+              "duration_rounds": 2
+            },
+            {
+              "raw_clause": "makes 3 random enemies enter Armor Break (30%) for 2 rounds",
+              "target_side": "ENEMY",
+              "selection": "RANDOM",
+              "quantity": 3,
+              "state_raw": "Armor Break",
+              "explicit_magnitude_percent": 30,
+              "duration_rounds": 2
+            }
+          ],
+          "trigger_raw": "After a skill",
+          "source_bbox_xyxy": [
+            1,
+            695,
+            871,
+            797
+          ],
+          "normalization_note": "Numbers and stated targets preserved. Raw wording remains authoritative; unresolved trigger/duration scope kept in REVIEW-QUEUE."
+        }
+      ]
+    }
+  ],
+  "unobserved_stages": [
+    {
+      "stage": "R1",
+      "piece_stats": null,
+      "set_bonuses": null,
+      "reason": "R1 mentioned only jointly with R2 in broken-stats notice; no independently labelled or coherent intermediate version observed."
+    }
+  ],
+  "historical_conflicting_sources": [
+    {
+      "source_id": "announcement",
+      "stats_signature": "BASE-like (78500/785000)",
+      "bonus_signature": "R2-like (30% / 20% / 20%)",
+      "stage": null
+    },
+    {
+      "source_id": "stats-broken-follow-up",
+      "stats_signature": "R2-like (86500/865000)",
+      "bonus_signature": "BASE-like (20% / 10% / 15%)",
+      "stage": null
+    }
+  ],
+  "fallback_used": false,
+  "warlords_used_for_calibration": false,
+  "artwork_stage_reuse": {
+    "observed_stages": [
+      "BASE",
+      "R2"
+    ],
+    "visually_same": true,
+    "pixel_identical": false,
+    "new_artwork_exception": false,
+    "crops_per_piece": 1
+  },
+  "accessory_material": {
+    "classification": "NOT_FOUND_IN_OBSERVED_YIN_YANG_MATERIAL",
+    "manifest_created": false,
+    "limitation": "Text search cannot exclude unnamed or image-only material elsewhere."
+  },
+  "issue_ids": [
+    "EQ-SI-001",
+    "EQ-SI-002",
+    "EQ-SI-003",
+    "EQ-SI-004",
+    "EQ-SI-005",
+    "EQ-RQ-001",
+    "EQ-RQ-002"
+  ],
+  "domain_gaps_confirmed": [],
+  "normalization_policy": "Discord raw -> immutable original/hash -> manual image transcription -> stage-specific normalized data. Application consulted only for schema/filename/vocabulary, never to fill absent Yin-Yang source values."
+}

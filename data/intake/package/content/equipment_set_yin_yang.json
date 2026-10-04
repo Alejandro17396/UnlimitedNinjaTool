@@ -1,0 +1,643 @@
+{
+  "schema_version": "0.4",
+  "kind": "equipment_set_definition",
+  "id": "equipment_set:yin_yang",
+  "name": "Yin-Yang",
+  "progression_stage_of_source": "R2",
+  "pieces": [
+    {
+      "id": "equipment_piece:yin_yang_kunai",
+      "slot": "WEAPON",
+      "weapon_kind": "KUNAI",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 86500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:yin_yang_shuriken",
+      "slot": "WEAPON",
+      "weapon_kind": "SHURIKEN",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 86500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:yin_yang_scroll",
+      "slot": "WEAPON",
+      "weapon_kind": "SCROLL",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_attack",
+          "value": 86500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:yin_yang_armor",
+      "slot": "ARMOR",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 86500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:yin_yang_headband",
+      "slot": "HEADBAND",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 86500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:yin_yang_cloak",
+      "slot": "CLOAK",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": 86500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:yin_yang_boots",
+      "slot": "BOOTS",
+      "stats": [
+        {
+          "stat_id": "stat:speed",
+          "value": 86500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:yin_yang_belt",
+      "slot": "BELT",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 865000
+        }
+      ]
+    }
+  ],
+  "set_bonuses": [
+    {
+      "required_pieces": 2,
+      "stage": "R2",
+      "effects": [
+        {
+          "id": "effect:yin_yang_eq:2",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 25000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL"
+        }
+      ],
+      "source_text": "Agility +25000, Attack +20%, Damage rate +30%",
+      "display_text": "Agility +25000, Attack +20%, Damage Rate +30%"
+    },
+    {
+      "required_pieces": 4,
+      "stage": "R2",
+      "effects": [
+        {
+          "id": "effect:yin_yang_eq:4:static",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:strategy_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 15,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:final_damage",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL"
+        },
+        {
+          "id": "effect:yin_yang_eq:4:enemy_assaulter",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "AFTER_SKILL",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL",
+            "roles": [
+              "ASSAULTER"
+            ]
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": -30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "PARTIAL"
+        },
+        {
+          "id": "effect:yin_yang_eq:4:wind_release",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "AFTER_SKILL",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ALLY",
+            "selection": "ALL",
+            "include_self": false
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:wind_release",
+              "duration_rounds": 2,
+              "magnitude": 10
+            }
+          ],
+          "calculation_support": "PARTIAL"
+        }
+      ],
+      "source_text": "Strategy Attack +15%, Final DMG +20%\nAfter a skill, decreases enemy Assaulters Damage Rate by 30%, makes all allies except SELF enter Wind Release state (10%) for 2 rounds",
+      "display_text": "Strategy Attack +15%, Final Damage +20%\nAfter a skill, decreases enemy Assaulters Damage Rate by 30%, makes all allies except SELF enter Wind Release state (10%) for 2 rounds"
+    },
+    {
+      "required_pieces": 6,
+      "stage": "R2",
+      "effects": [
+        {
+          "id": "effect:yin_yang_eq:6:static",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 35000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:weaken_enemy_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL"
+        },
+        {
+          "id": "effect:yin_yang_eq:6:self_position",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "AFTER_SKILL",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:position_interchange",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "FULL"
+        },
+        {
+          "id": "effect:yin_yang_eq:6:armor_break",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "AFTER_SKILL",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "RANDOM",
+            "quantity": 3
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:armor_break",
+              "duration_rounds": 2,
+              "magnitude": 30
+            }
+          ],
+          "calculation_support": "PARTIAL"
+        }
+      ],
+      "source_text": "Agility +35000, Attack +20%, Damage rate +20%, Weaken enemy's ATK +30%\nAfter a skill, makes SELF enter Position Interchange state for 2 rounds, makes 3 random enemies enter Armor Break (30%) for 2 rounds",
+      "display_text": "Agility +35000, Attack +20%, Damage Rate +20%, Weaken Enemy Attack +30%\nAfter a skill, makes SELF enter Position Interchange state for 2 rounds, makes 3 random enemies enter Armor Break (30%) for 2 rounds"
+    }
+  ],
+  "notes": [
+    "BASE and R2 confirmed by user-supplied screenshots on 2026-09-28. R1 is not recorded.",
+    "Bonus source_text transcribed from those screenshots; line wrapping normalized. Piece images not registered."
+  ],
+  "variants": [
+    {
+      "stage": "BASE",
+      "piece_stats": [
+        {
+          "piece_id": "equipment_piece:yin_yang_kunai",
+          "stats": [
+            {
+              "stat_id": "stat:physical_attack",
+              "value": 78500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:yin_yang_shuriken",
+          "stats": [
+            {
+              "stat_id": "stat:physical_attack",
+              "value": 78500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:yin_yang_scroll",
+          "stats": [
+            {
+              "stat_id": "stat:strategy_attack",
+              "value": 78500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:yin_yang_armor",
+          "stats": [
+            {
+              "stat_id": "stat:physical_defense",
+              "value": 78500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:yin_yang_headband",
+          "stats": [
+            {
+              "stat_id": "stat:physical_defense",
+              "value": 78500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:yin_yang_cloak",
+          "stats": [
+            {
+              "stat_id": "stat:strategy_defense",
+              "value": 78500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:yin_yang_boots",
+          "stats": [
+            {
+              "stat_id": "stat:speed",
+              "value": 78500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:yin_yang_belt",
+          "stats": [
+            {
+              "stat_id": "stat:power",
+              "value": 785000
+            }
+          ]
+        }
+      ],
+      "set_bonuses": [
+        {
+          "required_pieces": 2,
+          "stage": "BASE",
+          "effects": [
+            {
+              "id": "effect:yin_yang_eq:2",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:agility",
+                  "operation": "ADD_FLAT",
+                  "value": 25000,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 20,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:damage_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 20,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL"
+            }
+          ],
+          "source_text": "Agility +25000, Attack +20%, Damage rate +20%",
+          "display_text": "Agility +25000, Attack +20%, Damage Rate +20%"
+        },
+        {
+          "required_pieces": 4,
+          "stage": "BASE",
+          "effects": [
+            {
+              "id": "effect:yin_yang_eq:4:static",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:strategy_attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 15,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:final_damage",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 10,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL"
+            },
+            {
+              "id": "effect:yin_yang_eq:4:enemy_assaulter",
+              "trigger": "ON_SKILL",
+              "resolution_timing": "AFTER_SKILL",
+              "lifetime": {
+                "type": "TIMED",
+                "duration_rounds": 2
+              },
+              "target": {
+                "side": "ENEMY",
+                "selection": "ALL",
+                "roles": [
+                  "ASSAULTER"
+                ]
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:damage_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": -30,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "PARTIAL"
+            },
+            {
+              "id": "effect:yin_yang_eq:4:wind_release",
+              "trigger": "ON_SKILL",
+              "resolution_timing": "AFTER_SKILL",
+              "lifetime": {
+                "type": "TIMED",
+                "duration_rounds": 2
+              },
+              "target": {
+                "side": "ALLY",
+                "selection": "ALL",
+                "include_self": false
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "APPLY_STATUS",
+                  "status_id": "status:wind_release",
+                  "duration_rounds": 2,
+                  "magnitude": 10
+                }
+              ],
+              "calculation_support": "PARTIAL"
+            }
+          ],
+          "source_text": "Strategy Attack +15%, Final DMG +10%\nAfter a skill, decreases enemy Assaulters Damage Rate by 30%, makes all allies except SELF enter Wind Release state (10%) for 2 rounds",
+          "display_text": "Strategy Attack +15%, Final Damage +10%\nAfter a skill, decreases enemy Assaulters Damage Rate by 30%, makes all allies except SELF enter Wind Release state (10%) for 2 rounds"
+        },
+        {
+          "required_pieces": 6,
+          "stage": "BASE",
+          "effects": [
+            {
+              "id": "effect:yin_yang_eq:6:static",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:agility",
+                  "operation": "ADD_FLAT",
+                  "value": 35000,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 20,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:damage_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 15,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:weaken_enemy_attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL"
+            },
+            {
+              "id": "effect:yin_yang_eq:6:self_position",
+              "trigger": "ON_SKILL",
+              "resolution_timing": "AFTER_SKILL",
+              "lifetime": {
+                "type": "TIMED",
+                "duration_rounds": 2
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "APPLY_STATUS",
+                  "status_id": "status:position_interchange",
+                  "duration_rounds": 2
+                }
+              ],
+              "calculation_support": "FULL"
+            },
+            {
+              "id": "effect:yin_yang_eq:6:armor_break",
+              "trigger": "ON_SKILL",
+              "resolution_timing": "AFTER_SKILL",
+              "lifetime": {
+                "type": "TIMED",
+                "duration_rounds": 2
+              },
+              "target": {
+                "side": "ENEMY",
+                "selection": "RANDOM",
+                "quantity": 3
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "APPLY_STATUS",
+                  "status_id": "status:armor_break",
+                  "duration_rounds": 2,
+                  "magnitude": 30
+                }
+              ],
+              "calculation_support": "PARTIAL"
+            }
+          ],
+          "source_text": "Agility +35000, Attack +20%, Damage rate +15%, Weaken enemy's ATK +30%\nAfter a skill, makes SELF enter Position Interchange state for 2 rounds, makes 3 random enemies enter Armor Break (30%) for 2 rounds",
+          "display_text": "Agility +35000, Attack +20%, Damage Rate +15%, Weaken Enemy Attack +30%\nAfter a skill, makes SELF enter Position Interchange state for 2 rounds, makes 3 random enemies enter Armor Break (30%) for 2 rounds"
+        }
+      ]
+    }
+  ]
+}

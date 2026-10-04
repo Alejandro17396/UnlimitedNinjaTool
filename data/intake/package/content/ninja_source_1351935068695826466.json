@@ -1,0 +1,250 @@
+{
+  "schema_version": "0.3",
+  "kind": "ninja_definition",
+  "id": "ninja:source_1351935068695826466",
+  "name": "Yugao Uzuki",
+  "role": "SUPPORT",
+  "combat_type": "GENJUTSU",
+  "base_attributes": {
+    "force": {
+      "value": 28000,
+      "growth": 28
+    },
+    "chakra": {
+      "value": 37000,
+      "growth": 37
+    },
+    "agility": {
+      "value": 38000,
+      "growth": 38
+    },
+    "power": {
+      "value": 420000,
+      "growth": 42
+    }
+  },
+  "talent": {
+    "name": "MISSING_ENGLISH_FIELD",
+    "original_text": {
+      "text": "Talent\nIncreases self agility, chakra, and hp, 92% speed, 65% damage rate, and 60% avoid injury.\nIncreases all allies' speed by 116%, s.attack by 35% (can exceed cap), and damage rate of vanguard/assaulters/support by 40/40/20%.\nIncreases all allies' hit rate by 70%, and decreases all enemies' avoid injury by 30%.\nImmune to 150% reflect rate, freeze, chaos, and death seed.",
+      "language": "en",
+      "provenance": "https://discord.com/channels/606786856411201566/1351935068695826466/1356334882292236440"
+    },
+    "effects": [
+      {
+        "id": "effect:intake:ninja_source_1351935068695826466:0593b0989aac73c3:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 92.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 65.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp, 92% speed, 65% damage rate, and 60% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351935068695826466:2ab4c70f97281121:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 116.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 116%, s.attack by 35% (can exceed cap), and damage rate of vanguard/assaulters/support by 40/40/20%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351935068695826466:cdf24661cfac549c:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "roles": [
+            "SUPPORT",
+            "ASSAULTER",
+            "VANGUARD"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:s_attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 35.0,
+            "stacking_rule": "ADDITIVE",
+            "cap_policy": "CAN_EXCEED_CAP"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 20.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 116%, s.attack by 35% (can exceed cap), and damage rate of vanguard/assaulters/support by 40/40/20%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351935068695826466:51dfa4434354fcc3:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hit_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 70.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' hit rate by 70%, and decreases all enemies' avoid injury by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351935068695826466:4229dc44a1af8153:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' hit rate by 70%, and decreases all enemies' avoid injury by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351935068695826466:3bdf83ecdb215946:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:reflect_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 150.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Immune to 150% reflect rate, freeze, chaos, and death seed."
+      }
+    ],
+    "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown."
+  },
+  "skills": [
+    {
+      "name": "Skill",
+      "original_text": {
+        "text": "Skill\nAttacks enemy vanguard/assaulters/support with 500/300/300% growth rate.\n90% rate to expel enemies for 2 rounds.\nPuts enemy vanguard into weakened state for 2 rounds.\nMakes ally assaulters enter shatter storm for 2 rounds.\nDecreases enemies' defenses by 40% for 2 rounds.\nDispels all allies' debuffs.\nRestores 68 self fury, 30 for allies.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351935068695826466/1356334882292236440"
+      },
+      "effects": [],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "id": "skill:ninja_source_1351935068695826466:1"
+    }
+  ],
+  "talent_awakenings": [
+    {
+      "stage": "AW1",
+      "name": "Talent Awakening 1",
+      "original_text": {
+        "text": "Talent Awakening 1\nLeaf Style Slay: Increases ally assaulters' strategy attack by 40%.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351935068695826466/1356334882292236440"
+      },
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:ninja_source_1351935068695826466:aw1",
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "catalogue_identity": {
+    "namespace": "discord-role-thread",
+    "key": "1351935068695826466"
+  },
+  "release_year": 2021,
+  "release_month": 4,
+  "rating": "SSS"
+}

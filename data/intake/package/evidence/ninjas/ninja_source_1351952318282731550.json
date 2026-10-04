@@ -1,0 +1,2078 @@
+{
+  "release_month": 5,
+  "release_year": 2024,
+  "release_order_name": "Indra&Ashura",
+  "intake_name": "Indra&Ashura",
+  "role": "Supporter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "release_order_source": {
+    "channel": "release-order",
+    "channel_id": "1058103959115546755",
+    "message_id": "1428457505922748537",
+    "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+    "posted_at": "2025-10-16T19:00:08.869Z",
+    "capture_scope": "January–December 2024 excerpt",
+    "capture_method": "Read-only rendered Discord DOM. Raw English wording and spellings retained; accessibility comma separator lines excluded.",
+    "raw_file": "batches\\2024\\research\\Release Order 2024 raw English.txt",
+    "raw_sha256": "debfa4fbcb8064b7a516c6eab0b1eee0ea9af64d3f955c86636cb1fd99a3bd4a"
+  },
+  "source_messages": [
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351952318282731550",
+      "message_id": "1351971227966771261",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952318282731550/1351971227966771261",
+      "posted_at": "2025-03-19T17:30:59.158Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351952318282731550",
+      "message_id": "1356296428619825367",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952318282731550/1356296428619825367",
+      "posted_at": "2025-03-31T15:57:47.352Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351952318282731550",
+      "message_id": "1356296552129232896",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952318282731550/1356296552129232896",
+      "posted_at": "2025-03-31T15:58:16.799Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "image.png",
+      "relative_path": "sources\\image.png",
+      "message_id": "1356296428619825367",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952318282731550/1356296428619825367",
+      "posted_at": "2025-03-31T15:57:47.352Z",
+      "attachment_id": "1356296428733075477",
+      "download_url": "https://cdn.discordapp.com/attachments/1351952318282731550/1356296428733075477/image.png?ex=6ac125fb&is=6abfd47b&hm=b3cd20f576e78edaa7d806ee99d62a3ee43bf09fe489ea89ba212c49e484ef6c&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351952318282731550/1356296428733075477/image.png",
+      "sha256": "97d342c0b78fe810af9bb7ad02671e22f78b320a733188e6229501a5ac086e49",
+      "bytes": 197464,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\image (4).png",
+      "format": "PNG",
+      "width": 395,
+      "height": 387,
+      "frames": 1
+    },
+    {
+      "filename": "indrashu.gif",
+      "relative_path": "skill\\indrashu.gif",
+      "message_id": "1356296552129232896",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952318282731550/1356296552129232896",
+      "posted_at": "2025-03-31T15:58:16.799Z",
+      "attachment_id": "1356296551697350686",
+      "download_url": "https://cdn.discordapp.com/attachments/1351952318282731550/1356296551697350686/indrashu.gif?ex=6ac12618&is=6abfd498&hm=71e6814ce7b4c5f638fd8f8cda7c57cb38b672ba104f64655c7375775dec76d3&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351952318282731550/1356296551697350686/indrashu.gif",
+      "sha256": "47a515f520ad1fa50e4e96b3504adcdcf43710af63fabafa504244c69eb881ed",
+      "bytes": 12775920,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\indrashu.gif",
+      "format": "GIF",
+      "width": 1238,
+      "height": 620,
+      "frames": 117
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-16",
+    "DG-26",
+    "DG-32"
+  ],
+  "source_issues": [
+    "S2024-02",
+    "S2024-04",
+    "S2024-13"
+  ],
+  "thread_name": "Indra & Ashura",
+  "thread_id": "1351952318282731550",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900359312015431",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1351971227966771261",
+      "postedAt": "2025-03-19T17:30:59.158Z",
+      "edited_at_observed_local": "2025-05-02 13:05 Europe/Madrid",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351952318282731550/1351971227966771261",
+      "raw_English_file": "sources\\1351971227966771261-raw-English.txt",
+      "sha256": "5b34551f3e8f589546a7432ad96c184540a939a9c8751d46f14a1d9e9fb00cd0",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "knowledge_status": "ACCUMULATED_CONFIRMED",
+      "note": "Raw English source and original assets remain separate. Generic Attack/Defense semantics, explicit duration overrides, source-Attack healing/Pierce/DoT and CC per-target/per-status base chance rules reuse accepted vocabulary."
+    },
+    {
+      "knowledge_status": "PROJECT_EXISTING",
+      "note": "No new application stat/status/effect/alias created. Intake metadata is provisional, not NinjaDefinition."
+    },
+    {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "note": "All seven2024 review items resolved in separate2024 reconciliation. Case-specific scopes, independent relations, selectors, timing and existing Crit Resistance mapping preserve original raw wording. Prior residuals remain unchanged.",
+      "provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in this conversation",
+        "phase": "2024 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+        "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+        "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+        "application_changes_authorized": false
+      }
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900359312015431",
+    "thread_id": "1351952318282731550",
+    "thread_name": "Indra & Ashura",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900359312015431/1351952318282731550",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356280655713009706",
+      "postedAt": "2025-03-31T14:55:06.798Z",
+      "excludedLanguage": "Non-English duplicate",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351952318282731550/1356280655713009706"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1: Ōtsutsuki Power"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "Normal_Skill": "MISSING",
+    "core_source_set": "COMPLETE",
+    "complete_core_definition": "English primary kit + base/stats card + talents/awakening effects + original image + original GIF + extracted portrait. Does not imply every omitted parameter or Normal Skill description is known."
+  },
+  "portrait": {
+    "relative_path": "portrait\\Indra&Ashura-portrait.png",
+    "sha256": "f8a2bb48ca01e29d961e73f4804ac3d585d158dba45a0850e8cb3a18a5db74d5",
+    "source_asset": "sources\\image.png",
+    "source_sha256": "97d342c0b78fe810af9bb7ad02671e22f78b320a733188e6229501a5ac086e49",
+    "source_message": "https://discord.com/channels/606786856411201566/1351952318282731550/1356296428619825367",
+    "crop_box_xyxy": [
+      28,
+      29,
+      103,
+      94
+    ],
+    "dimensions": [
+      75,
+      65
+    ],
+    "derivation": "Exact pixel crop, individually inspected source layout; original unchanged.",
+    "status": "EXTRACTED"
+  },
+  "base_information": {
+    "card_name": "Indra&Asura",
+    "Type": "Genjutsu",
+    "Formation": "Support",
+    "Rating": "SR",
+    "Source": "Other",
+    "raw_English_description": "The Origins and Beginnings of the Fateful War: Asura and Indra.",
+    "evidence": "sources\\image.png",
+    "source_sha256": "97d342c0b78fe810af9bb7ad02671e22f78b320a733188e6229501a5ac086e49",
+    "message_link": "https://discord.com/channels/606786856411201566/1351952318282731550/1356296428619825367",
+    "capture_method": "Manual visual reading of original card. No correction of apparent source defects."
+  },
+  "stats": {
+    "Force": {
+      "value": 24000,
+      "Growth Rate": 24,
+      "source_asset": "sources\\image.png",
+      "source_sha256": "97d342c0b78fe810af9bb7ad02671e22f78b320a733188e6229501a5ac086e49"
+    },
+    "Chakra": {
+      "value": 38000,
+      "Growth Rate": 38,
+      "source_asset": "sources\\image.png",
+      "source_sha256": "97d342c0b78fe810af9bb7ad02671e22f78b320a733188e6229501a5ac086e49"
+    },
+    "Agility": {
+      "value": 44000,
+      "Growth Rate": 44,
+      "source_asset": "sources\\image.png",
+      "source_sha256": "97d342c0b78fe810af9bb7ad02671e22f78b320a733188e6229501a5ac086e49"
+    },
+    "HP": {
+      "value": 440000,
+      "Growth Rate": 44,
+      "source_asset": "sources\\image.png",
+      "source_sha256": "97d342c0b78fe810af9bb7ad02671e22f78b320a733188e6229501a5ac086e49"
+    }
+  },
+  "card_titles": {
+    "Talent": "Predestination",
+    "Skill": "Dashing Wind Slash",
+    "role_message_skill_title": "Sage Art: Susanoo Dashing Wind Slash",
+    "source": "sources\\image.png",
+    "labels_may_be_clipped": false
+  },
+  "name_variants": {
+    "release_order": "Indra&Ashura",
+    "role_thread": "Indra & Ashura",
+    "card": "Indra&Asura",
+    "scope": "Same release verified through its role thread and attached card; no general character-family eligibility inference."
+  },
+  "card_transcription": {
+    "file": "sources\\main-image-English-transcription.txt",
+    "sha256": "a7b37b15fa94cf92451e93ba17699653b5c98f74b02fe8f598fd81b47a8cce50",
+    "source_asset": "sources\\image.png",
+    "kind": "MANUAL_DERIVATIVE_TRANSCRIPTION",
+    "raw_source_unchanged": true
+  },
+  "structured_extraction": [
+    {
+      "ninja": "Indra&Ashura",
+      "release_year": 2024,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 1,
+      "raw_English": "Predestination",
+      "message_id": "1351971227966771261",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952318282731550/1351971227966771261",
+      "raw_English_file": "Supporter\\Indra&Ashura\\sources\\1351971227966771261-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Predestination",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Indra&Ashura",
+      "release_year": 2024,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 2,
+      "raw_English": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury.",
+      "message_id": "1351971227966771261",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952318282731550/1351971227966771261",
+      "raw_English_file": "Supporter\\Indra&Ashura\\sources\\1351971227966771261-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Predestination",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "category": "STAT",
+          "current_application_identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "chakra",
+          "canonical_concept": "Chakra",
+          "category": "STAT",
+          "current_application_identity": "stat:chakra",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          60.0,
+          92.0,
+          70.0,
+          70.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Agility",
+                "Chakra",
+                "HP"
+              ],
+              "source_percent": 60,
+              "operation": "INCREASE",
+              "unit": "SOURCE_PERCENT",
+              "source_group_parentheses": true
+            },
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 92,
+              "operation": "INCREASE",
+              "raw_segment": "92% speed",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 70,
+              "operation": "INCREASE",
+              "raw_segment": "70% damage rate",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Avoid Injury Rate"
+              ],
+              "source_percent": 70,
+              "operation": "INCREASE",
+              "raw_segment": "70% avoid injury",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "SELF"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Indra&Ashura",
+      "release_year": 2024,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 116%, hp by 40%, ignore defense by 40%, and attack by 30%.",
+      "message_id": "1351971227966771261",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952318282731550/1351971227966771261",
+      "raw_English_file": "Supporter\\Indra&Ashura\\sources\\1351971227966771261-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Predestination",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "ignore defense",
+          "canonical_concept": "Ignore Defense",
+          "category": "STAT",
+          "current_application_identity": "stat:ignore_defense",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases all allies' speed by 116%, hp by 40%, ignore defense by 40%, and attack by 30%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          116.0,
+          40.0,
+          40.0,
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 116,
+              "operation": "INCREASE",
+              "raw_segment": " all allies' speed by 116%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "HP"
+              ],
+              "source_percent": 40,
+              "operation": "INCREASE",
+              "raw_segment": ", hp by 40%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Ignore Defense"
+              ],
+              "source_percent": 40,
+              "operation": "INCREASE",
+              "raw_segment": ", ignore defense by 40%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", and attack by 30%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases all allies' speed by 116%, hp by 40%, ignore defense by 40%, and attack by 30%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-01"
+      ]
+    },
+    {
+      "ninja": "Indra&Ashura",
+      "release_year": 2024,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 4,
+      "raw_English": "Increases damage rate by 35% for wind, thunder, and water allies.",
+      "message_id": "1351971227966771261",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952318282731550/1351971227966771261",
+      "raw_English_file": "Supporter\\Indra&Ashura\\sources\\1351971227966771261-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Predestination",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases damage rate by 35% for wind, thunder, and water allies.",
+        "roles": [],
+        "nature_union": [
+          "Water",
+          "Thunder",
+          "Wind"
+        ],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          35.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 35,
+              "operation": "INCREASE",
+              "raw_segment": " damage rate by 35%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases damage rate by 35% for wind, thunder, and water allies.",
+            "roles": [],
+            "nature_union": [
+              "Water",
+              "Thunder",
+              "Wind"
+            ],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Indra&Ashura",
+      "release_year": 2024,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 5,
+      "raw_English": "Decreases enemies' block rate by 30%, and damage rate by 25%.",
+      "message_id": "1351971227966771261",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952318282731550/1351971227966771261",
+      "raw_English_file": "Supporter\\Indra&Ashura\\sources\\1351971227966771261-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Predestination",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "block rate",
+          "canonical_concept": "Block Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:block_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases enemies' block rate by 30%, and damage rate by 25%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          30.0,
+          25.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Block Rate"
+              ],
+              "source_percent": 30,
+              "operation": "DECREASE",
+              "raw_segment": " enemies' block rate by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 25,
+              "operation": "DECREASE",
+              "raw_segment": ", and damage rate by 25%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases enemies' block rate by 30%, and damage rate by 25%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Indra&Ashura",
+      "release_year": 2024,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 6,
+      "raw_English": "Decreases enemy vanguard and assaulters' attack by 30%.",
+      "message_id": "1351971227966771261",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952318282731550/1351971227966771261",
+      "raw_English_file": "Supporter\\Indra&Ashura\\sources\\1351971227966771261-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Predestination",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases enemy vanguard and assaulters' attack by 30%.",
+        "roles": [
+          "Vanguard",
+          "Assaulter"
+        ],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 30,
+              "operation": "DECREASE",
+              "raw_segment": " enemy vanguard and assaulters' attack by 30%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases enemy vanguard and assaulters' attack by 30%.",
+            "roles": [
+              "Vanguard",
+              "Assaulter"
+            ],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-01"
+      ]
+    },
+    {
+      "ninja": "Indra&Ashura",
+      "release_year": 2024,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 7,
+      "raw_English": "Every 10% hp loss, decreases all enemies' defenses by 6%.",
+      "message_id": "1351971227966771261",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952318282731550/1351971227966771261",
+      "raw_English_file": "Supporter\\Indra&Ashura\\sources\\1351971227966771261-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Predestination",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "category": "STAT_MODIFIER",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "semantics": "Generic Defense modifies Physical Defense and Strategy Defense; do not expand the raw source.",
+          "evidence": "USER_CONFIRMED_CURRENT, prior batch rules"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Every 10% hp loss, decreases all enemies' defenses by 6%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          10.0,
+          6.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [
+        {
+          "kind": "CURRENT_MISSING_MAX_HP_THRESHOLDS",
+          "threshold_percentage": 10,
+          "active_count": "floor(((MAX_HP-CURRENT_HP)/MAX_HP*100)/10)",
+          "historical_permanent_stacks": false,
+          "healing_deactivates_thresholds": true,
+          "evidence": "2020 USER_CONFIRMED; source-specific target retained"
+        }
+      ],
+      "trigger": "DYNAMIC_HP_THRESHOLD_REEVALUATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Defense"
+              ],
+              "source_percent": 6,
+              "operation": "DECREASE",
+              "raw_segment": " all enemies' defenses by 6%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Every 10% hp loss, decreases all enemies' defenses by 6%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-02",
+        "DG-16"
+      ]
+    },
+    {
+      "ninja": "Indra&Ashura",
+      "release_year": 2024,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 8,
+      "raw_English": "Immune to 150% reflect rate, disable, poisonous wind, weakened state, and death seed.",
+      "message_id": "1351971227966771261",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952318282731550/1351971227966771261",
+      "raw_English_file": "Supporter\\Indra&Ashura\\sources\\1351971227966771261-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Predestination",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "weakened state",
+          "source_span": [
+            54,
+            68
+          ],
+          "canonical_concept": "Weakened State",
+          "category": "STATUS",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "poisonous wind",
+          "source_span": [
+            38,
+            52
+          ],
+          "canonical_concept": "Poisonous Wind",
+          "category": "STATUS",
+          "current_application_identity": "status:poisonous_wind",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": true
+        },
+        {
+          "raw_term": "death seed",
+          "source_span": [
+            74,
+            84
+          ],
+          "canonical_concept": "Death Seed",
+          "category": "STATUS",
+          "current_application_identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "disable",
+          "source_span": [
+            29,
+            36
+          ],
+          "canonical_concept": "Petrification / Disable",
+          "category": "STATUS",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "removal_policy": "CLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": true
+        },
+        {
+          "raw_term": "reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Immune to 150% reflect rate, disable, poisonous wind, weakened state, and death seed.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SOURCE_UNSPECIFIED"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          150.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "IMMUNITY_OR_RESISTANCE",
+          "percentage_resistances": [
+            {
+              "raw_term": "reflect rate",
+              "canonical_concept": "Reflect Resistance",
+              "category": "STAT",
+              "current_application_identity": "stat:reflect_resistance",
+              "classification": "KNOWN_ALIAS",
+              "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+            }
+          ],
+          "absolute_status_immunities": [
+            "Weakened State",
+            "Poisonous Wind",
+            "Death Seed",
+            "Petrification / Disable"
+          ],
+          "attacker_bypass_states": [],
+          "absolute_mechanic_immunities": [],
+          "bypass_note": "Immune to enemy Super Dodge/S-Super Dodge is the accepted attacking bypass mechanic, not an allied status immunity or Dodge Rate modifier.",
+          "do_not_convert_percent_resistance_to_absolute_state": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-32"
+      ]
+    },
+    {
+      "ninja": "Indra&Ashura",
+      "release_year": 2024,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 11,
+      "raw_English": "Talent Awakening 1: Ōtsutsuki Power",
+      "message_id": "1351971227966771261",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952318282731550/1351971227966771261",
+      "raw_English_file": "Supporter\\Indra&Ashura\\sources\\1351971227966771261-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 1: Ōtsutsuki Power",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Indra&Ashura",
+      "release_year": 2024,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 12,
+      "raw_English": "Decreases ally (assaulter) Hashirama & Madara's avoid injury by 10%, and increases ally (vanguard) 7th Hokage & Final Sasuke's damage rate by 30%.",
+      "message_id": "1351971227966771261",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952318282731550/1351971227966771261",
+      "raw_English_file": "Supporter\\Indra&Ashura\\sources\\1351971227966771261-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 1: Ōtsutsuki Power",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [
+        "R2023-03"
+      ],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases ally (assaulter) Hashirama & Madara's avoid injury by 10%, and increases ally (vanguard) 7th Hokage & Final Sasuke's damage rate by 30%.",
+        "roles": [
+          "Vanguard",
+          "Assaulter"
+        ],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          10.0,
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "AWAKENING_ACTIVE",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Avoid Injury Rate"
+              ],
+              "source_percent": 10,
+              "operation": "DECREASE",
+              "raw_segment": " ally (assaulter) Hashirama & Madara's avoid injury by 10%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": " ally (vanguard) 7th Hokage & Final Sasuke's damage rate by 30%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases ally (assaulter) Hashirama & Madara's avoid injury by 10%, and increases ally (vanguard) 7th Hokage & Final Sasuke's damage rate by 30%.",
+            "roles": [
+              "Vanguard",
+              "Assaulter"
+            ],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "named_unit_selector_notes": {
+        "raw": "Decreases ally (assaulter) Hashirama & Madara's avoid injury by 10%, and increases ally (vanguard) 7th Hokage & Final Sasuke's damage rate by 30%.",
+        "candidate_existing_units": [
+          "Hashirama-Madara",
+          "7th hokage & shadow"
+        ],
+        "candidate_names_not_confirmed_new_aliases": true,
+        "do_not_expand_to_character_families": true,
+        "existing_deferred_question": "R2023-03",
+        "exact_eligibility": "NOT_EXHAUSTIVELY_ENUMERATED"
+      },
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Indra&Ashura",
+      "release_year": 2024,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 16,
+      "raw_English": "Sage Art: Susanoo Dashing Wind Slash",
+      "message_id": "1351971227966771261",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952318282731550/1351971227966771261",
+      "raw_English_file": "Supporter\\Indra&Ashura\\sources\\1351971227966771261-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Sage Art: Susanoo Dashing Wind Slash",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Indra&Ashura",
+      "release_year": 2024,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 17,
+      "raw_English": "Attacks 1 random enemy with 420% growth rate.",
+      "message_id": "1351971227966771261",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952318282731550/1351971227966771261",
+      "raw_English_file": "Supporter\\Indra&Ashura\\sources\\1351971227966771261-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Sage Art: Susanoo Dashing Wind Slash",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Attacks 1 random enemy with 420% growth rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 1,
+            "side": "ENEMY",
+            "raw": "1 random enemy"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          420.0
+        ],
+        "growth_coefficients": [
+          420.0
+        ]
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DIRECT_DAMAGE",
+          "coefficient_percent": 420.0,
+          "basis": "PRIMARY_ATTACK",
+          "targets": {
+            "raw_wording": "Attacks 1 random enemy with 420% growth rate.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 1,
+                "side": "ENEMY",
+                "raw": "1 random enemy"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "coefficient_not_stat": "Skill Growth Rate"
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Indra&Ashura",
+      "release_year": 2024,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 18,
+      "raw_English": "90% rate to curse fixation and freeze enemies for 2 rounds.",
+      "message_id": "1351971227966771261",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952318282731550/1351971227966771261",
+      "raw_English_file": "Supporter\\Indra&Ashura\\sources\\1351971227966771261-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Sage Art: Susanoo Dashing Wind Slash",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "2024_user_confirmation": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in this conversation",
+          "phase": "2024 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+          "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+          "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+          "application_changes_authorized": false
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "curse fixation",
+          "source_span": [
+            12,
+            26
+          ],
+          "canonical_concept": "Curse Fixation",
+          "category": "STATUS",
+          "current_application_identity": "status:curse_fixation",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": true
+        },
+        {
+          "raw_term": "freeze",
+          "source_span": [
+            31,
+            37
+          ],
+          "canonical_concept": "Freeze",
+          "category": "STATUS",
+          "current_application_identity": "status:freeze",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": true
+        }
+      ],
+      "targets": {
+        "raw_wording": "90% rate to curse fixation and freeze enemies for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY",
+        "selector": "ALL_ENEMIES"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          90.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Curse Fixation",
+          "application_identity": "status:curse_fixation",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "90% rate to curse fixation and freeze enemies for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY",
+            "selector": "ALL_ENEMIES"
+          },
+          "duration_rounds": 2,
+          "base_application_chance_percent": 90,
+          "roll_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+          "chance_before_Control_Rate_CC_Resistance": true,
+          "eligible_selection": "ALL_ENEMIES",
+          "target": "ALL_ENEMIES",
+          "target_evidence": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2024 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+            "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+            "application_changes_authorized": false
+          }
+        },
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Freeze",
+          "application_identity": "status:freeze",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "90% rate to curse fixation and freeze enemies for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY",
+            "selector": "ALL_ENEMIES"
+          },
+          "duration_rounds": 2,
+          "base_application_chance_percent": 90,
+          "roll_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+          "chance_before_Control_Rate_CC_Resistance": true,
+          "eligible_selection": "ALL_ENEMIES",
+          "target": "ALL_ENEMIES",
+          "target_evidence": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2024 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+            "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+            "application_changes_authorized": false
+          }
+        }
+      ],
+      "domain_gaps": [],
+      "resolved_review_items": [
+        "R2024-07"
+      ],
+      "user_clarifications": [
+        {
+          "review_item": "R2024-07",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2024 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+            "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+            "application_changes_authorized": false
+          }
+        }
+      ],
+      "sequential_targeting": {
+        "primary_direct_hit": "ONE_RANDOM_ENEMY",
+        "subsequent_CC": "ALL_ENEMIES",
+        "primary_selector_does_not_restrict_CC": true,
+        "provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in this conversation",
+          "phase": "2024 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+          "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+          "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+          "application_changes_authorized": false
+        }
+      }
+    },
+    {
+      "ninja": "Indra&Ashura",
+      "release_year": 2024,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 19,
+      "raw_English": "Makes ally vanguard and assaulters enter pyroblast state for 2 rounds.",
+      "message_id": "1351971227966771261",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952318282731550/1351971227966771261",
+      "raw_English_file": "Supporter\\Indra&Ashura\\sources\\1351971227966771261-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Sage Art: Susanoo Dashing Wind Slash",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "pyroblast",
+          "source_span": [
+            41,
+            50
+          ],
+          "canonical_concept": "Pyroblast State",
+          "category": "STATUS",
+          "current_application_identity": "status:pyroblast",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "Makes ally vanguard and assaulters enter pyroblast state for 2 rounds.",
+        "roles": [
+          "Vanguard",
+          "Assaulter"
+        ],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Pyroblast State",
+          "application_identity": "status:pyroblast",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Makes ally vanguard and assaulters enter pyroblast state for 2 rounds.",
+            "roles": [
+              "Vanguard",
+              "Assaulter"
+            ],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Indra&Ashura",
+      "release_year": 2024,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 20,
+      "raw_English": "Makes 2 random enemies enter corrosion state for 2 rounds.",
+      "message_id": "1351971227966771261",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952318282731550/1351971227966771261",
+      "raw_English_file": "Supporter\\Indra&Ashura\\sources\\1351971227966771261-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Sage Art: Susanoo Dashing Wind Slash",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "corrosion",
+          "source_span": [
+            29,
+            38
+          ],
+          "canonical_concept": "Corrosion State",
+          "category": "STATUS",
+          "current_application_identity": "status:corrosion",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "Makes 2 random enemies enter corrosion state for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ENEMY",
+            "raw": "2 random enemies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Corrosion State",
+          "application_identity": "status:corrosion",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Makes 2 random enemies enter corrosion state for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ENEMY",
+                "raw": "2 random enemies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Indra&Ashura",
+      "release_year": 2024,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 21,
+      "raw_English": "Dispels enemies' buffs.",
+      "message_id": "1351971227966771261",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952318282731550/1351971227966771261",
+      "raw_English_file": "Supporter\\Indra&Ashura\\sources\\1351971227966771261-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Sage Art: Susanoo Dashing Wind Slash",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Dispels enemies' buffs.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DISPEL_BUFFS",
+          "targets": {
+            "raw_wording": "Dispels enemies' buffs.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "chance_scope": "DETERMINISTIC",
+          "not_Expel_CC": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Indra&Ashura",
+      "release_year": 2024,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 22,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1351971227966771261",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952318282731550/1351971227966771261",
+      "raw_English_file": "Supporter\\Indra&Ashura\\sources\\1351971227966771261-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Sage Art: Susanoo Dashing Wind Slash",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Restores 68 self fury, 30 for allies.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF_AND_ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "FURY_RESTORATION",
+          "raw_targets_and_amounts": "Restores 68 self fury, 30 for allies.",
+          "amounts": [
+            68,
+            30
+          ],
+          "avoid_double_counting_self": "Separate self and allies portions retained; no new reset/consumption rule."
+        }
+      ],
+      "domain_gaps": [
+        "DG-26"
+      ]
+    }
+  ],
+  "phase": "2024 RECONCILIATION",
+  "reconciliation_status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+  "carried_residual_items": [
+    "R2023-03"
+  ],
+  "skill_structure": {
+    "source_card_Skill_title": "Dashing Wind Slash",
+    "role_message_Special_title": "Sage Art: Susanoo Dashing Wind Slash",
+    "Normal_Skill": {
+      "status": "MISSING",
+      "raw_section": null,
+      "source_issue": "S2024-02"
+    },
+    "Special_Skill": {
+      "status": "FOUND",
+      "name": "Sage Art: Susanoo Dashing Wind Slash",
+      "relationship_of_extra_attack_section": "No additional named attack section found"
+    }
+  },
+  "asset_reuse": {
+    "pilot_assets_reused": 0,
+    "prior_assets_reused": 0,
+    "notes": "No2024 release is an identical previously acquired pilot release. Guide/Resources text reused by reference only."
+  },
+  "normalization_history": [
+    {
+      "phase": "2024 ACQUISITION",
+      "notes": [
+        {
+          "knowledge_status": "ACCUMULATED_CONFIRMED",
+          "note": "Raw English source and original assets remain separate. Generic Attack/Defense semantics, explicit duration overrides, source-Attack healing/Pierce/DoT and CC per-target/per-status base chance rules reuse accepted vocabulary."
+        },
+        {
+          "knowledge_status": "UNKNOWN",
+          "note": "Non-CC chance scopes and paired-roll relations are not inferred from plural wording. New kit-specific unresolved parameters remain in review ledger."
+        },
+        {
+          "knowledge_status": "PROJECT_EXISTING",
+          "note": "No new application stat/status/effect/alias created. Intake metadata is provisional, not NinjaDefinition."
+        }
+      ],
+      "snapshot": "batches/2024/reconciliation/before/Supporter\\Indra&Ashura\\manifest.json"
+    }
+  ],
+  "resolved_review_items": [
+    "R2024-07"
+  ],
+  "reconciliation": {
+    "batch_year": 2024,
+    "phase": "2024 RECONCILIATION",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "new2024_active_review_items": [],
+    "carried_residual_items": [
+      "R2023-03"
+    ],
+    "user_acceptance": "ACCEPTED",
+    "provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in this conversation",
+      "phase": "2024 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+      "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+      "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+      "application_changes_authorized": false
+    },
+    "resolved_review_items": [
+      "R2024-07"
+    ],
+    "acceptance_provenance": "batches/2024/acceptance/USER-ACCEPTANCE.json"
+  },
+  "semantic_review_status": "RECONCILED_WITH_CARRIED_RESIDUALS",
+  "reviewed_at": "2026-10-02",
+  "administrative_acceptance": {
+    "status": "ACCEPTED",
+    "provenance": "batches/2024/acceptance/USER-ACCEPTANCE.json"
+  }
+}

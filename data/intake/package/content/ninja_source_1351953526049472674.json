@@ -1,0 +1,378 @@
+{
+  "schema_version": "0.3",
+  "kind": "ninja_definition",
+  "id": "ninja:source_1351953526049472674",
+  "name": "Uchiha Sarada",
+  "role": "SUPPORT",
+  "combat_type": "GENJUTSU",
+  "base_attributes": {
+    "force": {
+      "value": 24000,
+      "growth": 24
+    },
+    "chakra": {
+      "value": 44000,
+      "growth": 44
+    },
+    "agility": {
+      "value": 44000,
+      "growth": 44
+    },
+    "power": {
+      "value": 430000,
+      "growth": 43
+    }
+  },
+  "talent": {
+    "name": "Lightning&Super Strength",
+    "original_text": {
+      "text": "Lightning&Super Strength\nIncreases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury.\nIncreases all allies' speed by 118%, hp by 40%, attack by 30%, final damage reduction by 30%, and resistance to ignore defense by 40%.\nIncreases water, earth, and thunder allies' avoid injury rate by 30%, and control resistance by 25%.\nDecreases enemies' avoid injury by 30%, attack by 30%, and punch rate by 40%.\nAfter being attacked, heals all allies with 30% rate, and has a 30% chance to dispel 2 random enemies' buffs.\nImmune to fury reduction, charm, death seed, and weakened state.",
+      "language": "en",
+      "provenance": "https://discord.com/channels/606786856411201566/1351953526049472674/1351965360504701049"
+    },
+    "effects": [
+      {
+        "id": "effect:intake:ninja_source_1351953526049472674:149ab4e5e1a35614:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:agility",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 93.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 75.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 75.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351953526049472674:64e4a4eab8c7b4bb:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 118.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 118%, hp by 40%, attack by 30%, final damage reduction by 30%, and resistance to ignore defense by 40%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351953526049472674:b0b93381cf9a279d:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 118%, hp by 40%, attack by 30%, final damage reduction by 30%, and resistance to ignore defense by 40%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351953526049472674:fd67ae863cfeb3f4:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 118%, hp by 40%, attack by 30%, final damage reduction by 30%, and resistance to ignore defense by 40%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351953526049472674:1e79e755c968ef68:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:final_damage_reduction",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 118%, hp by 40%, attack by 30%, final damage reduction by 30%, and resistance to ignore defense by 40%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351953526049472674:9510ddbdb2f05f23:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "natures": [
+            "WATER",
+            "EARTH",
+            "THUNDER"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases water, earth, and thunder allies' avoid injury rate by 30%, and control resistance by 25%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351953526049472674:c3bc03395c4fa887:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "natures": [
+            "WATER",
+            "EARTH",
+            "THUNDER"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases water, earth, and thunder allies' avoid injury rate by 30%, and control resistance by 25%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351953526049472674:0d06f7e9c2ac0bc4:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemies' avoid injury by 30%, attack by 30%, and punch rate by 40%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351953526049472674:03e5a35358cf1ab9:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemies' avoid injury by 30%, attack by 30%, and punch rate by 40%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351953526049472674:c21eddba745df0ee:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:punch_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -40.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemies' avoid injury by 30%, attack by 30%, and punch rate by 40%."
+      }
+    ],
+    "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown.",
+    "documented_mechanics_json": "[{\"ninja\": \"Uchiha Sarada\", \"release_year\": 2025, \"release_month\": 1, \"role\": \"Supporter\", \"line\": 2, \"raw_English\": \"Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury.\", \"message_id\": \"1351965360504701049\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351953526049472674/1351965360504701049\", \"raw_English_file\": \"Supporter\\\\Uchiha Sarada\\\\sources\\\\1351965360504701049-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Lightning&Super Strength\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"avoid injury\", \"canonical_concept\": \"Avoid Injury Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:avoid_injury\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"damage rate\", \"canonical_concept\": \"Damage Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:damage_rate\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"speed\", \"canonical_concept\": \"Speed\", \"category\": \"STAT\", \"current_application_identity\": \"stat:speed\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"agility\", \"canonical_concept\": \"Agility\", \"category\": \"STAT\", \"current_application_identity\": \"stat:agility\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"chakra\", \"canonical_concept\": \"Chakra\", \"category\": \"STAT\", \"current_application_identity\": \"stat:chakra\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"hp\", \"canonical_concept\": \"HP\", \"category\": \"STAT\", \"current_application_identity\": \"stat:hp\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SELF\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [60.0, 93.0, 75.0, 75.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Agility\", \"Chakra\", \"HP\"], \"source_percent\": 60, \"operation\": \"INCREASE\", \"unit\": \"SOURCE_PERCENT\", \"source_group_parentheses\": true}, {\"concepts\": [\"Speed\"], \"source_percent\": 93, \"operation\": \"INCREASE\", \"raw_segment\": \"93% speed\", \"unit\": \"SOURCE_PERCENT\", \"mapping_pending\": false}, {\"concepts\": [\"Damage Rate\"], \"source_percent\": 75, \"operation\": \"INCREASE\", \"raw_segment\": \"75% damage rate\", \"unit\": \"SOURCE_PERCENT\", \"mapping_pending\": false}, {\"concepts\": [\"Avoid Injury Rate\"], \"source_percent\": 75, \"operation\": \"INCREASE\", \"raw_segment\": \"75% avoid injury\", \"unit\": \"SOURCE_PERCENT\", \"mapping_pending\": false}], \"targets\": {\"raw_wording\": \"Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SELF\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": []}, {\"ninja\": \"Uchiha Sarada\", \"release_year\": 2025, \"release_month\": 1, \"role\": \"Supporter\", \"line\": 3, \"raw_English\": \"Increases all allies' speed by 118%, hp by 40%, attack by 30%, final damage reduction by 30%, and resistance to ignore defense by 40%.\", \"message_id\": \"1351965360504701049\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351953526049472674/1351965360504701049\", \"raw_English_file\": \"Supporter\\\\Uchiha Sarada\\\\sources\\\\1351965360504701049-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Lightning&Super Strength\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"resistance to ignore defense\", \"canonical_concept\": \"Resistance to Ignore Defense\", \"category\": \"STAT\", \"current_application_identity\": \"stat:resistance_to_ignore_defense\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"final damage reduction\", \"canonical_concept\": \"Final Damage Reduction\", \"category\": \"STAT\", \"current_application_identity\": \"stat:final_damage_reduction\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"speed\", \"canonical_concept\": \"Speed\", \"category\": \"STAT\", \"current_application_identity\": \"stat:speed\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"hp\", \"canonical_concept\": \"HP\", \"category\": \"STAT\", \"current_application_identity\": \"stat:hp\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"attack\", \"canonical_concept\": \"Attack\", \"category\": \"STAT\", \"current_application_identity\": \"stat:attack\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Increases all allies' speed by 118%, hp by 40%, attack by 30%, final damage reduction by 30%, and resistance to ignore defense by 40%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [118.0, 40.0, 30.0, 30.0, 40.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Speed\"], \"source_percent\": 118, \"operation\": \"INCREASE\", \"raw_segment\": \" all allies' speed by 118%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"HP\"], \"source_percent\": 40, \"operation\": \"INCREASE\", \"raw_segment\": \", hp by 40%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Attack\"], \"source_percent\": 30, \"operation\": \"INCREASE\", \"raw_segment\": \", attack by 30%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Final Damage Reduction\"], \"source_percent\": 30, \"operation\": \"INCREASE\", \"raw_segment\": \", final damage reduction by 30%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Resistance to Ignore Defense\"], \"source_percent\": 40, \"operation\": \"INCREASE\", \"raw_segment\": \", and resistance to ignore defense by 40%\", \"unit\": \"SOURCE_PERCENT\"}], \"targets\": {\"raw_wording\": \"Increases all allies' speed by 118%, hp by 40%, attack by 30%, final damage reduction by 30%, and resistance to ignore defense by 40%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": [\"DG-01\"]}, {\"ninja\": \"Uchiha Sarada\", \"release_year\": 2025, \"release_month\": 1, \"role\": \"Supporter\", \"line\": 4, \"raw_English\": \"Increases water, earth, and thunder allies' avoid injury rate by 30%, and control resistance by 25%.\", \"message_id\": \"1351965360504701049\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351953526049472674/1351965360504701049\", \"raw_English_file\": \"Supporter\\\\Uchiha Sarada\\\\sources\\\\1351965360504701049-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Lightning&Super Strength\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"control resistance\", \"canonical_concept\": \"CC Resistance\", \"category\": \"STAT\", \"current_application_identity\": \"stat:control_resistance\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"avoid injury rate\", \"canonical_concept\": \"Avoid Injury Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:avoid_injury\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Increases water, earth, and thunder allies' avoid injury rate by 30%, and control resistance by 25%.\", \"roles\": [], \"nature_union\": [\"Water\", \"Earth\", \"Thunder\"], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [30.0, 25.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Avoid Injury Rate\"], \"source_percent\": 30, \"operation\": \"INCREASE\", \"raw_segment\": \" water, earth, and thunder allies' avoid injury rate by 30%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"CC Resistance\"], \"source_percent\": 25, \"operation\": \"INCREASE\", \"raw_segment\": \", and control resistance by 25%\", \"unit\": \"SOURCE_PERCENT\"}], \"targets\": {\"raw_wording\": \"Increases water, earth, and thunder allies' avoid injury rate by 30%, and control resistance by 25%.\", \"roles\": [], \"nature_union\": [\"Water\", \"Earth\", \"Thunder\"], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": []}, {\"ninja\": \"Uchiha Sarada\", \"release_year\": 2025, \"release_month\": 1, \"role\": \"Supporter\", \"line\": 5, \"raw_English\": \"Decreases enemies' avoid injury by 30%, attack by 30%, and punch rate by 40%.\", \"message_id\": \"1351965360504701049\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351953526049472674/1351965360504701049\", \"raw_English_file\": \"Supporter\\\\Uchiha Sarada\\\\sources\\\\1351965360504701049-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Lightning&Super Strength\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"avoid injury\", \"canonical_concept\": \"Avoid Injury Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:avoid_injury\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"punch rate\", \"canonical_concept\": \"Punch Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:punch_rate\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"attack\", \"canonical_concept\": \"Attack\", \"category\": \"STAT\", \"current_application_identity\": \"stat:attack\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Decreases enemies' avoid injury by 30%, attack by 30%, and punch rate by 40%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [30.0, 30.0, 40.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Avoid Injury Rate\"], \"source_percent\": 30, \"operation\": \"DECREASE\", \"raw_segment\": \" enemies' avoid injury by 30%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Attack\"], \"source_percent\": 30, \"operation\": \"DECREASE\", \"raw_segment\": \", attack by 30%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Punch Rate\"], \"source_percent\": 40, \"operation\": \"DECREASE\", \"raw_segment\": \", and punch rate by 40%\", \"unit\": \"SOURCE_PERCENT\"}], \"targets\": {\"raw_wording\": \"Decreases enemies' avoid injury by 30%, attack by 30%, and punch rate by 40%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": [\"DG-01\"]}, {\"ninja\": \"Uchiha Sarada\", \"release_year\": 2025, \"release_month\": 1, \"role\": \"Supporter\", \"line\": 6, \"raw_English\": \"After being attacked, heals all allies with 30% rate, and has a 30% chance to dispel 2 random enemies' buffs.\", \"message_id\": \"1351965360504701049\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351953526049472674/1351965360504701049\", \"raw_English_file\": \"Supporter\\\\Uchiha Sarada\\\\sources\\\\1351965360504701049-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Lightning&Super Strength\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"After being attacked, heals all allies with 30% rate, and has a 30% chance to dispel 2 random enemies' buffs.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ENEMY\", \"raw\": \"2 random enemies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY_AND_ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [30.0, 30.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"AFTER_SOURCE_IS_ATTACKED\", \"probabilities\": [{\"base_chance_percent\": 30.0, \"chance_scope\": \"SHARED_ACTIVATION\", \"origin\": \"SOURCE_EXPLICIT\", \"action\": \"DISPEL_BUFFS\", \"target_selector\": \"TWO_RANDOM_ENEMIES\", \"scope_evidence\": {\"knowledge_status\": \"USER_CONFIRMED_CURRENT\", \"source\": \"Direct user clarification in this conversation\", \"phase\": \"2025 RECONCILIATION\", \"date\": \"2026-10-03\", \"message_id\": null, \"message_id_note\": \"No persistent conversation message ID was supplied. Do not invent a Discord source for user decisions.\", \"evidence_file\": \"batches/2025/reconciliation/USER-CLARIFICATIONS.md\", \"scope_policy\": \"These exact cases only; no universal plural-target scope rule; earlier residual questions unchanged.\", \"application_changes_authorized\": false}, \"selection_timing\": \"AFTER_SUCCESSFUL_ROLL\"}], \"normalized_mechanics\": [{\"kind\": \"DISPEL_BUFFS\", \"targets\": {\"raw_wording\": \"After being attacked, heals all allies with 30% rate, and has a 30% chance to dispel 2 random enemies' buffs.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ENEMY\", \"raw\": \"2 random enemies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"chance_scope\": \"SHARED_ACTIVATION\", \"not_Expel_CC\": true, \"base_chance_percent\": 30, \"target_selector\": \"TWO_RANDOM_ENEMIES\", \"provenance\": {\"knowledge_status\": \"USER_CONFIRMED_CURRENT\", \"source\": \"Direct user clarification in this conversation\", \"phase\": \"2025 RECONCILIATION\", \"date\": \"2026-10-03\", \"message_id\": null, \"message_id_note\": \"No persistent conversation message ID was supplied. Do not invent a Discord source for user decisions.\", \"evidence_file\": \"batches/2025/reconciliation/USER-CLARIFICATIONS.md\", \"scope_policy\": \"These exact cases only; no universal plural-target scope rule; earlier residual questions unchanged.\", \"application_changes_authorized\": false}, \"selection_timing\": \"AFTER_SUCCESSFUL_ROLL\", \"sequence\": [\"ROLL_ONCE\", \"IF_SUCCESS_SELECT_TWO_RANDOM_ENEMIES\", \"DISPEL_BOTH\"], \"random_pair_has_per_target_roll\": false}, {\"kind\": \"DIRECT_HEAL\", \"coefficient_percent\": 30, \"basis\": \"APPLIER_ATTACK\", \"target\": \"ALL_ALLIES\", \"not_stat_healing_rate\": true, \"evidence\": \"2020 USER_CONFIRMED\"}], \"domain_gaps\": [\"DG-18\", \"DG-33\"], \"resolved_review_items\": [\"R2025-01\"], \"reconciliation_provenance\": {\"knowledge_status\": \"USER_CONFIRMED_CURRENT\", \"source\": \"Direct user clarification in this conversation\", \"phase\": \"2025 RECONCILIATION\", \"date\": \"2026-10-03\", \"message_id\": null, \"message_id_note\": \"No persistent conversation message ID was supplied. Do not invent a Discord source for user decisions.\", \"evidence_file\": \"batches/2025/reconciliation/USER-CLARIFICATIONS.md\", \"scope_policy\": \"These exact cases only; no universal plural-target scope rule; earlier residual questions unchanged.\", \"application_changes_authorized\": false}}, {\"ninja\": \"Uchiha Sarada\", \"release_year\": 2025, \"release_month\": 1, \"role\": \"Supporter\", \"line\": 7, \"raw_English\": \"Immune to fury reduction, charm, death seed, and weakened state.\", \"message_id\": \"1351965360504701049\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351953526049472674/1351965360504701049\", \"raw_English_file\": \"Supporter\\\\Uchiha Sarada\\\\sources\\\\1351965360504701049-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Lightning&Super Strength\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"weakened state\", \"source_span\": [49, 63], \"canonical_concept\": \"Weakened State\", \"category\": \"STATUS\", \"current_application_identity\": \"status:weakened_state\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}, {\"raw_term\": \"death seed\", \"source_span\": [33, 43], \"canonical_concept\": \"Death Seed\", \"category\": \"STATUS\", \"current_application_identity\": \"status:death_seed\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}, {\"raw_term\": \"charm\", \"source_span\": [26, 31], \"canonical_concept\": \"Charm\", \"category\": \"STATUS\", \"current_application_identity\": null, \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": true}], \"targets\": {\"raw_wording\": \"Immune to fury reduction, charm, death seed, and weakened state.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SOURCE_UNSPECIFIED\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"IMMUNITY_OR_RESISTANCE\", \"percentage_resistances\": [], \"absolute_status_immunities\": [\"Weakened State\", \"Death Seed\", \"Charm\"], \"attacker_bypass_states\": [], \"absolute_mechanic_immunities\": [\"FURY_REDUCTION\"], \"bypass_note\": \"Immune to enemy Super Dodge/S-Super Dodge is the accepted attacking bypass mechanic, not an allied status immunity or Dodge Rate modifier.\", \"do_not_convert_percent_resistance_to_absolute_state\": true, \"explicit_resistance_parameters\": []}], \"domain_gaps\": [\"DG-05\"]}]"
+  },
+  "skills": [
+    {
+      "name": "Thuderbolt",
+      "original_text": {
+        "text": "Thuderbolt\nAttack enemies with 300% growth rate,\n90% rate to curse fixation enemies for 2 rounds.\n1 random ally enters superarmor state for 2 rounds.\n2 random enemies enter chaotic storm state for 2 rounds.\n1 random enemy enter corrosion state for 2 rounds.\nDispels enemies' buffs.\nRestores 68 self fury, 30 for allies.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351953526049472674/1351965360504701049"
+      },
+      "effects": [],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "documented_mechanics_json": "[{\"ninja\": \"Uchiha Sarada\", \"release_year\": 2025, \"release_month\": 1, \"role\": \"Supporter\", \"line\": 16, \"raw_English\": \"Attack enemies with 300% growth rate,\", \"message_id\": \"1351965360504701049\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351953526049472674/1351965360504701049\", \"raw_English_file\": \"Supporter\\\\Uchiha Sarada\\\\sources\\\\1351965360504701049-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Thuderbolt\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"Attack\", \"canonical_concept\": \"Attack\", \"category\": \"STAT\", \"current_application_identity\": \"stat:attack\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Attack enemies with 300% growth rate,\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [300.0], \"growth_coefficients\": [300.0]}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"DIRECT_DAMAGE\", \"coefficient_percent\": 300.0, \"basis\": \"PRIMARY_ATTACK\", \"targets\": {\"raw_wording\": \"Attack enemies with 300% growth rate,\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"coefficient_not_stat\": \"Skill Growth Rate\", \"target_selector\": \"SOURCE_ENEMIES\", \"target_note\": \"Source plural wording retained; no narrower target invented.\"}], \"domain_gaps\": []}, {\"ninja\": \"Uchiha Sarada\", \"release_year\": 2025, \"release_month\": 1, \"role\": \"Supporter\", \"line\": 17, \"raw_English\": \"90% rate to curse fixation enemies for 2 rounds.\", \"message_id\": \"1351965360504701049\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351953526049472674/1351965360504701049\", \"raw_English_file\": \"Supporter\\\\Uchiha Sarada\\\\sources\\\\1351965360504701049-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Thuderbolt\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"curse fixation\", \"source_span\": [12, 26], \"canonical_concept\": \"Curse Fixation\", \"category\": \"STATUS\", \"current_application_identity\": \"status:curse_fixation\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": true}], \"targets\": {\"raw_wording\": \"90% rate to curse fixation enemies for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [90.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Curse Fixation\", \"application_identity\": \"status:curse_fixation\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"90% rate to curse fixation enemies for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"duration_rounds\": 2, \"base_application_chance_percent\": 90, \"roll_scope\": \"PER_TARGET_PER_STATUS_INDEPENDENT\", \"chance_before_Control_Rate_CC_Resistance\": true, \"eligible_selection\": \"SOURCE_ENEMIES\"}], \"domain_gaps\": []}, {\"ninja\": \"Uchiha Sarada\", \"release_year\": 2025, \"release_month\": 1, \"role\": \"Supporter\", \"line\": 18, \"raw_English\": \"1 random ally enters superarmor state for 2 rounds.\", \"message_id\": \"1351965360504701049\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351953526049472674/1351965360504701049\", \"raw_English_file\": \"Supporter\\\\Uchiha Sarada\\\\sources\\\\1351965360504701049-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Thuderbolt\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"superarmor\", \"source_span\": [21, 31], \"canonical_concept\": \"Superarmor State\", \"category\": \"STATUS\", \"current_application_identity\": \"status:superarmor\", \"classification\": \"KNOWN_ALIAS\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}], \"targets\": {\"raw_wording\": \"1 random ally enters superarmor state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 1, \"side\": \"ALLY\", \"raw\": \"1 random ally\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Superarmor State\", \"application_identity\": \"status:superarmor\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"1 random ally enters superarmor state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 1, \"side\": \"ALLY\", \"raw\": \"1 random ally\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"duration_rounds\": 2}], \"domain_gaps\": []}, {\"ninja\": \"Uchiha Sarada\", \"release_year\": 2025, \"release_month\": 1, \"role\": \"Supporter\", \"line\": 19, \"raw_English\": \"2 random enemies enter chaotic storm state for 2 rounds.\", \"message_id\": \"1351965360504701049\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351953526049472674/1351965360504701049\", \"raw_English_file\": \"Supporter\\\\Uchiha Sarada\\\\sources\\\\1351965360504701049-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Thuderbolt\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"chaotic storm\", \"source_span\": [23, 36], \"canonical_concept\": \"Chaotic Storm\", \"category\": \"STATUS\", \"current_application_identity\": \"status:chaotic_storm\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}], \"targets\": {\"raw_wording\": \"2 random enemies enter chaotic storm state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ENEMY\", \"raw\": \"2 random enemies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Chaotic Storm\", \"application_identity\": \"status:chaotic_storm\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"2 random enemies enter chaotic storm state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ENEMY\", \"raw\": \"2 random enemies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"duration_rounds\": 2}], \"domain_gaps\": []}, {\"ninja\": \"Uchiha Sarada\", \"release_year\": 2025, \"release_month\": 1, \"role\": \"Supporter\", \"line\": 20, \"raw_English\": \"1 random enemy enter corrosion state for 2 rounds.\", \"message_id\": \"1351965360504701049\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351953526049472674/1351965360504701049\", \"raw_English_file\": \"Supporter\\\\Uchiha Sarada\\\\sources\\\\1351965360504701049-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Thuderbolt\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"corrosion\", \"source_span\": [21, 30], \"canonical_concept\": \"Corrosion State\", \"category\": \"STATUS\", \"current_application_identity\": \"status:corrosion\", \"classification\": \"KNOWN_ALIAS\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}], \"targets\": {\"raw_wording\": \"1 random enemy enter corrosion state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 1, \"side\": \"ENEMY\", \"raw\": \"1 random enemy\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Corrosion State\", \"application_identity\": \"status:corrosion\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"1 random enemy enter corrosion state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 1, \"side\": \"ENEMY\", \"raw\": \"1 random enemy\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"duration_rounds\": 2}], \"domain_gaps\": []}, {\"ninja\": \"Uchiha Sarada\", \"release_year\": 2025, \"release_month\": 1, \"role\": \"Supporter\", \"line\": 21, \"raw_English\": \"Dispels enemies' buffs.\", \"message_id\": \"1351965360504701049\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351953526049472674/1351965360504701049\", \"raw_English_file\": \"Supporter\\\\Uchiha Sarada\\\\sources\\\\1351965360504701049-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Thuderbolt\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Dispels enemies' buffs.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"DISPEL_BUFFS\", \"targets\": {\"raw_wording\": \"Dispels enemies' buffs.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"chance_scope\": \"DETERMINISTIC\", \"not_Expel_CC\": true}], \"domain_gaps\": []}, {\"ninja\": \"Uchiha Sarada\", \"release_year\": 2025, \"release_month\": 1, \"role\": \"Supporter\", \"line\": 22, \"raw_English\": \"Restores 68 self fury, 30 for allies.\", \"message_id\": \"1351965360504701049\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351953526049472674/1351965360504701049\", \"raw_English_file\": \"Supporter\\\\Uchiha Sarada\\\\sources\\\\1351965360504701049-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Thuderbolt\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_2024_rules\": \"batches/2024/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Restores 68 self fury, 30 for allies.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SELF_AND_ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"FURY_RESTORATION\", \"raw_targets_and_amounts\": \"Restores 68 self fury, 30 for allies.\", \"amounts\": [68, 30], \"avoid_double_counting_self\": \"Separate self and allies portions retained; no new reset/consumption rule.\"}], \"domain_gaps\": []}]",
+      "id": "skill:ninja_source_1351953526049472674:1"
+    }
+  ],
+  "talent_awakenings": [
+    {
+      "stage": "AW1",
+      "name": "Talent Awakening 1: Sharingan",
+      "original_text": {
+        "text": "Talent Awakening 1: Sharingan\nIncreases main character's resistance to ignore defense by 40%.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351953526049472674/1351965360504701049"
+      },
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:ninja_source_1351953526049472674:aw1",
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "editorial_notes": [
+    {
+      "field": "effects",
+      "source": "Intake + user import policy, 2026-10-03",
+      "validation": "Source retained; pending mechanics excluded from static totals",
+      "note": "These source clauses require additional representation. Their supported contributions are structured; remaining target/stat semantics stay documented and are excluded from static totals: Increases all allies' speed by 118%, hp by 40%, attack by 30%, final damage reduction by 30%, and resistance to ignore defense by 40%.\nIncreases main character's resistance to ignore defense by 40%."
+    }
+  ],
+  "biography": "A member of the new Class 7 of the Konoha Village Ninja School, she inherited her mother Sakura's extraordinary strength and fortitude, as well as her father Sasuke's calmness and sharpness. She aspires to become a Hokage.",
+  "catalogue_identity": {
+    "namespace": "discord-role-thread",
+    "key": "1351953526049472674"
+  },
+  "release_year": 2025,
+  "release_month": 1,
+  "rating": "SSR"
+}

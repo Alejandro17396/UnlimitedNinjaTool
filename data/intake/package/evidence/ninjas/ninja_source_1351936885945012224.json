@@ -1,0 +1,1152 @@
+{
+  "release_month": 9,
+  "release_year": 2021,
+  "release_order_name": "Hotaru",
+  "intake_name": "Hotaru",
+  "role": "Assaulter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457448641003720",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457448641003720",
+      "posted_at": "2025-10-16T18:59:55.212Z",
+      "raw_English_line": "Hotaru (September 2021)"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351936885945012224",
+      "message_id": "1356203604566085756",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756",
+      "posted_at": "2025-03-31T09:48:56.373Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351936885945012224",
+      "message_id": "1356390910635540676",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356390910635540676",
+      "posted_at": "2025-03-31T22:13:13.620Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351936885945012224",
+      "message_id": "1356390961298538617",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356390961298538617",
+      "posted_at": "2025-03-31T22:13:25.699Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "HotaruStats.png",
+      "relative_path": "sources\\HotaruStats.png",
+      "message_id": "1356390910635540676",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356390910635540676",
+      "posted_at": "2025-03-31T22:13:13.620Z",
+      "attachment_id": "1356390910820225214",
+      "download_url": "https://cdn.discordapp.com/attachments/1351936885945012224/1356390910820225214/HotaruStats.png?ex=6ac0d539&is=6abf83b9&hm=8a049222c843bc85948cdeda0abf6f95e97cd86b5f58def62838b1a0959c0460&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351936885945012224/1356390910820225214/HotaruStats.png",
+      "sha256": "7ee9697f0abe9f8ab93b19ad11f83254e68f27b0c4323bc7ea415720185402e0",
+      "bytes": 253911,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\HotaruStats.png",
+      "format": "PNG",
+      "width": 390,
+      "height": 386,
+      "frames": 1
+    },
+    {
+      "filename": "Hotaru_Satk_optimised.gif",
+      "relative_path": "skill\\Hotaru_Satk_optimised.gif",
+      "message_id": "1356390961298538617",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356390961298538617",
+      "posted_at": "2025-03-31T22:13:25.699Z",
+      "attachment_id": "1356390960983969903",
+      "download_url": "https://cdn.discordapp.com/attachments/1351936885945012224/1356390960983969903/Hotaru_Satk_optimised.gif?ex=6ac0d545&is=6abf83c5&hm=f12e297219b68ee7b4400221aa35ed861e6f628dc7efcc76d303617e7ecedd91&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351936885945012224/1356390960983969903/Hotaru_Satk_optimised.gif",
+      "sha256": "436b94ca31832d5c677fca28b39e21937eab7f338248f80f5419c0f85b469259",
+      "bytes": 21959454,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Hotaru_Satk_optimised.gif",
+      "format": "GIF",
+      "width": 1000,
+      "height": 515,
+      "frames": 130
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-05",
+    "DG-08",
+    "DG-18",
+    "DG-26"
+  ],
+  "source_issues": [
+    "S2021-05"
+  ],
+  "thread_name": "Hotaru",
+  "thread_id": "1351936885945012224",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900295592017944",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1356203604566085756",
+      "postedAt": "2025-03-31T09:48:56.373Z",
+      "downloads": [],
+      "messageLink": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756",
+      "raw_English_file": "sources\\1356203604566085756-raw-English.txt",
+      "sha256": "82b17b8abf37bed6cb89caeca3ca904dd0360a13430e22f280087fe8d9bca70f",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "ninja": "Hotaru",
+      "release_year": 2021,
+      "release_month": 9,
+      "role": "Assaulter",
+      "line": 1,
+      "raw_English": "Wild Water Wave",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756",
+      "message_id": "1356203604566085756",
+      "raw_English_file": "Assaulter\\Hotaru\\sources\\1356203604566085756-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [],
+      "percent_literals": [],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Hotaru",
+      "release_year": 2021,
+      "release_month": 9,
+      "role": "Assaulter",
+      "line": 2,
+      "raw_English": "Increases self agility, hp, and force (60%), 86% speed, 60% damage rate, and 70% avoid injury.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756",
+      "message_id": "1356203604566085756",
+      "raw_English_file": "Assaulter\\Hotaru\\sources\\1356203604566085756-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "Retained pilot clarification; VOCABULARY.md"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "force",
+          "canonical_concept": "Force",
+          "identity": "stat:force",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "60%",
+        "86%",
+        "60%",
+        "70%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Hotaru",
+      "release_year": 2021,
+      "release_month": 9,
+      "role": "Assaulter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 112%, and damage rate by 25%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756",
+      "message_id": "1356203604566085756",
+      "raw_English_file": "Assaulter\\Hotaru\\sources\\1356203604566085756-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "112%",
+        "25%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Hotaru",
+      "release_year": 2021,
+      "release_month": 9,
+      "role": "Assaulter",
+      "line": 4,
+      "raw_English": "Increases ally vanguard/assaulters/supporters hp by 30/30/40%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756",
+      "message_id": "1356203604566085756",
+      "raw_English_file": "Assaulter\\Hotaru\\sources\\1356203604566085756-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "30/30/40%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Hotaru",
+      "release_year": 2021,
+      "release_month": 9,
+      "role": "Assaulter",
+      "line": 5,
+      "raw_English": "Increases ally vanguard/assaulters/supporters defenses by 35/35/50%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756",
+      "message_id": "1356203604566085756",
+      "raw_English_file": "Assaulter\\Hotaru\\sources\\1356203604566085756-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "Confirmed generic defensive modifier; ordinary plural normalization"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Generic Defense affects Physical Defense and Strategy Defense. Specific defense modifiers remain specific; no stat:defense created.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "Pilot / user2020section25 / DG-02"
+        }
+      ],
+      "percent_literals": [
+        "35/35/50%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Hotaru",
+      "release_year": 2021,
+      "release_month": 9,
+      "role": "Assaulter",
+      "line": 6,
+      "raw_English": "Decreases enemies' attack by 30%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756",
+      "message_id": "1356203604566085756",
+      "raw_English_file": "Assaulter\\Hotaru\\sources\\1356203604566085756-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Attack is the generic modifier affecting Physical Attack and Strategy Attack; raw scalar/target retained. No application propagation implemented.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "Pilot / user2020section25 / DG-01"
+        }
+      ],
+      "percent_literals": [
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Hotaru",
+      "release_year": 2021,
+      "release_month": 9,
+      "role": "Assaulter",
+      "line": 7,
+      "raw_English": "Immune to 10% enemy attack, 55% control rate, 150% reflect rate, chaos, charm, and death seed.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756",
+      "message_id": "1356203604566085756",
+      "raw_English_file": "Assaulter\\Hotaru\\sources\\1356203604566085756-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "Control Rate",
+          "identity": "stat:control_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "charm",
+          "canonical_concept": "Charm",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "K07"
+        },
+        {
+          "raw_term": "chaos",
+          "canonical_concept": "Chaos",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "K06"
+        },
+        {
+          "raw_term": "150% reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "Pilot confirmed reflect damage/rate wording; existing vocabulary"
+        },
+        {
+          "raw_term": "10% enemy attack",
+          "canonical_concept": "Weaken Enemy Attack",
+          "identity": "stat:weaken_enemy_attack",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "PROJECT_EXISTING exact template; distinct from Attack Reduction Resistance"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K06",
+          "interpretation": "Chaos stays a distinct cleansable self-attack CC. Charm does not become Chaos identity.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K06"
+        },
+        {
+          "rule_id": "K07",
+          "interpretation": "Charm is uncleansable self-attack/chaos-like CC. Offensive modifiers are source-specific; no universal strength.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K07"
+        },
+        {
+          "interpretation": "Immune to10% enemy attack is existing Weaken Enemy Attack template; do not substitute Attack Reduction Resistance.",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "Current vocabulary confirmed alias"
+        }
+      ],
+      "percent_literals": [
+        "10%",
+        "55%",
+        "150%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Hotaru",
+      "release_year": 2021,
+      "release_month": 9,
+      "role": "Assaulter",
+      "line": 11,
+      "raw_English": "After being attacked, 30% chance to make ally supporters enter super dodge for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756",
+      "message_id": "1356203604566085756",
+      "raw_English_file": "Assaulter\\Hotaru\\sources\\1356203604566085756-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "super dodge",
+          "canonical_concept": "Super Dodge",
+          "identity": "status:super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K17",
+          "interpretation": "Super Dodge and S-Super Dodge are protection states, distinct from Dodge Rate. Documented protection/removal/bypass applies; source chance/duration retained.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K17"
+        },
+        {
+          "rule_id": "C2021-10",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          },
+          "interpretation": "Exact source effect now USER_CONFIRMED_CURRENT. Chance scope: SHARED_ACTIVATION. No generalization to other cases.",
+          "confirmed_components": {
+            "trigger": "AFTER_BEING_ATTACKED",
+            "status": "Super Dodge",
+            "target": {
+              "side": "ALLY",
+              "role": "Supporter"
+            },
+            "base_chance_percent": 30,
+            "duration_rounds": 2
+          },
+          "chance_scope": "SHARED_ACTIVATION",
+          "resolved_review_item": "U2021-05"
+        }
+      ],
+      "percent_literals": [
+        "30%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ],
+      "probability_metadata": {
+        "confirmed_components": {
+          "trigger": "AFTER_BEING_ATTACKED",
+          "status": "Super Dodge",
+          "target": {
+            "side": "ALLY",
+            "role": "Supporter"
+          },
+          "base_chance_percent": 30,
+          "duration_rounds": 2
+        },
+        "chance_scope": "SHARED_ACTIVATION",
+        "provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        },
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "resolved_review_item": "U2021-05"
+      }
+    },
+    {
+      "ninja": "Hotaru",
+      "release_year": 2021,
+      "release_month": 9,
+      "role": "Assaulter",
+      "line": 12,
+      "raw_English": "Increases all allies' healing rate by 40%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756",
+      "message_id": "1356203604566085756",
+      "raw_English_file": "Assaulter\\Hotaru\\sources\\1356203604566085756-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "healing rate",
+          "canonical_concept": "Healing Rate",
+          "identity": "stat:healing_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "40%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Hotaru",
+      "release_year": 2021,
+      "release_month": 9,
+      "role": "Assaulter",
+      "line": 14,
+      "raw_English": "Normal Skill",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756",
+      "message_id": "1356203604566085756",
+      "raw_English_file": "Assaulter\\Hotaru\\sources\\1356203604566085756-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K26",
+          "interpretation": "Fury determines Normal/Special variants; >=100 permits Special unless Silence/Seal. No consumption/reset rule invented.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K26"
+        }
+      ],
+      "percent_literals": [],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Hotaru",
+      "release_year": 2021,
+      "release_month": 9,
+      "role": "Assaulter",
+      "line": 17,
+      "raw_English": "Charms 1 random enemy for 2 rounds, and 35% chance to charm another enemy for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756",
+      "message_id": "1356203604566085756",
+      "raw_English_file": "Assaulter\\Hotaru\\sources\\1356203604566085756-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "charm",
+          "canonical_concept": "Charm",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "K07"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K05",
+          "interpretation": "Any stated CC application rate is BASE chance before Control Rate/CC Resistance; independent per target and per status. Preserve raw target/duration including chances above100%; do not clamp. Buff/penetration proc scopes separately unresolved.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K05"
+        },
+        {
+          "rule_id": "K07",
+          "interpretation": "Charm is uncleansable self-attack/chaos-like CC. Offensive modifiers are source-specific; no universal strength.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K07"
+        }
+      ],
+      "percent_literals": [
+        "35%"
+      ],
+      "duration_literal": [
+        "for 2 rounds",
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Hotaru",
+      "release_year": 2021,
+      "release_month": 9,
+      "role": "Assaulter",
+      "line": 18,
+      "raw_English": "Applies safeguard to enemies with 120% rate for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756",
+      "message_id": "1356203604566085756",
+      "raw_English_file": "Assaulter\\Hotaru\\sources\\1356203604566085756-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "safeguard",
+          "canonical_concept": "Safeguard",
+          "identity": "status:safeguard",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K20",
+          "interpretation": "DoT uses source Attack at affected turn start. Rate is damage coefficient, not CC application probability. Split/Scorching Flame/Burst/Safeguard/Bleed are cleansable; Incinerate uncleansable. Recovery ordering UNKNOWN.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K20"
+        }
+      ],
+      "percent_literals": [
+        "120%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Hotaru",
+      "release_year": 2021,
+      "release_month": 9,
+      "role": "Assaulter",
+      "line": 19,
+      "raw_English": "Decreases enemies' s.attack by 30% for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756",
+      "message_id": "1356203604566085756",
+      "raw_English_file": "Assaulter\\Hotaru\\sources\\1356203604566085756-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "s.attack",
+          "canonical_concept": "S.Attack",
+          "identity": "stat:s_attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K23",
+          "interpretation": "Block Rate is opposed by S.Attack, which is distinct from Attack and Strategy Attack. Explicit over-cap values are not clamped.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K23"
+        }
+      ],
+      "percent_literals": [
+        "30%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Hotaru",
+      "release_year": 2021,
+      "release_month": 9,
+      "role": "Assaulter",
+      "line": 21,
+      "raw_English": "Charm",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756",
+      "message_id": "1356203604566085756",
+      "raw_English_file": "Assaulter\\Hotaru\\sources\\1356203604566085756-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "Charm",
+          "canonical_concept": "Charm",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "K07"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K05",
+          "interpretation": "Any stated CC application rate is BASE chance before Control Rate/CC Resistance; independent per target and per status. Preserve raw target/duration including chances above100%; do not clamp. Buff/penetration proc scopes separately unresolved.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K05"
+        },
+        {
+          "rule_id": "K07",
+          "interpretation": "Charm is uncleansable self-attack/chaos-like CC. Offensive modifiers are source-specific; no universal strength.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K07"
+        }
+      ],
+      "percent_literals": [],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Hotaru",
+      "release_year": 2021,
+      "release_month": 9,
+      "role": "Assaulter",
+      "line": 22,
+      "raw_English": "Uncleansable chaos effect, and increases final damage and damage rate by 160%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756",
+      "message_id": "1356203604566085756",
+      "raw_English_file": "Assaulter\\Hotaru\\sources\\1356203604566085756-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "final damage",
+          "canonical_concept": "Final Damage",
+          "identity": "stat:final_damage",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "chaos",
+          "canonical_concept": "Chaos",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "K06"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K05",
+          "interpretation": "Any stated CC application rate is BASE chance before Control Rate/CC Resistance; independent per target and per status. Preserve raw target/duration including chances above100%; do not clamp. Buff/penetration proc scopes separately unresolved.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K05"
+        },
+        {
+          "rule_id": "K06",
+          "interpretation": "Chaos stays a distinct cleansable self-attack CC. Charm does not become Chaos identity.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K06"
+        }
+      ],
+      "percent_literals": [
+        "160%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Hotaru",
+      "release_year": 2021,
+      "release_month": 9,
+      "role": "Assaulter",
+      "line": 24,
+      "raw_English": "Special Skill",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756",
+      "message_id": "1356203604566085756",
+      "raw_English_file": "Assaulter\\Hotaru\\sources\\1356203604566085756-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K26",
+          "interpretation": "Fury determines Normal/Special variants; >=100 permits Special unless Silence/Seal. No consumption/reset rule invented.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K26"
+        }
+      ],
+      "percent_literals": [],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Hotaru",
+      "release_year": 2021,
+      "release_month": 9,
+      "role": "Assaulter",
+      "line": 26,
+      "raw_English": "Incinerates enemies with 120% rate for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756",
+      "message_id": "1356203604566085756",
+      "raw_English_file": "Assaulter\\Hotaru\\sources\\1356203604566085756-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K20",
+          "interpretation": "DoT uses source Attack at affected turn start. Rate is damage coefficient, not CC application probability. Split/Scorching Flame/Burst/Safeguard/Bleed are cleansable; Incinerate uncleansable. Recovery ordering UNKNOWN.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K20"
+        }
+      ],
+      "percent_literals": [
+        "120%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Hotaru",
+      "release_year": 2021,
+      "release_month": 9,
+      "role": "Assaulter",
+      "line": 27,
+      "raw_English": "Applies painful will to enemies for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756",
+      "message_id": "1356203604566085756",
+      "raw_English_file": "Assaulter\\Hotaru\\sources\\1356203604566085756-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "painful will",
+          "canonical_concept": "Painful Will",
+          "identity": "status:painful_will",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Hotaru",
+      "release_year": 2021,
+      "release_month": 9,
+      "role": "Assaulter",
+      "line": 28,
+      "raw_English": "Heals all allies with 100% rate.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756",
+      "message_id": "1356203604566085756",
+      "raw_English_file": "Assaulter\\Hotaru\\sources\\1356203604566085756-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K03",
+          "interpretation": "Direct heal = source/applier Attack x stated coefficient, before other healing modifiers. Not a Healing Rate stat modification.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K03",
+          "coefficient_percent": 100,
+          "basis": "SOURCE_ATTACK"
+        }
+      ],
+      "percent_literals": [
+        "100%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Hotaru",
+      "release_year": 2021,
+      "release_month": 9,
+      "role": "Assaulter",
+      "line": 29,
+      "raw_English": "Increases 3 random allies' defenses by 500% for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756",
+      "message_id": "1356203604566085756",
+      "raw_English_file": "Assaulter\\Hotaru\\sources\\1356203604566085756-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "Confirmed generic defensive modifier; ordinary plural normalization"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Generic Defense affects Physical Defense and Strategy Defense. Specific defense modifiers remain specific; no stat:defense created.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "Pilot / user2020section25 / DG-02"
+        }
+      ],
+      "percent_literals": [
+        "500%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Hotaru",
+      "release_year": 2021,
+      "release_month": 9,
+      "role": "Assaulter",
+      "line": 30,
+      "raw_English": "Decreases enemies' attack by 30% for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756",
+      "message_id": "1356203604566085756",
+      "raw_English_file": "Assaulter\\Hotaru\\sources\\1356203604566085756-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Attack is the generic modifier affecting Physical Attack and Strategy Attack; raw scalar/target retained. No application propagation implemented.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "Pilot / user2020section25 / DG-01"
+        }
+      ],
+      "percent_literals": [
+        "30%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Hotaru",
+      "release_year": 2021,
+      "release_month": 9,
+      "role": "Assaulter",
+      "line": 31,
+      "raw_English": "Restores 100 fury for all allies except self.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756",
+      "message_id": "1356203604566085756",
+      "raw_English_file": "Assaulter\\Hotaru\\sources\\1356203604566085756-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Fury is a resource, not one of the six global damage modifiers; restoration/reduction numbers are resource amounts as stated.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "K26 / raw source"
+        }
+      ],
+      "percent_literals": [],
+      "duration_literal": []
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900295592017944",
+    "thread_id": "1351936885945012224",
+    "thread_name": "Hotaru",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900295592017944/1351936885945012224",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356203784044548126",
+      "postedAt": "2025-03-31T09:49:39.164Z",
+      "excludedLanguage": "Spanish duplicate",
+      "downloads": [],
+      "messageLink": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203784044548126"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "skill_name": "PARTIAL_CARD_NAME",
+    "talent_name": "FOUND",
+    "talent_awakening": "FOUND",
+    "skill_awakening": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "separate_awakening_image": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "core_source_set": "COMPLETE"
+  },
+  "portrait": {
+    "status": "EXTRACTED",
+    "relative_path": "portrait\\Hotaru portrait.png",
+    "source_relative_path": "sources\\HotaruStats.png",
+    "source_sha256": "7ee9697f0abe9f8ab93b19ad11f83254e68f27b0c4323bc7ea415720185402e0",
+    "sha256": "93b8449a03330f7fb839f0420d8ec7f064febc2e5f0adb23084d1ad2919b8dc5",
+    "crop_box": [
+      26,
+      28,
+      102,
+      95
+    ],
+    "method": "Individually inspected portrait region; PIL crop; no resizing or original rewrite.",
+    "derivative": true
+  },
+  "image_reading": {
+    "name": "Hotaru",
+    "type": "Taijutsu",
+    "formation": "Assaulter",
+    "bio": "A descendant of the Tsuchigumo clan, the granddaughter of the former leader of the Tsuchigumo clan – En no Gyuja, also Utakata's student. She has the Tsuchigumo clan's kinjutsu engraved on her back.",
+    "talent": "Wild Water Wave",
+    "skill_visible": "Halloween: Call of Dracul",
+    "skill_visibility": "TRUNCATED",
+    "language": "English",
+    "source_relative_path": "sources\\HotaruStats.png",
+    "source_message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356390910635540676",
+    "source_sha256": "7ee9697f0abe9f8ab93b19ad11f83254e68f27b0c4323bc7ea415720185402e0",
+    "reading_method": "Manual visual inspection; original authoritative for every visible field.",
+    "rating": "SSS",
+    "base_stats": {
+      "Force": {
+        "value": 40000,
+        "Growth Rate": 40
+      },
+      "Chakra": {
+        "value": 25000,
+        "Growth Rate": 25
+      },
+      "Agility": {
+        "value": 38000,
+        "Growth Rate": 38
+      },
+      "HP": {
+        "value": 420000,
+        "Growth Rate": 42
+      }
+    }
+  },
+  "captured_sections": [
+    {
+      "raw_heading": "Wild Water Wave",
+      "kind": "TALENT",
+      "start_line": 1,
+      "end_line": 8,
+      "raw_English": "Wild Water Wave\nIncreases self agility, hp, and force (60%), 86% speed, 60% damage rate, and 70% avoid injury.\nIncreases all allies' speed by 112%, and damage rate by 25%.\nIncreases ally vanguard/assaulters/supporters hp by 30/30/40%.\nIncreases ally vanguard/assaulters/supporters defenses by 35/35/50%.\nDecreases enemies' attack by 30%.\nImmune to 10% enemy attack, 55% control rate, 150% reflect rate, chaos, charm, and death seed.\n",
+      "source_message": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756"
+    },
+    {
+      "raw_heading": "Talent Awakening 1",
+      "kind": "TALENT_AWAKENING",
+      "start_line": 9,
+      "end_line": 13,
+      "raw_English": "Talent Awakening 1\n\nAfter being attacked, 30% chance to make ally supporters enter super dodge for 2 rounds.\nIncreases all allies' healing rate by 40%.\n",
+      "source_message": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756"
+    },
+    {
+      "raw_heading": "Normal Skill",
+      "kind": "NORMAL_SKILL",
+      "start_line": 14,
+      "end_line": 20,
+      "raw_English": "Normal Skill\nAttacks 3 random enemies with 450% growth rate.\nDispels enemies' buffs.\nCharms 1 random enemy for 2 rounds, and 35% chance to charm another enemy for 2 rounds.\nApplies safeguard to enemies with 120% rate for 2 rounds.\nDecreases enemies' s.attack by 30% for 2 rounds.\n",
+      "source_message": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756"
+    },
+    {
+      "raw_heading": "Charm",
+      "kind": "STATUS_DETAIL",
+      "start_line": 21,
+      "end_line": 23,
+      "raw_English": "Charm\nUncleansable chaos effect, and increases final damage and damage rate by 160%.\n",
+      "source_message": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756"
+    },
+    {
+      "raw_heading": "Special Skill",
+      "kind": "SPECIAL_SKILL",
+      "start_line": 24,
+      "end_line": 31,
+      "raw_English": "Special Skill\nAttacks enemies with 300% growth rate.\nIncinerates enemies with 120% rate for 2 rounds.\nApplies painful will to enemies for 2 rounds.\nHeals all allies with 100% rate.\nIncreases 3 random allies' defenses by 500% for 2 rounds.\nDecreases enemies' attack by 30% for 2 rounds.\nRestores 100 fury for all allies except self.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756"
+    }
+  ],
+  "base_skill_names": [],
+  "skill_variants": {
+    "labels": [
+      "Normal Skill",
+      "Special Skill"
+    ],
+    "selection": "Fury >=100 permits Special; Silence/Seal force Normal; do not execute both simultaneously.",
+    "knowledge_status": "USER_CONFIRMED",
+    "evidence_rule": "K26",
+    "consumption_or_reset": "UNKNOWN"
+  },
+  "image_skill_name": "Halloween: Call of Dracul",
+  "talent_name": "Wild Water Wave",
+  "residual_review_items": [],
+  "interpretation_status": "RECONCILED_CONFIRMED_CURRENT_SEMANTICS",
+  "review_status_reason": "Previously accepted batch remains REVIEWED. Latest 2023 user clarifications applied; active specific residuals: None. Earlier provisional decisions preserved in history.",
+  "recognized_term_count": 29,
+  "research_references": [
+    "batches\\2021\\research\\2021-auxiliary-evidence.json",
+    "batches\\2021\\vocabulary-evidence.json"
+  ],
+  "Charm_source_specific_modifiers": {
+    "Final Damage_percent": 160,
+    "Damage Rate_percent": 160,
+    "source_scope": "Only this applying ninja; not universal.",
+    "source_message_link": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756",
+    "knowledge_status": "ROLE_SOURCE / GUIDE_CONFIRMED"
+  },
+  "acquisition_review_items": [
+    "R2021-09"
+  ],
+  "resolved_review_items": [
+    "R2021-09"
+  ],
+  "partially_resolved_review_items": [],
+  "reconciliation": {
+    "run_id": "2021-RECONCILIATION-2026-10-02",
+    "date": "2026-10-02",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "user_acceptance": "ACCEPTED",
+    "provenance_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md",
+    "knowledge_rules_file": "batches/2021/reconciliation/confirmed-rules.json",
+    "original_question_history": "batches/2021/reconciliation/review-resolution-history.json",
+    "review_decisions": [
+      {
+        "id": "R2021-09",
+        "status": "RESOLVED",
+        "resolution_rule_ids": [
+          "C2021-09",
+          "C2021-10"
+        ],
+        "active_details": [],
+        "supplemental_resolution_provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      }
+    ],
+    "active_review_questions": [],
+    "active_residual_questions": 1,
+    "blocking_review_questions": 0,
+    "no_application_import": true,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "source_issues_preserved": [
+      "S2021-05"
+    ],
+    "general_normalization_rules": [
+      "C2021-10",
+      "C2021-12",
+      "C2021-13"
+    ],
+    "history_snapshot": "batches/2021/reconciliation/pre-reconciliation/Assaulter\\Hotaru\\manifest.json",
+    "acceptance_provenance": {
+      "knowledge_status": "USER_CONFIRMED",
+      "source": "Direct user acceptance in current conversation",
+      "phase": "2021 ADMINISTRATIVE CLOSURE",
+      "date": "2026-10-02",
+      "recorded_at_utc": "2026-10-02T13:28:25.288971+00:00",
+      "user_acceptance": "ACCEPTED",
+      "acquisition": "COMPLETE",
+      "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+      "active_residual_2020_questions": 4,
+      "active_residual_2021_questions": 6,
+      "blocking_review_questions": 0,
+      "known_domain_gaps": 33,
+      "ready_to_proceed_to_2022_acquisition": "YES",
+      "next_year_authorized": false,
+      "next_year_started": false,
+      "residual_policy": "Keep residual UNKNOWN details and USER_PROVISIONAL interpretations separate from confirmed vocabulary. Do not investigate residuals separately. When future batch official evidence resolves a residual: capture evidence, resolve residual, update vocabulary if appropriate, retroactively patch affected Intake manifests, preserving provenance and history.",
+      "evidence_file": "batches/2021/acceptance/USER-ACCEPTANCE.md"
+    },
+    "current_active_review_questions": [],
+    "subsequent_reconciliation_provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    }
+  },
+  "reviewed_at": "2026-10-02",
+  "subsequent_reconciliations": [
+    {
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      },
+      "before_manifest": "batches/2023/reconciliation/before/Assaulter\\Hotaru\\manifest.json",
+      "raw_and_assets_unchanged": true
+    }
+  ]
+}

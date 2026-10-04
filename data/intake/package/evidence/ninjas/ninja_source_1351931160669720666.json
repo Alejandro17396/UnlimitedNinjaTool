@@ -1,0 +1,940 @@
+{
+  "release_month": 5,
+  "release_year": 2020,
+  "release_order_name": "Sage Dragon Kabuto",
+  "intake_name": "Sage Dragon Kabuto",
+  "role": "Supporter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457448641003720",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457448641003720",
+      "posted_at": "2025-10-16T18:59:55.212Z",
+      "raw_English_line": "Sage Dragon Kabuto (May 2020)"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351931160669720666",
+      "message_id": "1356337673375187034",
+      "message_link": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "posted_at": "2025-03-31T18:41:40.868Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351931160669720666",
+      "message_id": "1358712389859803238",
+      "message_link": "https://discord.com/channels/606786856411201566/1351931160669720666/1358712389859803238",
+      "posted_at": "2025-04-07T07:57:57.398Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351931160669720666",
+      "message_id": "1358712511913791579",
+      "message_link": "https://discord.com/channels/606786856411201566/1351931160669720666/1358712511913791579",
+      "posted_at": "2025-04-07T07:58:26.498Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "unknown.png",
+      "relative_path": "sources\\unknown.png",
+      "message_id": "1358712389859803238",
+      "message_link": "https://discord.com/channels/606786856411201566/1351931160669720666/1358712389859803238",
+      "posted_at": "2025-04-07T07:57:57.398Z",
+      "attachment_id": "1358712389947887720",
+      "download_url": "https://cdn.discordapp.com/attachments/1351931160669720666/1358712389947887720/unknown.png?ex=6ac00cc5&is=6abebb45&hm=1ea110d810d3e025e0bec85c08639c2f67a0769edd77ed22df303738dcfd27bb&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351931160669720666/1358712389947887720/unknown.png",
+      "sha256": "3c5e0cc2c913d434ff692187d556a34da39155e780a9203ddbb6285ef3f30e89",
+      "bytes": 286130,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\unknown.png",
+      "format": "PNG",
+      "width": 392,
+      "height": 387,
+      "frames": 1
+    },
+    {
+      "filename": "kabuto_un.gif",
+      "relative_path": "skill\\kabuto_un.gif",
+      "message_id": "1358712511913791579",
+      "message_link": "https://discord.com/channels/606786856411201566/1351931160669720666/1358712511913791579",
+      "posted_at": "2025-04-07T07:58:26.498Z",
+      "attachment_id": "1358712511767117946",
+      "download_url": "https://cdn.discordapp.com/attachments/1351931160669720666/1358712511767117946/kabuto_un.gif?ex=6ac00ce2&is=6abebb62&hm=5d99c68fabb184a88fa4708b16065ade2ae9a78373b42a945d01b12dce9e43d0&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351931160669720666/1358712511767117946/kabuto_un.gif",
+      "sha256": "32bd4f5fe3b7b16be5bb3eafc19c3a5270e19ac462ade871b880fb85fc251b55",
+      "bytes": 11717119,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\kabuto_un.gif",
+      "format": "GIF",
+      "width": 1253,
+      "height": 644,
+      "frames": 86
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-07",
+    "DG-08",
+    "DG-12",
+    "DG-16"
+  ],
+  "source_issues": [
+    "SI-01",
+    "SI-02"
+  ],
+  "thread_name": "Sage Dragon Kabuto",
+  "thread_id": "1351931160669720666",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900359312015431",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1356337673375187034",
+      "postedAt": "2025-03-31T18:41:40.868Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_English_file": "sources\\1356337673375187034-raw-English.txt",
+      "sha256": "ccc825a64e114a3f09b783ab47c39c23d9286034750d193e11ff5158d8453df8",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "raw_term": "Chakra",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:chakra",
+      "category": "ATTRIBUTE",
+      "raw_English": "Increases self agility, chakra, and hp, 89% speed, 60% damage rate, and 60% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Agility",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:agility",
+      "category": "ATTRIBUTE",
+      "raw_English": "Increases self agility, chakra, and hp, 89% speed, 60% damage rate, and 60% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases self agility, chakra, and hp, 89% speed, 60% damage rate, and 60% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases all allies' speed by 114%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 3,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases self agility, chakra, and hp, 89% speed, 60% damage rate, and 60% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "Every 8% hp loss, increases all allies' (except self) ignore defense by 10%, and control rate by 10%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 6,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "Once per battle, reanimates with 60% hp.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 7,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:attack",
+      "category": "RATE_STAT",
+      "raw_English": "Decreases enemy vanguard/assaulters/supporters' attack by 20/35/30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 4,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:attack",
+      "category": "RATE_STAT",
+      "raw_English": "Increases ally vanguard's damage rate by 40%, and all allies' attack by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 5,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:attack",
+      "category": "RATE_STAT",
+      "raw_English": "Increases ally assaulters' and supporters' attack by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 18,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Damage Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:damage_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases self agility, chakra, and hp, 89% speed, 60% damage rate, and 60% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Damage Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:damage_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases ally vanguard's damage rate by 40%, and all allies' attack by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 5,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Control Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:control_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Every 8% hp loss, increases all allies' (except self) ignore defense by 10%, and control rate by 10%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 6,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Ignore Defense",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:ignore_defense",
+      "category": "RATE_STAT",
+      "raw_English": "Every 8% hp loss, increases all allies' (except self) ignore defense by 10%, and control rate by 10%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 6,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Healing Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:healing_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Decreases enemies' healing rate by 40%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 12,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Blind",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:blind",
+      "category": "STATUS",
+      "raw_English": "Immune to 150% reflect rate, imprison, blind, and death seed.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 8,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "canonical_concept": "Blind",
+        "removal_policy": "UNCLEANSABLE",
+        "knowledge_status": "USER_CONFIRMED / GUIDE_CONFIRMED",
+        "rule": "K33"
+      }
+    },
+    {
+      "raw_term": "Blind",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:blind",
+      "category": "STATUS",
+      "raw_English": "100% rate to chaos and 80% rate to blind enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 15,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "canonical_concept": "Blind",
+        "removal_policy": "UNCLEANSABLE",
+        "knowledge_status": "USER_CONFIRMED / GUIDE_CONFIRMED",
+        "rule": "K33"
+      }
+    },
+    {
+      "raw_term": "Imprison",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:imprison",
+      "category": "STATUS",
+      "raw_English": "Immune to 150% reflect rate, imprison, blind, and death seed.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 8,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "canonical_concept": "Imprison",
+        "removal_policy": "UNCLEANSABLE",
+        "knowledge_status": "USER_CONFIRMED / GUIDE_CONFIRMED",
+        "rule": "K33"
+      }
+    },
+    {
+      "raw_term": "Death Seed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:death_seed",
+      "category": "STATUS",
+      "raw_English": "Immune to 150% reflect rate, imprison, blind, and death seed.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 8,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Avoid Injury",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:avoid_injury",
+      "category": "STAT",
+      "raw_English": "Increases self agility, chakra, and hp, 89% speed, 60% damage rate, and 60% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 2,
+      "evidence": "Explicit user confirmation; pilot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Immune to X% reflect rate",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:reflect_resistance",
+      "raw_English": "Immune to 150% reflect rate, imprison, blind, and death seed.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 8,
+      "evidence": "Registered resistance wording; bare reflecting damage is not remapped."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Attack affects Physical Attack and Strategy Attack; specific Attack stats affect only themselves.",
+      "domain_gap": "DG-01",
+      "raw_English": "Decreases enemy vanguard/assaulters/supporters' attack by 20/35/30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 4,
+      "evidence": "User batch instruction 25; pilot/application audit.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Attack affects Physical Attack and Strategy Attack; specific Attack stats affect only themselves.",
+      "domain_gap": "DG-01",
+      "raw_English": "Increases ally vanguard's damage rate by 40%, and all allies' attack by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 5,
+      "evidence": "User batch instruction 25; pilot/application audit.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Attack affects Physical Attack and Strategy Attack; specific Attack stats affect only themselves.",
+      "domain_gap": "DG-01",
+      "raw_English": "Increases ally assaulters' and supporters' attack by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 18,
+      "evidence": "User batch instruction 25; pilot/application audit.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Revival / Reanimation",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Returns the ninja to life; Kabuto states once per battle with 60% HP.",
+      "domain_gap": "DG-07",
+      "raw_English": "Once per battle, reanimates with 60% hp.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 7,
+      "evidence": "User confirmation; current EffectAction read-only.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Chaos",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Cleansable; affected ninja attacks itself. Distinct from uncleansable Charm. Undocumented historical passive interactions are not assumed.",
+      "domain_gap": "DG-08",
+      "raw_English": "100% rate to chaos and 80% rate to blind enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 15,
+      "evidence": "https://discord.com/channels/606786856411201566/1068576616122429610/1074300747157614632",
+      "knowledge_status": "USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Dodge modifier",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Successful normal Dodge avoids direct hit damage, not necessarily attached CC, debuffs, statuses or Pierce. Hit Rate directly counters Dodge Rate. Confirmed simplified example Hit Rate 100%, Dodge Rate 90% gives 10% direct-hit chance. Normal Dodge cap 90%; cap-exceeding skill/passive buffs such as +300/+340 are preserved, not clamped. Hit Rate does not share Dodge's normal cap. Omitted buff duration remains UNKNOWN.",
+      "domain_gap": "DG-12",
+      "raw_English": "Increases ally vanguard's dodge rate by 340%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 17,
+      "evidence": "https://discord.com/channels/606786856411201566/1068576616122429610/1074320087894466581; role messages.",
+      "knowledge_status": "USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "HP-loss threshold buffs",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-01",
+      "raw_English": "Every 8% hp loss, increases all allies' (except self) ignore defense by 10%, and control rate by 10%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 6,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Based on source MAX HP currently missing. Active count = floor(((MAX HP - CURRENT HP) / MAX HP * 100) / threshold_percentage). Healing removes thresholds no longer satisfied; losing HP reactivates them. Multiple crossed thresholds all apply. No historical permanent stacks. A living ninja normally has at most nine 10% thresholds; targets remain source-specific.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K01",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          2
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "CC application rate and roll scope",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-05",
+      "raw_English": "100% rate to chaos and 80% rate to blind enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 15,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Stated rate is BASE APPLICATION CHANCE before Control Rate and CC Resistance. Each target and each different status on a target rolls independently. Preserve chance, status, target and duration; no final CC formula is implemented.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K05",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          6
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "Chaos detailed mechanics",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-06",
+      "raw_English": "100% rate to chaos and 80% rate to blind enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 15,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Cleansable; affected ninja attacks itself. Distinct from uncleansable Charm. Undocumented historical passive interactions are not assumed.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K06",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          7
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "Dodge Rate numeric behavior",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-13",
+      "raw_English": "Increases ally vanguard's dodge rate by 340%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "raw_line": 17,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Successful normal Dodge avoids direct hit damage, not necessarily attached CC, debuffs, statuses or Pierce. Hit Rate directly counters Dodge Rate. Confirmed simplified example Hit Rate 100%, Dodge Rate 90% gives 10% direct-hit chance. Normal Dodge cap 90%; cap-exceeding skill/passive buffs such as +300/+340 are preserved, not clamped. Hit Rate does not share Dodge's normal cap. Omitted buff duration remains UNKNOWN.",
+      "review_resolution_status": "PARTIALLY_RESOLVED",
+      "active_review_questions": [
+        "U2020-04"
+      ],
+      "reconciliation_rule": "K16",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          16,
+          17
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "Dodge Rate buff duration",
+      "classification": "NEEDS_REVIEW",
+      "knowledge_status": "UNKNOWN",
+      "current_mapping": null,
+      "active_review_item": "U2020-04",
+      "parent_review_item": "R2020-13",
+      "raw_English": "Increases ally vanguard's dodge rate by 340%.",
+      "raw_line": 17,
+      "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+      "note": "Numeric behavior and over-cap values are confirmed; no duration is stated for Roshi's +300% or Kabuto's +340% Dodge Rate buffs."
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900359312015431",
+    "thread_id": "1351931160669720666",
+    "thread_name": "Sage Dragon Kabuto",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900359312015431/1351931160669720666",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356337788735197379",
+      "postedAt": "2025-03-31T18:42:08.372Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337788735197379",
+      "excludedLanguage": "Spanish duplicate; English source retained"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1",
+    "Talent Awakening 2"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND_IN_CHINESE_SOURCE_IMAGE",
+    "stats": "FOUND_IN_CHINESE_SOURCE_IMAGE",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "raw_English_kit": "FOUND",
+    "biography_transcription": "NOT_FULLY_TRANSCRIBED; ORIGINAL_IMAGE_PRESERVED",
+    "base_stats_normalization": "PARTIAL; CHINESE_LABELS_NOT_TRANSLATED",
+    "core_source_set": "COMPLETE",
+    "parameter_complete": false
+  },
+  "portrait": {
+    "relative_path": "portrait\\Sage Dragon Kabuto-portrait.png",
+    "source_relative_path": "sources/unknown.png",
+    "source_sha256": "3c5e0cc2c913d434ff692187d556a34da39155e780a9203ddbb6285ef3f30e89",
+    "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1358712389859803238",
+    "crop_box_left_top_right_bottom": [
+      29,
+      28,
+      106,
+      95
+    ],
+    "width": 77,
+    "height": 67,
+    "sha256": "e246cf1e2e933e9b88e6635a4802c9088932052d83eadfd50529fa681da305fd",
+    "method": "Individually inspected source layout; pixel crop without resampling; original unchanged."
+  },
+  "talent_name": "Senpo Distant Shadow",
+  "skill_name": "Senpo White Rage",
+  "source_image_language": "Chinese",
+  "image_reading": {
+    "source": "sources/unknown.png",
+    "source_sha256": "3c5e0cc2c913d434ff692187d556a34da39155e780a9203ddbb6285ef3f30e89",
+    "language": "Chinese",
+    "reading_only": true,
+    "biography": "Available in original source image; not fully transcribed or translated. No invented completion.",
+    "numeric_grid_visual_reading": {
+      "positions": [
+        "top left",
+        "top right",
+        "bottom left",
+        "bottom right"
+      ],
+      "value_and_growth_rate": [
+        [
+          31000,
+          30
+        ],
+        [
+          35000,
+          36
+        ],
+        [
+          35000,
+          36
+        ],
+        [
+          370000,
+          36
+        ]
+      ],
+      "note": "Numeric glyphs only. Chinese field labels remain in the original image; no undocumented English stat-label translation imposed."
+    }
+  },
+  "acquisition_scope": "Primary role thread: every English kit post and every directly relevant image/GIF located in that thread; duplicate Spanish translation excluded. Guide/Resources consulted for mechanics. Fallback asset hunting not necessary because primary original image and GIF found.",
+  "GIF_verification": "SHA256, format, animation frame count, and visually inspected middle-frame contact sheet; no recompression.",
+  "auxiliary_research_reference": "batches/2020/research/2020-auxiliary-evidence.json",
+  "raw_sections": [
+    {
+      "section": "Talent / Passive",
+      "raw_English": "Senpo Distant Shadow\nIncreases self agility, chakra, and hp, 89% speed, 60% damage rate, and 60% avoid injury.\nIncreases all allies' speed by 114%.\nDecreases enemy vanguard/assaulters/supporters' attack by 20/35/30%.\nIncreases ally vanguard's damage rate by 40%, and all allies' attack by 30%.\nEvery 8% hp loss, increases all allies' (except self) ignore defense by 10%, and control rate by 10%.\nOnce per battle, reanimates with 60% hp.\nImmune to 150% reflect rate, imprison, blind, and death seed.",
+      "line_start": 1,
+      "line_end": 8
+    },
+    {
+      "section": "Talent Awakening 1",
+      "raw_English": "Talent Awakening 1\nAfter being hit, has 50% chance to restore all allies' fury by 30.",
+      "line_start": 9,
+      "line_end": 10
+    },
+    {
+      "section": "Talent Awakening 2",
+      "raw_English": "Talent Awakening 2\nDecreases enemies' healing rate by 40%.",
+      "line_start": 11,
+      "line_end": 12
+    },
+    {
+      "section": "Skill",
+      "source_heading": "Senpo White Rage",
+      "raw_English": "Senpo White Rage\nAttacks enemies with 350% growth rate.\n100% rate to chaos and 80% rate to blind enemies for 2 rounds.\nDispels all allies' debuffs.\nIncreases ally vanguard's dodge rate by 340%.\nIncreases ally assaulters' and supporters' attack by 30%.\nRestores 68 self fury, 30 for allies.",
+      "line_start": 13,
+      "line_end": 19
+    }
+  ],
+  "name_field_provenance": {
+    "release_order": "source_messages[0]",
+    "primary_kit_names": "Main source image for Naraka Path Pain; English role message headings for the other eleven. Card naming variants remain separate.",
+    "intake_name": "Release Order spelling; documented official thread-name variants do not rewrite either source."
+  },
+  "reconciliation": {
+    "run_id": "2020-RECONCILIATION-2026-10-02",
+    "date": "2026-10-02",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "user_acceptance": "ACCEPTED",
+    "provenance_file": "batches/2020/reconciliation/USER-CLARIFICATIONS.md",
+    "knowledge_rules_file": "batches/2020/reconciliation/confirmed-rules.json",
+    "original_question_history": "batches/2020/reconciliation/review-resolution-history.json",
+    "review_decisions": [
+      {
+        "id": "R2020-01",
+        "status": "RESOLVED",
+        "rule": "K01",
+        "active_details": []
+      },
+      {
+        "id": "R2020-05",
+        "status": "RESOLVED",
+        "rule": "K05",
+        "active_details": []
+      },
+      {
+        "id": "R2020-06",
+        "status": "RESOLVED",
+        "rule": "K06",
+        "active_details": []
+      },
+      {
+        "id": "R2020-13",
+        "status": "RESOLVED",
+        "rule": "K16",
+        "active_details": [],
+        "supplemental_resolution_rule": "C2021-13",
+        "supplemental_resolution_provenance": {
+          "knowledge_status": "USER_CONFIRMED",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2021 RECONCILIATION",
+          "date": "2026-10-02",
+          "user_sections": [
+            14
+          ],
+          "message_id": null,
+          "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      }
+    ],
+    "normalized_clauses": [
+      {
+        "raw_English": "Every 8% hp loss, increases all allies' (except self) ignore defense by 10%, and control rate by 10%.",
+        "raw_line": 6,
+        "raw_English_file": "Supporter\\Sage Dragon Kabuto\\sources\\1356337673375187034-raw-English.txt",
+        "message_id": "1356337673375187034",
+        "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K01",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                2
+              ],
+              "message_id": null
+            },
+            "interpretation": "Based on source MAX HP currently missing. Active count = floor(((MAX HP - CURRENT HP) / MAX HP * 100) / threshold_percentage). Healing removes thresholds no longer satisfied; losing HP reactivates them. Multiple crossed thresholds all apply. No historical permanent stacks. A living ninja normally has at most nine 10% thresholds; targets remain source-specific.",
+            "threshold_percentage": 8,
+            "threshold_basis": "SOURCE_MAX_HP",
+            "count_formula": "floor(current_missing_max_hp_percentage / threshold_percentage)",
+            "modifiers_per_active_threshold": [
+              {
+                "target": "all allies except self",
+                "concept": "Ignore Defense",
+                "delta_pp": 10
+              },
+              {
+                "target": "all allies except self",
+                "concept": "Control Rate",
+                "delta_pp": 10
+              }
+            ],
+            "reevaluates_with_current_HP": true,
+            "healing_reduces_active_thresholds": true,
+            "historical_stacks": false
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-01"
+        ]
+      },
+      {
+        "raw_English": "100% rate to chaos and 80% rate to blind enemies for 2 rounds.",
+        "raw_line": 15,
+        "raw_English_file": "Supporter\\Sage Dragon Kabuto\\sources\\1356337673375187034-raw-English.txt",
+        "message_id": "1356337673375187034",
+        "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K05",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                6
+              ],
+              "message_id": null
+            },
+            "interpretation": "Stated rate is BASE APPLICATION CHANCE before Control Rate and CC Resistance. Each target and each different status on a target rolls independently. Preserve chance, status, target and duration; no final CC formula is implemented.",
+            "CC_applications": [
+              {
+                "status": "Chaos",
+                "source_wording": "chaos",
+                "base_chance_percent": 100,
+                "target": "enemies",
+                "duration_rounds": 2,
+                "roll_scope": "PER_TARGET",
+                "different_status_rolls": "INDEPENDENT",
+                "removal_policy": "CLEANSABLE",
+                "mechanics_rule": "K06"
+              },
+              {
+                "status": "Blind",
+                "source_wording": "blind",
+                "base_chance_percent": 80,
+                "target": "enemies",
+                "duration_rounds": 2,
+                "roll_scope": "PER_TARGET",
+                "different_status_rolls": "INDEPENDENT",
+                "removal_policy": "UNCLEANSABLE",
+                "mechanics_rule": "K33"
+              }
+            ],
+            "base_chance_before_Control_Rate_and_CC_Resistance": true,
+            "OR_choice_rule": null
+          },
+          {
+            "rule_id": "K06",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                7
+              ],
+              "message_id": null
+            },
+            "interpretation": "Cleansable; affected ninja attacks itself. Distinct from uncleansable Charm. Undocumented historical passive interactions are not assumed.",
+            "canonical_status": "Chaos",
+            "removal_policy": "CLEANSABLE",
+            "behavior": "SELF_ATTACK",
+            "source_use": "STATUS_APPLICATION"
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-05",
+          "R2020-06"
+        ]
+      },
+      {
+        "raw_English": "Increases ally vanguard's dodge rate by 340%.",
+        "raw_line": 17,
+        "raw_English_file": "Supporter\\Sage Dragon Kabuto\\sources\\1356337673375187034-raw-English.txt",
+        "message_id": "1356337673375187034",
+        "source_message": "https://discord.com/channels/606786856411201566/1351931160669720666/1356337673375187034",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K16",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                16,
+                17
+              ],
+              "message_id": null
+            },
+            "interpretation": "Successful normal Dodge avoids direct hit damage, not necessarily attached CC, debuffs, statuses or Pierce. Hit Rate directly counters Dodge Rate. Confirmed simplified example Hit Rate 100%, Dodge Rate 90% gives 10% direct-hit chance. Normal Dodge cap 90%; cap-exceeding skill/passive buffs such as +300/+340 are preserved, not clamped. Hit Rate does not share Dodge's normal cap. Omitted buff duration now resolves to 2 rounds under C2021-13; explicit duration overrides default.",
+            "canonical_concept": "Dodge Rate",
+            "target": "ally vanguard",
+            "delta_pp": 340,
+            "normal_cap_percent": 90,
+            "preserve_full_source_modifier": true,
+            "auto_clamp": false,
+            "duration": 2,
+            "not_Super_Dodge": true,
+            "duration_rounds": 2,
+            "duration_origin": "USER_CONFIRMED_HISTORICAL_DEFAULT",
+            "duration_resolution_provenance": {
+              "knowledge_status": "USER_CONFIRMED",
+              "source": "Direct user clarification in current conversation",
+              "phase": "2021 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                14
+              ],
+              "message_id": null,
+              "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+            },
+            "duration_resolution_rule": "C2021-13"
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-13"
+        ]
+      }
+    ],
+    "active_review_questions": [],
+    "general_knowledge_rules": [
+      "K05",
+      "K09",
+      "K17",
+      "K18",
+      "K20",
+      "K21",
+      "K23",
+      "K26",
+      "K33"
+    ],
+    "no_application_import": true,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "acceptance_provenance": {
+      "knowledge_status": "USER_CONFIRMED",
+      "source": "Direct user acceptance and batch-state correction in current conversation",
+      "date": "2026-10-02",
+      "phase": "2020 RECONCILIATION CLOSURE",
+      "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+      "active_residual_questions": 6,
+      "blocking_review_questions": 0,
+      "ready_to_proceed_to_2021_acquisition": "YES",
+      "next_year_authorized": false,
+      "next_year_started": false,
+      "future_evidence_policy": "When official evidence encountered in future batches resolves a residual item, update VOCABULARY, resolve the open item and retroactively patch affected Intake manifests. Do not separately research or infer answers now."
+    },
+    "blocking_review_questions": 0,
+    "active_residual_questions": 0,
+    "supplemental_reconciliation": {
+      "phase": "2021 RECONCILIATION",
+      "date": "2026-10-02",
+      "resolved_residual": "U2020-04",
+      "provenance": {
+        "knowledge_status": "USER_CONFIRMED",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2021 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          14
+        ],
+        "message_id": null,
+        "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+      },
+      "history": "batches/2021/reconciliation/carried-2020-resolution-history.json",
+      "raw_unchanged": true
+    }
+  },
+  "resolved_review_items": [
+    "R2020-01",
+    "R2020-05",
+    "R2020-06",
+    "R2020-13"
+  ],
+  "partially_resolved_review_items": [],
+  "review_status_reason": "User accepted reconciliation with residual UNKNOWN details. These details and known application gaps do not block Intake or the next year."
+}

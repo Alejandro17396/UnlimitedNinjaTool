@@ -14,6 +14,9 @@ export interface Summary {
   role_code?: string | null;
   combat_type_code?: string | null;
   rating?: string | null;
+  /** Documented game release date, independent of import/source-message dates. */
+  release_year?: number;
+  release_month?: number;
   /** Awakening stages the Ninja can be resolved at, `BASE` first. */
   awakening_stages?: string[];
 }

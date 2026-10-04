@@ -3,6 +3,8 @@
   "kind": "ninja_definition",
   "id": "ninja:otsutsuki_jigen",
   "name": "Otsutsuki Jigen",
+  "release_year": 2024,
+  "release_month": 2,
   "franchise": "NARUTO",
   "role": "ASSAULTER",
   "combat_type": "TAIJUTSU",

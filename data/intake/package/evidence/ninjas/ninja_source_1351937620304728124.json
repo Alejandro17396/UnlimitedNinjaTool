@@ -1,0 +1,1015 @@
+{
+  "release_month": 10,
+  "release_year": 2021,
+  "release_order_name": "Christmas Mito",
+  "intake_name": "Christmas Mito",
+  "role": "Supporter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457448641003720",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457448641003720",
+      "posted_at": "2025-10-16T18:59:55.212Z",
+      "raw_English_line": "Christmas Mito (October 2021)"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351937620304728124",
+      "message_id": "1352579290901905430",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937620304728124/1352579290901905430",
+      "posted_at": "2025-03-21T09:47:12.659Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351937620304728124",
+      "message_id": "1356388651101192463",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937620304728124/1356388651101192463",
+      "posted_at": "2025-03-31T22:04:14.905Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351937620304728124",
+      "message_id": "1356388688749133954",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937620304728124/1356388688749133954",
+      "posted_at": "2025-03-31T22:04:23.881Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "unknown-2.png",
+      "relative_path": "sources\\unknown-2.png",
+      "message_id": "1356388651101192463",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937620304728124/1356388651101192463",
+      "posted_at": "2025-03-31T22:04:14.905Z",
+      "attachment_id": "1356388650815848539",
+      "download_url": "https://cdn.discordapp.com/attachments/1351937620304728124/1356388650815848539/unknown-2.png?ex=6ac0d31e&is=6abf819e&hm=6e1ae3b2e3c4a1db6cd5a3f26dfaf97fd5c5dcaa3142ea8da3f8611686599631&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351937620304728124/1356388650815848539/unknown-2.png",
+      "sha256": "bdaf43388f90d209704de0182ccfd809b248278c226c254087fd87a243444053",
+      "bytes": 188803,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\unknown-2.png",
+      "format": "PNG",
+      "width": 388,
+      "height": 380,
+      "frames": 1
+    },
+    {
+      "filename": "Christmas_Mito_Satk.gif",
+      "relative_path": "skill\\Christmas_Mito_Satk.gif",
+      "message_id": "1356388688749133954",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937620304728124/1356388688749133954",
+      "posted_at": "2025-03-31T22:04:23.881Z",
+      "attachment_id": "1356388688355004681",
+      "download_url": "https://cdn.discordapp.com/attachments/1351937620304728124/1356388688355004681/Christmas_Mito_Satk.gif?ex=6ac0d327&is=6abf81a7&hm=8bd1300dd62b483a955682faa21f1f29febe7eacdc6b1cfebaf8edd4834f708a&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351937620304728124/1356388688355004681/Christmas_Mito_Satk.gif",
+      "sha256": "f6f1c3b2411a1bf2c4e59b6c89205599cf4fb9db6ae19f4d3f88b0c8a0b97a98",
+      "bytes": 14620926,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Christmas_Mito_Satk.gif",
+      "format": "GIF",
+      "width": 1244,
+      "height": 649,
+      "frames": 95
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-08",
+    "DG-18",
+    "DG-26"
+  ],
+  "source_issues": [],
+  "thread_name": "Christmas Mito",
+  "thread_id": "1351937620304728124",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900359312015431",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1352579290901905430",
+      "postedAt": "2025-03-21T09:47:12.659Z",
+      "downloads": [],
+      "messageLink": "https://discord.com/channels/606786856411201566/1351937620304728124/1352579290901905430",
+      "raw_English_file": "sources\\1352579290901905430-raw-English.txt",
+      "sha256": "6180162dbe8b40492157ee5223590e19e2bebc796f0a83a4ce9786b2f06b8078",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "ninja": "Christmas Mito",
+      "release_year": 2021,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 2,
+      "raw_English": "Increases self agility, chakra, and force (60%), 92% speed, 65% damage rate, and 65% avoid injury.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937620304728124/1352579290901905430",
+      "message_id": "1352579290901905430",
+      "raw_English_file": "Supporter\\Christmas Mito\\sources\\1352579290901905430-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "Retained pilot clarification; VOCABULARY.md"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "chakra",
+          "canonical_concept": "Chakra",
+          "identity": "stat:chakra",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "force",
+          "canonical_concept": "Force",
+          "identity": "stat:force",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "60%",
+        "92%",
+        "65%",
+        "65%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Christmas Mito",
+      "release_year": 2021,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 116%, hp by 35%, and attack by 30%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937620304728124/1352579290901905430",
+      "message_id": "1352579290901905430",
+      "raw_English_file": "Supporter\\Christmas Mito\\sources\\1352579290901905430-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Attack is the generic modifier affecting Physical Attack and Strategy Attack; raw scalar/target retained. No application propagation implemented.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "Pilot / user2020section25 / DG-01"
+        }
+      ],
+      "percent_literals": [
+        "116%",
+        "35%",
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Christmas Mito",
+      "release_year": 2021,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 4,
+      "raw_English": "Decreases enemies' attack by 30%, fire, earth, and wind chakra enemies' control resistance and control rate by 15%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937620304728124/1352579290901905430",
+      "message_id": "1352579290901905430",
+      "raw_English_file": "Supporter\\Christmas Mito\\sources\\1352579290901905430-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "control resistance",
+          "canonical_concept": "CC Resistance",
+          "identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "Control Rate",
+          "identity": "stat:control_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "earth",
+          "canonical_concept": "Earth",
+          "identity": "Nature EARTH",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        },
+        {
+          "raw_term": "fire",
+          "canonical_concept": "Fire",
+          "identity": "Nature FIRE",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        },
+        {
+          "raw_term": "wind",
+          "canonical_concept": "Wind",
+          "identity": "Nature WIND",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Attack is the generic modifier affecting Physical Attack and Strategy Attack; raw scalar/target retained. No application propagation implemented.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "Pilot / user2020section25 / DG-01"
+        }
+      ],
+      "percent_literals": [
+        "30%",
+        "15%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Christmas Mito",
+      "release_year": 2021,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 5,
+      "raw_English": "Increases self hp by 30%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937620304728124/1352579290901905430",
+      "message_id": "1352579290901905430",
+      "raw_English_file": "Supporter\\Christmas Mito\\sources\\1352579290901905430-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Christmas Mito",
+      "release_year": 2021,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 6,
+      "raw_English": "Immune to 10% enemy attack, 150% reflect rate, super dodge, chaos, charm, and death seed.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937620304728124/1352579290901905430",
+      "message_id": "1352579290901905430",
+      "raw_English_file": "Supporter\\Christmas Mito\\sources\\1352579290901905430-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "super dodge",
+          "canonical_concept": "Super Dodge",
+          "identity": "status:super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "charm",
+          "canonical_concept": "Charm",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "K07"
+        },
+        {
+          "raw_term": "chaos",
+          "canonical_concept": "Chaos",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "K06"
+        },
+        {
+          "raw_term": "150% reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "Pilot confirmed reflect damage/rate wording; existing vocabulary"
+        },
+        {
+          "raw_term": "10% enemy attack",
+          "canonical_concept": "Weaken Enemy Attack",
+          "identity": "stat:weaken_enemy_attack",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "PROJECT_EXISTING exact template; distinct from Attack Reduction Resistance"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K06",
+          "interpretation": "Chaos stays a distinct cleansable self-attack CC. Charm does not become Chaos identity.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K06"
+        },
+        {
+          "rule_id": "K07",
+          "interpretation": "Charm is uncleansable self-attack/chaos-like CC. Offensive modifiers are source-specific; no universal strength.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K07"
+        },
+        {
+          "rule_id": "K17",
+          "interpretation": "Super Dodge and S-Super Dodge are protection states, distinct from Dodge Rate. Documented protection/removal/bypass applies; source chance/duration retained.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K17"
+        },
+        {
+          "interpretation": "Immune to10% enemy attack is existing Weaken Enemy Attack template; do not substitute Attack Reduction Resistance.",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "Current vocabulary confirmed alias"
+        }
+      ],
+      "percent_literals": [
+        "10%",
+        "150%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Christmas Mito",
+      "release_year": 2021,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 9,
+      "raw_English": "Increases thunder chakra allies' CC resistance by 25%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937620304728124/1352579290901905430",
+      "message_id": "1352579290901905430",
+      "raw_English_file": "Supporter\\Christmas Mito\\sources\\1352579290901905430-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "CC resistance",
+          "canonical_concept": "CC Resistance",
+          "identity": "stat:control_resistance",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "thunder",
+          "canonical_concept": "Thunder",
+          "identity": "Nature THUNDER",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "25%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Christmas Mito",
+      "release_year": 2021,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 10,
+      "raw_English": "Increases self defenses by 20% and block rate by 30% (can exceed cap).",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937620304728124/1352579290901905430",
+      "message_id": "1352579290901905430",
+      "raw_English_file": "Supporter\\Christmas Mito\\sources\\1352579290901905430-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "block rate",
+          "canonical_concept": "Block Rate",
+          "identity": "stat:block_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "Confirmed generic defensive modifier; ordinary plural normalization"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Generic Defense affects Physical Defense and Strategy Defense. Specific defense modifiers remain specific; no stat:defense created.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "Pilot / user2020section25 / DG-02"
+        },
+        {
+          "rule_id": "K23",
+          "interpretation": "Block Rate is opposed by S.Attack, which is distinct from Attack and Strategy Attack. Explicit over-cap values are not clamped.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K23"
+        }
+      ],
+      "percent_literals": [
+        "20%",
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Christmas Mito",
+      "release_year": 2021,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 12,
+      "raw_English": "Normal Skill",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937620304728124/1352579290901905430",
+      "message_id": "1352579290901905430",
+      "raw_English_file": "Supporter\\Christmas Mito\\sources\\1352579290901905430-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K26",
+          "interpretation": "Fury determines Normal/Special variants; >=100 permits Special unless Silence/Seal. No consumption/reset rule invented.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K26"
+        }
+      ],
+      "percent_literals": [],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Christmas Mito",
+      "release_year": 2021,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 14,
+      "raw_English": "Makes ally vanguard enter immune control state for 2 rounds, and has 50% chance to make ally supporter enter immune control state for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937620304728124/1352579290901905430",
+      "message_id": "1352579290901905430",
+      "raw_English_file": "Supporter\\Christmas Mito\\sources\\1352579290901905430-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "immune control state",
+          "canonical_concept": "CC-free State",
+          "identity": "status:cc_free",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "immune control state",
+          "canonical_concept": "CC-free State",
+          "identity": "status:cc_free",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Explicit absolute CC protection is CC-free State. Confirmed Control-free/Immune Control aliases; source chance/duration retained. Percentage CC Resistance is separate.",
+          "knowledge_status": "USER_CONFIRMED / PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / pilot / Guide CC-free"
+        },
+        {
+          "rule_id": "C2021-10",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          },
+          "interpretation": "Exact source effect now USER_CONFIRMED_CURRENT. Vanguard CC-free remains deterministic; one shared 50% roll applies CC-free to eligible ally Supporters.",
+          "confirmed_components": {
+            "first_effect": {
+              "status": "CC-free State",
+              "target": {
+                "side": "ALLY",
+                "role": "Vanguard"
+              },
+              "deterministic": true,
+              "duration_rounds": 2
+            },
+            "supporter_effect": {
+              "status": "CC-free State",
+              "target": {
+                "side": "ALLY",
+                "role": "Supporter"
+              },
+              "base_chance_percent": 50,
+              "duration_rounds": 2
+            },
+            "effects_not_exclusive_alternatives": true
+          },
+          "supporter_chance_scope": "SHARED_ACTIVATION",
+          "resolved_review_item": "U2021-06"
+        }
+      ],
+      "percent_literals": [
+        "50%"
+      ],
+      "duration_literal": [
+        "for 2 rounds",
+        "for 2 rounds"
+      ],
+      "probability_metadata": {
+        "confirmed_components": {
+          "first_effect": {
+            "status": "CC-free State",
+            "target": {
+              "side": "ALLY",
+              "role": "Vanguard"
+            },
+            "deterministic": true,
+            "duration_rounds": 2
+          },
+          "supporter_effect": {
+            "status": "CC-free State",
+            "target": {
+              "side": "ALLY",
+              "role": "Supporter"
+            },
+            "base_chance_percent": 50,
+            "duration_rounds": 2
+          },
+          "effects_not_exclusive_alternatives": true
+        },
+        "supporter_chance_scope": "SHARED_ACTIVATION",
+        "provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        },
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "resolved_review_item": "U2021-06"
+      }
+    },
+    {
+      "ninja": "Christmas Mito",
+      "release_year": 2021,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 15,
+      "raw_English": "1 random enemy enters imprison for 2 rounds, and",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937620304728124/1352579290901905430",
+      "message_id": "1352579290901905430",
+      "raw_English_file": "Supporter\\Christmas Mito\\sources\\1352579290901905430-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "imprison",
+          "canonical_concept": "Imprison",
+          "identity": "status:imprison",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K05",
+          "interpretation": "Any stated CC application rate is BASE chance before Control Rate/CC Resistance; independent per target and per status. Preserve raw target/duration including chances above100%; do not clamp. Buff/penetration proc scopes separately unresolved.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K05"
+        }
+      ],
+      "percent_literals": [],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Christmas Mito",
+      "release_year": 2021,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 16,
+      "raw_English": "2 random enemies enter upwind state for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937620304728124/1352579290901905430",
+      "message_id": "1352579290901905430",
+      "raw_English_file": "Supporter\\Christmas Mito\\sources\\1352579290901905430-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "upwind state",
+          "canonical_concept": "Upwind State",
+          "identity": "status:upwind",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Christmas Mito",
+      "release_year": 2021,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 18,
+      "raw_English": "110% chance to make enemy vanguard enter chaos for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937620304728124/1352579290901905430",
+      "message_id": "1352579290901905430",
+      "raw_English_file": "Supporter\\Christmas Mito\\sources\\1352579290901905430-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "chaos",
+          "canonical_concept": "Chaos",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "K06"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K05",
+          "interpretation": "Any stated CC application rate is BASE chance before Control Rate/CC Resistance; independent per target and per status. Preserve raw target/duration including chances above100%; do not clamp. Buff/penetration proc scopes separately unresolved.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K05"
+        },
+        {
+          "rule_id": "K06",
+          "interpretation": "Chaos stays a distinct cleansable self-attack CC. Charm does not become Chaos identity.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K06"
+        }
+      ],
+      "percent_literals": [
+        "110%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Christmas Mito",
+      "release_year": 2021,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 19,
+      "raw_English": "Heals all allies with 100% rate.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937620304728124/1352579290901905430",
+      "message_id": "1352579290901905430",
+      "raw_English_file": "Supporter\\Christmas Mito\\sources\\1352579290901905430-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K03",
+          "interpretation": "Direct heal = source/applier Attack x stated coefficient, before other healing modifiers. Not a Healing Rate stat modification.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K03",
+          "coefficient_percent": 100,
+          "basis": "SOURCE_ATTACK"
+        }
+      ],
+      "percent_literals": [
+        "100%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Christmas Mito",
+      "release_year": 2021,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 21,
+      "raw_English": "Special Skill",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937620304728124/1352579290901905430",
+      "message_id": "1352579290901905430",
+      "raw_English_file": "Supporter\\Christmas Mito\\sources\\1352579290901905430-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K26",
+          "interpretation": "Fury determines Normal/Special variants; >=100 permits Special unless Silence/Seal. No consumption/reset rule invented.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K26"
+        }
+      ],
+      "percent_literals": [],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Christmas Mito",
+      "release_year": 2021,
+      "release_month": 10,
+      "role": "Supporter",
+      "line": 23,
+      "raw_English": "Makes all allies enter shatter storm for 4 rounds, and dispels enemies' buffs.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937620304728124/1352579290901905430",
+      "message_id": "1352579290901905430",
+      "raw_English_file": "Supporter\\Christmas Mito\\sources\\1352579290901905430-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "shatter storm",
+          "canonical_concept": "Shatter Storm",
+          "identity": "status:shatter_storm",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K33",
+          "interpretation": "Guide Shatter Storm/Breaking Wind default Attack/Defense +15%, unless source states another value. Preserve targets/duration.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K33"
+        }
+      ],
+      "percent_literals": [],
+      "duration_literal": [
+        "for 4 rounds"
+      ]
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900359312015431",
+    "thread_id": "1351937620304728124",
+    "thread_name": "Christmas Mito",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900359312015431/1351937620304728124",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356334291298025693",
+      "postedAt": "2025-03-31T18:28:14.518Z",
+      "excludedLanguage": "Spanish duplicate",
+      "downloads": [],
+      "messageLink": "https://discord.com/channels/606786856411201566/1351937620304728124/1356334291298025693"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "skill_name": "FOUND",
+    "talent_name": "FOUND",
+    "talent_awakening": "FOUND",
+    "skill_awakening": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "separate_awakening_image": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "core_source_set": "COMPLETE"
+  },
+  "portrait": {
+    "status": "EXTRACTED",
+    "relative_path": "portrait\\Christmas Mito portrait.png",
+    "source_relative_path": "sources\\unknown-2.png",
+    "source_sha256": "bdaf43388f90d209704de0182ccfd809b248278c226c254087fd87a243444053",
+    "sha256": "90f95f6814084d4150c4b48545034ac038881212e5bb87be39e8fa26e138d3d6",
+    "crop_box": [
+      22,
+      24,
+      98,
+      91
+    ],
+    "method": "Individually inspected portrait region; PIL crop; no resizing or original rewrite.",
+    "derivative": true
+  },
+  "image_reading": {
+    "name": "Christmas Mito",
+    "type": "Genjutsu",
+    "formation": "Support",
+    "bio": "Uzumaki clan, the wife of the 1st Hokage, first jinchuriki of the Nine-Tails. Soft on the outside, strong on the inside, with Uzumaki clan inherent strong chakra and tenacious vitality, good at sealing, sense good and evil.",
+    "talent": "Fuinjutsu",
+    "skill": "Hyoro no Jutsu",
+    "language": "English",
+    "source_relative_path": "sources\\unknown-2.png",
+    "source_message_link": "https://discord.com/channels/606786856411201566/1351937620304728124/1356388651101192463",
+    "source_sha256": "bdaf43388f90d209704de0182ccfd809b248278c226c254087fd87a243444053",
+    "reading_method": "Manual visual inspection; original authoritative for every visible field.",
+    "rating": "SSS",
+    "base_stats": {
+      "Force": {
+        "value": 25000,
+        "Growth Rate": 25
+      },
+      "Chakra": {
+        "value": 38000,
+        "Growth Rate": 38
+      },
+      "Agility": {
+        "value": 40000,
+        "Growth Rate": 40
+      },
+      "HP": {
+        "value": 420000,
+        "Growth Rate": 42
+      }
+    }
+  },
+  "captured_sections": [
+    {
+      "raw_heading": "Fuinjutsu",
+      "kind": "TALENT",
+      "start_line": 1,
+      "end_line": 7,
+      "raw_English": "Fuinjutsu\nIncreases self agility, chakra, and force (60%), 92% speed, 65% damage rate, and 65% avoid injury.\nIncreases all allies' speed by 116%, hp by 35%, and attack by 30%.\nDecreases enemies' attack by 30%, fire, earth, and wind chakra enemies' control resistance and control rate by 15%.\nIncreases self hp by 30%.\nImmune to 10% enemy attack, 150% reflect rate, super dodge, chaos, charm, and death seed.\n",
+      "source_message": "https://discord.com/channels/606786856411201566/1351937620304728124/1352579290901905430"
+    },
+    {
+      "raw_heading": "Talent Awakening 1",
+      "kind": "TALENT_AWAKENING",
+      "start_line": 8,
+      "end_line": 11,
+      "raw_English": "Talent Awakening 1\nIncreases thunder chakra allies' CC resistance by 25%.\nIncreases self defenses by 20% and block rate by 30% (can exceed cap).\n",
+      "source_message": "https://discord.com/channels/606786856411201566/1351937620304728124/1352579290901905430"
+    },
+    {
+      "raw_heading": "Normal Skill",
+      "kind": "NORMAL_SKILL",
+      "start_line": 12,
+      "end_line": 20,
+      "raw_English": "Normal Skill\nAttacks enemies with 350% growth rate.\nMakes ally vanguard enter immune control state for 2 rounds, and has 50% chance to make ally supporter enter immune control state for 2 rounds.\n1 random enemy enters imprison for 2 rounds, and\n2 random enemies enter upwind state for 2 rounds.\nDispels 2 random ally ninjas' debuffs.\n110% chance to make enemy vanguard enter chaos for 2 rounds.\nHeals all allies with 100% rate.\n",
+      "source_message": "https://discord.com/channels/606786856411201566/1351937620304728124/1352579290901905430"
+    },
+    {
+      "raw_heading": "Special Skill",
+      "kind": "SPECIAL_SKILL",
+      "start_line": 21,
+      "end_line": 23,
+      "raw_English": "Special Skill\nAttacks enemies with 300% growth rate.\nMakes all allies enter shatter storm for 4 rounds, and dispels enemies' buffs.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351937620304728124/1352579290901905430"
+    }
+  ],
+  "base_skill_names": [],
+  "skill_variants": {
+    "labels": [
+      "Normal Skill",
+      "Special Skill"
+    ],
+    "selection": "Fury >=100 permits Special; Silence/Seal force Normal; do not execute both simultaneously.",
+    "knowledge_status": "USER_CONFIRMED",
+    "evidence_rule": "K26",
+    "consumption_or_reset": "UNKNOWN"
+  },
+  "image_skill_name": "Hyoro no Jutsu",
+  "talent_name": "Fuinjutsu",
+  "residual_review_items": [],
+  "interpretation_status": "RECONCILED_CONFIRMED_CURRENT_SEMANTICS",
+  "review_status_reason": "Previously accepted batch remains REVIEWED. Latest 2023 user clarifications applied; active specific residuals: None. Earlier provisional decisions preserved in history.",
+  "recognized_term_count": 32,
+  "research_references": [
+    "batches\\2021\\research\\2021-auxiliary-evidence.json",
+    "batches\\2021\\vocabulary-evidence.json"
+  ],
+  "acquisition_review_items": [
+    "R2021-09"
+  ],
+  "resolved_review_items": [
+    "R2021-09"
+  ],
+  "partially_resolved_review_items": [],
+  "reconciliation": {
+    "run_id": "2021-RECONCILIATION-2026-10-02",
+    "date": "2026-10-02",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "user_acceptance": "ACCEPTED",
+    "provenance_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md",
+    "knowledge_rules_file": "batches/2021/reconciliation/confirmed-rules.json",
+    "original_question_history": "batches/2021/reconciliation/review-resolution-history.json",
+    "review_decisions": [
+      {
+        "id": "R2021-09",
+        "status": "RESOLVED",
+        "resolution_rule_ids": [
+          "C2021-09",
+          "C2021-10"
+        ],
+        "active_details": [],
+        "supplemental_resolution_provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      }
+    ],
+    "active_review_questions": [],
+    "active_residual_questions": 1,
+    "blocking_review_questions": 0,
+    "no_application_import": true,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "source_issues_preserved": [],
+    "general_normalization_rules": [
+      "C2021-10",
+      "C2021-12",
+      "C2021-13"
+    ],
+    "history_snapshot": "batches/2021/reconciliation/pre-reconciliation/Supporter\\Christmas Mito\\manifest.json",
+    "acceptance_provenance": {
+      "knowledge_status": "USER_CONFIRMED",
+      "source": "Direct user acceptance in current conversation",
+      "phase": "2021 ADMINISTRATIVE CLOSURE",
+      "date": "2026-10-02",
+      "recorded_at_utc": "2026-10-02T13:28:25.288971+00:00",
+      "user_acceptance": "ACCEPTED",
+      "acquisition": "COMPLETE",
+      "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+      "active_residual_2020_questions": 4,
+      "active_residual_2021_questions": 6,
+      "blocking_review_questions": 0,
+      "known_domain_gaps": 33,
+      "ready_to_proceed_to_2022_acquisition": "YES",
+      "next_year_authorized": false,
+      "next_year_started": false,
+      "residual_policy": "Keep residual UNKNOWN details and USER_PROVISIONAL interpretations separate from confirmed vocabulary. Do not investigate residuals separately. When future batch official evidence resolves a residual: capture evidence, resolve residual, update vocabulary if appropriate, retroactively patch affected Intake manifests, preserving provenance and history.",
+      "evidence_file": "batches/2021/acceptance/USER-ACCEPTANCE.md"
+    },
+    "current_active_review_questions": [],
+    "subsequent_reconciliation_provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    }
+  },
+  "reviewed_at": "2026-10-02",
+  "subsequent_reconciliations": [
+    {
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      },
+      "before_manifest": "batches/2023/reconciliation/before/Supporter\\Christmas Mito\\manifest.json",
+      "raw_and_assets_unchanged": true
+    }
+  ]
+}

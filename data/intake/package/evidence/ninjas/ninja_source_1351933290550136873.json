@@ -1,0 +1,1310 @@
+{
+  "release_month": 12,
+  "release_year": 2020,
+  "release_order_name": "Kimono Kurenai",
+  "intake_name": "Kimono Kurenai",
+  "role": "Supporter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457448641003720",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457448641003720",
+      "posted_at": "2025-10-16T18:59:55.212Z",
+      "raw_English_line": "Kimono Kurenai (December 2020)"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351933290550136873",
+      "message_id": "1356335858839457812",
+      "message_link": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "posted_at": "2025-03-31T18:34:28.249Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351933290550136873",
+      "message_id": "1358711912002486354",
+      "message_link": "https://discord.com/channels/606786856411201566/1351933290550136873/1358711912002486354",
+      "posted_at": "2025-04-07T07:56:03.468Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351933290550136873",
+      "message_id": "1358711956961366161",
+      "message_link": "https://discord.com/channels/606786856411201566/1351933290550136873/1358711956961366161",
+      "posted_at": "2025-04-07T07:56:14.187Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "unknown.png",
+      "relative_path": "sources\\unknown.png",
+      "message_id": "1358711912002486354",
+      "message_link": "https://discord.com/channels/606786856411201566/1351933290550136873/1358711912002486354",
+      "posted_at": "2025-04-07T07:56:03.468Z",
+      "attachment_id": "1358711911717404772",
+      "download_url": "https://cdn.discordapp.com/attachments/1351933290550136873/1358711911717404772/unknown.png?ex=6ac00c53&is=6abebad3&hm=b1bce408974d648ebc92863090a08fe11d05b6ae71a3f0538ce3c29be7aaa6a4&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351933290550136873/1358711911717404772/unknown.png",
+      "sha256": "7ca4ba9c31ab1d4e22a5546f742cce71a68f54a09cfd7f767e7e000b8736f0ca",
+      "bytes": 238783,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\unknown.png",
+      "format": "PNG",
+      "width": 389,
+      "height": 385,
+      "frames": 1
+    },
+    {
+      "filename": "Kurenai_S.Atk.gif",
+      "relative_path": "skill\\Kurenai_S.Atk.gif",
+      "message_id": "1358711956961366161",
+      "message_link": "https://discord.com/channels/606786856411201566/1351933290550136873/1358711956961366161",
+      "posted_at": "2025-04-07T07:56:14.187Z",
+      "attachment_id": "1358711956932137041",
+      "download_url": "https://cdn.discordapp.com/attachments/1351933290550136873/1358711956932137041/Kurenai_S.Atk.gif?ex=6ac00c5e&is=6abebade&hm=b6514c038074cad5c901ac81559334c5cb76292b9b4861b709b5d16ce640aef3&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351933290550136873/1358711956932137041/Kurenai_S.Atk.gif",
+      "sha256": "6e79c019904e6fe559f5daa0bb69effdf812ef5c9e57ddc1c8d9a05fd41979eb",
+      "bytes": 2798482,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Kurenai_S.Atk.gif",
+      "format": "GIF",
+      "width": 550,
+      "height": 283,
+      "frames": 90
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-06",
+    "DG-10",
+    "DG-14",
+    "DG-18",
+    "DG-27",
+    "DG-29"
+  ],
+  "source_issues": [
+    "SI-02",
+    "SI-08"
+  ],
+  "thread_name": "Kimono Kurenai",
+  "thread_id": "1351933290550136873",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900359312015431",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1356335858839457812",
+      "postedAt": "2025-03-31T18:34:28.249Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_English_file": "sources\\1356335858839457812-raw-English.txt",
+      "sha256": "709a2407c8fba75d16154e6c949bc45216e99d8295f5bf9280228e83ae23e0f4",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "raw_term": "Chakra",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:chakra",
+      "category": "ATTRIBUTE",
+      "raw_English": "Increases self agility, chakra, and hp, 92% speed, 50% damage rate, and 75% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Agility",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:agility",
+      "category": "ATTRIBUTE",
+      "raw_English": "Increases self agility, chakra, and hp, 92% speed, 50% damage rate, and 75% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases self agility, chakra, and hp, 92% speed, 50% damage rate, and 75% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases all allies' speed by 116%, avoid injury by 40%, and hp by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 3,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases self agility, chakra, and hp, 92% speed, 50% damage rate, and 75% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases all allies' speed by 116%, avoid injury by 40%, and hp by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 3,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases self hp by 20%, and defenses by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 8,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:attack",
+      "category": "RATE_STAT",
+      "raw_English": "Decreases enemies' attack by 30%, OR increases allies' attack (except self) by 30% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 17,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Damage Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:damage_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases self agility, chakra, and hp, 92% speed, 50% damage rate, and 75% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Damage Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:damage_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Decreases enemy assaulters' damage rate by 60%, OR increases ally assaulters' damage rate by 50% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 16,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Punch Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:punch_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases all allies' immunity to CC by 25%, and decreases enemy assaulters' and supporters' punch rate by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 4,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Hit Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hit_rate",
+      "category": "RATE_STAT",
+      "raw_English": "After being attacked, has 50% chance to decrease enemies' fury by 30, and hit rate by 300%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 5,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Seal",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:seal",
+      "category": "STATUS",
+      "raw_English": "100% rate to seal enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 13,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "canonical_concept": "Seal",
+        "removal_policy": "UNCLEANSABLE",
+        "knowledge_status": "USER_CONFIRMED / GUIDE_CONFIRMED",
+        "rule": "K09",
+        "behavior": "PREVENT_SPECIAL_SKILL_AND_FORCE_NORMAL_BEHAVIOR"
+      }
+    },
+    {
+      "raw_term": "Blind",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:blind",
+      "category": "STATUS",
+      "raw_English": "Immune to imprison, blind, and fury reduction.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 6,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "canonical_concept": "Blind",
+        "removal_policy": "UNCLEANSABLE",
+        "knowledge_status": "USER_CONFIRMED / GUIDE_CONFIRMED",
+        "rule": "K33"
+      }
+    },
+    {
+      "raw_term": "Blind",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:blind",
+      "category": "STATUS",
+      "raw_English": "90% rate to imprison or blind enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 12,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "canonical_concept": "Blind",
+        "removal_policy": "UNCLEANSABLE",
+        "knowledge_status": "USER_CONFIRMED / GUIDE_CONFIRMED",
+        "rule": "K33"
+      }
+    },
+    {
+      "raw_term": "Imprison",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:imprison",
+      "category": "STATUS",
+      "raw_English": "Immune to imprison, blind, and fury reduction.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 6,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "canonical_concept": "Imprison",
+        "removal_policy": "UNCLEANSABLE",
+        "knowledge_status": "USER_CONFIRMED / GUIDE_CONFIRMED",
+        "rule": "K33"
+      }
+    },
+    {
+      "raw_term": "Imprison",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:imprison",
+      "category": "STATUS",
+      "raw_English": "90% rate to imprison or blind enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 12,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "canonical_concept": "Imprison",
+        "removal_policy": "UNCLEANSABLE",
+        "knowledge_status": "USER_CONFIRMED / GUIDE_CONFIRMED",
+        "rule": "K33"
+      }
+    },
+    {
+      "raw_term": "Avoid Injury",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:avoid_injury",
+      "category": "STAT",
+      "raw_English": "Increases self agility, chakra, and hp, 92% speed, 50% damage rate, and 75% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 2,
+      "evidence": "Explicit user confirmation; pilot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Avoid Injury",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:avoid_injury",
+      "category": "STAT",
+      "raw_English": "Increases all allies' speed by 116%, avoid injury by 40%, and hp by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 3,
+      "evidence": "Explicit user confirmation; pilot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Attack affects Physical Attack and Strategy Attack; specific Attack stats affect only themselves.",
+      "domain_gap": "DG-01",
+      "raw_English": "Decreases enemies' attack by 30%, OR increases allies' attack (except self) by 30% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 17,
+      "evidence": "User batch instruction 25; pilot/application audit.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Defense",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Defense affects Physical Defense and Strategy Defense.",
+      "domain_gap": "DG-02",
+      "raw_English": "Increases self hp by 20%, and defenses by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 8,
+      "evidence": "User batch instruction 25.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Defense",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Defense affects Physical Defense and Strategy Defense.",
+      "domain_gap": "DG-02",
+      "raw_English": "Decreases enemy vanguard defenses by 100%, OR increases self defenses by 500% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 18,
+      "evidence": "User batch instruction 25.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Collapse",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Cleansable; affected ninja loses its turn. Keep this status identity distinct.",
+      "domain_gap": "DG-06",
+      "raw_English": "80% rate to collapse or stun enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 11,
+      "evidence": "https://discord.com/channels/606786856411201566/1068576616122429610/1074299618201980968; explicit user confirmation.",
+      "knowledge_status": "USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Stun",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Cleansable; affected ninja loses its turn. Keep this status identity distinct.",
+      "domain_gap": "DG-10",
+      "raw_English": "80% rate to collapse or stun enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 11,
+      "evidence": "https://discord.com/channels/606786856411201566/1068576616122429610/1074299066864894062",
+      "knowledge_status": "USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Punch Rate extra-turn mechanic",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Punch Rate is a known stat associated with extra turns/actions to compatible allies.",
+      "domain_gap": "DG-14",
+      "raw_English": "Increases all allies' immunity to CC by 25%, and decreases enemy assaulters' and supporters' punch rate by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 4,
+      "evidence": "docs/02-mechanics-glossary.md Pack 0.6.0, read-only.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Direct healing percentage",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-03",
+      "raw_English": "Heals all allies' with 120% rate.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 14,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Base heal uses Attack of the ninja producing the heal times the stated coefficient. Receiver modifiers may affect received healing. This coefficient is not Healing Rate unless the raw clause explicitly modifies that stat.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K03",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          4
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "CC application rate and roll scope",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-05",
+      "raw_English": "80% rate to collapse or stun enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 11,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Stated rate is BASE APPLICATION CHANCE before Control Rate and CC Resistance. Each target and each different status on a target rolls independently. Preserve chance, status, target and duration; no final CC formula is implemented.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K05",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          6
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "CC application rate and roll scope",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-05",
+      "raw_English": "90% rate to imprison or blind enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 12,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Stated rate is BASE APPLICATION CHANCE before Control Rate and CC Resistance. Each target and each different status on a target rolls independently. Preserve chance, status, target and duration; no final CC formula is implemented.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K05",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          6
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "CC application rate and roll scope",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-05",
+      "raw_English": "100% rate to seal enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 13,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Stated rate is BASE APPLICATION CHANCE before Control Rate and CC Resistance. Each target and each different status on a target rolls independently. Preserve chance, status, target and duration; no final CC formula is implemented.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K05",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          6
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "Stun detailed mechanics",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-08",
+      "raw_English": "80% rate to collapse or stun enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 11,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Cleansable; affected ninja loses its turn. Keep this status identity distinct.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K10",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          9
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "OR branches",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-19",
+      "raw_English": "80% rate to collapse or stun enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 11,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Each A OR B clause selects one branch 50/50 for an activation, shared by its affected targets. Separate OR pairs have no invented cross-pair correlation. Subsequent CC application rolls remain independent per target/status after a CC branch is chosen.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K27",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          27,
+          6
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "OR branches",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-19",
+      "raw_English": "90% rate to imprison or blind enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 12,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Each A OR B clause selects one branch 50/50 for an activation, shared by its affected targets. Separate OR pairs have no invented cross-pair correlation. Subsequent CC application rolls remain independent per target/status after a CC branch is chosen.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K27",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          27,
+          6
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "OR branches",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-19",
+      "raw_English": "Decreases enemy assaulters' damage rate by 60%, OR increases ally assaulters' damage rate by 50% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 16,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Each A OR B clause selects one branch 50/50 for an activation, shared by its affected targets. Separate OR pairs have no invented cross-pair correlation. Subsequent CC application rolls remain independent per target/status after a CC branch is chosen.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K27",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          27,
+          6
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "OR branches",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-19",
+      "raw_English": "Decreases enemies' attack by 30%, OR increases allies' attack (except self) by 30% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 17,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Each A OR B clause selects one branch 50/50 for an activation, shared by its affected targets. Separate OR pairs have no invented cross-pair correlation. Subsequent CC application rolls remain independent per target/status after a CC branch is chosen.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K27",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          27,
+          6
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "OR branches",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-19",
+      "raw_English": "Decreases enemy vanguard defenses by 100%, OR increases self defenses by 500% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 18,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Each A OR B clause selects one branch 50/50 for an activation, shared by its affected targets. Separate OR pairs have no invented cross-pair correlation. Subsequent CC application rolls remain independent per target/status after a CC branch is chosen.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K27",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          27,
+          6
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "immunity to CC by 25%",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:control_resistance",
+      "review_item": "R2020-23",
+      "raw_English": "Increases all allies' immunity to CC by 25%, and decreases enemy assaulters' and supporters' punch rate by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+      "raw_line": 4,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Kurenai's clause is CC Resistance +25 percentage points on all allies; not absolute CC-free State.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K31",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          31
+        ],
+        "message_id": null
+      }
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900359312015431",
+    "thread_id": "1351933290550136873",
+    "thread_name": "Kimono Kurenai",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900359312015431/1351933290550136873",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356335982190002369",
+      "postedAt": "2025-03-31T18:34:57.658Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335982190002369",
+      "excludedLanguage": "Spanish duplicate; English source retained"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "raw_English_kit": "FOUND",
+    "biography_transcription": "VISIBLE_ENGLISH_TEXT_TRANSCRIBED",
+    "base_stats_normalization": "READABLE_ENGLISH_FIELDS",
+    "core_source_set": "COMPLETE",
+    "parameter_complete": false
+  },
+  "portrait": {
+    "relative_path": "portrait\\Kimono Kurenai-portrait.png",
+    "source_relative_path": "sources/unknown.png",
+    "source_sha256": "7ca4ba9c31ab1d4e22a5546f742cce71a68f54a09cfd7f767e7e000b8736f0ca",
+    "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1358711912002486354",
+    "crop_box_left_top_right_bottom": [
+      25,
+      29,
+      102,
+      96
+    ],
+    "width": 77,
+    "height": 67,
+    "sha256": "8ead8f95f011564195e5ba421a2e7950347de602c10c5f5745e7791b08e91f9f",
+    "method": "Individually inspected source layout; pixel crop without resampling; original unchanged."
+  },
+  "talent_name": "Illusion Naraku Bilocation",
+  "skill_name": "Magic Bondage Kill",
+  "source_image_language": "English",
+  "image_reading": {
+    "source": "sources/unknown.png",
+    "source_sha256": "7ca4ba9c31ab1d4e22a5546f742cce71a68f54a09cfd7f767e7e000b8736f0ca",
+    "language": "English",
+    "reading_only": true,
+    "biography": "Visible English text manually transcribed with source line wrapping. Roshi and Miko visibly end mid-sentence; no completion invented. Original remains authoritative.",
+    "English_visible_fields": {
+      "Type": "Genjutsu",
+      "Formation": "Support",
+      "Force": [
+        29000,
+        29
+      ],
+      "Chakra": [
+        32000,
+        32
+      ],
+      "Agility": [
+        39000,
+        39
+      ],
+      "HP": [
+        450000,
+        45
+      ],
+      "Rating": "SSS",
+      "Source": "Other",
+      "Name": "Kimono Kurenai",
+      "Skill": "MagicBondage kill"
+    },
+    "transcription_note": "Manual visible-field reading; list values are [Value, Growth Rate]. Not a full biography transcription. Role source remains primary for kit names; card variants retained separately.",
+    "source_note": "Card talent label is crowded/clipped and its final glyph is uncertain; no corrected label inserted. Original remains authoritative; primary English role name retained.",
+    "raw_English_visible_biography": "No matter what you've done in the past, what\nmatters is where your first step in the next\nsecond.",
+    "English_reading_file": "sources\\Kimono Kurenai-image-English-reading.md",
+    "English_reading_sha256": "152f40ec851f793808248bf0b21c95ddae77713f448e5471c92bcad1b0fde44f"
+  },
+  "acquisition_scope": "Primary role thread: every English kit post and every directly relevant image/GIF located in that thread; duplicate Spanish translation excluded. Guide/Resources consulted for mechanics. Fallback asset hunting not necessary because primary original image and GIF found.",
+  "GIF_verification": "SHA256, format, animation frame count, and visually inspected middle-frame contact sheet; no recompression.",
+  "auxiliary_research_reference": "batches/2020/research/2020-auxiliary-evidence.json",
+  "raw_sections": [
+    {
+      "section": "Talent / Passive",
+      "raw_English": "Illusion Naraku Bilocation\nIncreases self agility, chakra, and hp, 92% speed, 50% damage rate, and 75% avoid injury.\nIncreases all allies' speed by 116%, avoid injury by 40%, and hp by 30%.\nIncreases all allies' immunity to CC by 25%, and decreases enemy assaulters' and supporters' punch rate by 30%.\nAfter being attacked, has 50% chance to decrease enemies' fury by 30, and hit rate by 300%.\nImmune to imprison, blind, and fury reduction.",
+      "line_start": 1,
+      "line_end": 6
+    },
+    {
+      "section": "Talent Awakening 1",
+      "raw_English": "Talent Awakening 1\nIncreases self hp by 20%, and defenses by 30%.",
+      "line_start": 7,
+      "line_end": 8
+    },
+    {
+      "section": "Skill",
+      "source_heading": "Magic Bondage Kill",
+      "raw_English": "Magic Bondage Kill\nAttacks enemies with 280% growth rate.\n80% rate to collapse or stun enemies for 2 rounds.\n90% rate to imprison or blind enemies for 2 rounds.\n100% rate to seal enemies for 2 rounds.\nHeals all allies' with 120% rate.\nApplies the below:\nDecreases enemy assaulters' damage rate by 60%, OR increases ally assaulters' damage rate by 50% for 2 rounds.\nDecreases enemies' attack by 30%, OR increases allies' attack (except self) by 30% for 2 rounds.\nDecreases enemy vanguard defenses by 100%, OR increases self defenses by 500% for 2 rounds.\nRestores 68 self fury, 30 for allies.",
+      "line_start": 9,
+      "line_end": 19
+    }
+  ],
+  "name_field_provenance": {
+    "release_order": "source_messages[0]",
+    "primary_kit_names": "Main source image for Naraka Path Pain; English role message headings for the other eleven. Card naming variants remain separate.",
+    "intake_name": "Release Order spelling; documented official thread-name variants do not rewrite either source."
+  },
+  "reconciliation": {
+    "run_id": "2020-RECONCILIATION-2026-10-02",
+    "date": "2026-10-02",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "user_acceptance": "ACCEPTED",
+    "provenance_file": "batches/2020/reconciliation/USER-CLARIFICATIONS.md",
+    "knowledge_rules_file": "batches/2020/reconciliation/confirmed-rules.json",
+    "original_question_history": "batches/2020/reconciliation/review-resolution-history.json",
+    "review_decisions": [
+      {
+        "id": "R2020-03",
+        "status": "RESOLVED",
+        "rule": "K03",
+        "active_details": []
+      },
+      {
+        "id": "R2020-05",
+        "status": "RESOLVED",
+        "rule": "K05",
+        "active_details": []
+      },
+      {
+        "id": "R2020-08",
+        "status": "RESOLVED",
+        "rule": "K10",
+        "active_details": []
+      },
+      {
+        "id": "R2020-19",
+        "status": "RESOLVED",
+        "rule": "K27",
+        "active_details": []
+      },
+      {
+        "id": "R2020-23",
+        "status": "RESOLVED",
+        "rule": "K31",
+        "active_details": []
+      }
+    ],
+    "normalized_clauses": [
+      {
+        "raw_English": "Increases all allies' immunity to CC by 25%, and decreases enemy assaulters' and supporters' punch rate by 30%.",
+        "raw_line": 4,
+        "raw_English_file": "Supporter\\Kimono Kurenai\\sources\\1356335858839457812-raw-English.txt",
+        "message_id": "1356335858839457812",
+        "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K31",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                31
+              ],
+              "message_id": null
+            },
+            "interpretation": "Kurenai's clause is CC Resistance +25 percentage points on all allies; not absolute CC-free State.",
+            "concept": "CC Resistance",
+            "current_mapping": "stat:control_resistance",
+            "target": "all allies",
+            "delta_pp": 25,
+            "not_CC_free_State": true
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-23"
+        ]
+      },
+      {
+        "raw_English": "80% rate to collapse or stun enemies for 2 rounds.",
+        "raw_line": 11,
+        "raw_English_file": "Supporter\\Kimono Kurenai\\sources\\1356335858839457812-raw-English.txt",
+        "message_id": "1356335858839457812",
+        "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K05",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                6
+              ],
+              "message_id": null
+            },
+            "interpretation": "Stated rate is BASE APPLICATION CHANCE before Control Rate and CC Resistance. Each target and each different status on a target rolls independently. Preserve chance, status, target and duration; no final CC formula is implemented.",
+            "CC_applications": [
+              {
+                "status": "Collapse",
+                "source_wording": "collapse",
+                "base_chance_percent": 80,
+                "target": "enemies",
+                "duration_rounds": 2,
+                "roll_scope": "PER_TARGET",
+                "different_status_rolls": "INDEPENDENT",
+                "removal_policy": "CLEANSABLE",
+                "mechanics_rule": "K11",
+                "eligibility": "ONLY_IF_THIS_STATUS_BRANCH_IS_CHOSEN_FOR_ACTIVATION"
+              },
+              {
+                "status": "Stun",
+                "source_wording": "stun",
+                "base_chance_percent": 80,
+                "target": "enemies",
+                "duration_rounds": 2,
+                "roll_scope": "PER_TARGET",
+                "different_status_rolls": "INDEPENDENT",
+                "removal_policy": "CLEANSABLE",
+                "mechanics_rule": "K10",
+                "eligibility": "ONLY_IF_THIS_STATUS_BRANCH_IS_CHOSEN_FOR_ACTIVATION"
+              }
+            ],
+            "base_chance_before_Control_Rate_and_CC_Resistance": true,
+            "OR_choice_rule": "K27"
+          },
+          {
+            "rule_id": "K10",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                9
+              ],
+              "message_id": null
+            },
+            "interpretation": "Cleansable; affected ninja loses its turn. Keep this status identity distinct.",
+            "canonical_status": "Stun",
+            "removal_policy": "CLEANSABLE",
+            "behavior": "LOSE_TURN",
+            "source_use": "STATUS_APPLICATION"
+          },
+          {
+            "rule_id": "K27",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                27,
+                6
+              ],
+              "message_id": null
+            },
+            "interpretation": "Each A OR B clause selects one branch 50/50 for an activation, shared by its affected targets. Separate OR pairs have no invented cross-pair correlation. Subsequent CC application rolls remain independent per target/status after a CC branch is chosen.",
+            "OR_pairs": [
+              {
+                "branch_A": "Collapse",
+                "branch_B": "Stun",
+                "branch_chances_percent": [
+                  50,
+                  50
+                ],
+                "choice_scope": "ONE_BRANCH_PER_ACTIVATION_SHARED_BY_TARGETS"
+              }
+            ],
+            "cross_pair_correlation": "NOT_SPECIFIED",
+            "duration_rounds": 2
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-05",
+          "R2020-08",
+          "R2020-19"
+        ]
+      },
+      {
+        "raw_English": "90% rate to imprison or blind enemies for 2 rounds.",
+        "raw_line": 12,
+        "raw_English_file": "Supporter\\Kimono Kurenai\\sources\\1356335858839457812-raw-English.txt",
+        "message_id": "1356335858839457812",
+        "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K05",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                6
+              ],
+              "message_id": null
+            },
+            "interpretation": "Stated rate is BASE APPLICATION CHANCE before Control Rate and CC Resistance. Each target and each different status on a target rolls independently. Preserve chance, status, target and duration; no final CC formula is implemented.",
+            "CC_applications": [
+              {
+                "status": "Imprison",
+                "source_wording": "imprison",
+                "base_chance_percent": 90,
+                "target": "enemies",
+                "duration_rounds": 2,
+                "roll_scope": "PER_TARGET",
+                "different_status_rolls": "INDEPENDENT",
+                "removal_policy": "UNCLEANSABLE",
+                "mechanics_rule": "K33",
+                "eligibility": "ONLY_IF_THIS_STATUS_BRANCH_IS_CHOSEN_FOR_ACTIVATION"
+              },
+              {
+                "status": "Blind",
+                "source_wording": "blind",
+                "base_chance_percent": 90,
+                "target": "enemies",
+                "duration_rounds": 2,
+                "roll_scope": "PER_TARGET",
+                "different_status_rolls": "INDEPENDENT",
+                "removal_policy": "UNCLEANSABLE",
+                "mechanics_rule": "K33",
+                "eligibility": "ONLY_IF_THIS_STATUS_BRANCH_IS_CHOSEN_FOR_ACTIVATION"
+              }
+            ],
+            "base_chance_before_Control_Rate_and_CC_Resistance": true,
+            "OR_choice_rule": "K27"
+          },
+          {
+            "rule_id": "K27",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                27,
+                6
+              ],
+              "message_id": null
+            },
+            "interpretation": "Each A OR B clause selects one branch 50/50 for an activation, shared by its affected targets. Separate OR pairs have no invented cross-pair correlation. Subsequent CC application rolls remain independent per target/status after a CC branch is chosen.",
+            "OR_pairs": [
+              {
+                "branch_A": "Imprison",
+                "branch_B": "Blind",
+                "branch_chances_percent": [
+                  50,
+                  50
+                ],
+                "choice_scope": "ONE_BRANCH_PER_ACTIVATION_SHARED_BY_TARGETS"
+              }
+            ],
+            "cross_pair_correlation": "NOT_SPECIFIED",
+            "duration_rounds": 2
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-05",
+          "R2020-19"
+        ]
+      },
+      {
+        "raw_English": "100% rate to seal enemies for 2 rounds.",
+        "raw_line": 13,
+        "raw_English_file": "Supporter\\Kimono Kurenai\\sources\\1356335858839457812-raw-English.txt",
+        "message_id": "1356335858839457812",
+        "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K05",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                6
+              ],
+              "message_id": null
+            },
+            "interpretation": "Stated rate is BASE APPLICATION CHANCE before Control Rate and CC Resistance. Each target and each different status on a target rolls independently. Preserve chance, status, target and duration; no final CC formula is implemented.",
+            "CC_applications": [
+              {
+                "status": "Seal",
+                "source_wording": "seal",
+                "base_chance_percent": 100,
+                "target": "enemies",
+                "duration_rounds": 2,
+                "roll_scope": "PER_TARGET",
+                "different_status_rolls": "INDEPENDENT",
+                "removal_policy": "UNCLEANSABLE",
+                "mechanics_rule": "K09"
+              }
+            ],
+            "base_chance_before_Control_Rate_and_CC_Resistance": true,
+            "OR_choice_rule": null
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-05"
+        ]
+      },
+      {
+        "raw_English": "Heals all allies' with 120% rate.",
+        "raw_line": 14,
+        "raw_English_file": "Supporter\\Kimono Kurenai\\sources\\1356335858839457812-raw-English.txt",
+        "message_id": "1356335858839457812",
+        "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K03",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                4
+              ],
+              "message_id": null
+            },
+            "interpretation": "Base heal uses Attack of the ninja producing the heal times the stated coefficient. Receiver modifiers may affect received healing. This coefficient is not Healing Rate unless the raw clause explicitly modifies that stat.",
+            "coefficient_percent": 120,
+            "basis": "SOURCE_HEALER_ATTACK",
+            "target": "all allies",
+            "activation": "SKILL",
+            "not_Healing_Rate_stat": true
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-03"
+        ]
+      },
+      {
+        "raw_English": "Decreases enemy assaulters' damage rate by 60%, OR increases ally assaulters' damage rate by 50% for 2 rounds.",
+        "raw_line": 16,
+        "raw_English_file": "Supporter\\Kimono Kurenai\\sources\\1356335858839457812-raw-English.txt",
+        "message_id": "1356335858839457812",
+        "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K27",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                27,
+                6
+              ],
+              "message_id": null
+            },
+            "interpretation": "Each A OR B clause selects one branch 50/50 for an activation, shared by its affected targets. Separate OR pairs have no invented cross-pair correlation. Subsequent CC application rolls remain independent per target/status after a CC branch is chosen.",
+            "OR_pairs": [
+              {
+                "branch_A": "enemy Assaulter Damage Rate -60%",
+                "branch_B": "ally Assaulter Damage Rate +50%",
+                "branch_chances_percent": [
+                  50,
+                  50
+                ],
+                "choice_scope": "ONE_BRANCH_PER_ACTIVATION_SHARED_BY_TARGETS"
+              }
+            ],
+            "cross_pair_correlation": "NOT_SPECIFIED",
+            "duration_rounds": 2
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-19"
+        ]
+      },
+      {
+        "raw_English": "Decreases enemies' attack by 30%, OR increases allies' attack (except self) by 30% for 2 rounds.",
+        "raw_line": 17,
+        "raw_English_file": "Supporter\\Kimono Kurenai\\sources\\1356335858839457812-raw-English.txt",
+        "message_id": "1356335858839457812",
+        "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K27",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                27,
+                6
+              ],
+              "message_id": null
+            },
+            "interpretation": "Each A OR B clause selects one branch 50/50 for an activation, shared by its affected targets. Separate OR pairs have no invented cross-pair correlation. Subsequent CC application rolls remain independent per target/status after a CC branch is chosen.",
+            "OR_pairs": [
+              {
+                "branch_A": "enemy Attack -30%",
+                "branch_B": "ally Attack +30%, except self",
+                "branch_chances_percent": [
+                  50,
+                  50
+                ],
+                "choice_scope": "ONE_BRANCH_PER_ACTIVATION_SHARED_BY_TARGETS"
+              }
+            ],
+            "cross_pair_correlation": "NOT_SPECIFIED",
+            "duration_rounds": 2
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-19"
+        ]
+      },
+      {
+        "raw_English": "Decreases enemy vanguard defenses by 100%, OR increases self defenses by 500% for 2 rounds.",
+        "raw_line": 18,
+        "raw_English_file": "Supporter\\Kimono Kurenai\\sources\\1356335858839457812-raw-English.txt",
+        "message_id": "1356335858839457812",
+        "source_message": "https://discord.com/channels/606786856411201566/1351933290550136873/1356335858839457812",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K27",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                27,
+                6
+              ],
+              "message_id": null
+            },
+            "interpretation": "Each A OR B clause selects one branch 50/50 for an activation, shared by its affected targets. Separate OR pairs have no invented cross-pair correlation. Subsequent CC application rolls remain independent per target/status after a CC branch is chosen.",
+            "OR_pairs": [
+              {
+                "branch_A": "enemy Vanguard Defense -100%",
+                "branch_B": "self Defense +500%",
+                "branch_chances_percent": [
+                  50,
+                  50
+                ],
+                "choice_scope": "ONE_BRANCH_PER_ACTIVATION_SHARED_BY_TARGETS"
+              }
+            ],
+            "cross_pair_correlation": "NOT_SPECIFIED",
+            "duration_rounds": 2
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-19"
+        ]
+      }
+    ],
+    "active_review_questions": [],
+    "general_knowledge_rules": [
+      "K05",
+      "K09",
+      "K17",
+      "K18",
+      "K20",
+      "K21",
+      "K23",
+      "K26",
+      "K33"
+    ],
+    "no_application_import": true,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "acceptance_provenance": {
+      "knowledge_status": "USER_CONFIRMED",
+      "source": "Direct user acceptance and batch-state correction in current conversation",
+      "date": "2026-10-02",
+      "phase": "2020 RECONCILIATION CLOSURE",
+      "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+      "active_residual_questions": 6,
+      "blocking_review_questions": 0,
+      "ready_to_proceed_to_2021_acquisition": "YES",
+      "next_year_authorized": false,
+      "next_year_started": false,
+      "future_evidence_policy": "When official evidence encountered in future batches resolves a residual item, update VOCABULARY, resolve the open item and retroactively patch affected Intake manifests. Do not separately research or infer answers now."
+    },
+    "blocking_review_questions": 0,
+    "active_residual_questions": 0
+  },
+  "resolved_review_items": [
+    "R2020-03",
+    "R2020-05",
+    "R2020-08",
+    "R2020-19",
+    "R2020-23"
+  ],
+  "partially_resolved_review_items": [],
+  "review_status_reason": "User accepted reconciliation with residual UNKNOWN details. These details and known application gaps do not block Intake or the next year."
+}

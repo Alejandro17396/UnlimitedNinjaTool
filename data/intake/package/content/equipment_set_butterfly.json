@@ -1,0 +1,313 @@
+{
+  "schema_version": "0.4",
+  "kind": "equipment_set_definition",
+  "id": "equipment_set:butterfly",
+  "name": "Butterfly",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "equipment_piece:butterfly_kunai",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 69500
+        }
+      ],
+      "weapon_kind": "KUNAI"
+    },
+    {
+      "id": "equipment_piece:butterfly_shuriken",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 69500
+        }
+      ],
+      "weapon_kind": "SHURIKEN"
+    },
+    {
+      "id": "equipment_piece:butterfly_headband",
+      "slot": "HEADBAND",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 69500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:butterfly_armor",
+      "slot": "ARMOR",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 69500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:butterfly_scroll",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_attack",
+          "value": 69500
+        }
+      ],
+      "weapon_kind": "SCROLL"
+    },
+    {
+      "id": "equipment_piece:butterfly_cloak",
+      "slot": "CLOAK",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": 69500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:butterfly_boots",
+      "slot": "BOOTS",
+      "stats": [
+        {
+          "stat_id": "stat:speed",
+          "value": 69500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:butterfly_belt",
+      "slot": "BELT",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 695000
+        }
+      ]
+    }
+  ],
+  "set_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Final Damage Increase +20%, Attack +13%, Damage Rate +20%",
+      "display_text": "Final Damage +20%, Attack +13%, Damage Rate +20%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_butterfly:0759a43480061d29:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:final_damage",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 13,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Final Damage Increase +20%, Attack +13%, Damage Rate +20%"
+        }
+      ],
+      "required_pieces": 2,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +23000, Attack +15%, Damage Rate +20%\nAfter release a skill, make 2 random enemies enter 50% heal reduction(cannot be dispelled)",
+      "display_text": "Agility +23000, Attack +15%, Damage Rate +20%\nAfter release a skill, make 2 random enemies enter 50% heal reduction(cannot be dispelled)",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_butterfly:5816a707334c277a:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 23000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 15,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +23000, Attack +15%, Damage Rate +20%\nAfter release a skill, make 2 random enemies enter 50% heal reduction(cannot be dispelled)"
+        },
+        {
+          "id": "effect:intake:equipment_set_butterfly:2d8b2d58fb030ce3:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "AFTER_SKILL",
+          "lifetime": {
+            "type": "INSTANT"
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "RANDOM",
+            "quantity": 2,
+            "include_self": false
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:healing_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": -50,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "NONE",
+          "source_text": "After release a skill, make 2 random enemies enter 50% heal reduction(cannot be dispelled)"
+        }
+      ],
+      "required_pieces": 4,
+      "documented_mechanics_json": "{\"effects\": [{\"type\": \"MODIFY_STAT\", \"raw_text\": \"After release a skill, make 2 random enemies enter 50% heal reduction(cannot be dispelled)\", \"raw_text_origin\": \"IMAGE_ONLY\", \"origin\": \"IMAGE_SOURCE_WITH_CONFIRMED_VOCABULARY\", \"source_actor\": \"WEARER\", \"trigger_actor\": \"WEARER\", \"trigger\": \"AFTER_SKILL\", \"timing\": \"AFTER_SKILL\", \"target\": {\"side\": \"ENEMY\", \"selection\": \"RANDOM\", \"include_wearer\": false, \"count\": 2}, \"chance_percent\": null, \"chance_scope\": null, \"duration_rounds\": null, \"normalization_provenance\": [{\"authority\": \"DIRECT_USER_CLARIFICATION\", \"review_id\": \"EQ-RQ-002\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"source_actor\", \"trigger_actor\", \"timing\"]}], \"stat_id\": \"stat:healing_rate\", \"value\": -50, \"unit\": \"PERCENT_POINTS\", \"cannot_be_dispelled\": true, \"source_issue_id\": \"EQ-SI-015\", \"review_ids\": []}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Agility +23000, Attack +15%, Damage Rate +20%\nAfter release a skill, make 2 random enemies enter 50% heal reduction(cannot be dispelled)"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +35000, Attack +15%, Damage Rate +30%, Weaken enemy's ATK +30%\nAfter release a skill, has 80% chance to make 2 random ninjas enter Upwind state for 2 rounds",
+      "display_text": "Agility +35000, Attack +15%, Damage Rate +30%, Weaken Enemy Attack +30%\nAfter release a skill, has 80% chance to make 2 random ninjas enter Upwind state for 2 rounds",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_butterfly:5ba592c555ea5cc9:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 35000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 15,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:weaken_enemy_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +35000, Attack +15%, Damage Rate +30%, Weaken enemy's ATK +30%\nAfter release a skill, has 80% chance to make 2 random ninjas enter Upwind state for 2 rounds"
+        },
+        {
+          "id": "effect:intake:equipment_set_butterfly:c2b2891527e42a64:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "AFTER_SKILL",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "RANDOM",
+            "quantity": 2,
+            "include_self": false
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:upwind",
+              "duration_rounds": 2,
+              "magnitude": 30
+            }
+          ],
+          "calculation_support": "NONE",
+          "source_text": "After release a skill, has 80% chance to make 2 random ninjas enter Upwind state for 2 rounds",
+          "chance": 80,
+          "chance_scope": "PER_ACTIVATION"
+        }
+      ],
+      "required_pieces": 6,
+      "documented_mechanics_json": "{\"effects\": [{\"type\": \"APPLY_STATUS\", \"raw_text\": \"After release a skill, has 80% chance to make 2 random ninjas enter Upwind state for 2 rounds\", \"raw_text_origin\": \"IMAGE_ONLY\", \"origin\": \"IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS\", \"source_actor\": \"WEARER\", \"trigger_actor\": \"WEARER\", \"trigger\": \"AFTER_SKILL\", \"timing\": \"AFTER_SKILL\", \"target\": {\"side\": \"ENEMY\", \"selection\": \"RANDOM\", \"include_wearer\": false, \"count\": 2}, \"chance_percent\": 80, \"chance_scope\": \"PER_ACTIVATION\", \"duration_rounds\": 2, \"normalization_provenance\": [{\"authority\": \"DIRECT_USER_CLARIFICATION\", \"review_id\": \"EQ-RQ-002\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"source_actor\", \"trigger_actor\", \"timing\"]}, {\"authority\": \"DIRECT_USER_CLARIFICATION\", \"review_id\": \"EQ-RQ-009\", \"evidence_file\": \"../../reconciliations/batch-02-user-clarifications/user-clarifications.json\", \"fields\": [\"chance_scope\", \"roll_semantics\"]}, {\"authority\": \"DIRECT_USER_CLARIFICATION\", \"review_id\": \"EQ-RQ-010\", \"evidence_file\": \"../../reconciliations/batch-02-user-clarifications/user-clarifications.json\", \"fields\": [\"target.side\", \"target.include_wearer\"]}, {\"authority\": \"DIRECT_USER_CLARIFICATION\", \"review_id\": \"EQ-RQ-016\", \"evidence_file\": \"../../reconciliations/batch-02-user-clarifications/user-clarifications.json\", \"fields\": [\"magnitude_percent\", \"magnitude_origin\", \"removal_policy\", \"status_definition_context\"]}], \"status_id\": \"status:upwind\", \"magnitude_percent\": 30, \"explicit_magnitude_percent\": null, \"registry_context\": {\"default_magnitude_percent\": 30, \"authority\": \"READ_ONLY_REGISTRY_CONTEXT_NOT_SOURCE_VALUE\"}, \"roll_semantics\": {\"roll_count_per_activation\": 1, \"sequence\": [\"ROLL_ONCE\", \"FAILURE_NO_TARGET\", \"SUCCESS_SELECT_TARGETS\", \"APPLY_TO_BOTH\"], \"independent_rolls_for_selected_targets\": false}, \"magnitude_origin\": \"USER_CONFIRMED_GUIDE_DEFAULT\", \"removal_policy\": \"UNCLEANSABLE\", \"status_definition_context\": {\"purpose\": \"Definition of applied status, not extra standalone stat applications\", \"apply_once_via_status\": true, \"mechanics\": [{\"stat_id\": \"stat:healing_rate\", \"value\": -30, \"unit\": \"PERCENT_POINTS\"}, {\"stat_id\": \"stat:control_resistance\", \"value\": -30, \"unit\": \"PERCENT_POINTS\"}]}, \"resolved_review_ids\": [\"EQ-RQ-009\", \"EQ-RQ-010\", \"EQ-RQ-016\"], \"review_ids\": []}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Agility +35000, Attack +15%, Damage Rate +30%, Weaken enemy's ATK +30%\nAfter release a skill, has 80% chance to make 2 random ninjas enter Upwind state for 2 rounds"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

@@ -1,0 +1,2029 @@
+{
+  "release_month": 6,
+  "release_year": 2024,
+  "release_order_name": "Human Path Pain",
+  "intake_name": "Human Path Pain",
+  "role": "Assaulter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "release_order_source": {
+    "channel": "release-order",
+    "channel_id": "1058103959115546755",
+    "message_id": "1428457505922748537",
+    "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+    "posted_at": "2025-10-16T19:00:08.869Z",
+    "capture_scope": "January–December 2024 excerpt",
+    "capture_method": "Read-only rendered Discord DOM. Raw English wording and spellings retained; accessibility comma separator lines excluded.",
+    "raw_file": "batches\\2024\\research\\Release Order 2024 raw English.txt",
+    "raw_sha256": "debfa4fbcb8064b7a516c6eab0b1eee0ea9af64d3f955c86636cb1fd99a3bd4a"
+  },
+  "source_messages": [
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351944401437462682",
+      "message_id": "1354130850605961280",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944401437462682/1354130850605961280",
+      "posted_at": "2025-03-25T16:32:33.319Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351944401437462682",
+      "message_id": "1356382048935215135",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944401437462682/1356382048935215135",
+      "posted_at": "2025-03-31T21:38:00.826Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351944401437462682",
+      "message_id": "1356382073836797953",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944401437462682/1356382073836797953",
+      "posted_at": "2025-03-31T21:38:06.763Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "Human_Path_Pain_Big_Grid.png",
+      "relative_path": "sources\\Human_Path_Pain_Big_Grid.png",
+      "message_id": "1356382048935215135",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944401437462682/1356382048935215135",
+      "posted_at": "2025-03-31T21:38:00.826Z",
+      "attachment_id": "1356382048692076786",
+      "download_url": "https://cdn.discordapp.com/attachments/1351944401437462682/1356382048692076786/Human_Path_Pain_Big_Grid.png?ex=6ac0ccf8&is=6abf7b78&hm=d4e55a97d0d3a97920ef1dc48bd70e046af76cdd4aa5ed79f7a0e9fe1eab128e&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351944401437462682/1356382048692076786/Human_Path_Pain_Big_Grid.png",
+      "sha256": "f1696b8379987a6b0333fe9d1cbcb60ab2f8ec1544f1f2ab9a8599fe63ec2db1",
+      "bytes": 136245,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Human_Path_Pain_Big_Grid.png",
+      "format": "PNG",
+      "width": 395,
+      "height": 383,
+      "frames": 1
+    },
+    {
+      "filename": "Human_Path_Pain.gif",
+      "relative_path": "skill\\Human_Path_Pain.gif",
+      "message_id": "1356382073836797953",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944401437462682/1356382073836797953",
+      "posted_at": "2025-03-31T21:38:06.763Z",
+      "attachment_id": "1356382073732202506",
+      "download_url": "https://cdn.discordapp.com/attachments/1351944401437462682/1356382073732202506/Human_Path_Pain.gif?ex=6ac0ccfe&is=6abf7b7e&hm=02fa84e023f54b38997fcfa8043b4f29561063d45a9d0dd499f3b027b9ba092c&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351944401437462682/1356382073732202506/Human_Path_Pain.gif",
+      "sha256": "b2c6992c7b066b3332e2c80b48fa818a85dd7eb7ee6701feffc93ef0038bc9f1",
+      "bytes": 9016415,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Human_Path_Pain.gif",
+      "format": "GIF",
+      "width": 1248,
+      "height": 641,
+      "frames": 74
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-18",
+    "DG-26",
+    "DG-38"
+  ],
+  "source_issues": [
+    "S2024-02"
+  ],
+  "thread_name": "Human Path Pain",
+  "thread_id": "1351944401437462682",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900295592017944",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1354130850605961280",
+      "postedAt": "2025-03-25T16:32:33.319Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351944401437462682/1354130850605961280",
+      "raw_English_file": "sources\\1354130850605961280-raw-English.txt",
+      "sha256": "b3f7ffaefcc9268ef133b2a8c6c0c860f118cc7dd405b773e2dc98f0c8ea1831",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "knowledge_status": "ACCUMULATED_CONFIRMED",
+      "note": "Raw English source and original assets remain separate. Generic Attack/Defense semantics, explicit duration overrides, source-Attack healing/Pierce/DoT and CC per-target/per-status base chance rules reuse accepted vocabulary."
+    },
+    {
+      "knowledge_status": "PROJECT_EXISTING",
+      "note": "No new application stat/status/effect/alias created. Intake metadata is provisional, not NinjaDefinition."
+    },
+    {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "note": "All seven2024 review items resolved in separate2024 reconciliation. Case-specific scopes, independent relations, selectors, timing and existing Crit Resistance mapping preserve original raw wording. Prior residuals remain unchanged.",
+      "provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in this conversation",
+        "phase": "2024 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+        "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+        "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+        "application_changes_authorized": false
+      }
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900295592017944",
+    "thread_id": "1351944401437462682",
+    "thread_name": "Human Path Pain",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900295592017944/1351944401437462682",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356176169958903971",
+      "postedAt": "2025-03-31T07:59:55.453Z",
+      "excludedLanguage": "Non-English duplicate",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351944401437462682/1356176169958903971"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1: Chakra Transfer"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "Normal_Skill": "MISSING",
+    "core_source_set": "COMPLETE",
+    "complete_core_definition": "English primary kit + base/stats card + talents/awakening effects + original image + original GIF + extracted portrait. Does not imply every omitted parameter or Normal Skill description is known."
+  },
+  "portrait": {
+    "relative_path": "portrait\\Human Path Pain-portrait.png",
+    "sha256": "c247d8e369b0ecfb8dbf9c8cf313fb26ee17625412524dd4c7d559f5cc1462f2",
+    "source_asset": "sources\\Human_Path_Pain_Big_Grid.png",
+    "source_sha256": "f1696b8379987a6b0333fe9d1cbcb60ab2f8ec1544f1f2ab9a8599fe63ec2db1",
+    "source_message": "https://discord.com/channels/606786856411201566/1351944401437462682/1356382048935215135",
+    "crop_box_xyxy": [
+      28,
+      28,
+      103,
+      93
+    ],
+    "dimensions": [
+      75,
+      65
+    ],
+    "derivation": "Exact pixel crop, individually inspected source layout; original unchanged.",
+    "status": "EXTRACTED"
+  },
+  "base_information": {
+    "card_name": "Human Path Pain",
+    "Type": "Taijutsu",
+    "Formation": "Assaulter",
+    "Rating": "SR",
+    "Source": "Other",
+    "raw_English_description": "He used to be a teacher in Takihin village, teaching the weak children how to survive in the war.",
+    "evidence": "sources\\Human_Path_Pain_Big_Grid.png",
+    "source_sha256": "f1696b8379987a6b0333fe9d1cbcb60ab2f8ec1544f1f2ab9a8599fe63ec2db1",
+    "message_link": "https://discord.com/channels/606786856411201566/1351944401437462682/1356382048935215135",
+    "capture_method": "Manual visual reading of original card. No correction of apparent source defects."
+  },
+  "stats": {
+    "Force": {
+      "value": 43000,
+      "Growth Rate": 43,
+      "source_asset": "sources\\Human_Path_Pain_Big_Grid.png",
+      "source_sha256": "f1696b8379987a6b0333fe9d1cbcb60ab2f8ec1544f1f2ab9a8599fe63ec2db1"
+    },
+    "Chakra": {
+      "value": 25000,
+      "Growth Rate": 25,
+      "source_asset": "sources\\Human_Path_Pain_Big_Grid.png",
+      "source_sha256": "f1696b8379987a6b0333fe9d1cbcb60ab2f8ec1544f1f2ab9a8599fe63ec2db1"
+    },
+    "Agility": {
+      "value": 40000,
+      "Growth Rate": 40,
+      "source_asset": "sources\\Human_Path_Pain_Big_Grid.png",
+      "source_sha256": "f1696b8379987a6b0333fe9d1cbcb60ab2f8ec1544f1f2ab9a8599fe63ec2db1"
+    },
+    "HP": {
+      "value": 420000,
+      "Growth Rate": 42,
+      "source_asset": "sources\\Human_Path_Pain_Big_Grid.png",
+      "source_sha256": "f1696b8379987a6b0333fe9d1cbcb60ab2f8ec1544f1f2ab9a8599fe63ec2db1"
+    }
+  },
+  "card_titles": {
+    "Talent": "Memory Absorption",
+    "Skill": "Absorption SoulImpale",
+    "role_message_skill_title": "Absorption Soul·Impale",
+    "source": "sources\\Human_Path_Pain_Big_Grid.png",
+    "labels_may_be_clipped": false
+  },
+  "name_variants": {
+    "release_order": "Human Path Pain",
+    "role_thread": "Human Path Pain",
+    "card": "Human Path Pain",
+    "scope": "Same release verified through its role thread and attached card; no general character-family eligibility inference."
+  },
+  "card_transcription": {
+    "file": "sources\\main-image-English-transcription.txt",
+    "sha256": "7140f30d02388857c544d4c45b8167388a623d92ff5dbab86ff9083ef4e4906b",
+    "source_asset": "sources\\Human_Path_Pain_Big_Grid.png",
+    "kind": "MANUAL_DERIVATIVE_TRANSCRIPTION",
+    "raw_source_unchanged": true
+  },
+  "structured_extraction": [
+    {
+      "ninja": "Human Path Pain",
+      "release_year": 2024,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 1,
+      "raw_English": "Memory Absorption",
+      "message_id": "1354130850605961280",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944401437462682/1354130850605961280",
+      "raw_English_file": "Assaulter\\Human Path Pain\\sources\\1354130850605961280-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Memory Absorption",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Human Path Pain",
+      "release_year": 2024,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 2,
+      "raw_English": "Increases self agility, force, and hp (60%), 86% speed, 70% damage rate, and 70% avoid injury.",
+      "message_id": "1354130850605961280",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944401437462682/1354130850605961280",
+      "raw_English_file": "Assaulter\\Human Path Pain\\sources\\1354130850605961280-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Memory Absorption",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "category": "STAT",
+          "current_application_identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "force",
+          "canonical_concept": "Force",
+          "category": "STAT",
+          "current_application_identity": "stat:force",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases self agility, force, and hp (60%), 86% speed, 70% damage rate, and 70% avoid injury.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          60.0,
+          86.0,
+          70.0,
+          70.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Agility",
+                "Force",
+                "HP"
+              ],
+              "source_percent": 60,
+              "operation": "INCREASE",
+              "unit": "SOURCE_PERCENT",
+              "source_group_parentheses": true
+            },
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 86,
+              "operation": "INCREASE",
+              "raw_segment": "86% speed",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 70,
+              "operation": "INCREASE",
+              "raw_segment": "70% damage rate",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Avoid Injury Rate"
+              ],
+              "source_percent": 70,
+              "operation": "INCREASE",
+              "raw_segment": "70% avoid injury",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases self agility, force, and hp (60%), 86% speed, 70% damage rate, and 70% avoid injury.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "SELF"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Human Path Pain",
+      "release_year": 2024,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 116%, attack by 30%, damage rate by 30%, and hp by 40%.",
+      "message_id": "1354130850605961280",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944401437462682/1354130850605961280",
+      "raw_English_file": "Assaulter\\Human Path Pain\\sources\\1354130850605961280-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Memory Absorption",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases all allies' speed by 116%, attack by 30%, damage rate by 30%, and hp by 40%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          116.0,
+          30.0,
+          30.0,
+          40.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 116,
+              "operation": "INCREASE",
+              "raw_segment": " all allies' speed by 116%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", attack by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", damage rate by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "HP"
+              ],
+              "source_percent": 40,
+              "operation": "INCREASE",
+              "raw_segment": ", and hp by 40%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases all allies' speed by 116%, attack by 30%, damage rate by 30%, and hp by 40%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-01"
+      ]
+    },
+    {
+      "ninja": "Human Path Pain",
+      "release_year": 2024,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 4,
+      "raw_English": "Increases water, wind, and fire chakra allies' control rate and final damage by 30%.",
+      "message_id": "1354130850605961280",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944401437462682/1354130850605961280",
+      "raw_English_file": "Assaulter\\Human Path Pain\\sources\\1354130850605961280-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Memory Absorption",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "Control Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:control_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "final damage",
+          "canonical_concept": "Final Damage",
+          "category": "STAT",
+          "current_application_identity": "stat:final_damage",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases water, wind, and fire chakra allies' control rate and final damage by 30%.",
+        "roles": [],
+        "nature_union": [
+          "Water",
+          "Wind",
+          "Fire"
+        ],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Control Rate",
+                "Final Damage"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": " water, wind, and fire chakra allies' control rate and final damage by 30%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases water, wind, and fire chakra allies' control rate and final damage by 30%.",
+            "roles": [],
+            "nature_union": [
+              "Water",
+              "Wind",
+              "Fire"
+            ],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Human Path Pain",
+      "release_year": 2024,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 5,
+      "raw_English": "Decreases enemies' attack by 20%.",
+      "message_id": "1354130850605961280",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944401437462682/1354130850605961280",
+      "raw_English_file": "Assaulter\\Human Path Pain\\sources\\1354130850605961280-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Memory Absorption",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases enemies' attack by 20%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          20.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 20,
+              "operation": "DECREASE",
+              "raw_segment": " enemies' attack by 20%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases enemies' attack by 20%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-01"
+      ]
+    },
+    {
+      "ninja": "Human Path Pain",
+      "release_year": 2024,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 6,
+      "raw_English": "Immune to 15% attack reduction, 55% control rate, 150% reflect rate, super dodge, s-super dodge, weakened state, fury reduction, death seed, and poisonous wind.",
+      "message_id": "1354130850605961280",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944401437462682/1354130850605961280",
+      "raw_English_file": "Assaulter\\Human Path Pain\\sources\\1354130850605961280-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Memory Absorption",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "s-super dodge",
+          "source_span": [
+            82,
+            95
+          ],
+          "canonical_concept": "S-Super Dodge",
+          "category": "STATUS",
+          "current_application_identity": "status:s_super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "super dodge",
+          "source_span": [
+            69,
+            80
+          ],
+          "canonical_concept": "Super Dodge",
+          "category": "STATUS",
+          "current_application_identity": "status:super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "CLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "weakened state",
+          "source_span": [
+            97,
+            111
+          ],
+          "canonical_concept": "Weakened State",
+          "category": "STATUS",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "poisonous wind",
+          "source_span": [
+            145,
+            159
+          ],
+          "canonical_concept": "Poisonous Wind",
+          "category": "STATUS",
+          "current_application_identity": "status:poisonous_wind",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": true
+        },
+        {
+          "raw_term": "death seed",
+          "source_span": [
+            129,
+            139
+          ],
+          "canonical_concept": "Death Seed",
+          "category": "STATUS",
+          "current_application_identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "attack reduction",
+          "canonical_concept": "Attack Reduction Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:attack_reduction_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "CC Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Immune to 15% attack reduction, 55% control rate, 150% reflect rate, super dodge, s-super dodge, weakened state, fury reduction, death seed, and poisonous wind.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SOURCE_UNSPECIFIED"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          15.0,
+          55.0,
+          150.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "IMMUNITY_OR_RESISTANCE",
+          "percentage_resistances": [
+            {
+              "raw_term": "attack reduction",
+              "canonical_concept": "Attack Reduction Resistance",
+              "category": "STAT",
+              "current_application_identity": "stat:attack_reduction_resistance",
+              "classification": "KNOWN_ALIAS",
+              "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+            },
+            {
+              "raw_term": "reflect rate",
+              "canonical_concept": "Reflect Resistance",
+              "category": "STAT",
+              "current_application_identity": "stat:reflect_resistance",
+              "classification": "KNOWN_ALIAS",
+              "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+            },
+            {
+              "raw_term": "control rate",
+              "canonical_concept": "CC Resistance",
+              "category": "STAT",
+              "current_application_identity": "stat:control_resistance",
+              "classification": "KNOWN_ALIAS",
+              "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+            }
+          ],
+          "absolute_status_immunities": [
+            "Weakened State",
+            "Poisonous Wind",
+            "Death Seed"
+          ],
+          "attacker_bypass_states": [
+            "S-Super Dodge",
+            "Super Dodge"
+          ],
+          "absolute_mechanic_immunities": [
+            "FURY_REDUCTION"
+          ],
+          "bypass_note": "Immune to enemy Super Dodge/S-Super Dodge is the accepted attacking bypass mechanic, not an allied status immunity or Dodge Rate modifier.",
+          "do_not_convert_percent_resistance_to_absolute_state": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-26"
+      ]
+    },
+    {
+      "ninja": "Human Path Pain",
+      "release_year": 2024,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 9,
+      "raw_English": "Talent Awakening 1: Chakra Transfer",
+      "message_id": "1354130850605961280",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944401437462682/1354130850605961280",
+      "raw_English_file": "Assaulter\\Human Path Pain\\sources\\1354130850605961280-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 1: Chakra Transfer",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Human Path Pain",
+      "release_year": 2024,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 11,
+      "raw_English": "All allies ignore 40% enemy defenses.",
+      "message_id": "1354130850605961280",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944401437462682/1354130850605961280",
+      "raw_English_file": "Assaulter\\Human Path Pain\\sources\\1354130850605961280-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 1: Chakra Transfer",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "category": "STAT_MODIFIER",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "semantics": "Generic Defense modifies Physical Defense and Strategy Defense; do not expand the raw source.",
+          "evidence": "USER_CONFIRMED_CURRENT, prior batch rules"
+        }
+      ],
+      "targets": {
+        "raw_wording": "All allies ignore 40% enemy defenses.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY_AND_ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          40.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "AWAKENING_ACTIVE",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Ignore Defense"
+              ],
+              "source_percent": 40,
+              "operation": "INCREASE",
+              "unit": "PERCENTAGE_POINTS"
+            }
+          ],
+          "target": "ALL_ALLIES",
+          "distinct_from_target_Defense_reduction": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-02"
+      ]
+    },
+    {
+      "ninja": "Human Path Pain",
+      "release_year": 2024,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 14,
+      "raw_English": "Absorption Soul·Impale",
+      "message_id": "1354130850605961280",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944401437462682/1354130850605961280",
+      "raw_English_file": "Assaulter\\Human Path Pain\\sources\\1354130850605961280-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Absorption Soul·Impale",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Human Path Pain",
+      "release_year": 2024,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 15,
+      "raw_English": "Attacks enemies with 360% growth rate.",
+      "message_id": "1354130850605961280",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944401437462682/1354130850605961280",
+      "raw_English_file": "Assaulter\\Human Path Pain\\sources\\1354130850605961280-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Absorption Soul·Impale",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Attacks enemies with 360% growth rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          360.0
+        ],
+        "growth_coefficients": [
+          360.0
+        ]
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DIRECT_DAMAGE",
+          "coefficient_percent": 360.0,
+          "basis": "PRIMARY_ATTACK",
+          "targets": {
+            "raw_wording": "Attacks enemies with 360% growth rate.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "coefficient_not_stat": "Skill Growth Rate"
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Human Path Pain",
+      "release_year": 2024,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 16,
+      "raw_English": "Heals all allies with 50% rate.",
+      "message_id": "1354130850605961280",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944401437462682/1354130850605961280",
+      "raw_English_file": "Assaulter\\Human Path Pain\\sources\\1354130850605961280-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Absorption Soul·Impale",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Heals all allies with 50% rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          50.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DIRECT_HEAL",
+          "coefficient_percent": 50.0,
+          "basis": "APPLIER_ATTACK",
+          "target": "ALL_ALLIES",
+          "not_stat_healing_rate": true,
+          "evidence": "2020 USER_CONFIRMED"
+        }
+      ],
+      "domain_gaps": [
+        "DG-18"
+      ]
+    },
+    {
+      "ninja": "Human Path Pain",
+      "release_year": 2024,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 17,
+      "raw_English": "1 random ally enters superarmor for 2 rounds.",
+      "message_id": "1354130850605961280",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944401437462682/1354130850605961280",
+      "raw_English_file": "Assaulter\\Human Path Pain\\sources\\1354130850605961280-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Absorption Soul·Impale",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "superarmor",
+          "source_span": [
+            21,
+            31
+          ],
+          "canonical_concept": "Superarmor State",
+          "category": "STATUS",
+          "current_application_identity": "status:superarmor",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "1 random ally enters superarmor for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 1,
+            "side": "ALLY",
+            "raw": "1 random ally"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Superarmor State",
+          "application_identity": "status:superarmor",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "1 random ally enters superarmor for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 1,
+                "side": "ALLY",
+                "raw": "1 random ally"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Human Path Pain",
+      "release_year": 2024,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 18,
+      "raw_English": "2 random allies enter 10% wind escape for 2 rounds.",
+      "message_id": "1354130850605961280",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944401437462682/1354130850605961280",
+      "raw_English_file": "Assaulter\\Human Path Pain\\sources\\1354130850605961280-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Absorption Soul·Impale",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "wind escape",
+          "source_span": [
+            26,
+            37
+          ],
+          "canonical_concept": "Wind Release",
+          "category": "STATUS",
+          "current_application_identity": "status:wind_release",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "2 random allies enter 10% wind escape for 2 rounds.",
+        "roles": [],
+        "nature_union": [
+          "Wind"
+        ],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ALLY",
+            "raw": "2 random allies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          10.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Wind Release",
+          "application_identity": "status:wind_release",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "2 random allies enter 10% wind escape for 2 rounds.",
+            "roles": [],
+            "nature_union": [
+              "Wind"
+            ],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ALLY",
+                "raw": "2 random allies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 2,
+          "configured_magnitude_percent": 10,
+          "semantics": "Configured reduction of incoming enemy Attack contribution; not a chance."
+        }
+      ],
+      "domain_gaps": [
+        "DG-38"
+      ]
+    },
+    {
+      "ninja": "Human Path Pain",
+      "release_year": 2024,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 19,
+      "raw_English": "2 random allies enter bond state for 2 rounds.",
+      "message_id": "1354130850605961280",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944401437462682/1354130850605961280",
+      "raw_English_file": "Assaulter\\Human Path Pain\\sources\\1354130850605961280-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Absorption Soul·Impale",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "bond state",
+          "source_span": [
+            22,
+            32
+          ],
+          "canonical_concept": "Bond State",
+          "category": "STATUS",
+          "current_application_identity": "status:bond",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "2 random allies enter bond state for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ALLY",
+            "raw": "2 random allies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Bond State",
+          "application_identity": "status:bond",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "2 random allies enter bond state for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ALLY",
+                "raw": "2 random allies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Human Path Pain",
+      "release_year": 2024,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 20,
+      "raw_English": "Decreases enemies' attack by 30% for 2 rounds.",
+      "message_id": "1354130850605961280",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944401437462682/1354130850605961280",
+      "raw_English_file": "Assaulter\\Human Path Pain\\sources\\1354130850605961280-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Absorption Soul·Impale",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases enemies' attack by 30% for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 30,
+              "operation": "DECREASE",
+              "raw_segment": " enemies' attack by 30%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases enemies' attack by 30% for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-01"
+      ]
+    },
+    {
+      "ninja": "Human Path Pain",
+      "release_year": 2024,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 21,
+      "raw_English": "2 random enemies enter upwind state for 2 rounds.",
+      "message_id": "1354130850605961280",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944401437462682/1354130850605961280",
+      "raw_English_file": "Assaulter\\Human Path Pain\\sources\\1354130850605961280-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Absorption Soul·Impale",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "upwind",
+          "source_span": [
+            23,
+            29
+          ],
+          "canonical_concept": "Upwind State",
+          "category": "STATUS",
+          "current_application_identity": "status:upwind",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "2 random enemies enter upwind state for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ENEMY",
+            "raw": "2 random enemies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Upwind State",
+          "application_identity": "status:upwind",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "2 random enemies enter upwind state for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ENEMY",
+                "raw": "2 random enemies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Human Path Pain",
+      "release_year": 2024,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 22,
+      "raw_English": "Dispels all allies' debuffs.",
+      "message_id": "1354130850605961280",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944401437462682/1354130850605961280",
+      "raw_English_file": "Assaulter\\Human Path Pain\\sources\\1354130850605961280-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Absorption Soul·Impale",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Dispels all allies' debuffs.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "CLEANSE_DEBUFFS",
+          "targets": {
+            "raw_wording": "Dispels all allies' debuffs.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "chance_scope": "DETERMINISTIC",
+          "not_Expel_CC": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Human Path Pain",
+      "release_year": 2024,
+      "release_month": 6,
+      "role": "Assaulter",
+      "line": 23,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1354130850605961280",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944401437462682/1354130850605961280",
+      "raw_English_file": "Assaulter\\Human Path Pain\\sources\\1354130850605961280-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Absorption Soul·Impale",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Restores 68 self fury, 30 for allies.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF_AND_ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "FURY_RESTORATION",
+          "raw_targets_and_amounts": "Restores 68 self fury, 30 for allies.",
+          "amounts": [
+            68,
+            30
+          ],
+          "avoid_double_counting_self": "Separate self and allies portions retained; no new reset/consumption rule."
+        }
+      ],
+      "domain_gaps": [
+        "DG-26"
+      ]
+    }
+  ],
+  "phase": "2024 RECONCILIATION",
+  "reconciliation_status": "COMPLETE",
+  "carried_residual_items": [],
+  "skill_structure": {
+    "source_card_Skill_title": "Absorption SoulImpale",
+    "role_message_Special_title": "Absorption Soul·Impale",
+    "Normal_Skill": {
+      "status": "MISSING",
+      "raw_section": null,
+      "source_issue": "S2024-02"
+    },
+    "Special_Skill": {
+      "status": "FOUND",
+      "name": "Absorption Soul·Impale",
+      "relationship_of_extra_attack_section": "No additional named attack section found"
+    }
+  },
+  "asset_reuse": {
+    "pilot_assets_reused": 0,
+    "prior_assets_reused": 0,
+    "notes": "No2024 release is an identical previously acquired pilot release. Guide/Resources text reused by reference only."
+  },
+  "normalization_history": [
+    {
+      "phase": "2024 ACQUISITION",
+      "notes": [
+        {
+          "knowledge_status": "ACCUMULATED_CONFIRMED",
+          "note": "Raw English source and original assets remain separate. Generic Attack/Defense semantics, explicit duration overrides, source-Attack healing/Pierce/DoT and CC per-target/per-status base chance rules reuse accepted vocabulary."
+        },
+        {
+          "knowledge_status": "UNKNOWN",
+          "note": "Non-CC chance scopes and paired-roll relations are not inferred from plural wording. New kit-specific unresolved parameters remain in review ledger."
+        },
+        {
+          "knowledge_status": "PROJECT_EXISTING",
+          "note": "No new application stat/status/effect/alias created. Intake metadata is provisional, not NinjaDefinition."
+        }
+      ],
+      "snapshot": "batches/2024/reconciliation/before/Assaulter\\Human Path Pain\\manifest.json"
+    }
+  ],
+  "resolved_review_items": [],
+  "reconciliation": {
+    "batch_year": 2024,
+    "phase": "2024 RECONCILIATION",
+    "status": "COMPLETE",
+    "new2024_active_review_items": [],
+    "carried_residual_items": [],
+    "user_acceptance": "ACCEPTED",
+    "provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in this conversation",
+      "phase": "2024 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+      "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+      "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+      "application_changes_authorized": false
+    },
+    "resolved_review_items": [],
+    "acceptance_provenance": "batches/2024/acceptance/USER-ACCEPTANCE.json"
+  },
+  "semantic_review_status": "RECONCILED",
+  "reviewed_at": "2026-10-02",
+  "administrative_acceptance": {
+    "status": "ACCEPTED",
+    "provenance": "batches/2024/acceptance/USER-ACCEPTANCE.json"
+  }
+}

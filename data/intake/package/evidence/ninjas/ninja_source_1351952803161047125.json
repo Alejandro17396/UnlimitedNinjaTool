@@ -1,0 +1,1938 @@
+{
+  "release_month": 7,
+  "release_year": 2024,
+  "release_order_name": "Hinata the Last",
+  "intake_name": "Hinata the Last",
+  "role": "Supporter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "release_order_source": {
+    "channel": "release-order",
+    "channel_id": "1058103959115546755",
+    "message_id": "1428457505922748537",
+    "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+    "posted_at": "2025-10-16T19:00:08.869Z",
+    "capture_scope": "January–December 2024 excerpt",
+    "capture_method": "Read-only rendered Discord DOM. Raw English wording and spellings retained; accessibility comma separator lines excluded.",
+    "raw_file": "batches\\2024\\research\\Release Order 2024 raw English.txt",
+    "raw_sha256": "debfa4fbcb8064b7a516c6eab0b1eee0ea9af64d3f955c86636cb1fd99a3bd4a"
+  },
+  "source_messages": [
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351952803161047125",
+      "message_id": "1351971026959077406",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406",
+      "posted_at": "2025-03-19T17:30:11.234Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351952803161047125",
+      "message_id": "1356295504769847508",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952803161047125/1356295504769847508",
+      "posted_at": "2025-03-31T15:54:07.089Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351952803161047125",
+      "message_id": "1356295596771770489",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952803161047125/1356295596771770489",
+      "posted_at": "2025-03-31T15:54:29.024Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "image.png",
+      "relative_path": "sources\\image.png",
+      "message_id": "1356295504769847508",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952803161047125/1356295504769847508",
+      "posted_at": "2025-03-31T15:54:07.089Z",
+      "attachment_id": "1356295504434036886",
+      "download_url": "https://cdn.discordapp.com/attachments/1351952803161047125/1356295504434036886/image.png?ex=6ac1251f&is=6abfd39f&hm=1e37a1aed75d7cc01aed719dc4af08b19c36bf56bde9806241c476fc4b3f3e98&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351952803161047125/1356295504434036886/image.png",
+      "sha256": "ac510c7fe545b168ade24c5deffdada18300503b3874a8c32bc3369269ba612a",
+      "bytes": 198177,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\image (4).png",
+      "format": "PNG",
+      "width": 395,
+      "height": 388,
+      "frames": 1
+    },
+    {
+      "filename": "hinata.gif",
+      "relative_path": "skill\\hinata.gif",
+      "message_id": "1356295596771770489",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952803161047125/1356295596771770489",
+      "posted_at": "2025-03-31T15:54:29.024Z",
+      "attachment_id": "1356295596343955506",
+      "download_url": "https://cdn.discordapp.com/attachments/1351952803161047125/1356295596343955506/hinata.gif?ex=6ac12534&is=6abfd3b4&hm=aaf336d7060f348d44708159d5337fe055965158c5b9a50d0d3a5142f59075&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351952803161047125/1356295596343955506/hinata.gif",
+      "sha256": "4caca508ec805b828098a7227a670179bc200cd88715a2b227cc89027544020d",
+      "bytes": 4091605,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\hinata.gif",
+      "format": "GIF",
+      "width": 550,
+      "height": 285,
+      "frames": 151
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-14",
+    "DG-17",
+    "DG-26",
+    "DG-33"
+  ],
+  "source_issues": [
+    "S2024-02",
+    "S2024-03",
+    "S2024-04",
+    "S2024-10"
+  ],
+  "thread_name": "Hinata the Last",
+  "thread_id": "1351952803161047125",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900359312015431",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1351971026959077406",
+      "postedAt": "2025-03-19T17:30:11.234Z",
+      "edited_at_observed_local": "2025-05-02 13:04 Europe/Madrid",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406",
+      "raw_English_file": "sources\\1351971026959077406-raw-English.txt",
+      "sha256": "eb07d1d0b7d31757687336865e7c6abc3b02aea61c9ddf4ad0d69228f9ef5af4",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "knowledge_status": "ACCUMULATED_CONFIRMED",
+      "note": "Raw English source and original assets remain separate. Generic Attack/Defense semantics, explicit duration overrides, source-Attack healing/Pierce/DoT and CC per-target/per-status base chance rules reuse accepted vocabulary."
+    },
+    {
+      "knowledge_status": "PROJECT_EXISTING",
+      "note": "No new application stat/status/effect/alias created. Intake metadata is provisional, not NinjaDefinition."
+    },
+    {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "note": "All seven2024 review items resolved in separate2024 reconciliation. Case-specific scopes, independent relations, selectors, timing and existing Crit Resistance mapping preserve original raw wording. Prior residuals remain unchanged.",
+      "provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in this conversation",
+        "phase": "2024 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+        "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+        "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+        "application_changes_authorized": false
+      }
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900359312015431",
+    "thread_id": "1351952803161047125",
+    "thread_name": "Hinata the Last",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900359312015431/1351952803161047125",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356280380394705147",
+      "postedAt": "2025-03-31T14:54:01.157Z",
+      "excludedLanguage": "Non-English duplicate",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351952803161047125/1356280380394705147"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1: Eight Trigrams Air Palm"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "Normal_Skill": "MISSING",
+    "core_source_set": "COMPLETE",
+    "complete_core_definition": "English primary kit + base/stats card + talents/awakening effects + original image + original GIF + extracted portrait. Does not imply every omitted parameter or Normal Skill description is known."
+  },
+  "portrait": {
+    "relative_path": "portrait\\Hinata the Last-portrait.png",
+    "sha256": "714c7afea0386fddd497de36f1f3158a04b761366a0f10b8e8e36d41123056c8",
+    "source_asset": "sources\\image.png",
+    "source_sha256": "ac510c7fe545b168ade24c5deffdada18300503b3874a8c32bc3369269ba612a",
+    "source_message": "https://discord.com/channels/606786856411201566/1351952803161047125/1356295504769847508",
+    "crop_box_xyxy": [
+      29,
+      30,
+      103,
+      94
+    ],
+    "dimensions": [
+      74,
+      64
+    ],
+    "derivation": "Exact pixel crop, individually inspected source layout; original unchanged.",
+    "status": "EXTRACTED"
+  },
+  "base_information": {
+    "card_name": "Hinata-THE LAST",
+    "Type": "Genjutsu",
+    "Formation": "Support",
+    "Rating": "SR",
+    "Source": "Other",
+    "raw_English_description": "Hinata and Naruto go to the moon, and successfully stop the Toneri Otsutsuki's plan to destroy the Earth, and rescue the sun to the fire.",
+    "evidence": "sources\\image.png",
+    "source_sha256": "ac510c7fe545b168ade24c5deffdada18300503b3874a8c32bc3369269ba612a",
+    "message_link": "https://discord.com/channels/606786856411201566/1351952803161047125/1356295504769847508",
+    "capture_method": "Manual visual reading of original card. No correction of apparent source defects."
+  },
+  "stats": {
+    "Force": {
+      "value": 22000,
+      "Growth Rate": 22,
+      "source_asset": "sources\\image.png",
+      "source_sha256": "ac510c7fe545b168ade24c5deffdada18300503b3874a8c32bc3369269ba612a"
+    },
+    "Chakra": {
+      "value": 46000,
+      "Growth Rate": 46,
+      "source_asset": "sources\\image.png",
+      "source_sha256": "ac510c7fe545b168ade24c5deffdada18300503b3874a8c32bc3369269ba612a"
+    },
+    "Agility": {
+      "value": 43000,
+      "Growth Rate": 43,
+      "source_asset": "sources\\image.png",
+      "source_sha256": "ac510c7fe545b168ade24c5deffdada18300503b3874a8c32bc3369269ba612a"
+    },
+    "HP": {
+      "value": 390000,
+      "Growth Rate": 39,
+      "source_asset": "sources\\image.png",
+      "source_sha256": "ac510c7fe545b168ade24c5deffdada18300503b3874a8c32bc3369269ba612a"
+    }
+  },
+  "card_titles": {
+    "Talent": "The Gentle Fist",
+    "Skill": "Eight Trigrams Twin Lion",
+    "role_message_skill_title": "Eight Trigrams Twin Lion Surging Shot",
+    "source": "sources\\image.png",
+    "labels_may_be_clipped": true
+  },
+  "name_variants": {
+    "release_order": "Hinata the Last",
+    "role_thread": "Hinata the Last",
+    "card": "Hinata-THE LAST",
+    "scope": "Same release verified through its role thread and attached card; no general character-family eligibility inference."
+  },
+  "card_transcription": {
+    "file": "sources\\main-image-English-transcription.txt",
+    "sha256": "f91e4ad94f9730869080777f28f69afee22a0d5c295a84280ccb7c6aa692c07b",
+    "source_asset": "sources\\image.png",
+    "kind": "MANUAL_DERIVATIVE_TRANSCRIPTION",
+    "raw_source_unchanged": true
+  },
+  "structured_extraction": [
+    {
+      "ninja": "Hinata the Last",
+      "release_year": 2024,
+      "release_month": 7,
+      "role": "Supporter",
+      "line": 1,
+      "raw_English": "The Gentle Fist",
+      "message_id": "1351971026959077406",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406",
+      "raw_English_file": "Supporter\\Hinata the Last\\sources\\1351971026959077406-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "The Gentle Fist",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Hinata the Last",
+      "release_year": 2024,
+      "release_month": 7,
+      "role": "Supporter",
+      "line": 2,
+      "raw_English": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury.",
+      "message_id": "1351971026959077406",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406",
+      "raw_English_file": "Supporter\\Hinata the Last\\sources\\1351971026959077406-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "The Gentle Fist",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "category": "STAT",
+          "current_application_identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "chakra",
+          "canonical_concept": "Chakra",
+          "category": "STAT",
+          "current_application_identity": "stat:chakra",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          60.0,
+          92.0,
+          70.0,
+          70.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Agility",
+                "Chakra",
+                "HP"
+              ],
+              "source_percent": 60,
+              "operation": "INCREASE",
+              "unit": "SOURCE_PERCENT",
+              "source_group_parentheses": true
+            },
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 92,
+              "operation": "INCREASE",
+              "raw_segment": "92% speed",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 70,
+              "operation": "INCREASE",
+              "raw_segment": "70% damage rate",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Avoid Injury Rate"
+              ],
+              "source_percent": 70,
+              "operation": "INCREASE",
+              "raw_segment": "70% avoid injury",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "SELF"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Hinata the Last",
+      "release_year": 2024,
+      "release_month": 7,
+      "role": "Supporter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 116%, hp by 30%, attack by 30%, and ignore defense by 45%.",
+      "message_id": "1351971026959077406",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406",
+      "raw_English_file": "Supporter\\Hinata the Last\\sources\\1351971026959077406-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "The Gentle Fist",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "ignore defense",
+          "canonical_concept": "Ignore Defense",
+          "category": "STAT",
+          "current_application_identity": "stat:ignore_defense",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases all allies' speed by 116%, hp by 30%, attack by 30%, and ignore defense by 45%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          116.0,
+          30.0,
+          30.0,
+          45.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 116,
+              "operation": "INCREASE",
+              "raw_segment": " all allies' speed by 116%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "HP"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", hp by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", attack by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Ignore Defense"
+              ],
+              "source_percent": 45,
+              "operation": "INCREASE",
+              "raw_segment": ", and ignore defense by 45%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases all allies' speed by 116%, hp by 30%, attack by 30%, and ignore defense by 45%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-01"
+      ]
+    },
+    {
+      "ninja": "Hinata the Last",
+      "release_year": 2024,
+      "release_month": 7,
+      "role": "Supporter",
+      "line": 4,
+      "raw_English": "Increases water, wind, and fire allies' control rate and punch rate by 30%.",
+      "message_id": "1351971026959077406",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406",
+      "raw_English_file": "Supporter\\Hinata the Last\\sources\\1351971026959077406-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "The Gentle Fist",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "Control Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:control_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "punch rate",
+          "canonical_concept": "Punch Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:punch_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases water, wind, and fire allies' control rate and punch rate by 30%.",
+        "roles": [],
+        "nature_union": [
+          "Water",
+          "Wind",
+          "Fire"
+        ],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Control Rate",
+                "Punch Rate"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": " water, wind, and fire allies' control rate and punch rate by 30%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases water, wind, and fire allies' control rate and punch rate by 30%.",
+            "roles": [],
+            "nature_union": [
+              "Water",
+              "Wind",
+              "Fire"
+            ],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-14"
+      ]
+    },
+    {
+      "ninja": "Hinata the Last",
+      "release_year": 2024,
+      "release_month": 7,
+      "role": "Supporter",
+      "line": 5,
+      "raw_English": "Decreases enemies' block rate by 35%, and avoid injury rate by 50%.",
+      "message_id": "1351971026959077406",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406",
+      "raw_English_file": "Supporter\\Hinata the Last\\sources\\1351971026959077406-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "The Gentle Fist",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury rate",
+          "canonical_concept": "Avoid Injury Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "block rate",
+          "canonical_concept": "Block Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:block_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases enemies' block rate by 35%, and avoid injury rate by 50%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          35.0,
+          50.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Block Rate"
+              ],
+              "source_percent": 35,
+              "operation": "DECREASE",
+              "raw_segment": " enemies' block rate by 35%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Avoid Injury Rate"
+              ],
+              "source_percent": 50,
+              "operation": "DECREASE",
+              "raw_segment": ", and avoid injury rate by 50%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases enemies' block rate by 35%, and avoid injury rate by 50%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Hinata the Last",
+      "release_year": 2024,
+      "release_month": 7,
+      "role": "Supporter",
+      "line": 6,
+      "raw_English": "Immune to 150% reflect rate, super dodge, s-super dodge, fury reduction, and death seed.",
+      "message_id": "1351971026959077406",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406",
+      "raw_English_file": "Supporter\\Hinata the Last\\sources\\1351971026959077406-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "The Gentle Fist",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "s-super dodge",
+          "source_span": [
+            42,
+            55
+          ],
+          "canonical_concept": "S-Super Dodge",
+          "category": "STATUS",
+          "current_application_identity": "status:s_super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "super dodge",
+          "source_span": [
+            29,
+            40
+          ],
+          "canonical_concept": "Super Dodge",
+          "category": "STATUS",
+          "current_application_identity": "status:super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "CLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "death seed",
+          "source_span": [
+            77,
+            87
+          ],
+          "canonical_concept": "Death Seed",
+          "category": "STATUS",
+          "current_application_identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Immune to 150% reflect rate, super dodge, s-super dodge, fury reduction, and death seed.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SOURCE_UNSPECIFIED"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          150.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "IMMUNITY_OR_RESISTANCE",
+          "percentage_resistances": [
+            {
+              "raw_term": "reflect rate",
+              "canonical_concept": "Reflect Resistance",
+              "category": "STAT",
+              "current_application_identity": "stat:reflect_resistance",
+              "classification": "KNOWN_ALIAS",
+              "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+            }
+          ],
+          "absolute_status_immunities": [
+            "Death Seed"
+          ],
+          "attacker_bypass_states": [
+            "S-Super Dodge",
+            "Super Dodge"
+          ],
+          "absolute_mechanic_immunities": [
+            "FURY_REDUCTION"
+          ],
+          "bypass_note": "Immune to enemy Super Dodge/S-Super Dodge is the accepted attacking bypass mechanic, not an allied status immunity or Dodge Rate modifier.",
+          "do_not_convert_percent_resistance_to_absolute_state": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-26"
+      ]
+    },
+    {
+      "ninja": "Hinata the Last",
+      "release_year": 2024,
+      "release_month": 7,
+      "role": "Supporter",
+      "line": 9,
+      "raw_English": "Talent Awakening 1: Eight Trigrams Air Palm",
+      "message_id": "1351971026959077406",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406",
+      "raw_English_file": "Supporter\\Hinata the Last\\sources\\1351971026959077406-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 1: Eight Trigrams Air Palm",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Hinata the Last",
+      "release_year": 2024,
+      "release_month": 7,
+      "role": "Supporter",
+      "line": 10,
+      "raw_English": "Increases speed by 5% for the highest damage rate ally.",
+      "message_id": "1351971026959077406",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406",
+      "raw_English_file": "Supporter\\Hinata the Last\\sources\\1351971026959077406-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 1: Eight Trigrams Air Palm",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [
+        "R2023-11"
+      ],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases speed by 5% for the highest damage rate ally.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [
+          {
+            "raw_selector": "highest damage rate",
+            "ranking_metric": "Damage Rate",
+            "direction": "MAX",
+            "exact_tie": "UNKNOWN",
+            "residual": "R2023-11"
+          }
+        ],
+        "self_excluded_explicit": false,
+        "source_target_side": "SOURCE_UNSPECIFIED"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          5.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "AWAKENING_ACTIVE",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 5,
+              "operation": "INCREASE",
+              "raw_segment": " speed by 5%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases speed by 5% for the highest damage rate ally.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [
+              {
+                "raw_selector": "highest damage rate",
+                "ranking_metric": "Damage Rate",
+                "direction": "MAX",
+                "exact_tie": "UNKNOWN",
+                "residual": "R2023-11"
+              }
+            ],
+            "self_excluded_explicit": false,
+            "source_target_side": "SOURCE_UNSPECIFIED"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-17"
+      ]
+    },
+    {
+      "ninja": "Hinata the Last",
+      "release_year": 2024,
+      "release_month": 7,
+      "role": "Supporter",
+      "line": 14,
+      "raw_English": "Eight Trigrams Twin Lion Surging Shot",
+      "message_id": "1351971026959077406",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406",
+      "raw_English_file": "Supporter\\Hinata the Last\\sources\\1351971026959077406-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Eight Trigrams Twin Lion Surging Shot",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Hinata the Last",
+      "release_year": 2024,
+      "release_month": 7,
+      "role": "Supporter",
+      "line": 15,
+      "raw_English": "Attacks 1 random enemy with 600% growth rate.",
+      "message_id": "1351971026959077406",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406",
+      "raw_English_file": "Supporter\\Hinata the Last\\sources\\1351971026959077406-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Eight Trigrams Twin Lion Surging Shot",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Attacks 1 random enemy with 600% growth rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 1,
+            "side": "ENEMY",
+            "raw": "1 random enemy"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          600.0
+        ],
+        "growth_coefficients": [
+          600.0
+        ]
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DIRECT_DAMAGE",
+          "coefficient_percent": 600.0,
+          "basis": "PRIMARY_ATTACK",
+          "targets": {
+            "raw_wording": "Attacks 1 random enemy with 600% growth rate.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 1,
+                "side": "ENEMY",
+                "raw": "1 random enemy"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "coefficient_not_stat": "Skill Growth Rate"
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Hinata the Last",
+      "release_year": 2024,
+      "release_month": 7,
+      "role": "Supporter",
+      "line": 16,
+      "raw_English": "50% chance to put 2 random allies into super dodge state for 2 rounds.",
+      "message_id": "1351971026959077406",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406",
+      "raw_English_file": "Supporter\\Hinata the Last\\sources\\1351971026959077406-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Eight Trigrams Twin Lion Surging Shot",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "2024_user_confirmation": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in this conversation",
+          "phase": "2024 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+          "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+          "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+          "application_changes_authorized": false
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "super dodge",
+          "source_span": [
+            39,
+            50
+          ],
+          "canonical_concept": "Super Dodge",
+          "category": "STATUS",
+          "current_application_identity": "status:super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "CLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "50% chance to put 2 random allies into super dodge state for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ALLY",
+            "raw": "2 random allies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY",
+        "selector": "TWO_RANDOM_ALLIES",
+        "selection_timing": "AFTER_SUCCESSFUL_ROLL"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          50.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [
+        {
+          "base_chance_percent": 50.0,
+          "chance_scope": "SHARED_ACTIVATION",
+          "origin": "SOURCE_EXPLICIT",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "scope_evidence": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2024 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+            "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+            "application_changes_authorized": false
+          },
+          "selection_timing": "AFTER_SUCCESSFUL_ROLL",
+          "operation_order": [
+            "ROLL_ONCE",
+            "IF_SUCCESS_SELECT_TWO_RANDOM_TARGETS",
+            "APPLY_TO_BOTH"
+          ]
+        }
+      ],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Super Dodge",
+          "application_identity": "status:super_dodge",
+          "removal_policy": "CLEANSABLE",
+          "targets": {
+            "raw_wording": "50% chance to put 2 random allies into super dodge state for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ALLY",
+                "raw": "2 random allies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY",
+            "selector": "TWO_RANDOM_ALLIES",
+            "selection_timing": "AFTER_SUCCESSFUL_ROLL"
+          },
+          "duration_rounds": 2,
+          "chance_scope": "SHARED_ACTIVATION",
+          "base_application_chance_percent": 50,
+          "scope_evidence": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2024 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+            "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+            "application_changes_authorized": false
+          },
+          "selection_timing": "AFTER_SUCCESSFUL_ROLL",
+          "operation_order": [
+            "ROLL_ONCE",
+            "IF_SUCCESS_SELECT_TWO_RANDOM_TARGETS",
+            "APPLY_TO_BOTH"
+          ]
+        }
+      ],
+      "domain_gaps": [
+        "DG-33"
+      ],
+      "resolved_review_items": [
+        "R2024-01"
+      ],
+      "user_clarifications": [
+        {
+          "review_item": "R2024-01",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2024 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+            "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+            "application_changes_authorized": false
+          }
+        }
+      ]
+    },
+    {
+      "ninja": "Hinata the Last",
+      "release_year": 2024,
+      "release_month": 7,
+      "role": "Supporter",
+      "line": 17,
+      "raw_English": "Makes ally vanguard and assaulters enter shatter storm state for 2 rounds.",
+      "message_id": "1351971026959077406",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406",
+      "raw_English_file": "Supporter\\Hinata the Last\\sources\\1351971026959077406-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Eight Trigrams Twin Lion Surging Shot",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "shatter storm",
+          "source_span": [
+            41,
+            54
+          ],
+          "canonical_concept": "Shatter Storm",
+          "category": "STATUS",
+          "current_application_identity": "status:shatter_storm",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "Makes ally vanguard and assaulters enter shatter storm state for 2 rounds.",
+        "roles": [
+          "Vanguard",
+          "Assaulter"
+        ],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Shatter Storm",
+          "application_identity": "status:shatter_storm",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Makes ally vanguard and assaulters enter shatter storm state for 2 rounds.",
+            "roles": [
+              "Vanguard",
+              "Assaulter"
+            ],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Hinata the Last",
+      "release_year": 2024,
+      "release_month": 7,
+      "role": "Supporter",
+      "line": 18,
+      "raw_English": "Makes 2 random enemies enter chaotic storm state for 2 rounds.",
+      "message_id": "1351971026959077406",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406",
+      "raw_English_file": "Supporter\\Hinata the Last\\sources\\1351971026959077406-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Eight Trigrams Twin Lion Surging Shot",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "chaotic storm",
+          "source_span": [
+            29,
+            42
+          ],
+          "canonical_concept": "Chaotic Storm",
+          "category": "STATUS",
+          "current_application_identity": "status:chaotic_storm",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "Makes 2 random enemies enter chaotic storm state for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ENEMY",
+            "raw": "2 random enemies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Chaotic Storm",
+          "application_identity": "status:chaotic_storm",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Makes 2 random enemies enter chaotic storm state for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ENEMY",
+                "raw": "2 random enemies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Hinata the Last",
+      "release_year": 2024,
+      "release_month": 7,
+      "role": "Supporter",
+      "line": 19,
+      "raw_English": "Dispels all allies' debuffs.",
+      "message_id": "1351971026959077406",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406",
+      "raw_English_file": "Supporter\\Hinata the Last\\sources\\1351971026959077406-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Eight Trigrams Twin Lion Surging Shot",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Dispels all allies' debuffs.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "CLEANSE_DEBUFFS",
+          "targets": {
+            "raw_wording": "Dispels all allies' debuffs.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "chance_scope": "DETERMINISTIC",
+          "not_Expel_CC": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Hinata the Last",
+      "release_year": 2024,
+      "release_month": 7,
+      "role": "Supporter",
+      "line": 20,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1351971026959077406",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406",
+      "raw_English_file": "Supporter\\Hinata the Last\\sources\\1351971026959077406-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Eight Trigrams Twin Lion Surging Shot",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Restores 68 self fury, 30 for allies.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF_AND_ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "FURY_RESTORATION",
+          "raw_targets_and_amounts": "Restores 68 self fury, 30 for allies.",
+          "amounts": [
+            68,
+            30
+          ],
+          "avoid_double_counting_self": "Separate self and allies portions retained; no new reset/consumption rule."
+        }
+      ],
+      "domain_gaps": [
+        "DG-26"
+      ]
+    },
+    {
+      "ninja": "Hinata the Last",
+      "release_year": 2024,
+      "release_month": 7,
+      "role": "Supporter",
+      "line": 23,
+      "raw_English": "(Chaotic Storm: 20% enemy attack and defense reduction, uncleansable.)",
+      "message_id": "1351971026959077406",
+      "message_link": "https://discord.com/channels/606786856411201566/1351952803161047125/1351971026959077406",
+      "raw_English_file": "Supporter\\Hinata the Last\\sources\\1351971026959077406-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Eight Trigrams Twin Lion Surging Shot",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "Chaotic Storm",
+          "source_span": [
+            1,
+            14
+          ],
+          "canonical_concept": "Chaotic Storm",
+          "category": "STATUS",
+          "current_application_identity": "status:chaotic_storm",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "(Chaotic Storm: 20% enemy attack and defense reduction, uncleansable.)",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          20.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "SOURCE_STATUS_DEFINITION",
+          "identity": "Chaotic Storm",
+          "modifiers": [
+            {
+              "concept": "Attack",
+              "percentage": 20,
+              "operation": "DECREASE"
+            },
+            {
+              "concept": "Defense",
+              "percentage": 20,
+              "operation": "DECREASE"
+            }
+          ],
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "SOURCE_EXPLICIT; accepted Guide identity"
+        }
+      ],
+      "domain_gaps": [
+        "DG-01"
+      ]
+    }
+  ],
+  "phase": "2024 RECONCILIATION",
+  "reconciliation_status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+  "carried_residual_items": [
+    "R2023-11"
+  ],
+  "skill_structure": {
+    "source_card_Skill_title": "Eight Trigrams Twin Lion",
+    "role_message_Special_title": "Eight Trigrams Twin Lion Surging Shot",
+    "Normal_Skill": {
+      "status": "MISSING",
+      "raw_section": null,
+      "source_issue": "S2024-02"
+    },
+    "Special_Skill": {
+      "status": "FOUND",
+      "name": "Eight Trigrams Twin Lion Surging Shot",
+      "relationship_of_extra_attack_section": "No additional named attack section found"
+    }
+  },
+  "asset_reuse": {
+    "pilot_assets_reused": 0,
+    "prior_assets_reused": 0,
+    "notes": "No2024 release is an identical previously acquired pilot release. Guide/Resources text reused by reference only."
+  },
+  "normalization_history": [
+    {
+      "phase": "2024 ACQUISITION",
+      "notes": [
+        {
+          "knowledge_status": "ACCUMULATED_CONFIRMED",
+          "note": "Raw English source and original assets remain separate. Generic Attack/Defense semantics, explicit duration overrides, source-Attack healing/Pierce/DoT and CC per-target/per-status base chance rules reuse accepted vocabulary."
+        },
+        {
+          "knowledge_status": "UNKNOWN",
+          "note": "Non-CC chance scopes and paired-roll relations are not inferred from plural wording. New kit-specific unresolved parameters remain in review ledger."
+        },
+        {
+          "knowledge_status": "PROJECT_EXISTING",
+          "note": "No new application stat/status/effect/alias created. Intake metadata is provisional, not NinjaDefinition."
+        }
+      ],
+      "snapshot": "batches/2024/reconciliation/before/Supporter\\Hinata the Last\\manifest.json"
+    }
+  ],
+  "resolved_review_items": [
+    "R2024-01"
+  ],
+  "reconciliation": {
+    "batch_year": 2024,
+    "phase": "2024 RECONCILIATION",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "new2024_active_review_items": [],
+    "carried_residual_items": [
+      "R2023-11"
+    ],
+    "user_acceptance": "ACCEPTED",
+    "provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in this conversation",
+      "phase": "2024 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+      "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+      "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+      "application_changes_authorized": false
+    },
+    "resolved_review_items": [
+      "R2024-01"
+    ],
+    "acceptance_provenance": "batches/2024/acceptance/USER-ACCEPTANCE.json"
+  },
+  "semantic_review_status": "RECONCILED_WITH_CARRIED_RESIDUALS",
+  "reviewed_at": "2026-10-02",
+  "administrative_acceptance": {
+    "status": "ACCEPTED",
+    "provenance": "batches/2024/acceptance/USER-ACCEPTANCE.json"
+  }
+}

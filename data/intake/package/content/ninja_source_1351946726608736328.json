@@ -1,0 +1,171 @@
+{
+  "schema_version": "0.3",
+  "kind": "ninja_definition",
+  "id": "ninja:source_1351946726608736328",
+  "name": "Kurotsuchi",
+  "role": "SUPPORT",
+  "combat_type": "GENJUTSU",
+  "base_attributes": {
+    "force": {
+      "value": 22000,
+      "growth": 22
+    },
+    "chakra": {
+      "value": 40000,
+      "growth": 40
+    },
+    "agility": {
+      "value": 38000,
+      "growth": 38
+    },
+    "power": {
+      "value": 450000,
+      "growth": 45
+    }
+  },
+  "talent": {
+    "name": "Lava Release",
+    "original_text": {
+      "text": "Lava Release\nIncreases self agility, chakra, and hp (60%), 92% speed, 60% damage rate, and 70% avoid injury.\nWhen this ninja is in battle, increases all allies' speed by 116%, hp by 30%, avoid injury and defenses by 40%.\nIncreases assaulters' and supporters' resistance to penetration damage with 30% rate.\nDecreases enemy supporters' control rate by 20%.\nAfter being attacked, heals all allies with 40% rate, and has a 30% chance to make self and vanguard enter immune control state for 2 rounds.\nImmune to ignore defense by 40%, chaos, charm, and death seed.",
+      "language": "en",
+      "provenance": "https://discord.com/channels/606786856411201566/1351946726608736328/1356329941230157834"
+    },
+    "effects": [
+      {
+        "id": "effect:intake:ninja_source_1351946726608736328:8aa3a3d866f52ca8:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:agility",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 92.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 70.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp (60%), 92% speed, 60% damage rate, and 70% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351946726608736328:c9f9d20ce5da13b0:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL",
+          "roles": [
+            "SUPPORT"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -20.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemy supporters' control rate by 20%."
+      }
+    ],
+    "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown."
+  },
+  "skills": [
+    {
+      "name": "Skill",
+      "original_text": {
+        "text": "Skill\nAttacks enemies with 250% growth rate.\n90% rate to imprison or freeze, and petrification or collapse enemies for 2 rounds.\nEnemy supporters enter weakened state for 2 rounds.\nDecreases enemies' attack and punch rate by 30% for 2 rounds.\nIncreases ally supporters' defenses by 200% for 2 rounds.\nDispels enemies' buffs.\nRestores 68 self fury, 30 for allies.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351946726608736328/1356329941230157834"
+      },
+      "effects": [],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "id": "skill:ninja_source_1351946726608736328:1"
+    }
+  ],
+  "talent_awakenings": [
+    {
+      "stage": "AW1",
+      "name": "Talent Awakening 1",
+      "original_text": {
+        "text": "Talent Awakening 1\nAfter being attacked, has a 50% chance to dispel self debuffs, immune to imprison.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351946726608736328/1356329941230157834"
+      },
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:ninja_source_1351946726608736328:aw1",
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "editorial_notes": [
+    {
+      "field": "effects",
+      "source": "Intake + user import policy, 2026-10-03",
+      "validation": "Source retained; pending mechanics excluded from static totals",
+      "note": "These source clauses require additional representation. Their supported contributions are structured; remaining target/stat semantics stay documented and are excluded from static totals: Increases assaulters' and supporters' resistance to penetration damage with 30% rate."
+    }
+  ],
+  "biography": "Kurotsuchi is a kunoichi of Iwagakure, the granddaughter of the Third Tsuchikage, and a descendant of the First Tsuchikage.",
+  "catalogue_identity": {
+    "namespace": "discord-role-thread",
+    "key": "1351946726608736328"
+  },
+  "release_year": 2022,
+  "release_month": 3,
+  "rating": "SSS"
+}

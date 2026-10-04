@@ -1,0 +1,823 @@
+{
+  "release_month": 9,
+  "release_year": 2022,
+  "release_order_name": "Baryon Naruto",
+  "user_seed_name": "Baryon Naruto",
+  "intake_name": "Baryon Naruto",
+  "role": "Supporter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457448641003720",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457448641003720",
+      "posted_at": "2025-10-16T18:59:55.212Z",
+      "raw_English_line": "Baryon Naruto (September 2022)"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351947392764743731",
+      "message_id": "1356308761064771685",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947392764743731/1356308761064771685",
+      "posted_at": "2025-03-31T16:46:47.636Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351947392764743731",
+      "message_id": "1356387582157656174",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947392764743731/1356387582157656174",
+      "posted_at": "2025-03-31T22:00:00.049Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351947392764743731",
+      "message_id": "1356387626952691934",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947392764743731/1356387626952691934",
+      "posted_at": "2025-03-31T22:00:10.729Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "image-120.png",
+      "relative_path": "sources\\image-120.png",
+      "message_id": "1356387582157656174",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947392764743731/1356387582157656174",
+      "posted_at": "2025-03-31T22:00:00.049Z",
+      "attachment_id": "1356387581780299837",
+      "download_url": "https://cdn.discordapp.com/attachments/1351947392764743731/1356387581780299837/image-120.png?ex=6ac0d21f&is=6abf809f&hm=25f70035ac73c859603384be4894299a40b8bcfd062d52ece8324b3e984b6620&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351947392764743731/1356387581780299837/image-120.png",
+      "sha256": "1b3e74a17f174eaccd21750e1557be2b47422e900d0227bf50055aaa941852ac",
+      "bytes": 201145,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\image-120.png",
+      "format": "PNG",
+      "width": 392,
+      "height": 386,
+      "frames": 1
+    },
+    {
+      "filename": "Naruto_Baryon_S.Atk.gif",
+      "relative_path": "skill\\Naruto_Baryon_S.Atk.gif",
+      "message_id": "1356387626952691934",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947392764743731/1356387626952691934",
+      "posted_at": "2025-03-31T22:00:10.729Z",
+      "attachment_id": "1356387626541781104",
+      "download_url": "https://cdn.discordapp.com/attachments/1351947392764743731/1356387626541781104/Naruto_Baryon_S.Atk.gif?ex=6ac0d22a&is=6abf80aa&hm=57c94168160cd663f82aeead8b40748c3490fbf28362ed7a6efbd38c1aee50b1&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351947392764743731/1356387626541781104/Naruto_Baryon_S.Atk.gif",
+      "sha256": "7959f6fa6e12ca9d879b953cd8dc2372d2b512f2a85a5bfb28cd8650b361eaf2",
+      "bytes": 10155685,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Naruto_Baryon_S.Atk.gif",
+      "format": "GIF",
+      "width": 1227,
+      "height": 636,
+      "frames": 98
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-14",
+    "DG-18",
+    "DG-27",
+    "DG-29",
+    "DG-33"
+  ],
+  "source_issues": [
+    "S2022-01",
+    "S2022-08",
+    "S2022-10"
+  ],
+  "thread_name": "Baryon Naruto",
+  "thread_id": "1351947392764743731",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900359312015431",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1356308761064771685",
+      "postedAt": "2025-03-31T16:46:47.636Z",
+      "downloads": [],
+      "messageLink": "https://discord.com/channels/606786856411201566/1351947392764743731/1356308761064771685",
+      "raw_English_file": "sources\\1356308761064771685-raw-English.txt",
+      "sha256": "07ea0b248836bf111edb00a2da283116c5ad4202d67d7899cb71f8ca0ffe3ab2",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "ninja": "Baryon Naruto",
+      "release_year": 2022,
+      "release_month": 9,
+      "role": "Supporter",
+      "line": 1,
+      "raw_English": "Kurama Chakra",
+      "message_id": "1356308761064771685",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947392764743731/1356308761064771685",
+      "raw_English_file": "Supporter\\Baryon Naruto\\sources\\1356308761064771685-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "Chakra",
+          "canonical_concept": "Chakra",
+          "identity": "stat:chakra",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {},
+      "percent_literals": [],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Baryon Naruto",
+      "release_year": 2022,
+      "release_month": 9,
+      "role": "Supporter",
+      "line": 2,
+      "raw_English": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury.",
+      "message_id": "1356308761064771685",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947392764743731/1356308761064771685",
+      "raw_English_file": "Supporter\\Baryon Naruto\\sources\\1356308761064771685-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "pilot"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "chakra",
+          "canonical_concept": "Chakra",
+          "identity": "stat:chakra",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER"
+      },
+      "percent_literals": [
+        "60%",
+        "92%",
+        "70%",
+        "70%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Baryon Naruto",
+      "release_year": 2022,
+      "release_month": 9,
+      "role": "Supporter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 116%, avoid injury and hp by 30%, ally assaulter and supporter punch rate by 25%, and all allies' attack by 30%.",
+      "message_id": "1356308761064771685",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947392764743731/1356308761064771685",
+      "raw_English_file": "Supporter\\Baryon Naruto\\sources\\1356308761064771685-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "pilot"
+        },
+        {
+          "raw_term": "punch rate",
+          "canonical_concept": "Punch Rate",
+          "identity": "stat:punch_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Generic Attack modifies Physical Attack and Strategy Attack; preserve target/value without application propagation.",
+          "evidence": "confirmed domain / DG-01",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER"
+      },
+      "percent_literals": [
+        "116%",
+        "30%",
+        "25%",
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Baryon Naruto",
+      "release_year": 2022,
+      "release_month": 9,
+      "role": "Supporter",
+      "line": 4,
+      "raw_English": "Decreases enemies' block rate by 30%, decreases vanguard and assaulter final damage reduction by 30%, and assaulters' and supporters' attack by 30%.",
+      "message_id": "1356308761064771685",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947392764743731/1356308761064771685",
+      "raw_English_file": "Supporter\\Baryon Naruto\\sources\\1356308761064771685-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "final damage reduction",
+          "canonical_concept": "Final Damage Reduction",
+          "identity": "stat:final_damage_reduction",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "block rate",
+          "canonical_concept": "Block Rate",
+          "identity": "stat:block_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Generic Attack modifies Physical Attack and Strategy Attack; preserve target/value without application propagation.",
+          "evidence": "confirmed domain / DG-01",
+          "knowledge_status": "CONFIRMED"
+        },
+        {
+          "rule_id": "C2022-R09",
+          "interpretation": "Successful normal Block mitigates33% incoming DIRECT DAMAGE, leaving67% of that component before any applicable later mechanics. Old approximately10% remaining rule is SUPERSEDED. Block Rate/S.Attack/S.Block unchanged.",
+          "knowledge_status": "GUIDE_CONFIRMED",
+          "evidence": "batches/2022/reconciliation/confirmed-rules.json#C2022-R09",
+          "provenance": {
+            "knowledge_status": "GUIDE_CONFIRMED",
+            "source": "Direct user clarification",
+            "phase": "2022 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              12,
+              20
+            ],
+            "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+          }
+        }
+      ],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER"
+      },
+      "percent_literals": [
+        "30%",
+        "30%",
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Baryon Naruto",
+      "release_year": 2022,
+      "release_month": 9,
+      "role": "Supporter",
+      "line": 5,
+      "raw_English": "Immune to 150% reflect rate, wind bound, freeze, and death seed.",
+      "message_id": "1356308761064771685",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947392764743731/1356308761064771685",
+      "raw_English_file": "Supporter\\Baryon Naruto\\sources\\1356308761064771685-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "wind bound",
+          "canonical_concept": "Wind Bound",
+          "identity": "status:wind_bound",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "freeze",
+          "canonical_concept": "Freeze",
+          "identity": "status:freeze",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "150% reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "pilot confirmed reflect wording"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {},
+      "percent_literals": [
+        "150%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Baryon Naruto",
+      "release_year": 2022,
+      "release_month": 9,
+      "role": "Supporter",
+      "line": 9,
+      "raw_English": "Decreases self hp by 30%. Ignore enemy defenses by 40% (not applicable to self). Immune to poisonous wind.",
+      "message_id": "1356308761064771685",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947392764743731/1356308761064771685",
+      "raw_English_file": "Supporter\\Baryon Naruto\\sources\\1356308761064771685-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "poisonous wind",
+          "canonical_concept": "Poisonous Wind",
+          "identity": "status:poisonous_wind",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "confirmed ordinary plural"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "C2022-R07",
+          "interpretation": "Ignore Defense+40pp to all allies except Baryon Naruto; self excluded. Offensive bypass, not target Defense reduction.",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "evidence": "batches/2022/reconciliation/confirmed-rules.json#C2022-R07",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification",
+            "phase": "2022 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              9
+            ],
+            "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+          }
+        }
+      ],
+      "normalized_fields": {
+        "ignore_defense_pp": 40,
+        "target": "ALL_ALLIES_EXCEPT_SELF",
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER",
+        "excluded_actor": "Baryon Naruto"
+      },
+      "percent_literals": [
+        "30%",
+        "40%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Baryon Naruto",
+      "release_year": 2022,
+      "release_month": 9,
+      "role": "Supporter",
+      "line": 15,
+      "raw_English": "90% rate to wind bound enemies for 2 rounds, and 90% chance to imprison OR seal enemies for 2 rounds.",
+      "message_id": "1356308761064771685",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947392764743731/1356308761064771685",
+      "raw_English_file": "Supporter\\Baryon Naruto\\sources\\1356308761064771685-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "wind bound",
+          "canonical_concept": "Wind Bound",
+          "identity": "status:wind_bound",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "imprison",
+          "canonical_concept": "Imprison",
+          "identity": "status:imprison",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "seal",
+          "canonical_concept": "Seal",
+          "identity": "status:seal",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Each OR pair chooses one50/50 branch per activation, shared by its targets. No correlation invented between separate OR pairs.",
+          "evidence": "K27",
+          "knowledge_status": "CONFIRMED"
+        },
+        {
+          "interpretation": "CC chance is base before Control Rate/CC Resistance, independent per target/status; values such as150% Charm stay unclamped.",
+          "evidence": "K05 / C2021-05 / Guide",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "explicit_duration_rounds": 2,
+        "branch_probability_percent": 50,
+        "branch_scope": "SHARED_ACTIVATION",
+        "cross_branch_pair_correlation": "UNKNOWN",
+        "CC_components": [
+          {
+            "canonical_status": "Seal",
+            "removal_policy": "UNCLEANSEABLE",
+            "known_behavior": "FORCE_NORMAL"
+          },
+          {
+            "canonical_status": "Imprison",
+            "removal_policy": "UNCLEANSEABLE",
+            "known_behavior": "GUIDE_CONFIRMED_CC"
+          },
+          {
+            "canonical_status": "Wind Bound",
+            "removal_policy": "UNCLEANSEABLE",
+            "known_behavior": "GUIDE_CONFIRMED_CC"
+          }
+        ],
+        "CC_roll_scope": "INDEPENDENT_PER_TARGET_AND_STATUS",
+        "CC_base_chance_literals": [
+          "90",
+          "90"
+        ]
+      },
+      "percent_literals": [
+        "90%",
+        "90%"
+      ],
+      "duration_literal": [
+        "for 2 rounds",
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Baryon Naruto",
+      "release_year": 2022,
+      "release_month": 9,
+      "role": "Supporter",
+      "line": 16,
+      "raw_English": "Makes 2 random enemies enter weakened state for 2 rounds.",
+      "message_id": "1356308761064771685",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947392764743731/1356308761064771685",
+      "raw_English_file": "Supporter\\Baryon Naruto\\sources\\1356308761064771685-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "weakened state",
+          "canonical_concept": "Weakened State",
+          "identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {
+        "explicit_duration_rounds": 2
+      },
+      "percent_literals": [],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Baryon Naruto",
+      "release_year": 2022,
+      "release_month": 9,
+      "role": "Supporter",
+      "line": 17,
+      "raw_English": "Makes ally vanguard and assaulters enter pyroblast state for 2 rounds.",
+      "message_id": "1356308761064771685",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947392764743731/1356308761064771685",
+      "raw_English_file": "Supporter\\Baryon Naruto\\sources\\1356308761064771685-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "pyroblast state",
+          "canonical_concept": "Pyroblast State",
+          "identity": "status:pyroblast",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {
+        "explicit_duration_rounds": 2
+      },
+      "percent_literals": [],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Baryon Naruto",
+      "release_year": 2022,
+      "release_month": 9,
+      "role": "Supporter",
+      "line": 19,
+      "raw_English": "Heals all allies with 50% rate.",
+      "message_id": "1356308761064771685",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947392764743731/1356308761064771685",
+      "raw_English_file": "Supporter\\Baryon Naruto\\sources\\1356308761064771685-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Direct healing uses source Attack x stated rate, not recipient HP or Healing Rate stat.",
+          "evidence": "K03",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "healing_basis": "SOURCE_ATTACK"
+      },
+      "percent_literals": [
+        "50%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Baryon Naruto",
+      "release_year": 2022,
+      "release_month": 9,
+      "role": "Supporter",
+      "line": 20,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1356308761064771685",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947392764743731/1356308761064771685",
+      "raw_English_file": "Supporter\\Baryon Naruto\\sources\\1356308761064771685-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Fury changes are resource amounts; no reset/consumption invented.",
+          "evidence": "K26",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {},
+      "percent_literals": [],
+      "duration_literal": []
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900359312015431",
+    "thread_id": "1351947392764743731",
+    "thread_name": "Baryon Naruto",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900359312015431/1351947392764743731",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356308908280512695",
+      "postedAt": "2025-03-31T16:47:22.735Z",
+      "downloads": [],
+      "excludedLanguage": "Spanish duplicate",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351947392764743731/1356308908280512695"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening: Heavy Particle Mode"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "core_source_set": "COMPLETE",
+    "separate_awakening_image": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "skill_name": "FOUND",
+    "talent_name": "FOUND",
+    "talent_awakening": "FOUND",
+    "skill_awakening": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "source_parameter_completeness": "PARTIAL; see source issues"
+  },
+  "portrait": {
+    "status": "EXTRACTED",
+    "relative_path": "portrait\\Baryon Naruto portrait.png",
+    "source_relative_path": "sources\\image-120.png",
+    "source_sha256": "1b3e74a17f174eaccd21750e1557be2b47422e900d0227bf50055aaa941852ac",
+    "sha256": "a99a971bdd4c28591cd23cd6defe4cd13e94676fbed34e0ebd2ea292af2c136a",
+    "crop_box": [
+      24,
+      24,
+      106,
+      95
+    ],
+    "method": "Individual visual inspection; crop without resizing; original untouched.",
+    "derivative": true
+  },
+  "image_reading": {
+    "name": "Naruto (Baryon)",
+    "type": "Genjutsu",
+    "formation": "Support",
+    "talent": "Kurama Chakra",
+    "skill": "Ultra-Big Ball Rasengan",
+    "bio": "In order to fight against the Otsutsuki, 9 tails sacrifices his life force and fuses his Chakra with Naruto's Chakra to create a new red Chakra, which opens the Baryon mode and makes Naruto's power increase to the limit, suppressing the Otsutsuki.",
+    "language": "English",
+    "rating": "SSS",
+    "source": "Other",
+    "source_relative_path": "sources\\image-120.png",
+    "source_message_link": "https://discord.com/channels/606786856411201566/1351947392764743731/1356387582157656174",
+    "source_sha256": "1b3e74a17f174eaccd21750e1557be2b47422e900d0227bf50055aaa941852ac",
+    "reading_method": "Manual visual transcription; original authoritative; line wraps omitted in biography transcription, clipped strings remain clipped.",
+    "base_stats": {
+      "Force": 25000,
+      "Chakra": 38000,
+      "Agility": 40000,
+      "HP": 420000
+    },
+    "growth_rates": {
+      "Force": 25,
+      "Chakra": 38,
+      "Agility": 40,
+      "HP": 42
+    }
+  },
+  "captured_sections": [
+    {
+      "raw_heading": "Kurama Chakra",
+      "kind": "TALENT",
+      "start_line": 1,
+      "source_message": "https://discord.com/channels/606786856411201566/1351947392764743731/1356308761064771685",
+      "raw_English_file": "sources\\1356308761064771685-raw-English.txt",
+      "end_line": 7,
+      "raw_English": "Kurama Chakra\nIncreases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury.\nIncreases all allies' speed by 116%, avoid injury and hp by 30%, ally assaulter and supporter punch rate by 25%, and all allies' attack by 30%.\nDecreases enemies' block rate by 30%, decreases vanguard and assaulter final damage reduction by 30%, and assaulters' and supporters' attack by 30%.\nImmune to 150% reflect rate, wind bound, freeze, and death seed.\n\n"
+    },
+    {
+      "raw_heading": "Talent Awakening: Heavy Particle Mode",
+      "kind": "TALENT_AWAKENING",
+      "start_line": 8,
+      "source_message": "https://discord.com/channels/606786856411201566/1351947392764743731/1356308761064771685",
+      "raw_English_file": "sources\\1356308761064771685-raw-English.txt",
+      "end_line": 12,
+      "raw_English": "Talent Awakening: Heavy Particle Mode\nDecreases self hp by 30%. Ignore enemy defenses by 40% (not applicable to self). Immune to poisonous wind.\n\n\n"
+    },
+    {
+      "raw_heading": "Ultra-Big Ball Rasengan",
+      "kind": "SKILL",
+      "start_line": 13,
+      "source_message": "https://discord.com/channels/606786856411201566/1351947392764743731/1356308761064771685",
+      "raw_English_file": "sources\\1356308761064771685-raw-English.txt",
+      "end_line": 20,
+      "raw_English": "Ultra-Big Ball Rasengan\nAttacks enemy vanguard/assaulters/supporters with 200%/420%/200% growth rate.\n90% rate to wind bound enemies for 2 rounds, and 90% chance to imprison OR seal enemies for 2 rounds.\nMakes 2 random enemies enter weakened state for 2 rounds.\nMakes ally vanguard and assaulters enter pyroblast state for 2 rounds.\nDispels all allies' debuffs.\nHeals all allies with 50% rate.\nRestores 68 self fury, 30 for allies."
+    }
+  ],
+  "talent_name": "Kurama Chakra",
+  "image_skill_name": "Ultra-Big Ball Rasengan",
+  "base_skill_names": [
+    "Ultra-Big Ball Rasengan"
+  ],
+  "residual_review_items": [],
+  "interpretation_status": "2022_RECONCILED / CURRENT_ACCEPTED_WITH_EXPLICIT_RESIDUAL_UNKNOWNS",
+  "research_references": [
+    "batches/2022/research/2022-auxiliary-evidence.json",
+    "batches/2022/vocabulary-evidence.json",
+    "batches/2022/reconciliation/confirmed-rules.json"
+  ],
+  "raw_and_original_integrity": "SHA256_VERIFIED",
+  "confirmed_skill_name_evidence": {
+    "role_names": [
+      "Ultra-Big Ball Rasengan"
+    ],
+    "image_name": "Ultra-Big Ball Rasengan",
+    "individual_Normal_Special_assignment": "AS_STATED"
+  },
+  "resolved_review_items": [
+    "R2022-07",
+    "R2022-10"
+  ],
+  "partially_resolved_review_items": [],
+  "reconciliation": {
+    "run_id": "2022-RECONCILIATION-2026-10-02",
+    "date": "2026-10-02",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "knowledge_status": "USER_CONFIRMED_CURRENT",
+    "provenance_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt",
+    "confirmed_rules_file": "batches/2022/reconciliation/confirmed-rules.json",
+    "probability_decisions_file": "batches/2022/reconciliation/probability-case-decisions.json",
+    "history_file": "batches/2022/reconciliation/review-resolution-history.json",
+    "original_manifest_snapshot": "batches/2022/reconciliation/before/Supporter\\Baryon Naruto\\manifest.json",
+    "changed_normalized_clauses": [
+      {
+        "message_id": "1356308761064771685",
+        "line": 4,
+        "raw_English_unchanged": true
+      },
+      {
+        "message_id": "1356308761064771685",
+        "line": 9,
+        "raw_English_unchanged": true
+      }
+    ],
+    "active_review_questions": [],
+    "blocking_review_questions": 0,
+    "user_closure_acceptance": "ACCEPTED",
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "acceptance_provenance": "batches/2022/acceptance/USER-ACCEPTANCE.json"
+  }
+}

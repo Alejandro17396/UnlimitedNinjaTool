@@ -1,0 +1,328 @@
+{
+  "schema_version": "0.4",
+  "kind": "accessory_set_definition",
+  "id": "accessory_set:cursed",
+  "name": "Cursed",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "accessory_piece:cursed_headband",
+      "name": "Headband",
+      "slot": "HEADBAND",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 50000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:cursed_necklace",
+      "name": "Necklace",
+      "slot": "NECKLACE",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 50000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:cursed_pendant",
+      "name": "Pendant",
+      "slot": "PENDANT",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 50000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:cursed_amulet",
+      "name": "Amulet",
+      "slot": "AMULET",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 50000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:cursed_bangle",
+      "name": "Bangle",
+      "slot": "BANGLE",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 52000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:cursed_bracelet",
+      "name": "Bracelet",
+      "slot": "BRACELET",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 52000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:cursed_gloves",
+      "name": "Gloves",
+      "slot": "GLOVES",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 510000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:cursed_ring",
+      "name": "Ring",
+      "slot": "RING",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 510000
+        }
+      ]
+    }
+  ],
+  "pair_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Decrease the success rate of enemy's control skills +30%\nWhen attacked, increase SPD of ally support by 10% for 1 round",
+      "display_text": "CC Resistance +30%\nWhen attacked, increase SPD of ally support by 10% for 1 round",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_cursed:732a8892869f3d6f:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decrease the success rate of enemy's control skills +30%\nWhen attacked, increase SPD of ally support by 10% for 1 round"
+        }
+      ],
+      "category": "FORCE",
+      "required_slots": [
+        "HEADBAND",
+        "NECKLACE"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": [{\"raw_source_clause\": \"When attacked, increase SPD of ally support by 10% for 1 round\", \"source_id\": \"1381181098817491014\", \"normalization_status\": \"EXPLICIT_SOURCE_ACTION_WITH_CONFIRMED_STAT_IDENTITY\", \"trigger\": \"AFTER_BEING_ATTACKED\", \"chance_percent\": null, \"chance_status\": \"NOT_STATED\", \"duration_rounds\": 1, \"duration_status\": \"EXPLICIT_SOURCE\", \"review_queue_ids\": [], \"target\": {\"side\": \"ALLY\", \"selector\": \"ALL_ELIGIBLE_ROLES\", \"roles_raw\": [\"support\"], \"self_eligible_if_matching\": true, \"collection_evidence\": \"USER_CONFIRMED U05 allied <role> includes all eligible without explicit narrower selector\"}, \"resolution_order\": [\"RESOLVE_RECEIVED_ATTACK\", \"ACTIVATION_ROLL_IF_STATED\", \"RESOLVE_ACCESSORY_EFFECT\"], \"kind\": \"MODIFY_STAT\", \"normalized_stat_modifiers\": [{\"stat_id\": \"stat:speed\", \"value\": 10, \"unit\": \"PERCENTAGE_POINTS\"}]}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Decrease the success rate of enemy's control skills +30%\nWhen attacked, increase SPD of ally support by 10% for 1 round"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Avoid-Injury Rate +30%\nAfter skill increase vanguard's SPD by 40%",
+      "display_text": "Avoid Injury Rate +30%\nAfter skill increase vanguard's SPD by 40%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_cursed:929ae13110b7843e:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Avoid-Injury Rate +30%\nAfter skill increase vanguard's SPD by 40%"
+        }
+      ],
+      "category": "CHAKRA",
+      "required_slots": [
+        "PENDANT",
+        "AMULET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": [{\"raw_source_clause\": \"After skill increase vanguard's SPD by 40%\", \"source_id\": \"1381181098817491014\", \"normalization_status\": \"EXPLICIT_SOURCE_ACTION_WITH_CONFIRMED_STAT_IDENTITY\", \"trigger\": \"AFTER_SKILL\", \"chance_percent\": null, \"chance_status\": \"NOT_STATED\", \"duration_rounds\": null, \"duration_status\": \"NOT_FOUND\", \"review_queue_ids\": [], \"target\": {\"side\": \"ALLY\", \"selector\": \"ALL_ELIGIBLE_ROLES\", \"roles_raw\": [\"vanguard\"], \"self_eligible_if_matching\": true, \"collection_evidence\": \"USER_CONFIRMED U05 allied <role> includes all eligible without explicit narrower selector\"}, \"resolution_order\": [\"RESOLVE_PRECEDING_SKILL\", \"OBSERVE_RESULTING_STATE\", \"SELECT_TARGET\", \"RESOLVE_ACCESSORY_EFFECT\"], \"kind\": \"MODIFY_STAT\", \"normalized_stat_modifiers\": [{\"stat_id\": \"stat:speed\", \"value\": 40, \"unit\": \"PERCENTAGE_POINTS\"}]}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Avoid-Injury Rate +30%\nAfter skill increase vanguard's SPD by 40%"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Immune to S. Block +15%\nAfter skill increase assaulter's SPD by 40%",
+      "display_text": "Immune to S. Block +15%\nAfter skill increase assaulter's SPD by 40%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_cursed:5b463ee6da5dcb72:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:s_block_damage_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 15,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Immune to S. Block +15%\nAfter skill increase assaulter's SPD by 40%"
+        }
+      ],
+      "category": "AGILITY",
+      "required_slots": [
+        "BANGLE",
+        "BRACELET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": [{\"raw_source_clause\": \"After skill increase assaulter's SPD by 40%\", \"source_id\": \"1381181098817491014\", \"normalization_status\": \"EXPLICIT_SOURCE_ACTION_WITH_CONFIRMED_STAT_IDENTITY\", \"trigger\": \"AFTER_SKILL\", \"chance_percent\": null, \"chance_status\": \"NOT_STATED\", \"duration_rounds\": null, \"duration_status\": \"NOT_FOUND\", \"review_queue_ids\": [], \"target\": {\"side\": \"ALLY\", \"selector\": \"ALL_ELIGIBLE_ROLES\", \"roles_raw\": [\"assaulter\"], \"self_eligible_if_matching\": true, \"collection_evidence\": \"USER_CONFIRMED U05 allied <role> includes all eligible without explicit narrower selector\"}, \"resolution_order\": [\"RESOLVE_PRECEDING_SKILL\", \"OBSERVE_RESULTING_STATE\", \"SELECT_TARGET\", \"RESOLVE_ACCESSORY_EFFECT\"], \"kind\": \"MODIFY_STAT\", \"normalized_stat_modifiers\": [{\"stat_id\": \"stat:speed\", \"value\": 40, \"unit\": \"PERCENTAGE_POINTS\"}]}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Immune to S. Block +15%\nAfter skill increase assaulter's SPD by 40%"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Immune to S. Block +10%\nAttack +20%",
+      "display_text": "Immune to S. Block +10%\nAttack +20%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_cursed:918fe1b7405bec2b:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:s_block_damage_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 10,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Immune to S. Block +10%\nAttack +20%"
+        }
+      ],
+      "category": "POWER",
+      "required_slots": [
+        "GLOVES",
+        "RING"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    }
+  ],
+  "full_set_bonus": {
+    "stage": "BASE",
+    "source_text": "Decrease the success rate of enemy's control skills +20%\nWeaken enemy's ATK +15%",
+    "display_text": "CC Resistance +20%\nWeaken Enemy Attack +15%",
+    "effects": [
+      {
+        "id": "effect:intake:accessory_set_cursed:43239b385e0ce7d9:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 20,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:weaken_enemy_attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 15,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decrease the success rate of enemy's control skills +20%\nWeaken enemy's ATK +15%"
+      }
+    ],
+    "required_pieces": 8,
+    "documented_mechanics_json": "{\"mechanics\": []}"
+  },
+  "variants": [],
+  "official_name": "Cursed"
+}

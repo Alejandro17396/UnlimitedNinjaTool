@@ -1,0 +1,357 @@
+{
+  "schema_version": "0.3",
+  "kind": "ninja_definition",
+  "id": "ninja:source_1351935954864046214",
+  "name": "Jiongu Kakuzu",
+  "role": "VANGUARD",
+  "combat_type": "NINJUTSU",
+  "base_attributes": {
+    "force": {
+      "value": 39000,
+      "growth": 39
+    },
+    "chakra": {
+      "value": 27000,
+      "growth": 27
+    },
+    "agility": {
+      "value": 36000,
+      "growth": 36
+    },
+    "power": {
+      "value": 430000,
+      "growth": 43
+    }
+  },
+  "talent": {
+    "name": "Five Natures",
+    "original_text": {
+      "text": "Five Natures\nIncreases self agility, force, and hp (60%), 86% speed, 70% damage rate, and 65% avoid injury.\nIncreases all allies' speed by 112%, and hp by 30%.\nIncreases Eerth and wind chakra allies' avoid injury by 35%, and hp by 20%.\nIncreases thunder and fire chakra allies' damage rate by 40%, and punch rate by 20%.\nIncreases water chakra allies' defenses by 35%, and attack by 35%.\nFor every 10% hp loss, increases all allies' (except self) attack by 5%, and defenses by 10%.\nOnce per battle, reanimates with 80% hp.\nAfter being attacked, has 50% chance to apply poisonous wind state to the attacker for 2 rounds, and has 50% chance to apply shatter storm to self for 2 rounds.\nImmune to 60% control rate, 150% reflect damage, seal, fury reduction, and death seed.",
+      "language": "en",
+      "provenance": "https://discord.com/channels/606786856411201566/1351935954864046214/1355938571906846853"
+    },
+    "effects": [
+      {
+        "id": "effect:intake:ninja_source_1351935954864046214:1af32c0e96ebf444:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:agility",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:force",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 86.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 70.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 65.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, force, and hp (60%), 86% speed, 70% damage rate, and 65% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351935954864046214:7aa193d90d49548e:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 112.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 112%, and hp by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351935954864046214:3cd5e8cb5869ca78:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 112%, and hp by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351935954864046214:f6505036909ae434:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "natures": [
+            "WIND"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 35.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 35.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases Eerth and wind chakra allies' avoid injury by 35%, and hp by 20%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351935954864046214:1056b782da7afc65:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "natures": [
+            "FIRE",
+            "THUNDER"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases thunder and fire chakra allies' damage rate by 40%, and punch rate by 20%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351935954864046214:e317c1465b8f3665:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "natures": [
+            "WATER"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 35.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:physical_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 35.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:strategy_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 35.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases water chakra allies' defenses by 35%, and attack by 35%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351935954864046214:5923905050102f56:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Immune to 60% control rate, 150% reflect damage, seal, fury reduction, and death seed."
+      }
+    ],
+    "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown."
+  },
+  "skills": [
+    {
+      "name": "Jiongu Kimen no Baku",
+      "original_text": {
+        "text": "Jiongu Kimen no Baku\nAttacks wind/earth/fire/thunder/water chakra enemies with 450/450/300/300/400% growth rate.\nAttacks inactivated chakra enemies with 500% growth rate.\nApplies split, scorching flame, and burst  with 120% rate to enemies for 2 rounds.\nApplies weakened state to thunder and wind chakra enemies for 2 rounds.\nDispels enemies' buffs.\nIncreases ally assaulters' and supporters' defenses by 80% for 2 rounds.\nRestores 68 self fury, 30 for allies.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351935954864046214/1355938571906846853"
+      },
+      "effects": [],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "id": "skill:ninja_source_1351935954864046214:1"
+    }
+  ],
+  "talent_awakenings": [
+    {
+      "stage": "AW1",
+      "name": "Talent Awakening 1:",
+      "original_text": {
+        "text": "Talent Awakening 1:\nImmortal Fighter\nIncreases self block rate and crit rate by 30% (both can exceed cap).",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351935954864046214/1355938571906846853"
+      },
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:ninja_source_1351935954864046214:aw1",
+          "effects": [
+            {
+              "id": "effect:intake:ninja_source_1351935954864046214:ebac22e6a86a05d1:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:block_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30.0,
+                  "stacking_rule": "ADDITIVE",
+                  "cap_policy": "CAN_EXCEED_CAP"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:crit_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30.0,
+                  "stacking_rule": "ADDITIVE",
+                  "cap_policy": "CAN_EXCEED_CAP"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Increases self block rate and crit rate by 30% (both can exceed cap)."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "biography": "Money can also affect judgement in hell.",
+  "catalogue_identity": {
+    "namespace": "discord-role-thread",
+    "key": "1351935954864046214"
+  },
+  "release_year": 2021,
+  "release_month": 7,
+  "rating": "SSS"
+}

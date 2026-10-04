@@ -1,0 +1,251 @@
+{
+  "schema_version": "0.4",
+  "kind": "equipment_set_definition",
+  "id": "equipment_set:arcane",
+  "name": "Arcane",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "equipment_piece:arcane_kunai",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 70000
+        }
+      ],
+      "weapon_kind": "KUNAI"
+    },
+    {
+      "id": "equipment_piece:arcane_shuriken",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 70000
+        }
+      ],
+      "weapon_kind": "SHURIKEN"
+    },
+    {
+      "id": "equipment_piece:arcane_headband",
+      "slot": "HEADBAND",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 70000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:arcane_armor",
+      "slot": "ARMOR",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 70000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:arcane_scroll",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_attack",
+          "value": 70000
+        }
+      ],
+      "weapon_kind": "SCROLL"
+    },
+    {
+      "id": "equipment_piece:arcane_cloak",
+      "slot": "CLOAK",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": 70000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:arcane_boots",
+      "slot": "BOOTS",
+      "stats": [
+        {
+          "stat_id": "stat:speed",
+          "value": 70000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:arcane_belt",
+      "slot": "BELT",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 700000
+        }
+      ]
+    }
+  ],
+  "set_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Agility +10000, S Attack Rate +35%, Damage Rate +30%",
+      "display_text": "Agility +10000, S.Attack +35%, Damage Rate +30%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_arcane:0ccaf63e2829771d:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 10000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:s_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 35,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +10000, S Attack Rate +35%, Damage Rate +30%"
+        }
+      ],
+      "required_pieces": 2,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +15000, Crit Rate +20%, Attack +40%, Damage Rate +40%\n(Crit and S.ATK Rate can be break limit)",
+      "display_text": "Agility +15000, Crit Rate +20%, Attack +40%, Damage Rate +40%\n(Crit and S.ATK Rate can be break limit)",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_arcane:0a24cb8fcdc77827:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 15000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:crit_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 40,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 40,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +15000, Crit Rate +20%, Attack +40%, Damage Rate +40%\n(Crit and S.ATK Rate can be break limit)"
+        }
+      ],
+      "required_pieces": 4,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +35000, Final Damage Increase +25%, Weaken enemy's ATK +30%\nAfter released a skill, has 50% chance to make 1 random enemy enter Charm State for 2 rounds",
+      "display_text": "Agility +35000, Final Damage +25%, Weaken Enemy Attack +30%\nAfter released a skill, has 50% chance to make 1 random enemy enter Charm State for 2 rounds",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_arcane:d49562feb54e2816:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 35000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:final_damage",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 25,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:weaken_enemy_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +35000, Final Damage Increase +25%, Weaken enemy's ATK +30%\nAfter released a skill, has 50% chance to make 1 random enemy enter Charm State for 2 rounds"
+        }
+      ],
+      "required_pieces": 6,
+      "documented_mechanics_json": "{\"effects\": [{\"type\": \"APPLY_STATUS\", \"raw_text\": \"After released a skill, has 50% chance to make 1 random enemy enter Charm State for 2 rounds\", \"raw_text_origin\": \"IMAGE_ONLY\", \"origin\": \"IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS\", \"source_actor\": \"WEARER\", \"trigger_actor\": \"WEARER\", \"trigger\": \"AFTER_SKILL\", \"timing\": \"AFTER_SKILL\", \"target\": {\"side\": \"ENEMY\", \"selection\": \"RANDOM\", \"include_wearer\": false, \"count\": 1}, \"chance_percent\": 50, \"chance_scope\": null, \"duration_rounds\": 2, \"normalization_provenance\": [{\"authority\": \"DIRECT_USER_CLARIFICATION\", \"review_id\": \"EQ-RQ-002\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"source_actor\", \"trigger_actor\", \"timing\"]}, {\"authority\": \"DIRECT_USER_CLARIFICATION\", \"review_id\": \"EQ-RQ-014\", \"evidence_file\": \"../../reconciliations/batch-02-user-clarifications/user-clarifications.json\", \"fields\": [\"status_identity\", \"canonical_knowledge_reference\", \"removal_policy\", \"category\", \"forced_action\", \"potency_policy\"]}], \"status_id\": null, \"magnitude_percent\": null, \"explicit_magnitude_percent\": null, \"raw_status_name\": \"Charm State\", \"status_identity\": \"CHARM\", \"canonical_status_name\": \"Charm\", \"canonical_knowledge_reference\": \"Ninja VOCABULARY K07\", \"application_mapping\": \"NOT_REGISTERED\", \"removal_policy\": \"UNCLEANSABLE\", \"category\": \"CROWD_CONTROL\", \"potency_policy\": \"SOURCE_DEPENDENT\", \"domain_gap_id\": \"EQ-DG-002\", \"forced_action\": {\"action\": \"NORMAL_BASIC_ATTACK\", \"target_side\": \"OWN_TEAM\", \"uses_skill\": false, \"offensive_modifiers\": [{\"stat_id\": \"stat:damage_rate\", \"value\": 220, \"unit\": \"PERCENT_POINTS\", \"scope\": \"CHARM_FORCED_ATTACK_ONLY\", \"origin\": \"DIRECT_USER_CLARIFICATION\"}]}, \"resolved_review_ids\": [\"EQ-RQ-014\"], \"review_ids\": []}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Agility +35000, Final Damage Increase +25%, Weaken enemy's ATK +30%\nAfter released a skill, has 50% chance to make 1 random enemy enter Charm State for 2 rounds"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

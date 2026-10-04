@@ -1,0 +1,2408 @@
+{
+  "release_month": 8,
+  "release_year": 2026,
+  "release_order_name": "Orochimaru (Akatsuki)",
+  "intake_name": "Orochimaru (Akatsuki)",
+  "role": "Supporter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "NEEDS_REVIEW",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457505922748537",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+      "posted_at": "2025-10-16T19:00:08.869Z",
+      "edited_at_observed_local": "2026-09-07 13:17 Europe/Madrid",
+      "capture_date": "2026-10-03",
+      "raw_English_line": "Orochimaru (Akatsuki) (August 2026)"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1535242673688944792",
+      "message_id": "1535242677766070353",
+      "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+      "posted_at": "2026-08-07T11:06:17.809Z",
+      "purpose": "English kit text reused from pilot"
+    },
+    {
+      "message_id": "1536415520499437598",
+      "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1536415520499437598",
+      "posted_at": "2026-08-10T16:46:45.307Z",
+      "purpose": "Original role asset",
+      "reused_from_pilot": true
+    },
+    {
+      "message_id": "1536415564413669488",
+      "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1536415564413669488",
+      "posted_at": "2026-08-10T16:46:55.777Z",
+      "purpose": "Original role asset",
+      "reused_from_pilot": true
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "1.png",
+      "relative_path": "sources\\1.png",
+      "message_id": "1536415520499437598",
+      "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1536415520499437598",
+      "posted_at": "2026-08-10T16:46:45.307Z",
+      "attachment_id": "1536415520159563786",
+      "download_url": "https://cdn.discordapp.com/attachments/1535242673688944792/1536415520159563786/1.png?ex=6abfdff5&is=6abe8e75&hm=678a38c9f90a80e1d93f9c8562cbd801d0180e37f6e1758eb31d2b3b1c204fb7&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1535242673688944792/1536415520159563786/1.png",
+      "sha256": "df3d9a940aa0de3a1ed90ed02f7bcf924f010648783a5781abfd555d64e93f6e",
+      "bytes": 133284,
+      "original_intact": true,
+      "format": "PNG",
+      "width": 394,
+      "height": 386,
+      "frames": 1,
+      "reused_from_pilot": true,
+      "pilot_source": "<local>\\UnlimitedNinjaIntake\\discord-pilot-ninjas\\Supporter\\Orochimaru (Akatsuki)\\sources\\1.png",
+      "purpose": "Original role asset"
+    },
+    {
+      "filename": "orochimaru.gif",
+      "relative_path": "skill\\orochimaru.gif",
+      "message_id": "1536415564413669488",
+      "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1536415564413669488",
+      "posted_at": "2026-08-10T16:46:55.777Z",
+      "attachment_id": "1536415564510134372",
+      "download_url": "https://cdn.discordapp.com/attachments/1535242673688944792/1536415564510134372/orochimaru.gif?ex=6abfdfff&is=6abe8e7f&hm=a5f6cf2203ba47a6c6512790c0eba1cbc3c68f706f5df6ac5effb1ebd38ed680&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1535242673688944792/1536415564510134372/orochimaru.gif",
+      "sha256": "df9ce1d89866722376a171335a1b68214f86ddf499c452ceaa20b341f258ff59",
+      "bytes": 14019872,
+      "original_intact": true,
+      "format": "GIF",
+      "width": 1251,
+      "height": 646,
+      "frames": 143,
+      "reused_from_pilot": true,
+      "pilot_source": "<local>\\UnlimitedNinjaIntake\\discord-pilot-ninjas\\Supporter\\Orochimaru (Akatsuki)\\skill\\orochimaru.gif",
+      "purpose": "Original role asset"
+    }
+  ],
+  "unresolved_review_items": [
+    "U2020-01"
+  ],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-05",
+    "DG-14",
+    "DG-17",
+    "DG-26",
+    "DG-33"
+  ],
+  "source_issues": [
+    "S2026-01",
+    "S2026-02",
+    "S2026-04",
+    "S2026-07"
+  ],
+  "thread_name": "Orochimaru (Akatsuki)",
+  "thread_id": "1535242673688944792",
+  "capture_date": "2026-10-03",
+  "source_channel_id": "1351900359312015431",
+  "source_priority": "Role channel primary; supplementary official assets and discrepancies preserved.",
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900359312015431",
+    "thread_id": "1535242673688944792",
+    "thread_name": "Orochimaru (Akatsuki)",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900359312015431/threads/1535242673688944792",
+    "evidence": "Pilot role-channel evidence, reverified live during2026 acquisition"
+  },
+  "raw_sources": [
+    {
+      "messageId": "1535242677766070353",
+      "messageLink": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+      "postedAt": "2026-08-07T11:06:17.809Z",
+      "raw_English_file": "sources\\1535242677766070353-raw-English.txt",
+      "sha256": "8dab9e84478b3a6550cb40fe69a68fa01dc2e8afeeb3a5d47c43858ba2bc4a94",
+      "capture_method": "Rendered Discord message; English wording unchanged. Only accessibility commas, UI edit labels and surplus layout blank lines excluded. No translation, expansion, stat/effect creation or NinjaDefinition conversion.",
+      "reused_from_pilot": true,
+      "pilot_normalized_fnv1a": "37cd25c5"
+    }
+  ],
+  "normalized_notes": [
+    "Pilot raw files/originals/portrait reused byte-for-byte; accumulated vocabulary supersedes only interpretation, never raw evidence.",
+    {
+      "knowledge": "ACCUMULATED_CONFIRMED / SOURCE_EXPLICIT",
+      "scope": "2026 ACQUISITION; no2026 reconciliation",
+      "generic_Attack": "Both Physical and Strategy Attack",
+      "generic_Defense": "Both Physical and Strategy Defense",
+      "probability_scope": "Exact evidence only; remaining group cases UNKNOWN",
+      "raw_source_unchanged": true
+    },
+    {
+      "date": "2026-10-03",
+      "phase": "2026 RECONCILIATION",
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "resolved_case_scopes": [
+        {
+          "ninja": "Orochimaru (Akatsuki)",
+          "release_year": 2026,
+          "release_month": 8,
+          "role": "Supporter",
+          "line": 6,
+          "raw_English": "After being attacked, has a 35% chance to dispel debuffs from 2 random allies.",
+          "message_id": "1535242677766070353",
+          "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+          "raw_English_file": "Supporter\\Orochimaru (Akatsuki)\\sources\\1535242677766070353-raw-English.txt",
+          "section": "TALENT",
+          "decision_scope": "THIS_EXACT_EFFECT",
+          "action": "CLEANSE_DEBUFFS",
+          "base_chance_percent": 35,
+          "chance_scope": "SHARED_ACTIVATION",
+          "target_selector": "TWO_RANDOM_ALLIES",
+          "selection_timing": "AFTER_SUCCESSFUL_ROLL",
+          "sequence": [
+            "ROLL_ONCE",
+            "IF_SUCCESS_SELECT_TWO_RANDOM_TARGETS",
+            "ATTEMPT_CONFIRMED_EFFECT_ON_BOTH"
+          ],
+          "random_pair_has_per_target_roll": false,
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2026 RECONCILIATION",
+            "date": "2026-10-03",
+            "message_id": null,
+            "message_id_note": "No persistent conversation message ID supplied; no invented Discord source for user decisions.",
+            "evidence_file": "batches/2026/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "These four exact effects only; no universal plural-target chance-scope rule. Five carried residuals unchanged.",
+            "application_changes_authorized": false
+          }
+        },
+        {
+          "ninja": "Orochimaru (Akatsuki)",
+          "release_year": 2026,
+          "release_month": 8,
+          "role": "Supporter",
+          "line": 19,
+          "raw_English": "65% chance to make 2 random enemies enter heal forbid state for 2 rounds.",
+          "message_id": "1535242677766070353",
+          "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+          "raw_English_file": "Supporter\\Orochimaru (Akatsuki)\\sources\\1535242677766070353-raw-English.txt",
+          "section": "SPECIAL_SKILL",
+          "decision_scope": "THIS_EXACT_EFFECT",
+          "action": "APPLY_STATUS",
+          "base_chance_percent": 65,
+          "chance_scope": "SHARED_ACTIVATION",
+          "target_selector": "TWO_RANDOM_ENEMIES",
+          "selection_timing": "AFTER_SUCCESSFUL_ROLL",
+          "sequence": [
+            "ROLL_ONCE",
+            "IF_SUCCESS_SELECT_TWO_RANDOM_TARGETS",
+            "ATTEMPT_CONFIRMED_EFFECT_ON_BOTH"
+          ],
+          "random_pair_has_per_target_roll": false,
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2026 RECONCILIATION",
+            "date": "2026-10-03",
+            "message_id": null,
+            "message_id_note": "No persistent conversation message ID supplied; no invented Discord source for user decisions.",
+            "evidence_file": "batches/2026/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "These four exact effects only; no universal plural-target chance-scope rule. Five carried residuals unchanged.",
+            "application_changes_authorized": false
+          },
+          "status_identity": "status:heal_forbid",
+          "duration_rounds": 2,
+          "status_semantics_unchanged": true
+        }
+      ],
+      "scope_policy": "Exact cases only; five carried residuals unchanged; original sources intact.",
+      "batch_status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS; administrative acceptance pending"
+    }
+  ],
+  "excluded_duplicate_messages": [
+    {
+      "id": "1535244509947101254",
+      "link": "https://discord.com/channels/606786856411201566/1535242673688944792/1535244509947101254",
+      "reason": "Spanish duplicate excluded; English source retained."
+    }
+  ],
+  "raw_section_headings": [
+    "Yamata no Jutsu",
+    "Talent Awakening 1: Clone Technique",
+    "Summoning: Manda"
+  ],
+  "pilot_evidence": "batches/2026/research/pilot-evidence/Orochimaru (Akatsuki)/manifest.json",
+  "source_comparison_notes": [],
+  "reconciliation": {
+    "phase": "2026 RECONCILIATION",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "date": "2026-10-03",
+    "user_acceptance": "PENDING",
+    "administrative_acceptance": "PENDING",
+    "provenance": "batches/2026/reconciliation/clarification-provenance.json",
+    "active_new2026_review_questions": 0,
+    "carried_residual_questions": 5,
+    "blocking_review_questions": 0,
+    "raw_sources_unchanged": true
+  },
+  "batch": {
+    "year": 2026,
+    "acquisition": "COMPLETE",
+    "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "ending_release": "Sasuke (Taka)"
+  },
+  "portrait": {
+    "relative_path": "portrait\\Orochimaru (Akatsuki)-portrait.png",
+    "source_relative_path": "sources\\1.png",
+    "source_sha256": "df3d9a940aa0de3a1ed90ed02f7bcf924f010648783a5781abfd555d64e93f6e",
+    "crop_box": [
+      30,
+      27,
+      104,
+      93
+    ],
+    "method": "Individually inspected image; pixel crop without resampling.",
+    "sha256": "9cca4f6b06db500e256ebc1d14b8bc4fd4939841047daf4edcc5f9f50b5c2b2c",
+    "width": 74,
+    "height": 66,
+    "reused_from_pilot": true
+  },
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "other_animation_GIFs": 0,
+    "portrait": "EXTRACTED",
+    "normal_skill": "MISSING / UNRESOLVED",
+    "skill_name": "FOUND"
+  },
+  "base_information": {
+    "Type": "Genjutsu",
+    "Formation": "Support",
+    "Rating": "SSR",
+    "Source": "Other",
+    "source_card_name": "Orochimaru [Akatsuki]",
+    "source_asset": "sources\\1.png",
+    "sha256": "df3d9a940aa0de3a1ed90ed02f7bcf924f010648783a5781abfd555d64e93f6e",
+    "capture_method": "Manual reading of visible source card; source image authoritative. Source name typography preserved as transcribed."
+  },
+  "stats": {
+    "Force": {
+      "value": 22500,
+      "growth_rate": 22.5,
+      "source_asset": "sources\\1.png"
+    },
+    "Chakra": {
+      "value": 44000,
+      "growth_rate": 44,
+      "source_asset": "sources\\1.png"
+    },
+    "Agility": {
+      "value": 44500,
+      "growth_rate": 44.5,
+      "source_asset": "sources\\1.png"
+    },
+    "HP": {
+      "value": 440000,
+      "growth_rate": 44,
+      "source_asset": "sources\\1.png"
+    }
+  },
+  "card_titles": {
+    "Talent": "Yamata no Jutsu",
+    "Skill": "Summoning: Manda",
+    "role_skill_heading": "Summoning: Manda",
+    "title_discrepancy": false
+  },
+  "normal_skill_structure": {
+    "status": "MISSING / UNRESOLVED",
+    "note": "Normal Skill/normal attack not separately described in consulted role post; no fabricated section.",
+    "normal_offensive_basis": "STRATEGY_ATTACK",
+    "basis_evidence": "Source card Type Taijutsu / Genjutsu; existing domain type convention"
+  },
+  "source_set_status": "CORE_COMPLETE_WITH_EXPLICIT_SOURCE_LIMITATIONS",
+  "structured_extraction": [
+    {
+      "ninja": "Orochimaru (Akatsuki)",
+      "release_year": 2026,
+      "release_month": 8,
+      "role": "Supporter",
+      "line": 1,
+      "raw_English": "Yamata no Jutsu",
+      "message_id": "1535242677766070353",
+      "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+      "raw_English_file": "Supporter\\Orochimaru (Akatsuki)\\sources\\1535242677766070353-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Yamata no Jutsu",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "Orochimaru (Akatsuki)",
+      "release_year": 2026,
+      "release_month": 8,
+      "role": "Supporter",
+      "line": 2,
+      "raw_English": "Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury.",
+      "message_id": "1535242677766070353",
+      "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+      "raw_English_file": "Supporter\\Orochimaru (Akatsuki)\\sources\\1535242677766070353-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Yamata no Jutsu",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "category": "STAT",
+          "current_application_identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "chakra",
+          "canonical_concept": "Chakra",
+          "category": "STAT",
+          "current_application_identity": "stat:chakra",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          60.0,
+          93.0,
+          75.0,
+          75.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Agility",
+                "Chakra",
+                "HP"
+              ],
+              "source_percent": 60,
+              "operation": "INCREASE",
+              "unit": "SOURCE_PERCENT",
+              "source_group_parentheses": true
+            },
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 93,
+              "operation": "INCREASE",
+              "raw_segment": "93% speed",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 75,
+              "operation": "INCREASE",
+              "raw_segment": "75% damage rate",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Avoid Injury Rate"
+              ],
+              "source_percent": 75,
+              "operation": "INCREASE",
+              "raw_segment": "75% avoid injury",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "SELF"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Orochimaru (Akatsuki)",
+      "release_year": 2026,
+      "release_month": 8,
+      "role": "Supporter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 118%, hp by 40%, final damage reduction by 40%, resistance to ignore defense by 20%, attack by 35%, and defenses by 50%.",
+      "message_id": "1535242677766070353",
+      "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+      "raw_English_file": "Supporter\\Orochimaru (Akatsuki)\\sources\\1535242677766070353-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Yamata no Jutsu",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "resistance to ignore defense",
+          "canonical_concept": "Resistance to Ignore Defense",
+          "category": "STAT",
+          "current_application_identity": "stat:resistance_to_ignore_defense",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "final damage reduction",
+          "canonical_concept": "Final Damage Reduction",
+          "category": "STAT",
+          "current_application_identity": "stat:final_damage_reduction",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "category": "STAT_MODIFIER",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "semantics": "Generic Defense modifies Physical Defense and Strategy Defense; do not expand the raw source.",
+          "evidence": "USER_CONFIRMED_CURRENT, prior batch rules"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases all allies' speed by 118%, hp by 40%, final damage reduction by 40%, resistance to ignore defense by 20%, attack by 35%, and defenses by 50%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          118.0,
+          40.0,
+          40.0,
+          20.0,
+          35.0,
+          50.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 118,
+              "operation": "INCREASE",
+              "raw_segment": " all allies' speed by 118%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "HP"
+              ],
+              "source_percent": 40,
+              "operation": "INCREASE",
+              "raw_segment": ", hp by 40%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Final Damage Reduction"
+              ],
+              "source_percent": 40,
+              "operation": "INCREASE",
+              "raw_segment": ", final damage reduction by 40%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Resistance to Ignore Defense"
+              ],
+              "source_percent": 20,
+              "operation": "INCREASE",
+              "raw_segment": ", resistance to ignore defense by 20%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 35,
+              "operation": "INCREASE",
+              "raw_segment": ", attack by 35%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Defense"
+              ],
+              "source_percent": 50,
+              "operation": "INCREASE",
+              "raw_segment": ", and defenses by 50%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases all allies' speed by 118%, hp by 40%, final damage reduction by 40%, resistance to ignore defense by 20%, attack by 35%, and defenses by 50%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Orochimaru (Akatsuki)",
+      "release_year": 2026,
+      "release_month": 8,
+      "role": "Supporter",
+      "line": 4,
+      "raw_English": "Increases the avoid injury of the lowest hp ally by 50%.",
+      "message_id": "1535242677766070353",
+      "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+      "raw_English_file": "Supporter\\Orochimaru (Akatsuki)\\sources\\1535242677766070353-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Yamata no Jutsu",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [
+        "U2020-01"
+      ],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases the avoid injury of the lowest hp ally by 50%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [
+          {
+            "raw_selector": "lowest hp",
+            "ranking_metric": "CURRENT_ABSOLUTE_HP",
+            "direction": "MIN",
+            "exact_tie": "UNKNOWN",
+            "residual": "U2020-01"
+          }
+        ],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          50.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Avoid Injury Rate",
+                "HP"
+              ],
+              "source_percent": 50,
+              "operation": "INCREASE",
+              "raw_segment": " the avoid injury of the lowest hp ally by 50%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases the avoid injury of the lowest hp ally by 50%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [
+              {
+                "raw_selector": "lowest hp",
+                "ranking_metric": "CURRENT_ABSOLUTE_HP",
+                "direction": "MIN",
+                "exact_tie": "UNKNOWN",
+                "residual": "U2020-01"
+              }
+            ],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Orochimaru (Akatsuki)",
+      "release_year": 2026,
+      "release_month": 8,
+      "role": "Supporter",
+      "line": 5,
+      "raw_English": "Decreases enemies' attack by 35%, control rate by 25%, punch rate by 45%, and damage rate by 7%.",
+      "message_id": "1535242677766070353",
+      "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+      "raw_English_file": "Supporter\\Orochimaru (Akatsuki)\\sources\\1535242677766070353-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Yamata no Jutsu",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "Control Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:control_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "punch rate",
+          "canonical_concept": "Punch Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:punch_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases enemies' attack by 35%, control rate by 25%, punch rate by 45%, and damage rate by 7%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          35.0,
+          25.0,
+          45.0,
+          7.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 35,
+              "operation": "DECREASE",
+              "raw_segment": " enemies' attack by 35%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Control Rate"
+              ],
+              "source_percent": 25,
+              "operation": "DECREASE",
+              "raw_segment": ", control rate by 25%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Punch Rate"
+              ],
+              "source_percent": 45,
+              "operation": "DECREASE",
+              "raw_segment": ", punch rate by 45%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 7,
+              "operation": "DECREASE",
+              "raw_segment": ", and damage rate by 7%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases enemies' attack by 35%, control rate by 25%, punch rate by 45%, and damage rate by 7%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Orochimaru (Akatsuki)",
+      "release_year": 2026,
+      "release_month": 8,
+      "role": "Supporter",
+      "line": 6,
+      "raw_English": "After being attacked, has a 35% chance to dispel debuffs from 2 random allies.",
+      "message_id": "1535242677766070353",
+      "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+      "raw_English_file": "Supporter\\Orochimaru (Akatsuki)\\sources\\1535242677766070353-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Yamata no Jutsu",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "After being attacked, has a 35% chance to dispel debuffs from 2 random allies.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ALLY",
+            "raw": "2 random allies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          35.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "AFTER_SOURCE_IS_ATTACKED",
+      "probabilities": [
+        {
+          "base_chance_percent": 35.0,
+          "chance_scope": "SHARED_ACTIVATION",
+          "origin": "SOURCE_EXPLICIT",
+          "selection_timing": "AFTER_SUCCESSFUL_ROLL",
+          "scope_provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2026 RECONCILIATION",
+            "date": "2026-10-03",
+            "message_id": null,
+            "message_id_note": "No persistent conversation message ID supplied; no invented Discord source for user decisions.",
+            "evidence_file": "batches/2026/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "These four exact effects only; no universal plural-target chance-scope rule. Five carried residuals unchanged.",
+            "application_changes_authorized": false
+          },
+          "scope_origin": "USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "normalized_mechanics": [
+        {
+          "kind": "CLEANSE_DEBUFFS",
+          "targets": {
+            "raw_wording": "After being attacked, has a 35% chance to dispel debuffs from 2 random allies.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ALLY",
+                "raw": "2 random allies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "chance_scope": "SHARED_ACTIVATION",
+          "not_Expel_CC": true,
+          "target_selector": "TWO_RANDOM_ALLIES",
+          "selection_timing": "AFTER_SUCCESSFUL_ROLL",
+          "sequence": [
+            "ROLL_ONCE",
+            "IF_SUCCESS_SELECT_TWO_RANDOM_TARGETS",
+            "ATTEMPT_CONFIRMED_EFFECT_ON_BOTH"
+          ],
+          "scope_provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2026 RECONCILIATION",
+            "date": "2026-10-03",
+            "message_id": null,
+            "message_id_note": "No persistent conversation message ID supplied; no invented Discord source for user decisions.",
+            "evidence_file": "batches/2026/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "These four exact effects only; no universal plural-target chance-scope rule. Five carried residuals unchanged.",
+            "application_changes_authorized": false
+          }
+        }
+      ],
+      "resolved_review_items": [
+        "R2026-01"
+      ],
+      "reconciliation_decisions": [
+        {
+          "ninja": "Orochimaru (Akatsuki)",
+          "release_year": 2026,
+          "release_month": 8,
+          "role": "Supporter",
+          "line": 6,
+          "raw_English": "After being attacked, has a 35% chance to dispel debuffs from 2 random allies.",
+          "message_id": "1535242677766070353",
+          "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+          "raw_English_file": "Supporter\\Orochimaru (Akatsuki)\\sources\\1535242677766070353-raw-English.txt",
+          "section": "TALENT",
+          "decision_scope": "THIS_EXACT_EFFECT",
+          "action": "CLEANSE_DEBUFFS",
+          "base_chance_percent": 35,
+          "chance_scope": "SHARED_ACTIVATION",
+          "target_selector": "TWO_RANDOM_ALLIES",
+          "selection_timing": "AFTER_SUCCESSFUL_ROLL",
+          "sequence": [
+            "ROLL_ONCE",
+            "IF_SUCCESS_SELECT_TWO_RANDOM_TARGETS",
+            "ATTEMPT_CONFIRMED_EFFECT_ON_BOTH"
+          ],
+          "random_pair_has_per_target_roll": false,
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2026 RECONCILIATION",
+            "date": "2026-10-03",
+            "message_id": null,
+            "message_id_note": "No persistent conversation message ID supplied; no invented Discord source for user decisions.",
+            "evidence_file": "batches/2026/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "These four exact effects only; no universal plural-target chance-scope rule. Five carried residuals unchanged.",
+            "application_changes_authorized": false
+          }
+        }
+      ]
+    },
+    {
+      "ninja": "Orochimaru (Akatsuki)",
+      "release_year": 2026,
+      "release_month": 8,
+      "role": "Supporter",
+      "line": 7,
+      "raw_English": "Immune to fury reduction, charm, death seed, weakened state, and poisonous wind.",
+      "message_id": "1535242677766070353",
+      "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+      "raw_English_file": "Supporter\\Orochimaru (Akatsuki)\\sources\\1535242677766070353-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Yamata no Jutsu",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "weakened state",
+          "source_span": [
+            45,
+            59
+          ],
+          "canonical_concept": "Weakened State",
+          "category": "STATUS",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "poisonous wind",
+          "source_span": [
+            65,
+            79
+          ],
+          "canonical_concept": "Poisonous Wind",
+          "category": "STATUS",
+          "current_application_identity": "status:poisonous_wind",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": true
+        },
+        {
+          "raw_term": "death seed",
+          "source_span": [
+            33,
+            43
+          ],
+          "canonical_concept": "Death Seed",
+          "category": "STATUS",
+          "current_application_identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "charm",
+          "source_span": [
+            26,
+            31
+          ],
+          "canonical_concept": "Charm",
+          "category": "STATUS",
+          "current_application_identity": null,
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": true
+        }
+      ],
+      "targets": {
+        "raw_wording": "Immune to fury reduction, charm, death seed, weakened state, and poisonous wind.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SOURCE_UNSPECIFIED"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "IMMUNITY_OR_RESISTANCE",
+          "percentage_resistances": [],
+          "absolute_status_immunities": [
+            "Weakened State",
+            "Poisonous Wind",
+            "Death Seed",
+            "Charm"
+          ],
+          "attacker_bypass_states": [],
+          "absolute_mechanic_immunities": [
+            "FURY_REDUCTION"
+          ],
+          "bypass_note": "Immune to enemy Super Dodge/S-Super Dodge is the accepted attacking bypass mechanic, not an allied status immunity or Dodge Rate modifier.",
+          "do_not_convert_percent_resistance_to_absolute_state": true
+        }
+      ]
+    },
+    {
+      "ninja": "Orochimaru (Akatsuki)",
+      "release_year": 2026,
+      "release_month": 8,
+      "role": "Supporter",
+      "line": 9,
+      "raw_English": "Talent Awakening 1: Clone Technique",
+      "message_id": "1535242677766070353",
+      "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+      "raw_English_file": "Supporter\\Orochimaru (Akatsuki)\\sources\\1535242677766070353-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 1: Clone Technique",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "Orochimaru (Akatsuki)",
+      "release_year": 2026,
+      "release_month": 8,
+      "role": "Supporter",
+      "line": 10,
+      "raw_English": "Increases all allies' final damage by 25%.",
+      "message_id": "1535242677766070353",
+      "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+      "raw_English_file": "Supporter\\Orochimaru (Akatsuki)\\sources\\1535242677766070353-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 1: Clone Technique",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "final damage",
+          "canonical_concept": "Final Damage",
+          "category": "STAT",
+          "current_application_identity": "stat:final_damage",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases all allies' final damage by 25%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          25.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "AWAKENING_ACTIVE",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Final Damage"
+              ],
+              "source_percent": 25,
+              "operation": "INCREASE",
+              "raw_segment": " all allies' final damage by 25%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases all allies' final damage by 25%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Orochimaru (Akatsuki)",
+      "release_year": 2026,
+      "release_month": 8,
+      "role": "Supporter",
+      "line": 12,
+      "raw_English": "Summoning: Manda",
+      "message_id": "1535242677766070353",
+      "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+      "raw_English_file": "Supporter\\Orochimaru (Akatsuki)\\sources\\1535242677766070353-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Summoning: Manda",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "Orochimaru (Akatsuki)",
+      "release_year": 2026,
+      "release_month": 8,
+      "role": "Supporter",
+      "line": 13,
+      "raw_English": "Attacks 1 random enemy with 300% growth rate.",
+      "message_id": "1535242677766070353",
+      "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+      "raw_English_file": "Supporter\\Orochimaru (Akatsuki)\\sources\\1535242677766070353-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Summoning: Manda",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Attacks 1 random enemy with 300% growth rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 1,
+            "side": "ENEMY",
+            "raw": "1 random enemy"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          300.0
+        ],
+        "growth_coefficients": [
+          300.0
+        ]
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DIRECT_DAMAGE",
+          "coefficient_percent": 300.0,
+          "basis": "STRATEGY_ATTACK",
+          "targets": {
+            "raw_wording": "Attacks 1 random enemy with 300% growth rate.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 1,
+                "side": "ENEMY",
+                "raw": "1 random enemy"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "coefficient_not_stat": "Skill Growth Rate",
+          "basis_evidence": "Main card offensive type; Hinata Physical basis confirmed in pilot",
+          "target": "ONE_RANDOM_ENEMY"
+        }
+      ]
+    },
+    {
+      "ninja": "Orochimaru (Akatsuki)",
+      "release_year": 2026,
+      "release_month": 8,
+      "role": "Supporter",
+      "line": 14,
+      "raw_English": "Makes 1 random enemy enter charm state for 2 rounds.",
+      "message_id": "1535242677766070353",
+      "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+      "raw_English_file": "Supporter\\Orochimaru (Akatsuki)\\sources\\1535242677766070353-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Summoning: Manda",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "charm",
+          "source_span": [
+            27,
+            32
+          ],
+          "canonical_concept": "Charm",
+          "category": "STATUS",
+          "current_application_identity": null,
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": true
+        }
+      ],
+      "targets": {
+        "raw_wording": "Makes 1 random enemy enter charm state for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 1,
+            "side": "ENEMY",
+            "raw": "1 random enemy"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Charm",
+          "application_identity": null,
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Makes 1 random enemy enter charm state for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 1,
+                "side": "ENEMY",
+                "raw": "1 random enemy"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2
+        }
+      ]
+    },
+    {
+      "ninja": "Orochimaru (Akatsuki)",
+      "release_year": 2026,
+      "release_month": 8,
+      "role": "Supporter",
+      "line": 15,
+      "raw_English": "90% chance to make all enemies enter curse fixation state for 2 rounds.",
+      "message_id": "1535242677766070353",
+      "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+      "raw_English_file": "Supporter\\Orochimaru (Akatsuki)\\sources\\1535242677766070353-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Summoning: Manda",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "curse fixation",
+          "source_span": [
+            37,
+            51
+          ],
+          "canonical_concept": "Curse Fixation",
+          "category": "STATUS",
+          "current_application_identity": "status:curse_fixation",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": true
+        }
+      ],
+      "targets": {
+        "raw_wording": "90% chance to make all enemies enter curse fixation state for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          90.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [
+        {
+          "base_chance_percent": 90.0,
+          "chance_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Curse Fixation",
+          "application_identity": "status:curse_fixation",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "90% chance to make all enemies enter curse fixation state for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2,
+          "chance_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+          "base_application_chance_percent": 90,
+          "target_selector": "ALL_ENEMIES",
+          "roll_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+          "chance_before_Control_Rate_CC_Resistance": true
+        }
+      ]
+    },
+    {
+      "ninja": "Orochimaru (Akatsuki)",
+      "release_year": 2026,
+      "release_month": 8,
+      "role": "Supporter",
+      "line": 16,
+      "raw_English": "Increases ally vanguard and assaulters' attack by 25% for 2 rounds.",
+      "message_id": "1535242677766070353",
+      "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+      "raw_English_file": "Supporter\\Orochimaru (Akatsuki)\\sources\\1535242677766070353-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Summoning: Manda",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases ally vanguard and assaulters' attack by 25% for 2 rounds.",
+        "roles": [
+          "Vanguard",
+          "Assaulter"
+        ],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          25.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 25,
+              "operation": "INCREASE",
+              "raw_segment": " ally vanguard and assaulters' attack by 25%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases ally vanguard and assaulters' attack by 25% for 2 rounds.",
+            "roles": [
+              "Vanguard",
+              "Assaulter"
+            ],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Orochimaru (Akatsuki)",
+      "release_year": 2026,
+      "release_month": 8,
+      "role": "Supporter",
+      "line": 17,
+      "raw_English": "Ally vanguard and assaulters enter (20%) pyroblast state for 2 rounds.",
+      "message_id": "1535242677766070353",
+      "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+      "raw_English_file": "Supporter\\Orochimaru (Akatsuki)\\sources\\1535242677766070353-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Summoning: Manda",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "pyroblast",
+          "source_span": [
+            41,
+            50
+          ],
+          "canonical_concept": "Pyroblast State",
+          "category": "STATUS",
+          "current_application_identity": "status:pyroblast",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "Ally vanguard and assaulters enter (20%) pyroblast state for 2 rounds.",
+        "roles": [
+          "Vanguard",
+          "Assaulter"
+        ],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          20.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Pyroblast State",
+          "application_identity": "status:pyroblast",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Ally vanguard and assaulters enter (20%) pyroblast state for 2 rounds.",
+            "roles": [
+              "Vanguard",
+              "Assaulter"
+            ],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 2,
+          "configured_magnitude_percent": 20,
+          "parameter_not_probability": true,
+          "magnitude_origin": "SOURCE_EXPLICIT"
+        }
+      ]
+    },
+    {
+      "ninja": "Orochimaru (Akatsuki)",
+      "release_year": 2026,
+      "release_month": 8,
+      "role": "Supporter",
+      "line": 18,
+      "raw_English": "2 random enemies enter (30%) armor break state for 2 rounds.",
+      "message_id": "1535242677766070353",
+      "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+      "raw_English_file": "Supporter\\Orochimaru (Akatsuki)\\sources\\1535242677766070353-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Summoning: Manda",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "armor break",
+          "source_span": [
+            29,
+            40
+          ],
+          "canonical_concept": "Armor Break",
+          "category": "STATUS",
+          "current_application_identity": "status:armor_break",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "2 random enemies enter (30%) armor break state for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ENEMY",
+            "raw": "2 random enemies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Armor Break",
+          "application_identity": "status:armor_break",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "2 random enemies enter (30%) armor break state for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ENEMY",
+                "raw": "2 random enemies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2,
+          "configured_magnitude_percent": 30,
+          "parameter_not_probability": true,
+          "magnitude_origin": "SOURCE_EXPLICIT"
+        }
+      ]
+    },
+    {
+      "ninja": "Orochimaru (Akatsuki)",
+      "release_year": 2026,
+      "release_month": 8,
+      "role": "Supporter",
+      "line": 19,
+      "raw_English": "65% chance to make 2 random enemies enter heal forbid state for 2 rounds.",
+      "message_id": "1535242677766070353",
+      "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+      "raw_English_file": "Supporter\\Orochimaru (Akatsuki)\\sources\\1535242677766070353-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Summoning: Manda",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "heal forbid",
+          "source_span": [
+            42,
+            53
+          ],
+          "canonical_concept": "Untreatment State",
+          "category": "STATUS",
+          "current_application_identity": "status:heal_forbid",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "65% chance to make 2 random enemies enter heal forbid state for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ENEMY",
+            "raw": "2 random enemies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          65.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [
+        {
+          "base_chance_percent": 65.0,
+          "chance_scope": "SHARED_ACTIVATION",
+          "origin": "SOURCE_EXPLICIT",
+          "selection_timing": "AFTER_SUCCESSFUL_ROLL",
+          "scope_provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2026 RECONCILIATION",
+            "date": "2026-10-03",
+            "message_id": null,
+            "message_id_note": "No persistent conversation message ID supplied; no invented Discord source for user decisions.",
+            "evidence_file": "batches/2026/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "These four exact effects only; no universal plural-target chance-scope rule. Five carried residuals unchanged.",
+            "application_changes_authorized": false
+          },
+          "scope_origin": "USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Untreatment State",
+          "application_identity": "status:heal_forbid",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "65% chance to make 2 random enemies enter heal forbid state for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ENEMY",
+                "raw": "2 random enemies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2,
+          "chance_scope": "SHARED_ACTIVATION",
+          "base_application_chance_percent": 65.0,
+          "target_selector": "TWO_RANDOM_ENEMIES",
+          "selection_timing": "AFTER_SUCCESSFUL_ROLL",
+          "sequence": [
+            "ROLL_ONCE",
+            "IF_SUCCESS_SELECT_TWO_RANDOM_TARGETS",
+            "ATTEMPT_CONFIRMED_EFFECT_ON_BOTH"
+          ],
+          "scope_provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2026 RECONCILIATION",
+            "date": "2026-10-03",
+            "message_id": null,
+            "message_id_note": "No persistent conversation message ID supplied; no invented Discord source for user decisions.",
+            "evidence_file": "batches/2026/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "These four exact effects only; no universal plural-target chance-scope rule. Five carried residuals unchanged.",
+            "application_changes_authorized": false
+          }
+        }
+      ],
+      "resolved_review_items": [
+        "R2026-01"
+      ],
+      "reconciliation_decisions": [
+        {
+          "ninja": "Orochimaru (Akatsuki)",
+          "release_year": 2026,
+          "release_month": 8,
+          "role": "Supporter",
+          "line": 19,
+          "raw_English": "65% chance to make 2 random enemies enter heal forbid state for 2 rounds.",
+          "message_id": "1535242677766070353",
+          "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+          "raw_English_file": "Supporter\\Orochimaru (Akatsuki)\\sources\\1535242677766070353-raw-English.txt",
+          "section": "SPECIAL_SKILL",
+          "decision_scope": "THIS_EXACT_EFFECT",
+          "action": "APPLY_STATUS",
+          "base_chance_percent": 65,
+          "chance_scope": "SHARED_ACTIVATION",
+          "target_selector": "TWO_RANDOM_ENEMIES",
+          "selection_timing": "AFTER_SUCCESSFUL_ROLL",
+          "sequence": [
+            "ROLL_ONCE",
+            "IF_SUCCESS_SELECT_TWO_RANDOM_TARGETS",
+            "ATTEMPT_CONFIRMED_EFFECT_ON_BOTH"
+          ],
+          "random_pair_has_per_target_roll": false,
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2026 RECONCILIATION",
+            "date": "2026-10-03",
+            "message_id": null,
+            "message_id_note": "No persistent conversation message ID supplied; no invented Discord source for user decisions.",
+            "evidence_file": "batches/2026/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "These four exact effects only; no universal plural-target chance-scope rule. Five carried residuals unchanged.",
+            "application_changes_authorized": false
+          },
+          "status_identity": "status:heal_forbid",
+          "duration_rounds": 2,
+          "status_semantics_unchanged": true
+        }
+      ]
+    },
+    {
+      "ninja": "Orochimaru (Akatsuki)",
+      "release_year": 2026,
+      "release_month": 8,
+      "role": "Supporter",
+      "line": 20,
+      "raw_English": "Dispels all allies' debuffs.",
+      "message_id": "1535242677766070353",
+      "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+      "raw_English_file": "Supporter\\Orochimaru (Akatsuki)\\sources\\1535242677766070353-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Summoning: Manda",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Dispels all allies' debuffs.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "CLEANSE_DEBUFFS",
+          "targets": {
+            "raw_wording": "Dispels all allies' debuffs.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "chance_scope": "DETERMINISTIC",
+          "not_Expel_CC": true
+        }
+      ]
+    },
+    {
+      "ninja": "Orochimaru (Akatsuki)",
+      "release_year": 2026,
+      "release_month": 8,
+      "role": "Supporter",
+      "line": 21,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1535242677766070353",
+      "message_link": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+      "raw_English_file": "Supporter\\Orochimaru (Akatsuki)\\sources\\1535242677766070353-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Summoning: Manda",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Restores 68 self fury, 30 for allies.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF_AND_ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "FURY_RESTORATION",
+          "raw_targets_and_amounts": "Restores 68 self fury, 30 for allies.",
+          "amounts": [
+            68,
+            30
+          ],
+          "avoid_double_counting_self": "Separate self and allies portions retained; no new reset/consumption rule."
+        }
+      ]
+    }
+  ],
+  "kit_sections": [
+    {
+      "section": "TALENT",
+      "title": "Yamata no Jutsu",
+      "source_message": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+      "raw_clause_count": 6
+    },
+    {
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Clone Technique",
+      "source_message": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+      "raw_clause_count": 1
+    },
+    {
+      "section": "SPECIAL_SKILL",
+      "title": "Summoning: Manda",
+      "source_message": "https://discord.com/channels/606786856411201566/1535242673688944792/1535242677766070353",
+      "raw_clause_count": 9
+    }
+  ],
+  "resolved_review_items": [
+    "R2026-01"
+  ]
+}

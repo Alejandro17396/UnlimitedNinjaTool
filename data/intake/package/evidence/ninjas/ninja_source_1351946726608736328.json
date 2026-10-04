@@ -1,0 +1,909 @@
+{
+  "release_month": 3,
+  "release_year": 2022,
+  "release_order_name": "Kurotsuchi",
+  "user_seed_name": "Kurotsuchi",
+  "intake_name": "Kurotsuchi",
+  "role": "Supporter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457448641003720",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457448641003720",
+      "posted_at": "2025-10-16T18:59:55.212Z",
+      "raw_English_line": "Kurotsuchi (March 2022)"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351946726608736328",
+      "message_id": "1356329941230157834",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946726608736328/1356329941230157834",
+      "posted_at": "2025-03-31T18:10:57.381Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351946726608736328",
+      "message_id": "1356387806460514374",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946726608736328/1356387806460514374",
+      "posted_at": "2025-03-31T22:00:53.527Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351946726608736328",
+      "message_id": "1356387831819403584",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946726608736328/1356387831819403584",
+      "posted_at": "2025-03-31T22:00:59.573Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "unknown-3.png",
+      "relative_path": "sources\\unknown-3.png",
+      "message_id": "1356387806460514374",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946726608736328/1356387806460514374",
+      "posted_at": "2025-03-31T22:00:53.527Z",
+      "attachment_id": "1356387806288543874",
+      "download_url": "https://cdn.discordapp.com/attachments/1351946726608736328/1356387806288543874/unknown-3.png?ex=6ac0d255&is=6abf80d5&hm=39ab551c8fa5fbde06ba8149d880b044be929f9a8bea28ff4d4f6129ee45aab8&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351946726608736328/1356387806288543874/unknown-3.png",
+      "sha256": "3c2963eeb5bebc84dfe6d8fff24974fd524671147fa4cb54dde603f1bdf60833",
+      "bytes": 196172,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\unknown-3.png",
+      "format": "PNG",
+      "width": 395,
+      "height": 385,
+      "frames": 1
+    },
+    {
+      "filename": "Kurotsu.gif",
+      "relative_path": "skill\\Kurotsu.gif",
+      "message_id": "1356387831819403584",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946726608736328/1356387831819403584",
+      "posted_at": "2025-03-31T22:00:59.573Z",
+      "attachment_id": "1356387831521476729",
+      "download_url": "https://cdn.discordapp.com/attachments/1351946726608736328/1356387831521476729/Kurotsu.gif?ex=6ac0d25b&is=6abf80db&hm=414f959ac89d90f560728bd460a386669d15f742a5198caf5a368283f6a24519&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351946726608736328/1356387831521476729/Kurotsu.gif",
+      "sha256": "8e52eff3397914b4ac964a91da35276cd9909c0ef31a31455b3e75e8ec1ada9e",
+      "bytes": 8824599,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Kurotsu.gif",
+      "format": "GIF",
+      "width": 800,
+      "height": 411,
+      "frames": 69
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-05",
+    "DG-06",
+    "DG-08",
+    "DG-14",
+    "DG-18",
+    "DG-23",
+    "DG-27",
+    "DG-32",
+    "DG-33"
+  ],
+  "source_issues": [
+    "S2022-02",
+    "S2022-07",
+    "S2022-11"
+  ],
+  "thread_name": "Kurotsuchi",
+  "thread_id": "1351946726608736328",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900359312015431",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1356329941230157834",
+      "postedAt": "2025-03-31T18:10:57.381Z",
+      "downloads": [],
+      "messageLink": "https://discord.com/channels/606786856411201566/1351946726608736328/1356329941230157834",
+      "raw_English_file": "sources\\1356329941230157834-raw-English.txt",
+      "sha256": "7f36cb329f858db95f7826239664d2c53405c4392582045aeca87842a32e97b8",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "ninja": "Kurotsuchi",
+      "release_year": 2022,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 2,
+      "raw_English": "Increases self agility, chakra, and hp (60%), 92% speed, 60% damage rate, and 70% avoid injury.",
+      "message_id": "1356329941230157834",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946726608736328/1356329941230157834",
+      "raw_English_file": "Supporter\\Kurotsuchi\\sources\\1356329941230157834-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "pilot"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "chakra",
+          "canonical_concept": "Chakra",
+          "identity": "stat:chakra",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER"
+      },
+      "percent_literals": [
+        "60%",
+        "92%",
+        "60%",
+        "70%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Kurotsuchi",
+      "release_year": 2022,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 3,
+      "raw_English": "When this ninja is in battle, increases all allies' speed by 116%, hp by 30%, avoid injury and defenses by 40%.",
+      "message_id": "1356329941230157834",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946726608736328/1356329941230157834",
+      "raw_English_file": "Supporter\\Kurotsuchi\\sources\\1356329941230157834-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "pilot"
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "confirmed ordinary plural"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Defense affects Physical Defense and Strategy Defense, not Ignore Defense.",
+          "evidence": "confirmed domain / DG-02",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {},
+      "percent_literals": [
+        "116%",
+        "30%",
+        "40%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Kurotsuchi",
+      "release_year": 2022,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 4,
+      "raw_English": "Increases assaulters' and supporters' resistance to penetration damage with 30% rate.",
+      "message_id": "1356329941230157834",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946726608736328/1356329941230157834",
+      "raw_English_file": "Supporter\\Kurotsuchi\\sources\\1356329941230157834-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "penetration damage",
+          "canonical_concept": "Pierce / Penetration Damage",
+          "identity": "PIERCE mechanic",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "K18"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Incoming Pierce damage reduction specific to Pierce, not proc chance/Reflect/FDR. Preserve30% resistance.",
+          "evidence": "K19 / DG-23",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "pierce_resistance_percent": 30,
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER"
+      },
+      "percent_literals": [
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Kurotsuchi",
+      "release_year": 2022,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 5,
+      "raw_English": "Decreases enemy supporters' control rate by 20%.",
+      "message_id": "1356329941230157834",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946726608736328/1356329941230157834",
+      "raw_English_file": "Supporter\\Kurotsuchi\\sources\\1356329941230157834-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "Control Rate",
+          "identity": "stat:control_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER"
+      },
+      "percent_literals": [
+        "20%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Kurotsuchi",
+      "release_year": 2022,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 6,
+      "raw_English": "After being attacked, heals all allies with 40% rate, and has a 30% chance to make self and vanguard enter immune control state for 2 rounds.",
+      "message_id": "1356329941230157834",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946726608736328/1356329941230157834",
+      "raw_English_file": "Supporter\\Kurotsuchi\\sources\\1356329941230157834-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "immune control state",
+          "canonical_concept": "CC-free State",
+          "identity": "status:cc_free",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "existing exact alias"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Direct healing uses source Attack x stated rate, not recipient HP or Healing Rate stat.",
+          "evidence": "K03",
+          "knowledge_status": "CONFIRMED"
+        },
+        {
+          "interpretation": "Existing exact alias of CC-free State: absolute CC immunity, separate from percentage resistance.",
+          "evidence": "VOCABULARY / PROJECT_EXISTING",
+          "knowledge_status": "CONFIRMED"
+        },
+        {
+          "rule_id": "C2022-R12",
+          "interpretation": "Use explicit current2022 kit decisions: P2022-02, P2022-03. No scope inferred from plural/group wording.",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "evidence": "batches/2022/reconciliation/confirmed-rules.json#C2022-R12",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification",
+            "phase": "2022 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              3,
+              11,
+              19
+            ],
+            "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+          }
+        }
+      ],
+      "normalized_fields": {
+        "healing_basis": "SOURCE_ATTACK",
+        "explicit_duration_rounds": 2,
+        "probability_effects": [
+          {
+            "id": "P2022-02",
+            "effect": "Direct healing",
+            "deterministic": true,
+            "target": "ALL_ALLIES",
+            "healing_basis": "SOURCE_ATTACK",
+            "coefficient_percent": 40,
+            "source": "Kurotsuchi",
+            "provenance": {
+              "knowledge_status": "USER_CONFIRMED_CURRENT",
+              "source": "Direct user clarification",
+              "phase": "2022 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                3.2
+              ],
+              "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+            }
+          },
+          {
+            "id": "P2022-03",
+            "effect": "CC-free State",
+            "chance_percent": 30,
+            "chance_scope": "SHARED_ACTIVATION",
+            "target": "SELF_AND_ALLY_VANGUARD",
+            "status": "CC-free State",
+            "duration_rounds": 2,
+            "roll_outcome": "BOTH_OR_NEITHER",
+            "provenance": {
+              "knowledge_status": "USER_CONFIRMED_CURRENT",
+              "source": "Direct user clarification",
+              "phase": "2022 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                3.2
+              ],
+              "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+            }
+          }
+        ]
+      },
+      "percent_literals": [
+        "40%",
+        "30%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Kurotsuchi",
+      "release_year": 2022,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 7,
+      "raw_English": "Immune to ignore defense by 40%, chaos, charm, and death seed.",
+      "message_id": "1356329941230157834",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946726608736328/1356329941230157834",
+      "raw_English_file": "Supporter\\Kurotsuchi\\sources\\1356329941230157834-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "ignore defense",
+          "canonical_concept": "Ignore Defense",
+          "identity": "stat:ignore_defense",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "charm",
+          "canonical_concept": "Charm",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "K07"
+        },
+        {
+          "raw_term": "chaos",
+          "canonical_concept": "Chaos",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "K06"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Resistance to Ignore Defense is defensive protection against offensive bypass, not Ignore Defense or Reduce Defense.",
+          "evidence": "existing stat:resistance_to_ignore_defense",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {},
+      "percent_literals": [
+        "40%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Kurotsuchi",
+      "release_year": 2022,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 11,
+      "raw_English": "After being attacked, has a 50% chance to dispel self debuffs, immune to imprison.",
+      "message_id": "1356329941230157834",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946726608736328/1356329941230157834",
+      "raw_English_file": "Supporter\\Kurotsuchi\\sources\\1356329941230157834-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "imprison",
+          "canonical_concept": "Imprison",
+          "identity": "status:imprison",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "CC chance is base before Control Rate/CC Resistance, independent per target/status; values such as150% Charm stay unclamped.",
+          "evidence": "K05 / C2021-05 / Guide",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "CC_components": [
+          {
+            "canonical_status": "Imprison",
+            "removal_policy": "UNCLEANSEABLE",
+            "known_behavior": "GUIDE_CONFIRMED_CC"
+          }
+        ],
+        "CC_roll_scope": "INDEPENDENT_PER_TARGET_AND_STATUS",
+        "CC_base_chance_literals": [
+          "50"
+        ]
+      },
+      "percent_literals": [
+        "50%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Kurotsuchi",
+      "release_year": 2022,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 17,
+      "raw_English": "90% rate to imprison or freeze, and petrification or collapse enemies for 2 rounds.",
+      "message_id": "1356329941230157834",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946726608736328/1356329941230157834",
+      "raw_English_file": "Supporter\\Kurotsuchi\\sources\\1356329941230157834-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "petrification",
+          "canonical_concept": "Petrification",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "C2021-05"
+        },
+        {
+          "raw_term": "imprison",
+          "canonical_concept": "Imprison",
+          "identity": "status:imprison",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "collapse",
+          "canonical_concept": "Collapse",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "K11"
+        },
+        {
+          "raw_term": "freeze",
+          "canonical_concept": "Freeze",
+          "identity": "status:freeze",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Each OR pair chooses one50/50 branch per activation, shared by its targets. No correlation invented between separate OR pairs.",
+          "evidence": "K27",
+          "knowledge_status": "CONFIRMED"
+        },
+        {
+          "interpretation": "CC chance is base before Control Rate/CC Resistance, independent per target/status; values such as150% Charm stay unclamped.",
+          "evidence": "K05 / C2021-05 / Guide",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "explicit_duration_rounds": 2,
+        "branch_probability_percent": 50,
+        "branch_scope": "SHARED_ACTIVATION",
+        "cross_branch_pair_correlation": "UNKNOWN",
+        "CC_components": [
+          {
+            "canonical_status": "Freeze",
+            "removal_policy": "UNCLEANSEABLE",
+            "known_behavior": "GUIDE_CONFIRMED_CC"
+          },
+          {
+            "canonical_status": "Imprison",
+            "removal_policy": "UNCLEANSEABLE",
+            "known_behavior": "GUIDE_CONFIRMED_CC"
+          },
+          {
+            "canonical_status": "Petrification",
+            "removal_policy": "CLEANSEABLE",
+            "known_behavior": "TURN_LOSS"
+          },
+          {
+            "canonical_status": "Collapse",
+            "removal_policy": "CLEANSEABLE",
+            "known_behavior": "TURN_LOSS"
+          }
+        ],
+        "CC_roll_scope": "INDEPENDENT_PER_TARGET_AND_STATUS",
+        "CC_base_chance_literals": [
+          "90"
+        ]
+      },
+      "percent_literals": [
+        "90%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Kurotsuchi",
+      "release_year": 2022,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 18,
+      "raw_English": "Enemy supporters enter weakened state for 2 rounds.",
+      "message_id": "1356329941230157834",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946726608736328/1356329941230157834",
+      "raw_English_file": "Supporter\\Kurotsuchi\\sources\\1356329941230157834-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "weakened state",
+          "canonical_concept": "Weakened State",
+          "identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {
+        "explicit_duration_rounds": 2
+      },
+      "percent_literals": [],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Kurotsuchi",
+      "release_year": 2022,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 19,
+      "raw_English": "Decreases enemies' attack and punch rate by 30% for 2 rounds.",
+      "message_id": "1356329941230157834",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946726608736328/1356329941230157834",
+      "raw_English_file": "Supporter\\Kurotsuchi\\sources\\1356329941230157834-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "punch rate",
+          "canonical_concept": "Punch Rate",
+          "identity": "stat:punch_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Generic Attack modifies Physical Attack and Strategy Attack; preserve target/value without application propagation.",
+          "evidence": "confirmed domain / DG-01",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "explicit_duration_rounds": 2
+      },
+      "percent_literals": [
+        "30%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Kurotsuchi",
+      "release_year": 2022,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 20,
+      "raw_English": "Increases ally supporters' defenses by 200% for 2 rounds.",
+      "message_id": "1356329941230157834",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946726608736328/1356329941230157834",
+      "raw_English_file": "Supporter\\Kurotsuchi\\sources\\1356329941230157834-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "confirmed ordinary plural"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Defense affects Physical Defense and Strategy Defense, not Ignore Defense.",
+          "evidence": "confirmed domain / DG-02",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "explicit_duration_rounds": 2
+      },
+      "percent_literals": [
+        "200%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Kurotsuchi",
+      "release_year": 2022,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 22,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1356329941230157834",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946726608736328/1356329941230157834",
+      "raw_English_file": "Supporter\\Kurotsuchi\\sources\\1356329941230157834-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Fury changes are resource amounts; no reset/consumption invented.",
+          "evidence": "K26",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {},
+      "percent_literals": [],
+      "duration_literal": []
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900359312015431",
+    "thread_id": "1351946726608736328",
+    "thread_name": "Kurotsuchi",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900359312015431/1351946726608736328",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356331183457173735",
+      "postedAt": "2025-03-31T18:15:53.551Z",
+      "downloads": [],
+      "excludedLanguage": "Spanish duplicate",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351946726608736328/1356331183457173735"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1",
+    "Skill"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "core_source_set": "COMPLETE",
+    "separate_awakening_image": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "skill_name": "PARTIAL / MISSING_INDIVIDUAL_NAMES",
+    "talent_name": "FOUND",
+    "talent_awakening": "FOUND",
+    "skill_awakening": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "source_parameter_completeness": "AS_STATED"
+  },
+  "portrait": {
+    "status": "EXTRACTED",
+    "relative_path": "portrait\\Kurotsuchi portrait.png",
+    "source_relative_path": "sources\\unknown-3.png",
+    "source_sha256": "3c2963eeb5bebc84dfe6d8fff24974fd524671147fa4cb54dde603f1bdf60833",
+    "sha256": "42fe1db76d61bc331aff52ae8fa0227569da6ae0d3065f78afde167cda3dc1a4",
+    "crop_box": [
+      28,
+      29,
+      105,
+      94
+    ],
+    "method": "Individual visual inspection; crop without resizing; original untouched.",
+    "derivative": true
+  },
+  "image_reading": {
+    "name": "Kurotsuchi",
+    "type": "Genjutsu",
+    "formation": "Support",
+    "talent": "Lava Release",
+    "skill_visible": "Earth ReleaseUltra-Adde",
+    "skill_visibility": "TRUNCATED",
+    "bio": "Kurotsuchi is a kunoichi of Iwagakure, the granddaughter of the Third Tsuchikage, and a descendant of the First Tsuchikage.",
+    "language": "English",
+    "rating": "SSS",
+    "source": "Other",
+    "source_relative_path": "sources\\unknown-3.png",
+    "source_message_link": "https://discord.com/channels/606786856411201566/1351946726608736328/1356387806460514374",
+    "source_sha256": "3c2963eeb5bebc84dfe6d8fff24974fd524671147fa4cb54dde603f1bdf60833",
+    "reading_method": "Manual visual transcription; original authoritative; line wraps omitted in biography transcription, clipped strings remain clipped.",
+    "base_stats": {
+      "Force": 22000,
+      "Chakra": 40000,
+      "Agility": 38000,
+      "HP": 450000
+    },
+    "growth_rates": {
+      "Force": 22,
+      "Chakra": 40,
+      "Agility": 38,
+      "HP": 45
+    }
+  },
+  "captured_sections": [
+    {
+      "raw_heading": "Lava Release",
+      "kind": "TALENT",
+      "start_line": 1,
+      "source_message": "https://discord.com/channels/606786856411201566/1351946726608736328/1356329941230157834",
+      "raw_English_file": "sources\\1356329941230157834-raw-English.txt",
+      "end_line": 9,
+      "raw_English": "Lava Release\nIncreases self agility, chakra, and hp (60%), 92% speed, 60% damage rate, and 70% avoid injury.\nWhen this ninja is in battle, increases all allies' speed by 116%, hp by 30%, avoid injury and defenses by 40%.\nIncreases assaulters' and supporters' resistance to penetration damage with 30% rate.\nDecreases enemy supporters' control rate by 20%.\nAfter being attacked, heals all allies with 40% rate, and has a 30% chance to make self and vanguard enter immune control state for 2 rounds.\nImmune to ignore defense by 40%, chaos, charm, and death seed.\n\n"
+    },
+    {
+      "raw_heading": "Talent Awakening 1",
+      "kind": "TALENT_AWAKENING",
+      "start_line": 10,
+      "source_message": "https://discord.com/channels/606786856411201566/1351946726608736328/1356329941230157834",
+      "raw_English_file": "sources\\1356329941230157834-raw-English.txt",
+      "end_line": 14,
+      "raw_English": "Talent Awakening 1\nAfter being attacked, has a 50% chance to dispel self debuffs, immune to imprison.\n\n\n"
+    },
+    {
+      "raw_heading": "Skill",
+      "kind": "SKILL",
+      "start_line": 15,
+      "source_message": "https://discord.com/channels/606786856411201566/1351946726608736328/1356329941230157834",
+      "raw_English_file": "sources\\1356329941230157834-raw-English.txt",
+      "end_line": 22,
+      "raw_English": "Skill\nAttacks enemies with 250% growth rate.\n90% rate to imprison or freeze, and petrification or collapse enemies for 2 rounds.\nEnemy supporters enter weakened state for 2 rounds.\nDecreases enemies' attack and punch rate by 30% for 2 rounds.\nIncreases ally supporters' defenses by 200% for 2 rounds.\nDispels enemies' buffs.\nRestores 68 self fury, 30 for allies."
+    }
+  ],
+  "talent_name": "Lava Release",
+  "image_skill_name": "Earth ReleaseUltra-Adde",
+  "base_skill_names": [],
+  "residual_review_items": [],
+  "interpretation_status": "2022_RECONCILED / CURRENT_ACCEPTED_WITH_EXPLICIT_RESIDUAL_UNKNOWNS",
+  "research_references": [
+    "batches/2022/research/2022-auxiliary-evidence.json",
+    "batches/2022/vocabulary-evidence.json",
+    "batches/2022/reconciliation/confirmed-rules.json"
+  ],
+  "raw_and_original_integrity": "SHA256_VERIFIED",
+  "confirmed_skill_name_evidence": {
+    "role_names": [],
+    "image_name": "Earth ReleaseUltra-Adde",
+    "individual_Normal_Special_assignment": "AS_STATED"
+  },
+  "resolved_review_items": [
+    "R2022-01"
+  ],
+  "partially_resolved_review_items": [],
+  "reconciliation": {
+    "run_id": "2022-RECONCILIATION-2026-10-02",
+    "date": "2026-10-02",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "knowledge_status": "USER_CONFIRMED_CURRENT",
+    "provenance_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt",
+    "confirmed_rules_file": "batches/2022/reconciliation/confirmed-rules.json",
+    "probability_decisions_file": "batches/2022/reconciliation/probability-case-decisions.json",
+    "history_file": "batches/2022/reconciliation/review-resolution-history.json",
+    "original_manifest_snapshot": "batches/2022/reconciliation/before/Supporter\\Kurotsuchi\\manifest.json",
+    "changed_normalized_clauses": [
+      {
+        "message_id": "1356329941230157834",
+        "line": 6,
+        "raw_English_unchanged": true
+      },
+      {
+        "message_id": "1356329941230157834",
+        "line": 11,
+        "raw_English_unchanged": true
+      }
+    ],
+    "active_review_questions": [],
+    "blocking_review_questions": 0,
+    "user_closure_acceptance": "ACCEPTED",
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "acceptance_provenance": "batches/2022/acceptance/USER-ACCEPTANCE.json"
+  }
+}

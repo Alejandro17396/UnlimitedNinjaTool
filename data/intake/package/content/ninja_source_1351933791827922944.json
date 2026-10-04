@@ -1,0 +1,288 @@
+{
+  "schema_version": "0.3",
+  "kind": "ninja_definition",
+  "id": "ninja:source_1351933791827922944",
+  "name": "7th hokage & shadow",
+  "role": "VANGUARD",
+  "combat_type": "NINJUTSU",
+  "base_attributes": {
+    "force": {
+      "value": 38000,
+      "growth": 38
+    },
+    "chakra": {
+      "value": 27000,
+      "growth": 27
+    },
+    "agility": {
+      "value": 35000,
+      "growth": 35
+    },
+    "power": {
+      "value": 450000,
+      "growth": 45
+    }
+  },
+  "talent": {
+    "name": "Ying-Yang Power",
+    "original_text": {
+      "text": "Ying-Yang Power\nIncreases self agility and hp, 86% speed, 70% damage rate, and 60% avoid injury rate.\nIncreases all allies' speed by 110%, hp by 40%, and attack by 30%.\nDecreases all enemies' attack by 30%.\nAfter being attacked, self and lowest hp ally enter bond state for 2 rounds.\nImmune to 55% control rate, 150% reflect rate, imprison, blind, and death seed.",
+      "language": "en",
+      "provenance": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825"
+    },
+    "effects": [
+      {
+        "id": "effect:intake:ninja_source_1351933791827922944:0ea34cb9e3fbd433:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 86.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 70.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility and hp, 86% speed, 70% damage rate, and 60% avoid injury rate."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351933791827922944:849d8216b68bcdca:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 110.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 110%, hp by 40%, and attack by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351933791827922944:eb024a98b57f8de1:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 110%, hp by 40%, and attack by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351933791827922944:fc3506327fd549aa:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 110%, hp by 40%, and attack by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351933791827922944:611df58579709028:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases all enemies' attack by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351933791827922944:a8c8e2344412afb3:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 55.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:reflect_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 150.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Immune to 55% control rate, 150% reflect rate, imprison, blind, and death seed."
+      }
+    ],
+    "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown."
+  },
+  "skills": [
+    {
+      "name": "Majestic Attire: Susano",
+      "original_text": {
+        "text": "Majestic Attire: Susano\nAttacks enemies with 330% growth rate.\n70% chance to deal 50% penetration damage to enemies.\nDispels all allies' debuffs.\nHeals all allies with 150% rate.\nDecreases enemies' speed by 20%, and avoid injury rate by 40% for 2 rounds.\nIncreases all allies' aid rate and defenses by 30% for 2 rounds.\nRestores 50 fury for self, 30 for allies.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825"
+      },
+      "effects": [],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "id": "skill:ninja_source_1351933791827922944:1"
+    },
+    {
+      "name": "Scorch Release: Halo Hurricane Jet Black Arrow Style Zero",
+      "original_text": {
+        "text": "Scorch Release: Halo Hurricane Jet Black Arrow Style Zero\nAttacks enemies with 330% growth rate.\n100% chance to apply death seed to 2 random enemies and 25% chance to apply to another.\nDispels enemies' buffs.\nEnemy vanguard enters heal forbid state for 2 rounds.\nIncreases self speed by 50%, and allies gain fury shield for 2 rounds.\nRestores allies' fury by 50 (except self).",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825"
+      },
+      "effects": [],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "id": "skill:ninja_source_1351933791827922944:2"
+    }
+  ],
+  "talent_awakenings": [
+    {
+      "stage": "AW1",
+      "name": "Talent Awakening 1:",
+      "original_text": {
+        "text": "Talent Awakening 1:\nWill of Fire\nIncreases self attack and damage rate by 10%.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351933791827922944/1355940131361521825"
+      },
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:ninja_source_1351933791827922944:aw1",
+          "effects": [
+            {
+              "id": "effect:intake:ninja_source_1351933791827922944:f21b467fbd5e97d7:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 10.0,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:damage_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 10.0,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Increases self attack and damage rate by 10%."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "biography": "In the dance of the hidden leaf, the flame will burn on. The will of fire will never be extinguished!",
+  "catalogue_identity": {
+    "namespace": "discord-role-thread",
+    "key": "1351933791827922944"
+  },
+  "release_year": 2021,
+  "release_month": 1,
+  "rating": "SSS"
+}

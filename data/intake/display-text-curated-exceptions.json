@@ -1,0 +1,4 @@
+{
+  "note": "Hand-written display_text of curated definitions that predate the Intake and may keep source-style wording. Empty since Senju Accessories and Yin-Yang Equipment, which had no display_text, received a derived one (see display-normalization.json, origin `curated`). Maintained by hand; a stale entry fails the Rust invariant.",
+  "exceptions": []
+}

@@ -1,0 +1,2128 @@
+{
+  "release_month": 1,
+  "release_year": 2026,
+  "release_order_name": "Shikamaru Nara",
+  "intake_name": "Shikamaru Nara",
+  "role": "Supporter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "NEEDS_REVIEW",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457505922748537",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+      "posted_at": "2025-10-16T19:00:08.869Z",
+      "edited_at_observed_local": "2026-09-07 13:17 Europe/Madrid",
+      "capture_date": "2026-10-03",
+      "raw_English_line": "Shikamaru Nara (January 2026)"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1459202198096580812",
+      "message_id": "1459202300588331219",
+      "message_link": "https://discord.com/channels/606786856411201566/1459202198096580812/1459202300588331219",
+      "posted_at": "2026-01-09T15:08:59.128Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1459202198096580812",
+      "message_id": "1459202652691894455",
+      "message_link": "https://discord.com/channels/606786856411201566/1459202198096580812/1459202652691894455",
+      "posted_at": "2026-01-09T15:10:23.076Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1459202198096580812",
+      "message_id": "1460304810740940822",
+      "message_link": "https://discord.com/channels/606786856411201566/1459202198096580812/1460304810740940822",
+      "posted_at": "2026-01-12T16:09:58.032Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1459202198096580812",
+      "message_id": "1460304879607091404",
+      "message_link": "https://discord.com/channels/606786856411201566/1459202198096580812/1460304879607091404",
+      "posted_at": "2026-01-12T16:10:14.451Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "image.png",
+      "relative_path": "sources\\image.png",
+      "message_id": "1460304810740940822",
+      "message_link": "https://discord.com/channels/606786856411201566/1459202198096580812/1460304810740940822",
+      "posted_at": "2026-01-12T16:09:58.032Z",
+      "attachment_id": "1460304810430431436",
+      "download_url": "https://cdn.discordapp.com/attachments/1459202198096580812/1460304810430431436/image.png?ex=6ac128d5&is=6abfd755&hm=b6cb675d0a390a4381ee59cdb43176f339975ad4bdb9955fe3c3f02e546aa4f2&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1459202198096580812/1460304810430431436/image.png",
+      "sha256": "1665935282adb280d594d22304b419041e43950296c2cd817532e93af64e8e20",
+      "bytes": 138886,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\image (4).png",
+      "format": "PNG",
+      "width": 393,
+      "height": 386,
+      "frames": 1
+    },
+    {
+      "filename": "shiiiiiiiiika.gif",
+      "relative_path": "skill\\shiiiiiiiiika.gif",
+      "message_id": "1460304879607091404",
+      "message_link": "https://discord.com/channels/606786856411201566/1459202198096580812/1460304879607091404",
+      "posted_at": "2026-01-12T16:10:14.451Z",
+      "attachment_id": "1460304879032467633",
+      "download_url": "https://cdn.discordapp.com/attachments/1459202198096580812/1460304879032467633/shiiiiiiiiika.gif?ex=6ac128e6&is=6abfd766&hm=2bff3e89555cd3e65725b499524fc81d2f33ba032150591b110cc861a29f83ef&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1459202198096580812/1460304879032467633/shiiiiiiiiika.gif",
+      "sha256": "2703e0c67236eba2652a5aa33a534e2e92a317fdc614dbacee730f7aeb7406f5",
+      "bytes": 14722912,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\shiiiiiiiiika.gif",
+      "format": "GIF",
+      "width": 1249,
+      "height": 646,
+      "frames": 198
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-14",
+    "DG-26"
+  ],
+  "source_issues": [
+    "S2026-01",
+    "S2026-02",
+    "S2026-03",
+    "S2026-07",
+    "S2026-08"
+  ],
+  "thread_name": "Shikamaru Nara",
+  "thread_id": "1459202198096580812",
+  "capture_date": "2026-10-03",
+  "source_channel_id": "1351900359312015431",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1459202300588331219",
+      "postedAt": "2026-01-09T15:08:59.128Z",
+      "rawFnv1a": "ee3cfd46",
+      "rawLength": 1048,
+      "messageLink": "https://discord.com/channels/606786856411201566/1459202198096580812/1459202300588331219",
+      "downloads": [],
+      "raw_English_file": "sources\\1459202300588331219-raw-English.txt",
+      "sha256": "bd098e7a52489d6a9392b3d29ce190aae284f73c36537863dde38a0cde107ba3",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "knowledge": "ACCUMULATED_CONFIRMED / SOURCE_EXPLICIT",
+      "scope": "2026 ACQUISITION; no2026 reconciliation",
+      "generic_Attack": "Both Physical and Strategy Attack",
+      "generic_Defense": "Both Physical and Strategy Defense",
+      "probability_scope": "Exact evidence only; remaining group cases UNKNOWN",
+      "raw_source_unchanged": true
+    },
+    {
+      "date": "2026-10-03",
+      "phase": "2026 RECONCILIATION",
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "resolved_case_scopes": [],
+      "scope_policy": "Exact cases only; five carried residuals unchanged; original sources intact.",
+      "batch_status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS; administrative acceptance pending"
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900359312015431",
+    "thread_id": "1459202198096580812",
+    "thread_name": "Shikamaru Nara",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900359312015431/1459202198096580812",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1459202652691894455",
+      "postedAt": "2026-01-09T15:10:23.076Z",
+      "excludedLanguage": "Spanish duplicate",
+      "messageLink": "https://discord.com/channels/606786856411201566/1459202198096580812/1459202652691894455"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1: Shadow Stitching"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "MISSING / UNRESOLVED",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "normal_skill": "MISSING / UNRESOLVED",
+    "skill_name": "FOUND"
+  },
+  "base_information": {
+    "Type": "Genjutsu",
+    "Formation": "Support",
+    "Rating": "SSR",
+    "Source": "Other",
+    "source_card_name": "Nara Shikamaru",
+    "source_asset": "sources\\image.png",
+    "sha256": "1665935282adb280d594d22304b419041e43950296c2cd817532e93af64e8e20",
+    "capture_method": "Manual reading of visible source card; source image authoritative. Source name typography preserved as transcribed."
+  },
+  "stats": {
+    "Force": {
+      "value": 24000,
+      "growth_rate": 24,
+      "source_asset": "sources\\image.png"
+    },
+    "Chakra": {
+      "value": 40000,
+      "growth_rate": 40,
+      "source_asset": "sources\\image.png"
+    },
+    "Agility": {
+      "value": 46000,
+      "growth_rate": 46,
+      "source_asset": "sources\\image.png"
+    },
+    "HP": {
+      "value": 450000,
+      "growth_rate": 45,
+      "source_asset": "sources\\image.png"
+    }
+  },
+  "card_titles": {
+    "Talent": "Shadow Tendrils",
+    "Skill": "Explosive Shadow Stab",
+    "role_skill_heading": "Shadow Fang",
+    "title_discrepancy": true
+  },
+  "normal_skill_structure": {
+    "status": "MISSING / UNRESOLVED",
+    "note": "Normal Skill/normal attack not separately described in consulted role post; no fabricated section.",
+    "normal_offensive_basis": "STRATEGY_ATTACK",
+    "basis_evidence": "Source card Type Taijutsu / Genjutsu; existing domain type convention"
+  },
+  "portrait": {
+    "relative_path": "portrait\\Shikamaru Nara-portrait.png",
+    "source_relative_path": "sources\\image.png",
+    "source_sha256": "1665935282adb280d594d22304b419041e43950296c2cd817532e93af64e8e20",
+    "sha256": "93e942688ecf52864ed0ca64fbf2e856161e1f690a8d964a1dd7e6cb0d567419",
+    "crop_box": [
+      27,
+      25,
+      108,
+      100
+    ],
+    "width": 81,
+    "height": 75,
+    "method": "Individually visually inspected source card; pixel crop without resampling."
+  },
+  "source_set_status": "CORE_COMPLETE_WITH_EXPLICIT_SOURCE_LIMITATIONS",
+  "reconciliation": {
+    "phase": "2026 RECONCILIATION",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "date": "2026-10-03",
+    "user_acceptance": "PENDING",
+    "administrative_acceptance": "PENDING",
+    "provenance": "batches/2026/reconciliation/clarification-provenance.json",
+    "active_new2026_review_questions": 0,
+    "carried_residual_questions": 5,
+    "blocking_review_questions": 0,
+    "raw_sources_unchanged": true
+  },
+  "batch": {
+    "year": 2026,
+    "acquisition": "COMPLETE",
+    "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "ending_release": "Sasuke (Taka)"
+  },
+  "structured_extraction": [
+    {
+      "ninja": "Shikamaru Nara",
+      "release_year": 2026,
+      "release_month": 1,
+      "role": "Supporter",
+      "line": 1,
+      "raw_English": "Shadow Tendrils",
+      "message_id": "1459202300588331219",
+      "message_link": "https://discord.com/channels/606786856411201566/1459202198096580812/1459202300588331219",
+      "raw_English_file": "Supporter\\Shikamaru Nara\\sources\\1459202300588331219-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Shadow Tendrils",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "Shikamaru Nara",
+      "release_year": 2026,
+      "release_month": 1,
+      "role": "Supporter",
+      "line": 2,
+      "raw_English": "Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, 75% avoid injury, and 10% control rate.",
+      "message_id": "1459202300588331219",
+      "message_link": "https://discord.com/channels/606786856411201566/1459202198096580812/1459202300588331219",
+      "raw_English_file": "Supporter\\Shikamaru Nara\\sources\\1459202300588331219-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Shadow Tendrils",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "Control Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:control_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "category": "STAT",
+          "current_application_identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "chakra",
+          "canonical_concept": "Chakra",
+          "category": "STAT",
+          "current_application_identity": "stat:chakra",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, 75% avoid injury, and 10% control rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          60.0,
+          93.0,
+          75.0,
+          75.0,
+          10.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Agility",
+                "Chakra",
+                "HP"
+              ],
+              "source_percent": 60,
+              "operation": "INCREASE",
+              "unit": "SOURCE_PERCENT",
+              "source_group_parentheses": true
+            },
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 93,
+              "operation": "INCREASE",
+              "raw_segment": "93% speed",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 75,
+              "operation": "INCREASE",
+              "raw_segment": "75% damage rate",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Avoid Injury Rate"
+              ],
+              "source_percent": 75,
+              "operation": "INCREASE",
+              "raw_segment": "75% avoid injury",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Control Rate"
+              ],
+              "source_percent": 10,
+              "operation": "INCREASE",
+              "raw_segment": "10% control rate",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, 75% avoid injury, and 10% control rate.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "SELF"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Shikamaru Nara",
+      "release_year": 2026,
+      "release_month": 1,
+      "role": "Supporter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 118%, damage rate by 35%, hp by 40%, and attack by 30%.",
+      "message_id": "1459202300588331219",
+      "message_link": "https://discord.com/channels/606786856411201566/1459202198096580812/1459202300588331219",
+      "raw_English_file": "Supporter\\Shikamaru Nara\\sources\\1459202300588331219-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Shadow Tendrils",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases all allies' speed by 118%, damage rate by 35%, hp by 40%, and attack by 30%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          118.0,
+          35.0,
+          40.0,
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 118,
+              "operation": "INCREASE",
+              "raw_segment": " all allies' speed by 118%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 35,
+              "operation": "INCREASE",
+              "raw_segment": ", damage rate by 35%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "HP"
+              ],
+              "source_percent": 40,
+              "operation": "INCREASE",
+              "raw_segment": ", hp by 40%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", and attack by 30%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases all allies' speed by 118%, damage rate by 35%, hp by 40%, and attack by 30%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Shikamaru Nara",
+      "release_year": 2026,
+      "release_month": 1,
+      "role": "Supporter",
+      "line": 4,
+      "raw_English": "Increases earth, fire, and thunder chakra allies' final damage by 30%.",
+      "message_id": "1459202300588331219",
+      "message_link": "https://discord.com/channels/606786856411201566/1459202198096580812/1459202300588331219",
+      "raw_English_file": "Supporter\\Shikamaru Nara\\sources\\1459202300588331219-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Shadow Tendrils",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "final damage",
+          "canonical_concept": "Final Damage",
+          "category": "STAT",
+          "current_application_identity": "stat:final_damage",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases earth, fire, and thunder chakra allies' final damage by 30%.",
+        "roles": [],
+        "nature_union": [
+          "Earth",
+          "Thunder",
+          "Fire"
+        ],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Final Damage"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": " earth, fire, and thunder chakra allies' final damage by 30%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases earth, fire, and thunder chakra allies' final damage by 30%.",
+            "roles": [],
+            "nature_union": [
+              "Earth",
+              "Thunder",
+              "Fire"
+            ],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Shikamaru Nara",
+      "release_year": 2026,
+      "release_month": 1,
+      "role": "Supporter",
+      "line": 5,
+      "raw_English": "Increases ally supporters' punch rate by 20%.",
+      "message_id": "1459202300588331219",
+      "message_link": "https://discord.com/channels/606786856411201566/1459202198096580812/1459202300588331219",
+      "raw_English_file": "Supporter\\Shikamaru Nara\\sources\\1459202300588331219-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Shadow Tendrils",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "punch rate",
+          "canonical_concept": "Punch Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:punch_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases ally supporters' punch rate by 20%.",
+        "roles": [
+          "Supporter"
+        ],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          20.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Punch Rate"
+              ],
+              "source_percent": 20,
+              "operation": "INCREASE",
+              "raw_segment": " ally supporters' punch rate by 20%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases ally supporters' punch rate by 20%.",
+            "roles": [
+              "Supporter"
+            ],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Shikamaru Nara",
+      "release_year": 2026,
+      "release_month": 1,
+      "role": "Supporter",
+      "line": 6,
+      "raw_English": "Decreases enemy vanguard and assaulters' attack by 30%.",
+      "message_id": "1459202300588331219",
+      "message_link": "https://discord.com/channels/606786856411201566/1459202198096580812/1459202300588331219",
+      "raw_English_file": "Supporter\\Shikamaru Nara\\sources\\1459202300588331219-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Shadow Tendrils",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases enemy vanguard and assaulters' attack by 30%.",
+        "roles": [
+          "Vanguard",
+          "Assaulter"
+        ],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 30,
+              "operation": "DECREASE",
+              "raw_segment": " enemy vanguard and assaulters' attack by 30%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases enemy vanguard and assaulters' attack by 30%.",
+            "roles": [
+              "Vanguard",
+              "Assaulter"
+            ],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Shikamaru Nara",
+      "release_year": 2026,
+      "release_month": 1,
+      "role": "Supporter",
+      "line": 7,
+      "raw_English": "Decreases all enemies' defenses by 35%.",
+      "message_id": "1459202300588331219",
+      "message_link": "https://discord.com/channels/606786856411201566/1459202198096580812/1459202300588331219",
+      "raw_English_file": "Supporter\\Shikamaru Nara\\sources\\1459202300588331219-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Shadow Tendrils",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "category": "STAT_MODIFIER",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "semantics": "Generic Defense modifies Physical Defense and Strategy Defense; do not expand the raw source.",
+          "evidence": "USER_CONFIRMED_CURRENT, prior batch rules"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases all enemies' defenses by 35%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          35.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Defense"
+              ],
+              "source_percent": 35,
+              "operation": "DECREASE",
+              "raw_segment": " all enemies' defenses by 35%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases all enemies' defenses by 35%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Shikamaru Nara",
+      "release_year": 2026,
+      "release_month": 1,
+      "role": "Supporter",
+      "line": 8,
+      "raw_English": "Immune to 150% reflect rate, freeze, poisonous wind, weakened state, and death seed.",
+      "message_id": "1459202300588331219",
+      "message_link": "https://discord.com/channels/606786856411201566/1459202198096580812/1459202300588331219",
+      "raw_English_file": "Supporter\\Shikamaru Nara\\sources\\1459202300588331219-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Shadow Tendrils",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "weakened state",
+          "source_span": [
+            53,
+            67
+          ],
+          "canonical_concept": "Weakened State",
+          "category": "STATUS",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "poisonous wind",
+          "source_span": [
+            37,
+            51
+          ],
+          "canonical_concept": "Poisonous Wind",
+          "category": "STATUS",
+          "current_application_identity": "status:poisonous_wind",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": true
+        },
+        {
+          "raw_term": "freeze",
+          "source_span": [
+            29,
+            35
+          ],
+          "canonical_concept": "Freeze",
+          "category": "STATUS",
+          "current_application_identity": "status:freeze",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": true
+        },
+        {
+          "raw_term": "death seed",
+          "source_span": [
+            73,
+            83
+          ],
+          "canonical_concept": "Death Seed",
+          "category": "STATUS",
+          "current_application_identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Immune to 150% reflect rate, freeze, poisonous wind, weakened state, and death seed.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SOURCE_UNSPECIFIED"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          150.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "IMMUNITY_OR_RESISTANCE",
+          "percentage_resistances": [
+            {
+              "raw_term": "reflect rate",
+              "canonical_concept": "Reflect Resistance",
+              "category": "STAT",
+              "current_application_identity": "stat:reflect_resistance",
+              "classification": "KNOWN_ALIAS",
+              "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+            }
+          ],
+          "absolute_status_immunities": [
+            "Weakened State",
+            "Poisonous Wind",
+            "Freeze",
+            "Death Seed"
+          ],
+          "attacker_bypass_states": [],
+          "absolute_mechanic_immunities": [],
+          "bypass_note": "Immune to enemy Super Dodge/S-Super Dodge is the accepted attacking bypass mechanic, not an allied status immunity or Dodge Rate modifier.",
+          "do_not_convert_percent_resistance_to_absolute_state": true
+        }
+      ]
+    },
+    {
+      "ninja": "Shikamaru Nara",
+      "release_year": 2026,
+      "release_month": 1,
+      "role": "Supporter",
+      "line": 10,
+      "raw_English": "Talent Awakening 1: Shadow Stitching",
+      "message_id": "1459202300588331219",
+      "message_link": "https://discord.com/channels/606786856411201566/1459202198096580812/1459202300588331219",
+      "raw_English_file": "Supporter\\Shikamaru Nara\\sources\\1459202300588331219-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 1: Shadow Stitching",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "Shikamaru Nara",
+      "release_year": 2026,
+      "release_month": 1,
+      "role": "Supporter",
+      "line": 11,
+      "raw_English": "Increases all allies' s. attack by 35%.",
+      "message_id": "1459202300588331219",
+      "message_link": "https://discord.com/channels/606786856411201566/1459202198096580812/1459202300588331219",
+      "raw_English_file": "Supporter\\Shikamaru Nara\\sources\\1459202300588331219-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 1: Shadow Stitching",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "s. attack",
+          "canonical_concept": "S.Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:s_attack",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases all allies' s. attack by 35%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          35.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "AWAKENING_ACTIVE",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "S.Attack"
+              ],
+              "source_percent": 35,
+              "operation": "INCREASE",
+              "raw_segment": " all allies' s. attack by 35%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases all allies' s. attack by 35%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Shikamaru Nara",
+      "release_year": 2026,
+      "release_month": 1,
+      "role": "Supporter",
+      "line": 13,
+      "raw_English": "Shadow Fang",
+      "message_id": "1459202300588331219",
+      "message_link": "https://discord.com/channels/606786856411201566/1459202198096580812/1459202300588331219",
+      "raw_English_file": "Supporter\\Shikamaru Nara\\sources\\1459202300588331219-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Shadow Fang",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "Shikamaru Nara",
+      "release_year": 2026,
+      "release_month": 1,
+      "role": "Supporter",
+      "line": 14,
+      "raw_English": "Attacks 1 random enemy with 450% growth rate.",
+      "message_id": "1459202300588331219",
+      "message_link": "https://discord.com/channels/606786856411201566/1459202198096580812/1459202300588331219",
+      "raw_English_file": "Supporter\\Shikamaru Nara\\sources\\1459202300588331219-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Shadow Fang",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Attacks 1 random enemy with 450% growth rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 1,
+            "side": "ENEMY",
+            "raw": "1 random enemy"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          450.0
+        ],
+        "growth_coefficients": [
+          450.0
+        ]
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DIRECT_DAMAGE",
+          "coefficient_percent": 450.0,
+          "basis": "STRATEGY_ATTACK",
+          "targets": {
+            "raw_wording": "Attacks 1 random enemy with 450% growth rate.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 1,
+                "side": "ENEMY",
+                "raw": "1 random enemy"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "coefficient_not_stat": "Skill Growth Rate",
+          "basis_evidence": "Main card offensive type; Hinata Physical basis confirmed in pilot",
+          "target": "ONE_RANDOM_ENEMY"
+        }
+      ]
+    },
+    {
+      "ninja": "Shikamaru Nara",
+      "release_year": 2026,
+      "release_month": 1,
+      "role": "Supporter",
+      "line": 15,
+      "raw_English": "90% rate to make all enemies enter curse fixation and wind bound for 2 rounds.",
+      "message_id": "1459202300588331219",
+      "message_link": "https://discord.com/channels/606786856411201566/1459202198096580812/1459202300588331219",
+      "raw_English_file": "Supporter\\Shikamaru Nara\\sources\\1459202300588331219-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Shadow Fang",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "curse fixation",
+          "source_span": [
+            35,
+            49
+          ],
+          "canonical_concept": "Curse Fixation",
+          "category": "STATUS",
+          "current_application_identity": "status:curse_fixation",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": true
+        },
+        {
+          "raw_term": "wind bound",
+          "source_span": [
+            54,
+            64
+          ],
+          "canonical_concept": "Wind Bound",
+          "category": "STATUS",
+          "current_application_identity": "status:wind_bound",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": true
+        }
+      ],
+      "targets": {
+        "raw_wording": "90% rate to make all enemies enter curse fixation and wind bound for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          90.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Curse Fixation",
+          "application_identity": "status:curse_fixation",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "90% rate to make all enemies enter curse fixation and wind bound for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2,
+          "base_application_chance_percent": 90,
+          "roll_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+          "chance_before_Control_Rate_CC_Resistance": true,
+          "eligible_selection": "SOURCE_ENEMIES",
+          "target_selector": "ALL_ENEMIES",
+          "chance_scope": "PER_TARGET_PER_STATUS_INDEPENDENT"
+        },
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Wind Bound",
+          "application_identity": "status:wind_bound",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "90% rate to make all enemies enter curse fixation and wind bound for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2,
+          "base_application_chance_percent": 90,
+          "roll_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+          "chance_before_Control_Rate_CC_Resistance": true,
+          "eligible_selection": "SOURCE_ENEMIES",
+          "target_selector": "ALL_ENEMIES",
+          "chance_scope": "PER_TARGET_PER_STATUS_INDEPENDENT"
+        }
+      ]
+    },
+    {
+      "ninja": "Shikamaru Nara",
+      "release_year": 2026,
+      "release_month": 1,
+      "role": "Supporter",
+      "line": 16,
+      "raw_English": "Ally vanguard and assaulters enter (20%) pyroblast state for 2 rounds.",
+      "message_id": "1459202300588331219",
+      "message_link": "https://discord.com/channels/606786856411201566/1459202198096580812/1459202300588331219",
+      "raw_English_file": "Supporter\\Shikamaru Nara\\sources\\1459202300588331219-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Shadow Fang",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "pyroblast",
+          "source_span": [
+            41,
+            50
+          ],
+          "canonical_concept": "Pyroblast State",
+          "category": "STATUS",
+          "current_application_identity": "status:pyroblast",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "Ally vanguard and assaulters enter (20%) pyroblast state for 2 rounds.",
+        "roles": [
+          "Vanguard",
+          "Assaulter"
+        ],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          20.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Pyroblast State",
+          "application_identity": "status:pyroblast",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Ally vanguard and assaulters enter (20%) pyroblast state for 2 rounds.",
+            "roles": [
+              "Vanguard",
+              "Assaulter"
+            ],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 2,
+          "configured_magnitude_percent": 20,
+          "parameter_not_probability": true,
+          "magnitude_origin": "SOURCE_EXPLICIT"
+        }
+      ]
+    },
+    {
+      "ninja": "Shikamaru Nara",
+      "release_year": 2026,
+      "release_month": 1,
+      "role": "Supporter",
+      "line": 17,
+      "raw_English": "Applies (30%) crit resistance reduction to 1 random enemy for 2 rounds.",
+      "message_id": "1459202300588331219",
+      "message_link": "https://discord.com/channels/606786856411201566/1459202198096580812/1459202300588331219",
+      "raw_English_file": "Supporter\\Shikamaru Nara\\sources\\1459202300588331219-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Shadow Fang",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "crit resistance reduction",
+          "source_span": [
+            14,
+            39
+          ],
+          "canonical_concept": "Crit Resistance Reduction",
+          "category": "STATUS",
+          "current_application_identity": "status:crit_resistance_reduction",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "crit resistance",
+          "canonical_concept": "Crit Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:crit_resistance",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Applies (30%) crit resistance reduction to 1 random enemy for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 1,
+            "side": "ENEMY",
+            "raw": "1 random enemy"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Crit Resistance Reduction",
+          "application_identity": "status:crit_resistance_reduction",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Applies (30%) crit resistance reduction to 1 random enemy for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 1,
+                "side": "ENEMY",
+                "raw": "1 random enemy"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2,
+          "configured_magnitude_percent": 30,
+          "parameter_not_probability": true,
+          "magnitude_origin": "SOURCE_EXPLICIT"
+        }
+      ]
+    },
+    {
+      "ninja": "Shikamaru Nara",
+      "release_year": 2026,
+      "release_month": 1,
+      "role": "Supporter",
+      "line": 18,
+      "raw_English": "Decreases all enemies' defenses by 30% for 2 rounds.",
+      "message_id": "1459202300588331219",
+      "message_link": "https://discord.com/channels/606786856411201566/1459202198096580812/1459202300588331219",
+      "raw_English_file": "Supporter\\Shikamaru Nara\\sources\\1459202300588331219-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Shadow Fang",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "category": "STAT_MODIFIER",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "semantics": "Generic Defense modifies Physical Defense and Strategy Defense; do not expand the raw source.",
+          "evidence": "USER_CONFIRMED_CURRENT, prior batch rules"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases all enemies' defenses by 30% for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Defense"
+              ],
+              "source_percent": 30,
+              "operation": "DECREASE",
+              "raw_segment": " all enemies' defenses by 30%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases all enemies' defenses by 30% for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Shikamaru Nara",
+      "release_year": 2026,
+      "release_month": 1,
+      "role": "Supporter",
+      "line": 19,
+      "raw_English": "Increases ally supporters' damage rate by 30% for 2 rounds.",
+      "message_id": "1459202300588331219",
+      "message_link": "https://discord.com/channels/606786856411201566/1459202198096580812/1459202300588331219",
+      "raw_English_file": "Supporter\\Shikamaru Nara\\sources\\1459202300588331219-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Shadow Fang",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases ally supporters' damage rate by 30% for 2 rounds.",
+        "roles": [
+          "Supporter"
+        ],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": " ally supporters' damage rate by 30%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases ally supporters' damage rate by 30% for 2 rounds.",
+            "roles": [
+              "Supporter"
+            ],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Shikamaru Nara",
+      "release_year": 2026,
+      "release_month": 1,
+      "role": "Supporter",
+      "line": 20,
+      "raw_English": "Dispels enemies' buffs.",
+      "message_id": "1459202300588331219",
+      "message_link": "https://discord.com/channels/606786856411201566/1459202198096580812/1459202300588331219",
+      "raw_English_file": "Supporter\\Shikamaru Nara\\sources\\1459202300588331219-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Shadow Fang",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Dispels enemies' buffs.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DISPEL_BUFFS",
+          "targets": {
+            "raw_wording": "Dispels enemies' buffs.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "chance_scope": "DETERMINISTIC",
+          "not_Expel_CC": true
+        }
+      ]
+    },
+    {
+      "ninja": "Shikamaru Nara",
+      "release_year": 2026,
+      "release_month": 1,
+      "role": "Supporter",
+      "line": 21,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1459202300588331219",
+      "message_link": "https://discord.com/channels/606786856411201566/1459202198096580812/1459202300588331219",
+      "raw_English_file": "Supporter\\Shikamaru Nara\\sources\\1459202300588331219-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Shadow Fang",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Restores 68 self fury, 30 for allies.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF_AND_ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "FURY_RESTORATION",
+          "raw_targets_and_amounts": "Restores 68 self fury, 30 for allies.",
+          "amounts": [
+            68,
+            30
+          ],
+          "avoid_double_counting_self": "Separate self and allies portions retained; no new reset/consumption rule."
+        }
+      ]
+    }
+  ],
+  "kit_sections": [
+    {
+      "section": "TALENT",
+      "title": "Shadow Tendrils",
+      "source_message": "https://discord.com/channels/606786856411201566/1459202198096580812/1459202300588331219",
+      "raw_clause_count": 7
+    },
+    {
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Shadow Stitching",
+      "source_message": "https://discord.com/channels/606786856411201566/1459202198096580812/1459202300588331219",
+      "raw_clause_count": 1
+    },
+    {
+      "section": "SPECIAL_SKILL",
+      "title": "Shadow Fang",
+      "source_message": "https://discord.com/channels/606786856411201566/1459202198096580812/1459202300588331219",
+      "raw_clause_count": 8
+    }
+  ]
+}

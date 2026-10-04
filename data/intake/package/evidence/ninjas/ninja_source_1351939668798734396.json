@@ -1,0 +1,1367 @@
+{
+  "release_month": 2,
+  "release_year": 2023,
+  "release_order_name": "Uzumaki Boruto",
+  "intake_name": "Uzumaki Boruto",
+  "role": "Vanguard",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457505922748537",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+      "posted_at": "2025-10-16T19:00:08.869Z",
+      "capture_scope": "January–December 2023 excerpt",
+      "capture_method": "read-only rendered Discord DOM; accessibility separator-only comma lines excluded",
+      "raw_file": "batches\\2023\\research\\Release Order 2023 raw English.txt",
+      "raw_sha256": "49d2cff4d97b43948b0da78448f20240abf92a07bb887382edd01010be2980bd",
+      "raw_English_line": "Uzumaki Boruto (February 2023)"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1351939668798734396",
+      "message_id": "1355923922536763408",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939668798734396/1355923922536763408",
+      "posted_at": "2025-03-30T15:17:34.981Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1351939668798734396",
+      "message_id": "1356207111469535314",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939668798734396/1356207111469535314",
+      "posted_at": "2025-03-31T10:02:52.484Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1351939668798734396",
+      "message_id": "1356207250309517333",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939668798734396/1356207250309517333",
+      "posted_at": "2025-03-31T10:03:25.586Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "boruto.png",
+      "relative_path": "sources\\boruto.png",
+      "message_id": "1356207111469535314",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939668798734396/1356207111469535314",
+      "posted_at": "2025-03-31T10:02:52.484Z",
+      "attachment_id": "1356207111566262352",
+      "download_url": "https://cdn.discordapp.com/attachments/1351939668798734396/1356207111566262352/boruto.png?ex=6ac0d2cc&is=6abf814c&hm=0f3b18636d23b6d77e9da6708ae986a5891762214d936609b1bb251f5ee14466&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351939668798734396/1356207111566262352/boruto.png",
+      "sha256": "fc8aa34b7a8c5e8a5c97a707e69c8f3bbbeb99d90bebc4ece4cd3364302020cd",
+      "bytes": 190812,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\boruto.png",
+      "format": "PNG",
+      "width": 390,
+      "height": 387,
+      "frames": 1
+    },
+    {
+      "filename": "Boruto.gif",
+      "relative_path": "skill\\Boruto.gif",
+      "message_id": "1356207250309517333",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939668798734396/1356207250309517333",
+      "posted_at": "2025-03-31T10:03:25.586Z",
+      "attachment_id": "1356207249630036048",
+      "download_url": "https://cdn.discordapp.com/attachments/1351939668798734396/1356207249630036048/Boruto.gif?ex=6ac0d2ed&is=6abf816d&hm=4aaa0b50f92f5d800dbee9ee23b0105ef479fb7e6e48e563fc516d3beb66e6c0&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351939668798734396/1356207249630036048/Boruto.gif",
+      "sha256": "85e8ece7c3c4c082ca35645ab23bca4ea1546b883c5863d79bb35cdb1ca7c003",
+      "bytes": 18536671,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Boruto.gif",
+      "format": "GIF",
+      "width": 1000,
+      "height": 517,
+      "frames": 92
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-12",
+    "DG-16",
+    "DG-17",
+    "DG-33"
+  ],
+  "source_issues": [
+    "S2023-01",
+    "S2023-03",
+    "S2023-04",
+    "S2023-05",
+    "S2023-06",
+    "S2023-13"
+  ],
+  "thread_name": "Uzumaki Boruto",
+  "thread_id": "1351939668798734396",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351896153473683478",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1355923922536763408",
+      "postedAt": "2025-03-30T15:17:34.981Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351939668798734396/1355923922536763408",
+      "downloads": [],
+      "raw_English_file": "sources\\1355923922536763408-raw-English.txt",
+      "sha256": "2176c39c22efcac760aa1cbcdcad56943ad7bcc12cc59b74cbc4bd368afcacc5",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "interpretation": "Every 10% HP loss uses currently missing MAX HP percentage; floor(missing_percent/10), all allies Final Damage Reduction +5 pp and Defense +10% per active threshold. Healing removes no-longer-met thresholds.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Self Dodge Rate +120% explicitly can exceed cap. This is a standing talent modifier; do not clamp to 90% or invent a 2-round expiry for a permanent talent.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Initial self agility/Force/HP percentage is omitted. Leave magnitude UNKNOWN.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Enemy Attack -35% / Healing Rate -50% in skill: source duration omitted; use USER_CONFIRMED historical applied-effect default 2 rounds, separately from raw.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Highest HP uses CURRENT ABSOLUTE HP; ties UNKNOWN. Control immune state lexical identity remains in review.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351896153473683478",
+    "thread_id": "1351939668798734396",
+    "thread_name": "Uzumaki Boruto",
+    "message_link": "https://discord.com/channels/606786856411201566/1351896153473683478/1351939668798734396",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "raw_section_headings": [
+    "Talent Awakening 1:",
+    "Talent Awakening 2:"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "normal_skill": "MISSING / UNRESOLVED",
+    "full_skill_name": "FOUND",
+    "core_source_set": "COMPLETE",
+    "core_source_set_definition": "English kit + main stats card + original GIF + derived portrait; source omissions still explicit."
+  },
+  "portrait": {
+    "relative_path": "portrait\\Uzumaki Boruto portrait.png",
+    "sha256": "39ea415ecb71fef6e98634372c9994d97563b34e6f5c8dd8343b1c328d884a6e",
+    "original_relative_path": "sources\\boruto.png",
+    "original_sha256": "fc8aa34b7a8c5e8a5c97a707e69c8f3bbbeb99d90bebc4ece4cd3364302020cd",
+    "original_message_link": "https://discord.com/channels/606786856411201566/1351939668798734396/1356207111469535314",
+    "crop_box_xyxy": [
+      25,
+      31,
+      101,
+      95
+    ],
+    "method": "Lossless derivative crop; coordinates individually selected after visual inspection of each source layout. Original unchanged."
+  },
+  "base_information": {
+    "card_name": "Boruto Uzumaki",
+    "Type": "Great Jutsu",
+    "Formation": "Vanguard",
+    "Rating": "SR",
+    "Source": "Other",
+    "evidence": "sources\\boruto.png",
+    "source_sha256": "fc8aa34b7a8c5e8a5c97a707e69c8f3bbbeb99d90bebc4ece4cd3364302020cd",
+    "message_link": "https://discord.com/channels/606786856411201566/1351939668798734396/1356207111469535314",
+    "capture_method": "Manual image reading verified with enlarged source stat rows; role additionally demonstrated by role-channel thread."
+  },
+  "stats": {
+    "Force": {
+      "value": 40000,
+      "Growth Rate": 40,
+      "source_asset": "sources\\boruto.png",
+      "source_sha256": "fc8aa34b7a8c5e8a5c97a707e69c8f3bbbeb99d90bebc4ece4cd3364302020cd"
+    },
+    "Chakra": {
+      "value": 25000,
+      "Growth Rate": 25,
+      "source_asset": "sources\\boruto.png",
+      "source_sha256": "fc8aa34b7a8c5e8a5c97a707e69c8f3bbbeb99d90bebc4ece4cd3364302020cd"
+    },
+    "Agility": {
+      "value": 41000,
+      "Growth Rate": 41,
+      "source_asset": "sources\\boruto.png",
+      "source_sha256": "fc8aa34b7a8c5e8a5c97a707e69c8f3bbbeb99d90bebc4ece4cd3364302020cd"
+    },
+    "HP": {
+      "value": 440000,
+      "Growth Rate": 44,
+      "source_asset": "sources\\boruto.png",
+      "source_sha256": "fc8aa34b7a8c5e8a5c97a707e69c8f3bbbeb99d90bebc4ece4cd3364302020cd"
+    }
+  },
+  "card_titles": {
+    "Talent": "Pure Eye",
+    "Skill": "Ultra-Big Ball Rasengan",
+    "source_asset": "sources\\boruto.png",
+    "clipped_or_variant": false
+  },
+  "name_variants": {
+    "Release Order": "Uzumaki Boruto",
+    "role_thread": "Uzumaki Boruto",
+    "card": "Boruto Uzumaki",
+    "scope": "SOURCE_IDENTITY_VARIATION_ONLY; no global stat/effect aliases"
+  },
+  "skill_structure": {
+    "normal_skill": "MISSING / UNRESOLVED",
+    "special_skill": {
+      "name": "Ultra-Big Ball Rasengan",
+      "raw_section_title": "Ultra-Big Ball Rasengan",
+      "evidence": "Primary role message + card Skill field"
+    },
+    "no_arbitrary_simultaneous_variants": true
+  },
+  "structured_extraction": [
+    {
+      "ninja": "Uzumaki Boruto",
+      "release_year": 2023,
+      "release_month": 2,
+      "role": "Vanguard",
+      "line": 1,
+      "raw_English": "Pure Eye",
+      "message_id": "1355923922536763408",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939668798734396/1355923922536763408",
+      "raw_English_file": "Vanguard\\Uzumaki Boruto\\sources\\1355923922536763408-raw-English.txt",
+      "section": "TALENT",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Uzumaki Boruto",
+      "release_year": 2023,
+      "release_month": 2,
+      "role": "Vanguard",
+      "line": 2,
+      "raw_English": "Increases self agility, force, and hp, 86% speed, 70% damage rate, and 70% avoid injury.",
+      "message_id": "1355923922536763408",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939668798734396/1355923922536763408",
+      "raw_English_file": "Vanguard\\Uzumaki Boruto\\sources\\1355923922536763408-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "force",
+          "canonical_concept": "Force",
+          "current_application_identity": "stat:force",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "current_application_identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases self agility, force, and hp, 86% speed, 70% damage rate, and 70% avoid injury.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases self agility, force, and hp, 86% speed, 70% damage rate, and 70% avoid injury."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Boruto",
+      "release_year": 2023,
+      "release_month": 2,
+      "role": "Vanguard",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 116%, hp by 40%, attack by 25%, and control resistance by 20%.",
+      "message_id": "1355923922536763408",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939668798734396/1355923922536763408",
+      "raw_English_file": "Vanguard\\Uzumaki Boruto\\sources\\1355923922536763408-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "control resistance",
+          "canonical_concept": "CC Resistance",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases all allies' speed by 116%, hp by 40%, attack by 25%, and control resistance by 20%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases all allies' speed by 116%, hp by 40%, attack by 25%, and control resistance by 20%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Boruto",
+      "release_year": 2023,
+      "release_month": 2,
+      "role": "Vanguard",
+      "line": 4,
+      "raw_English": "Increases wind chakra allies' avoid injury by 25%, water chakra allies' defenses by 40%, and fire chakra allies' final damage reduction by 20%.",
+      "message_id": "1355923922536763408",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939668798734396/1355923922536763408",
+      "raw_English_file": "Vanguard\\Uzumaki Boruto\\sources\\1355923922536763408-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "final damage reduction",
+          "canonical_concept": "Final Damage Reduction",
+          "current_application_identity": "stat:final_damage_reduction",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases wind chakra allies' avoid injury by 25%, water chakra allies' defenses by 40%, and fire chakra allies' final damage reduction by 20%.",
+        "roles": [],
+        "natures": [
+          "WATER",
+          "FIRE",
+          "WIND"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases wind chakra allies' avoid injury by 25%, water chakra allies' defenses by 40%, and fire chakra allies' final damage reduction by 20%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Boruto",
+      "release_year": 2023,
+      "release_month": 2,
+      "role": "Vanguard",
+      "line": 5,
+      "raw_English": "Decreases enemies' damage rate by 35%, and punch rate by 45%.",
+      "message_id": "1355923922536763408",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939668798734396/1355923922536763408",
+      "raw_English_file": "Vanguard\\Uzumaki Boruto\\sources\\1355923922536763408-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Decreases enemies' damage rate by 35%, and punch rate by 45%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Decreases enemies' damage rate by 35%, and punch rate by 45%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Boruto",
+      "release_year": 2023,
+      "release_month": 2,
+      "role": "Vanguard",
+      "line": 6,
+      "raw_English": "For every 10% hp loss, increases all allies' final damage reduction by 5%, and defenses by 10%.",
+      "message_id": "1355923922536763408",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939668798734396/1355923922536763408",
+      "raw_English_file": "Vanguard\\Uzumaki Boruto\\sources\\1355923922536763408-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "final damage reduction",
+          "canonical_concept": "Final Damage Reduction",
+          "current_application_identity": "stat:final_damage_reduction",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "For every 10% hp loss, increases all allies' final damage reduction by 5%, and defenses by 10%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "dynamic_threshold": {
+        "threshold_percent_MAX_HP": 10,
+        "active_count": "floor(100*(MAX_HP-CURRENT_HP)/MAX_HP/10)",
+        "recalculate_after_healing": true,
+        "permanent_historical_stacks": false,
+        "target": "ALL_ALLIES",
+        "per_threshold": {
+          "Final Damage Reduction_pp": 5,
+          "Defense_percent": 10
+        },
+        "knowledge_status": "USER_CONFIRMED_CURRENT + kit source coefficients"
+      },
+      "trigger": {
+        "source_wording": "WHILE_CURRENT_HP_THRESHOLD_MET",
+        "exact_raw_clause": "For every 10% hp loss, increases all allies' final damage reduction by 5%, and defenses by 10%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Boruto",
+      "release_year": 2023,
+      "release_month": 2,
+      "role": "Vanguard",
+      "line": 7,
+      "raw_English": "Increases self dodge rate by 120% (can exceed cap).",
+      "message_id": "1355923922536763408",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939668798734396/1355923922536763408",
+      "raw_English_file": "Vanguard\\Uzumaki Boruto\\sources\\1355923922536763408-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "dodge rate",
+          "canonical_concept": "Dodge Rate",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases self dodge rate by 120% (can exceed cap).",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases self dodge rate by 120% (can exceed cap)."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Boruto",
+      "release_year": 2023,
+      "release_month": 2,
+      "role": "Vanguard",
+      "line": 8,
+      "raw_English": "Immune to 55% control rate, fury reduction, wind bound, and death seed.",
+      "message_id": "1355923922536763408",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939668798734396/1355923922536763408",
+      "raw_English_file": "Vanguard\\Uzumaki Boruto\\sources\\1355923922536763408-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "current_application_identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "wind bound",
+          "canonical_concept": "Wind Bound",
+          "current_application_identity": "status:wind_bound",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "55% control rate",
+          "canonical_concept": "CC Resistance",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "magnitude_percentage_points": 55,
+          "evidence": "Existing Immune to X% control rate alias."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Immune to 55% control rate, fury reduction, wind bound, and death seed.",
+        "roles": [],
+        "natures": [
+          "WIND"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Immune to 55% control rate, fury reduction, wind bound, and death seed."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Boruto",
+      "release_year": 2023,
+      "release_month": 2,
+      "role": "Vanguard",
+      "line": 11,
+      "raw_English": "Talent Awakening 1:",
+      "message_id": "1355923922536763408",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939668798734396/1355923922536763408",
+      "raw_English_file": "Vanguard\\Uzumaki Boruto\\sources\\1355923922536763408-raw-English.txt",
+      "section": "AWAKENING",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Uzumaki Boruto",
+      "release_year": 2023,
+      "release_month": 2,
+      "role": "Vanguard",
+      "line": 12,
+      "raw_English": "Fuuton: Gale Palm",
+      "message_id": "1355923922536763408",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939668798734396/1355923922536763408",
+      "raw_English_file": "Vanguard\\Uzumaki Boruto\\sources\\1355923922536763408-raw-English.txt",
+      "section": "AWAKENING",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Uzumaki Boruto",
+      "release_year": 2023,
+      "release_month": 2,
+      "role": "Vanguard",
+      "line": 13,
+      "raw_English": "After being attacked, 30% chance to dispel wind chakra allies' debuffs.",
+      "message_id": "1355923922536763408",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939668798734396/1355923922536763408",
+      "raw_English_file": "Vanguard\\Uzumaki Boruto\\sources\\1355923922536763408-raw-English.txt",
+      "section": "AWAKENING",
+      "awakening": "Talent Awakening 1:",
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [
+        {
+          "base_application_chance_percent": 30,
+          "chance_scope": "PER_TARGET",
+          "effect": "CLEANSE_DEBUFFS",
+          "eligible_targets": "WIND_NATURE_ALLIES",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "targets": {
+        "raw_wording": "After being attacked, 30% chance to dispel wind chakra allies' debuffs.",
+        "roles": [],
+        "natures": [
+          "WIND"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "AFTER_BEING_ATTACKED",
+        "exact_raw_clause": "After being attacked, 30% chance to dispel wind chakra allies' debuffs."
+      },
+      "cleanse_or_dispel": {
+        "category": "CLEANSE_DEBUFFS",
+        "target_wording": "After being attacked, 30% chance to dispel wind chakra allies' debuffs.",
+        "not_Expel_Dispel_CC_identity": true
+      },
+      "resolved_review_items": [
+        "R2023-01"
+      ],
+      "reconciliation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      }
+    },
+    {
+      "ninja": "Uzumaki Boruto",
+      "release_year": 2023,
+      "release_month": 2,
+      "role": "Vanguard",
+      "line": 17,
+      "raw_English": "Talent Awakening 2:",
+      "message_id": "1355923922536763408",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939668798734396/1355923922536763408",
+      "raw_English_file": "Vanguard\\Uzumaki Boruto\\sources\\1355923922536763408-raw-English.txt",
+      "section": "AWAKENING",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Uzumaki Boruto",
+      "release_year": 2023,
+      "release_month": 2,
+      "role": "Vanguard",
+      "line": 18,
+      "raw_English": "When attacked, decreases all allies' aid rate by 90%.",
+      "message_id": "1355923922536763408",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939668798734396/1355923922536763408",
+      "raw_English_file": "Vanguard\\Uzumaki Boruto\\sources\\1355923922536763408-raw-English.txt",
+      "section": "AWAKENING",
+      "awakening": "Talent Awakening 2:",
+      "recognized_terms": [
+        {
+          "raw_term": "aid rate",
+          "canonical_concept": "Aid Rate",
+          "current_application_identity": "stat:aid_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "When attacked, decreases all allies' aid rate by 90%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "AFTER_BEING_ATTACKED",
+        "exact_raw_clause": "When attacked, decreases all allies' aid rate by 90%."
+      },
+      "duration_normalized": {
+        "rounds": 2,
+        "source_duration": "OMITTED",
+        "evidence": "VOCABULARY C2021-13 USER_CONFIRMED applied-effect historical default; explicit source duration overrides."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Boruto",
+      "release_year": 2023,
+      "release_month": 2,
+      "role": "Vanguard",
+      "line": 22,
+      "raw_English": "Ultra-Big Ball Rasengan",
+      "message_id": "1355923922536763408",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939668798734396/1355923922536763408",
+      "raw_English_file": "Vanguard\\Uzumaki Boruto\\sources\\1355923922536763408-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Uzumaki Boruto",
+      "release_year": 2023,
+      "release_month": 2,
+      "role": "Vanguard",
+      "line": 23,
+      "raw_English": "Attacks 2 random enemies with 480% growth rate.",
+      "message_id": "1355923922536763408",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939668798734396/1355923922536763408",
+      "raw_English_file": "Vanguard\\Uzumaki Boruto\\sources\\1355923922536763408-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Attacks 2 random enemies with 480% growth rate.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [
+          2
+        ],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "damage_component": {
+        "category": "DIRECT",
+        "coefficient_percent": 480,
+        "basis": "NORMAL_OFFENSIVE_BASIS",
+        "target_wording": "Attacks 2 random enemies with 480% growth rate.",
+        "coefficient_is_skill_growth_not_a_stat": true
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Attacks 2 random enemies with 480% growth rate."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Boruto",
+      "release_year": 2023,
+      "release_month": 2,
+      "role": "Vanguard",
+      "line": 24,
+      "raw_English": "Highest hp enemy enters wind bound for 2 rounds.",
+      "message_id": "1355923922536763408",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939668798734396/1355923922536763408",
+      "raw_English_file": "Vanguard\\Uzumaki Boruto\\sources\\1355923922536763408-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "wind bound",
+          "canonical_concept": "Wind Bound",
+          "current_application_identity": "status:wind_bound",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Highest hp enemy enters wind bound for 2 rounds.",
+        "roles": [],
+        "natures": [
+          "WIND"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": [
+          "Highest hp enemy"
+        ]
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "hp_comparison": {
+        "basis": "CURRENT_ABSOLUTE_HP",
+        "tie_equality": "UNKNOWN",
+        "residual_item": "U2020-01",
+        "no_percentage_tiebreak": true
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Highest hp enemy enters wind bound for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Boruto",
+      "release_year": 2023,
+      "release_month": 2,
+      "role": "Vanguard",
+      "line": 25,
+      "raw_English": "Enemy supporters enter weakened state for 2 rounds.",
+      "message_id": "1355923922536763408",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939668798734396/1355923922536763408",
+      "raw_English_file": "Vanguard\\Uzumaki Boruto\\sources\\1355923922536763408-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "weakened state",
+          "canonical_concept": "Weakened State",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Enemy supporters enter weakened state for 2 rounds.",
+        "roles": [
+          "supporters"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Enemy supporters enter weakened state for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Boruto",
+      "release_year": 2023,
+      "release_month": 2,
+      "role": "Vanguard",
+      "line": 26,
+      "raw_English": "Decreases enemies' attack by 35%, and healing rate by 50%.",
+      "message_id": "1355923922536763408",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939668798734396/1355923922536763408",
+      "raw_English_file": "Vanguard\\Uzumaki Boruto\\sources\\1355923922536763408-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "healing rate",
+          "canonical_concept": "Healing Rate",
+          "current_application_identity": "stat:healing_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Decreases enemies' attack by 35%, and healing rate by 50%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "duration_normalized": {
+        "rounds": 2,
+        "source_duration": "OMITTED",
+        "evidence": "C2021-13 USER_CONFIRMED historical applied-effect default; explicit source overrides."
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Decreases enemies' attack by 35%, and healing rate by 50%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Boruto",
+      "release_year": 2023,
+      "release_month": 2,
+      "role": "Vanguard",
+      "line": 27,
+      "raw_English": "All allies enter super dodge for 2 rounds, and ally supporters enter control immune state for 2 rounds.",
+      "message_id": "1355923922536763408",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939668798734396/1355923922536763408",
+      "raw_English_file": "Vanguard\\Uzumaki Boruto\\sources\\1355923922536763408-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "super dodge",
+          "canonical_concept": "Super Dodge",
+          "current_application_identity": "status:super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "control immune state",
+          "canonical_concept": "CC-free State",
+          "current_application_identity": "status:cc_free",
+          "classification": "KNOWN_ALIAS",
+          "resolved_review_item": "R2023-10",
+          "evidence": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "durations": [
+        2,
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "All allies enter super dodge for 2 rounds, and ally supporters enter control immune state for 2 rounds.",
+        "roles": [
+          "supporters"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "All allies enter super dodge for 2 rounds, and ally supporters enter control immune state for 2 rounds."
+      },
+      "confirmed_status_alias": {
+        "raw_term": "control immune state",
+        "canonical_concept": "CC-free State",
+        "identity": "status:cc_free",
+        "absolute_CC_immunity": true,
+        "provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      },
+      "resolved_review_items": [
+        "R2023-10"
+      ],
+      "reconciliation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      }
+    },
+    {
+      "ninja": "Uzumaki Boruto",
+      "release_year": 2023,
+      "release_month": 2,
+      "role": "Vanguard",
+      "line": 28,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1355923922536763408",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939668798734396/1355923922536763408",
+      "raw_English_file": "Vanguard\\Uzumaki Boruto\\sources\\1355923922536763408-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Restores 68 self fury, 30 for allies.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Restores 68 self fury, 30 for allies."
+      },
+      "Fury_resource_effect": {
+        "exact_raw_wording": "Restores 68 self fury, 30 for allies.",
+        "instant_resource_change": true,
+        "no_reset_consumption_rule_inferred": true
+      },
+      "resolved_review_items": []
+    }
+  ],
+  "carried_residual_items": [
+    "U2020-01"
+  ],
+  "review_provenance": {
+    "semantic_reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "administrative_acceptance": "ACCEPTED",
+    "date": "2026-10-02",
+    "evidence": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    }
+  },
+  "classification_policy": "Existing catalogue stats AND statuses lists read separately; existing identities only, no newly created ids.",
+  "resolved_review_items": [
+    "R2023-01",
+    "R2023-10"
+  ],
+  "reconciliation": {
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "date": "2026-10-02",
+    "user_acceptance": "ACCEPTED",
+    "knowledge_status": "USER_CONFIRMED_CURRENT",
+    "provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    },
+    "history_snapshot": "batches/2023/reconciliation/before/Vanguard\\Uzumaki Boruto\\manifest.json",
+    "active_review_questions": [
+      "U2020-01"
+    ],
+    "blocking_review_questions": 0,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "source_issues_preserved": true,
+    "no_application_import": true,
+    "acceptance_provenance": "batches/2023/acceptance/USER-ACCEPTANCE.json"
+  },
+  "reviewed_at": "2026-10-02"
+}

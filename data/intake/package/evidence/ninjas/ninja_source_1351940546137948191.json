@@ -1,0 +1,2252 @@
+{
+  "release_month": 10,
+  "release_year": 2024,
+  "release_order_name": "Kashin Koji",
+  "intake_name": "Kashin Koji",
+  "role": "Vanguard",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "release_order_source": {
+    "channel": "release-order",
+    "channel_id": "1058103959115546755",
+    "message_id": "1428457505922748537",
+    "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+    "posted_at": "2025-10-16T19:00:08.869Z",
+    "capture_scope": "January–December 2024 excerpt",
+    "capture_method": "Read-only rendered Discord DOM. Raw English wording and spellings retained; accessibility comma separator lines excluded.",
+    "raw_file": "batches\\2024\\research\\Release Order 2024 raw English.txt",
+    "raw_sha256": "debfa4fbcb8064b7a516c6eab0b1eee0ea9af64d3f955c86636cb1fd99a3bd4a"
+  },
+  "source_messages": [
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1351940546137948191",
+      "message_id": "1355918908787527773",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940546137948191/1355918908787527773",
+      "posted_at": "2025-03-30T14:57:39.610Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1351940546137948191",
+      "message_id": "1356377340996747418",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940546137948191/1356377340996747418",
+      "posted_at": "2025-03-31T21:19:18.366Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1351940546137948191",
+      "message_id": "1356377371824881795",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940546137948191/1356377371824881795",
+      "posted_at": "2025-03-31T21:19:25.716Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "824688909928759296",
+      "message_id": "1294644430594248764",
+      "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1294644430594248764",
+      "posted_at": "2024-10-12T12:54:45.584Z",
+      "purpose": "Official release announcement; emoji names captured separately from wording"
+    },
+    {
+      "channel_id": "824688909928759296",
+      "message_id": "1331216857138724945",
+      "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1331216857138724945",
+      "posted_at": "2025-01-21T11:00:31.555Z",
+      "purpose": "Historical HP fix announcement; promise not proof of implementation"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "Kashin_Koji_Big_Grid.png",
+      "relative_path": "sources\\Kashin_Koji_Big_Grid.png",
+      "message_id": "1356377340996747418",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940546137948191/1356377340996747418",
+      "posted_at": "2025-03-31T21:19:18.366Z",
+      "attachment_id": "1356377341122580530",
+      "download_url": "https://cdn.discordapp.com/attachments/1351940546137948191/1356377341122580530/Kashin_Koji_Big_Grid.png?ex=6ac0c896&is=6abf7716&hm=50bc78893b9ae6795a445291dcb7c16d6789e15a525d02b8c97f259245538020&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351940546137948191/1356377341122580530/Kashin_Koji_Big_Grid.png",
+      "sha256": "687722fdf3bbab1e459867a705359d030f8a5433fabd1dbf3ab26699172913ff",
+      "bytes": 170580,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Kashin_Koji_Big_Grid.png",
+      "format": "PNG",
+      "width": 395,
+      "height": 388,
+      "frames": 1
+    },
+    {
+      "filename": "Kashin_Koji.gif",
+      "relative_path": "skill\\Kashin_Koji.gif",
+      "message_id": "1356377371824881795",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940546137948191/1356377371824881795",
+      "posted_at": "2025-03-31T21:19:25.716Z",
+      "attachment_id": "1356377371493797978",
+      "download_url": "https://cdn.discordapp.com/attachments/1351940546137948191/1356377371493797978/Kashin_Koji.gif?ex=6ac0c89d&is=6abf771d&hm=abc3d30743e3bbc285f79c119aa77851675252540308edcc944e74f095746b0a&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351940546137948191/1356377371493797978/Kashin_Koji.gif",
+      "sha256": "e700124fcea3dc39639355d9262d85fca2aad2344c269104a2792e6cf037170a",
+      "bytes": 9391188,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Kashin_Koji.gif",
+      "format": "GIF",
+      "width": 600,
+      "height": 312,
+      "frames": 109
+    },
+    {
+      "filename": "1000.png",
+      "relative_path": "sources\\1000.png",
+      "format": "PNG",
+      "width": 1000,
+      "height": 747,
+      "frames": 1,
+      "message_id": "1294644430594248764",
+      "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1294644430594248764",
+      "posted_at": "2024-10-12T12:54:45.584Z",
+      "attachment_id": "1294644430317555743",
+      "download_url": "https://cdn.discordapp.com/attachments/824688909928759296/1294644430317555743/1000.png?ex=6ac0fb15&is=6abfa995&hm=e6c6c0e769a8e4fb44390bc83a30615623914114b3330d9497e73316ea4fd5db&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/824688909928759296/1294644430317555743/1000.png",
+      "sha256": "6777a0f558278f063e5fa56ce49638f4cebc18949258e8e93e89bd01bc47534f",
+      "bytes": 550696,
+      "original_intact": true,
+      "purpose": "Official release promotional illustration; not a stat/kit card"
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-05",
+    "DG-08",
+    "DG-16",
+    "DG-26"
+  ],
+  "source_issues": [
+    "S2024-02",
+    "S2024-06",
+    "S2024-08"
+  ],
+  "thread_name": "Kashin Koji",
+  "thread_id": "1351940546137948191",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351896153473683478",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1355918908787527773",
+      "postedAt": "2025-03-30T14:57:39.610Z",
+      "edited_at_observed_local": "2025-09-23 12:07 Europe/Madrid",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351940546137948191/1355918908787527773",
+      "raw_English_file": "sources\\1355918908787527773-raw-English.txt",
+      "sha256": "647bbb51ef26a1edaa6d581ac2af16cd493969c082c5f57a4ddfb7b88602beff",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    },
+    {
+      "messageId": "1294644430594248764",
+      "messageLink": "https://discord.com/channels/606786856411201566/824688909928759296/1294644430594248764",
+      "postedAt": "2024-10-12T12:54:45.584Z",
+      "channel_id": "824688909928759296",
+      "raw_English_file": "sources\\1294644430594248764-raw-English.txt",
+      "sha256": "e47156e720a982a571d2b0898d92a47d7ff09f703e7f8a37fc718e438527c52a",
+      "capture_method": "Rendered search-result DOM; emoji alt names; English wording retained",
+      "purpose": "Official release announcement; emoji names captured separately from wording",
+      "is_auxiliary": true
+    },
+    {
+      "messageId": "1331216857138724945",
+      "messageLink": "https://discord.com/channels/606786856411201566/824688909928759296/1331216857138724945",
+      "postedAt": "2025-01-21T11:00:31.555Z",
+      "channel_id": "824688909928759296",
+      "raw_English_file": "sources\\1331216857138724945-raw-English.txt",
+      "sha256": "644e62a2dd254edbe076b8bd4d8a6f18b5ef8a712f167b5879fe4015f9819ddc",
+      "capture_method": "Rendered search-result DOM; emoji alt names; English wording retained",
+      "purpose": "Historical HP fix announcement; promise not proof of implementation",
+      "is_auxiliary": true
+    }
+  ],
+  "normalized_notes": [
+    {
+      "knowledge_status": "ACCUMULATED_CONFIRMED",
+      "note": "Raw English source and original assets remain separate. Generic Attack/Defense semantics, explicit duration overrides, source-Attack healing/Pierce/DoT and CC per-target/per-status base chance rules reuse accepted vocabulary."
+    },
+    {
+      "knowledge_status": "PROJECT_EXISTING",
+      "note": "No new application stat/status/effect/alias created. Intake metadata is provisional, not NinjaDefinition."
+    },
+    {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "note": "All seven2024 review items resolved in separate2024 reconciliation. Case-specific scopes, independent relations, selectors, timing and existing Crit Resistance mapping preserve original raw wording. Prior residuals remain unchanged.",
+      "provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in this conversation",
+        "phase": "2024 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+        "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+        "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+        "application_changes_authorized": false
+      }
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351896153473683478",
+    "thread_id": "1351940546137948191",
+    "thread_name": "Kashin Koji",
+    "message_link": "https://discord.com/channels/606786856411201566/1351896153473683478/1351940546137948191",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356168690000855112",
+      "postedAt": "2025-03-31T07:30:12.092Z",
+      "excludedLanguage": "Non-English duplicate",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351940546137948191/1356168690000855112"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1: Sage Mode"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 2,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "Normal_Skill": "MISSING",
+    "core_source_set": "COMPLETE",
+    "complete_core_definition": "English primary kit + base/stats card + talents/awakening effects + original image + original GIF + extracted portrait. Does not imply every omitted parameter or Normal Skill description is known."
+  },
+  "portrait": {
+    "relative_path": "portrait\\Kashin Koji-portrait.png",
+    "sha256": "184c71725d9446a705e7604fc49577838e7186d82bee1aadf64dce548901dcb6",
+    "source_asset": "sources\\Kashin_Koji_Big_Grid.png",
+    "source_sha256": "687722fdf3bbab1e459867a705359d030f8a5433fabd1dbf3ab26699172913ff",
+    "source_message": "https://discord.com/channels/606786856411201566/1351940546137948191/1356377340996747418",
+    "crop_box_xyxy": [
+      29,
+      28,
+      103,
+      93
+    ],
+    "dimensions": [
+      74,
+      65
+    ],
+    "derivation": "Exact pixel crop, individually inspected source layout; original unchanged.",
+    "status": "EXTRACTED"
+  },
+  "base_information": {
+    "card_name": "Kashin Koji",
+    "Type": "Great Jutsu",
+    "Formation": "Vanguard",
+    "Rating": "SR",
+    "Source": "Other",
+    "raw_English_description": "An inner circle member of the Kara organization, he is a clone of Jiraiya created by Sanzu Amado. He has a calm personality, keeps to himself, is cold and decisive, and is also the scavenger of the Kara organization.",
+    "evidence": "sources\\Kashin_Koji_Big_Grid.png",
+    "source_sha256": "687722fdf3bbab1e459867a705359d030f8a5433fabd1dbf3ab26699172913ff",
+    "message_link": "https://discord.com/channels/606786856411201566/1351940546137948191/1356377340996747418",
+    "capture_method": "Manual visual reading of original card. No correction of apparent source defects."
+  },
+  "stats": {
+    "Force": {
+      "value": 35000,
+      "Growth Rate": 35,
+      "source_asset": "sources\\Kashin_Koji_Big_Grid.png",
+      "source_sha256": "687722fdf3bbab1e459867a705359d030f8a5433fabd1dbf3ab26699172913ff"
+    },
+    "Chakra": {
+      "value": 25000,
+      "Growth Rate": 25,
+      "source_asset": "sources\\Kashin_Koji_Big_Grid.png",
+      "source_sha256": "687722fdf3bbab1e459867a705359d030f8a5433fabd1dbf3ab26699172913ff"
+    },
+    "Agility": {
+      "value": 35000,
+      "Growth Rate": 35,
+      "source_asset": "sources\\Kashin_Koji_Big_Grid.png",
+      "source_sha256": "687722fdf3bbab1e459867a705359d030f8a5433fabd1dbf3ab26699172913ff"
+    },
+    "HP": {
+      "value": 550000,
+      "Growth Rate": 55,
+      "source_asset": "sources\\Kashin_Koji_Big_Grid.png",
+      "source_sha256": "687722fdf3bbab1e459867a705359d030f8a5433fabd1dbf3ab26699172913ff"
+    }
+  },
+  "card_titles": {
+    "Talent": "Magic",
+    "Skill": "Fire of Flame Mountain",
+    "role_message_skill_title": "Spiritual Communication: Fire of Flame Mountain",
+    "source": "sources\\Kashin_Koji_Big_Grid.png",
+    "labels_may_be_clipped": false
+  },
+  "name_variants": {
+    "release_order": "Kashin Koji",
+    "role_thread": "Kashin Koji",
+    "card": "Kashin Koji",
+    "scope": "Same release verified through its role thread and attached card; no general character-family eligibility inference."
+  },
+  "card_transcription": {
+    "file": "sources\\main-image-English-transcription.txt",
+    "sha256": "135190c3396601a477b50b9365cce283b27196bab92c3a0b74a732c0165b4a22",
+    "source_asset": "sources\\Kashin_Koji_Big_Grid.png",
+    "kind": "MANUAL_DERIVATIVE_TRANSCRIPTION",
+    "raw_source_unchanged": true
+  },
+  "structured_extraction": [
+    {
+      "ninja": "Kashin Koji",
+      "release_year": 2024,
+      "release_month": 10,
+      "role": "Vanguard",
+      "line": 1,
+      "raw_English": "Magic",
+      "message_id": "1355918908787527773",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940546137948191/1355918908787527773",
+      "raw_English_file": "Vanguard\\Kashin Koji\\sources\\1355918908787527773-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Magic",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Kashin Koji",
+      "release_year": 2024,
+      "release_month": 10,
+      "role": "Vanguard",
+      "line": 2,
+      "raw_English": "Increases self agility, force, and hp, 86% speed, 55% damage rate, and 85% avoid injury rate.",
+      "message_id": "1355918908787527773",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940546137948191/1355918908787527773",
+      "raw_English_file": "Vanguard\\Kashin Koji\\sources\\1355918908787527773-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Magic",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury rate",
+          "canonical_concept": "Avoid Injury Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "category": "STAT",
+          "current_application_identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "force",
+          "canonical_concept": "Force",
+          "category": "STAT",
+          "current_application_identity": "stat:force",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases self agility, force, and hp, 86% speed, 55% damage rate, and 85% avoid injury rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          86.0,
+          55.0,
+          85.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Agility",
+                "Force",
+                "HP"
+              ],
+              "source_percent": null,
+              "operation": "INCREASE",
+              "unknown": "Source omitted magnitude; not copied from other ninjas."
+            },
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 86,
+              "operation": "INCREASE",
+              "raw_segment": "86% speed",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 55,
+              "operation": "INCREASE",
+              "raw_segment": "55% damage rate",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Avoid Injury Rate"
+              ],
+              "source_percent": 85,
+              "operation": "INCREASE",
+              "raw_segment": "85% avoid injury rate",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases self agility, force, and hp, 86% speed, 55% damage rate, and 85% avoid injury rate.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "SELF"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Kashin Koji",
+      "release_year": 2024,
+      "release_month": 10,
+      "role": "Vanguard",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 116%, attack by 30%, final damage reduction by 30%, and resistance to ignore defense by 20%.",
+      "message_id": "1355918908787527773",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940546137948191/1355918908787527773",
+      "raw_English_file": "Vanguard\\Kashin Koji\\sources\\1355918908787527773-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Magic",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "resistance to ignore defense",
+          "canonical_concept": "Resistance to Ignore Defense",
+          "category": "STAT",
+          "current_application_identity": "stat:resistance_to_ignore_defense",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "final damage reduction",
+          "canonical_concept": "Final Damage Reduction",
+          "category": "STAT",
+          "current_application_identity": "stat:final_damage_reduction",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases all allies' speed by 116%, attack by 30%, final damage reduction by 30%, and resistance to ignore defense by 20%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          116.0,
+          30.0,
+          30.0,
+          20.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 116,
+              "operation": "INCREASE",
+              "raw_segment": " all allies' speed by 116%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", attack by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Final Damage Reduction"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", final damage reduction by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Resistance to Ignore Defense"
+              ],
+              "source_percent": 20,
+              "operation": "INCREASE",
+              "raw_segment": ", and resistance to ignore defense by 20%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases all allies' speed by 116%, attack by 30%, final damage reduction by 30%, and resistance to ignore defense by 20%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-01"
+      ]
+    },
+    {
+      "ninja": "Kashin Koji",
+      "release_year": 2024,
+      "release_month": 10,
+      "role": "Vanguard",
+      "line": 4,
+      "raw_English": "Increases water, thunder, and wind allies' hp by 40%.",
+      "message_id": "1355918908787527773",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940546137948191/1355918908787527773",
+      "raw_English_file": "Vanguard\\Kashin Koji\\sources\\1355918908787527773-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Magic",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases water, thunder, and wind allies' hp by 40%.",
+        "roles": [],
+        "nature_union": [
+          "Water",
+          "Thunder",
+          "Wind"
+        ],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          40.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "HP"
+              ],
+              "source_percent": 40,
+              "operation": "INCREASE",
+              "raw_segment": " water, thunder, and wind allies' hp by 40%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases water, thunder, and wind allies' hp by 40%.",
+            "roles": [],
+            "nature_union": [
+              "Water",
+              "Thunder",
+              "Wind"
+            ],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Kashin Koji",
+      "release_year": 2024,
+      "release_month": 10,
+      "role": "Vanguard",
+      "line": 5,
+      "raw_English": "Increases ally assaulters' and supporters' aid rate by 20%.",
+      "message_id": "1355918908787527773",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940546137948191/1355918908787527773",
+      "raw_English_file": "Vanguard\\Kashin Koji\\sources\\1355918908787527773-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Magic",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "aid rate",
+          "canonical_concept": "Aid Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:aid_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases ally assaulters' and supporters' aid rate by 20%.",
+        "roles": [
+          "Assaulter",
+          "Supporter"
+        ],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          20.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Aid Rate"
+              ],
+              "source_percent": 20,
+              "operation": "INCREASE",
+              "raw_segment": " ally assaulters' and supporters' aid rate by 20%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases ally assaulters' and supporters' aid rate by 20%.",
+            "roles": [
+              "Assaulter",
+              "Supporter"
+            ],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Kashin Koji",
+      "release_year": 2024,
+      "release_month": 10,
+      "role": "Vanguard",
+      "line": 6,
+      "raw_English": "Decreases enemies' attack by 30%, and control rate by 25%.",
+      "message_id": "1355918908787527773",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940546137948191/1355918908787527773",
+      "raw_English_file": "Vanguard\\Kashin Koji\\sources\\1355918908787527773-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Magic",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "Control Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:control_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases enemies' attack by 30%, and control rate by 25%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          30.0,
+          25.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 30,
+              "operation": "DECREASE",
+              "raw_segment": " enemies' attack by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Control Rate"
+              ],
+              "source_percent": 25,
+              "operation": "DECREASE",
+              "raw_segment": ", and control rate by 25%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases enemies' attack by 30%, and control rate by 25%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-01"
+      ]
+    },
+    {
+      "ninja": "Kashin Koji",
+      "release_year": 2024,
+      "release_month": 10,
+      "role": "Vanguard",
+      "line": 7,
+      "raw_English": "For every 10% hp loss, increases self defenses by 10% and avoid injury by 8%.",
+      "message_id": "1355918908787527773",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940546137948191/1355918908787527773",
+      "raw_English_file": "Vanguard\\Kashin Koji\\sources\\1355918908787527773-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Magic",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "category": "STAT_MODIFIER",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "semantics": "Generic Defense modifies Physical Defense and Strategy Defense; do not expand the raw source.",
+          "evidence": "USER_CONFIRMED_CURRENT, prior batch rules"
+        }
+      ],
+      "targets": {
+        "raw_wording": "For every 10% hp loss, increases self defenses by 10% and avoid injury by 8%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          10.0,
+          10.0,
+          8.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [
+        {
+          "kind": "CURRENT_MISSING_MAX_HP_THRESHOLDS",
+          "threshold_percentage": 10,
+          "active_count": "floor(((MAX_HP-CURRENT_HP)/MAX_HP*100)/10)",
+          "historical_permanent_stacks": false,
+          "healing_deactivates_thresholds": true,
+          "evidence": "2020 USER_CONFIRMED; source-specific target retained"
+        }
+      ],
+      "trigger": "DYNAMIC_HP_THRESHOLD_REEVALUATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Defense"
+              ],
+              "source_percent": 10,
+              "operation": "INCREASE",
+              "raw_segment": " self defenses by 10%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Avoid Injury Rate"
+              ],
+              "source_percent": 8,
+              "operation": "INCREASE",
+              "raw_segment": " and avoid injury by 8%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "For every 10% hp loss, increases self defenses by 10% and avoid injury by 8%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "SELF"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-02",
+        "DG-16"
+      ]
+    },
+    {
+      "ninja": "Kashin Koji",
+      "release_year": 2024,
+      "release_month": 10,
+      "role": "Vanguard",
+      "line": 8,
+      "raw_English": "Increases self hp by 150%, and crit damage resistance by 50%.",
+      "message_id": "1355918908787527773",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940546137948191/1355918908787527773",
+      "raw_English_file": "Vanguard\\Kashin Koji\\sources\\1355918908787527773-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Magic",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "2024_user_confirmation": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in this conversation",
+          "phase": "2024 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+          "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+          "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+          "application_changes_authorized": false
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "crit damage resistance",
+          "canonical_concept": "Crit Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:crit_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2024 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+            "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+            "application_changes_authorized": false
+          },
+          "resolved_review_item": "R2024-06"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases self hp by 150%, and crit damage resistance by 50%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          150.0,
+          50.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "HP"
+              ],
+              "source_percent": 150,
+              "operation": "INCREASE",
+              "raw_segment": " self hp by 150%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Crit Resistance"
+              ],
+              "current_application_identity": "stat:crit_resistance",
+              "source_percent": 50,
+              "amount": 50,
+              "operation": "INCREASE",
+              "unit": "PERCENTAGE_POINTS",
+              "target": "SELF",
+              "semantics": "Reduces received critical-hit damage; not Crit proc resistance / Counter Rate / CC Resistance.",
+              "provenance": {
+                "knowledge_status": "USER_CONFIRMED_CURRENT",
+                "source": "Direct user clarification in this conversation",
+                "phase": "2024 RECONCILIATION",
+                "date": "2026-10-02",
+                "message_id": null,
+                "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+                "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+                "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+                "application_changes_authorized": false
+              }
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases self hp by 150%, and crit damage resistance by 50%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "SELF"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": [],
+      "resolved_review_items": [
+        "R2024-06"
+      ],
+      "user_clarifications": [
+        {
+          "review_item": "R2024-06",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2024 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+            "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+            "application_changes_authorized": false
+          }
+        }
+      ]
+    },
+    {
+      "ninja": "Kashin Koji",
+      "release_year": 2024,
+      "release_month": 10,
+      "role": "Vanguard",
+      "line": 9,
+      "raw_English": "Immune to death seed, chaos, charm, weakened state, and corrosion.",
+      "message_id": "1355918908787527773",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940546137948191/1355918908787527773",
+      "raw_English_file": "Vanguard\\Kashin Koji\\sources\\1355918908787527773-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Magic",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "weakened state",
+          "source_span": [
+            36,
+            50
+          ],
+          "canonical_concept": "Weakened State",
+          "category": "STATUS",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "corrosion",
+          "source_span": [
+            56,
+            65
+          ],
+          "canonical_concept": "Corrosion State",
+          "category": "STATUS",
+          "current_application_identity": "status:corrosion",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "death seed",
+          "source_span": [
+            10,
+            20
+          ],
+          "canonical_concept": "Death Seed",
+          "category": "STATUS",
+          "current_application_identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "chaos",
+          "source_span": [
+            22,
+            27
+          ],
+          "canonical_concept": "Chaos",
+          "category": "STATUS",
+          "current_application_identity": null,
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "CLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": true
+        },
+        {
+          "raw_term": "charm",
+          "source_span": [
+            29,
+            34
+          ],
+          "canonical_concept": "Charm",
+          "category": "STATUS",
+          "current_application_identity": null,
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": true
+        }
+      ],
+      "targets": {
+        "raw_wording": "Immune to death seed, chaos, charm, weakened state, and corrosion.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SOURCE_UNSPECIFIED"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "IMMUNITY_OR_RESISTANCE",
+          "percentage_resistances": [],
+          "absolute_status_immunities": [
+            "Weakened State",
+            "Corrosion State",
+            "Death Seed",
+            "Chaos",
+            "Charm"
+          ],
+          "attacker_bypass_states": [],
+          "absolute_mechanic_immunities": [],
+          "bypass_note": "Immune to enemy Super Dodge/S-Super Dodge is the accepted attacking bypass mechanic, not an allied status immunity or Dodge Rate modifier.",
+          "do_not_convert_percent_resistance_to_absolute_state": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-05",
+        "DG-08"
+      ]
+    },
+    {
+      "ninja": "Kashin Koji",
+      "release_year": 2024,
+      "release_month": 10,
+      "role": "Vanguard",
+      "line": 12,
+      "raw_English": "Talent Awakening 1: Sage Mode",
+      "message_id": "1355918908787527773",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940546137948191/1355918908787527773",
+      "raw_English_file": "Vanguard\\Kashin Koji\\sources\\1355918908787527773-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 1: Sage Mode",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Kashin Koji",
+      "release_year": 2024,
+      "release_month": 10,
+      "role": "Vanguard",
+      "line": 13,
+      "raw_English": "Immune to 12% enemy attack.",
+      "message_id": "1355918908787527773",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940546137948191/1355918908787527773",
+      "raw_English_file": "Vanguard\\Kashin Koji\\sources\\1355918908787527773-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 1: Sage Mode",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "Immune to 12% enemy attack.",
+          "canonical_concept": "Weaken Enemy Attack",
+          "current_application_identity": "stat:weaken_enemy_attack",
+          "category": "STAT",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "PROJECT_EXISTING exact Immune to X% enemy attack alias; not Attack Reduction Resistance."
+        }
+      ],
+      "targets": {
+        "raw_wording": "Immune to 12% enemy attack.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          12.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "AWAKENING_ACTIVE",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "IMMUNITY_OR_RESISTANCE",
+          "percentage_resistances": [
+            {
+              "raw_term": "Immune to 12% enemy attack.",
+              "canonical_concept": "Weaken Enemy Attack",
+              "current_application_identity": "stat:weaken_enemy_attack",
+              "category": "STAT",
+              "classification": "KNOWN_ALIAS",
+              "evidence": "PROJECT_EXISTING exact Immune to X% enemy attack alias; not Attack Reduction Resistance."
+            }
+          ],
+          "absolute_status_immunities": [],
+          "attacker_bypass_states": [],
+          "absolute_mechanic_immunities": [],
+          "bypass_note": "Immune to enemy Super Dodge/S-Super Dodge is the accepted attacking bypass mechanic, not an allied status immunity or Dodge Rate modifier.",
+          "do_not_convert_percent_resistance_to_absolute_state": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Kashin Koji",
+      "release_year": 2024,
+      "release_month": 10,
+      "role": "Vanguard",
+      "line": 17,
+      "raw_English": "Spiritual Communication: Fire of Flame Mountain",
+      "message_id": "1355918908787527773",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940546137948191/1355918908787527773",
+      "raw_English_file": "Vanguard\\Kashin Koji\\sources\\1355918908787527773-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Spiritual Communication: Fire of Flame Mountain",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Kashin Koji",
+      "release_year": 2024,
+      "release_month": 10,
+      "role": "Vanguard",
+      "line": 18,
+      "raw_English": "Attacks enemies with 300% growth rate.",
+      "message_id": "1355918908787527773",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940546137948191/1355918908787527773",
+      "raw_English_file": "Vanguard\\Kashin Koji\\sources\\1355918908787527773-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Spiritual Communication: Fire of Flame Mountain",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Attacks enemies with 300% growth rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          300.0
+        ],
+        "growth_coefficients": [
+          300.0
+        ]
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DIRECT_DAMAGE",
+          "coefficient_percent": 300.0,
+          "basis": "PRIMARY_ATTACK",
+          "targets": {
+            "raw_wording": "Attacks enemies with 300% growth rate.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "coefficient_not_stat": "Skill Growth Rate"
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Kashin Koji",
+      "release_year": 2024,
+      "release_month": 10,
+      "role": "Vanguard",
+      "line": 19,
+      "raw_English": "1 random enemy enters poisonous wind for 2 rounds.",
+      "message_id": "1355918908787527773",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940546137948191/1355918908787527773",
+      "raw_English_file": "Vanguard\\Kashin Koji\\sources\\1355918908787527773-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Spiritual Communication: Fire of Flame Mountain",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "poisonous wind",
+          "source_span": [
+            22,
+            36
+          ],
+          "canonical_concept": "Poisonous Wind",
+          "category": "STATUS",
+          "current_application_identity": "status:poisonous_wind",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": true
+        }
+      ],
+      "targets": {
+        "raw_wording": "1 random enemy enters poisonous wind for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 1,
+            "side": "ENEMY",
+            "raw": "1 random enemy"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Poisonous Wind",
+          "application_identity": "status:poisonous_wind",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "1 random enemy enters poisonous wind for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 1,
+                "side": "ENEMY",
+                "raw": "1 random enemy"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Kashin Koji",
+      "release_year": 2024,
+      "release_month": 10,
+      "role": "Vanguard",
+      "line": 20,
+      "raw_English": "2 random allies enter shielding state for 2 rounds.",
+      "message_id": "1355918908787527773",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940546137948191/1355918908787527773",
+      "raw_English_file": "Vanguard\\Kashin Koji\\sources\\1355918908787527773-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Spiritual Communication: Fire of Flame Mountain",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "shielding state",
+          "source_span": [
+            22,
+            37
+          ],
+          "canonical_concept": "Position Interchange",
+          "category": "STATUS",
+          "current_application_identity": "status:position_interchange",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "2 random allies enter shielding state for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ALLY",
+            "raw": "2 random allies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Position Interchange",
+          "application_identity": "status:position_interchange",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "2 random allies enter shielding state for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ALLY",
+                "raw": "2 random allies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Kashin Koji",
+      "release_year": 2024,
+      "release_month": 10,
+      "role": "Vanguard",
+      "line": 21,
+      "raw_English": "2 random allies enter superarmor state for 2 rounds.",
+      "message_id": "1355918908787527773",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940546137948191/1355918908787527773",
+      "raw_English_file": "Vanguard\\Kashin Koji\\sources\\1355918908787527773-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Spiritual Communication: Fire of Flame Mountain",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "superarmor",
+          "source_span": [
+            22,
+            32
+          ],
+          "canonical_concept": "Superarmor State",
+          "category": "STATUS",
+          "current_application_identity": "status:superarmor",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "2 random allies enter superarmor state for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ALLY",
+            "raw": "2 random allies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Superarmor State",
+          "application_identity": "status:superarmor",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "2 random allies enter superarmor state for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ALLY",
+                "raw": "2 random allies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Kashin Koji",
+      "release_year": 2024,
+      "release_month": 10,
+      "role": "Vanguard",
+      "line": 22,
+      "raw_English": "Decreases enemies' final damage by 30% for 2 rounds.",
+      "message_id": "1355918908787527773",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940546137948191/1355918908787527773",
+      "raw_English_file": "Vanguard\\Kashin Koji\\sources\\1355918908787527773-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Spiritual Communication: Fire of Flame Mountain",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "final damage",
+          "canonical_concept": "Final Damage",
+          "category": "STAT",
+          "current_application_identity": "stat:final_damage",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases enemies' final damage by 30% for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Final Damage"
+              ],
+              "source_percent": 30,
+              "operation": "DECREASE",
+              "raw_segment": " enemies' final damage by 30%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases enemies' final damage by 30% for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Kashin Koji",
+      "release_year": 2024,
+      "release_month": 10,
+      "role": "Vanguard",
+      "line": 23,
+      "raw_English": "Dispels enemies' buffs.",
+      "message_id": "1355918908787527773",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940546137948191/1355918908787527773",
+      "raw_English_file": "Vanguard\\Kashin Koji\\sources\\1355918908787527773-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Spiritual Communication: Fire of Flame Mountain",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Dispels enemies' buffs.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DISPEL_BUFFS",
+          "targets": {
+            "raw_wording": "Dispels enemies' buffs.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "chance_scope": "DETERMINISTIC",
+          "not_Expel_CC": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Kashin Koji",
+      "release_year": 2024,
+      "release_month": 10,
+      "role": "Vanguard",
+      "line": 24,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1355918908787527773",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940546137948191/1355918908787527773",
+      "raw_English_file": "Vanguard\\Kashin Koji\\sources\\1355918908787527773-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Spiritual Communication: Fire of Flame Mountain",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Restores 68 self fury, 30 for allies.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF_AND_ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "FURY_RESTORATION",
+          "raw_targets_and_amounts": "Restores 68 self fury, 30 for allies.",
+          "amounts": [
+            68,
+            30
+          ],
+          "avoid_double_counting_self": "Separate self and allies portions retained; no new reset/consumption rule."
+        }
+      ],
+      "domain_gaps": [
+        "DG-26"
+      ]
+    }
+  ],
+  "phase": "2024 RECONCILIATION",
+  "reconciliation_status": "COMPLETE",
+  "carried_residual_items": [],
+  "skill_structure": {
+    "source_card_Skill_title": "Fire of Flame Mountain",
+    "role_message_Special_title": "Spiritual Communication: Fire of Flame Mountain",
+    "Normal_Skill": {
+      "status": "MISSING",
+      "raw_section": null,
+      "source_issue": "S2024-02"
+    },
+    "Special_Skill": {
+      "status": "FOUND",
+      "name": "Spiritual Communication: Fire of Flame Mountain",
+      "relationship_of_extra_attack_section": "No additional named attack section found"
+    }
+  },
+  "asset_reuse": {
+    "pilot_assets_reused": 0,
+    "prior_assets_reused": 0,
+    "notes": "No2024 release is an identical previously acquired pilot release. Guide/Resources text reused by reference only."
+  },
+  "normalization_history": [
+    {
+      "phase": "2024 ACQUISITION",
+      "notes": [
+        {
+          "knowledge_status": "ACCUMULATED_CONFIRMED",
+          "note": "Raw English source and original assets remain separate. Generic Attack/Defense semantics, explicit duration overrides, source-Attack healing/Pierce/DoT and CC per-target/per-status base chance rules reuse accepted vocabulary."
+        },
+        {
+          "knowledge_status": "UNKNOWN",
+          "note": "Non-CC chance scopes and paired-roll relations are not inferred from plural wording. New kit-specific unresolved parameters remain in review ledger."
+        },
+        {
+          "knowledge_status": "PROJECT_EXISTING",
+          "note": "No new application stat/status/effect/alias created. Intake metadata is provisional, not NinjaDefinition."
+        }
+      ],
+      "snapshot": "batches/2024/reconciliation/before/Vanguard\\Kashin Koji\\manifest.json"
+    }
+  ],
+  "resolved_review_items": [
+    "R2024-06"
+  ],
+  "reconciliation": {
+    "batch_year": 2024,
+    "phase": "2024 RECONCILIATION",
+    "status": "COMPLETE",
+    "new2024_active_review_items": [],
+    "carried_residual_items": [],
+    "user_acceptance": "ACCEPTED",
+    "provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in this conversation",
+      "phase": "2024 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+      "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+      "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+      "application_changes_authorized": false
+    },
+    "resolved_review_items": [
+      "R2024-06"
+    ],
+    "acceptance_provenance": "batches/2024/acceptance/USER-ACCEPTANCE.json"
+  },
+  "semantic_review_status": "RECONCILED",
+  "reviewed_at": "2026-10-02",
+  "administrative_acceptance": {
+    "status": "ACCEPTED",
+    "provenance": "batches/2024/acceptance/USER-ACCEPTANCE.json"
+  }
+}

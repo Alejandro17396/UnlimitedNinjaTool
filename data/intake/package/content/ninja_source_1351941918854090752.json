@@ -1,0 +1,370 @@
+{
+  "schema_version": "0.3",
+  "kind": "ninja_definition",
+  "id": "ninja:source_1351941918854090752",
+  "name": "Hades",
+  "role": "ASSAULTER",
+  "combat_type": "TAIJUTSU",
+  "base_attributes": {
+    "force": {
+      "value": 45000,
+      "growth": 45
+    },
+    "chakra": {
+      "value": 25000,
+      "growth": 25
+    },
+    "agility": {
+      "value": 38000,
+      "growth": 38
+    },
+    "power": {
+      "value": 420000,
+      "growth": 42
+    }
+  },
+  "talent": {
+    "name": "Hades Sanctions",
+    "original_text": {
+      "text": "Hades Sanctions\nIncreases self agility, force, and hp, 86% speed, 75% damage rate, and 65% avoid injury.\nIncreases all allies' speed by 112%, attack by 25%, hp by 30%, damage rate by 30%, final damage by 20%, and defenses by 60%.\nDecreases enemies' attack and avoid injury by 20%.\nOnce per battle, reanimates with full hp.\nImmune to 15% attack reduction, 55% control rate, 150% reflect damage, s-super dodge, poisonous wind, weakened state, and death seed.",
+      "language": "en",
+      "provenance": "https://discord.com/channels/606786856411201566/1351941918854090752/1354145417633206404"
+    },
+    "effects": [
+      {
+        "id": "effect:intake:ninja_source_1351941918854090752:a50e30a20cb317d5:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 86.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 75.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 65.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, force, and hp, 86% speed, 75% damage rate, and 65% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351941918854090752:acb853e717109692:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 112.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 112%, attack by 25%, hp by 30%, damage rate by 30%, final damage by 20%, and defenses by 60%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351941918854090752:3711191284eabcb9:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 112%, attack by 25%, hp by 30%, damage rate by 30%, final damage by 20%, and defenses by 60%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351941918854090752:c6cce39bcd50e6a6:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 112%, attack by 25%, hp by 30%, damage rate by 30%, final damage by 20%, and defenses by 60%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351941918854090752:5b676b1888a0f857:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 112%, attack by 25%, hp by 30%, damage rate by 30%, final damage by 20%, and defenses by 60%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351941918854090752:a0dd078ca584007a:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:final_damage",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 20.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 112%, attack by 25%, hp by 30%, damage rate by 30%, final damage by 20%, and defenses by 60%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351941918854090752:0a266d13084a5850:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:physical_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:strategy_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 112%, attack by 25%, hp by 30%, damage rate by 30%, final damage by 20%, and defenses by 60%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351941918854090752:0326c18106e6a84d:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -20.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -20.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemies' attack and avoid injury by 20%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351941918854090752:f2867b61991e3a78:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack_reduction_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 15.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 55.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Immune to 15% attack reduction, 55% control rate, 150% reflect damage, s-super dodge, poisonous wind, weakened state, and death seed."
+      }
+    ],
+    "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown."
+  },
+  "skills": [
+    {
+      "name": "Sword of Hell",
+      "original_text": {
+        "text": "Sword of Hell\nAttacks all enemies with 300% growth rate.\nDeals 50% physical penetration damage to the highest hp enemy.\nImprisons the lowest hp enemy for 2 rounds.\nDispels debuffs for 2 random allies and buffs for 3 random enemies.\n1 random enemy enters upwind state for 2 rounds.\nEnemy assaulters enter weakened state for 2 rounds.\nHeals all allies with 50% rate.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351941918854090752/1354145417633206404"
+      },
+      "effects": [],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "id": "skill:ninja_source_1351941918854090752:1"
+    },
+    {
+      "name": "Great Eclipse of the Sun",
+      "original_text": {
+        "text": "Great Eclipse of the Sun\nAttacks all enemies with 330% growth rate.\nDeals a second 200% physical attack hit to the lowest hp enemy.\nBlinds the lowest hp enemy for 2 rounds.\nDispels debuffs for 3 random allies and buffs for 2 random enemies.\nAllies enter 20% shatter storm for 2 rounds.\nAlly supporters enter super dodge for 2 rounds.\nAllies gain 50% healing state for 2 rounds.\nRestores 68 self fury, 30 for allies.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351941918854090752/1354145417633206404"
+      },
+      "effects": [],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "id": "skill:ninja_source_1351941918854090752:2"
+    }
+  ],
+  "talent_awakenings": [
+    {
+      "stage": "AW1",
+      "name": "Talent Awakening 1",
+      "original_text": {
+        "text": "Talent Awakening 1\n\nIncreases self crit rate by 20%.\nImmune to super dodge and charm.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351941918854090752/1354145417633206404"
+      },
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:ninja_source_1351941918854090752:aw1",
+          "effects": [
+            {
+              "id": "effect:intake:ninja_source_1351941918854090752:2c63f11c6acef481:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:crit_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 20.0,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Increases self crit rate by 20%."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "biography": "Foolish and depraved sinners, you shall never see the sun again,suffer forever!",
+  "catalogue_identity": {
+    "namespace": "discord-role-thread",
+    "key": "1351941918854090752"
+  },
+  "release_year": 2022,
+  "release_month": 10,
+  "rating": "SSS"
+}

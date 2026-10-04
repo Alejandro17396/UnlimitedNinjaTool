@@ -1,0 +1,779 @@
+{
+  "release_month": 11,
+  "release_year": 2021,
+  "release_order_name": "Reanimated Hidan",
+  "intake_name": "Reanimated Hidan",
+  "role": "Supporter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457448641003720",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457448641003720",
+      "posted_at": "2025-10-16T18:59:55.212Z",
+      "raw_English_line": "Reanimated Hidan (November 2021)"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351937905966448660",
+      "message_id": "1356332794891997255",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937905966448660/1356332794891997255",
+      "posted_at": "2025-03-31T18:22:17.747Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351937905966448660",
+      "message_id": "1356388569735893037",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937905966448660/1356388569735893037",
+      "posted_at": "2025-03-31T22:03:55.506Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351937905966448660",
+      "message_id": "1356388622835912795",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937905966448660/1356388622835912795",
+      "posted_at": "2025-03-31T22:04:08.166Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "unknown-1.png",
+      "relative_path": "sources\\unknown-1.png",
+      "message_id": "1356388569735893037",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937905966448660/1356388569735893037",
+      "posted_at": "2025-03-31T22:03:55.506Z",
+      "attachment_id": "1356388569912184882",
+      "download_url": "https://cdn.discordapp.com/attachments/1351937905966448660/1356388569912184882/unknown-1.png?ex=6ac0d30b&is=6abf818b&hm=c518c91e2a11639ea55980a8ea0d9ff164200fddd59a0801b7b6215b975877c8&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351937905966448660/1356388569912184882/unknown-1.png",
+      "sha256": "ae57c5b8a62750832781205a32de1b0fae7a4139e125cae1aeb830526cc22a5d",
+      "bytes": 182997,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\unknown-1.png",
+      "format": "PNG",
+      "width": 384,
+      "height": 379,
+      "frames": 1
+    },
+    {
+      "filename": "Reanimated_Hidan_Satk.gif",
+      "relative_path": "skill\\Reanimated_Hidan_Satk.gif",
+      "message_id": "1356388622835912795",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937905966448660/1356388622835912795",
+      "posted_at": "2025-03-31T22:04:08.166Z",
+      "attachment_id": "1356388622579929148",
+      "download_url": "https://cdn.discordapp.com/attachments/1351937905966448660/1356388622579929148/Reanimated_Hidan_Satk.gif?ex=6ac0d318&is=6abf8198&hm=adf0e953fcbb5a1a16a428e1f94b2732c1fb0c9d51c53d0655cf91c99527dc22&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351937905966448660/1356388622579929148/Reanimated_Hidan_Satk.gif",
+      "sha256": "9b326c9399aa297be359af0219516a1029540d0aee868299fd7d07399a85a308",
+      "bytes": 12786586,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Reanimated_Hidan_Satk.gif",
+      "format": "GIF",
+      "width": 1258,
+      "height": 648,
+      "frames": 102
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-07",
+    "DG-08",
+    "DG-23",
+    "DG-32"
+  ],
+  "source_issues": [],
+  "thread_name": "Reanimated Hidan",
+  "thread_id": "1351937905966448660",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900359312015431",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1356332794891997255",
+      "postedAt": "2025-03-31T18:22:17.747Z",
+      "downloads": [],
+      "messageLink": "https://discord.com/channels/606786856411201566/1351937905966448660/1356332794891997255",
+      "raw_English_file": "sources\\1356332794891997255-raw-English.txt",
+      "sha256": "ea9d45677588211b2a589c15cfb88349067e6dbc9dcaeff941dc5eced81cee8d",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "ninja": "Reanimated Hidan",
+      "release_year": 2021,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 2,
+      "raw_English": "Increases self agility, chakra, and hp (60%), 92% speed, 65% damage rate, and 65% avoid injury.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937905966448660/1356332794891997255",
+      "message_id": "1356332794891997255",
+      "raw_English_file": "Supporter\\Reanimated Hidan\\sources\\1356332794891997255-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "Retained pilot clarification; VOCABULARY.md"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "chakra",
+          "canonical_concept": "Chakra",
+          "identity": "stat:chakra",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "60%",
+        "92%",
+        "65%",
+        "65%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Reanimated Hidan",
+      "release_year": 2021,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 116%, hp by 40%, attack by 25%, final damage reduction by 15%, and ally vanguard and assaulters' block rate by 35% (can exceed cap).",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937905966448660/1356332794891997255",
+      "message_id": "1356332794891997255",
+      "raw_English_file": "Supporter\\Reanimated Hidan\\sources\\1356332794891997255-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "final damage reduction",
+          "canonical_concept": "Final Damage Reduction",
+          "identity": "stat:final_damage_reduction",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "block rate",
+          "canonical_concept": "Block Rate",
+          "identity": "stat:block_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Attack is the generic modifier affecting Physical Attack and Strategy Attack; raw scalar/target retained. No application propagation implemented.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "Pilot / user2020section25 / DG-01"
+        },
+        {
+          "rule_id": "K23",
+          "interpretation": "Block Rate is opposed by S.Attack, which is distinct from Attack and Strategy Attack. Explicit over-cap values are not clamped.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K23"
+        }
+      ],
+      "percent_literals": [
+        "116%",
+        "40%",
+        "25%",
+        "15%",
+        "35%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Reanimated Hidan",
+      "release_year": 2021,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 4,
+      "raw_English": "Decreases enemy damage rate (vanguard/assaulter/support) by 25/50/30%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937905966448660/1356332794891997255",
+      "message_id": "1356332794891997255",
+      "raw_English_file": "Supporter\\Reanimated Hidan\\sources\\1356332794891997255-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "25/50/30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Reanimated Hidan",
+      "release_year": 2021,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 5,
+      "raw_English": "Once per battle, reanimates with 80% hp.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937905966448660/1356332794891997255",
+      "message_id": "1356332794891997255",
+      "raw_English_file": "Supporter\\Reanimated Hidan\\sources\\1356332794891997255-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Revival/reanimation once per battle at stated80% HP; known mechanic, application gap DG-07.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "Retained pilot / DG-07"
+        }
+      ],
+      "percent_literals": [
+        "80%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Reanimated Hidan",
+      "release_year": 2021,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 6,
+      "raw_English": "Increases self hp by 30%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937905966448660/1356332794891997255",
+      "message_id": "1356332794891997255",
+      "raw_English_file": "Supporter\\Reanimated Hidan\\sources\\1356332794891997255-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Reanimated Hidan",
+      "release_year": 2021,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 7,
+      "raw_English": "Immune to 30% penetration damage, seal, blind, and death seed.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937905966448660/1356332794891997255",
+      "message_id": "1356332794891997255",
+      "raw_English_file": "Supporter\\Reanimated Hidan\\sources\\1356332794891997255-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "penetration damage",
+          "canonical_concept": "Pierce / Penetration Damage",
+          "identity": "PIERCE mechanic",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "K18"
+        },
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "blind",
+          "canonical_concept": "Blind",
+          "identity": "status:blind",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "seal",
+          "canonical_concept": "Seal",
+          "identity": "status:seal",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "K09"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K09",
+          "interpretation": "Seal is uncleansable; prevents Special Skill and forces Normal behavior, distinct from Silence.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K09"
+        },
+        {
+          "rule_id": "K19",
+          "interpretation": "Incoming Pierce/Penetration damage -30%; not30% chance, Reflect Resistance or generic FDR.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K19",
+          "resistance_percent": 30
+        }
+      ],
+      "percent_literals": [
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Reanimated Hidan",
+      "release_year": 2021,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 10,
+      "raw_English": "Increases fire and earth chakra allies' CC resistance by 25%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937905966448660/1356332794891997255",
+      "message_id": "1356332794891997255",
+      "raw_English_file": "Supporter\\Reanimated Hidan\\sources\\1356332794891997255-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "CC resistance",
+          "canonical_concept": "CC Resistance",
+          "identity": "stat:control_resistance",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "earth",
+          "canonical_concept": "Earth",
+          "identity": "Nature EARTH",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        },
+        {
+          "raw_term": "fire",
+          "canonical_concept": "Fire",
+          "identity": "Nature FIRE",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "crates/domain/src/lib.rs:56; build-assigned Nature semantics from pilot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "25%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Reanimated Hidan",
+      "release_year": 2021,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 14,
+      "raw_English": "120% rate bleed enemies for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937905966448660/1356332794891997255",
+      "message_id": "1356332794891997255",
+      "raw_English_file": "Supporter\\Reanimated Hidan\\sources\\1356332794891997255-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "bleed",
+          "canonical_concept": "Bleed",
+          "identity": "status:bleed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K20",
+          "interpretation": "DoT uses source Attack at affected turn start. Rate is damage coefficient, not CC application probability. Split/Scorching Flame/Burst/Safeguard/Bleed are cleansable; Incinerate uncleansable. Recovery ordering UNKNOWN.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K20"
+        }
+      ],
+      "percent_literals": [
+        "120%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Reanimated Hidan",
+      "release_year": 2021,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 15,
+      "raw_English": "90% rate to chaos and 100% rate to disable enemies for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937905966448660/1356332794891997255",
+      "message_id": "1356332794891997255",
+      "raw_English_file": "Supporter\\Reanimated Hidan\\sources\\1356332794891997255-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "chaos",
+          "canonical_concept": "Chaos",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "K06"
+        },
+        {
+          "raw_term": "disable",
+          "canonical_concept": "Petrification",
+          "identity": null,
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "C2021-05; 2021 RECONCILIATION"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K05",
+          "interpretation": "Any stated CC application rate is BASE chance before Control Rate/CC Resistance; independent per target and per status. Preserve raw target/duration including chances above100%; do not clamp. Buff/penetration proc scopes separately unresolved.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K05"
+        },
+        {
+          "rule_id": "K06",
+          "interpretation": "Chaos stays a distinct cleansable self-attack CC. Charm does not become Chaos identity.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K06"
+        },
+        {
+          "rule_id": "C2021-05",
+          "knowledge_status": "USER_CONFIRMED",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2021 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              6
+            ],
+            "message_id": null,
+            "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+          },
+          "interpretation": "Petrification is a distinct cleansable turn-loss crowd-control status. Preserve source immunity/application context.",
+          "canonical_status": "Petrification",
+          "removal_policy": "CLEANSABLE",
+          "turn_behavior": "LOSE_TURN",
+          "source_action": "APPLY_STATUS"
+        }
+      ],
+      "percent_literals": [
+        "90%",
+        "100%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Reanimated Hidan",
+      "release_year": 2021,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 16,
+      "raw_English": "Applies painful will to enemy assaulters for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937905966448660/1356332794891997255",
+      "message_id": "1356332794891997255",
+      "raw_English_file": "Supporter\\Reanimated Hidan\\sources\\1356332794891997255-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "painful will",
+          "canonical_concept": "Painful Will",
+          "identity": "status:painful_will",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Reanimated Hidan",
+      "release_year": 2021,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 17,
+      "raw_English": "Increases ally vanguard speed by 40% for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937905966448660/1356332794891997255",
+      "message_id": "1356332794891997255",
+      "raw_English_file": "Supporter\\Reanimated Hidan\\sources\\1356332794891997255-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "40%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Reanimated Hidan",
+      "release_year": 2021,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 18,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351937905966448660/1356332794891997255",
+      "message_id": "1356332794891997255",
+      "raw_English_file": "Supporter\\Reanimated Hidan\\sources\\1356332794891997255-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Fury is a resource, not one of the six global damage modifiers; restoration/reduction numbers are resource amounts as stated.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "K26 / raw source"
+        }
+      ],
+      "percent_literals": [],
+      "duration_literal": []
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900359312015431",
+    "thread_id": "1351937905966448660",
+    "thread_name": "Reanimated Hidan",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900359312015431/1351937905966448660",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356333292521001172",
+      "postedAt": "2025-03-31T18:24:16.391Z",
+      "excludedLanguage": "Spanish duplicate",
+      "downloads": [],
+      "messageLink": "https://discord.com/channels/606786856411201566/1351937905966448660/1356333292521001172"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "skill_name": "FOUND",
+    "talent_name": "FOUND",
+    "talent_awakening": "FOUND",
+    "skill_awakening": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "separate_awakening_image": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "core_source_set": "COMPLETE"
+  },
+  "portrait": {
+    "status": "EXTRACTED",
+    "relative_path": "portrait\\Reanimated Hidan portrait.png",
+    "source_relative_path": "sources\\unknown-1.png",
+    "source_sha256": "ae57c5b8a62750832781205a32de1b0fae7a4139e125cae1aeb830526cc22a5d",
+    "sha256": "4c9aafed337f1fac5c8128c698720c66a136f10956a06fa3e468420426c6539d",
+    "crop_box": [
+      23,
+      24,
+      99,
+      91
+    ],
+    "method": "Individually inspected portrait region; PIL crop; no resizing or original rewrite.",
+    "derivative": true
+  },
+  "image_reading": {
+    "name": "Reanimated Hidan",
+    "type": "Genjutsu",
+    "formation": "Support",
+    "bio": "Your pain will be deep in my body... which makes me really...... very comfortable! Mr Daimon!! hahahaha",
+    "talent": "Immortality",
+    "skill": "Jujutsu: Shiji Hyketsu",
+    "language": "English",
+    "source_relative_path": "sources\\unknown-1.png",
+    "source_message_link": "https://discord.com/channels/606786856411201566/1351937905966448660/1356388569735893037",
+    "source_sha256": "ae57c5b8a62750832781205a32de1b0fae7a4139e125cae1aeb830526cc22a5d",
+    "reading_method": "Manual visual inspection; original authoritative for every visible field.",
+    "rating": "SSS",
+    "base_stats": {
+      "Force": {
+        "value": 25000,
+        "Growth Rate": 25
+      },
+      "Chakra": {
+        "value": 36000,
+        "Growth Rate": 36
+      },
+      "Agility": {
+        "value": 40000,
+        "Growth Rate": 40
+      },
+      "HP": {
+        "value": 440000,
+        "Growth Rate": 44
+      }
+    }
+  },
+  "captured_sections": [
+    {
+      "raw_heading": "Immortality",
+      "kind": "TALENT",
+      "start_line": 1,
+      "end_line": 8,
+      "raw_English": "Immortality\nIncreases self agility, chakra, and hp (60%), 92% speed, 65% damage rate, and 65% avoid injury.\nIncreases all allies' speed by 116%, hp by 40%, attack by 25%, final damage reduction by 15%, and ally vanguard and assaulters' block rate by 35% (can exceed cap).\nDecreases enemy damage rate (vanguard/assaulter/support) by 25/50/30%.\nOnce per battle, reanimates with 80% hp.\nIncreases self hp by 30%.\nImmune to 30% penetration damage, seal, blind, and death seed.\n",
+      "source_message": "https://discord.com/channels/606786856411201566/1351937905966448660/1356332794891997255"
+    },
+    {
+      "raw_heading": "Talent Awakening 1",
+      "kind": "TALENT_AWAKENING",
+      "start_line": 9,
+      "end_line": 11,
+      "raw_English": "Talent Awakening 1\nIncreases fire and earth chakra allies' CC resistance by 25%.\n",
+      "source_message": "https://discord.com/channels/606786856411201566/1351937905966448660/1356332794891997255"
+    },
+    {
+      "raw_heading": "Jujutsu: Shiji Hyketsu",
+      "kind": "SKILL",
+      "start_line": 12,
+      "end_line": 18,
+      "raw_English": "Jujutsu: Shiji Hyketsu\nAttacks enemies with 350% growth rate.\n120% rate bleed enemies for 2 rounds.\n90% rate to chaos and 100% rate to disable enemies for 2 rounds.\nApplies painful will to enemy assaulters for 2 rounds.\nIncreases ally vanguard speed by 40% for 2 rounds.\nRestores 68 self fury, 30 for allies.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351937905966448660/1356332794891997255"
+    }
+  ],
+  "base_skill_names": [
+    "Jujutsu: Shiji Hyketsu"
+  ],
+  "image_skill_name": "Jujutsu: Shiji Hyketsu",
+  "talent_name": "Immortality",
+  "residual_review_items": [],
+  "interpretation_status": "RECONCILED_CONFIRMED_SEMANTICS",
+  "review_status_reason": "User accepted the 2021 batch closure with non-blocking residual unknowns. Confirmed semantics and provisional interpretations retain their existing provenance.",
+  "recognized_term_count": 26,
+  "research_references": [
+    "batches\\2021\\research\\2021-auxiliary-evidence.json",
+    "batches\\2021\\vocabulary-evidence.json"
+  ],
+  "acquisition_review_items": [
+    "R2021-05"
+  ],
+  "resolved_review_items": [
+    "R2021-05"
+  ],
+  "partially_resolved_review_items": [],
+  "reconciliation": {
+    "run_id": "2021-RECONCILIATION-2026-10-02",
+    "date": "2026-10-02",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "user_acceptance": "ACCEPTED",
+    "provenance_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md",
+    "knowledge_rules_file": "batches/2021/reconciliation/confirmed-rules.json",
+    "original_question_history": "batches/2021/reconciliation/review-resolution-history.json",
+    "review_decisions": [
+      {
+        "id": "R2021-05",
+        "status": "RESOLVED",
+        "resolution_rule_ids": [
+          "C2021-05"
+        ],
+        "active_details": []
+      }
+    ],
+    "active_review_questions": [],
+    "active_residual_questions": 0,
+    "blocking_review_questions": 0,
+    "no_application_import": true,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "source_issues_preserved": [],
+    "general_normalization_rules": [
+      "C2021-10",
+      "C2021-12",
+      "C2021-13"
+    ],
+    "history_snapshot": "batches/2021/reconciliation/pre-reconciliation/Supporter\\Reanimated Hidan\\manifest.json",
+    "acceptance_provenance": {
+      "knowledge_status": "USER_CONFIRMED",
+      "source": "Direct user acceptance in current conversation",
+      "phase": "2021 ADMINISTRATIVE CLOSURE",
+      "date": "2026-10-02",
+      "recorded_at_utc": "2026-10-02T13:28:25.288971+00:00",
+      "user_acceptance": "ACCEPTED",
+      "acquisition": "COMPLETE",
+      "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+      "active_residual_2020_questions": 4,
+      "active_residual_2021_questions": 6,
+      "blocking_review_questions": 0,
+      "known_domain_gaps": 33,
+      "ready_to_proceed_to_2022_acquisition": "YES",
+      "next_year_authorized": false,
+      "next_year_started": false,
+      "residual_policy": "Keep residual UNKNOWN details and USER_PROVISIONAL interpretations separate from confirmed vocabulary. Do not investigate residuals separately. When future batch official evidence resolves a residual: capture evidence, resolve residual, update vocabulary if appropriate, retroactively patch affected Intake manifests, preserving provenance and history.",
+      "evidence_file": "batches/2021/acceptance/USER-ACCEPTANCE.md"
+    }
+  },
+  "reviewed_at": "2026-10-02"
+}

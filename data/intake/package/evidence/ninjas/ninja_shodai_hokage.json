@@ -1,0 +1,1969 @@
+{
+  "release_month": 1,
+  "release_year": 2023,
+  "release_order_name": "First Hokage",
+  "intake_name": "First Hokage",
+  "role": "Assaulter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457505922748537",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+      "posted_at": "2025-10-16T19:00:08.869Z",
+      "capture_scope": "January–December 2023 excerpt",
+      "capture_method": "read-only rendered Discord DOM; accessibility separator-only comma lines excluded",
+      "raw_file": "batches\\2023\\research\\Release Order 2023 raw English.txt",
+      "raw_sha256": "49d2cff4d97b43948b0da78448f20240abf92a07bb887382edd01010be2980bd",
+      "raw_English_line": "First Hokage (January 2023)"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351942466969931907",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "posted_at": "2025-03-25T17:13:41.515Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351942466969931907",
+      "message_id": "1356383635112071191",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1356383635112071191",
+      "posted_at": "2025-03-31T21:44:19.000Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351942466969931907",
+      "message_id": "1356383675184320563",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1356383675184320563",
+      "posted_at": "2025-03-31T21:44:28.554Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "824688909928759296",
+      "message_id": "1386302202704039978",
+      "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1386302202704039978",
+      "posted_at": "2025-06-22T11:10:01.374Z",
+      "purpose": "Auxiliary official evidence"
+    },
+    {
+      "channel_id": "824688909928759296",
+      "message_id": "1113517093875372042",
+      "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1113517093875372042",
+      "posted_at": "2023-05-31T17:19:23.327Z",
+      "purpose": "Auxiliary official evidence"
+    },
+    {
+      "channel_id": "824688909928759296",
+      "message_id": "1111967143127425024",
+      "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1111967143127425024",
+      "posted_at": "2023-05-27T10:40:26.272Z",
+      "purpose": "Auxiliary official evidence"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "First_Hokage_GR.png",
+      "relative_path": "sources\\First_Hokage_GR.png",
+      "message_id": "1356383635112071191",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1356383635112071191",
+      "posted_at": "2025-03-31T21:44:19.000Z",
+      "attachment_id": "1356383635313393806",
+      "download_url": "https://cdn.discordapp.com/attachments/1351942466969931907/1356383635313393806/First_Hokage_GR.png?ex=6ac0ce73&is=6abf7cf3&hm=eeee34a70321c5143a3d433c9608a8c42d40e78f58e231138dfe48d966ac9701&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351942466969931907/1356383635313393806/First_Hokage_GR.png",
+      "sha256": "5fb449f43ce98832d2508d279e37649cc4f383171ae7034f8cb4520fe93d43eb",
+      "bytes": 140733,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\First_Hokage_GR.png",
+      "format": "PNG",
+      "width": 396,
+      "height": 386,
+      "frames": 1
+    },
+    {
+      "filename": "First_Hokage_Skill.gif",
+      "relative_path": "skill\\First_Hokage_Skill.gif",
+      "message_id": "1356383675184320563",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1356383675184320563",
+      "posted_at": "2025-03-31T21:44:28.554Z",
+      "attachment_id": "1356383675062812812",
+      "download_url": "https://cdn.discordapp.com/attachments/1351942466969931907/1356383675062812812/First_Hokage_Skill.gif?ex=6ac0ce7c&is=6abf7cfc&hm=c6d3c7363a9aff5bc9b08f134323aae2710560418057a6897aa6dd6db7bfa10a&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351942466969931907/1356383675062812812/First_Hokage_Skill.gif",
+      "sha256": "df2ea598302e9cb3354d12ff151682611f37ecdf06df3c43ea6e68618a4737e8",
+      "bytes": 15937607,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\First_Hokage_Skill.gif",
+      "format": "GIF",
+      "width": 1000,
+      "height": 517,
+      "frames": 114
+    },
+    {
+      "filename": "image-7.png",
+      "relative_path": "sources\\image-7.png",
+      "message_id": "1111967143127425024",
+      "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1111967143127425024",
+      "posted_at": "2023-05-27T10:40:26.272Z",
+      "attachment_id": "1111967142691221624",
+      "download_url": "https://cdn.discordapp.com/attachments/824688909928759296/1111967142691221624/image-7.png?ex=6ac0db9a&is=6abf8a1a&hm=4b95809b014c7fafd88ab104fd270e421f480c6b95893c68a0509fc10df94a60&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/824688909928759296/1111967142691221624/image-7.png",
+      "sha256": "f77c1210ec688e5358f65f59e09bdfe95f0681ef3037aa987325ee14b4b7a7af",
+      "bytes": 421158,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\image-7.png",
+      "purpose": null,
+      "format": "PNG",
+      "width": 666,
+      "height": 461,
+      "frames": 1
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-17",
+    "DG-18",
+    "DG-33"
+  ],
+  "source_issues": [
+    "S2023-01",
+    "S2023-02",
+    "S2023-04",
+    "S2023-05",
+    "S2023-06",
+    "S2023-09"
+  ],
+  "thread_name": "Shodai Hokage",
+  "thread_id": "1351942466969931907",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900295592017944",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1354141202970312819",
+      "postedAt": "2025-03-25T17:13:41.515Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "downloads": [],
+      "raw_English_file": "sources\\1354141202970312819-raw-English.txt",
+      "sha256": "e1d4cdf134d917ea14c86e0ed4603af972e4a1abf94e9f88113085c886ddb571",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    },
+    {
+      "messageId": "1386302202704039978",
+      "postedAt": "2025-06-22T11:10:01.374Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/824688909928759296/1386302202704039978",
+      "raw_English_file": "sources\\1386302202704039978-raw-English.txt",
+      "sha256": "cf178c96a322b2c5645267bbabebfd7b412aa700c3584ce53d15b7a9583d3915",
+      "capture_method": "Rendered English auxiliary message; localized edit marker/date and separator-only accessibility comma lines excluded.",
+      "source_channel_id": "824688909928759296",
+      "purpose": "auxiliary official evidence"
+    },
+    {
+      "messageId": "1113517093875372042",
+      "postedAt": "2023-05-31T17:19:23.327Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/824688909928759296/1113517093875372042",
+      "raw_English_file": "sources\\1113517093875372042-raw-English.txt",
+      "sha256": "1d8efbcb25951a44a14acf4e86324f6b4dde2e1c8ac41a56a7d080091a03e5fb",
+      "capture_method": "Rendered English auxiliary message; localized edit marker/date and separator-only accessibility comma lines excluded.",
+      "source_channel_id": "824688909928759296",
+      "purpose": "auxiliary official evidence"
+    },
+    {
+      "messageId": "1111967143127425024",
+      "postedAt": "2023-05-27T10:40:26.272Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/824688909928759296/1111967143127425024",
+      "raw_English_file": "sources\\1111967143127425024-raw-English.txt",
+      "sha256": "96108c9736c38123a45e115208d4823d27d06e3fcf2e22172b7ad0d2c74c412a",
+      "capture_method": "Rendered English auxiliary message; localized edit marker/date and separator-only accessibility comma lines excluded.",
+      "source_channel_id": "824688909928759296",
+      "purpose": "auxiliary official evidence"
+    }
+  ],
+  "normalized_notes": [
+    {
+      "interpretation": "Attack is the general Physical + Strategy modifier; Defense affects both defenses. No application propagation implemented.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "On attack received: self CURRENT ABSOLUTE HP > attacker grants all allies Defense +90%; < grants all allies Avoid Injury Rate +30%; equality UNKNOWN (U2020-01).",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Talent Awakening 3 explicitly cancels Talent Awakening 2; do not apply both as simultaneous additive clauses.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Immune to 10% enemy attack uses the existing Weaken Enemy Attack wording; it is distinct from Attack Reduction Resistance.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Direct heal 100% uses source Attack; group non-CC probability scopes remain UNKNOWN.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900295592017944",
+    "thread_id": "1351942466969931907",
+    "thread_name": "Shodai Hokage",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900295592017944/1351942466969931907",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "raw_section_headings": [
+    "Talent Awakening 1",
+    "Talent Awakening 2",
+    "Talent Awakening 3"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 2,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "normal_skill": "MISSING / UNRESOLVED",
+    "full_skill_name": "MISSING / UNRESOLVED",
+    "core_source_set": "COMPLETE",
+    "core_source_set_definition": "English kit + main stats card + original GIF + derived portrait; source omissions still explicit."
+  },
+  "portrait": {
+    "relative_path": "portrait\\First Hokage portrait.png",
+    "sha256": "e31d303faeda70d63b99ebfa889018ab6c510b8f3d3ba813d27549b7b5e898d5",
+    "original_relative_path": "sources\\First_Hokage_GR.png",
+    "original_sha256": "5fb449f43ce98832d2508d279e37649cc4f383171ae7034f8cb4520fe93d43eb",
+    "original_message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1356383635112071191",
+    "crop_box_xyxy": [
+      30,
+      33,
+      103,
+      94
+    ],
+    "method": "Lossless derivative crop; coordinates individually selected after visual inspection of each source layout. Original unchanged."
+  },
+  "base_information": {
+    "card_name": "First Hokage",
+    "Type": "Taijutsu",
+    "Formation": "Assaulter",
+    "Rating": "SR",
+    "Source": "Other",
+    "evidence": "sources\\First_Hokage_GR.png",
+    "source_sha256": "5fb449f43ce98832d2508d279e37649cc4f383171ae7034f8cb4520fe93d43eb",
+    "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1356383635112071191",
+    "capture_method": "Manual image reading verified with enlarged source stat rows; role additionally demonstrated by role-channel thread."
+  },
+  "stats": {
+    "Force": {
+      "value": 42000,
+      "Growth Rate": 42,
+      "source_asset": "sources\\First_Hokage_GR.png",
+      "source_sha256": "5fb449f43ce98832d2508d279e37649cc4f383171ae7034f8cb4520fe93d43eb"
+    },
+    "Chakra": {
+      "value": 20000,
+      "Growth Rate": 20,
+      "source_asset": "sources\\First_Hokage_GR.png",
+      "source_sha256": "5fb449f43ce98832d2508d279e37649cc4f383171ae7034f8cb4520fe93d43eb"
+    },
+    "Agility": {
+      "value": 38000,
+      "Growth Rate": 38,
+      "source_asset": "sources\\First_Hokage_GR.png",
+      "source_sha256": "5fb449f43ce98832d2508d279e37649cc4f383171ae7034f8cb4520fe93d43eb"
+    },
+    "HP": {
+      "value": 500000,
+      "Growth Rate": 50,
+      "source_asset": "sources\\First_Hokage_GR.png",
+      "source_sha256": "5fb449f43ce98832d2508d279e37649cc4f383171ae7034f8cb4520fe93d43eb"
+    }
+  },
+  "card_titles": {
+    "Talent": "Wooden Shield",
+    "Skill": "Wood Style Wooden Dun",
+    "source_asset": "sources\\First_Hokage_GR.png",
+    "clipped_or_variant": true
+  },
+  "name_variants": {
+    "Release Order": "First Hokage",
+    "role_thread": "Shodai Hokage",
+    "card": "First Hokage",
+    "scope": "SOURCE_IDENTITY_VARIATION_ONLY; no global stat/effect aliases"
+  },
+  "skill_structure": {
+    "normal_skill": "MISSING / UNRESOLVED",
+    "special_skill": {
+      "name": null,
+      "raw_section_title": "[Skill]",
+      "evidence": "Primary role message + card Skill field"
+    },
+    "no_arbitrary_simultaneous_variants": true
+  },
+  "structured_extraction": [
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 1,
+      "raw_English": "[Talent]",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "TALENT",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 2,
+      "raw_English": "Increases self agility, force, and hp (60%), 86% speed, 70% damage rate, and 70% avoid injury.",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "force",
+          "canonical_concept": "Force",
+          "current_application_identity": "stat:force",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "current_application_identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases self agility, force, and hp (60%), 86% speed, 70% damage rate, and 70% avoid injury.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases self agility, force, and hp (60%), 86% speed, 70% damage rate, and 70% avoid injury."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 116%, hp by 40%, avoid injury by 40%, final damage reduction by 30%, and control resistance by 15%.",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "final damage reduction",
+          "canonical_concept": "Final Damage Reduction",
+          "current_application_identity": "stat:final_damage_reduction",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "control resistance",
+          "canonical_concept": "CC Resistance",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases all allies' speed by 116%, hp by 40%, avoid injury by 40%, final damage reduction by 30%, and control resistance by 15%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases all allies' speed by 116%, hp by 40%, avoid injury by 40%, final damage reduction by 30%, and control resistance by 15%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 4,
+      "raw_English": "Decreases enemies' attack by 30%, damage rate by 30%, and punch rate by 30%.",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Decreases enemies' attack by 30%, damage rate by 30%, and punch rate by 30%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Decreases enemies' attack by 30%, damage rate by 30%, and punch rate by 30%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 5,
+      "raw_English": "After being attacked, 30% chance for ally supporters to enter super dodge for 2 rounds.",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "super dodge",
+          "canonical_concept": "Super Dodge",
+          "current_application_identity": "status:super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [
+        {
+          "base_application_chance_percent": 30,
+          "chance_scope": "SHARED_ACTIVATION",
+          "effect": "Super Dodge",
+          "eligible_targets": "ALLY_SUPPORTERS",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "targets": {
+        "raw_wording": "After being attacked, 30% chance for ally supporters to enter super dodge for 2 rounds.",
+        "roles": [
+          "supporters"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "AFTER_BEING_ATTACKED",
+        "exact_raw_clause": "After being attacked, 30% chance for ally supporters to enter super dodge for 2 rounds."
+      },
+      "resolved_review_items": [
+        "R2023-01"
+      ],
+      "reconciliation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      }
+    },
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 6,
+      "raw_English": "Immune to 10% enemy attack, 55% control rate, death seed, freeze, fury reduction, and weakened state.",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "weakened state",
+          "canonical_concept": "Weakened State",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "current_application_identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "freeze",
+          "canonical_concept": "Freeze",
+          "current_application_identity": "status:freeze",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "55% control rate",
+          "canonical_concept": "CC Resistance",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "magnitude_percentage_points": 55,
+          "evidence": "Existing Immune to X% control rate alias."
+        },
+        {
+          "raw_term": "Immune to 10% enemy attack",
+          "canonical_concept": "Weaken Enemy Attack",
+          "current_application_identity": "stat:weaken_enemy_attack",
+          "classification": "KNOWN_ALIAS",
+          "magnitude_percentage_points": 10,
+          "evidence": "Existing alias, distinct from Attack Reduction Resistance."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Immune to 10% enemy attack, 55% control rate, death seed, freeze, fury reduction, and weakened state.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Immune to 10% enemy attack, 55% control rate, death seed, freeze, fury reduction, and weakened state."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 9,
+      "raw_English": "Talent Awakening 1",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "AWAKENING",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 11,
+      "raw_English": "When attacked, if self hp is higher than the attacker's, increases all allies' defenses by 90%.",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "AWAKENING",
+      "awakening": "Talent Awakening 1",
+      "recognized_terms": [
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "When attacked, if self hp is higher than the attacker's, increases all allies' defenses by 90%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "hp_comparison": {
+        "basis": "CURRENT_ABSOLUTE_HP",
+        "tie_equality": "UNKNOWN",
+        "residual_item": "U2020-01",
+        "no_percentage_tiebreak": true
+      },
+      "trigger": {
+        "source_wording": "AFTER_BEING_ATTACKED; self CURRENT_ABSOLUTE_HP compare attacker",
+        "exact_raw_clause": "When attacked, if self hp is higher than the attacker's, increases all allies' defenses by 90%."
+      },
+      "duration_normalized": {
+        "rounds": 2,
+        "source_duration": "OMITTED",
+        "evidence": "VOCABULARY C2021-13 USER_CONFIRMED applied-effect historical default; explicit source duration overrides."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 12,
+      "raw_English": "If self hp is lower, increases all allies' avoid injury by 30%.",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "AWAKENING",
+      "awakening": "Talent Awakening 1",
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "If self hp is lower, increases all allies' avoid injury by 30%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "hp_comparison": {
+        "basis": "CURRENT_ABSOLUTE_HP",
+        "tie_equality": "UNKNOWN",
+        "residual_item": "U2020-01",
+        "no_percentage_tiebreak": true
+      },
+      "trigger": {
+        "source_wording": "AFTER_BEING_ATTACKED; self CURRENT_ABSOLUTE_HP compare attacker",
+        "exact_raw_clause": "If self hp is lower, increases all allies' avoid injury by 30%."
+      },
+      "duration_normalized": {
+        "rounds": 2,
+        "source_duration": "OMITTED",
+        "evidence": "VOCABULARY C2021-13 USER_CONFIRMED applied-effect historical default; explicit source duration overrides."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 15,
+      "raw_English": "Talent Awakening 2",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "AWAKENING",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 17,
+      "raw_English": "When attacked, reduces all allies' aid rate by 100%.",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "AWAKENING",
+      "awakening": "Talent Awakening 2",
+      "recognized_terms": [
+        {
+          "raw_term": "aid rate",
+          "canonical_concept": "Aid Rate",
+          "current_application_identity": "stat:aid_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "When attacked, reduces all allies' aid rate by 100%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "AFTER_BEING_ATTACKED",
+        "exact_raw_clause": "When attacked, reduces all allies' aid rate by 100%."
+      },
+      "duration_normalized": {
+        "rounds": 2,
+        "source_duration": "OMITTED",
+        "evidence": "VOCABULARY C2021-13 USER_CONFIRMED applied-effect historical default; explicit source duration overrides."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 20,
+      "raw_English": "Talent Awakening 3",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "AWAKENING",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 22,
+      "raw_English": "Cancels Talent Awakening 2.",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "AWAKENING",
+      "awakening": "Talent Awakening 3",
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Cancels Talent Awakening 2.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "awakening_composition": {
+        "action": "CANCEL",
+        "clause": "Talent Awakening 2",
+        "not_additive_duplicate": true,
+        "knowledge_status": "SOURCE_EXPLICIT"
+      },
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Cancels Talent Awakening 2."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 25,
+      "raw_English": "[Skill]",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 26,
+      "raw_English": "Attacks enemies with 420% growth rate.",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Attacks enemies with 420% growth rate.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "damage_component": {
+        "category": "DIRECT",
+        "coefficient_percent": 420,
+        "basis": "NORMAL_OFFENSIVE_BASIS",
+        "target_wording": "Attacks enemies with 420% growth rate.",
+        "coefficient_is_skill_growth_not_a_stat": true
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Attacks enemies with 420% growth rate."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 27,
+      "raw_English": "Heals all allies with 100% rate.",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Heals all allies with 100% rate.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "healing": {
+        "coefficient_percent": 100,
+        "base": "SOURCE_ATTACK",
+        "target": "ALL_ALLIES",
+        "application_chances_separate": [],
+        "not_Healing_Rate_stat": true,
+        "knowledge_status": "SOURCE_EXPLICIT + USER_CONFIRMED"
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Heals all allies with 100% rate."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 28,
+      "raw_English": "Enemy vanguard enters heal forbid for 2 rounds.",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "heal forbid",
+          "canonical_concept": "Untreatment State",
+          "current_application_identity": "status:heal_forbid",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Enemy vanguard enters heal forbid for 2 rounds.",
+        "roles": [
+          "vanguard"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Enemy vanguard enters heal forbid for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 29,
+      "raw_English": "Increases ally vanguard's defenses by 200% for 2 rounds.",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases ally vanguard's defenses by 200% for 2 rounds.",
+        "roles": [
+          "vanguard"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Increases ally vanguard's defenses by 200% for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 30,
+      "raw_English": "Ally vanguard enters bond state for 2 rounds.",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "bond state",
+          "canonical_concept": "Bond State",
+          "current_application_identity": "status:bond",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Ally vanguard enters bond state for 2 rounds.",
+        "roles": [
+          "vanguard"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Ally vanguard enters bond state for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 31,
+      "raw_English": "Enemy assaulters enter weakened state for 2 rounds.",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "weakened state",
+          "canonical_concept": "Weakened State",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Enemy assaulters enter weakened state for 2 rounds.",
+        "roles": [
+          "assaulters"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Enemy assaulters enter weakened state for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 32,
+      "raw_English": "Decreases enemy assaulters' avoid injury by 50% for 2 rounds.",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Decreases enemy assaulters' avoid injury by 50% for 2 rounds.",
+        "roles": [
+          "assaulters"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Decreases enemy assaulters' avoid injury by 50% for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 33,
+      "raw_English": "Ally assaulters enter pyroblast for 2 rounds.",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "pyroblast",
+          "canonical_concept": "Pyroblast State",
+          "current_application_identity": "status:pyroblast",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Ally assaulters enter pyroblast for 2 rounds.",
+        "roles": [
+          "assaulters"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Ally assaulters enter pyroblast for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 34,
+      "raw_English": "Increases ally assaulters' attack by 30% for 2 rounds.",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases ally assaulters' attack by 30% for 2 rounds.",
+        "roles": [
+          "assaulters"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Increases ally assaulters' attack by 30% for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 35,
+      "raw_English": "30% chance to put enemy supporters into forbid fury for 2 rounds.",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "forbid fury",
+          "canonical_concept": "Forbid Fury",
+          "current_application_identity": "status:fury_forbid",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "Existing catalogue status:fury_forbid, display name Forbid Fury; confirmed wording order variant preserved raw."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [
+        {
+          "base_application_chance_percent": 30,
+          "chance_scope": "SHARED_ACTIVATION",
+          "effect": "Forbid Fury",
+          "eligible_targets": "ENEMY_SUPPORTERS",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "targets": {
+        "raw_wording": "30% chance to put enemy supporters into forbid fury for 2 rounds.",
+        "roles": [
+          "supporters"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "30% chance to put enemy supporters into forbid fury for 2 rounds."
+      },
+      "resolved_review_items": [
+        "R2023-01"
+      ],
+      "reconciliation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      }
+    },
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 36,
+      "raw_English": "Decreases enemy supporters' control rate by 30% for 2 rounds.",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "Control Rate",
+          "current_application_identity": "stat:control_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Decreases enemy supporters' control rate by 30% for 2 rounds.",
+        "roles": [
+          "supporters"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Decreases enemy supporters' control rate by 30% for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 37,
+      "raw_English": "Ally supporters gain fury shield for 2 rounds.",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "fury shield",
+          "canonical_concept": "Fury Shield",
+          "current_application_identity": "status:fury_shield",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Ally supporters gain fury shield for 2 rounds.",
+        "roles": [
+          "supporters"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Ally supporters gain fury shield for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 38,
+      "raw_English": "Increases ally supporters' speed by 15% for 2 rounds.",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases ally supporters' speed by 15% for 2 rounds.",
+        "roles": [
+          "supporters"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Increases ally supporters' speed by 15% for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "First Hokage",
+      "release_year": 2023,
+      "release_month": 1,
+      "role": "Assaulter",
+      "line": 39,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1354141202970312819",
+      "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+      "raw_English_file": "Assaulter\\First Hokage\\sources\\1354141202970312819-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Restores 68 self fury, 30 for allies.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Restores 68 self fury, 30 for allies."
+      },
+      "Fury_resource_effect": {
+        "exact_raw_wording": "Restores 68 self fury, 30 for allies.",
+        "instant_resource_change": true,
+        "no_reset_consumption_rule_inferred": true
+      },
+      "resolved_review_items": []
+    }
+  ],
+  "carried_residual_items": [
+    "U2020-01"
+  ],
+  "review_provenance": {
+    "semantic_reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "administrative_acceptance": "ACCEPTED",
+    "date": "2026-10-02",
+    "evidence": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    }
+  },
+  "official_source_conflicts": [
+    {
+      "source_issue": "S2023-09",
+      "detail": "May2023 bug list:current240/intended420 growth; Defense90 should100; heal130 should100; VanguardDefense190 should200.2025 notice intendedDefense90 versus actual unconditional99 and missing AIR. Current role420/90/100/200. Date/platform/intended/actual context preserved; no override.",
+      "primary_source_preference": "Role source retained separately; do not merge official versions. Source-specific unresolved values remain visible.",
+      "sources": [
+        {
+          "ninja": "First Hokage",
+          "release_month": 1,
+          "source_messages": [
+            {
+              "channel": "release-order",
+              "channel_id": "1058103959115546755",
+              "message_id": "1428457505922748537",
+              "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+              "posted_at": "2025-10-16T19:00:08.869Z",
+              "capture_scope": "January–December 2023 excerpt",
+              "capture_method": "read-only rendered Discord DOM; accessibility separator-only comma lines excluded",
+              "raw_file": "batches\\2023\\research\\Release Order 2023 raw English.txt",
+              "raw_sha256": "49d2cff4d97b43948b0da78448f20240abf92a07bb887382edd01010be2980bd",
+              "raw_English_line": "First Hokage (January 2023)"
+            },
+            {
+              "channel_id": "1351900295592017944",
+              "thread_id": "1351942466969931907",
+              "message_id": "1354141202970312819",
+              "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1354141202970312819",
+              "posted_at": "2025-03-25T17:13:41.515Z",
+              "purpose": "English kit text"
+            },
+            {
+              "channel_id": "1351900295592017944",
+              "thread_id": "1351942466969931907",
+              "message_id": "1356383635112071191",
+              "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1356383635112071191",
+              "posted_at": "2025-03-31T21:44:19.000Z",
+              "purpose": "Original asset"
+            },
+            {
+              "channel_id": "1351900295592017944",
+              "thread_id": "1351942466969931907",
+              "message_id": "1356383675184320563",
+              "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1356383675184320563",
+              "posted_at": "2025-03-31T21:44:28.554Z",
+              "purpose": "Original asset"
+            },
+            {
+              "channel_id": "824688909928759296",
+              "message_id": "1386302202704039978",
+              "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1386302202704039978",
+              "posted_at": "2025-06-22T11:10:01.374Z",
+              "purpose": "Auxiliary official evidence"
+            },
+            {
+              "channel_id": "824688909928759296",
+              "message_id": "1113517093875372042",
+              "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1113517093875372042",
+              "posted_at": "2023-05-31T17:19:23.327Z",
+              "purpose": "Auxiliary official evidence"
+            },
+            {
+              "channel_id": "824688909928759296",
+              "message_id": "1111967143127425024",
+              "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1111967143127425024",
+              "posted_at": "2023-05-27T10:40:26.272Z",
+              "purpose": "Auxiliary official evidence"
+            }
+          ],
+          "source_assets": [
+            {
+              "filename": "First_Hokage_GR.png",
+              "relative_path": "sources\\First_Hokage_GR.png",
+              "message_id": "1356383635112071191",
+              "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1356383635112071191",
+              "posted_at": "2025-03-31T21:44:19.000Z",
+              "attachment_id": "1356383635313393806",
+              "download_url": "https://cdn.discordapp.com/attachments/1351942466969931907/1356383635313393806/First_Hokage_GR.png?ex=6ac0ce73&is=6abf7cf3&hm=eeee34a70321c5143a3d433c9608a8c42d40e78f58e231138dfe48d966ac9701&",
+              "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351942466969931907/1356383635313393806/First_Hokage_GR.png",
+              "sha256": "5fb449f43ce98832d2508d279e37649cc4f383171ae7034f8cb4520fe93d43eb",
+              "bytes": 140733,
+              "original_intact": true,
+              "temporary_download_path": "<local>\\Downloads\\First_Hokage_GR.png",
+              "format": "PNG",
+              "width": 396,
+              "height": 386,
+              "frames": 1
+            },
+            {
+              "filename": "First_Hokage_Skill.gif",
+              "relative_path": "skill\\First_Hokage_Skill.gif",
+              "message_id": "1356383675184320563",
+              "message_link": "https://discord.com/channels/606786856411201566/1351942466969931907/1356383675184320563",
+              "posted_at": "2025-03-31T21:44:28.554Z",
+              "attachment_id": "1356383675062812812",
+              "download_url": "https://cdn.discordapp.com/attachments/1351942466969931907/1356383675062812812/First_Hokage_Skill.gif?ex=6ac0ce7c&is=6abf7cfc&hm=c6d3c7363a9aff5bc9b08f134323aae2710560418057a6897aa6dd6db7bfa10a&",
+              "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351942466969931907/1356383675062812812/First_Hokage_Skill.gif",
+              "sha256": "df2ea598302e9cb3354d12ff151682611f37ecdf06df3c43ea6e68618a4737e8",
+              "bytes": 15937607,
+              "original_intact": true,
+              "temporary_download_path": "<local>\\Downloads\\First_Hokage_Skill.gif",
+              "format": "GIF",
+              "width": 1000,
+              "height": 517,
+              "frames": 114
+            },
+            {
+              "filename": "image-7.png",
+              "relative_path": "sources\\image-7.png",
+              "message_id": "1111967143127425024",
+              "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1111967143127425024",
+              "posted_at": "2023-05-27T10:40:26.272Z",
+              "attachment_id": "1111967142691221624",
+              "download_url": "https://cdn.discordapp.com/attachments/824688909928759296/1111967142691221624/image-7.png?ex=6ac0db9a&is=6abf8a1a&hm=4b95809b014c7fafd88ab104fd270e421f480c6b95893c68a0509fc10df94a60&",
+              "stable_attachment_url": "https://cdn.discordapp.com/attachments/824688909928759296/1111967142691221624/image-7.png",
+              "sha256": "f77c1210ec688e5358f65f59e09bdfe95f0681ef3037aa987325ee14b4b7a7af",
+              "bytes": 421158,
+              "original_intact": true,
+              "temporary_download_path": "<local>\\Downloads\\image-7.png",
+              "purpose": null,
+              "format": "PNG",
+              "width": 666,
+              "height": 461,
+              "frames": 1
+            }
+          ],
+          "manifest": "Assaulter\\First Hokage\\manifest.json"
+        }
+      ],
+      "extra_evidence": []
+    }
+  ],
+  "classification_policy": "Existing catalogue stats AND statuses lists read separately; existing identities only, no newly created ids.",
+  "resolved_review_items": [
+    "R2023-01"
+  ],
+  "reconciliation": {
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "date": "2026-10-02",
+    "user_acceptance": "ACCEPTED",
+    "knowledge_status": "USER_CONFIRMED_CURRENT",
+    "provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    },
+    "history_snapshot": "batches/2023/reconciliation/before/Assaulter\\First Hokage\\manifest.json",
+    "active_review_questions": [
+      "U2020-01"
+    ],
+    "blocking_review_questions": 0,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "source_issues_preserved": true,
+    "no_application_import": true,
+    "acceptance_provenance": "batches/2023/acceptance/USER-ACCEPTANCE.json"
+  },
+  "reviewed_at": "2026-10-02"
+}

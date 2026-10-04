@@ -1,0 +1,265 @@
+{
+  "schema_version": "0.4",
+  "kind": "equipment_set_definition",
+  "id": "equipment_set:guard",
+  "name": "Guard",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "equipment_piece:guard_kunai",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 64000
+        }
+      ],
+      "weapon_kind": "KUNAI"
+    },
+    {
+      "id": "equipment_piece:guard_shuriken",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 64000
+        }
+      ],
+      "weapon_kind": "SHURIKEN"
+    },
+    {
+      "id": "equipment_piece:guard_headband",
+      "slot": "HEADBAND",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 64000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:guard_armor",
+      "slot": "ARMOR",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 64000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:guard_scroll",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_attack",
+          "value": 64000
+        }
+      ],
+      "weapon_kind": "SCROLL"
+    },
+    {
+      "id": "equipment_piece:guard_cloak",
+      "slot": "CLOAK",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": 64000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:guard_boots",
+      "slot": "BOOTS",
+      "stats": [
+        {
+          "stat_id": "stat:speed",
+          "value": 64000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:guard_belt",
+      "slot": "BELT",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 640000
+        }
+      ]
+    }
+  ],
+  "set_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Agility +10000, Power +20000, Strategy/Physical DEF+30%, Avoid-Injury Rate +40%",
+      "display_text": "Agility +10000, Power +20000, Defense+30%, Avoid Injury Rate +40%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_guard:cbaefb437bbcf999:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 10000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:power",
+              "operation": "ADD_FLAT",
+              "value": 20000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:strategy_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:physical_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 40,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +10000, Power +20000, Strategy/Physical DEF+30%, Avoid-Injury Rate +40%"
+        }
+      ],
+      "required_pieces": 2,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +20000, Power +40000, HP +30%, Decrease enemy CC rate +20%",
+      "display_text": "Agility +20000, Power +40000, HP +30%, CC Resistance +20%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_guard:866c287c826269da:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 20000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:power",
+              "operation": "ADD_FLAT",
+              "value": 40000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +20000, Power +40000, HP +30%, Decrease enemy CC rate +20%"
+        }
+      ],
+      "required_pieces": 4,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +25000, Power +80000, Weaken enemy ATK +30%\nAfter being attacked make 2 random ninjas enter Wind Release State (rate 8%) for 2 rounds",
+      "display_text": "Agility +25000, Power +80000, Weaken Enemy Attack +30%\nAfter being attacked make 2 random ninjas enter Wind Release State (rate 8%) for 2 rounds",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_guard:d438ca7406336ed0:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 25000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:power",
+              "operation": "ADD_FLAT",
+              "value": 80000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:weaken_enemy_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +25000, Power +80000, Weaken enemy ATK +30%\nAfter being attacked make 2 random ninjas enter Wind Release State (rate 8%) for 2 rounds"
+        }
+      ],
+      "required_pieces": 6,
+      "documented_mechanics_json": "{\"effects\": [{\"type\": \"APPLY_STATUS\", \"raw_text\": \"After being attacked make 2 random ninjas enter Wind Release State (rate 8%) for 2 rounds\", \"raw_text_origin\": \"IMAGE_ONLY\", \"origin\": \"IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS\", \"source_actor\": \"WEARER\", \"trigger_actor\": \"WEARER\", \"trigger\": \"AFTER_ATTACKED\", \"timing\": \"AFTER_ATTACKED\", \"target\": {\"side\": \"ALLY\", \"selection\": \"RANDOM\", \"include_wearer\": true, \"count\": 2, \"wearer_eligibility\": \"Includes wearer unless except self, subject to same eligibility filters\"}, \"chance_percent\": null, \"chance_scope\": null, \"duration_rounds\": 2, \"timing_detail\": \"AFTER_ATTACKED raw reaction; no new reaction ordering inferred\", \"status_id\": \"status:wind_release\", \"magnitude_percent\": 8, \"explicit_magnitude_percent\": 8, \"normalization_provenance\": [{\"authority\": \"DIRECT_USER_CLARIFICATION\", \"review_id\": \"EQ-RQ-010\", \"evidence_file\": \"../../reconciliations/batch-02-user-clarifications/user-clarifications.json\", \"fields\": [\"target.side\", \"target.include_wearer\"]}], \"resolved_review_ids\": [\"EQ-RQ-010\"], \"review_ids\": []}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Agility +25000, Power +80000, Weaken enemy ATK +30%\nAfter being attacked make 2 random ninjas enter Wind Release State (rate 8%) for 2 rounds"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

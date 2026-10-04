@@ -1,0 +1,2480 @@
+{
+  "release_month": 4,
+  "release_year": 2024,
+  "release_order_name": "Warrior Sakura",
+  "intake_name": "Warrior Sakura",
+  "role": "Vanguard",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "release_order_source": {
+    "channel": "release-order",
+    "channel_id": "1058103959115546755",
+    "message_id": "1428457505922748537",
+    "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+    "posted_at": "2025-10-16T19:00:08.869Z",
+    "capture_scope": "January–December 2024 excerpt",
+    "capture_method": "Read-only rendered Discord DOM. Raw English wording and spellings retained; accessibility comma separator lines excluded.",
+    "raw_file": "batches\\2024\\research\\Release Order 2024 raw English.txt",
+    "raw_sha256": "debfa4fbcb8064b7a516c6eab0b1eee0ea9af64d3f955c86636cb1fd99a3bd4a"
+  },
+  "source_messages": [
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1351940289958383636",
+      "message_id": "1355921536145555488",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940289958383636/1355921536145555488",
+      "posted_at": "2025-03-30T15:08:06.021Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1351940289958383636",
+      "message_id": "1356377399855550786",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940289958383636/1356377399855550786",
+      "posted_at": "2025-03-31T21:19:32.399Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1351940289958383636",
+      "message_id": "1356377431006777364",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940289958383636/1356377431006777364",
+      "posted_at": "2025-03-31T21:19:39.826Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "Warrior_Sakura_Big_Grid.png",
+      "relative_path": "sources\\Warrior_Sakura_Big_Grid.png",
+      "message_id": "1356377399855550786",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940289958383636/1356377399855550786",
+      "posted_at": "2025-03-31T21:19:32.399Z",
+      "attachment_id": "1356377400048353363",
+      "download_url": "https://cdn.discordapp.com/attachments/1351940289958383636/1356377400048353363/Warrior_Sakura_Big_Grid.png?ex=6ac0c8a4&is=6abf7724&hm=c0fad0840e14cc0a708645c042d70c4c0c7ef0f2a68fdc969120aa7ebf7fcba1&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351940289958383636/1356377400048353363/Warrior_Sakura_Big_Grid.png",
+      "sha256": "00df8273ebcd65b026f9b82b499cb6e1200c201bf4ac0d7baba48701bccbe88b",
+      "bytes": 134628,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Warrior_Sakura_Big_Grid.png",
+      "format": "PNG",
+      "width": 392,
+      "height": 385,
+      "frames": 1
+    },
+    {
+      "filename": "Warrior_Sakura.gif",
+      "relative_path": "skill\\Warrior_Sakura.gif",
+      "message_id": "1356377431006777364",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940289958383636/1356377431006777364",
+      "posted_at": "2025-03-31T21:19:39.826Z",
+      "attachment_id": "1356377430557982781",
+      "download_url": "https://cdn.discordapp.com/attachments/1351940289958383636/1356377430557982781/Warrior_Sakura.gif?ex=6ac0c8ab&is=6abf772b&hm=6a3b966f36a4f9faba8c2e3e6af3264e14594b59c9a3cd0cdfb8791c7de691b2&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351940289958383636/1356377430557982781/Warrior_Sakura.gif",
+      "sha256": "432d4161883b957a6f08c16a7b4da0f8cf24f142aca2f38e7ecf2cad9e064181",
+      "bytes": 10416598,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Warrior_Sakura.gif",
+      "format": "GIF",
+      "width": 1249,
+      "height": 623,
+      "frames": 123
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-16",
+    "DG-19",
+    "DG-26"
+  ],
+  "source_issues": [
+    "S2024-02",
+    "S2024-04",
+    "S2024-12"
+  ],
+  "thread_name": "Warrior Sakura",
+  "thread_id": "1351940289958383636",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351896153473683478",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1355921536145555488",
+      "postedAt": "2025-03-30T15:08:06.021Z",
+      "edited_at_observed_local": "2026-05-01 18:11 Europe/Madrid",
+      "downloads": [],
+      "messageLink": "https://discord.com/channels/606786856411201566/1351940289958383636/1355921536145555488",
+      "raw_English_file": "sources\\1355921536145555488-raw-English.txt",
+      "sha256": "ee26af169005c13aba5b5893027f770f80a63e9a2262e0d91a2dd5092aec2065",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "knowledge_status": "ACCUMULATED_CONFIRMED",
+      "note": "Raw English source and original assets remain separate. Generic Attack/Defense semantics, explicit duration overrides, source-Attack healing/Pierce/DoT and CC per-target/per-status base chance rules reuse accepted vocabulary."
+    },
+    {
+      "knowledge_status": "PROJECT_EXISTING",
+      "note": "No new application stat/status/effect/alias created. Intake metadata is provisional, not NinjaDefinition."
+    },
+    {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "note": "All seven2024 review items resolved in separate2024 reconciliation. Case-specific scopes, independent relations, selectors, timing and existing Crit Resistance mapping preserve original raw wording. Prior residuals remain unchanged.",
+      "provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in this conversation",
+        "phase": "2024 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+        "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+        "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+        "application_changes_authorized": false
+      }
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351896153473683478",
+    "thread_id": "1351940289958383636",
+    "thread_name": "Warrior Sakura",
+    "message_link": "https://discord.com/channels/606786856411201566/1351896153473683478/1351940289958383636",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356168854967029933",
+      "postedAt": "2025-03-31T07:30:51.423Z",
+      "excludedLanguage": "Non-English duplicate",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351940289958383636/1356168854967029933"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1:"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "Normal_Skill": "MISSING",
+    "core_source_set": "COMPLETE",
+    "complete_core_definition": "English primary kit + base/stats card + talents/awakening effects + original image + original GIF + extracted portrait. Does not imply every omitted parameter or Normal Skill description is known."
+  },
+  "portrait": {
+    "relative_path": "portrait\\Warrior Sakura-portrait.png",
+    "sha256": "242dca9899d42ea908b0c93d8f3a4347141eb5363d86b67f10b1352d991d7f65",
+    "source_asset": "sources\\Warrior_Sakura_Big_Grid.png",
+    "source_sha256": "00df8273ebcd65b026f9b82b499cb6e1200c201bf4ac0d7baba48701bccbe88b",
+    "source_message": "https://discord.com/channels/606786856411201566/1351940289958383636/1356377399855550786",
+    "crop_box_xyxy": [
+      28,
+      29,
+      103,
+      93
+    ],
+    "dimensions": [
+      75,
+      64
+    ],
+    "derivation": "Exact pixel crop, individually inspected source layout; original unchanged.",
+    "status": "EXTRACTED"
+  },
+  "base_information": {
+    "card_name": "Sakura Warrior",
+    "Type": "Great Jutsu",
+    "Formation": "Vanguard",
+    "Rating": "SR",
+    "Source": "Other",
+    "raw_English_description": "Beauty finally becomes the most powerful weapon",
+    "evidence": "sources\\Warrior_Sakura_Big_Grid.png",
+    "source_sha256": "00df8273ebcd65b026f9b82b499cb6e1200c201bf4ac0d7baba48701bccbe88b",
+    "message_link": "https://discord.com/channels/606786856411201566/1351940289958383636/1356377399855550786",
+    "capture_method": "Manual visual reading of original card. No correction of apparent source defects."
+  },
+  "stats": {
+    "Force": {
+      "value": 40000,
+      "Growth Rate": 40,
+      "source_asset": "sources\\Warrior_Sakura_Big_Grid.png",
+      "source_sha256": "00df8273ebcd65b026f9b82b499cb6e1200c201bf4ac0d7baba48701bccbe88b"
+    },
+    "Chakra": {
+      "value": 30000,
+      "Growth Rate": 30,
+      "source_asset": "sources\\Warrior_Sakura_Big_Grid.png",
+      "source_sha256": "00df8273ebcd65b026f9b82b499cb6e1200c201bf4ac0d7baba48701bccbe88b"
+    },
+    "Agility": {
+      "value": 42000,
+      "Growth Rate": 42,
+      "source_asset": "sources\\Warrior_Sakura_Big_Grid.png",
+      "source_sha256": "00df8273ebcd65b026f9b82b499cb6e1200c201bf4ac0d7baba48701bccbe88b"
+    },
+    "HP": {
+      "value": 380000,
+      "Growth Rate": 38,
+      "source_asset": "sources\\Warrior_Sakura_Big_Grid.png",
+      "source_sha256": "00df8273ebcd65b026f9b82b499cb6e1200c201bf4ac0d7baba48701bccbe88b"
+    }
+  },
+  "card_titles": {
+    "Talent": "SakuraYin Seal",
+    "Skill": "SakuraStorm",
+    "role_message_skill_title": "Sakura·Storm",
+    "source": "sources\\Warrior_Sakura_Big_Grid.png",
+    "labels_may_be_clipped": false
+  },
+  "name_variants": {
+    "release_order": "Warrior Sakura",
+    "role_thread": "Warrior Sakura",
+    "card": "Sakura Warrior",
+    "scope": "Same release verified through its role thread and attached card; no general character-family eligibility inference."
+  },
+  "card_transcription": {
+    "file": "sources\\main-image-English-transcription.txt",
+    "sha256": "2f45c2c83d9aae61e82e05d519f02f25e206fa0fc7d957a72c3bbf1a9f95e5fb",
+    "source_asset": "sources\\Warrior_Sakura_Big_Grid.png",
+    "kind": "MANUAL_DERIVATIVE_TRANSCRIPTION",
+    "raw_source_unchanged": true
+  },
+  "structured_extraction": [
+    {
+      "ninja": "Warrior Sakura",
+      "release_year": 2024,
+      "release_month": 4,
+      "role": "Vanguard",
+      "line": 1,
+      "raw_English": "Sakura·Yin Seal",
+      "message_id": "1355921536145555488",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940289958383636/1355921536145555488",
+      "raw_English_file": "Vanguard\\Warrior Sakura\\sources\\1355921536145555488-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Sakura·Yin Seal",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Warrior Sakura",
+      "release_year": 2024,
+      "release_month": 4,
+      "role": "Vanguard",
+      "line": 2,
+      "raw_English": "Increases self agility, force, and hp (60%), 86% speed, 115% damage rate, and 70% avoid injury.",
+      "message_id": "1355921536145555488",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940289958383636/1355921536145555488",
+      "raw_English_file": "Vanguard\\Warrior Sakura\\sources\\1355921536145555488-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Sakura·Yin Seal",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "category": "STAT",
+          "current_application_identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "force",
+          "canonical_concept": "Force",
+          "category": "STAT",
+          "current_application_identity": "stat:force",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases self agility, force, and hp (60%), 86% speed, 115% damage rate, and 70% avoid injury.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          60.0,
+          86.0,
+          115.0,
+          70.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Agility",
+                "Force",
+                "HP"
+              ],
+              "source_percent": 60,
+              "operation": "INCREASE",
+              "unit": "SOURCE_PERCENT",
+              "source_group_parentheses": true
+            },
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 86,
+              "operation": "INCREASE",
+              "raw_segment": "86% speed",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 115,
+              "operation": "INCREASE",
+              "raw_segment": "115% damage rate",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Avoid Injury Rate"
+              ],
+              "source_percent": 70,
+              "operation": "INCREASE",
+              "raw_segment": "70% avoid injury",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases self agility, force, and hp (60%), 86% speed, 115% damage rate, and 70% avoid injury.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "SELF"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Warrior Sakura",
+      "release_year": 2024,
+      "release_month": 4,
+      "role": "Vanguard",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 116%, attack by 30%, and ignore defense by 35%.",
+      "message_id": "1355921536145555488",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940289958383636/1355921536145555488",
+      "raw_English_file": "Vanguard\\Warrior Sakura\\sources\\1355921536145555488-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Sakura·Yin Seal",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "ignore defense",
+          "canonical_concept": "Ignore Defense",
+          "category": "STAT",
+          "current_application_identity": "stat:ignore_defense",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases all allies' speed by 116%, attack by 30%, and ignore defense by 35%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          116.0,
+          30.0,
+          35.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 116,
+              "operation": "INCREASE",
+              "raw_segment": " all allies' speed by 116%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", attack by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Ignore Defense"
+              ],
+              "source_percent": 35,
+              "operation": "INCREASE",
+              "raw_segment": ", and ignore defense by 35%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases all allies' speed by 116%, attack by 30%, and ignore defense by 35%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-01"
+      ]
+    },
+    {
+      "ninja": "Warrior Sakura",
+      "release_year": 2024,
+      "release_month": 4,
+      "role": "Vanguard",
+      "line": 4,
+      "raw_English": "Increases final damage reduction for ally assaulters and supporters by 30%.",
+      "message_id": "1355921536145555488",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940289958383636/1355921536145555488",
+      "raw_English_file": "Vanguard\\Warrior Sakura\\sources\\1355921536145555488-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Sakura·Yin Seal",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "final damage reduction",
+          "canonical_concept": "Final Damage Reduction",
+          "category": "STAT",
+          "current_application_identity": "stat:final_damage_reduction",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases final damage reduction for ally assaulters and supporters by 30%.",
+        "roles": [
+          "Assaulter",
+          "Supporter"
+        ],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Final Damage Reduction"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": " final damage reduction for ally assaulters and supporters by 30%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases final damage reduction for ally assaulters and supporters by 30%.",
+            "roles": [
+              "Assaulter",
+              "Supporter"
+            ],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Warrior Sakura",
+      "release_year": 2024,
+      "release_month": 4,
+      "role": "Vanguard",
+      "line": 5,
+      "raw_English": "Increases thunder, water, and wind chakra allies' control rate by 25%.",
+      "message_id": "1355921536145555488",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940289958383636/1355921536145555488",
+      "raw_English_file": "Vanguard\\Warrior Sakura\\sources\\1355921536145555488-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Sakura·Yin Seal",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "Control Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:control_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases thunder, water, and wind chakra allies' control rate by 25%.",
+        "roles": [],
+        "nature_union": [
+          "Water",
+          "Thunder",
+          "Wind"
+        ],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          25.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Control Rate"
+              ],
+              "source_percent": 25,
+              "operation": "INCREASE",
+              "raw_segment": " thunder, water, and wind chakra allies' control rate by 25%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases thunder, water, and wind chakra allies' control rate by 25%.",
+            "roles": [],
+            "nature_union": [
+              "Water",
+              "Thunder",
+              "Wind"
+            ],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Warrior Sakura",
+      "release_year": 2024,
+      "release_month": 4,
+      "role": "Vanguard",
+      "line": 6,
+      "raw_English": "Increases earth, fire, and water chakra allies' control resistance by 25%.",
+      "message_id": "1355921536145555488",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940289958383636/1355921536145555488",
+      "raw_English_file": "Vanguard\\Warrior Sakura\\sources\\1355921536145555488-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Sakura·Yin Seal",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "control resistance",
+          "canonical_concept": "CC Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases earth, fire, and water chakra allies' control resistance by 25%.",
+        "roles": [],
+        "nature_union": [
+          "Water",
+          "Earth",
+          "Fire"
+        ],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          25.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "CC Resistance"
+              ],
+              "source_percent": 25,
+              "operation": "INCREASE",
+              "raw_segment": " earth, fire, and water chakra allies' control resistance by 25%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases earth, fire, and water chakra allies' control resistance by 25%.",
+            "roles": [],
+            "nature_union": [
+              "Water",
+              "Earth",
+              "Fire"
+            ],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Warrior Sakura",
+      "release_year": 2024,
+      "release_month": 4,
+      "role": "Vanguard",
+      "line": 7,
+      "raw_English": "Increases all allies' (except self) hp by 50%, and self hp by 100%.",
+      "message_id": "1355921536145555488",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940289958383636/1355921536145555488",
+      "raw_English_file": "Vanguard\\Warrior Sakura\\sources\\1355921536145555488-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Sakura·Yin Seal",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases all allies' (except self) hp by 50%, and self hp by 100%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": true,
+        "source_target_side": "SELF_AND_ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          50.0,
+          100.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "HP"
+              ],
+              "source_percent": 50,
+              "operation": "INCREASE",
+              "raw_segment": " all allies' (except self) hp by 50%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "HP"
+              ],
+              "source_percent": 100,
+              "operation": "INCREASE",
+              "raw_segment": ", and self hp by 100%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases all allies' (except self) hp by 50%, and self hp by 100%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": true,
+            "source_target_side": "SELF_AND_ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Warrior Sakura",
+      "release_year": 2024,
+      "release_month": 4,
+      "role": "Vanguard",
+      "line": 8,
+      "raw_English": "Decreases enemies' attack by 30%, and avoid injury by 30%.",
+      "message_id": "1355921536145555488",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940289958383636/1355921536145555488",
+      "raw_English_file": "Vanguard\\Warrior Sakura\\sources\\1355921536145555488-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Sakura·Yin Seal",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases enemies' attack by 30%, and avoid injury by 30%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          30.0,
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 30,
+              "operation": "DECREASE",
+              "raw_segment": " enemies' attack by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Avoid Injury Rate"
+              ],
+              "source_percent": 30,
+              "operation": "DECREASE",
+              "raw_segment": ", and avoid injury by 30%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases enemies' attack by 30%, and avoid injury by 30%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-01"
+      ]
+    },
+    {
+      "ninja": "Warrior Sakura",
+      "release_year": 2024,
+      "release_month": 4,
+      "role": "Vanguard",
+      "line": 9,
+      "raw_English": "For every 10% hp loss, increases self attack by 3% and final damage by 4%.",
+      "message_id": "1355921536145555488",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940289958383636/1355921536145555488",
+      "raw_English_file": "Vanguard\\Warrior Sakura\\sources\\1355921536145555488-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Sakura·Yin Seal",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "final damage",
+          "canonical_concept": "Final Damage",
+          "category": "STAT",
+          "current_application_identity": "stat:final_damage",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "For every 10% hp loss, increases self attack by 3% and final damage by 4%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          10.0,
+          3.0,
+          4.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [
+        {
+          "kind": "CURRENT_MISSING_MAX_HP_THRESHOLDS",
+          "threshold_percentage": 10,
+          "active_count": "floor(((MAX_HP-CURRENT_HP)/MAX_HP*100)/10)",
+          "historical_permanent_stacks": false,
+          "healing_deactivates_thresholds": true,
+          "evidence": "2020 USER_CONFIRMED; source-specific target retained"
+        }
+      ],
+      "trigger": "DYNAMIC_HP_THRESHOLD_REEVALUATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 3,
+              "operation": "INCREASE",
+              "raw_segment": " self attack by 3%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Final Damage"
+              ],
+              "source_percent": 4,
+              "operation": "INCREASE",
+              "raw_segment": " and final damage by 4%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "For every 10% hp loss, increases self attack by 3% and final damage by 4%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "SELF"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-01",
+        "DG-16"
+      ],
+      "reevaluation_note": {
+        "after_skill_HP_cost_before_attack": true,
+        "healing_removes_no_longer_satisfied_thresholds": true,
+        "permanent_historical_stacks": false,
+        "provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in this conversation",
+          "phase": "2024 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+          "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+          "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+          "application_changes_authorized": false
+        }
+      }
+    },
+    {
+      "ninja": "Warrior Sakura",
+      "release_year": 2024,
+      "release_month": 4,
+      "role": "Vanguard",
+      "line": 10,
+      "raw_English": "Initiating skill deducts 80% of all allies' current hp.",
+      "message_id": "1355921536145555488",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940289958383636/1355921536145555488",
+      "raw_English_file": "Vanguard\\Warrior Sakura\\sources\\1355921536145555488-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Sakura·Yin Seal",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "2024_user_confirmation": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in this conversation",
+          "phase": "2024 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+          "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+          "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+          "application_changes_authorized": false
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Initiating skill deducts 80% of all allies' current hp.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF_AND_ALLY",
+        "selector": "ALL_ALLIES_INCLUDING_SELF",
+        "self_included": true,
+        "self_inclusion_evidence": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in this conversation",
+          "phase": "2024 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+          "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+          "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+          "application_changes_authorized": false
+        }
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          80.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "BEFORE_EACH_SKILL_INITIATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "LOSE_HP",
+          "coefficient_percent": 80,
+          "basis": "RECIPIENT_CURRENT_HP",
+          "raw_target": "all allies",
+          "self_eligibility": "INCLUDED",
+          "timing_frequency": "BEFORE_EACH_SKILL_ATTACK_RESOLUTION",
+          "target": "ALL_ALLIES_INCLUDING_SELF",
+          "trigger": "BEFORE_EACH_SKILL_INITIATION",
+          "timing": "BEFORE_SKILL_ATTACK_RESOLUTION",
+          "frequency": "EACH_SKILL_INITIATION",
+          "formula": "HP_loss =0.80 * recipient_current_HP_before_cost",
+          "remaining_HP": "approximately0.20 * previous_current_HP",
+          "threshold_evaluation": "AFTER_HP_COST_BEFORE_SKILL_ATTACK",
+          "historical_permanent_stacks": false,
+          "interpretation_provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2024 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+            "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+            "application_changes_authorized": false
+          },
+          "resolved_review_item": "R2024-05"
+        }
+      ],
+      "domain_gaps": [
+        "DG-16"
+      ],
+      "resolved_review_items": [
+        "R2024-05"
+      ],
+      "user_clarifications": [
+        {
+          "review_item": "R2024-05",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2024 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+            "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+            "application_changes_authorized": false
+          }
+        }
+      ]
+    },
+    {
+      "ninja": "Warrior Sakura",
+      "release_year": 2024,
+      "release_month": 4,
+      "role": "Vanguard",
+      "line": 11,
+      "raw_English": "Immune to 55% control rate, 150% reflect rate, super dodge and s-super dodge, weakened state, fury reduction, death seed, and poisonous wind.",
+      "message_id": "1355921536145555488",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940289958383636/1355921536145555488",
+      "raw_English_file": "Vanguard\\Warrior Sakura\\sources\\1355921536145555488-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Sakura·Yin Seal",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "s-super dodge",
+          "source_span": [
+            63,
+            76
+          ],
+          "canonical_concept": "S-Super Dodge",
+          "category": "STATUS",
+          "current_application_identity": "status:s_super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "super dodge",
+          "source_span": [
+            47,
+            58
+          ],
+          "canonical_concept": "Super Dodge",
+          "category": "STATUS",
+          "current_application_identity": "status:super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "CLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "weakened state",
+          "source_span": [
+            78,
+            92
+          ],
+          "canonical_concept": "Weakened State",
+          "category": "STATUS",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "poisonous wind",
+          "source_span": [
+            126,
+            140
+          ],
+          "canonical_concept": "Poisonous Wind",
+          "category": "STATUS",
+          "current_application_identity": "status:poisonous_wind",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": true
+        },
+        {
+          "raw_term": "death seed",
+          "source_span": [
+            110,
+            120
+          ],
+          "canonical_concept": "Death Seed",
+          "category": "STATUS",
+          "current_application_identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "CC Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Immune to 55% control rate, 150% reflect rate, super dodge and s-super dodge, weakened state, fury reduction, death seed, and poisonous wind.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SOURCE_UNSPECIFIED"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          55.0,
+          150.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "IMMUNITY_OR_RESISTANCE",
+          "percentage_resistances": [
+            {
+              "raw_term": "reflect rate",
+              "canonical_concept": "Reflect Resistance",
+              "category": "STAT",
+              "current_application_identity": "stat:reflect_resistance",
+              "classification": "KNOWN_ALIAS",
+              "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+            },
+            {
+              "raw_term": "control rate",
+              "canonical_concept": "CC Resistance",
+              "category": "STAT",
+              "current_application_identity": "stat:control_resistance",
+              "classification": "KNOWN_ALIAS",
+              "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+            }
+          ],
+          "absolute_status_immunities": [
+            "Weakened State",
+            "Poisonous Wind",
+            "Death Seed"
+          ],
+          "attacker_bypass_states": [
+            "S-Super Dodge",
+            "Super Dodge"
+          ],
+          "absolute_mechanic_immunities": [
+            "FURY_REDUCTION"
+          ],
+          "bypass_note": "Immune to enemy Super Dodge/S-Super Dodge is the accepted attacking bypass mechanic, not an allied status immunity or Dodge Rate modifier.",
+          "do_not_convert_percent_resistance_to_absolute_state": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-26"
+      ]
+    },
+    {
+      "ninja": "Warrior Sakura",
+      "release_year": 2024,
+      "release_month": 4,
+      "role": "Vanguard",
+      "line": 14,
+      "raw_English": "Talent Awakening 1:",
+      "message_id": "1355921536145555488",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940289958383636/1355921536145555488",
+      "raw_English_file": "Vanguard\\Warrior Sakura\\sources\\1355921536145555488-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 1:",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Warrior Sakura",
+      "release_year": 2024,
+      "release_month": 4,
+      "role": "Vanguard",
+      "line": 15,
+      "raw_English": "Sakura Regeneration",
+      "message_id": "1355921536145555488",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940289958383636/1355921536145555488",
+      "raw_English_file": "Vanguard\\Warrior Sakura\\sources\\1355921536145555488-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Sakura Regeneration",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Warrior Sakura",
+      "release_year": 2024,
+      "release_month": 4,
+      "role": "Vanguard",
+      "line": 16,
+      "raw_English": "After being attacked, increases self speed by 15% for 1 round.",
+      "message_id": "1355921536145555488",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940289958383636/1355921536145555488",
+      "raw_English_file": "Vanguard\\Warrior Sakura\\sources\\1355921536145555488-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Sakura Regeneration",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "After being attacked, increases self speed by 15% for 1 round.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF"
+      },
+      "durations": [
+        {
+          "rounds": 1,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          15.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "AFTER_SOURCE_IS_ATTACKED",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 15,
+              "operation": "INCREASE",
+              "raw_segment": " self speed by 15%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "After being attacked, increases self speed by 15% for 1 round.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "SELF"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Warrior Sakura",
+      "release_year": 2024,
+      "release_month": 4,
+      "role": "Vanguard",
+      "line": 20,
+      "raw_English": "Sakura·Storm",
+      "message_id": "1355921536145555488",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940289958383636/1355921536145555488",
+      "raw_English_file": "Vanguard\\Warrior Sakura\\sources\\1355921536145555488-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Sakura·Storm",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Warrior Sakura",
+      "release_year": 2024,
+      "release_month": 4,
+      "role": "Vanguard",
+      "line": 21,
+      "raw_English": "Attacks enemies with 330% growth rate, and additional strategy attack based hit to all enemies with 150% growth rate.",
+      "message_id": "1355921536145555488",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940289958383636/1355921536145555488",
+      "raw_English_file": "Vanguard\\Warrior Sakura\\sources\\1355921536145555488-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Sakura·Storm",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Attacks enemies with 330% growth rate, and additional strategy attack based hit to all enemies with 150% growth rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          330.0,
+          150.0
+        ],
+        "growth_coefficients": [
+          330.0,
+          150.0
+        ]
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DIRECT_DAMAGE",
+          "coefficient_percent": 330.0,
+          "basis": "PRIMARY_ATTACK",
+          "targets": {
+            "raw_wording": "Attacks enemies with 330% growth rate, and additional strategy attack based hit to all enemies with 150% growth rate.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "coefficient_not_stat": "Skill Growth Rate"
+        },
+        {
+          "kind": "DISTINCT_SEQUENTIAL_SECOND_HIT",
+          "basis": "STRATEGY_ATTACK",
+          "coefficient_percent": 150,
+          "target": "ALL_ENEMIES",
+          "timing": "AFTER_FIRST_SKILL_PORTION",
+          "not_Pierce": true,
+          "evidence": "Explicit source basis/target; accumulated confirmed second-hit rule"
+        }
+      ],
+      "domain_gaps": [
+        "DG-19"
+      ]
+    },
+    {
+      "ninja": "Warrior Sakura",
+      "release_year": 2024,
+      "release_month": 4,
+      "role": "Vanguard",
+      "line": 22,
+      "raw_English": "1 random enemy enters poisonous wind for 2 rounds.",
+      "message_id": "1355921536145555488",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940289958383636/1355921536145555488",
+      "raw_English_file": "Vanguard\\Warrior Sakura\\sources\\1355921536145555488-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Sakura·Storm",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "poisonous wind",
+          "source_span": [
+            22,
+            36
+          ],
+          "canonical_concept": "Poisonous Wind",
+          "category": "STATUS",
+          "current_application_identity": "status:poisonous_wind",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": true
+        }
+      ],
+      "targets": {
+        "raw_wording": "1 random enemy enters poisonous wind for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 1,
+            "side": "ENEMY",
+            "raw": "1 random enemy"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Poisonous Wind",
+          "application_identity": "status:poisonous_wind",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "1 random enemy enters poisonous wind for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 1,
+                "side": "ENEMY",
+                "raw": "1 random enemy"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Warrior Sakura",
+      "release_year": 2024,
+      "release_month": 4,
+      "role": "Vanguard",
+      "line": 23,
+      "raw_English": "2 random enemies enter upwind for 2 rounds.",
+      "message_id": "1355921536145555488",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940289958383636/1355921536145555488",
+      "raw_English_file": "Vanguard\\Warrior Sakura\\sources\\1355921536145555488-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Sakura·Storm",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "upwind",
+          "source_span": [
+            23,
+            29
+          ],
+          "canonical_concept": "Upwind State",
+          "category": "STATUS",
+          "current_application_identity": "status:upwind",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "2 random enemies enter upwind for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ENEMY",
+            "raw": "2 random enemies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Upwind State",
+          "application_identity": "status:upwind",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "2 random enemies enter upwind for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ENEMY",
+                "raw": "2 random enemies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Warrior Sakura",
+      "release_year": 2024,
+      "release_month": 4,
+      "role": "Vanguard",
+      "line": 24,
+      "raw_English": "2 random allies enter bond state for 2 rounds.",
+      "message_id": "1355921536145555488",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940289958383636/1355921536145555488",
+      "raw_English_file": "Vanguard\\Warrior Sakura\\sources\\1355921536145555488-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Sakura·Storm",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "bond state",
+          "source_span": [
+            22,
+            32
+          ],
+          "canonical_concept": "Bond State",
+          "category": "STATUS",
+          "current_application_identity": "status:bond",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "2 random allies enter bond state for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ALLY",
+            "raw": "2 random allies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Bond State",
+          "application_identity": "status:bond",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "2 random allies enter bond state for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ALLY",
+                "raw": "2 random allies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Warrior Sakura",
+      "release_year": 2024,
+      "release_month": 4,
+      "role": "Vanguard",
+      "line": 25,
+      "raw_English": "Ally assaulters and supporters enter shielding state and s-super dodge for 2 rounds, and self enters super dodge for 1 round.",
+      "message_id": "1355921536145555488",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940289958383636/1355921536145555488",
+      "raw_English_file": "Vanguard\\Warrior Sakura\\sources\\1355921536145555488-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Sakura·Storm",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "s-super dodge",
+          "source_span": [
+            57,
+            70
+          ],
+          "canonical_concept": "S-Super Dodge",
+          "category": "STATUS",
+          "current_application_identity": "status:s_super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "super dodge",
+          "source_span": [
+            101,
+            112
+          ],
+          "canonical_concept": "Super Dodge",
+          "category": "STATUS",
+          "current_application_identity": "status:super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "CLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "shielding state",
+          "source_span": [
+            37,
+            52
+          ],
+          "canonical_concept": "Position Interchange",
+          "category": "STATUS",
+          "current_application_identity": "status:position_interchange",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "Ally assaulters and supporters enter shielding state and s-super dodge for 2 rounds, and self enters super dodge for 1 round.",
+        "roles": [
+          "Assaulter",
+          "Supporter"
+        ],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        },
+        {
+          "rounds": 1,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "S-Super Dodge",
+          "application_identity": "status:s_super_dodge",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Ally assaulters and supporters enter shielding state and s-super dodge for 2 rounds, and self enters super dodge for 1 round.",
+            "roles": [
+              "Assaulter",
+              "Supporter"
+            ],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 2
+        },
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Super Dodge",
+          "application_identity": "status:super_dodge",
+          "removal_policy": "CLEANSABLE",
+          "targets": {
+            "raw_wording": "Ally assaulters and supporters enter shielding state and s-super dodge for 2 rounds, and self enters super dodge for 1 round.",
+            "roles": [
+              "Assaulter",
+              "Supporter"
+            ],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 1
+        },
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Position Interchange",
+          "application_identity": "status:position_interchange",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Ally assaulters and supporters enter shielding state and s-super dodge for 2 rounds, and self enters super dodge for 1 round.",
+            "roles": [
+              "Assaulter",
+              "Supporter"
+            ],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Warrior Sakura",
+      "release_year": 2024,
+      "release_month": 4,
+      "role": "Vanguard",
+      "line": 26,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1355921536145555488",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940289958383636/1355921536145555488",
+      "raw_English_file": "Vanguard\\Warrior Sakura\\sources\\1355921536145555488-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Sakura·Storm",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Restores 68 self fury, 30 for allies.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF_AND_ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "FURY_RESTORATION",
+          "raw_targets_and_amounts": "Restores 68 self fury, 30 for allies.",
+          "amounts": [
+            68,
+            30
+          ],
+          "avoid_double_counting_self": "Separate self and allies portions retained; no new reset/consumption rule."
+        }
+      ],
+      "domain_gaps": [
+        "DG-26"
+      ]
+    }
+  ],
+  "phase": "2024 RECONCILIATION",
+  "reconciliation_status": "COMPLETE",
+  "carried_residual_items": [],
+  "skill_structure": {
+    "source_card_Skill_title": "SakuraStorm",
+    "role_message_Special_title": "Sakura·Storm",
+    "Normal_Skill": {
+      "status": "MISSING",
+      "raw_section": null,
+      "source_issue": "S2024-02"
+    },
+    "Special_Skill": {
+      "status": "FOUND",
+      "name": "Sakura·Storm",
+      "relationship_of_extra_attack_section": "No additional named attack section found"
+    }
+  },
+  "asset_reuse": {
+    "pilot_assets_reused": 0,
+    "prior_assets_reused": 0,
+    "notes": "No2024 release is an identical previously acquired pilot release. Guide/Resources text reused by reference only."
+  },
+  "normalization_history": [
+    {
+      "phase": "2024 ACQUISITION",
+      "notes": [
+        {
+          "knowledge_status": "ACCUMULATED_CONFIRMED",
+          "note": "Raw English source and original assets remain separate. Generic Attack/Defense semantics, explicit duration overrides, source-Attack healing/Pierce/DoT and CC per-target/per-status base chance rules reuse accepted vocabulary."
+        },
+        {
+          "knowledge_status": "UNKNOWN",
+          "note": "Non-CC chance scopes and paired-roll relations are not inferred from plural wording. New kit-specific unresolved parameters remain in review ledger."
+        },
+        {
+          "knowledge_status": "PROJECT_EXISTING",
+          "note": "No new application stat/status/effect/alias created. Intake metadata is provisional, not NinjaDefinition."
+        }
+      ],
+      "snapshot": "batches/2024/reconciliation/before/Vanguard\\Warrior Sakura\\manifest.json"
+    }
+  ],
+  "resolved_review_items": [
+    "R2024-05"
+  ],
+  "reconciliation": {
+    "batch_year": 2024,
+    "phase": "2024 RECONCILIATION",
+    "status": "COMPLETE",
+    "new2024_active_review_items": [],
+    "carried_residual_items": [],
+    "user_acceptance": "ACCEPTED",
+    "provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in this conversation",
+      "phase": "2024 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+      "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+      "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+      "application_changes_authorized": false
+    },
+    "resolved_review_items": [
+      "R2024-05"
+    ],
+    "acceptance_provenance": "batches/2024/acceptance/USER-ACCEPTANCE.json"
+  },
+  "semantic_review_status": "RECONCILED",
+  "reviewed_at": "2026-10-02",
+  "administrative_acceptance": {
+    "status": "ACCEPTED",
+    "provenance": "batches/2024/acceptance/USER-ACCEPTANCE.json"
+  }
+}

@@ -1,0 +1,885 @@
+{
+  "intake_schema_version": "equipment-intake/1.0",
+  "scope": "Batch 01, Summoning through Baryon; no app import",
+  "set_name": "Sand Burial",
+  "slug": "sand-burial",
+  "category": "EQUIPMENT",
+  "classification_confidence": "HIGH",
+  "classification_evidence": [
+    "Eight Equipment identities in six Physical/Strategy Attack/Defense, Speed/Power stat cells",
+    "2/4/6 set bonus blocks",
+    "Accessory images separately identified by four stat pairs, pair bonuses and 8-effect blocks",
+    "Upgrade message labels interpreted only after category classification"
+  ],
+  "release_status": {
+    "value": "RELEASED",
+    "basis": "Explicit Gear listing in archived Persian Merchant event, corroborating historical availability; original launch date/platform unknown",
+    "evidence_source_ids": [
+      "release-context-1449432416795099377",
+      "release-context-1449518697608777978",
+      "release-context-1344241071370145835"
+    ],
+    "platform_scope": null,
+    "original_release_date": null,
+    "source_truth_level": "OFFICIAL_DISCORD_DOCUMENTATION_NOT_IN_GAME_TEST",
+    "announcement_observed": true,
+    "historical_announcement_status": "ANNOUNCED_OR_UNRELEASED_AT_ANNOUNCEMENT"
+  },
+  "source_context": {
+    "server_name": "Ninja World online",
+    "server_id": "606786856411201566",
+    "parent_channel_name_observed": "gear-and-accessories",
+    "parent_channel_id": "1351920147572719707",
+    "thread_name": "Sand Burial",
+    "thread_id": "1370355959418847303",
+    "thread_url": "https://discord.com/channels/606786856411201566/1351920147572719707/threads/1370355959418847303",
+    "author_display_name": "瑪格麗塔",
+    "acquired_on": "2026-10-02",
+    "method": "Authenticated read-only Discord DOM + original attachment download; manual visual transcription"
+  },
+  "source_dates": [
+    "2025-05-09T11:05:30.620Z"
+  ],
+  "sources": [
+    {
+      "source_id": "equipment-base",
+      "metadata_file": "sources/equipment-base.json",
+      "message_id": "1370356000992923780",
+      "message_url": "https://discord.com/channels/606786856411201566/1370355959418847303/1370356000992923780",
+      "source_date_utc": "2025-05-09T11:05:30.620Z",
+      "category": "EQUIPMENT",
+      "usage": "canonical_stage_data"
+    },
+    {
+      "source_id": "accessory-evidence-2",
+      "metadata_file": "sources/accessory-evidence-2.json",
+      "message_id": "1381183852927778898",
+      "message_url": "https://discord.com/channels/606786856411201566/1370355959418847303/1381183852927778898",
+      "source_date_utc": "2025-06-08T08:11:31.693Z",
+      "category": "ACCESSORY",
+      "usage": "excluded_accessory_classification_evidence"
+    },
+    {
+      "source_id": "accessory-evidence-3",
+      "metadata_file": "sources/accessory-evidence-3.json",
+      "message_id": "1381183959324557404",
+      "message_url": "https://discord.com/channels/606786856411201566/1370355959418847303/1381183959324557404",
+      "source_date_utc": "2025-06-08T08:11:57.060Z",
+      "category": "ACCESSORY",
+      "usage": "excluded_accessory_classification_evidence"
+    }
+  ],
+  "release_context_sources": [
+    {
+      "source_id": "release-context-1449432416795099377",
+      "metadata_file": "sources/release-context-1449432416795099377.json",
+      "message_id": "1449432416795099377",
+      "message_url": "https://discord.com/channels/606786856411201566/844242950887964692/1449432416795099377",
+      "evidence_kind": "SCHEDULED_EVENT"
+    },
+    {
+      "source_id": "release-context-1449518697608777978",
+      "metadata_file": "sources/release-context-1449518697608777978.json",
+      "message_id": "1449518697608777978",
+      "message_url": "https://discord.com/channels/606786856411201566/1082687494014894162/1449518697608777978",
+      "evidence_kind": "ARCHIVED_EVENT_GEAR_LIST"
+    },
+    {
+      "source_id": "release-context-1344241071370145835",
+      "metadata_file": "sources/release-context-1344241071370145835.json",
+      "message_id": "1344241071370145835",
+      "message_url": "https://discord.com/channels/606786856411201566/824688909928759296/1344241071370145835",
+      "evidence_kind": "HISTORICAL_PREVIEW"
+    }
+  ],
+  "pieces": [
+    {
+      "piece_identity": "kunai",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:sand_burial_kunai",
+      "asset": {
+        "filename": "sand-burial-kunai.jpg",
+        "path": "assets/cropped/sand-burial-kunai.jpg",
+        "application_asset_id": "asset:equipment:sand_burial:kunai",
+        "application_relative_path": "images/equipment/sand-burial-kunai.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "crop_evidence": {
+          "piece": "kunai",
+          "filename": "sand-burial-kunai.jpg",
+          "path": "assets/cropped/sand-burial-kunai.jpg",
+          "box_xyxy_exclusive": [
+            177,
+            36,
+            290,
+            149
+          ],
+          "dimensions": [
+            113,
+            113
+          ],
+          "sha256": "057d76ddfc40f5ac6490f89a212cc21197cb0e7ffa62a5b379e61234e1871d00",
+          "source": "assets/originals/1370356000992923780-1370356000623689728-Sand_Burial.png",
+          "base_r2_mean_absolute_channel_difference_0_255": null,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": false,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "shuriken",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:sand_burial_shuriken",
+      "asset": {
+        "filename": "sand-burial-shuriken.jpg",
+        "path": "assets/cropped/sand-burial-shuriken.jpg",
+        "application_asset_id": "asset:equipment:sand_burial:shuriken",
+        "application_relative_path": "images/equipment/sand-burial-shuriken.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "crop_evidence": {
+          "piece": "shuriken",
+          "filename": "sand-burial-shuriken.jpg",
+          "path": "assets/cropped/sand-burial-shuriken.jpg",
+          "box_xyxy_exclusive": [
+            307,
+            36,
+            420,
+            149
+          ],
+          "dimensions": [
+            113,
+            113
+          ],
+          "sha256": "7a66cd002e0dadc27ba83bdc402105a992da4f379abbdee3f4859116ed72a941",
+          "source": "assets/originals/1370356000992923780-1370356000623689728-Sand_Burial.png",
+          "base_r2_mean_absolute_channel_difference_0_255": null,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": false,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "headband",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:sand_burial_headband",
+      "asset": {
+        "filename": "sand-burial-headband.jpg",
+        "path": "assets/cropped/sand-burial-headband.jpg",
+        "application_asset_id": "asset:equipment:sand_burial:headband",
+        "application_relative_path": "images/equipment/sand-burial-headband.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "crop_evidence": {
+          "piece": "headband",
+          "filename": "sand-burial-headband.jpg",
+          "path": "assets/cropped/sand-burial-headband.jpg",
+          "box_xyxy_exclusive": [
+            767,
+            36,
+            880,
+            149
+          ],
+          "dimensions": [
+            113,
+            113
+          ],
+          "sha256": "12131c2767c15b67be5a8a620bcaa4e2c5afa572ae4b4d59939c13a8648b1550",
+          "source": "assets/originals/1370356000992923780-1370356000623689728-Sand_Burial.png",
+          "base_r2_mean_absolute_channel_difference_0_255": null,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": false,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "armor",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:sand_burial_armor",
+      "asset": {
+        "filename": "sand-burial-armor.jpg",
+        "path": "assets/cropped/sand-burial-armor.jpg",
+        "application_asset_id": "asset:equipment:sand_burial:armor",
+        "application_relative_path": "images/equipment/sand-burial-armor.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "crop_evidence": {
+          "piece": "armor",
+          "filename": "sand-burial-armor.jpg",
+          "path": "assets/cropped/sand-burial-armor.jpg",
+          "box_xyxy_exclusive": [
+            897,
+            36,
+            1010,
+            149
+          ],
+          "dimensions": [
+            113,
+            113
+          ],
+          "sha256": "2d289ba8650b30da00c36d5d7393fdf83f415f8b94250e632f7bca491c07f5fe",
+          "source": "assets/originals/1370356000992923780-1370356000623689728-Sand_Burial.png",
+          "base_r2_mean_absolute_channel_difference_0_255": null,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": false,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "scroll",
+      "piece_stat": "strategy_attack",
+      "source_stat_label": "Strategy Attack",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:sand_burial_scroll",
+      "asset": {
+        "filename": "sand-burial-scroll.jpg",
+        "path": "assets/cropped/sand-burial-scroll.jpg",
+        "application_asset_id": "asset:equipment:sand_burial:scroll",
+        "application_relative_path": "images/equipment/sand-burial-scroll.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "crop_evidence": {
+          "piece": "scroll",
+          "filename": "sand-burial-scroll.jpg",
+          "path": "assets/cropped/sand-burial-scroll.jpg",
+          "box_xyxy_exclusive": [
+            242,
+            288,
+            355,
+            401
+          ],
+          "dimensions": [
+            113,
+            113
+          ],
+          "sha256": "f7ff605ed407b633913d5728e42509b87e86145f8ae02673431694fa32ccc668",
+          "source": "assets/originals/1370356000992923780-1370356000623689728-Sand_Burial.png",
+          "base_r2_mean_absolute_channel_difference_0_255": null,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": false,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "cloak",
+      "piece_stat": "strategy_defense",
+      "source_stat_label": "Strategy Defense",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:sand_burial_cloak",
+      "asset": {
+        "filename": "sand-burial-cloak.jpg",
+        "path": "assets/cropped/sand-burial-cloak.jpg",
+        "application_asset_id": "asset:equipment:sand_burial:cloak",
+        "application_relative_path": "images/equipment/sand-burial-cloak.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "crop_evidence": {
+          "piece": "cloak",
+          "filename": "sand-burial-cloak.jpg",
+          "path": "assets/cropped/sand-burial-cloak.jpg",
+          "box_xyxy_exclusive": [
+            832,
+            288,
+            945,
+            401
+          ],
+          "dimensions": [
+            113,
+            113
+          ],
+          "sha256": "67bb497d503ce4bdf600c9621cbebc3c79bf39f127c27a1d59e6790a7c86f5a9",
+          "source": "assets/originals/1370356000992923780-1370356000623689728-Sand_Burial.png",
+          "base_r2_mean_absolute_channel_difference_0_255": null,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": false,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "boots",
+      "piece_stat": "speed",
+      "source_stat_label": "Speed",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:sand_burial_boots",
+      "asset": {
+        "filename": "sand-burial-boots.jpg",
+        "path": "assets/cropped/sand-burial-boots.jpg",
+        "application_asset_id": "asset:equipment:sand_burial:boots",
+        "application_relative_path": "images/equipment/sand-burial-boots.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "crop_evidence": {
+          "piece": "boots",
+          "filename": "sand-burial-boots.jpg",
+          "path": "assets/cropped/sand-burial-boots.jpg",
+          "box_xyxy_exclusive": [
+            242,
+            539,
+            355,
+            653
+          ],
+          "dimensions": [
+            113,
+            114
+          ],
+          "sha256": "ec0176ed3d3049f055a53f0e6f9b58dc64c83cc8229aee520b7cf77d6d3ca05c",
+          "source": "assets/originals/1370356000992923780-1370356000623689728-Sand_Burial.png",
+          "base_r2_mean_absolute_channel_difference_0_255": null,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": false,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "belt",
+      "piece_stat": "power",
+      "source_stat_label": "Power",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:sand_burial_belt",
+      "asset": {
+        "filename": "sand-burial-belt.jpg",
+        "path": "assets/cropped/sand-burial-belt.jpg",
+        "application_asset_id": "asset:equipment:sand_burial:belt",
+        "application_relative_path": "images/equipment/sand-burial-belt.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "crop_evidence": {
+          "piece": "belt",
+          "filename": "sand-burial-belt.jpg",
+          "path": "assets/cropped/sand-burial-belt.jpg",
+          "box_xyxy_exclusive": [
+            832,
+            539,
+            945,
+            653
+          ],
+          "dimensions": [
+            113,
+            114
+          ],
+          "sha256": "f0d9390dd1ce21e1be77f0aa30f643b581565bfe451b8cd0aa3a1be9fd422b82",
+          "source": "assets/originals/1370356000992923780-1370356000623689728-Sand_Burial.png",
+          "base_r2_mean_absolute_channel_difference_0_255": null,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": false,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    }
+  ],
+  "stages": [
+    {
+      "stage": "BASE",
+      "source_id": "equipment-base",
+      "source_image": "assets/originals/1370356000992923780-1370356000623689728-Sand_Burial.png",
+      "identification_method": "Single Equipment source + user contextual BASE identification; upgrade not inferred from Accessory images",
+      "confidence": "HIGH_OPERATIONAL",
+      "piece_stats": [
+        {
+          "piece_identity": "kunai",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 74500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "shuriken",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 74500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "headband",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 74500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "armor",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 74500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "scroll",
+          "stage": "BASE",
+          "piece_stat": "strategy_attack",
+          "source_stat_label": "Strategy Attack",
+          "value": 74500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "cloak",
+          "stage": "BASE",
+          "piece_stat": "strategy_defense",
+          "source_stat_label": "Strategy Defense",
+          "value": 74500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "boots",
+          "stage": "BASE",
+          "piece_stat": "speed",
+          "source_stat_label": "Speed",
+          "value": 74500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "belt",
+          "stage": "BASE",
+          "piece_stat": "power",
+          "source_stat_label": "Power",
+          "value": 745000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "bonuses": [
+        {
+          "required_piece_count": 2,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_english_text": "Agility +25000, Attack +15%, Damage Rate +35%, HP +15%",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 25000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:attack",
+              "raw_term": "Attack",
+              "value": 15,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:damage_rate",
+              "raw_term": "Damage Rate",
+              "value": 35,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:hp",
+              "raw_term": "HP",
+              "value": 15,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "required_piece_count": 4,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_english_text": "Attack +23%, Punch Rate +20%, Weaken Enemy DEF +20%, HP +15%",
+          "static_stats": [
+            {
+              "stat_id": "stat:attack",
+              "raw_term": "Attack",
+              "value": 23,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:punch_rate",
+              "raw_term": "Punch Rate",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:ignore_defense",
+              "raw_term": "Weaken Enemy DEF",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:hp",
+              "raw_term": "HP",
+              "value": 15,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "required_piece_count": 6,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_english_text": "Agility +35000, Attack +7%, Weaken enemy’s ATK +32%\nAfter released a skill, deals second physical strike with 50% rate to enemies with thunder, fire, earth chakra nature, and deals second physical strike with 100% rate to enemies water chakra nature",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 35000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:attack",
+              "raw_term": "Attack",
+              "value": 7,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:weaken_enemy_attack",
+              "raw_term": "Weaken enemy’s ATK",
+              "value": 32,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            }
+          ],
+          "effects": [
+            {
+              "raw_text": "After released a skill, deals second physical strike with 50% rate to enemies with thunder, fire, earth chakra nature, and deals second physical strike with 100% rate to enemies water chakra nature",
+              "trigger_actor": "WEARER",
+              "chance_scope": null,
+              "origin": "IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS",
+              "trigger": "AFTER_SKILL",
+              "trigger_interpretation": "After the Equipment wearer completes their own skill; historical wording variants denote the same mechanic.",
+              "type": "SECOND_PHYSICAL_STRIKE",
+              "rate_meaning": "DAMAGE_COEFFICIENT_GROWTH_RATE",
+              "damage_basis": "PHYSICAL_ATTACK",
+              "targets": [
+                {
+                  "side": "ENEMY",
+                  "chakra_natures": [
+                    "THUNDER",
+                    "FIRE",
+                    "EARTH"
+                  ],
+                  "raw_rate_percent": 50,
+                  "coefficient_percent": 50,
+                  "selection": "ALL"
+                },
+                {
+                  "side": "ENEMY",
+                  "chakra_natures": [
+                    "WATER"
+                  ],
+                  "raw_rate_percent": 100,
+                  "coefficient_percent": 100,
+                  "selection": "ALL"
+                }
+              ],
+              "wind_behavior": "NO_SPECIAL_STRIKE_FROM_THIS_CLAUSE",
+              "source_actor": "WEARER",
+              "timing": "AFTER_SKILL",
+              "event_sequence": [
+                "WEARER_SKILL_STARTS",
+                "WEARER_SKILL_RESOLVES_AND_FINISHES",
+                "AFTER_SKILL_EFFECTS_TRIGGER"
+              ],
+              "normalization_provenance": [
+                {
+                  "review_id": "EQ-RQ-002",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "trigger_actor",
+                    "source_actor",
+                    "timing",
+                    "trigger_interpretation",
+                    "event_sequence"
+                  ]
+                },
+                {
+                  "review_id": "EQ-RQ-005",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "rate_meaning",
+                    "damage_type",
+                    "damage_basis",
+                    "basis_source_actor",
+                    "targets.coefficient_percent",
+                    "wind_behavior",
+                    "chance_not_applicable_reason"
+                  ]
+                },
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "review_id": "EQ-RQ-005",
+                  "evidence_file": "../../reconciliations/batch-02-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "target_selection",
+                    "targets.selection"
+                  ]
+                }
+              ],
+              "raw_text_origin": "IMAGE_ONLY",
+              "damage_type": "PHYSICAL_STRIKE",
+              "basis_source_actor": "WEARER",
+              "primary_offensive_type_override": false,
+              "chance_percent": null,
+              "chance_not_applicable_reason": "50/100 percent are damage coefficients, not proc probabilities",
+              "target_selection": "ALL",
+              "excluded_damage_types": [
+                "PIERCE",
+                "PENETRATION"
+              ],
+              "resolved_review_ids": [
+                "EQ-RQ-005"
+              ],
+              "review_ids": []
+            }
+          ],
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "other_effects_raw": null
+    }
+  ],
+  "stage_detection": {
+    "observed": [
+      "BASE"
+    ],
+    "not_acquired": [
+      "R1",
+      "R2"
+    ],
+    "known_stage_context": {
+      "source": "USER_CLARIFICATION_2026-10-02",
+      "text": "Sand Burial is the first R2 Equipment. Requested sets from Summoning through Sand Burial have R2. Baryon has R1, no R2; acquire BASE now, defer R1 elsewhere.",
+      "r2_exists": true,
+      "r1_exists": null
+    },
+    "no_values_inferred_for_missing_stages": true,
+    "accessory_upgrade_labels_do_not_identify_equipment_stages": true
+  },
+  "excluded_material": [
+    {
+      "source_id": "accessory-evidence-2",
+      "category": "ACCESSORY",
+      "manifest_created": false,
+      "reason": "Four pairs and pair/8-piece bonuses; preserved only as Equipment classification evidence"
+    },
+    {
+      "source_id": "accessory-evidence-3",
+      "category": "ACCESSORY",
+      "manifest_created": false,
+      "reason": "Four pairs and pair/8-piece bonuses; preserved only as Equipment classification evidence"
+    }
+  ],
+  "asset_naming_convention": {
+    "pattern": "<lowercase-hyphenated-set-slug>-<english-piece>.jpg",
+    "stage_suffix": false,
+    "read_only_references": [
+      "data/assets.json",
+      "assets/images/equipment/izanami-kunai.jpg",
+      "assets/images/equipment/iron-will-kunai.jpg"
+    ],
+    "folder_slug_decision": "Observed Discord spelling normalized to lowercase hyphenated slug; Baryoon is a raw attachment filename, canonical set name is observed Baryon"
+  },
+  "issues": [
+    "EQ-SI-010",
+    "EQ-SI-006"
+  ],
+  "review_queue": [],
+  "domain_gaps": [],
+  "quality": {
+    "originals_sha256_verified": true,
+    "originals_full_and_untouched": true,
+    "crop_count": 8,
+    "visual_qa": "PASS",
+    "same_artwork_in_observed_base_r2": null,
+    "artwork_exception_observed": false,
+    "image_only_extraction": [
+      "piece stats",
+      "2/4/6 bonuses",
+      "mechanic descriptions and magnitudes",
+      "piece artwork",
+      "Crystalys Strong State footer"
+    ],
+    "missing_information": [
+      "Original release date and platform scope",
+      "Missing stage sources, if listed"
+    ],
+    "application_data_used_to_fill_missing_values": false
+  },
+  "source_metadata_index": "sources/source-register.json",
+  "review_resolutions": [
+    {
+      "id": "EQ-RQ-002",
+      "status": "RESOLVED",
+      "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json"
+    },
+    {
+      "id": "EQ-RQ-005",
+      "status": "RESOLVED",
+      "residual_id": null,
+      "evidence_file": "../../reconciliations/batch-02-user-clarifications/user-clarifications.json"
+    }
+  ],
+  "semantic_reconciliation": {
+    "id": "equipment-batch-02-user-reconciliation",
+    "date": "2026-10-02",
+    "evidence_file": "../../reconciliations/batch-02-user-clarifications/user-clarifications.json",
+    "status": "RESOLVED",
+    "raw_source_preserved": true,
+    "images_preserved": true,
+    "piece_stats_preserved": true,
+    "source_static_bonus_values_preserved": true
+  },
+  "semantic_reconciliation_history": [
+    {
+      "id": "equipment-batch-01-user-reconciliation",
+      "date": "2026-10-02",
+      "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+      "status": "RESOLVED_WITH_TARGET_SELECTION_RESIDUAL",
+      "raw_source_preserved": true,
+      "images_preserved": true,
+      "piece_stats_preserved": true,
+      "static_bonus_values_preserved": true
+    }
+  ]
+}

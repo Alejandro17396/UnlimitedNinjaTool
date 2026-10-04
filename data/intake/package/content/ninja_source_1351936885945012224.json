@@ -1,0 +1,345 @@
+{
+  "schema_version": "0.3",
+  "kind": "ninja_definition",
+  "id": "ninja:source_1351936885945012224",
+  "name": "Hotaru",
+  "role": "ASSAULTER",
+  "combat_type": "TAIJUTSU",
+  "base_attributes": {
+    "force": {
+      "value": 40000,
+      "growth": 40
+    },
+    "chakra": {
+      "value": 25000,
+      "growth": 25
+    },
+    "agility": {
+      "value": 38000,
+      "growth": 38
+    },
+    "power": {
+      "value": 420000,
+      "growth": 42
+    }
+  },
+  "talent": {
+    "name": "Wild Water Wave",
+    "original_text": {
+      "text": "Wild Water Wave\nIncreases self agility, hp, and force (60%), 86% speed, 60% damage rate, and 70% avoid injury.\nIncreases all allies' speed by 112%, and damage rate by 25%.\nIncreases ally vanguard/assaulters/supporters hp by 30/30/40%.\nIncreases ally vanguard/assaulters/supporters defenses by 35/35/50%.\nDecreases enemies' attack by 30%.\nImmune to 10% enemy attack, 55% control rate, 150% reflect rate, chaos, charm, and death seed.",
+      "language": "en",
+      "provenance": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756"
+    },
+    "effects": [
+      {
+        "id": "effect:intake:ninja_source_1351936885945012224:acbb0e19122db24d:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:agility",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:force",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 86.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 70.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, hp, and force (60%), 86% speed, 60% damage rate, and 70% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351936885945012224:81c87ef312bc5a61:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 112.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 112%, and damage rate by 25%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351936885945012224:e712724b9ceb642d:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 112%, and damage rate by 25%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351936885945012224:530e6cdf23cd2696:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "roles": [
+            "SUPPORT",
+            "ASSAULTER",
+            "VANGUARD"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases ally vanguard/assaulters/supporters hp by 30/30/40%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351936885945012224:79ec63ff700dc662:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "roles": [
+            "SUPPORT",
+            "ASSAULTER",
+            "VANGUARD"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:physical_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 50.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:strategy_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 50.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases ally vanguard/assaulters/supporters defenses by 35/35/50%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351936885945012224:147566556d32306c:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemies' attack by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351936885945012224:b30b2e3150e7c788:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 55.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:reflect_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 150.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Immune to 10% enemy attack, 55% control rate, 150% reflect rate, chaos, charm, and death seed."
+      }
+    ],
+    "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown."
+  },
+  "skills": [
+    {
+      "name": "Normal Skill",
+      "original_text": {
+        "text": "Normal Skill\nAttacks 3 random enemies with 450% growth rate.\nDispels enemies' buffs.\nCharms 1 random enemy for 2 rounds, and 35% chance to charm another enemy for 2 rounds.\nApplies safeguard to enemies with 120% rate for 2 rounds.\nDecreases enemies' s.attack by 30% for 2 rounds.\n\nCharm\nUncleansable chaos effect, and increases final damage and damage rate by 160%.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756"
+      },
+      "effects": [],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "id": "skill:ninja_source_1351936885945012224:1"
+    },
+    {
+      "name": "Special Skill",
+      "original_text": {
+        "text": "Special Skill\nAttacks enemies with 300% growth rate.\nIncinerates enemies with 120% rate for 2 rounds.\nApplies painful will to enemies for 2 rounds.\nHeals all allies with 100% rate.\nIncreases 3 random allies' defenses by 500% for 2 rounds.\nDecreases enemies' attack by 30% for 2 rounds.\nRestores 100 fury for all allies except self.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756"
+      },
+      "effects": [],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "id": "skill:ninja_source_1351936885945012224:2"
+    }
+  ],
+  "talent_awakenings": [
+    {
+      "stage": "AW1",
+      "name": "Talent Awakening 1",
+      "original_text": {
+        "text": "Talent Awakening 1\n\nAfter being attacked, 30% chance to make ally supporters enter super dodge for 2 rounds.\nIncreases all allies' healing rate by 40%.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756"
+      },
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:ninja_source_1351936885945012224:aw1",
+          "effects": [
+            {
+              "id": "effect:intake:ninja_source_1351936885945012224:8bceeb27a345fefe:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "ALLY",
+                "selection": "ALL",
+                "include_self": true
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:healing_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 40.0,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Increases all allies' healing rate by 40%."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "biography": "A descendant of the Tsuchigumo clan, the granddaughter of the former leader of the Tsuchigumo clan – En no Gyuja, also Utakata's student. She has the Tsuchigumo clan's kinjutsu engraved on her back.",
+  "catalogue_identity": {
+    "namespace": "discord-role-thread",
+    "key": "1351936885945012224"
+  },
+  "release_year": 2021,
+  "release_month": 9,
+  "rating": "SSS"
+}

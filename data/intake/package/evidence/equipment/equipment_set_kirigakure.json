@@ -1,0 +1,822 @@
+{
+  "intake_schema_version": "equipment-intake/1.0",
+  "scope": "Equipment Batch 03: Pain exclusive, Amenonuhoko through Heroism inclusive; STOP at Heroism",
+  "batch_id": "equipment-batch-03",
+  "set_name": "Kirigakure",
+  "slug": "kirigakure",
+  "category": "EQUIPMENT",
+  "classification_confidence": "HIGH",
+  "classification_evidence": [
+    "Six Equipment stat cells / eight pieces / 2-4-6 bonuses",
+    "All additional images are Accessories, classified before stages"
+  ],
+  "release_status": {
+    "value": "RELEASED",
+    "basis": "Historical actual availability from archived event, actual Gear guide usage or CN use statement",
+    "evidence_source_ids": [
+      "release-context-1068577172702371920",
+      "release-context-1068576964551651338"
+    ],
+    "platform_scope": null,
+    "original_release_date": null
+  },
+  "source_context": {
+    "server_name": "Ninja World online",
+    "server_id": "606786856411201566",
+    "parent_channel_name_observed": "gear-and-accessories",
+    "parent_channel_id": "1351920147572719707",
+    "thread_name": "Kirigakure",
+    "thread_id": "1369233206561341481",
+    "thread_url": "https://discord.com/channels/606786856411201566/1351920147572719707/threads/1369233206561341481",
+    "parent_thread_creation_date_utc": "2025-05-06T08:43:55.567Z",
+    "author_display_name": "瑪格麗塔",
+    "acquired_on": "2026-10-02",
+    "method": "Authenticated read-only Discord visible DOM; original attachment download; manual full-original extraction"
+  },
+  "source_dates": [
+    "2025-05-06T08:44:07.380Z"
+  ],
+  "sources": [
+    {
+      "source_id": "source-image-1",
+      "metadata_file": "sources/source-image-1.json",
+      "message_id": "1369233256108527628",
+      "message_url": "https://discord.com/channels/606786856411201566/1369233206561341481/1369233256108527628",
+      "source_date_utc": "2025-05-06T08:44:07.380Z",
+      "category": "EQUIPMENT",
+      "usage": "canonical_stage_data"
+    },
+    {
+      "source_id": "source-image-2",
+      "metadata_file": "sources/source-image-2.json",
+      "message_id": "1381181186281308252",
+      "message_url": "https://discord.com/channels/606786856411201566/1369233206561341481/1381181186281308252",
+      "source_date_utc": "2025-06-08T08:00:55.915Z",
+      "category": "ACCESSORY",
+      "usage": "excluded_accessory_classification_evidence"
+    }
+  ],
+  "release_context_sources": [
+    {
+      "source_id": "release-context-1068577172702371920",
+      "metadata_file": "sources/release-context-1068577172702371920.json",
+      "message_id": "1068577172702371920",
+      "message_url": "https://discord.com/channels/606786856411201566/1068576616122429610/1068577172702371920",
+      "evidence_kind": "GUIDE_ACTUAL_GEAR_LOADOUT_OR_MECHANIC"
+    },
+    {
+      "source_id": "release-context-1068576964551651338",
+      "metadata_file": "sources/release-context-1068576964551651338.json",
+      "message_id": "1068576964551651338",
+      "message_url": "https://discord.com/channels/606786856411201566/1068576616122429610/1068576964551651338",
+      "evidence_kind": "GUIDE_ACTUAL_GEAR_LOADOUT_OR_MECHANIC"
+    }
+  ],
+  "pieces": [
+    {
+      "piece_identity": "kunai",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:kirigakure_kunai",
+      "asset": {
+        "filename": "kirigakure-kunai.jpg",
+        "path": "assets/cropped/kirigakure-kunai.jpg",
+        "application_asset_id": "asset:equipment:kirigakure:kunai",
+        "application_relative_path": "images/equipment/kirigakure-kunai.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "kunai",
+          "filename": "kirigakure-kunai.jpg",
+          "path": "assets/cropped/kirigakure-kunai.jpg",
+          "source": "assets/originals/1369233256108527628-1369233255907196958-kirigakure.png",
+          "box_xyxy_exclusive": [
+            184,
+            36,
+            290,
+            141
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "f68bf46c4f2f430ab46102381e26c5b81ff398bd23e1a0fce584f136965f01ac",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Physical Attack"
+        }
+      }
+    },
+    {
+      "piece_identity": "shuriken",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:kirigakure_shuriken",
+      "asset": {
+        "filename": "kirigakure-shuriken.jpg",
+        "path": "assets/cropped/kirigakure-shuriken.jpg",
+        "application_asset_id": "asset:equipment:kirigakure:shuriken",
+        "application_relative_path": "images/equipment/kirigakure-shuriken.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "shuriken",
+          "filename": "kirigakure-shuriken.jpg",
+          "path": "assets/cropped/kirigakure-shuriken.jpg",
+          "source": "assets/originals/1369233256108527628-1369233255907196958-kirigakure.png",
+          "box_xyxy_exclusive": [
+            303,
+            36,
+            409,
+            141
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "724f4bba47593bd53871f54d633d12d2fd2cddb5aa0febc41ee87054e8a6077c",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Physical Attack"
+        }
+      }
+    },
+    {
+      "piece_identity": "headband",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:kirigakure_headband",
+      "asset": {
+        "filename": "kirigakure-headband.jpg",
+        "path": "assets/cropped/kirigakure-headband.jpg",
+        "application_asset_id": "asset:equipment:kirigakure:headband",
+        "application_relative_path": "images/equipment/kirigakure-headband.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "headband",
+          "filename": "kirigakure-headband.jpg",
+          "path": "assets/cropped/kirigakure-headband.jpg",
+          "source": "assets/originals/1369233256108527628-1369233255907196958-kirigakure.png",
+          "box_xyxy_exclusive": [
+            774,
+            36,
+            880,
+            141
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "b7368307a99e2f694df43be3b18a8a57ba3e7e681c1966d6bcf08586d0af65fd",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Physical Defense"
+        }
+      }
+    },
+    {
+      "piece_identity": "armor",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:kirigakure_armor",
+      "asset": {
+        "filename": "kirigakure-armor.jpg",
+        "path": "assets/cropped/kirigakure-armor.jpg",
+        "application_asset_id": "asset:equipment:kirigakure:armor",
+        "application_relative_path": "images/equipment/kirigakure-armor.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "armor",
+          "filename": "kirigakure-armor.jpg",
+          "path": "assets/cropped/kirigakure-armor.jpg",
+          "source": "assets/originals/1369233256108527628-1369233255907196958-kirigakure.png",
+          "box_xyxy_exclusive": [
+            893,
+            36,
+            999,
+            141
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "a6e882b587b9d1a56e75ea739d2b714fb4048a5702e5011ef91d03c022eac425",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Physical Defense"
+        }
+      }
+    },
+    {
+      "piece_identity": "scroll",
+      "piece_stat": "strategy_attack",
+      "source_stat_label": "Strategy Attack",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:kirigakure_scroll",
+      "asset": {
+        "filename": "kirigakure-scroll.jpg",
+        "path": "assets/cropped/kirigakure-scroll.jpg",
+        "application_asset_id": "asset:equipment:kirigakure:scroll",
+        "application_relative_path": "images/equipment/kirigakure-scroll.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "scroll",
+          "filename": "kirigakure-scroll.jpg",
+          "path": "assets/cropped/kirigakure-scroll.jpg",
+          "source": "assets/originals/1369233256108527628-1369233255907196958-kirigakure.png",
+          "box_xyxy_exclusive": [
+            244,
+            280,
+            350,
+            385
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "397a15a32f6f6eb0c9c273a99f44c0b443a9b2a2460c34ee73a144bd328b0c7c",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Strategy Attack"
+        }
+      }
+    },
+    {
+      "piece_identity": "cloak",
+      "piece_stat": "strategy_defense",
+      "source_stat_label": "Strategy Defense",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:kirigakure_cloak",
+      "asset": {
+        "filename": "kirigakure-cloak.jpg",
+        "path": "assets/cropped/kirigakure-cloak.jpg",
+        "application_asset_id": "asset:equipment:kirigakure:cloak",
+        "application_relative_path": "images/equipment/kirigakure-cloak.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "cloak",
+          "filename": "kirigakure-cloak.jpg",
+          "path": "assets/cropped/kirigakure-cloak.jpg",
+          "source": "assets/originals/1369233256108527628-1369233255907196958-kirigakure.png",
+          "box_xyxy_exclusive": [
+            833,
+            280,
+            939,
+            385
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "0e59c83da60bc291b78e2d7ce47c65d10994473f879ca8ef76ea1c28981fde75",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Strategy Defense"
+        }
+      }
+    },
+    {
+      "piece_identity": "boots",
+      "piece_stat": "speed",
+      "source_stat_label": "Speed",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:kirigakure_boots",
+      "asset": {
+        "filename": "kirigakure-boots.jpg",
+        "path": "assets/cropped/kirigakure-boots.jpg",
+        "application_asset_id": "asset:equipment:kirigakure:boots",
+        "application_relative_path": "images/equipment/kirigakure-boots.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "boots",
+          "filename": "kirigakure-boots.jpg",
+          "path": "assets/cropped/kirigakure-boots.jpg",
+          "source": "assets/originals/1369233256108527628-1369233255907196958-kirigakure.png",
+          "box_xyxy_exclusive": [
+            244,
+            524,
+            350,
+            629
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "9d954525d1375a8174dd6331c12f72545010cec0a82c07389b1f5868736d5753",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Speed"
+        }
+      }
+    },
+    {
+      "piece_identity": "belt",
+      "piece_stat": "power",
+      "source_stat_label": "Power",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:kirigakure_belt",
+      "asset": {
+        "filename": "kirigakure-belt.jpg",
+        "path": "assets/cropped/kirigakure-belt.jpg",
+        "application_asset_id": "asset:equipment:kirigakure:belt",
+        "application_relative_path": "images/equipment/kirigakure-belt.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "belt",
+          "filename": "kirigakure-belt.jpg",
+          "path": "assets/cropped/kirigakure-belt.jpg",
+          "source": "assets/originals/1369233256108527628-1369233255907196958-kirigakure.png",
+          "box_xyxy_exclusive": [
+            833,
+            524,
+            939,
+            629
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "3e9cc5d8fdc6b0c8b1b04fd20e75571970eaae9e715626b4071300d90f9a6c60",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Power"
+        }
+      }
+    }
+  ],
+  "stages": [
+    {
+      "stage": "BASE",
+      "source_id": "source-image-1",
+      "stage_origin": "One Equipment image after excluding Accessories; user confirms older range BASE/R1 only",
+      "piece_stats": [
+        {
+          "piece_identity": "kunai",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 57000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "shuriken",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 57000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "headband",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 56000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "armor",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 56000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "scroll",
+          "stage": "BASE",
+          "piece_stat": "strategy_attack",
+          "source_stat_label": "Strategy Attack",
+          "value": 57000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "cloak",
+          "stage": "BASE",
+          "piece_stat": "strategy_defense",
+          "source_stat_label": "Strategy Defense",
+          "value": 56000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "boots",
+          "stage": "BASE",
+          "piece_stat": "speed",
+          "source_stat_label": "Speed",
+          "value": 57000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "belt",
+          "stage": "BASE",
+          "piece_stat": "power",
+          "source_stat_label": "Power",
+          "value": 580000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "bonuses": [
+        {
+          "required_piece_count": 2,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Attack +20%, Avoid-injury Rate +30%",
+          "static_stats": [
+            {
+              "stat_id": "stat:attack",
+              "raw_term": "Attack",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:avoid_injury",
+              "raw_term": "Avoid-injury Rate",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; layout wraps/spaces normalized, historical words/typos and values retained. Semantic/default interpretation stored separately."
+        },
+        {
+          "required_piece_count": 4,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Force +25000, Agility +25000, Avoid-injury Rate +30%, control skill success rate +20%",
+          "static_stats": [
+            {
+              "stat_id": "stat:force",
+              "raw_term": "Force",
+              "value": 25000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 25000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:avoid_injury",
+              "raw_term": "Avoid-injury Rate",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:control_rate",
+              "raw_term": "control skill success rate",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; layout wraps/spaces normalized, historical words/typos and values retained. Semantic/default interpretation stored separately."
+        },
+        {
+          "required_piece_count": 6,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Force +25000, Agility +25000, Damage Rate +30%, When attacked, 80% chance to Disable enemy male ninja for 2 rounds",
+          "static_stats": [
+            {
+              "stat_id": "stat:force",
+              "raw_term": "Force",
+              "value": 25000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 25000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:damage_rate",
+              "raw_term": "Damage Rate",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            }
+          ],
+          "effects": [
+            {
+              "type": "APPLY_STATUS",
+              "raw_text": "When attacked, 80% chance to Disable enemy male ninja for 2 rounds",
+              "raw_text_origin": "IMAGE_ONLY",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "timing": "AFTER_ATTACKED",
+              "trigger": "AFTER_ATTACKED",
+              "target": {
+                "side": "ENEMY",
+                "selection": "ALL",
+                "include_wearer": false,
+                "sex": "MALE"
+              },
+              "chance_percent": 80,
+              "chance_scope": "PER_TARGET",
+              "duration_rounds": 2,
+              "normalization_provenance": [
+                {
+                  "authority": "LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES",
+                  "reference": "../../VOCABULARY.md",
+                  "limits": "Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null."
+                },
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-03-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "chance_scope",
+                    "roll_semantics"
+                  ],
+                  "resolved_review_ids": [
+                    "EQ-RQ-018"
+                  ]
+                },
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-03-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "target.selection",
+                    "target_selection_basis"
+                  ],
+                  "resolved_review_ids": [
+                    "EQ-RQ-020"
+                  ]
+                }
+              ],
+              "status_id": null,
+              "explicit_magnitude_percent": null,
+              "magnitude_percent": null,
+              "raw_status_name": "Disable",
+              "canonical_status_name": "Petrification",
+              "canonical_identity_reference": "Ninja VOCABULARY C2021-05 / DOMAIN-GAPS DG-32",
+              "status_identity": "CONFIRMED",
+              "application_mapping": "ABSENT",
+              "removal_policy": "CLEANSABLE",
+              "mechanics": [
+                {
+                  "type": "TURN_LOSS_CC"
+                }
+              ],
+              "domain_gap_id": "EQ-DG-003",
+              "roll_semantics": {
+                "independent_roll_per_eligible_target": true,
+                "possible_results": [
+                  "NONE",
+                  "SOME",
+                  "ALL"
+                ],
+                "no_eligible_target": "NO_VALID_TARGET"
+              },
+              "normalization_status": "USER_CONFIRMED",
+              "target_selection_basis": "Direct user clarification: ALL enemy males for this source; no attacker-only/random/count limit",
+              "resolved_review_ids": [
+                "EQ-RQ-018",
+                "EQ-RQ-020"
+              ]
+            }
+          ],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; layout wraps/spaces normalized, historical words/typos and values retained. Semantic/default interpretation stored separately."
+        }
+      ],
+      "other_effects_raw": null
+    }
+  ],
+  "stage_detection": {
+    "observed": [
+      "BASE"
+    ],
+    "not_acquired": [
+      "R1"
+    ],
+    "known_stage_context": {
+      "authority": "DIRECT_USER_REQUEST",
+      "evidence_file": "../../batches/equipment-batch-03/scope.json",
+      "r2_exists": false,
+      "r1_exists": null,
+      "r1_note": "R1 possible in range; existence individual UNKNOWN, not inferred from Accessory versions"
+    },
+    "equipment_source_image_count": 1,
+    "no_values_inferred_for_missing_stages": true,
+    "accessory_image_not_used_as_equipment_stage": true
+  },
+  "excluded_material": [
+    {
+      "source_id": "source-image-2",
+      "category": "ACCESSORY",
+      "manifest_created": false,
+      "reason": "Classification evidence retained only; not Equipment R1"
+    }
+  ],
+  "asset_naming_convention": {
+    "pattern": "<lowercase-hyphenated-set-slug>-<english-piece>.jpg",
+    "stage_suffix": false,
+    "read_only_references": [
+      "data/assets.json",
+      "assets/images/equipment/izanami-kunai.jpg",
+      "assets/images/equipment/iron-will-kunai.jpg"
+    ],
+    "folder_slug_decision": "Observed English thread name lowercased; no invented voice-to-text name"
+  },
+  "issues": [
+    "EQ-SI-018"
+  ],
+  "review_queue": [],
+  "domain_gaps": [
+    "EQ-DG-003"
+  ],
+  "quality": {
+    "originals_sha256_verified": true,
+    "originals_full_and_untouched": true,
+    "crop_count": 8,
+    "visual_qa": "PASS",
+    "image_only_extraction": [
+      "piece stats",
+      "2/4/6 raw bonuses",
+      "effect percentages/durations/wording",
+      "eight piece artworks"
+    ],
+    "missing_information": [
+      "R1 Equipment source, if that set has R1",
+      "Original release date / platform",
+      "Explicit omitted fields recorded as null / UNKNOWN"
+    ],
+    "application_data_used_to_fill_missing_values": false
+  },
+  "source_metadata_index": "sources/source-register.json",
+  "review_resolutions": [
+    {
+      "id": "EQ-RQ-018",
+      "status": "RESOLVED",
+      "authority": "DIRECT_USER_CLARIFICATION",
+      "evidence_file": "../../reconciliations/batch-03-user-clarifications/user-clarifications.json"
+    },
+    {
+      "id": "EQ-RQ-020",
+      "status": "RESOLVED",
+      "authority": "DIRECT_USER_CLARIFICATION",
+      "evidence_file": "../../reconciliations/batch-03-user-clarifications/user-clarifications.json"
+    }
+  ],
+  "semantic_reconciliation": {
+    "id": "equipment-batch-03-user-reconciliation",
+    "date": "2026-10-02",
+    "status": "RESOLVED",
+    "evidence_file": "../../reconciliations/batch-03-user-clarifications/user-clarifications.json",
+    "raw_wording_preserved": true,
+    "images_crops_and_attachment_provenance_preserved": true,
+    "piece_stats_preserved": true
+  }
+}

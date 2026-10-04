@@ -1,0 +1,2001 @@
+{
+  "release_month": 7,
+  "release_year": 2023,
+  "release_order_name": "Uzumaki Kushina (Summer)",
+  "intake_name": "Uzumaki Kushina (Summer)",
+  "role": "Assaulter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457505922748537",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+      "posted_at": "2025-10-16T19:00:08.869Z",
+      "capture_scope": "January–December 2023 excerpt",
+      "capture_method": "read-only rendered Discord DOM; accessibility separator-only comma lines excluded",
+      "raw_file": "batches\\2023\\research\\Release Order 2023 raw English.txt",
+      "raw_sha256": "49d2cff4d97b43948b0da78448f20240abf92a07bb887382edd01010be2980bd",
+      "raw_English_line": "Uzumaki Kushina (Summer) (July 2023)"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351943094152597567",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "posted_at": "2025-03-25T16:58:26.405Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351943094152597567",
+      "message_id": "1356383503603732702",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1356383503603732702",
+      "posted_at": "2025-03-31T21:43:47.646Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351943094152597567",
+      "message_id": "1356383527989542912",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1356383527989542912",
+      "posted_at": "2025-03-31T21:43:53.460Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "824688909928759296",
+      "message_id": "1140983776852324353",
+      "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1140983776852324353",
+      "posted_at": "2023-08-15T12:22:10.855Z",
+      "purpose": "Official release announcement; explicit Normal attack label and source discrepancies"
+    },
+    {
+      "channel_id": "824688909928759296",
+      "message_id": "1154863949620191283",
+      "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1154863949620191283",
+      "posted_at": "2023-09-22T19:37:01.924Z",
+      "purpose": "Official buff/bug report; Normal attack label and changed values preserved separately"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "Summer_Kushina_Stats.png",
+      "relative_path": "sources\\Summer_Kushina_Stats.png",
+      "message_id": "1356383503603732702",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1356383503603732702",
+      "posted_at": "2025-03-31T21:43:47.646Z",
+      "attachment_id": "1356383503079706675",
+      "download_url": "https://cdn.discordapp.com/attachments/1351943094152597567/1356383503079706675/Summer_Kushina_Stats.png?ex=6ac0ce53&is=6abf7cd3&hm=954fa41e762d72763800eabb94a48e26048ebc9d55fd1732c1f3e052c51cf885&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351943094152597567/1356383503079706675/Summer_Kushina_Stats.png",
+      "sha256": "32dfac3464d5ad339dd0deaae4a626284df7e88262c26da1eeebc958598e0c22",
+      "bytes": 142654,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Summer_Kushina_Stats.png",
+      "format": "PNG",
+      "width": 392,
+      "height": 391,
+      "frames": 1
+    },
+    {
+      "filename": "Summer_Kushina_2.gif",
+      "relative_path": "skill\\Summer_Kushina_2.gif",
+      "message_id": "1356383527989542912",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1356383527989542912",
+      "posted_at": "2025-03-31T21:43:53.460Z",
+      "attachment_id": "1356383527297486948",
+      "download_url": "https://cdn.discordapp.com/attachments/1351943094152597567/1356383527297486948/Summer_Kushina_2.gif?ex=6ac0ce59&is=6abf7cd9&hm=09ed6b7bcec1658af6d81fac4d2230831a80cdff04ad0a6f50187f4bd3e377da&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351943094152597567/1356383527297486948/Summer_Kushina_2.gif",
+      "sha256": "2f7fed7cfb982238f92f02d096b059e92ca957a40bb0248bab6bc0ce5eb35ed5",
+      "bytes": 7524952,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Summer_Kushina_(2).gif",
+      "format": "GIF",
+      "width": 800,
+      "height": 408,
+      "frames": 126
+    },
+    {
+      "filename": "image-24.png",
+      "relative_path": "sources\\image-24.png",
+      "message_id": "1154863949620191283",
+      "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1154863949620191283",
+      "posted_at": "2023-09-22T19:37:01.924Z",
+      "attachment_id": "1154863948739387575",
+      "download_url": "https://cdn.discordapp.com/attachments/824688909928759296/1154863948739387575/image-24.png?ex=6ac0b09d&is=6abf5f1d&hm=227c4b8a2f2e094ee1ff594aad10557916e18818227332cfff23c1b8b7aab726&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/824688909928759296/1154863948739387575/image-24.png",
+      "sha256": "a3bd44fc53aadcd9632e59ec4ee71cfd2a2a918adb1fa4dfa1e84ec565ef6478",
+      "bytes": 70261,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\image-24.png",
+      "purpose": "Official buff/bug report; Normal attack label and changed values preserved separately",
+      "format": "PNG",
+      "width": 263,
+      "height": 205,
+      "frames": 1
+    },
+    {
+      "filename": "image-50.png",
+      "relative_path": "sources\\image-50.png",
+      "message_id": "1154863949620191283",
+      "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1154863949620191283",
+      "posted_at": "2023-09-22T19:37:01.924Z",
+      "attachment_id": "1154863949238505563",
+      "download_url": "https://cdn.discordapp.com/attachments/824688909928759296/1154863949238505563/image-50.png?ex=6ac0b09d&is=6abf5f1d&hm=941b468118f594388a15dca4420ceba04d75d4eeb95f82d21400b39e8bfe4aa5&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/824688909928759296/1154863949238505563/image-50.png",
+      "sha256": "ce8d3ba2482122d0007696b633dee9b812e48765bdfd4bae5ef9f656139196ef",
+      "bytes": 17200,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\image-50.png",
+      "purpose": "Official buff/bug report; Normal attack label and changed values preserved separately",
+      "format": "PNG",
+      "width": 365,
+      "height": 35,
+      "frames": 1
+    }
+  ],
+  "unresolved_review_items": [
+    "R2023-03"
+  ],
+  "domain_gaps": [
+    "DG-01",
+    "DG-18",
+    "DG-26",
+    "DG-33",
+    "DG-38",
+    "DG-08",
+    "DG-05"
+  ],
+  "source_issues": [
+    "S2023-01",
+    "S2023-06",
+    "S2023-08",
+    "S2023-14"
+  ],
+  "thread_name": "Uzumaki Kushina (Summer)",
+  "thread_id": "1351943094152597567",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900295592017944",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1354137364720521370",
+      "postedAt": "2025-03-25T16:58:26.405Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "downloads": [],
+      "raw_English_file": "sources\\1354137364720521370-raw-English.txt",
+      "sha256": "3ef9cc4be4f19f9a4cbbf81feeffbd31cbf7f824dfba80897db068871ce3c1b0",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    },
+    {
+      "messageId": "1140983776852324353",
+      "postedAt": "2023-08-15T12:22:10.855Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/824688909928759296/1140983776852324353",
+      "raw_English_file": "sources\\1140983776852324353-raw-English.txt",
+      "sha256": "d67cfe21910d0c15bebe101777f34d4e82f48b16ceb24160c62914d4af205f9c",
+      "capture_method": "Rendered English auxiliary message; localized edit marker/date and separator-only accessibility comma lines excluded.",
+      "source_channel_id": "824688909928759296",
+      "purpose": "Official release announcement; explicit Normal attack label and source discrepancies"
+    },
+    {
+      "messageId": "1154863949620191283",
+      "postedAt": "2023-09-22T19:37:01.924Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/824688909928759296/1154863949620191283",
+      "raw_English_file": "sources\\1154863949620191283-raw-English.txt",
+      "sha256": "4bebe8a884bd53ec399467fae8570961f3c4c2d495c459e398a85518618b2d2c",
+      "capture_method": "Rendered English auxiliary message; localized edit marker/date and separator-only accessibility comma lines excluded.",
+      "source_channel_id": "824688909928759296",
+      "purpose": "Official buff/bug report; Normal attack label and changed values preserved separately"
+    }
+  ],
+  "normalized_notes": [
+    {
+      "interpretation": "Love Pan is Normal Skill / normal attack, explicitly labelled Love pan(Normal atack) in official announcement; Five Elements Refall is the card Skill and Special component. Case-specific evidence, not a universal unlabeled-section rule.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Wind Escape magnitude 8% is an explicitly configured incoming Attack contribution reduction, not application chance, Dodge or FDR; source duration 2 rounds.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Naruto-family ally eligibility is not an invented character list.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Primary role values remain separate from announcement and later buff/bug card values: do not merge into an artificial combined kit.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900295592017944",
+    "thread_id": "1351943094152597567",
+    "thread_name": "Uzumaki Kushina (Summer)",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900295592017944/1351943094152597567",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "raw_section_headings": [
+    "Talent Awakening 1: Uzumaki Clan"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 3,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "normal_skill": "FOUND",
+    "full_skill_name": "FOUND",
+    "core_source_set": "COMPLETE",
+    "core_source_set_definition": "English kit + main stats card + original GIF + derived portrait; source omissions still explicit."
+  },
+  "portrait": {
+    "relative_path": "portrait\\Uzumaki Kushina (Summer) portrait.png",
+    "sha256": "9bc741e1863f32f904946a824a99fa34959e027c622aba9ed77d82123885d554",
+    "original_relative_path": "sources\\Summer_Kushina_Stats.png",
+    "original_sha256": "32dfac3464d5ad339dd0deaae4a626284df7e88262c26da1eeebc958598e0c22",
+    "original_message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1356383503603732702",
+    "crop_box_xyxy": [
+      26,
+      32,
+      100,
+      94
+    ],
+    "method": "Lossless derivative crop; coordinates individually selected after visual inspection of each source layout. Original unchanged."
+  },
+  "base_information": {
+    "card_name": "Summer Kushina",
+    "Type": "Taijutsu",
+    "Formation": "Assaulter",
+    "Rating": "SR",
+    "Source": "Other",
+    "evidence": "sources\\Summer_Kushina_Stats.png",
+    "source_sha256": "32dfac3464d5ad339dd0deaae4a626284df7e88262c26da1eeebc958598e0c22",
+    "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1356383503603732702",
+    "capture_method": "Manual image reading verified with enlarged source stat rows; role additionally demonstrated by role-channel thread."
+  },
+  "stats": {
+    "Force": {
+      "value": 42000,
+      "Growth Rate": 42,
+      "source_asset": "sources\\Summer_Kushina_Stats.png",
+      "source_sha256": "32dfac3464d5ad339dd0deaae4a626284df7e88262c26da1eeebc958598e0c22"
+    },
+    "Chakra": {
+      "value": 25000,
+      "Growth Rate": 25,
+      "source_asset": "sources\\Summer_Kushina_Stats.png",
+      "source_sha256": "32dfac3464d5ad339dd0deaae4a626284df7e88262c26da1eeebc958598e0c22"
+    },
+    "Agility": {
+      "value": 40000,
+      "Growth Rate": 40,
+      "source_asset": "sources\\Summer_Kushina_Stats.png",
+      "source_sha256": "32dfac3464d5ad339dd0deaae4a626284df7e88262c26da1eeebc958598e0c22"
+    },
+    "HP": {
+      "value": 430000,
+      "Growth Rate": 43,
+      "source_asset": "sources\\Summer_Kushina_Stats.png",
+      "source_sha256": "32dfac3464d5ad339dd0deaae4a626284df7e88262c26da1eeebc958598e0c22"
+    }
+  },
+  "card_titles": {
+    "Talent": "Red Pepper",
+    "Skill": "Five Elements Refall",
+    "source_asset": "sources\\Summer_Kushina_Stats.png",
+    "clipped_or_variant": false
+  },
+  "name_variants": {
+    "Release Order": "Uzumaki Kushina (Summer)",
+    "role_thread": "Uzumaki Kushina (Summer)",
+    "card": "Summer Kushina",
+    "scope": "SOURCE_IDENTITY_VARIATION_ONLY; no global stat/effect aliases"
+  },
+  "skill_structure": {
+    "normal_skill": {
+      "name": "Love Pan",
+      "knowledge_status": "OFFICIAL_SOURCE_CONFIRMED",
+      "raw_label": "Love pan(Normal atack)",
+      "evidence": "sources/1140983776852324353-raw-English.txt"
+    },
+    "special_skill": {
+      "name": "Five Elements Refall",
+      "knowledge_status": "OFFICIAL_SOURCE_CONFIRMED",
+      "evidence": [
+        "sources\\Summer_Kushina_Stats.png",
+        "sources/1140983776852324353-raw-English.txt"
+      ]
+    },
+    "original_missing_labels_preserved": true
+  },
+  "structured_extraction": [
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 1,
+      "raw_English": "Red Pepper",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "TALENT",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 2,
+      "raw_English": "Increases self agility, force, and hp (60%), 86% speed, 70% damage rate, and 70% avoid injury.",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "force",
+          "canonical_concept": "Force",
+          "current_application_identity": "stat:force",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "current_application_identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases self agility, force, and hp (60%), 86% speed, 70% damage rate, and 70% avoid injury.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases self agility, force, and hp (60%), 86% speed, 70% damage rate, and 70% avoid injury."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 116%, attack by 30%, hp by 40%, and damage rate by 30%.",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases all allies' speed by 116%, attack by 30%, hp by 40%, and damage rate by 30%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases all allies' speed by 116%, attack by 30%, hp by 40%, and damage rate by 30%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 4,
+      "raw_English": "Increases water and thunder chakra allies' control rate by 10%, and crit rate by 25%.",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "Control Rate",
+          "current_application_identity": "stat:control_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "crit rate",
+          "canonical_concept": "Crit Rate",
+          "current_application_identity": "stat:crit_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases water and thunder chakra allies' control rate by 10%, and crit rate by 25%.",
+        "roles": [],
+        "natures": [
+          "WATER",
+          "THUNDER"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases water and thunder chakra allies' control rate by 10%, and crit rate by 25%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 5,
+      "raw_English": "Increases fire, earth, and wind chakra allies' control rate by 25%, and hit rate by 50%.",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "Control Rate",
+          "current_application_identity": "stat:control_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "hit rate",
+          "canonical_concept": "Hit Rate",
+          "current_application_identity": "stat:hit_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases fire, earth, and wind chakra allies' control rate by 25%, and hit rate by 50%.",
+        "roles": [],
+        "natures": [
+          "FIRE",
+          "WIND",
+          "EARTH"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases fire, earth, and wind chakra allies' control rate by 25%, and hit rate by 50%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 6,
+      "raw_English": "Decreases enemies' block rate by 35%, and self block rate by 50%.",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "block rate",
+          "canonical_concept": "Block Rate",
+          "current_application_identity": "stat:block_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Decreases enemies' block rate by 35%, and self block rate by 50%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Decreases enemies' block rate by 35%, and self block rate by 50%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 7,
+      "raw_English": "Immune to 7% attack reduction, 55% control rate, 150% reflect rate, chaos, super dodge, death seed, and weakened state.",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "attack reduction",
+          "canonical_concept": "Attack Reduction Resistance",
+          "current_application_identity": "stat:attack_reduction_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "150% reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "current_application_identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "super dodge",
+          "canonical_concept": "Super Dodge",
+          "current_application_identity": "status:super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "weakened state",
+          "canonical_concept": "Weakened State",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "current_application_identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "chaos",
+          "canonical_concept": "Chaos",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "55% control rate",
+          "canonical_concept": "CC Resistance",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "magnitude_percentage_points": 55,
+          "evidence": "Existing Immune to X% control rate alias."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Immune to 7% attack reduction, 55% control rate, 150% reflect rate, chaos, super dodge, death seed, and weakened state.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Immune to 7% attack reduction, 55% control rate, 150% reflect rate, chaos, super dodge, death seed, and weakened state."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 10,
+      "raw_English": "Talent Awakening 1: Uzumaki Clan",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "AWAKENING",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 12,
+      "raw_English": "Immune to poisonous wind and charm.",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "AWAKENING",
+      "awakening": "Talent Awakening 1: Uzumaki Clan",
+      "recognized_terms": [
+        {
+          "raw_term": "poisonous wind",
+          "canonical_concept": "Poisonous Wind",
+          "current_application_identity": "status:poisonous_wind",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "charm",
+          "canonical_concept": "Charm",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Immune to poisonous wind and charm.",
+        "roles": [],
+        "natures": [
+          "WIND"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Immune to poisonous wind and charm."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 13,
+      "raw_English": "Increases Naruto allies' control resistance by 20%.",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "AWAKENING",
+      "awakening": "Talent Awakening 1: Uzumaki Clan",
+      "recognized_terms": [
+        {
+          "raw_term": "control resistance",
+          "canonical_concept": "CC Resistance",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases Naruto allies' control resistance by 20%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [
+        "R2023-03"
+      ],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases Naruto allies' control resistance by 20%."
+      },
+      "named_family_eligibility": {
+        "confirmed_examples_reference": "batches/2023/reconciliation/named-family-membership.json",
+        "exhaustive": false,
+        "unlisted_membership": "UNKNOWN",
+        "automatic_all_versions_rule": false,
+        "review_item": "R2023-03",
+        "provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      },
+      "resolved_review_items": [],
+      "reconciliation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      }
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 16,
+      "raw_English": "Love Pan",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "NORMAL_SKILL",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 17,
+      "raw_English": "Attacks all enemies with 300% growth rate.",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "NORMAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Attacks all enemies with 300% growth rate.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "damage_component": {
+        "category": "DIRECT",
+        "coefficient_percent": 300,
+        "basis": "NORMAL_OFFENSIVE_BASIS",
+        "target_wording": "Attacks all enemies with 300% growth rate.",
+        "coefficient_is_skill_growth_not_a_stat": true
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Attacks all enemies with 300% growth rate."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 18,
+      "raw_English": "Seals 1 random enemy for 2 rounds.",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "NORMAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "Seals",
+          "canonical_concept": "Seal",
+          "current_application_identity": "status:seal",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Seals 1 random enemy for 2 rounds.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [
+          1
+        ],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Seals 1 random enemy for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 19,
+      "raw_English": "2 random enemies enter weakened state for 2 rounds.",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "NORMAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "weakened state",
+          "canonical_concept": "Weakened State",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "2 random enemies enter weakened state for 2 rounds.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [
+          2
+        ],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "2 random enemies enter weakened state for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 20,
+      "raw_English": "2 random enemies enter upwind state for 2 rounds.",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "NORMAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "upwind state",
+          "canonical_concept": "Upwind State",
+          "current_application_identity": "status:upwind",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "2 random enemies enter upwind state for 2 rounds.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [
+          2
+        ],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "2 random enemies enter upwind state for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 21,
+      "raw_English": "50% chance to put 1 random enemy into fury forbid for 2 rounds.",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "NORMAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "fury forbid",
+          "canonical_concept": "Forbid Fury",
+          "current_application_identity": "status:fury_forbid",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "Existing catalogue status:fury_forbid, display name Forbid Fury; confirmed wording order variant preserved raw."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [
+        {
+          "base_application_chance_percent": 50,
+          "chance_scope": "SINGLE_SELECTED_TARGET"
+        }
+      ],
+      "targets": {
+        "raw_wording": "50% chance to put 1 random enemy into fury forbid for 2 rounds.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [
+          1
+        ],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "50% chance to put 1 random enemy into fury forbid for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 22,
+      "raw_English": "Dispels all enemies' buffs.",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "NORMAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Dispels all enemies' buffs.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Dispels all enemies' buffs."
+      },
+      "cleanse_or_dispel": {
+        "category": "DISPEL_BUFFS",
+        "target_wording": "Dispels all enemies' buffs.",
+        "not_Expel_Dispel_CC_identity": true
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 23,
+      "raw_English": "Heals all allies with 50% rate.",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "NORMAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Heals all allies with 50% rate.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "healing": {
+        "coefficient_percent": 50,
+        "base": "SOURCE_ATTACK",
+        "target": "ALL_ALLIES",
+        "application_chances_separate": [],
+        "not_Healing_Rate_stat": true,
+        "knowledge_status": "SOURCE_EXPLICIT + USER_CONFIRMED"
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Heals all allies with 50% rate."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 24,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "NORMAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Restores 68 self fury, 30 for allies.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Restores 68 self fury, 30 for allies."
+      },
+      "Fury_resource_effect": {
+        "exact_raw_wording": "Restores 68 self fury, 30 for allies.",
+        "instant_resource_change": true,
+        "no_reset_consumption_rule_inferred": true
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 27,
+      "raw_English": "Five Elements Refall",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 28,
+      "raw_English": "Attacks all enemies with 330% growth rate.",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Attacks all enemies with 330% growth rate.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "damage_component": {
+        "category": "DIRECT",
+        "coefficient_percent": 330,
+        "basis": "NORMAL_OFFENSIVE_BASIS",
+        "target_wording": "Attacks all enemies with 330% growth rate.",
+        "coefficient_is_skill_growth_not_a_stat": true
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Attacks all enemies with 330% growth rate."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 29,
+      "raw_English": "90% rate to charm 2 random enemies for 2 rounds.",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "charm",
+          "canonical_concept": "Charm",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "90% rate to charm 2 random enemies for 2 rounds.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [
+          2
+        ],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "90% rate to charm 2 random enemies for 2 rounds."
+      },
+      "CC_applications": [
+        {
+          "status": "Charm",
+          "base_application_chance_percent": 90,
+          "scope": "PER_TARGET",
+          "independent_from_other_CC_rolls": true,
+          "target_wording": "90% rate to charm 2 random enemies for 2 rounds.",
+          "duration_rounds": 2,
+          "duration_source": "EXPLICIT",
+          "evidence": "Source probability + C2020-05 USER_CONFIRMED independent CC checks."
+        }
+      ],
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 30,
+      "raw_English": "1 random ally enters superarmor for 2 rounds.",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "superarmor",
+          "canonical_concept": "Superarmor State",
+          "current_application_identity": "status:superarmor",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "1 random ally enters superarmor for 2 rounds.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [
+          1
+        ],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "1 random ally enters superarmor for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 31,
+      "raw_English": "2 random allies enter 8% wind escape state for 2 rounds.",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "wind escape",
+          "canonical_concept": "Wind Release",
+          "current_application_identity": "status:wind_release",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "2 random allies enter 8% wind escape state for 2 rounds.",
+        "roles": [],
+        "natures": [
+          "WIND"
+        ],
+        "random_quantity_mentions": [
+          2
+        ],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "2 random allies enter 8% wind escape state for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 32,
+      "raw_English": "All allies gain fury shield for 2 rounds.",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "fury shield",
+          "canonical_concept": "Fury Shield",
+          "current_application_identity": "status:fury_shield",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "All allies gain fury shield for 2 rounds.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "All allies gain fury shield for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 33,
+      "raw_English": "Applies painful will to all enemies for 2 rounds.",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "painful will",
+          "canonical_concept": "Painful Will",
+          "current_application_identity": "status:painful_will",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Applies painful will to all enemies for 2 rounds.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Applies painful will to all enemies for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 34,
+      "raw_English": "Dispels all allies' debuffs.",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Dispels all allies' debuffs.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Dispels all allies' debuffs."
+      },
+      "cleanse_or_dispel": {
+        "category": "CLEANSE_DEBUFFS",
+        "target_wording": "Dispels all allies' debuffs.",
+        "not_Expel_Dispel_CC_identity": true
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 35,
+      "raw_English": "Heals all allies with 50% rate.",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Heals all allies with 50% rate.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "healing": {
+        "coefficient_percent": 50,
+        "base": "SOURCE_ATTACK",
+        "target": "ALL_ALLIES",
+        "application_chances_separate": [],
+        "not_Healing_Rate_stat": true,
+        "knowledge_status": "SOURCE_EXPLICIT + USER_CONFIRMED"
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Heals all allies with 50% rate."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Kushina (Summer)",
+      "release_year": 2023,
+      "release_month": 7,
+      "role": "Assaulter",
+      "line": 36,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1354137364720521370",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+      "raw_English_file": "Assaulter\\Uzumaki Kushina (Summer)\\sources\\1354137364720521370-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Restores 68 self fury, 30 for allies.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Restores 68 self fury, 30 for allies."
+      },
+      "Fury_resource_effect": {
+        "exact_raw_wording": "Restores 68 self fury, 30 for allies.",
+        "instant_resource_change": true,
+        "no_reset_consumption_rule_inferred": true
+      },
+      "resolved_review_items": []
+    }
+  ],
+  "carried_residual_items": [],
+  "review_provenance": {
+    "semantic_reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "administrative_acceptance": "ACCEPTED",
+    "date": "2026-10-02",
+    "evidence": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    }
+  },
+  "official_source_conflicts": [
+    {
+      "source_issue": "S2023-08",
+      "detail": "Role:Damage Rate30%,attack reduction resistance7%,Love Pan300%,Five Elements330%,cleanse all allies.2023 announcement:DR15%,Five Elements300%,fire/wind control without Earth,Wind Escape random ninjas. September buff/bug:normal300->330,resistance7->10,DR30->31,cleanse all except self. Attached card:Five Elements390%,Normal330%. Exact source versions retained; no merged kit.",
+      "primary_source_preference": "Role source retained separately; do not merge official versions. Source-specific unresolved values remain visible.",
+      "sources": [
+        {
+          "ninja": "Uzumaki Kushina (Summer)",
+          "release_month": 7,
+          "source_messages": [
+            {
+              "channel": "release-order",
+              "channel_id": "1058103959115546755",
+              "message_id": "1428457505922748537",
+              "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+              "posted_at": "2025-10-16T19:00:08.869Z",
+              "capture_scope": "January–December 2023 excerpt",
+              "capture_method": "read-only rendered Discord DOM; accessibility separator-only comma lines excluded",
+              "raw_file": "batches\\2023\\research\\Release Order 2023 raw English.txt",
+              "raw_sha256": "49d2cff4d97b43948b0da78448f20240abf92a07bb887382edd01010be2980bd",
+              "raw_English_line": "Uzumaki Kushina (Summer) (July 2023)"
+            },
+            {
+              "channel_id": "1351900295592017944",
+              "thread_id": "1351943094152597567",
+              "message_id": "1354137364720521370",
+              "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1354137364720521370",
+              "posted_at": "2025-03-25T16:58:26.405Z",
+              "purpose": "English kit text"
+            },
+            {
+              "channel_id": "1351900295592017944",
+              "thread_id": "1351943094152597567",
+              "message_id": "1356383503603732702",
+              "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1356383503603732702",
+              "posted_at": "2025-03-31T21:43:47.646Z",
+              "purpose": "Original asset"
+            },
+            {
+              "channel_id": "1351900295592017944",
+              "thread_id": "1351943094152597567",
+              "message_id": "1356383527989542912",
+              "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1356383527989542912",
+              "posted_at": "2025-03-31T21:43:53.460Z",
+              "purpose": "Original asset"
+            },
+            {
+              "channel_id": "824688909928759296",
+              "message_id": "1140983776852324353",
+              "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1140983776852324353",
+              "posted_at": "2023-08-15T12:22:10.855Z",
+              "purpose": "Official release announcement; explicit Normal attack label and source discrepancies"
+            },
+            {
+              "channel_id": "824688909928759296",
+              "message_id": "1154863949620191283",
+              "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1154863949620191283",
+              "posted_at": "2023-09-22T19:37:01.924Z",
+              "purpose": "Official buff/bug report; Normal attack label and changed values preserved separately"
+            }
+          ],
+          "source_assets": [
+            {
+              "filename": "Summer_Kushina_Stats.png",
+              "relative_path": "sources\\Summer_Kushina_Stats.png",
+              "message_id": "1356383503603732702",
+              "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1356383503603732702",
+              "posted_at": "2025-03-31T21:43:47.646Z",
+              "attachment_id": "1356383503079706675",
+              "download_url": "https://cdn.discordapp.com/attachments/1351943094152597567/1356383503079706675/Summer_Kushina_Stats.png?ex=6ac0ce53&is=6abf7cd3&hm=954fa41e762d72763800eabb94a48e26048ebc9d55fd1732c1f3e052c51cf885&",
+              "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351943094152597567/1356383503079706675/Summer_Kushina_Stats.png",
+              "sha256": "32dfac3464d5ad339dd0deaae4a626284df7e88262c26da1eeebc958598e0c22",
+              "bytes": 142654,
+              "original_intact": true,
+              "temporary_download_path": "<local>\\Downloads\\Summer_Kushina_Stats.png",
+              "format": "PNG",
+              "width": 392,
+              "height": 391,
+              "frames": 1
+            },
+            {
+              "filename": "Summer_Kushina_2.gif",
+              "relative_path": "skill\\Summer_Kushina_2.gif",
+              "message_id": "1356383527989542912",
+              "message_link": "https://discord.com/channels/606786856411201566/1351943094152597567/1356383527989542912",
+              "posted_at": "2025-03-31T21:43:53.460Z",
+              "attachment_id": "1356383527297486948",
+              "download_url": "https://cdn.discordapp.com/attachments/1351943094152597567/1356383527297486948/Summer_Kushina_2.gif?ex=6ac0ce59&is=6abf7cd9&hm=09ed6b7bcec1658af6d81fac4d2230831a80cdff04ad0a6f50187f4bd3e377da&",
+              "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351943094152597567/1356383527297486948/Summer_Kushina_2.gif",
+              "sha256": "2f7fed7cfb982238f92f02d096b059e92ca957a40bb0248bab6bc0ce5eb35ed5",
+              "bytes": 7524952,
+              "original_intact": true,
+              "temporary_download_path": "<local>\\Downloads\\Summer_Kushina_(2).gif",
+              "format": "GIF",
+              "width": 800,
+              "height": 408,
+              "frames": 126
+            },
+            {
+              "filename": "image-24.png",
+              "relative_path": "sources\\image-24.png",
+              "message_id": "1154863949620191283",
+              "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1154863949620191283",
+              "posted_at": "2023-09-22T19:37:01.924Z",
+              "attachment_id": "1154863948739387575",
+              "download_url": "https://cdn.discordapp.com/attachments/824688909928759296/1154863948739387575/image-24.png?ex=6ac0b09d&is=6abf5f1d&hm=227c4b8a2f2e094ee1ff594aad10557916e18818227332cfff23c1b8b7aab726&",
+              "stable_attachment_url": "https://cdn.discordapp.com/attachments/824688909928759296/1154863948739387575/image-24.png",
+              "sha256": "a3bd44fc53aadcd9632e59ec4ee71cfd2a2a918adb1fa4dfa1e84ec565ef6478",
+              "bytes": 70261,
+              "original_intact": true,
+              "temporary_download_path": "<local>\\Downloads\\image-24.png",
+              "purpose": "Official buff/bug report; Normal attack label and changed values preserved separately",
+              "format": "PNG",
+              "width": 263,
+              "height": 205,
+              "frames": 1
+            },
+            {
+              "filename": "image-50.png",
+              "relative_path": "sources\\image-50.png",
+              "message_id": "1154863949620191283",
+              "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1154863949620191283",
+              "posted_at": "2023-09-22T19:37:01.924Z",
+              "attachment_id": "1154863949238505563",
+              "download_url": "https://cdn.discordapp.com/attachments/824688909928759296/1154863949238505563/image-50.png?ex=6ac0b09d&is=6abf5f1d&hm=941b468118f594388a15dca4420ceba04d75d4eeb95f82d21400b39e8bfe4aa5&",
+              "stable_attachment_url": "https://cdn.discordapp.com/attachments/824688909928759296/1154863949238505563/image-50.png",
+              "sha256": "ce8d3ba2482122d0007696b633dee9b812e48765bdfd4bae5ef9f656139196ef",
+              "bytes": 17200,
+              "original_intact": true,
+              "temporary_download_path": "<local>\\Downloads\\image-50.png",
+              "purpose": "Official buff/bug report; Normal attack label and changed values preserved separately",
+              "format": "PNG",
+              "width": 365,
+              "height": 35,
+              "frames": 1
+            }
+          ],
+          "manifest": "Assaulter\\Uzumaki Kushina (Summer)\\manifest.json"
+        }
+      ],
+      "extra_evidence": []
+    }
+  ],
+  "classification_policy": "Existing catalogue stats AND statuses lists read separately; existing identities only, no newly created ids.",
+  "resolved_review_items": [],
+  "reconciliation": {
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "date": "2026-10-02",
+    "user_acceptance": "ACCEPTED",
+    "knowledge_status": "USER_CONFIRMED_CURRENT",
+    "provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    },
+    "history_snapshot": "batches/2023/reconciliation/before/Assaulter\\Uzumaki Kushina (Summer)\\manifest.json",
+    "active_review_questions": [
+      "R2023-03"
+    ],
+    "blocking_review_questions": 0,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "source_issues_preserved": true,
+    "no_application_import": true,
+    "acceptance_provenance": "batches/2023/acceptance/USER-ACCEPTANCE.json"
+  },
+  "reviewed_at": "2026-10-02"
+}

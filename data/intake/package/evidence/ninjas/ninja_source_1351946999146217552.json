@@ -1,0 +1,895 @@
+{
+  "release_month": 5,
+  "release_year": 2022,
+  "release_order_name": "Utakata",
+  "user_seed_name": "Utakata",
+  "intake_name": "Utakata",
+  "role": "Supporter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457448641003720",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457448641003720",
+      "posted_at": "2025-10-16T18:59:55.212Z",
+      "raw_English_line": "Utakata (May 2022)"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351946999146217552",
+      "message_id": "1356320456868761931",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946999146217552/1356320456868761931",
+      "posted_at": "2025-03-31T17:33:16.133Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351946999146217552",
+      "message_id": "1356387726001180864",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946999146217552/1356387726001180864",
+      "posted_at": "2025-03-31T22:00:34.344Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351946999146217552",
+      "message_id": "1356387756850548878",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946999146217552/1356387756850548878",
+      "posted_at": "2025-03-31T22:00:41.699Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "unknown-2.png",
+      "relative_path": "sources\\unknown-2.png",
+      "message_id": "1356387726001180864",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946999146217552/1356387726001180864",
+      "posted_at": "2025-03-31T22:00:34.344Z",
+      "attachment_id": "1356387726160826378",
+      "download_url": "https://cdn.discordapp.com/attachments/1351946999146217552/1356387726160826378/unknown-2.png?ex=6ac0d242&is=6abf80c2&hm=31c4aae4765abbe7fb63cdce18569b719d17cdbd52d7aa1da146c56543bf7f13&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351946999146217552/1356387726160826378/unknown-2.png",
+      "sha256": "998387ce0915600992531b2c9aa4d15978b687d27a356ee750d0b345f6ebd4bc",
+      "bytes": 192350,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\unknown-2.png",
+      "format": "PNG",
+      "width": 390,
+      "height": 383,
+      "frames": 1
+    },
+    {
+      "filename": "Utakata_S.Atk.gif",
+      "relative_path": "skill\\Utakata_S.Atk.gif",
+      "message_id": "1356387756850548878",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946999146217552/1356387756850548878",
+      "posted_at": "2025-03-31T22:00:41.699Z",
+      "attachment_id": "1356387756443435219",
+      "download_url": "https://cdn.discordapp.com/attachments/1351946999146217552/1356387756443435219/Utakata_S.Atk.gif?ex=6ac0d249&is=6abf80c9&hm=343e425202e3a8ded2275e400ed3ce71882bfff5660103e34021e82eab616494&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351946999146217552/1356387756443435219/Utakata_S.Atk.gif",
+      "sha256": "699816da9946676c5a3d4444790cda339565376c82ef08a849cba1519cdfa815",
+      "bytes": 10606729,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Utakata_S.Atk.gif",
+      "format": "GIF",
+      "width": 1239,
+      "height": 616,
+      "frames": 91
+    }
+  ],
+  "unresolved_review_items": [
+    "U2020-01"
+  ],
+  "domain_gaps": [
+    "DG-01",
+    "DG-17",
+    "DG-33"
+  ],
+  "source_issues": [
+    "S2022-01"
+  ],
+  "thread_name": "6-tail Utakata",
+  "thread_id": "1351946999146217552",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900359312015431",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1356320456868761931",
+      "postedAt": "2025-03-31T17:33:16.133Z",
+      "downloads": [],
+      "messageLink": "https://discord.com/channels/606786856411201566/1351946999146217552/1356320456868761931",
+      "raw_English_file": "sources\\1356320456868761931-raw-English.txt",
+      "sha256": "75c2360bf449917a7bbf2898c17fbe8f9ba0f4fcb80d19d036c66f9362b65f6b",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "ninja": "Utakata",
+      "release_year": 2022,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 2,
+      "raw_English": "Increases self agility, chakra, and hp (60%), 92% speed, 65% damage rate, and 65% avoid injury.",
+      "message_id": "1356320456868761931",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946999146217552/1356320456868761931",
+      "raw_English_file": "Supporter\\Utakata\\sources\\1356320456868761931-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "pilot"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "chakra",
+          "canonical_concept": "Chakra",
+          "identity": "stat:chakra",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER"
+      },
+      "percent_literals": [
+        "60%",
+        "92%",
+        "65%",
+        "65%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Utakata",
+      "release_year": 2022,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 116%, attack by 30%, and hp (vanguard/assaulter/support) by 30%/30%/50%.",
+      "message_id": "1356320456868761931",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946999146217552/1356320456868761931",
+      "raw_English_file": "Supporter\\Utakata\\sources\\1356320456868761931-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Generic Attack modifies Physical Attack and Strategy Attack; preserve target/value without application propagation.",
+          "evidence": "confirmed domain / DG-01",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER"
+      },
+      "percent_literals": [
+        "116%",
+        "30%",
+        "30%",
+        "30%",
+        "50%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Utakata",
+      "release_year": 2022,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 4,
+      "raw_English": "Increases water chakra allies' defenses by 50% and immune control rate by 30%.",
+      "message_id": "1356320456868761931",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946999146217552/1356320456868761931",
+      "raw_English_file": "Supporter\\Utakata\\sources\\1356320456868761931-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "Control Rate",
+          "identity": "stat:control_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "water chakra",
+          "canonical_concept": "Water",
+          "identity": "Nature WATER",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "Existing Nature enum / cumulative Intake"
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "confirmed ordinary plural"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER"
+      },
+      "percent_literals": [
+        "50%",
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Utakata",
+      "release_year": 2022,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 5,
+      "raw_English": "Decreases fire and thunder chakra enemies' damage rate by 40%.",
+      "message_id": "1356320456868761931",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946999146217552/1356320456868761931",
+      "raw_English_file": "Supporter\\Utakata\\sources\\1356320456868761931-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "thunder chakra",
+          "canonical_concept": "Thunder",
+          "identity": "Nature THUNDER",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "Existing Nature enum / cumulative Intake"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER"
+      },
+      "percent_literals": [
+        "40%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Utakata",
+      "release_year": 2022,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 6,
+      "raw_English": "After being attacked, makes the attacker enter weakened state for 1 round, and has a 35% chance to freeze them for 2 rounds.",
+      "message_id": "1356320456868761931",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946999146217552/1356320456868761931",
+      "raw_English_file": "Supporter\\Utakata\\sources\\1356320456868761931-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "weakened state",
+          "canonical_concept": "Weakened State",
+          "identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "freeze",
+          "canonical_concept": "Freeze",
+          "identity": "status:freeze",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "CC chance is base before Control Rate/CC Resistance, independent per target/status; values such as150% Charm stay unclamped.",
+          "evidence": "K05 / C2021-05 / Guide",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "explicit_duration_rounds": 1,
+        "CC_components": [
+          {
+            "canonical_status": "Freeze",
+            "removal_policy": "UNCLEANSEABLE",
+            "known_behavior": "GUIDE_CONFIRMED_CC"
+          }
+        ],
+        "CC_roll_scope": "INDEPENDENT_PER_TARGET_AND_STATUS",
+        "CC_base_chance_literals": [
+          "35"
+        ]
+      },
+      "percent_literals": [
+        "35%"
+      ],
+      "duration_literal": [
+        "for 1 round",
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Utakata",
+      "release_year": 2022,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 7,
+      "raw_English": "Immune to super dodge, freeze, wind bound, and death seed.",
+      "message_id": "1356320456868761931",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946999146217552/1356320456868761931",
+      "raw_English_file": "Supporter\\Utakata\\sources\\1356320456868761931-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "super dodge",
+          "canonical_concept": "Super Dodge",
+          "identity": "status:super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "wind bound",
+          "canonical_concept": "Wind Bound",
+          "identity": "status:wind_bound",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "freeze",
+          "canonical_concept": "Freeze",
+          "identity": "status:freeze",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {},
+      "percent_literals": [],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Utakata",
+      "release_year": 2022,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 11,
+      "raw_English": "Increases self defenses and resistance to ignore defense by 40%.",
+      "message_id": "1356320456868761931",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946999146217552/1356320456868761931",
+      "raw_English_file": "Supporter\\Utakata\\sources\\1356320456868761931-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "resistance to ignore defense",
+          "canonical_concept": "Resistance to Ignore Defense",
+          "identity": "stat:resistance_to_ignore_defense",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "confirmed ordinary plural"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Resistance to Ignore Defense is defensive protection against offensive bypass, not Ignore Defense or Reduce Defense.",
+          "evidence": "existing stat:resistance_to_ignore_defense",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER"
+      },
+      "percent_literals": [
+        "40%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Utakata",
+      "release_year": 2022,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 17,
+      "raw_English": "Deals penetration damage to enemies with 40% rate, and makes 2 random enemies enter upwind state for 2 rounds.",
+      "message_id": "1356320456868761931",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946999146217552/1356320456868761931",
+      "raw_English_file": "Supporter\\Utakata\\sources\\1356320456868761931-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "penetration damage",
+          "canonical_concept": "Pierce / Penetration Damage",
+          "identity": "PIERCE mechanic",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "K18"
+        },
+        {
+          "raw_term": "upwind state",
+          "canonical_concept": "Upwind State",
+          "identity": "status:upwind",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Immediate Attack-based Pierce on attacking hit; preserve explicit base/coefficient/target. Separate from DoT and second action.",
+          "evidence": "K18",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "damage_category": "PIERCE",
+        "pierce_basis": "SOURCE_ATTACK",
+        "explicit_duration_rounds": 2
+      },
+      "percent_literals": [
+        "40%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Utakata",
+      "release_year": 2022,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 18,
+      "raw_English": "The enemy with the lowest hp enters poisonous wind for 2 rounds.",
+      "message_id": "1356320456868761931",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946999146217552/1356320456868761931",
+      "raw_English_file": "Supporter\\Utakata\\sources\\1356320456868761931-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "poisonous wind",
+          "canonical_concept": "Poisonous Wind",
+          "identity": "status:poisonous_wind",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Select ranked current absolute HP at the relevant damage-action event. Ties remain UNKNOWN.",
+          "evidence": "K02 / U2020-01",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "ranking_key": "CURRENT_ABSOLUTE_HP",
+        "tie_behavior": "UNKNOWN",
+        "explicit_duration_rounds": 2
+      },
+      "percent_literals": [],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Utakata",
+      "release_year": 2022,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 19,
+      "raw_English": "Applies bleed and unification with 120% rate each to enemies for 2 rounds.",
+      "message_id": "1356320456868761931",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946999146217552/1356320456868761931",
+      "raw_English_file": "Supporter\\Utakata\\sources\\1356320456868761931-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "unification",
+          "canonical_concept": "Unification",
+          "identity": "status:unification",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "bleed",
+          "canonical_concept": "Bleed",
+          "identity": "status:bleed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Named DoT is periodic source-Attack damage at affected turn; preserve coefficient/duration. Incinerate uncleansable; listed Poison/Bleed/Unification/Burst cleansable. Poisonous Wind is a distinct status.",
+          "evidence": "K20 / Guide",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "DoT_vs_Continuous_Recovery_ordering": "UNKNOWN",
+        "explicit_duration_rounds": 2
+      },
+      "percent_literals": [
+        "120%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Utakata",
+      "release_year": 2022,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 20,
+      "raw_English": "Increases ally vanguard and assaulters' attack and speed by 40% for 2 rounds.",
+      "message_id": "1356320456868761931",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946999146217552/1356320456868761931",
+      "raw_English_file": "Supporter\\Utakata\\sources\\1356320456868761931-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Generic Attack modifies Physical Attack and Strategy Attack; preserve target/value without application propagation.",
+          "evidence": "confirmed domain / DG-01",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "explicit_duration_rounds": 2
+      },
+      "percent_literals": [
+        "40%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Utakata",
+      "release_year": 2022,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 21,
+      "raw_English": "Decreases fire chakra enemies' avoid injury by 50% and thunder chakra enemies' attack by 40%.",
+      "message_id": "1356320456868761931",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946999146217552/1356320456868761931",
+      "raw_English_file": "Supporter\\Utakata\\sources\\1356320456868761931-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "thunder chakra",
+          "canonical_concept": "Thunder",
+          "identity": "Nature THUNDER",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "Existing Nature enum / cumulative Intake"
+        },
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "pilot"
+        },
+        {
+          "raw_term": "fire chakra",
+          "canonical_concept": "Fire",
+          "identity": "Nature FIRE",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "Existing Nature enum / cumulative Intake"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Generic Attack modifies Physical Attack and Strategy Attack; preserve target/value without application propagation.",
+          "evidence": "confirmed domain / DG-01",
+          "knowledge_status": "CONFIRMED"
+        },
+        {
+          "interpretation": "Applied historical buff/debuff omitted duration defaults2rounds; explicit source overrides. Not a timed rewrite of intrinsic/passive stat rings.",
+          "evidence": "C2021-13",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "default_duration_rounds": 2,
+        "duration_provenance": "USER_CONFIRMED C2021-13"
+      },
+      "percent_literals": [
+        "50%",
+        "40%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Utakata",
+      "release_year": 2022,
+      "release_month": 5,
+      "role": "Supporter",
+      "line": 22,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1356320456868761931",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946999146217552/1356320456868761931",
+      "raw_English_file": "Supporter\\Utakata\\sources\\1356320456868761931-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Fury changes are resource amounts; no reset/consumption invented.",
+          "evidence": "K26",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {},
+      "percent_literals": [],
+      "duration_literal": []
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900359312015431",
+    "thread_id": "1351946999146217552",
+    "thread_name": "6-tail Utakata",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900359312015431/1351946999146217552",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356320810318561461",
+      "postedAt": "2025-03-31T17:34:40.402Z",
+      "downloads": [],
+      "excludedLanguage": "Spanish duplicate",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351946999146217552/1356320810318561461"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1: Wisdom Wolf Decay"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "core_source_set": "COMPLETE",
+    "separate_awakening_image": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "skill_name": "FOUND",
+    "talent_name": "FOUND",
+    "talent_awakening": "FOUND",
+    "skill_awakening": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "source_parameter_completeness": "AS_STATED"
+  },
+  "portrait": {
+    "status": "EXTRACTED",
+    "relative_path": "portrait\\Utakata portrait.png",
+    "source_relative_path": "sources\\unknown-2.png",
+    "source_sha256": "998387ce0915600992531b2c9aa4d15978b687d27a356ee750d0b345f6ebd4bc",
+    "sha256": "6ebffc7e0bc9e8e10dff1d22f18769f24652d72f782ff318f356a393dccfd963",
+    "crop_box": [
+      27,
+      29,
+      104,
+      95
+    ],
+    "method": "Individual visual inspection; crop without resizing; original untouched.",
+    "derivative": true
+  },
+  "image_reading": {
+    "name": "Utakata",
+    "type": "Genjutsu",
+    "formation": "Support",
+    "talent": "Bubbles Technique",
+    "skill": "Shabondama",
+    "bio": "Jinchuriki of the Six Tailed Saiken, appearance cold, like to be alone, leisurely life.",
+    "language": "English",
+    "rating": "SSS",
+    "source": "Other",
+    "source_relative_path": "sources\\unknown-2.png",
+    "source_message_link": "https://discord.com/channels/606786856411201566/1351946999146217552/1356387726001180864",
+    "source_sha256": "998387ce0915600992531b2c9aa4d15978b687d27a356ee750d0b345f6ebd4bc",
+    "reading_method": "Manual visual transcription; original authoritative; line wraps omitted in biography transcription, clipped strings remain clipped.",
+    "base_stats": {
+      "Force": 22000,
+      "Chakra": 40000,
+      "Agility": 38000,
+      "HP": 450000
+    },
+    "growth_rates": {
+      "Force": 22,
+      "Chakra": 40,
+      "Agility": 38,
+      "HP": 45
+    }
+  },
+  "captured_sections": [
+    {
+      "raw_heading": "Bubbles Technique",
+      "kind": "TALENT",
+      "start_line": 1,
+      "source_message": "https://discord.com/channels/606786856411201566/1351946999146217552/1356320456868761931",
+      "raw_English_file": "sources\\1356320456868761931-raw-English.txt",
+      "end_line": 9,
+      "raw_English": "Bubbles Technique\nIncreases self agility, chakra, and hp (60%), 92% speed, 65% damage rate, and 65% avoid injury.\nIncreases all allies' speed by 116%, attack by 30%, and hp (vanguard/assaulter/support) by 30%/30%/50%.\nIncreases water chakra allies' defenses by 50% and immune control rate by 30%.\nDecreases fire and thunder chakra enemies' damage rate by 40%.\nAfter being attacked, makes the attacker enter weakened state for 1 round, and has a 35% chance to freeze them for 2 rounds.\nImmune to super dodge, freeze, wind bound, and death seed.\n\n"
+    },
+    {
+      "raw_heading": "Talent Awakening 1: Wisdom Wolf Decay",
+      "kind": "TALENT_AWAKENING",
+      "start_line": 10,
+      "source_message": "https://discord.com/channels/606786856411201566/1351946999146217552/1356320456868761931",
+      "raw_English_file": "sources\\1356320456868761931-raw-English.txt",
+      "end_line": 14,
+      "raw_English": "Talent Awakening 1: Wisdom Wolf Decay\nIncreases self defenses and resistance to ignore defense by 40%.\n\n\n"
+    },
+    {
+      "raw_heading": "Shabondama",
+      "kind": "SKILL",
+      "start_line": 15,
+      "source_message": "https://discord.com/channels/606786856411201566/1351946999146217552/1356320456868761931",
+      "raw_English_file": "sources\\1356320456868761931-raw-English.txt",
+      "end_line": 22,
+      "raw_English": "Shabondama\nAttacks enemies with 300% growth rate.\nDeals penetration damage to enemies with 40% rate, and makes 2 random enemies enter upwind state for 2 rounds.\nThe enemy with the lowest hp enters poisonous wind for 2 rounds.\nApplies bleed and unification with 120% rate each to enemies for 2 rounds.\nIncreases ally vanguard and assaulters' attack and speed by 40% for 2 rounds.\nDecreases fire chakra enemies' avoid injury by 50% and thunder chakra enemies' attack by 40%.\nRestores 68 self fury, 30 for allies."
+    }
+  ],
+  "talent_name": "Bubbles Technique",
+  "image_skill_name": "Shabondama",
+  "base_skill_names": [
+    "Shabondama"
+  ],
+  "residual_review_items": [
+    "U2020-01"
+  ],
+  "interpretation_status": "2022_RECONCILED / CURRENT_ACCEPTED_WITH_EXPLICIT_RESIDUAL_UNKNOWNS",
+  "research_references": [
+    "batches/2022/research/2022-auxiliary-evidence.json",
+    "batches/2022/vocabulary-evidence.json",
+    "batches/2022/reconciliation/confirmed-rules.json"
+  ],
+  "raw_and_original_integrity": "SHA256_VERIFIED",
+  "confirmed_skill_name_evidence": {
+    "role_names": [
+      "Shabondama"
+    ],
+    "image_name": "Shabondama",
+    "individual_Normal_Special_assignment": "AS_STATED"
+  },
+  "resolved_review_items": [],
+  "partially_resolved_review_items": [],
+  "reconciliation": {
+    "run_id": "2022-RECONCILIATION-2026-10-02",
+    "date": "2026-10-02",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "knowledge_status": "USER_CONFIRMED_CURRENT",
+    "provenance_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt",
+    "confirmed_rules_file": "batches/2022/reconciliation/confirmed-rules.json",
+    "probability_decisions_file": "batches/2022/reconciliation/probability-case-decisions.json",
+    "history_file": "batches/2022/reconciliation/review-resolution-history.json",
+    "original_manifest_snapshot": "batches/2022/reconciliation/before/Supporter\\Utakata\\manifest.json",
+    "changed_normalized_clauses": [],
+    "active_review_questions": [
+      "U2020-01"
+    ],
+    "blocking_review_questions": 0,
+    "user_closure_acceptance": "ACCEPTED",
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "acceptance_provenance": "batches/2022/acceptance/USER-ACCEPTANCE.json"
+  }
+}

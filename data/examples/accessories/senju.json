@@ -143,7 +143,8 @@
         "HEADBAND",
         "NECKLACE"
       ],
-      "source_text": "Block Rate +25% (can surpass limit)\nCC resistance+30%"
+      "source_text": "Block Rate +25% (can surpass limit)\nCC resistance+30%",
+      "display_text": "Block Rate +25% (can surpass limit)\nCC Resistance+30%"
     },
     {
       "category": "CHAKRA",
@@ -185,7 +186,8 @@
         "PENDANT",
         "AMULET"
       ],
-      "source_text": "Block Rate +25% (can surpass limit)\nAttack +20%"
+      "source_text": "Block Rate +25% (can surpass limit)\nAttack +20%",
+      "display_text": "Block Rate +25% (can surpass limit)\nAttack +20%"
     },
     {
       "category": "AGILITY",
@@ -227,7 +229,8 @@
         "BANGLE",
         "BRACELET"
       ],
-      "source_text": "Crit Rate +25% (can surpass limit)\nCC resistance +30%"
+      "source_text": "Crit Rate +25% (can surpass limit)\nCC resistance +30%",
+      "display_text": "Crit Rate +25% (can surpass limit)\nCC Resistance +30%"
     },
     {
       "category": "POWER",
@@ -269,7 +272,8 @@
         "GLOVES",
         "RING"
       ],
-      "source_text": "Crit Rate +25% (can surpass limit)\nHP +30%"
+      "source_text": "Crit Rate +25% (can surpass limit)\nHP +30%",
+      "display_text": "Crit Rate +25% (can surpass limit)\nHP +30%"
     }
   ],
   "full_set_bonus": {
@@ -307,7 +311,8 @@
         "calculation_support": "FULL"
       }
     ],
-    "source_text": "Damage Rate +40%\nAvoid-Injury Rate +40%"
+    "source_text": "Damage Rate +40%\nAvoid-Injury Rate +40%",
+    "display_text": "Damage Rate +40%\nAvoid Injury Rate +40%"
   },
   "notes": [
     "Screenshot stage not confirmed; UNSPECIFIED is intentional.",

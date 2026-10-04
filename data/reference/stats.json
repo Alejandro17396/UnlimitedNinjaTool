@@ -249,6 +249,16 @@
       "formula_status": "UNKNOWN"
     }
   ],
+  "display_groups": [
+    {
+      "id": "group:defense",
+      "display_name": "Defense",
+      "stat_ids": [
+        "stat:physical_defense",
+        "stat:strategy_defense"
+      ]
+    }
+  ],
   "statuses": [
     {
       "id": "status:wind_release",

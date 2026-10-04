@@ -1,0 +1,725 @@
+{
+  "intake_schema_version": "equipment-intake/1.0",
+  "scope": "Batch04: Heroism exclusive, Devout through Stormrage inclusive; STOP",
+  "batch_id": "equipment-batch-04",
+  "set_name": "Deatbone",
+  "slug": "deatbone",
+  "category": "EQUIPMENT",
+  "classification_confidence": "HIGH",
+  "classification_evidence": [
+    "Six Equipment stat cells; eight English pieces; 2/4/6 bonus blocks",
+    "Other images classified separately; Accessories not counted as Equipment R1"
+  ],
+  "release_status": {
+    "value": "UNKNOWN",
+    "basis": "No sufficient actual Equipment release/availability evidence in acquired text/image/thread/search context; Discord post exists is not release proof",
+    "evidence_source_ids": [],
+    "original_release_date": null,
+    "context_source_ids": [],
+    "historical_equipment_announcements_observed": false
+  },
+  "source_context": {
+    "server_name": "Ninja World online",
+    "server_id": "606786856411201566",
+    "parent_channel_name_observed": "gear-and-accessories",
+    "parent_channel_id": "1351920147572719707",
+    "thread_name": "Deatbone",
+    "thread_id": "1369215948187500564",
+    "thread_url": "https://discord.com/channels/606786856411201566/1369215948187500564",
+    "parent_thread_creation_date_utc": "2025-05-06T07:35:20.850Z",
+    "author_display_name": "瑪格麗塔",
+    "acquired_on": "2026-10-02",
+    "method": "Authenticated read-only Discord visible DOM; native attachment download; manual full-original visual extraction"
+  },
+  "source_dates": [
+    "2025-05-06T07:35:32.206Z"
+  ],
+  "sources": [
+    {
+      "source_id": "source-image-1",
+      "metadata_file": "sources/source-image-1.json",
+      "message_id": "1369215995817758731",
+      "message_url": "https://discord.com/channels/606786856411201566/1369215948187500564/1369215995817758731",
+      "source_date_utc": "2025-05-06T07:35:32.206Z",
+      "category": "EQUIPMENT",
+      "usage": "canonical_stage_data"
+    }
+  ],
+  "pieces": [
+    {
+      "piece_identity": "kunai",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:deatbone_kunai",
+      "asset": {
+        "filename": "deatbone-kunai.jpg",
+        "path": "assets/cropped/deatbone-kunai.jpg",
+        "application_asset_id": "asset:equipment:deatbone:kunai",
+        "application_relative_path": "images/equipment/deatbone-kunai.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "kunai",
+          "filename": "deatbone-kunai.jpg",
+          "path": "assets/cropped/deatbone-kunai.jpg",
+          "source": "assets/originals/1369215995817758731-1369215995390197780-deatbone.png",
+          "box_xyxy_exclusive": [
+            199,
+            36,
+            290,
+            126
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "4e1ef698bb5d01f789be9eb9008721b75b1012cc4d74924dbc92826cc80df77a",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "shuriken",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:deatbone_shuriken",
+      "asset": {
+        "filename": "deatbone-shuriken.jpg",
+        "path": "assets/cropped/deatbone-shuriken.jpg",
+        "application_asset_id": "asset:equipment:deatbone:shuriken",
+        "application_relative_path": "images/equipment/deatbone-shuriken.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "shuriken",
+          "filename": "deatbone-shuriken.jpg",
+          "path": "assets/cropped/deatbone-shuriken.jpg",
+          "source": "assets/originals/1369215995817758731-1369215995390197780-deatbone.png",
+          "box_xyxy_exclusive": [
+            307,
+            36,
+            398,
+            126
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "9b5f8ec84e98c235bd58e664e392cd2a805cd55f9ed5170cdccea0fab4e621a5",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "headband",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:deatbone_headband",
+      "asset": {
+        "filename": "deatbone-headband.jpg",
+        "path": "assets/cropped/deatbone-headband.jpg",
+        "application_asset_id": "asset:equipment:deatbone:headband",
+        "application_relative_path": "images/equipment/deatbone-headband.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "headband",
+          "filename": "deatbone-headband.jpg",
+          "path": "assets/cropped/deatbone-headband.jpg",
+          "source": "assets/originals/1369215995817758731-1369215995390197780-deatbone.png",
+          "box_xyxy_exclusive": [
+            789,
+            36,
+            880,
+            126
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "ba0187022f7578ade359ea3a08e2024759c761932813adf3854b12bb76ad09f1",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "armor",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:deatbone_armor",
+      "asset": {
+        "filename": "deatbone-armor.jpg",
+        "path": "assets/cropped/deatbone-armor.jpg",
+        "application_asset_id": "asset:equipment:deatbone:armor",
+        "application_relative_path": "images/equipment/deatbone-armor.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "armor",
+          "filename": "deatbone-armor.jpg",
+          "path": "assets/cropped/deatbone-armor.jpg",
+          "source": "assets/originals/1369215995817758731-1369215995390197780-deatbone.png",
+          "box_xyxy_exclusive": [
+            897,
+            36,
+            988,
+            126
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "4289b00a11b837cbf4d5662d2fa75e48b8db57aeec146ad027180beac9264259",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "scroll",
+      "piece_stat": "strategy_attack",
+      "source_stat_label": "Strategy Attack",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:deatbone_scroll",
+      "asset": {
+        "filename": "deatbone-scroll.jpg",
+        "path": "assets/cropped/deatbone-scroll.jpg",
+        "application_asset_id": "asset:equipment:deatbone:scroll",
+        "application_relative_path": "images/equipment/deatbone-scroll.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "scroll",
+          "filename": "deatbone-scroll.jpg",
+          "path": "assets/cropped/deatbone-scroll.jpg",
+          "source": "assets/originals/1369215995817758731-1369215995390197780-deatbone.png",
+          "box_xyxy_exclusive": [
+            253,
+            265,
+            344,
+            355
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "4c0ad45eadececacbdaba7abea55d496bd79df10d1c2771ba1d0c2a44448bee2",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "cloak",
+      "piece_stat": "strategy_defense",
+      "source_stat_label": "Strategy Defense",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:deatbone_cloak",
+      "asset": {
+        "filename": "deatbone-cloak.jpg",
+        "path": "assets/cropped/deatbone-cloak.jpg",
+        "application_asset_id": "asset:equipment:deatbone:cloak",
+        "application_relative_path": "images/equipment/deatbone-cloak.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "cloak",
+          "filename": "deatbone-cloak.jpg",
+          "path": "assets/cropped/deatbone-cloak.jpg",
+          "source": "assets/originals/1369215995817758731-1369215995390197780-deatbone.png",
+          "box_xyxy_exclusive": [
+            843,
+            265,
+            934,
+            355
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "71522b2641dc0df9bbfcd316ec06cdd43c545fb6eb6b621997244038c300f629",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "boots",
+      "piece_stat": "speed",
+      "source_stat_label": "Speed",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:deatbone_boots",
+      "asset": {
+        "filename": "deatbone-boots.jpg",
+        "path": "assets/cropped/deatbone-boots.jpg",
+        "application_asset_id": "asset:equipment:deatbone:boots",
+        "application_relative_path": "images/equipment/deatbone-boots.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "boots",
+          "filename": "deatbone-boots.jpg",
+          "path": "assets/cropped/deatbone-boots.jpg",
+          "source": "assets/originals/1369215995817758731-1369215995390197780-deatbone.png",
+          "box_xyxy_exclusive": [
+            253,
+            497,
+            344,
+            587
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "f85bc003353ef4753cec073e443b1492b44782fde2d2095e0155201a3c1bfe6d",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "belt",
+      "piece_stat": "power",
+      "source_stat_label": "Power",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:deatbone_belt",
+      "asset": {
+        "filename": "deatbone-belt.jpg",
+        "path": "assets/cropped/deatbone-belt.jpg",
+        "application_asset_id": "asset:equipment:deatbone:belt",
+        "application_relative_path": "images/equipment/deatbone-belt.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "belt",
+          "filename": "deatbone-belt.jpg",
+          "path": "assets/cropped/deatbone-belt.jpg",
+          "source": "assets/originals/1369215995817758731-1369215995390197780-deatbone.png",
+          "box_xyxy_exclusive": [
+            843,
+            497,
+            934,
+            587
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "e56c08abd28aaaa0c56864bef524bd347ec9d9ae5414ab803f97a290a40dbd0e",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    }
+  ],
+  "stages": [
+    {
+      "stage": "BASE",
+      "source_id": "source-image-1",
+      "stage_origin": "One Equipment image after classifying attachments; historical range BASE/R1 only per user",
+      "piece_stats": [
+        {
+          "piece_identity": "kunai",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 28000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "shuriken",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 28000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "headband",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 26000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "armor",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 26000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "scroll",
+          "stage": "BASE",
+          "piece_stat": "strategy_attack",
+          "source_stat_label": "Strategy Attack",
+          "value": 28000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "cloak",
+          "stage": "BASE",
+          "piece_stat": "strategy_defense",
+          "source_stat_label": "Strategy Defense",
+          "value": 30000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "boots",
+          "stage": "BASE",
+          "piece_stat": "speed",
+          "source_stat_label": "Speed",
+          "value": 28000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "belt",
+          "stage": "BASE",
+          "piece_stat": "power",
+          "source_stat_label": "Power",
+          "value": 320000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "bonuses": [
+        {
+          "required_piece_count": 2,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Avoid-Injury Rate +30%, Damage Rate +30%",
+          "static_stats": [
+            {
+              "stat_id": "stat:avoid_injury",
+              "raw_term": "Avoid-Injury Rate",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            },
+            {
+              "stat_id": "stat:damage_rate",
+              "raw_term": "Damage Rate",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; line wraps/spaces normalized; historical words/typos/values retained. Interpretation separate."
+        },
+        {
+          "required_piece_count": 4,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Agility +15000, Avoid Injury Rate +40%, Defense +20%",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 15000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            },
+            {
+              "stat_id": "stat:avoid_injury",
+              "raw_term": "Avoid Injury Rate",
+              "value": 40,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            },
+            {
+              "stat_id": "stat:physical_defense",
+              "raw_term": "Defense",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            },
+            {
+              "stat_id": "stat:strategy_defense",
+              "raw_term": "Defense",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; line wraps/spaces normalized; historical words/typos/values retained. Interpretation separate."
+        },
+        {
+          "required_piece_count": 6,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Agility +20000, Damage Rate +40%, After attack Poison (100% DOT) enemy for 2 rounds",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 20000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            },
+            {
+              "stat_id": "stat:damage_rate",
+              "raw_term": "Damage Rate",
+              "value": 40,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            }
+          ],
+          "effects": [
+            {
+              "type": "APPLY_DOT",
+              "raw_text": "After attack Poison (100% DOT) enemy for 2 rounds",
+              "raw_text_origin": "IMAGE_ONLY",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "timing": "AFTER_SKILL",
+              "trigger": "AFTER_SKILL",
+              "target": {
+                "side": "ENEMY",
+                "selection": "ENEMIES_HIT_BY_TRIGGERING_SKILL",
+                "include_wearer": false,
+                "selector_reference": "WEARER_OWN_SKILL_HIT_TARGETS",
+                "all_skill_hit_enemies": true,
+                "random": false
+              },
+              "chance_percent": null,
+              "chance_scope": null,
+              "duration_rounds": 2,
+              "normalization_provenance": [
+                {
+                  "authority": "LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES",
+                  "reference": "../../VOCABULARY.md",
+                  "limits": "Numbers/raw from original image; missing target/timing/chance scope remain UNKNOWN/null. No new occurrence confirmation inferred."
+                },
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "date": "2026-10-03",
+                  "reference": "../../../reconciliations/batch-04-user-clarifications/user-clarifications.json",
+                  "review_ids": [
+                    "EQ-RQ-026",
+                    "EQ-RQ-027"
+                  ],
+                  "status": "CONFIRMED",
+                  "limits": "Occurrence-specific resolution; earlier UNKNOWN in provenance describes acquisition state and is superseded for these resolved fields; raw wording untouched"
+                }
+              ],
+              "raw_timing": "After attack",
+              "status_id": "status:poison",
+              "coefficient_percent": 100,
+              "damage_base": "SOURCE_PRIMARY_ATTACK",
+              "basis_origin": "Confirmed named Poison DoT identity, Ninja Guide/K20",
+              "removal_policy": "CLEANSABLE",
+              "dot_timing": "AFFECTED_TURN_START",
+              "review_ids": [],
+              "trigger_resolution": "AFTER_WEARER_OWN_SKILL_FINISHES_RESOLVES",
+              "normal_basic_attack_triggers": false,
+              "coefficient_semantics": "DOT_INTENSITY_NOT_APPLICATION_CHANCE",
+              "resolved_review_ids": [
+                "EQ-RQ-026",
+                "EQ-RQ-027"
+              ]
+            }
+          ],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; line wraps/spaces normalized; historical words/typos/values retained. Interpretation separate."
+        }
+      ],
+      "other_effects_raw": null
+    }
+  ],
+  "stage_detection": {
+    "observed": [
+      "BASE"
+    ],
+    "not_acquired": [
+      "R1"
+    ],
+    "known_stage_context": {
+      "authority": "DIRECT_USER_REQUEST_PRIOR_SCOPE",
+      "evidence_file": "../../batches/equipment-batch-04/scope.json",
+      "r2_exists": false,
+      "r1_exists": null,
+      "r1_note": "Individual R1 existence unconfirmed; no source acquired, not filled from application"
+    },
+    "equipment_source_image_count": 1,
+    "no_values_inferred_for_missing_stages": true,
+    "accessory_image_not_used_as_equipment_stage": true
+  },
+  "excluded_material": [],
+  "asset_naming_convention": {
+    "pattern": "<lowercase-hyphenated-set-slug>-<english-piece>.jpg",
+    "stage_suffix": false,
+    "read_only_references": [
+      "data/assets.json",
+      "assets/images/equipment/izanami-kunai.jpg"
+    ],
+    "folder_slug_decision": "Exact observed thread/title spelling lowercased; Deatbone preserved without silently changing to Deathbone"
+  },
+  "issues": [
+    "EQ-SI-024",
+    "EQ-SI-025"
+  ],
+  "review_queue": [],
+  "domain_gaps": [],
+  "quality": {
+    "originals_sha256_verified": true,
+    "originals_full_and_untouched": true,
+    "crop_count": 8,
+    "visual_qa": "PASS",
+    "image_only_extraction": [
+      "eight piece stats",
+      "2/4/6 raw bonus text and numbers",
+      "artwork"
+    ],
+    "missing_information": [
+      "Equipment R1 source if it exists",
+      "Actual release date/availability/platform evidence"
+    ],
+    "application_data_used_to_fill_missing_values": false
+  },
+  "source_metadata_index": "sources/source-register.json",
+  "release_context_sources": [],
+  "release_search_evidence_file": "../../batches/equipment-batch-04/search-coverage.json",
+  "resolved_review_ids": [
+    "EQ-RQ-026",
+    "EQ-RQ-027"
+  ],
+  "semantic_reconciliation": {
+    "id": "equipment-batch-04-user-reconciliation",
+    "date": "2026-10-03",
+    "status": "RESOLVED",
+    "evidence": "../../reconciliations/batch-04-user-clarifications/user-clarifications.json",
+    "remaining_semantic_questions": []
+  }
+}

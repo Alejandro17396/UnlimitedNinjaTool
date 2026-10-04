@@ -1,0 +1,755 @@
+{
+  "intake_schema_version": "equipment-intake/1.0",
+  "scope": "Authorized Equipment Batch 02, Tarrasque to Pain inclusive; stop at Pain",
+  "batch_id": "equipment-batch-02",
+  "set_name": "Branded",
+  "slug": "branded",
+  "category": "EQUIPMENT",
+  "classification_confidence": "HIGH",
+  "classification_evidence": [
+    "Six Equipment stat cells, eight mapped piece identities, 2/4/6 set bonuses",
+    "Other sheet is four paired Accessory stat cells with pair/full 8-effect bonuses; excluded before stage detection"
+  ],
+  "release_status": {
+    "value": "RELEASED",
+    "basis": "Explicit Gear listing in archived official Persian Merchant event; historical availability only",
+    "evidence_source_ids": [
+      "release-context-1529252887132241981",
+      "release-context-1375194219764912160"
+    ],
+    "platform_scope": null,
+    "original_release_date": null
+  },
+  "source_context": {
+    "server_name": "Ninja World online",
+    "server_id": "606786856411201566",
+    "parent_channel_name_observed": "gear-and-accessories",
+    "parent_channel_id": "1351920147572719707",
+    "thread_name": "Branded",
+    "thread_id": "1370346314771992667",
+    "thread_url": "https://discord.com/channels/606786856411201566/1351920147572719707/threads/1370346314771992667",
+    "author_display_name": "瑪格麗塔",
+    "acquired_on": "2026-10-02",
+    "method": "Authenticated read-only Discord DOM; original attachment download; manual visual extraction"
+  },
+  "source_dates": [
+    "2025-05-09T10:27:10.729Z"
+  ],
+  "sources": [
+    {
+      "source_id": "equipment-base",
+      "metadata_file": "sources/equipment-base.json",
+      "message_id": "1370346354550767616",
+      "message_url": "https://discord.com/channels/606786856411201566/1370346314771992667/1370346354550767616",
+      "source_date_utc": "2025-05-09T10:27:10.729Z",
+      "category": "EQUIPMENT",
+      "usage": "canonical_stage_data"
+    },
+    {
+      "source_id": "accessory-evidence-2",
+      "metadata_file": "sources/accessory-evidence-2.json",
+      "message_id": "1381182700119003219",
+      "message_url": "https://discord.com/channels/606786856411201566/1370346314771992667/1381182700119003219",
+      "source_date_utc": "2025-06-08T08:06:56.842Z",
+      "category": "ACCESSORY",
+      "usage": "excluded_accessory_classification_evidence"
+    }
+  ],
+  "release_context_sources": [
+    {
+      "source_id": "release-context-1529252887132241981",
+      "metadata_file": "sources/release-context-1529252887132241981.json",
+      "message_id": "1529252887132241981",
+      "message_url": "https://discord.com/channels/606786856411201566/1082687494014894162/1529252887132241981",
+      "evidence_kind": "ARCHIVED_EVENT_GEAR_LIST"
+    },
+    {
+      "source_id": "release-context-1375194219764912160",
+      "metadata_file": "sources/release-context-1375194219764912160.json",
+      "message_id": "1375194219764912160",
+      "message_url": "https://discord.com/channels/606786856411201566/1082687494014894162/1375194219764912160",
+      "evidence_kind": "ARCHIVED_EVENT_GEAR_LIST"
+    }
+  ],
+  "pieces": [
+    {
+      "piece_identity": "kunai",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:branded_kunai",
+      "asset": {
+        "filename": "branded-kunai.jpg",
+        "path": "assets/cropped/branded-kunai.jpg",
+        "application_asset_id": "asset:equipment:branded:kunai",
+        "application_relative_path": "images/equipment/branded-kunai.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "kunai",
+          "filename": "branded-kunai.jpg",
+          "path": "assets/cropped/branded-kunai.jpg",
+          "source": "assets/originals/1370346354550767616-1370346353993187349-Branded.png",
+          "box_xyxy_exclusive": [
+            176,
+            36,
+            290,
+            149
+          ],
+          "dimensions": [
+            114,
+            113
+          ],
+          "sha256": "b690148db97e4c902f08f449b4a8bb34ce112fb3340bb9bbe40bf23a01edceef",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "shuriken",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:branded_shuriken",
+      "asset": {
+        "filename": "branded-shuriken.jpg",
+        "path": "assets/cropped/branded-shuriken.jpg",
+        "application_asset_id": "asset:equipment:branded:shuriken",
+        "application_relative_path": "images/equipment/branded-shuriken.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "shuriken",
+          "filename": "branded-shuriken.jpg",
+          "path": "assets/cropped/branded-shuriken.jpg",
+          "source": "assets/originals/1370346354550767616-1370346353993187349-Branded.png",
+          "box_xyxy_exclusive": [
+            307,
+            36,
+            421,
+            149
+          ],
+          "dimensions": [
+            114,
+            113
+          ],
+          "sha256": "71513f7c303ba4de77d7acef644e1c05c2cd8a66cc20e0a892842af8cbc694aa",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "headband",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:branded_headband",
+      "asset": {
+        "filename": "branded-headband.jpg",
+        "path": "assets/cropped/branded-headband.jpg",
+        "application_asset_id": "asset:equipment:branded:headband",
+        "application_relative_path": "images/equipment/branded-headband.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "headband",
+          "filename": "branded-headband.jpg",
+          "path": "assets/cropped/branded-headband.jpg",
+          "source": "assets/originals/1370346354550767616-1370346353993187349-Branded.png",
+          "box_xyxy_exclusive": [
+            766,
+            36,
+            880,
+            149
+          ],
+          "dimensions": [
+            114,
+            113
+          ],
+          "sha256": "675055ba577bb5327140da1f64b4fd079081ab4a345f018b0e6884c725c1cf91",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "armor",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:branded_armor",
+      "asset": {
+        "filename": "branded-armor.jpg",
+        "path": "assets/cropped/branded-armor.jpg",
+        "application_asset_id": "asset:equipment:branded:armor",
+        "application_relative_path": "images/equipment/branded-armor.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "armor",
+          "filename": "branded-armor.jpg",
+          "path": "assets/cropped/branded-armor.jpg",
+          "source": "assets/originals/1370346354550767616-1370346353993187349-Branded.png",
+          "box_xyxy_exclusive": [
+            897,
+            36,
+            1011,
+            149
+          ],
+          "dimensions": [
+            114,
+            113
+          ],
+          "sha256": "5627e534fa3316dad33e23969dd8528c7477c657f697ef60978b74c380fa9b62",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "scroll",
+      "piece_stat": "strategy_attack",
+      "source_stat_label": "Strategy Attack",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:branded_scroll",
+      "asset": {
+        "filename": "branded-scroll.jpg",
+        "path": "assets/cropped/branded-scroll.jpg",
+        "application_asset_id": "asset:equipment:branded:scroll",
+        "application_relative_path": "images/equipment/branded-scroll.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "scroll",
+          "filename": "branded-scroll.jpg",
+          "path": "assets/cropped/branded-scroll.jpg",
+          "source": "assets/originals/1370346354550767616-1370346353993187349-Branded.png",
+          "box_xyxy_exclusive": [
+            242,
+            287,
+            356,
+            401
+          ],
+          "dimensions": [
+            114,
+            114
+          ],
+          "sha256": "a33a9394906c4fe6be84f974bd82fffa8534b45eb235c54fe8f54b1d3950097a",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "cloak",
+      "piece_stat": "strategy_defense",
+      "source_stat_label": "Strategy Defense",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:branded_cloak",
+      "asset": {
+        "filename": "branded-cloak.jpg",
+        "path": "assets/cropped/branded-cloak.jpg",
+        "application_asset_id": "asset:equipment:branded:cloak",
+        "application_relative_path": "images/equipment/branded-cloak.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "cloak",
+          "filename": "branded-cloak.jpg",
+          "path": "assets/cropped/branded-cloak.jpg",
+          "source": "assets/originals/1370346354550767616-1370346353993187349-Branded.png",
+          "box_xyxy_exclusive": [
+            832,
+            287,
+            946,
+            401
+          ],
+          "dimensions": [
+            114,
+            114
+          ],
+          "sha256": "3e87b02db429ae4ee7a158850f2353a174d4b1d463e4ff6ba4f5230a906f49d0",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "boots",
+      "piece_stat": "speed",
+      "source_stat_label": "Speed",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:branded_boots",
+      "asset": {
+        "filename": "branded-boots.jpg",
+        "path": "assets/cropped/branded-boots.jpg",
+        "application_asset_id": "asset:equipment:branded:boots",
+        "application_relative_path": "images/equipment/branded-boots.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "boots",
+          "filename": "branded-boots.jpg",
+          "path": "assets/cropped/branded-boots.jpg",
+          "source": "assets/originals/1370346354550767616-1370346353993187349-Branded.png",
+          "box_xyxy_exclusive": [
+            242,
+            539,
+            356,
+            653
+          ],
+          "dimensions": [
+            114,
+            114
+          ],
+          "sha256": "90eefb3747ad2a5347fd779b67f7da46dbe2eafede3011c3d973beb4c62dab0b",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "belt",
+      "piece_stat": "power",
+      "source_stat_label": "Power",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:branded_belt",
+      "asset": {
+        "filename": "branded-belt.jpg",
+        "path": "assets/cropped/branded-belt.jpg",
+        "application_asset_id": "asset:equipment:branded:belt",
+        "application_relative_path": "images/equipment/branded-belt.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "belt",
+          "filename": "branded-belt.jpg",
+          "path": "assets/cropped/branded-belt.jpg",
+          "source": "assets/originals/1370346354550767616-1370346353993187349-Branded.png",
+          "box_xyxy_exclusive": [
+            832,
+            539,
+            946,
+            653
+          ],
+          "dimensions": [
+            114,
+            114
+          ],
+          "sha256": "af346f3bcf5ed4a7a2e95d9db1be9822fe986abeb59becfd069e426482902764",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    }
+  ],
+  "stages": [
+    {
+      "stage": "BASE",
+      "source_id": "equipment-base",
+      "source_image": "assets/originals/1370346354550767616-1370346353993187349-Branded.png",
+      "identification_method": "One Equipment sheet; user explicitly instructs single observed version = BASE in this older BASE/R1-only range. Other image classified Accessory, not Equipment R1.",
+      "confidence": "HIGH_OPERATIONAL_WITH_USER_CONTEXT",
+      "piece_stats": [
+        {
+          "piece_identity": "kunai",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 72500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "shuriken",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 72500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "headband",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 72500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "armor",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 72500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "scroll",
+          "stage": "BASE",
+          "piece_stat": "strategy_attack",
+          "source_stat_label": "Strategy Attack",
+          "value": 72500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "cloak",
+          "stage": "BASE",
+          "piece_stat": "strategy_defense",
+          "source_stat_label": "Strategy Defense",
+          "value": 72500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "boots",
+          "stage": "BASE",
+          "piece_stat": "speed",
+          "source_stat_label": "Speed",
+          "value": 72500,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "belt",
+          "stage": "BASE",
+          "piece_stat": "power",
+          "source_stat_label": "Power",
+          "value": 725000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "bonuses": [
+        {
+          "required_piece_count": 2,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_english_text": "Agility +25000, Force +25000, Attack +15%, HP +35%",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 25000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:force",
+              "raw_term": "Force",
+              "value": 25000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:attack",
+              "raw_term": "Attack",
+              "value": 15,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:hp",
+              "raw_term": "HP",
+              "value": 35,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual visual transcription; layout line wraps/spacing normalized, wording and numeric source claims retained"
+        },
+        {
+          "required_piece_count": 4,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_english_text": "Agility +35000, Force +35000, Bonus damage after attack +30%, Weaken enemy's ATK +30%",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 35000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:force",
+              "raw_term": "Force",
+              "value": 35000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:final_damage",
+              "raw_term": "Bonus damage after attack",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:weaken_enemy_attack",
+              "raw_term": "Weaken enemy's ATK",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual visual transcription; layout line wraps/spacing normalized, wording and numeric source claims retained"
+        },
+        {
+          "required_piece_count": 6,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_english_text": "Attack +20%, Decrease CC Rate +25%, Immune Weaken DEF +35%\nAfter released a skill, put self into Super Armor state for 2 rounds",
+          "static_stats": [
+            {
+              "stat_id": "stat:attack",
+              "raw_term": "Attack",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:control_resistance",
+              "raw_term": "Decrease CC Rate",
+              "value": 25,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:resistance_to_ignore_defense",
+              "raw_term": "Immune Weaken DEF",
+              "value": 35,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            }
+          ],
+          "effects": [
+            {
+              "type": "APPLY_STATUS",
+              "raw_text": "After released a skill, put self into Super Armor state for 2 rounds",
+              "raw_text_origin": "IMAGE_ONLY",
+              "origin": "IMAGE_SOURCE_WITH_CONFIRMED_VOCABULARY",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "trigger": "AFTER_SKILL",
+              "timing": "AFTER_SKILL",
+              "target": {
+                "side": "SELF",
+                "selection": "ALL",
+                "include_wearer": true
+              },
+              "chance_percent": null,
+              "chance_scope": null,
+              "duration_rounds": 2,
+              "normalization_provenance": [
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "review_id": "EQ-RQ-002",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "source_actor",
+                    "trigger_actor",
+                    "timing"
+                  ]
+                }
+              ],
+              "status_id": "status:superarmor",
+              "magnitude_percent": null,
+              "explicit_magnitude_percent": null
+            }
+          ],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual visual transcription; layout line wraps/spacing normalized, wording and numeric source claims retained"
+        }
+      ],
+      "other_effects_raw": null
+    }
+  ],
+  "stage_detection": {
+    "observed": [
+      "BASE"
+    ],
+    "not_acquired": [
+      "R1"
+    ],
+    "known_stage_context": {
+      "authority": "DIRECT_USER_REQUEST",
+      "evidence_file": "../../batches/equipment-batch-02/scope.json",
+      "r2_exists": false,
+      "r1_exists": null,
+      "r1_note": "User confirms older range can have R1 and several do; per-set existence not established by this source"
+    },
+    "no_values_inferred_for_missing_stages": true,
+    "accessory_image_not_used_as_equipment_stage": true
+  },
+  "excluded_material": [
+    {
+      "source_id": "accessory-evidence-2",
+      "category": "ACCESSORY",
+      "manifest_created": false,
+      "reason": "Preserved only for classification; no Accessory intake created"
+    }
+  ],
+  "asset_naming_convention": {
+    "pattern": "<lowercase-hyphenated-set-slug>-<english-piece>.jpg",
+    "stage_suffix": false,
+    "read_only_references": [
+      "data/assets.json",
+      "assets/images/equipment/izanami-kunai.jpg",
+      "assets/images/equipment/iron-will-kunai.jpg"
+    ],
+    "folder_slug_decision": "Observed thread names normalized lowercase/hyphen; MEKA image title retained as alias of renamed Mekansm thread"
+  },
+  "issues": [
+    "EQ-SI-013"
+  ],
+  "review_queue": [],
+  "domain_gaps": [],
+  "quality": {
+    "originals_sha256_verified": true,
+    "originals_full_and_untouched": true,
+    "crop_count": 8,
+    "visual_qa": "PASS",
+    "image_only_extraction": [
+      "piece stats",
+      "2/4/6 bonuses",
+      "mechanics/percentages/durations",
+      "eight piece artworks"
+    ],
+    "missing_information": [
+      "R1 source, where R1 exists",
+      "Original release date and platform",
+      "Explicit missing fields and semantic residuals in source/review queues"
+    ],
+    "application_data_used_to_fill_missing_values": false
+  },
+  "source_metadata_index": "sources/source-register.json"
+}

@@ -1,0 +1,741 @@
+{
+  "intake_schema_version": "equipment-intake/1.0",
+  "scope": "Batch04: Heroism exclusive, Devout through Stormrage inclusive; STOP",
+  "batch_id": "equipment-batch-04",
+  "set_name": "Oblivion",
+  "slug": "oblivion",
+  "category": "EQUIPMENT",
+  "classification_confidence": "HIGH",
+  "classification_evidence": [
+    "Six Equipment stat cells; eight English pieces; 2/4/6 bonus blocks",
+    "Other images classified separately; Accessories not counted as Equipment R1"
+  ],
+  "release_status": {
+    "value": "UNKNOWN",
+    "basis": "No sufficient actual Equipment release/availability evidence in acquired text/image/thread/search context; Discord post exists is not release proof",
+    "evidence_source_ids": [],
+    "original_release_date": null,
+    "context_source_ids": [],
+    "historical_equipment_announcements_observed": false
+  },
+  "source_context": {
+    "server_name": "Ninja World online",
+    "server_id": "606786856411201566",
+    "parent_channel_name_observed": "gear-and-accessories",
+    "parent_channel_id": "1351920147572719707",
+    "thread_name": "Oblivion",
+    "thread_id": "1369213026145931355",
+    "thread_url": "https://discord.com/channels/606786856411201566/1369213026145931355",
+    "parent_thread_creation_date_utc": "2025-05-06T07:23:44.181Z",
+    "author_display_name": "瑪格麗塔",
+    "acquired_on": "2026-10-02",
+    "method": "Authenticated read-only Discord visible DOM; native attachment download; manual full-original visual extraction"
+  },
+  "source_dates": [
+    "2025-05-06T07:25:13.493Z"
+  ],
+  "sources": [
+    {
+      "source_id": "source-image-1",
+      "metadata_file": "sources/source-image-1.json",
+      "message_id": "1369213400747343883",
+      "message_url": "https://discord.com/channels/606786856411201566/1369213026145931355/1369213400747343883",
+      "source_date_utc": "2025-05-06T07:25:13.493Z",
+      "category": "EQUIPMENT",
+      "usage": "canonical_stage_data"
+    }
+  ],
+  "pieces": [
+    {
+      "piece_identity": "kunai",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:oblivion_kunai",
+      "asset": {
+        "filename": "oblivion-kunai.jpg",
+        "path": "assets/cropped/oblivion-kunai.jpg",
+        "application_asset_id": "asset:equipment:oblivion:kunai",
+        "application_relative_path": "images/equipment/oblivion-kunai.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "kunai",
+          "filename": "oblivion-kunai.jpg",
+          "path": "assets/cropped/oblivion-kunai.jpg",
+          "source": "assets/originals/1369213400747343883-1369213400533565460-oblivion.png",
+          "box_xyxy_exclusive": [
+            199,
+            36,
+            290,
+            126
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "881f973c91a34525d4159a92e6c3b2bb826ab30982bde72c5ba1069d2e4ca295",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS_SOURCE_LIMITED",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": true,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "shuriken",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:oblivion_shuriken",
+      "asset": {
+        "filename": "oblivion-shuriken.jpg",
+        "path": "assets/cropped/oblivion-shuriken.jpg",
+        "application_asset_id": "asset:equipment:oblivion:shuriken",
+        "application_relative_path": "images/equipment/oblivion-shuriken.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "shuriken",
+          "filename": "oblivion-shuriken.jpg",
+          "path": "assets/cropped/oblivion-shuriken.jpg",
+          "source": "assets/originals/1369213400747343883-1369213400533565460-oblivion.png",
+          "box_xyxy_exclusive": [
+            307,
+            36,
+            398,
+            126
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "566a9fd1c4ebfd73c5d23e10744bda53335b5d1bf6ff38c079a81805a8736047",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS_SOURCE_LIMITED",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": true,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "headband",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:oblivion_headband",
+      "asset": {
+        "filename": "oblivion-headband.jpg",
+        "path": "assets/cropped/oblivion-headband.jpg",
+        "application_asset_id": "asset:equipment:oblivion:headband",
+        "application_relative_path": "images/equipment/oblivion-headband.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "headband",
+          "filename": "oblivion-headband.jpg",
+          "path": "assets/cropped/oblivion-headband.jpg",
+          "source": "assets/originals/1369213400747343883-1369213400533565460-oblivion.png",
+          "box_xyxy_exclusive": [
+            789,
+            36,
+            880,
+            126
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "ca158c62563b8f7d239944c462ac6e9993b72be84a631715baecae7684b32519",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "armor",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:oblivion_armor",
+      "asset": {
+        "filename": "oblivion-armor.jpg",
+        "path": "assets/cropped/oblivion-armor.jpg",
+        "application_asset_id": "asset:equipment:oblivion:armor",
+        "application_relative_path": "images/equipment/oblivion-armor.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "armor",
+          "filename": "oblivion-armor.jpg",
+          "path": "assets/cropped/oblivion-armor.jpg",
+          "source": "assets/originals/1369213400747343883-1369213400533565460-oblivion.png",
+          "box_xyxy_exclusive": [
+            897,
+            36,
+            988,
+            126
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "7f5d4f9bfaaf8709e3ff21887bd0427cba8f99bccc385400d170bb9f5ad07dfa",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "scroll",
+      "piece_stat": "strategy_attack",
+      "source_stat_label": "Strategy Attack",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:oblivion_scroll",
+      "asset": {
+        "filename": "oblivion-scroll.jpg",
+        "path": "assets/cropped/oblivion-scroll.jpg",
+        "application_asset_id": "asset:equipment:oblivion:scroll",
+        "application_relative_path": "images/equipment/oblivion-scroll.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "scroll",
+          "filename": "oblivion-scroll.jpg",
+          "path": "assets/cropped/oblivion-scroll.jpg",
+          "source": "assets/originals/1369213400747343883-1369213400533565460-oblivion.png",
+          "box_xyxy_exclusive": [
+            253,
+            265,
+            344,
+            355
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "e707626f8e491f91cadb584dd95e3ad93ac4e96e52e30039ce8268a70f24812c",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "cloak",
+      "piece_stat": "strategy_defense",
+      "source_stat_label": "Strategy Defense",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:oblivion_cloak",
+      "asset": {
+        "filename": "oblivion-cloak.jpg",
+        "path": "assets/cropped/oblivion-cloak.jpg",
+        "application_asset_id": "asset:equipment:oblivion:cloak",
+        "application_relative_path": "images/equipment/oblivion-cloak.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "cloak",
+          "filename": "oblivion-cloak.jpg",
+          "path": "assets/cropped/oblivion-cloak.jpg",
+          "source": "assets/originals/1369213400747343883-1369213400533565460-oblivion.png",
+          "box_xyxy_exclusive": [
+            843,
+            265,
+            934,
+            355
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "f2c23b602b8a532460c85d8bd40d330b2d5f298b6c3eac1440a41f37a1cbf9a2",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "boots",
+      "piece_stat": "speed",
+      "source_stat_label": "Speed",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:oblivion_boots",
+      "asset": {
+        "filename": "oblivion-boots.jpg",
+        "path": "assets/cropped/oblivion-boots.jpg",
+        "application_asset_id": "asset:equipment:oblivion:boots",
+        "application_relative_path": "images/equipment/oblivion-boots.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "boots",
+          "filename": "oblivion-boots.jpg",
+          "path": "assets/cropped/oblivion-boots.jpg",
+          "source": "assets/originals/1369213400747343883-1369213400533565460-oblivion.png",
+          "box_xyxy_exclusive": [
+            253,
+            497,
+            344,
+            587
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "35d2c3aff1ed78e4587fa4b5927e8d829d4f67d6bd509428bcae0955238d5d3d",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "belt",
+      "piece_stat": "power",
+      "source_stat_label": "Power",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:oblivion_belt",
+      "asset": {
+        "filename": "oblivion-belt.jpg",
+        "path": "assets/cropped/oblivion-belt.jpg",
+        "application_asset_id": "asset:equipment:oblivion:belt",
+        "application_relative_path": "images/equipment/oblivion-belt.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "belt",
+          "filename": "oblivion-belt.jpg",
+          "path": "assets/cropped/oblivion-belt.jpg",
+          "source": "assets/originals/1369213400747343883-1369213400533565460-oblivion.png",
+          "box_xyxy_exclusive": [
+            843,
+            497,
+            934,
+            587
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "386eea38d31cb1d6e4a9bd77ad04056620853eb632becb7e305e603b91d18ebb",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    }
+  ],
+  "stages": [
+    {
+      "stage": "BASE",
+      "source_id": "source-image-1",
+      "stage_origin": "One Equipment image after classifying attachments; historical range BASE/R1 only per user",
+      "piece_stats": [
+        {
+          "piece_identity": "kunai",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 24000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "shuriken",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 24000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "headband",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 22000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "armor",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 22000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "scroll",
+          "stage": "BASE",
+          "piece_stat": "strategy_attack",
+          "source_stat_label": "Strategy Attack",
+          "value": 24000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "cloak",
+          "stage": "BASE",
+          "piece_stat": "strategy_defense",
+          "source_stat_label": "Strategy Defense",
+          "value": 26000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "boots",
+          "stage": "BASE",
+          "piece_stat": "speed",
+          "source_stat_label": "Speed",
+          "value": 24000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "belt",
+          "stage": "BASE",
+          "piece_stat": "power",
+          "source_stat_label": "Power",
+          "value": 280000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "bonuses": [
+        {
+          "required_piece_count": 2,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Damage Rate +30%, Force +8000, Agility +8000, Chakra +8000, Power +8000",
+          "static_stats": [
+            {
+              "stat_id": "stat:damage_rate",
+              "raw_term": "Damage Rate",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            },
+            {
+              "stat_id": "stat:force",
+              "raw_term": "Force",
+              "value": 8000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            },
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 8000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            },
+            {
+              "stat_id": "stat:chakra",
+              "raw_term": "Chakra",
+              "value": 8000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            },
+            {
+              "stat_id": "stat:power",
+              "raw_term": "Power",
+              "value": 8000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; line wraps/spaces normalized; historical words/typos/values retained. Interpretation separate."
+        },
+        {
+          "required_piece_count": 4,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Agility +10000, Decrease enemy CC rate +30%, Bonus Damage after attack +30%",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 10000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            },
+            {
+              "stat_id": "stat:control_resistance",
+              "raw_term": "Decrease enemy CC rate",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            },
+            {
+              "stat_id": "stat:final_damage",
+              "raw_term": "Bonus Damage after attack",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; line wraps/spaces normalized; historical words/typos/values retained. Interpretation separate."
+        },
+        {
+          "required_piece_count": 6,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Agility +15000, Avoid-Injury Rate +50%, After attack increase Support Speed by 15% for 1 round",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 15000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            },
+            {
+              "stat_id": "stat:avoid_injury",
+              "raw_term": "Avoid-Injury Rate",
+              "value": 50,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            }
+          ],
+          "effects": [
+            {
+              "type": "MODIFY_STAT",
+              "raw_text": "After attack increase Support Speed by 15% for 1 round",
+              "raw_text_origin": "IMAGE_ONLY",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "timing": "AFTER_SKILL",
+              "trigger": "AFTER_SKILL",
+              "target": {
+                "side": "ALLY",
+                "selection": "ALL",
+                "include_wearer": true,
+                "role": "SUPPORTER",
+                "wearer_eligibility": "YES_IF_SUPPORTER",
+                "except_self": false
+              },
+              "chance_percent": null,
+              "chance_scope": null,
+              "duration_rounds": 1,
+              "normalization_provenance": [
+                {
+                  "authority": "LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES",
+                  "reference": "../../VOCABULARY.md",
+                  "limits": "Numbers/raw from original image; missing target/timing/chance scope remain UNKNOWN/null. No new occurrence confirmation inferred."
+                },
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "date": "2026-10-03",
+                  "reference": "../../../reconciliations/batch-04-user-clarifications/user-clarifications.json",
+                  "review_ids": [
+                    "EQ-RQ-026",
+                    "EQ-RQ-027"
+                  ],
+                  "status": "CONFIRMED",
+                  "limits": "Occurrence-specific resolution; earlier UNKNOWN in provenance describes acquisition state and is superseded for these resolved fields; raw wording untouched"
+                }
+              ],
+              "stat_id": "stat:speed",
+              "value": 15,
+              "unit": "PERCENT_POINTS",
+              "operation": "ADD",
+              "raw_timing": "After attack",
+              "review_ids": [],
+              "trigger_resolution": "AFTER_WEARER_OWN_SKILL_FINISHES_RESOLVES",
+              "normal_basic_attack_triggers": false,
+              "resolved_review_ids": [
+                "EQ-RQ-026",
+                "EQ-RQ-027"
+              ]
+            }
+          ],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; line wraps/spaces normalized; historical words/typos/values retained. Interpretation separate."
+        }
+      ],
+      "other_effects_raw": null
+    }
+  ],
+  "stage_detection": {
+    "observed": [
+      "BASE"
+    ],
+    "not_acquired": [
+      "R1"
+    ],
+    "known_stage_context": {
+      "authority": "DIRECT_USER_REQUEST_PRIOR_SCOPE",
+      "evidence_file": "../../batches/equipment-batch-04/scope.json",
+      "r2_exists": false,
+      "r1_exists": null,
+      "r1_note": "Individual R1 existence unconfirmed; no source acquired, not filled from application"
+    },
+    "equipment_source_image_count": 1,
+    "no_values_inferred_for_missing_stages": true,
+    "accessory_image_not_used_as_equipment_stage": true
+  },
+  "excluded_material": [],
+  "asset_naming_convention": {
+    "pattern": "<lowercase-hyphenated-set-slug>-<english-piece>.jpg",
+    "stage_suffix": false,
+    "read_only_references": [
+      "data/assets.json",
+      "assets/images/equipment/izanami-kunai.jpg"
+    ],
+    "folder_slug_decision": "Exact observed thread/title spelling lowercased; Deatbone preserved without silently changing to Deathbone"
+  },
+  "issues": [
+    "EQ-SI-024",
+    "EQ-SI-025",
+    "EQ-SI-026"
+  ],
+  "review_queue": [],
+  "domain_gaps": [],
+  "quality": {
+    "originals_sha256_verified": true,
+    "originals_full_and_untouched": true,
+    "crop_count": 8,
+    "visual_qa": "PASS_SOURCE_LIMITED",
+    "image_only_extraction": [
+      "eight piece stats",
+      "2/4/6 raw bonus text and numbers",
+      "artwork"
+    ],
+    "missing_information": [
+      "Equipment R1 source if it exists",
+      "Actual release date/availability/platform evidence"
+    ],
+    "application_data_used_to_fill_missing_values": false
+  },
+  "source_metadata_index": "sources/source-register.json",
+  "release_context_sources": [],
+  "release_search_evidence_file": "../../batches/equipment-batch-04/search-coverage.json",
+  "resolved_review_ids": [
+    "EQ-RQ-026",
+    "EQ-RQ-027"
+  ],
+  "semantic_reconciliation": {
+    "id": "equipment-batch-04-user-reconciliation",
+    "date": "2026-10-03",
+    "status": "RESOLVED",
+    "evidence": "../../reconciliations/batch-04-user-clarifications/user-clarifications.json",
+    "remaining_semantic_questions": []
+  }
+}

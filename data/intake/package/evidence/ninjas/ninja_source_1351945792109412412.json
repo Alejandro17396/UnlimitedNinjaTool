@@ -1,0 +1,2145 @@
+{
+  "release_month": 3,
+  "release_year": 2025,
+  "release_order_name": "7-tail Fuu",
+  "intake_name": "7-tail Fuu",
+  "role": "Assaulter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457505922748537",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+      "posted_at": "2025-10-16T19:00:08.869Z",
+      "edited_at_observed_local": "2026-09-07 13:17 Europe/Madrid",
+      "capture_date": "2026-10-02",
+      "raw_English_line": "7-tail Fuu (March 2025)"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351945792109412412",
+      "message_id": "1356174639193260062",
+      "message_link": "https://discord.com/channels/606786856411201566/1351945792109412412/1356174639193260062",
+      "posted_at": "2025-03-31T07:53:50.490Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351945792109412412",
+      "message_id": "1356384476464283751",
+      "message_link": "https://discord.com/channels/606786856411201566/1351945792109412412/1356384476464283751",
+      "posted_at": "2025-03-31T21:47:39.594Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351945792109412412",
+      "message_id": "1356384518168121375",
+      "message_link": "https://discord.com/channels/606786856411201566/1351945792109412412/1356384518168121375",
+      "posted_at": "2025-03-31T21:47:49.537Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351945792109412412",
+      "message_id": "1356176346740559944",
+      "message_link": "https://discord.com/channels/606786856411201566/1351945792109412412/1356176346740559944",
+      "posted_at": "2025-03-31T08:00:37.601Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "image-186.png",
+      "relative_path": "sources\\image-186.png",
+      "message_id": "1356384476464283751",
+      "message_link": "https://discord.com/channels/606786856411201566/1351945792109412412/1356384476464283751",
+      "posted_at": "2025-03-31T21:47:39.594Z",
+      "attachment_id": "1356384476342779934",
+      "download_url": "https://cdn.discordapp.com/attachments/1351945792109412412/1356384476342779934/image-186.png?ex=6ac177fb&is=6ac0267b&hm=25b2fd10ab0e1f0ab87c0c7e53765408e72fc9465b2494f1ada6f23205e9967e&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351945792109412412/1356384476342779934/image-186.png",
+      "sha256": "6d4cd64c7548d69fd1c0e6a539b8cab70dbb2bfb4cf54c13634348868c50a9fd",
+      "bytes": 205148,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\image-186.png",
+      "format": "PNG",
+      "width": 400,
+      "height": 389,
+      "frames": 1
+    },
+    {
+      "filename": "fuu_skill.gif",
+      "relative_path": "skill\\fuu_skill.gif",
+      "message_id": "1356384518168121375",
+      "message_link": "https://discord.com/channels/606786856411201566/1351945792109412412/1356384518168121375",
+      "posted_at": "2025-03-31T21:47:49.537Z",
+      "attachment_id": "1356384517744754759",
+      "download_url": "https://cdn.discordapp.com/attachments/1351945792109412412/1356384517744754759/fuu_skill.gif?ex=6ac17805&is=6ac02685&hm=f3c5233044c84b6f13b1d18a8da61a955dfc5afc9ea962716de36bc54708a2ff&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351945792109412412/1356384517744754759/fuu_skill.gif",
+      "sha256": "60448982bc49992c1661a526acacd47fe5a965da909ae5c60da0efbf8191e8bd",
+      "bytes": 15882204,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\fuu_skill.gif",
+      "format": "GIF",
+      "width": 1245,
+      "height": 637,
+      "frames": 127
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-18",
+    "DG-33",
+    "DG-36"
+  ],
+  "source_issues": [
+    "S2025-01",
+    "S2025-03",
+    "S2025-07",
+    "S2025-08"
+  ],
+  "thread_name": "7-tail Fuu",
+  "thread_id": "1351945792109412412",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900295592017944",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1356174639193260062",
+      "postedAt": "2025-03-31T07:53:50.490Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351945792109412412/1356174639193260062",
+      "downloads": [],
+      "raw_English_file": "sources\\1356174639193260062-raw-English.txt",
+      "sha256": "6f295f780bde6800ee94d3958183fa8b080ce2fcf3eb31f0ac76b8b402df516d",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained.",
+      "edited_at_observed_local": "viernes, 13 de junio de 2025, 11:42",
+      "DOM_fidelity_check": {
+        "length": 1058,
+        "fnv1a": 753554735,
+        "matches_live_capture": true
+      }
+    }
+  ],
+  "normalized_notes": [
+    {
+      "knowledge": "ACCUMULATED_CONFIRMED / SOURCE_EXPLICIT",
+      "scope": "2025 ACQUISITION only; not semantic reconciliation",
+      "vocabulary": "VOCABULARY.md",
+      "raw_source_unchanged": true,
+      "probability_scope": "Case-specific; UNKNOWN where no exact evidence",
+      "generic_Attack": "Both Physical and Strategy Attack",
+      "generic_Defense": "Both Physical and Strategy Defense",
+      "normal_skill": "Not separately posted; no fabricated Normal Skill"
+    },
+    "2025 RECONCILIATION: exact user-confirmed decisions applied on2026-10-03; raw/provenance/source limitations preserved; prior residuals unchanged; no application changes. Detailed history: batches/2025/reconciliation/."
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900295592017944",
+    "thread_id": "1351945792109412412",
+    "thread_name": "7-tail Fuu",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900295592017944/1351945792109412412",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356176346740559944",
+      "postedAt": "2025-03-31T08:00:37.601Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351945792109412412/1356176346740559944",
+      "excludedLanguage": "Non-English duplicate"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1: Insect Bite"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "normal_skill": "MISSING / UNRESOLVED",
+    "skill_name": "FOUND",
+    "awakening_names": "FOUND"
+  },
+  "portrait": {
+    "relative_path": "portrait\\7-tail Fuu-portrait.png",
+    "sha256": "7a1c70a4ccce6aa01ee9ab86711426049d97c0cfc85b3410c07ba272032da495",
+    "source_asset": "sources\\image-186.png",
+    "source_sha256": "6d4cd64c7548d69fd1c0e6a539b8cab70dbb2bfb4cf54c13634348868c50a9fd",
+    "source_message": "https://discord.com/channels/606786856411201566/1351945792109412412/1356384476464283751",
+    "crop_box_xyxy": [
+      30,
+      29,
+      104,
+      93
+    ],
+    "dimensions": [
+      74,
+      64
+    ],
+    "derivation": "Exact pixel crop; each original viewed and bounds chosen individually. Original unchanged.",
+    "status": "EXTRACTED"
+  },
+  "base_information": {
+    "card_name": "7-Tails Fuu",
+    "Type": "Taijutsu",
+    "Formation": "Assaulter",
+    "Rating": "SSR",
+    "Source": "Other",
+    "raw_English_description": "Long hidden village seven tail pillar force, cheerful and lively personality, like to make friends.",
+    "evidence": "sources\\image-186.png",
+    "source_sha256": "6d4cd64c7548d69fd1c0e6a539b8cab70dbb2bfb4cf54c13634348868c50a9fd",
+    "message_link": "https://discord.com/channels/606786856411201566/1351945792109412412/1356384476464283751",
+    "capture_method": "Manual reading of original card; spelling/visible labels retained."
+  },
+  "stats": {
+    "Force": {
+      "value": 46000,
+      "Growth Rate": 46,
+      "source_asset": "sources\\image-186.png",
+      "source_sha256": "6d4cd64c7548d69fd1c0e6a539b8cab70dbb2bfb4cf54c13634348868c50a9fd"
+    },
+    "Chakra": {
+      "value": 23000,
+      "Growth Rate": 23,
+      "source_asset": "sources\\image-186.png",
+      "source_sha256": "6d4cd64c7548d69fd1c0e6a539b8cab70dbb2bfb4cf54c13634348868c50a9fd"
+    },
+    "Agility": {
+      "value": 43000,
+      "Growth Rate": 43,
+      "source_asset": "sources\\image-186.png",
+      "source_sha256": "6d4cd64c7548d69fd1c0e6a539b8cab70dbb2bfb4cf54c13634348868c50a9fd"
+    },
+    "HP": {
+      "value": 430000,
+      "Growth Rate": 43,
+      "source_asset": "sources\\image-186.png",
+      "source_sha256": "6d4cd64c7548d69fd1c0e6a539b8cab70dbb2bfb4cf54c13634348868c50a9fd"
+    }
+  },
+  "card_titles": {
+    "Talent": "Scales",
+    "Skill": "Scale powder Burst",
+    "role_message_skill_title": "Scale Powder Burst",
+    "source": "sources\\image-186.png",
+    "clipped_skill_label": false
+  },
+  "name_variants": {
+    "release_order": "7-tail Fuu",
+    "role_thread": "7-tail Fuu",
+    "card": "7-Tails Fuu",
+    "scope": "Identity established through official chronological index and corresponding role thread attachment, not family eligibility."
+  },
+  "normal_skill_structure": {
+    "status": "NOT_SEPARATELY_DOCUMENTED",
+    "note": "Do not invent an unposted Normal Skill."
+  },
+  "card_transcription": {
+    "file": "sources\\main-image-English-transcription.txt",
+    "sha256": "5d758399c2d72cad27313b921efdcca5397f3b0ca0d8bccd5b726252e617c545",
+    "source_asset": "sources\\image-186.png",
+    "kind": "MANUAL_DERIVATIVE_TRANSCRIPTION",
+    "raw_source_unchanged": true
+  },
+  "structured_extraction": [
+    {
+      "ninja": "7-tail Fuu",
+      "release_year": 2025,
+      "release_month": 3,
+      "role": "Assaulter",
+      "line": 1,
+      "raw_English": "Scales",
+      "message_id": "1356174639193260062",
+      "message_link": "https://discord.com/channels/606786856411201566/1351945792109412412/1356174639193260062",
+      "raw_English_file": "Assaulter\\7-tail Fuu\\sources\\1356174639193260062-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Scales",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "7-tail Fuu",
+      "release_year": 2025,
+      "release_month": 3,
+      "role": "Assaulter",
+      "line": 2,
+      "raw_English": "Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury.",
+      "message_id": "1356174639193260062",
+      "message_link": "https://discord.com/channels/606786856411201566/1351945792109412412/1356174639193260062",
+      "raw_English_file": "Assaulter\\7-tail Fuu\\sources\\1356174639193260062-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Scales",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "category": "STAT",
+          "current_application_identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "force",
+          "canonical_concept": "Force",
+          "category": "STAT",
+          "current_application_identity": "stat:force",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          60.0,
+          87.0,
+          75.0,
+          75.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Agility",
+                "Force",
+                "HP"
+              ],
+              "source_percent": 60,
+              "operation": "INCREASE",
+              "unit": "SOURCE_PERCENT",
+              "source_group_parentheses": true
+            },
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 87,
+              "operation": "INCREASE",
+              "raw_segment": "87% speed",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 75,
+              "operation": "INCREASE",
+              "raw_segment": "75% damage rate",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Avoid Injury Rate"
+              ],
+              "source_percent": 75,
+              "operation": "INCREASE",
+              "raw_segment": "75% avoid injury",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "SELF"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "7-tail Fuu",
+      "release_year": 2025,
+      "release_month": 3,
+      "role": "Assaulter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 118%, final damage by 25%, attack by 30%, and resistance to ignore defense by 35%.",
+      "message_id": "1356174639193260062",
+      "message_link": "https://discord.com/channels/606786856411201566/1351945792109412412/1356174639193260062",
+      "raw_English_file": "Assaulter\\7-tail Fuu\\sources\\1356174639193260062-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Scales",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "resistance to ignore defense",
+          "canonical_concept": "Resistance to Ignore Defense",
+          "category": "STAT",
+          "current_application_identity": "stat:resistance_to_ignore_defense",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "final damage",
+          "canonical_concept": "Final Damage",
+          "category": "STAT",
+          "current_application_identity": "stat:final_damage",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases all allies' speed by 118%, final damage by 25%, attack by 30%, and resistance to ignore defense by 35%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          118.0,
+          25.0,
+          30.0,
+          35.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 118,
+              "operation": "INCREASE",
+              "raw_segment": " all allies' speed by 118%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Final Damage"
+              ],
+              "source_percent": 25,
+              "operation": "INCREASE",
+              "raw_segment": ", final damage by 25%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", attack by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Resistance to Ignore Defense"
+              ],
+              "source_percent": 35,
+              "operation": "INCREASE",
+              "raw_segment": ", and resistance to ignore defense by 35%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases all allies' speed by 118%, final damage by 25%, attack by 30%, and resistance to ignore defense by 35%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-01"
+      ]
+    },
+    {
+      "ninja": "7-tail Fuu",
+      "release_year": 2025,
+      "release_month": 3,
+      "role": "Assaulter",
+      "line": 4,
+      "raw_English": "Increases ally water, earth, and fire allies' control resistance by 25%, and damage rate by 30%.",
+      "message_id": "1356174639193260062",
+      "message_link": "https://discord.com/channels/606786856411201566/1351945792109412412/1356174639193260062",
+      "raw_English_file": "Assaulter\\7-tail Fuu\\sources\\1356174639193260062-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Scales",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "control resistance",
+          "canonical_concept": "CC Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases ally water, earth, and fire allies' control resistance by 25%, and damage rate by 30%.",
+        "roles": [],
+        "nature_union": [
+          "Water",
+          "Earth",
+          "Fire"
+        ],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          25.0,
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "CC Resistance"
+              ],
+              "source_percent": 25,
+              "operation": "INCREASE",
+              "raw_segment": " ally water, earth, and fire allies' control resistance by 25%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", and damage rate by 30%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases ally water, earth, and fire allies' control resistance by 25%, and damage rate by 30%.",
+            "roles": [],
+            "nature_union": [
+              "Water",
+              "Earth",
+              "Fire"
+            ],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "7-tail Fuu",
+      "release_year": 2025,
+      "release_month": 3,
+      "role": "Assaulter",
+      "line": 5,
+      "raw_English": "Decreases enemies' attack by 30%, punch rate by 40%, and defenses by 30%.",
+      "message_id": "1356174639193260062",
+      "message_link": "https://discord.com/channels/606786856411201566/1351945792109412412/1356174639193260062",
+      "raw_English_file": "Assaulter\\7-tail Fuu\\sources\\1356174639193260062-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Scales",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "punch rate",
+          "canonical_concept": "Punch Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:punch_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "category": "STAT_MODIFIER",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "semantics": "Generic Defense modifies Physical Defense and Strategy Defense; do not expand the raw source.",
+          "evidence": "USER_CONFIRMED_CURRENT, prior batch rules"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases enemies' attack by 30%, punch rate by 40%, and defenses by 30%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          30.0,
+          40.0,
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 30,
+              "operation": "DECREASE",
+              "raw_segment": " enemies' attack by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Punch Rate"
+              ],
+              "source_percent": 40,
+              "operation": "DECREASE",
+              "raw_segment": ", punch rate by 40%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Defense"
+              ],
+              "source_percent": 30,
+              "operation": "DECREASE",
+              "raw_segment": ", and defenses by 30%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases enemies' attack by 30%, punch rate by 40%, and defenses by 30%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-01",
+        "DG-02"
+      ]
+    },
+    {
+      "ninja": "7-tail Fuu",
+      "release_year": 2025,
+      "release_month": 3,
+      "role": "Assaulter",
+      "line": 6,
+      "raw_English": "After being attacked, 30% chance to dispel all allies' debuffs.",
+      "message_id": "1356174639193260062",
+      "message_link": "https://discord.com/channels/606786856411201566/1351945792109412412/1356174639193260062",
+      "raw_English_file": "Assaulter\\7-tail Fuu\\sources\\1356174639193260062-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Scales",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "After being attacked, 30% chance to dispel all allies' debuffs.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "AFTER_SOURCE_IS_ATTACKED",
+      "probabilities": [
+        {
+          "base_chance_percent": 30.0,
+          "chance_scope": "PER_TARGET",
+          "origin": "SOURCE_EXPLICIT",
+          "action": "CLEANSE_DEBUFFS",
+          "target_selector": "ALL_ALLIES",
+          "scope_evidence": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2025 RECONCILIATION",
+            "date": "2026-10-03",
+            "message_id": null,
+            "message_id_note": "No persistent conversation message ID was supplied. Do not invent a Discord source for user decisions.",
+            "evidence_file": "batches/2025/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "These exact cases only; no universal plural-target scope rule; earlier residual questions unchanged.",
+            "application_changes_authorized": false
+          }
+        }
+      ],
+      "normalized_mechanics": [
+        {
+          "kind": "CLEANSE_DEBUFFS",
+          "targets": {
+            "raw_wording": "After being attacked, 30% chance to dispel all allies' debuffs.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "chance_scope": "PER_TARGET",
+          "not_Expel_CC": true,
+          "base_chance_percent": 30,
+          "target_selector": "ALL_ALLIES",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2025 RECONCILIATION",
+            "date": "2026-10-03",
+            "message_id": null,
+            "message_id_note": "No persistent conversation message ID was supplied. Do not invent a Discord source for user decisions.",
+            "evidence_file": "batches/2025/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "These exact cases only; no universal plural-target scope rule; earlier residual questions unchanged.",
+            "application_changes_authorized": false
+          }
+        }
+      ],
+      "domain_gaps": [
+        "DG-33"
+      ],
+      "resolved_review_items": [
+        "R2025-01"
+      ],
+      "reconciliation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in this conversation",
+        "phase": "2025 RECONCILIATION",
+        "date": "2026-10-03",
+        "message_id": null,
+        "message_id_note": "No persistent conversation message ID was supplied. Do not invent a Discord source for user decisions.",
+        "evidence_file": "batches/2025/reconciliation/USER-CLARIFICATIONS.md",
+        "scope_policy": "These exact cases only; no universal plural-target scope rule; earlier residual questions unchanged.",
+        "application_changes_authorized": false
+      }
+    },
+    {
+      "ninja": "7-tail Fuu",
+      "release_year": 2025,
+      "release_month": 3,
+      "role": "Assaulter",
+      "line": 7,
+      "raw_English": "Immune to 10% attack reduction, 55% control rate, 150% reflect rate, super dodge, s-super dodge, weakened state, fury reduction, death seed, and poisonous wind.",
+      "message_id": "1356174639193260062",
+      "message_link": "https://discord.com/channels/606786856411201566/1351945792109412412/1356174639193260062",
+      "raw_English_file": "Assaulter\\7-tail Fuu\\sources\\1356174639193260062-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Scales",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "s-super dodge",
+          "source_span": [
+            82,
+            95
+          ],
+          "canonical_concept": "S-Super Dodge",
+          "category": "STATUS",
+          "current_application_identity": "status:s_super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "super dodge",
+          "source_span": [
+            69,
+            80
+          ],
+          "canonical_concept": "Super Dodge",
+          "category": "STATUS",
+          "current_application_identity": "status:super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "CLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "weakened state",
+          "source_span": [
+            97,
+            111
+          ],
+          "canonical_concept": "Weakened State",
+          "category": "STATUS",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "poisonous wind",
+          "source_span": [
+            145,
+            159
+          ],
+          "canonical_concept": "Poisonous Wind",
+          "category": "STATUS",
+          "current_application_identity": "status:poisonous_wind",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": true
+        },
+        {
+          "raw_term": "death seed",
+          "source_span": [
+            129,
+            139
+          ],
+          "canonical_concept": "Death Seed",
+          "category": "STATUS",
+          "current_application_identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "attack reduction",
+          "canonical_concept": "Attack Reduction Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:attack_reduction_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "CC Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Immune to 10% attack reduction, 55% control rate, 150% reflect rate, super dodge, s-super dodge, weakened state, fury reduction, death seed, and poisonous wind.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SOURCE_UNSPECIFIED"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          10.0,
+          55.0,
+          150.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "IMMUNITY_OR_RESISTANCE",
+          "percentage_resistances": [
+            {
+              "raw_term": "attack reduction",
+              "canonical_concept": "Attack Reduction Resistance",
+              "category": "STAT",
+              "current_application_identity": "stat:attack_reduction_resistance",
+              "classification": "KNOWN_ALIAS",
+              "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+            },
+            {
+              "raw_term": "reflect rate",
+              "canonical_concept": "Reflect Resistance",
+              "category": "STAT",
+              "current_application_identity": "stat:reflect_resistance",
+              "classification": "KNOWN_ALIAS",
+              "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+            },
+            {
+              "raw_term": "control rate",
+              "canonical_concept": "CC Resistance",
+              "category": "STAT",
+              "current_application_identity": "stat:control_resistance",
+              "classification": "KNOWN_ALIAS",
+              "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+            }
+          ],
+          "absolute_status_immunities": [
+            "Weakened State",
+            "Poisonous Wind",
+            "Death Seed"
+          ],
+          "attacker_bypass_states": [
+            "S-Super Dodge",
+            "Super Dodge"
+          ],
+          "absolute_mechanic_immunities": [
+            "FURY_REDUCTION"
+          ],
+          "bypass_note": "Immune to enemy Super Dodge/S-Super Dodge is the accepted attacking bypass mechanic, not an allied status immunity or Dodge Rate modifier.",
+          "do_not_convert_percent_resistance_to_absolute_state": true,
+          "explicit_resistance_parameters": [
+            {
+              "concept": "Attack Reduction Resistance",
+              "percentage_points": 10,
+              "target": "SELF",
+              "interpretation": "Resistance amount, not immunity proc chance",
+              "evidence": "SOURCE_EXPLICIT plus accumulated confirmed exact terminology"
+            },
+            {
+              "concept": "CC Resistance",
+              "percentage_points": 55,
+              "target": "SELF",
+              "interpretation": "Resistance amount, not immunity proc chance",
+              "evidence": "SOURCE_EXPLICIT plus accumulated confirmed exact terminology"
+            },
+            {
+              "concept": "Reflect Resistance",
+              "percentage_points": 150,
+              "target": "SELF",
+              "interpretation": "Resistance amount, not immunity proc chance",
+              "evidence": "SOURCE_EXPLICIT plus accumulated confirmed exact terminology"
+            }
+          ]
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "7-tail Fuu",
+      "release_year": 2025,
+      "release_month": 3,
+      "role": "Assaulter",
+      "line": 10,
+      "raw_English": "Talent Awakening 1: Insect Bite",
+      "message_id": "1356174639193260062",
+      "message_link": "https://discord.com/channels/606786856411201566/1351945792109412412/1356174639193260062",
+      "raw_English_file": "Assaulter\\7-tail Fuu\\sources\\1356174639193260062-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 1: Insect Bite",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "7-tail Fuu",
+      "release_year": 2025,
+      "release_month": 3,
+      "role": "Assaulter",
+      "line": 11,
+      "raw_English": "Self resistance to defense shield by 25%.",
+      "message_id": "1356174639193260062",
+      "message_link": "https://discord.com/channels/606786856411201566/1351945792109412412/1356174639193260062",
+      "raw_English_file": "Assaulter\\7-tail Fuu\\sources\\1356174639193260062-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 1: Insect Bite",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "resistance to defense shield",
+          "canonical_concept": "Resistance to Defense Shield",
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "category": "SHIELD_INTERACTION",
+          "mapping": null,
+          "resolved_review_item": "R2025-03",
+          "evidence": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2025 RECONCILIATION",
+            "date": "2026-10-03",
+            "message_id": null,
+            "message_id_note": "No persistent conversation message ID was supplied. Do not invent a Discord source for user decisions.",
+            "evidence_file": "batches/2025/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "These exact cases only; no universal plural-target scope rule; earlier residual questions unchanged.",
+            "application_changes_authorized": false
+          },
+          "domain_gap": "DG-36"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Self resistance to defense shield by 25%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          25.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "AWAKENING_ACTIVE",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DEFENSE_SHIELD_COEFFICIENT_RESISTANCE",
+          "owner": "SELF",
+          "affected_enemy_shield_types": [
+            "Physical Defense Shield",
+            "Strategy Defense Shield"
+          ],
+          "coefficient_reduction_percentage_points": 25,
+          "arithmetic": "SUBTRACT_PERCENTAGE_POINTS",
+          "application_stat_identity": null,
+          "not_equivalent_to": [
+            "Ignore Defense",
+            "Final Damage Reduction",
+            "Pierce Resistance"
+          ],
+          "example": {
+            "enemy_shield_coefficient_percent": 70,
+            "resistance_percentage_points": 25,
+            "effective_shield_coefficient_percent": 45
+          },
+          "additional_stacking_and_boundary_rules": "NOT_SPECIFIED_BY_THIS_CLARIFICATION",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2025 RECONCILIATION",
+            "date": "2026-10-03",
+            "message_id": null,
+            "message_id_note": "No persistent conversation message ID was supplied. Do not invent a Discord source for user decisions.",
+            "evidence_file": "batches/2025/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "These exact cases only; no universal plural-target scope rule; earlier residual questions unchanged.",
+            "application_changes_authorized": false
+          }
+        }
+      ],
+      "domain_gaps": [
+        "DG-36"
+      ],
+      "resolved_review_items": [
+        "R2025-03"
+      ],
+      "reconciliation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in this conversation",
+        "phase": "2025 RECONCILIATION",
+        "date": "2026-10-03",
+        "message_id": null,
+        "message_id_note": "No persistent conversation message ID was supplied. Do not invent a Discord source for user decisions.",
+        "evidence_file": "batches/2025/reconciliation/USER-CLARIFICATIONS.md",
+        "scope_policy": "These exact cases only; no universal plural-target scope rule; earlier residual questions unchanged.",
+        "application_changes_authorized": false
+      }
+    },
+    {
+      "ninja": "7-tail Fuu",
+      "release_year": 2025,
+      "release_month": 3,
+      "role": "Assaulter",
+      "line": 15,
+      "raw_English": "Scale Powder Burst",
+      "message_id": "1356174639193260062",
+      "message_link": "https://discord.com/channels/606786856411201566/1351945792109412412/1356174639193260062",
+      "raw_English_file": "Assaulter\\7-tail Fuu\\sources\\1356174639193260062-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Scale Powder Burst",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "7-tail Fuu",
+      "release_year": 2025,
+      "release_month": 3,
+      "role": "Assaulter",
+      "line": 16,
+      "raw_English": "Attacks enemies with 300% growth rate.",
+      "message_id": "1356174639193260062",
+      "message_link": "https://discord.com/channels/606786856411201566/1351945792109412412/1356174639193260062",
+      "raw_English_file": "Assaulter\\7-tail Fuu\\sources\\1356174639193260062-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Scale Powder Burst",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Attacks enemies with 300% growth rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          300.0
+        ],
+        "growth_coefficients": [
+          300.0
+        ]
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DIRECT_DAMAGE",
+          "coefficient_percent": 300.0,
+          "basis": "PRIMARY_ATTACK",
+          "targets": {
+            "raw_wording": "Attacks enemies with 300% growth rate.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "coefficient_not_stat": "Skill Growth Rate",
+          "target_selector": "SOURCE_ENEMIES",
+          "target_note": "Source plural wording retained; no narrower target invented."
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "7-tail Fuu",
+      "release_year": 2025,
+      "release_month": 3,
+      "role": "Assaulter",
+      "line": 17,
+      "raw_English": "Heals all allies with 50% rate.",
+      "message_id": "1356174639193260062",
+      "message_link": "https://discord.com/channels/606786856411201566/1351945792109412412/1356174639193260062",
+      "raw_English_file": "Assaulter\\7-tail Fuu\\sources\\1356174639193260062-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Scale Powder Burst",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Heals all allies with 50% rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          50.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DIRECT_HEAL",
+          "coefficient_percent": 50.0,
+          "basis": "APPLIER_ATTACK",
+          "target": "ALL_ALLIES",
+          "not_stat_healing_rate": true,
+          "evidence": "2020 USER_CONFIRMED"
+        }
+      ],
+      "domain_gaps": [
+        "DG-18"
+      ]
+    },
+    {
+      "ninja": "7-tail Fuu",
+      "release_year": 2025,
+      "release_month": 3,
+      "role": "Assaulter",
+      "line": 18,
+      "raw_English": "Puts 1 random ally into bond state for 2 rounds.",
+      "message_id": "1356174639193260062",
+      "message_link": "https://discord.com/channels/606786856411201566/1351945792109412412/1356174639193260062",
+      "raw_English_file": "Assaulter\\7-tail Fuu\\sources\\1356174639193260062-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Scale Powder Burst",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "bond state",
+          "source_span": [
+            24,
+            34
+          ],
+          "canonical_concept": "Bond State",
+          "category": "STATUS",
+          "current_application_identity": "status:bond",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "Puts 1 random ally into bond state for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 1,
+            "side": "ALLY",
+            "raw": "1 random ally"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Bond State",
+          "application_identity": "status:bond",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Puts 1 random ally into bond state for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 1,
+                "side": "ALLY",
+                "raw": "1 random ally"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "7-tail Fuu",
+      "release_year": 2025,
+      "release_month": 3,
+      "role": "Assaulter",
+      "line": 19,
+      "raw_English": "Puts 2 random allies into shatter storm for 2 rounds.",
+      "message_id": "1356174639193260062",
+      "message_link": "https://discord.com/channels/606786856411201566/1351945792109412412/1356174639193260062",
+      "raw_English_file": "Assaulter\\7-tail Fuu\\sources\\1356174639193260062-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Scale Powder Burst",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "shatter storm",
+          "source_span": [
+            26,
+            39
+          ],
+          "canonical_concept": "Shatter Storm",
+          "category": "STATUS",
+          "current_application_identity": "status:shatter_storm",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "Puts 2 random allies into shatter storm for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ALLY",
+            "raw": "2 random allies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Shatter Storm",
+          "application_identity": "status:shatter_storm",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Puts 2 random allies into shatter storm for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ALLY",
+                "raw": "2 random allies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "7-tail Fuu",
+      "release_year": 2025,
+      "release_month": 3,
+      "role": "Assaulter",
+      "line": 20,
+      "raw_English": "Puts 2 random enemies into upwind state for 2 rounds.",
+      "message_id": "1356174639193260062",
+      "message_link": "https://discord.com/channels/606786856411201566/1351945792109412412/1356174639193260062",
+      "raw_English_file": "Assaulter\\7-tail Fuu\\sources\\1356174639193260062-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Scale Powder Burst",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "upwind",
+          "source_span": [
+            27,
+            33
+          ],
+          "canonical_concept": "Upwind State",
+          "category": "STATUS",
+          "current_application_identity": "status:upwind",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "Puts 2 random enemies into upwind state for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ENEMY",
+            "raw": "2 random enemies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Upwind State",
+          "application_identity": "status:upwind",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Puts 2 random enemies into upwind state for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ENEMY",
+                "raw": "2 random enemies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "7-tail Fuu",
+      "release_year": 2025,
+      "release_month": 3,
+      "role": "Assaulter",
+      "line": 21,
+      "raw_English": "Puts 2 random enemies into painful will for 2 rounds.",
+      "message_id": "1356174639193260062",
+      "message_link": "https://discord.com/channels/606786856411201566/1351945792109412412/1356174639193260062",
+      "raw_English_file": "Assaulter\\7-tail Fuu\\sources\\1356174639193260062-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Scale Powder Burst",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "painful will",
+          "source_span": [
+            27,
+            39
+          ],
+          "canonical_concept": "Painful Will",
+          "category": "STATUS",
+          "current_application_identity": "status:painful_will",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "CLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "Puts 2 random enemies into painful will for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ENEMY",
+            "raw": "2 random enemies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Painful Will",
+          "application_identity": "status:painful_will",
+          "removal_policy": "CLEANSABLE",
+          "targets": {
+            "raw_wording": "Puts 2 random enemies into painful will for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ENEMY",
+                "raw": "2 random enemies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "7-tail Fuu",
+      "release_year": 2025,
+      "release_month": 3,
+      "role": "Assaulter",
+      "line": 22,
+      "raw_English": "Dispels all allies' debuffs.",
+      "message_id": "1356174639193260062",
+      "message_link": "https://discord.com/channels/606786856411201566/1351945792109412412/1356174639193260062",
+      "raw_English_file": "Assaulter\\7-tail Fuu\\sources\\1356174639193260062-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Scale Powder Burst",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Dispels all allies' debuffs.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "CLEANSE_DEBUFFS",
+          "targets": {
+            "raw_wording": "Dispels all allies' debuffs.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "chance_scope": "DETERMINISTIC",
+          "not_Expel_CC": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "7-tail Fuu",
+      "release_year": 2025,
+      "release_month": 3,
+      "role": "Assaulter",
+      "line": 23,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1356174639193260062",
+      "message_link": "https://discord.com/channels/606786856411201566/1351945792109412412/1356174639193260062",
+      "raw_English_file": "Assaulter\\7-tail Fuu\\sources\\1356174639193260062-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Scale Powder Burst",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Restores 68 self fury, 30 for allies.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF_AND_ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "FURY_RESTORATION",
+          "raw_targets_and_amounts": "Restores 68 self fury, 30 for allies.",
+          "amounts": [
+            68,
+            30
+          ],
+          "avoid_double_counting_self": "Separate self and allies portions retained; no new reset/consumption rule."
+        }
+      ],
+      "domain_gaps": []
+    }
+  ],
+  "kit_sections": [
+    {
+      "section": "TALENT",
+      "title": "Scales",
+      "raw_clause_count": 6,
+      "source_message": "https://discord.com/channels/606786856411201566/1351945792109412412/1356174639193260062"
+    },
+    {
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Insect Bite",
+      "raw_clause_count": 1,
+      "source_message": "https://discord.com/channels/606786856411201566/1351945792109412412/1356174639193260062"
+    },
+    {
+      "section": "SPECIAL_SKILL",
+      "title": "Scale Powder Burst",
+      "raw_clause_count": 8,
+      "source_message": "https://discord.com/channels/606786856411201566/1351945792109412412/1356174639193260062"
+    }
+  ],
+  "reconciliation": {
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "semantic_review_complete": true,
+    "user_acceptance": "ACCEPTED",
+    "date": "2026-10-03",
+    "provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in this conversation",
+      "phase": "2025 RECONCILIATION",
+      "date": "2026-10-03",
+      "message_id": null,
+      "message_id_note": "No persistent conversation message ID was supplied. Do not invent a Discord source for user decisions.",
+      "evidence_file": "batches/2025/reconciliation/USER-CLARIFICATIONS.md",
+      "scope_policy": "These exact cases only; no universal plural-target scope rule; earlier residual questions unchanged.",
+      "application_changes_authorized": false
+    },
+    "resolved_review_items": [
+      "R2025-01",
+      "R2025-03"
+    ],
+    "active_residual_items": [],
+    "blocking_review_questions": 0,
+    "changed_semantic_lines": [
+      6,
+      11
+    ],
+    "history_before_manifest": "batches/2025/reconciliation/before/Assaulter/7-tail Fuu/manifest.json",
+    "administrative_acceptance_provenance": "batches/2025/acceptance/USER-ACCEPTANCE.json"
+  },
+  "source_set_status": "CORE_COMPLETE_WITH_SOURCE_LIMITATIONS",
+  "batch": {
+    "year": 2025,
+    "phase": "RECONCILIATION_COMPLETE",
+    "reconciliation_started": true,
+    "2026_started": false,
+    "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS"
+  }
+}

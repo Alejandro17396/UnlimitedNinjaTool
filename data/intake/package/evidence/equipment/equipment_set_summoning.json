@@ -1,0 +1,1270 @@
+{
+  "intake_schema_version": "equipment-intake/1.0",
+  "scope": "Batch 01, Summoning through Baryon; no app import",
+  "set_name": "Summoning",
+  "slug": "summoning",
+  "category": "EQUIPMENT",
+  "classification_confidence": "HIGH",
+  "classification_evidence": [
+    "Eight Equipment identities in six Physical/Strategy Attack/Defense, Speed/Power stat cells",
+    "2/4/6 set bonus blocks",
+    "Accessory images separately identified by four stat pairs, pair bonuses and 8-effect blocks",
+    "Upgrade message labels interpreted only after category classification"
+  ],
+  "release_status": {
+    "value": "UNKNOWN",
+    "basis": "Equipment availability not explicitly confirmed. Historical upcoming Equipment announcement and/or predictions retained; no claim of current unreleased state.",
+    "evidence_source_ids": [
+      "release-context-1516055904888557669",
+      "release-context-1545902182807642173"
+    ],
+    "platform_scope": null,
+    "original_release_date": null,
+    "source_truth_level": "OFFICIAL_DISCORD_DOCUMENTATION_NOT_IN_GAME_TEST",
+    "announcement_observed": true,
+    "historical_announcement_status": "ANNOUNCED_OR_UNRELEASED_AT_ANNOUNCEMENT"
+  },
+  "source_context": {
+    "server_name": "Ninja World online",
+    "server_id": "606786856411201566",
+    "parent_channel_name_observed": "gear-and-accessories",
+    "parent_channel_id": "1351920147572719707",
+    "thread_name": "Summoning",
+    "thread_id": "1484867304390004757",
+    "thread_url": "https://discord.com/channels/606786856411201566/1351920147572719707/threads/1484867304390004757",
+    "author_display_name": "瑪格麗塔",
+    "acquired_on": "2026-10-02",
+    "method": "Authenticated read-only Discord DOM + original attachment download; manual visual transcription"
+  },
+  "source_dates": [
+    "2026-07-02T10:41:40.886Z",
+    "2026-07-02T10:41:50.827Z"
+  ],
+  "sources": [
+    {
+      "source_id": "equipment-base",
+      "metadata_file": "sources/equipment-base.json",
+      "message_id": "1522190519940415509",
+      "message_url": "https://discord.com/channels/606786856411201566/1484867304390004757/1522190519940415509",
+      "source_date_utc": "2026-07-02T10:41:40.886Z",
+      "category": "EQUIPMENT",
+      "usage": "canonical_stage_data"
+    },
+    {
+      "source_id": "equipment-r2",
+      "metadata_file": "sources/equipment-r2.json",
+      "message_id": "1522190561635733636",
+      "message_url": "https://discord.com/channels/606786856411201566/1484867304390004757/1522190561635733636",
+      "source_date_utc": "2026-07-02T10:41:50.827Z",
+      "category": "EQUIPMENT",
+      "usage": "canonical_stage_data"
+    },
+    {
+      "source_id": "accessory-evidence-3",
+      "metadata_file": "sources/accessory-evidence-3.json",
+      "message_id": "1525540982769320211",
+      "message_url": "https://discord.com/channels/606786856411201566/1484867304390004757/1525540982769320211",
+      "source_date_utc": "2026-07-11T16:35:13.473Z",
+      "category": "ACCESSORY",
+      "usage": "excluded_accessory_classification_evidence"
+    }
+  ],
+  "release_context_sources": [
+    {
+      "source_id": "release-context-1516055904888557669",
+      "metadata_file": "sources/release-context-1516055904888557669.json",
+      "message_id": "1516055904888557669",
+      "message_url": "https://discord.com/channels/606786856411201566/824688909928759296/1516055904888557669",
+      "evidence_kind": "HISTORICAL_EQUIPMENT_PREVIEW"
+    },
+    {
+      "source_id": "release-context-1545902182807642173",
+      "metadata_file": "sources/release-context-1545902182807642173.json",
+      "message_id": "1545902182807642173",
+      "message_url": "https://discord.com/channels/606786856411201566/1387870661552242960/1545902182807642173",
+      "evidence_kind": "PREDICTION_NOT_RELEASE_CONFIRMATION"
+    }
+  ],
+  "pieces": [
+    {
+      "piece_identity": "kunai",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:summoning_kunai",
+      "asset": {
+        "filename": "summoning-kunai.jpg",
+        "path": "assets/cropped/summoning-kunai.jpg",
+        "application_asset_id": "asset:equipment:summoning:kunai",
+        "application_relative_path": "images/equipment/summoning-kunai.jpg",
+        "reusable_stages": [
+          "BASE",
+          "R2"
+        ],
+        "crop_evidence": {
+          "piece": "kunai",
+          "filename": "summoning-kunai.jpg",
+          "path": "assets/cropped/summoning-kunai.jpg",
+          "box_xyxy_exclusive": [
+            179,
+            34,
+            276,
+            131
+          ],
+          "dimensions": [
+            97,
+            97
+          ],
+          "sha256": "5576d2396c8e5d4430b5c5f59a12ac1a884bd91104453b74bc0c57b815f07672",
+          "source": "assets/originals/1522190519940415509-1522190519675916288-image.png",
+          "base_r2_mean_absolute_channel_difference_0_255": 0.00021,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": true,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "shuriken",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:summoning_shuriken",
+      "asset": {
+        "filename": "summoning-shuriken.jpg",
+        "path": "assets/cropped/summoning-shuriken.jpg",
+        "application_asset_id": "asset:equipment:summoning:shuriken",
+        "application_relative_path": "images/equipment/summoning-shuriken.jpg",
+        "reusable_stages": [
+          "BASE",
+          "R2"
+        ],
+        "crop_evidence": {
+          "piece": "shuriken",
+          "filename": "summoning-shuriken.jpg",
+          "path": "assets/cropped/summoning-shuriken.jpg",
+          "box_xyxy_exclusive": [
+            290,
+            34,
+            387,
+            131
+          ],
+          "dimensions": [
+            97,
+            97
+          ],
+          "sha256": "4f3410ccf9cd245f4f71d5c6eb546a38c9f6d288a5cebb608da6b67400a4de6a",
+          "source": "assets/originals/1522190519940415509-1522190519675916288-image.png",
+          "base_r2_mean_absolute_channel_difference_0_255": 0.00043,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": true,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "headband",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:summoning_headband",
+      "asset": {
+        "filename": "summoning-headband.jpg",
+        "path": "assets/cropped/summoning-headband.jpg",
+        "application_asset_id": "asset:equipment:summoning:headband",
+        "application_relative_path": "images/equipment/summoning-headband.jpg",
+        "reusable_stages": [
+          "BASE",
+          "R2"
+        ],
+        "crop_evidence": {
+          "piece": "headband",
+          "filename": "summoning-headband.jpg",
+          "path": "assets/cropped/summoning-headband.jpg",
+          "box_xyxy_exclusive": [
+            739,
+            34,
+            836,
+            131
+          ],
+          "dimensions": [
+            97,
+            97
+          ],
+          "sha256": "b950ce7be233cd0cc4534fc44d51c264d2a88df2fcc69fffcb946244f136ce62",
+          "source": "assets/originals/1522190519940415509-1522190519675916288-image.png",
+          "base_r2_mean_absolute_channel_difference_0_255": 0.00028,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": true,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "armor",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:summoning_armor",
+      "asset": {
+        "filename": "summoning-armor.jpg",
+        "path": "assets/cropped/summoning-armor.jpg",
+        "application_asset_id": "asset:equipment:summoning:armor",
+        "application_relative_path": "images/equipment/summoning-armor.jpg",
+        "reusable_stages": [
+          "BASE",
+          "R2"
+        ],
+        "crop_evidence": {
+          "piece": "armor",
+          "filename": "summoning-armor.jpg",
+          "path": "assets/cropped/summoning-armor.jpg",
+          "box_xyxy_exclusive": [
+            851,
+            34,
+            948,
+            131
+          ],
+          "dimensions": [
+            97,
+            97
+          ],
+          "sha256": "6f32b45f703a91aaedc2172d163b70cf9add529216a81061dcf727aa1ee388fb",
+          "source": "assets/originals/1522190519940415509-1522190519675916288-image.png",
+          "base_r2_mean_absolute_channel_difference_0_255": 0.00039,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": true,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "scroll",
+      "piece_stat": "strategy_attack",
+      "source_stat_label": "Strategy Attack",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:summoning_scroll",
+      "asset": {
+        "filename": "summoning-scroll.jpg",
+        "path": "assets/cropped/summoning-scroll.jpg",
+        "application_asset_id": "asset:equipment:summoning:scroll",
+        "application_relative_path": "images/equipment/summoning-scroll.jpg",
+        "reusable_stages": [
+          "BASE",
+          "R2"
+        ],
+        "crop_evidence": {
+          "piece": "scroll",
+          "filename": "summoning-scroll.jpg",
+          "path": "assets/cropped/summoning-scroll.jpg",
+          "box_xyxy_exclusive": [
+            234,
+            259,
+            331,
+            356
+          ],
+          "dimensions": [
+            97,
+            97
+          ],
+          "sha256": "971936cb090c963cdd5696710ef163f37ec23c1f4f139321464aa9fb20395d9f",
+          "source": "assets/originals/1522190519940415509-1522190519675916288-image.png",
+          "base_r2_mean_absolute_channel_difference_0_255": 0.00018,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": true,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "cloak",
+      "piece_stat": "strategy_defense",
+      "source_stat_label": "Strategy Defense",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:summoning_cloak",
+      "asset": {
+        "filename": "summoning-cloak.jpg",
+        "path": "assets/cropped/summoning-cloak.jpg",
+        "application_asset_id": "asset:equipment:summoning:cloak",
+        "application_relative_path": "images/equipment/summoning-cloak.jpg",
+        "reusable_stages": [
+          "BASE",
+          "R2"
+        ],
+        "crop_evidence": {
+          "piece": "cloak",
+          "filename": "summoning-cloak.jpg",
+          "path": "assets/cropped/summoning-cloak.jpg",
+          "box_xyxy_exclusive": [
+            795,
+            259,
+            892,
+            356
+          ],
+          "dimensions": [
+            97,
+            97
+          ],
+          "sha256": "8a20588565725f27797b13ec35935c77709c2558fc27fd9c8015baa1357fa94d",
+          "source": "assets/originals/1522190519940415509-1522190519675916288-image.png",
+          "base_r2_mean_absolute_channel_difference_0_255": 0.00025,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": true,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "boots",
+      "piece_stat": "speed",
+      "source_stat_label": "Speed",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:summoning_boots",
+      "asset": {
+        "filename": "summoning-boots.jpg",
+        "path": "assets/cropped/summoning-boots.jpg",
+        "application_asset_id": "asset:equipment:summoning:boots",
+        "application_relative_path": "images/equipment/summoning-boots.jpg",
+        "reusable_stages": [
+          "BASE",
+          "R2"
+        ],
+        "crop_evidence": {
+          "piece": "boots",
+          "filename": "summoning-boots.jpg",
+          "path": "assets/cropped/summoning-boots.jpg",
+          "box_xyxy_exclusive": [
+            234,
+            484,
+            331,
+            581
+          ],
+          "dimensions": [
+            97,
+            97
+          ],
+          "sha256": "e3dc57580e4d29613b47dd3e4594769fe75912e8d18f449ebbffdfbbfcb10e8b",
+          "source": "assets/originals/1522190519940415509-1522190519675916288-image.png",
+          "base_r2_mean_absolute_channel_difference_0_255": 0.00035,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": true,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "belt",
+      "piece_stat": "power",
+      "source_stat_label": "Power",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:summoning_belt",
+      "asset": {
+        "filename": "summoning-belt.jpg",
+        "path": "assets/cropped/summoning-belt.jpg",
+        "application_asset_id": "asset:equipment:summoning:belt",
+        "application_relative_path": "images/equipment/summoning-belt.jpg",
+        "reusable_stages": [
+          "BASE",
+          "R2"
+        ],
+        "crop_evidence": {
+          "piece": "belt",
+          "filename": "summoning-belt.jpg",
+          "path": "assets/cropped/summoning-belt.jpg",
+          "box_xyxy_exclusive": [
+            795,
+            484,
+            892,
+            581
+          ],
+          "dimensions": [
+            97,
+            97
+          ],
+          "sha256": "d8204b30c70622dce953287937520eb0010d4e8fbdc0dc928c718b6a07fd8fe4",
+          "source": "assets/originals/1522190519940415509-1522190519675916288-image.png",
+          "base_r2_mean_absolute_channel_difference_0_255": 0.00089,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": true,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    }
+  ],
+  "stages": [
+    {
+      "stage": "BASE",
+      "source_id": "equipment-base",
+      "source_image": "assets/originals/1522190519940415509-1522190519675916288-image.png",
+      "identification_method": "Lower same-set piece stats => BASE; higher => R2, independently corroborated by Equipment upgrade message label and user clarification",
+      "confidence": "HIGH_OPERATIONAL",
+      "piece_stats": [
+        {
+          "piece_identity": "kunai",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 78000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "shuriken",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 78000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "headband",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 78000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "armor",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 78000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "scroll",
+          "stage": "BASE",
+          "piece_stat": "strategy_attack",
+          "source_stat_label": "Strategy Attack",
+          "value": 78000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "cloak",
+          "stage": "BASE",
+          "piece_stat": "strategy_defense",
+          "source_stat_label": "Strategy Defense",
+          "value": 78000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "boots",
+          "stage": "BASE",
+          "piece_stat": "speed",
+          "source_stat_label": "Speed",
+          "value": 78000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "belt",
+          "stage": "BASE",
+          "piece_stat": "power",
+          "source_stat_label": "Power",
+          "value": 780000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "bonuses": [
+        {
+          "required_piece_count": 2,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_english_text": "Agility +25000, Chakra +25000, HP +25%, Avoid injury rate +20%",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 25000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:chakra",
+              "raw_term": "Chakra",
+              "value": 25000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:hp",
+              "raw_term": "HP",
+              "value": 25,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:avoid_injury",
+              "raw_term": "Avoid injury rate",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "required_piece_count": 4,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_english_text": "Agility +35000, Chakra +35000, Decrease CC Rate +15%, Avoid injury rate +20%\nAfter a skill, decreases enemy Assaulters Damage rate by 25% for 2 rounds\n(cannot be dispelled)",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 35000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:chakra",
+              "raw_term": "Chakra",
+              "value": 35000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:control_resistance",
+              "raw_term": "Decrease CC Rate",
+              "value": 15,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:avoid_injury",
+              "raw_term": "Avoid injury rate",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            }
+          ],
+          "effects": [
+            {
+              "raw_text": "After a skill, decreases enemy Assaulters Damage rate by 25% for 2 rounds\n(cannot be dispelled)",
+              "trigger_actor": "WEARER",
+              "chance_scope": null,
+              "origin": "IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS",
+              "trigger": "AFTER_SKILL",
+              "trigger_interpretation": "After the Equipment wearer completes their own skill; historical wording variants denote the same mechanic.",
+              "type": "MODIFY_STAT",
+              "target": {
+                "side": "ENEMY",
+                "role": "ASSAULTER",
+                "selection": "ALL"
+              },
+              "stat_id": "stat:damage_rate",
+              "value": -25,
+              "unit": "PERCENT_POINTS",
+              "duration_rounds": 2,
+              "cannot_be_dispelled": true,
+              "source_actor": "WEARER",
+              "timing": "AFTER_SKILL",
+              "event_sequence": [
+                "WEARER_SKILL_STARTS",
+                "WEARER_SKILL_RESOLVES_AND_FINISHES",
+                "AFTER_SKILL_EFFECTS_TRIGGER"
+              ],
+              "normalization_provenance": [
+                {
+                  "review_id": "EQ-RQ-002",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "trigger_actor",
+                    "source_actor",
+                    "timing",
+                    "trigger_interpretation",
+                    "event_sequence"
+                  ]
+                },
+                {
+                  "review_id": "EQ-RQ-007",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "target.selection: named plural Assaulter group without another selector"
+                  ]
+                }
+              ],
+              "raw_text_origin": "IMAGE_ONLY",
+              "source_reinspection": {
+                "review_id": "EQ-RQ-001",
+                "status": "CONFIRMED_AGAINST_ORIGINAL_IMAGE",
+                "stage": "BASE",
+                "bonus_piece_count": 4,
+                "source_id": "equipment-base",
+                "source_image": "assets/originals/1522190519940415509-1522190519675916288-image.png",
+                "sha256": "afec1c1ba533d1870abcbdf51a969bee3997278e80f2c6d49cd4a497d0c40fdf",
+                "observed_value": -25,
+                "duration_rounds": 2,
+                "value_origin": "IMAGE_ONLY",
+                "note": "Original Batch 01 extraction already matched images. Corrected review context, not a fabricated numeric before/after change."
+              }
+            }
+          ],
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "required_piece_count": 6,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_english_text": "Power +80000, Weaken enemy’s ATK +30%, Decrease CC Rate +20%\nAfter a skill, makes all allies enter Wind Release state(10%) for 2 rounds\n(cannot be dispelled)",
+          "static_stats": [
+            {
+              "stat_id": "stat:power",
+              "raw_term": "Power",
+              "value": 80000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:weaken_enemy_attack",
+              "raw_term": "Weaken enemy’s ATK",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:control_resistance",
+              "raw_term": "Decrease CC Rate",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            }
+          ],
+          "effects": [
+            {
+              "raw_text": "After a skill, makes all allies enter Wind Release state(10%) for 2 rounds\n(cannot be dispelled)",
+              "trigger_actor": "WEARER",
+              "chance_scope": null,
+              "origin": "IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS",
+              "trigger": "AFTER_SKILL",
+              "trigger_interpretation": "After the Equipment wearer completes their own skill; historical wording variants denote the same mechanic.",
+              "type": "APPLY_STATUS",
+              "target": {
+                "side": "ALLY",
+                "selection": "ALL",
+                "include_wearer": true,
+                "wearer_eligibility": "Subject to the same role/nature filters as every other ally"
+              },
+              "status_id": "status:wind_release",
+              "magnitude_percent": 10,
+              "duration_rounds": 2,
+              "cannot_be_dispelled": true,
+              "source_actor": "WEARER",
+              "timing": "AFTER_SKILL",
+              "event_sequence": [
+                "WEARER_SKILL_STARTS",
+                "WEARER_SKILL_RESOLVES_AND_FINISHES",
+                "AFTER_SKILL_EFFECTS_TRIGGER"
+              ],
+              "normalization_provenance": [
+                {
+                  "review_id": "EQ-RQ-002",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "trigger_actor",
+                    "source_actor",
+                    "timing",
+                    "trigger_interpretation",
+                    "event_sequence"
+                  ]
+                },
+                {
+                  "review_id": "EQ-RQ-007",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "target.include_wearer",
+                    "target.selection",
+                    "target.wearer_eligibility"
+                  ]
+                }
+              ],
+              "raw_text_origin": "IMAGE_ONLY",
+              "source_reinspection": {
+                "review_id": "EQ-RQ-001",
+                "status": "CONFIRMED_AGAINST_ORIGINAL_IMAGE",
+                "stage": "BASE",
+                "bonus_piece_count": 6,
+                "source_id": "equipment-base",
+                "source_image": "assets/originals/1522190519940415509-1522190519675916288-image.png",
+                "sha256": "afec1c1ba533d1870abcbdf51a969bee3997278e80f2c6d49cd4a497d0c40fdf",
+                "observed_value": 10,
+                "duration_rounds": 2,
+                "value_origin": "IMAGE_ONLY",
+                "note": "Original Batch 01 extraction already matched images. Corrected review context, not a fabricated numeric before/after change."
+              }
+            }
+          ],
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "other_effects_raw": null
+    },
+    {
+      "stage": "R2",
+      "source_id": "equipment-r2",
+      "source_image": "assets/originals/1522190561635733636-1522190561447248033-image.png",
+      "identification_method": "Lower same-set piece stats => BASE; higher => R2, independently corroborated by Equipment upgrade message label and user clarification",
+      "confidence": "HIGH_OPERATIONAL",
+      "piece_stats": [
+        {
+          "piece_identity": "kunai",
+          "stage": "R2",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 86000,
+          "unit": "FLAT",
+          "source_id": "equipment-r2",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "shuriken",
+          "stage": "R2",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 86000,
+          "unit": "FLAT",
+          "source_id": "equipment-r2",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "headband",
+          "stage": "R2",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 86000,
+          "unit": "FLAT",
+          "source_id": "equipment-r2",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "armor",
+          "stage": "R2",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 86000,
+          "unit": "FLAT",
+          "source_id": "equipment-r2",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "scroll",
+          "stage": "R2",
+          "piece_stat": "strategy_attack",
+          "source_stat_label": "Strategy Attack",
+          "value": 86000,
+          "unit": "FLAT",
+          "source_id": "equipment-r2",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "cloak",
+          "stage": "R2",
+          "piece_stat": "strategy_defense",
+          "source_stat_label": "Strategy Defense",
+          "value": 86000,
+          "unit": "FLAT",
+          "source_id": "equipment-r2",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "boots",
+          "stage": "R2",
+          "piece_stat": "speed",
+          "source_stat_label": "Speed",
+          "value": 86000,
+          "unit": "FLAT",
+          "source_id": "equipment-r2",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "belt",
+          "stage": "R2",
+          "piece_stat": "power",
+          "source_stat_label": "Power",
+          "value": 860000,
+          "unit": "FLAT",
+          "source_id": "equipment-r2",
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "bonuses": [
+        {
+          "required_piece_count": 2,
+          "stage": "R2",
+          "source_id": "equipment-r2",
+          "raw_english_text": "Agility +25000, Chakra +25000, HP +35%, Avoid injury rate +20%",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 25000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:chakra",
+              "raw_term": "Chakra",
+              "value": 25000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:hp",
+              "raw_term": "HP",
+              "value": 35,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:avoid_injury",
+              "raw_term": "Avoid injury rate",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "required_piece_count": 4,
+          "stage": "R2",
+          "source_id": "equipment-r2",
+          "raw_english_text": "Agility +35000, Chakra +35000, Decrease CC Rate +20%, Avoid injury rate +20%\nAfter a skill, decreases enemy Assaulters Damage rate by 25% for 2 rounds\n(cannot be dispelled)",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 35000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:chakra",
+              "raw_term": "Chakra",
+              "value": 35000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:control_resistance",
+              "raw_term": "Decrease CC Rate",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:avoid_injury",
+              "raw_term": "Avoid injury rate",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            }
+          ],
+          "effects": [
+            {
+              "raw_text": "After a skill, decreases enemy Assaulters Damage rate by 25% for 2 rounds\n(cannot be dispelled)",
+              "trigger_actor": "WEARER",
+              "chance_scope": null,
+              "origin": "IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS",
+              "trigger": "AFTER_SKILL",
+              "trigger_interpretation": "After the Equipment wearer completes their own skill; historical wording variants denote the same mechanic.",
+              "type": "MODIFY_STAT",
+              "target": {
+                "side": "ENEMY",
+                "role": "ASSAULTER",
+                "selection": "ALL"
+              },
+              "stat_id": "stat:damage_rate",
+              "value": -25,
+              "unit": "PERCENT_POINTS",
+              "duration_rounds": 2,
+              "cannot_be_dispelled": true,
+              "source_actor": "WEARER",
+              "timing": "AFTER_SKILL",
+              "event_sequence": [
+                "WEARER_SKILL_STARTS",
+                "WEARER_SKILL_RESOLVES_AND_FINISHES",
+                "AFTER_SKILL_EFFECTS_TRIGGER"
+              ],
+              "normalization_provenance": [
+                {
+                  "review_id": "EQ-RQ-002",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "trigger_actor",
+                    "source_actor",
+                    "timing",
+                    "trigger_interpretation",
+                    "event_sequence"
+                  ]
+                },
+                {
+                  "review_id": "EQ-RQ-007",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "target.selection: named plural Assaulter group without another selector"
+                  ]
+                }
+              ],
+              "raw_text_origin": "IMAGE_ONLY",
+              "source_reinspection": {
+                "review_id": "EQ-RQ-001",
+                "status": "CONFIRMED_AGAINST_ORIGINAL_IMAGE",
+                "stage": "R2",
+                "bonus_piece_count": 4,
+                "source_id": "equipment-r2",
+                "source_image": "assets/originals/1522190561635733636-1522190561447248033-image.png",
+                "sha256": "0512efe507d59223967ee5986ca3068e416ce4b2563ef8e299f1d8c8e3b61248",
+                "observed_value": -25,
+                "duration_rounds": 2,
+                "value_origin": "IMAGE_ONLY",
+                "note": "Original Batch 01 extraction already matched images. Corrected review context, not a fabricated numeric before/after change."
+              }
+            }
+          ],
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "required_piece_count": 6,
+          "stage": "R2",
+          "source_id": "equipment-r2",
+          "raw_english_text": "Power +80000, Weaken enemy’s ATK +30%, Decrease CC Rate +25%\nAfter a skill, makes all allies enter Wind Release state(10%) for 2 rounds\n(cannot be dispelled)",
+          "static_stats": [
+            {
+              "stat_id": "stat:power",
+              "raw_term": "Power",
+              "value": 80000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:weaken_enemy_attack",
+              "raw_term": "Weaken enemy’s ATK",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:control_resistance",
+              "raw_term": "Decrease CC Rate",
+              "value": 25,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            }
+          ],
+          "effects": [
+            {
+              "raw_text": "After a skill, makes all allies enter Wind Release state(10%) for 2 rounds\n(cannot be dispelled)",
+              "trigger_actor": "WEARER",
+              "chance_scope": null,
+              "origin": "IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS",
+              "trigger": "AFTER_SKILL",
+              "trigger_interpretation": "After the Equipment wearer completes their own skill; historical wording variants denote the same mechanic.",
+              "type": "APPLY_STATUS",
+              "target": {
+                "side": "ALLY",
+                "selection": "ALL",
+                "include_wearer": true,
+                "wearer_eligibility": "Subject to the same role/nature filters as every other ally"
+              },
+              "status_id": "status:wind_release",
+              "magnitude_percent": 10,
+              "duration_rounds": 2,
+              "cannot_be_dispelled": true,
+              "source_actor": "WEARER",
+              "timing": "AFTER_SKILL",
+              "event_sequence": [
+                "WEARER_SKILL_STARTS",
+                "WEARER_SKILL_RESOLVES_AND_FINISHES",
+                "AFTER_SKILL_EFFECTS_TRIGGER"
+              ],
+              "normalization_provenance": [
+                {
+                  "review_id": "EQ-RQ-002",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "trigger_actor",
+                    "source_actor",
+                    "timing",
+                    "trigger_interpretation",
+                    "event_sequence"
+                  ]
+                },
+                {
+                  "review_id": "EQ-RQ-007",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "target.include_wearer",
+                    "target.selection",
+                    "target.wearer_eligibility"
+                  ]
+                }
+              ],
+              "raw_text_origin": "IMAGE_ONLY",
+              "source_reinspection": {
+                "review_id": "EQ-RQ-001",
+                "status": "CONFIRMED_AGAINST_ORIGINAL_IMAGE",
+                "stage": "R2",
+                "bonus_piece_count": 6,
+                "source_id": "equipment-r2",
+                "source_image": "assets/originals/1522190561635733636-1522190561447248033-image.png",
+                "sha256": "0512efe507d59223967ee5986ca3068e416ce4b2563ef8e299f1d8c8e3b61248",
+                "observed_value": 10,
+                "duration_rounds": 2,
+                "value_origin": "IMAGE_ONLY",
+                "note": "Original Batch 01 extraction already matched images. Corrected review context, not a fabricated numeric before/after change."
+              }
+            }
+          ],
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "other_effects_raw": null
+    }
+  ],
+  "stage_detection": {
+    "observed": [
+      "BASE",
+      "R2"
+    ],
+    "not_acquired": [
+      "R1"
+    ],
+    "known_stage_context": {
+      "source": "USER_CLARIFICATION_2026-10-02",
+      "text": "Sand Burial is the first R2 Equipment. Requested sets from Summoning through Sand Burial have R2. Baryon has R1, no R2; acquire BASE now, defer R1 elsewhere.",
+      "r2_exists": true,
+      "r1_exists": null
+    },
+    "no_values_inferred_for_missing_stages": true,
+    "accessory_upgrade_labels_do_not_identify_equipment_stages": true
+  },
+  "excluded_material": [
+    {
+      "source_id": "accessory-evidence-3",
+      "category": "ACCESSORY",
+      "manifest_created": false,
+      "reason": "Four pairs and pair/8-piece bonuses; preserved only as Equipment classification evidence"
+    }
+  ],
+  "asset_naming_convention": {
+    "pattern": "<lowercase-hyphenated-set-slug>-<english-piece>.jpg",
+    "stage_suffix": false,
+    "read_only_references": [
+      "data/assets.json",
+      "assets/images/equipment/izanami-kunai.jpg",
+      "assets/images/equipment/iron-will-kunai.jpg"
+    ],
+    "folder_slug_decision": "Observed Discord spelling normalized to lowercase hyphenated slug; Baryoon is a raw attachment filename, canonical set name is observed Baryon"
+  },
+  "issues": [
+    "EQ-SI-009",
+    "EQ-SI-010",
+    "EQ-SI-012"
+  ],
+  "review_queue": [],
+  "domain_gaps": [],
+  "quality": {
+    "originals_sha256_verified": true,
+    "originals_full_and_untouched": true,
+    "crop_count": 8,
+    "visual_qa": "PASS",
+    "same_artwork_in_observed_base_r2": true,
+    "artwork_exception_observed": false,
+    "image_only_extraction": [
+      "piece stats",
+      "2/4/6 bonuses",
+      "mechanic descriptions and magnitudes",
+      "piece artwork",
+      "Crystalys Strong State footer"
+    ],
+    "missing_information": [
+      "Original release date and platform scope",
+      "Missing stage sources, if listed"
+    ],
+    "application_data_used_to_fill_missing_values": false
+  },
+  "source_metadata_index": "sources/source-register.json",
+  "review_resolutions": [
+    {
+      "id": "EQ-RQ-001",
+      "status": "RESOLVED",
+      "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json"
+    },
+    {
+      "id": "EQ-RQ-002",
+      "status": "RESOLVED",
+      "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json"
+    },
+    {
+      "id": "EQ-RQ-007",
+      "status": "RESOLVED",
+      "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json"
+    }
+  ],
+  "semantic_reconciliation": {
+    "id": "equipment-batch-01-user-reconciliation",
+    "date": "2026-10-02",
+    "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+    "status": "RESOLVED",
+    "raw_source_preserved": true,
+    "images_preserved": true,
+    "piece_stats_preserved": true,
+    "static_bonus_values_preserved": true
+  },
+  "summoning_source_correction": {
+    "review_id": "EQ-RQ-001",
+    "source_issue": "EQ-SI-012",
+    "four_piece_damage_rate_change_percent_points": -25,
+    "six_piece_status_id": "status:wind_release",
+    "duration_rounds_for_both": 2,
+    "stages_verified": [
+      "BASE",
+      "R2"
+    ],
+    "previous_manifest_already_correct": true,
+    "error_location": "Legacy EQ-RQ-001 context was Yin-Yang, not Summoning",
+    "preserved_distinct_stat": "6-piece static Weaken enemy ATK +30 percent remains correct; it is not enemy Assaulter Damage Rate reduction"
+  }
+}

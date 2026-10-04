@@ -13,8 +13,28 @@ fn main() {
 }
 fn run() -> AppResult<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    let usage = "Usage: cargo run -p persistence -- import <db> <manifest> [root] | list <db> | evaluate <db> <content-id> <case.json>";
+    let usage = "Usage: cargo run -p persistence -- check-package <manifest> <root> | plan-package <db> <manifest> <root> | apply-package <db> <manifest> <root> | import <db> <manifest> [root] | list <db> | evaluate <db> <content-id> <case.json>";
     match args.first().map(String::as_str) {
+        Some("check-package") if args.len() == 3 => {
+            let root = Path::new(&args[2]);
+            let pack = persistence::package::load(root, &root.join(&args[1]))?;
+            println!(
+                "Valid package: {} definitions, {} assets",
+                pack.snapshot().contents.len(),
+                pack.snapshot().assets.assets.len()
+            );
+        }
+        Some("plan-package" | "apply-package") if args.len() == 4 => {
+            let root = Path::new(&args[3]);
+            let manifest = root.join(&args[2]);
+            let report = if args[0] == "apply-package" {
+                persistence::package::apply(Path::new(&args[1]), root, &manifest)?
+            } else {
+                let pack = persistence::package::load(root, &manifest)?;
+                SqliteCatalogue::open_readonly(Path::new(&args[1]))?.plan_package(&pack)?
+            };
+            println!("{}", serde_json::to_string_pretty(&report)?);
+        }
         Some("import") if args.len() == 3 || args.len() == 4 => {
             let root = args.get(3).map(Path::new).unwrap_or(Path::new("."));
             let catalogue = load_catalogue(root, &root.join(&args[2]))?;

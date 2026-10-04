@@ -1,0 +1,1446 @@
+{
+  "release_month": 10,
+  "release_year": 2020,
+  "release_order_name": "Shizuka",
+  "intake_name": "Shizuka",
+  "role": "Assaulter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457448641003720",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457448641003720",
+      "posted_at": "2025-10-16T18:59:55.212Z",
+      "raw_English_line": "Shizuka (October 2020)"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351932709391437925",
+      "message_id": "1354186794270331052",
+      "message_link": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "posted_at": "2025-03-25T20:14:51.328Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351932709391437925",
+      "message_id": "1358735898887327965",
+      "message_link": "https://discord.com/channels/606786856411201566/1351932709391437925/1358735898887327965",
+      "posted_at": "2025-04-07T09:31:22.387Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351932709391437925",
+      "message_id": "1358735963827867790",
+      "message_link": "https://discord.com/channels/606786856411201566/1351932709391437925/1358735963827867790",
+      "posted_at": "2025-04-07T09:31:37.870Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "latest.png",
+      "relative_path": "sources\\latest.png",
+      "message_id": "1358735898887327965",
+      "message_link": "https://discord.com/channels/606786856411201566/1351932709391437925/1358735898887327965",
+      "posted_at": "2025-04-07T09:31:22.387Z",
+      "attachment_id": "1358735898547847218",
+      "download_url": "https://cdn.discordapp.com/attachments/1351932709391437925/1358735898547847218/latest.png?ex=6ac022aa&is=6abed12a&hm=8233e4a9a0cec63c961bc5d9b2506ad770d1797de8a5411e2973b2e2c8019150&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351932709391437925/1358735898547847218/latest.png",
+      "sha256": "bc86737890db9ea724f46672f122a4b84a6ab53930aef80c4900bef51476a80e",
+      "bytes": 234709,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\latest.png",
+      "format": "PNG",
+      "width": 388,
+      "height": 379,
+      "frames": 1
+    },
+    {
+      "filename": "Nadeshiko_Shizuka.gif",
+      "relative_path": "skill\\Nadeshiko_Shizuka.gif",
+      "message_id": "1358735963827867790",
+      "message_link": "https://discord.com/channels/606786856411201566/1351932709391437925/1358735963827867790",
+      "posted_at": "2025-04-07T09:31:37.870Z",
+      "attachment_id": "1358735963462959155",
+      "download_url": "https://cdn.discordapp.com/attachments/1351932709391437925/1358735963462959155/Nadeshiko_Shizuka.gif?ex=6ac022b9&is=6abed139&hm=360b8400aa4045c3b2878efd2849b61c125355679f0b8f0f3de5f416820c8b1b&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351932709391437925/1358735963462959155/Nadeshiko_Shizuka.gif",
+      "sha256": "2fa402fbb229234a7380399f70fcb849b3fe0433bd5b4ba193bbaf5e6f8ba921",
+      "bytes": 6395136,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Nadeshiko_Shizuka.gif",
+      "format": "GIF",
+      "width": 1205,
+      "height": 645,
+      "frames": 59
+    }
+  ],
+  "unresolved_review_items": [
+    "U2020-03"
+  ],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-04",
+    "DG-08",
+    "DG-11",
+    "DG-19",
+    "DG-21",
+    "DG-22",
+    "DG-27"
+  ],
+  "source_issues": [
+    "SI-04",
+    "SI-07"
+  ],
+  "thread_name": "Nadeshiko Shizuka",
+  "thread_id": "1351932709391437925",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900295592017944",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1354186794270331052",
+      "postedAt": "2025-03-25T20:14:51.328Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_English_file": "sources\\1354186794270331052-raw-English.txt",
+      "sha256": "72bc69e6291ff98ae774a6a43760803e332deefd23224bfaaddfc5131f8d178f",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "raw_term": "Force",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:force",
+      "category": "ATTRIBUTE",
+      "raw_English": "Increases self agility, force, and hp (60%), 86% speed, 70% damage rate, and 50% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Agility",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:agility",
+      "category": "ATTRIBUTE",
+      "raw_English": "Increases self agility, force, and hp (60%), 86% speed, 70% damage rate, and 50% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases self agility, force, and hp (60%), 86% speed, 70% damage rate, and 50% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases all allies' speed by 112%, and hp by 20%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 3,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Decreases enemies' avoid injury by 40% and speed by 15% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 19,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases self agility, force, and hp (60%), 86% speed, 70% damage rate, and 50% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases all allies' speed by 112%, and hp by 20%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 3,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:attack",
+      "category": "RATE_STAT",
+      "raw_English": "Increases ally female ninjas' attack by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 5,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:attack",
+      "category": "RATE_STAT",
+      "raw_English": "Upon death, applies 250% DoT to male enemies and decreases their attack by 60% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 7,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Damage Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:damage_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases self agility, force, and hp (60%), 86% speed, 70% damage rate, and 50% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Damage Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:damage_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases ally vanguard/supporters/assaulters' damage rate by 20/30/40%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 4,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Control Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:control_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Immune to 50% enemy control rate, 150% reflect rate, blind, and chaos.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 8,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Control Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:control_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Awaken Violent Whirlwind: Increases ally female ninjas' control rate by 10%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 10,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Blind",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:blind",
+      "category": "STATUS",
+      "raw_English": "Immune to 50% enemy control rate, 150% reflect rate, blind, and chaos.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 8,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "canonical_concept": "Blind",
+        "removal_policy": "UNCLEANSABLE",
+        "knowledge_status": "USER_CONFIRMED / GUIDE_CONFIRMED",
+        "rule": "K33"
+      }
+    },
+    {
+      "raw_term": "Blind",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:blind",
+      "category": "STATUS",
+      "raw_English": "100% rate to blind or imprison and expel or paralyze enemy male ninjas for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 16,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "canonical_concept": "Blind",
+        "removal_policy": "UNCLEANSABLE",
+        "knowledge_status": "USER_CONFIRMED / GUIDE_CONFIRMED",
+        "rule": "K33"
+      }
+    },
+    {
+      "raw_term": "Imprison",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:imprison",
+      "category": "STATUS",
+      "raw_English": "100% rate to blind or imprison and expel or paralyze enemy male ninjas for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 16,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "canonical_concept": "Imprison",
+        "removal_policy": "UNCLEANSABLE",
+        "knowledge_status": "USER_CONFIRMED / GUIDE_CONFIRMED",
+        "rule": "K33"
+      }
+    },
+    {
+      "raw_term": "Avoid Injury",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:avoid_injury",
+      "category": "STAT",
+      "raw_English": "Increases self agility, force, and hp (60%), 86% speed, 70% damage rate, and 50% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 2,
+      "evidence": "Explicit user confirmation; pilot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Avoid Injury",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:avoid_injury",
+      "category": "STAT",
+      "raw_English": "Decreases enemy male ninjas' avoid injury and defenses by 40%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 6,
+      "evidence": "Explicit user confirmation; pilot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Avoid Injury",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:avoid_injury",
+      "category": "STAT",
+      "raw_English": "Decreases enemies' avoid injury by 40% and speed by 15% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 19,
+      "evidence": "Explicit user confirmation; pilot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Immune to X% control rate",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:control_resistance",
+      "raw_English": "Immune to 50% enemy control rate, 150% reflect rate, blind, and chaos.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 8,
+      "evidence": "Current registered immunity-to-percentage alias; user/pilot distinction from CC-free."
+    },
+    {
+      "raw_term": "Immune to X% reflect rate",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:reflect_resistance",
+      "raw_English": "Immune to 50% enemy control rate, 150% reflect rate, blind, and chaos.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 8,
+      "evidence": "Registered resistance wording; bare reflecting damage is not remapped."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Attack affects Physical Attack and Strategy Attack; specific Attack stats affect only themselves.",
+      "domain_gap": "DG-01",
+      "raw_English": "Increases ally female ninjas' attack by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 5,
+      "evidence": "User batch instruction 25; pilot/application audit.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Attack affects Physical Attack and Strategy Attack; specific Attack stats affect only themselves.",
+      "domain_gap": "DG-01",
+      "raw_English": "Upon death, applies 250% DoT to male enemies and decreases their attack by 60% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 7,
+      "evidence": "User batch instruction 25; pilot/application audit.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Defense",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Defense affects Physical Defense and Strategy Defense.",
+      "domain_gap": "DG-02",
+      "raw_English": "Decreases enemy male ninjas' avoid injury and defenses by 40%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 6,
+      "evidence": "User batch instruction 25.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Male / Female",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Gender-based selection/conditions, not stats/statuses.",
+      "domain_gap": "DG-04",
+      "raw_English": "Increases ally female ninjas' attack by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 5,
+      "evidence": "User confirmation; current crates/domain/src/lib.rs read-only.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Male / Female",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Gender-based selection/conditions, not stats/statuses.",
+      "domain_gap": "DG-04",
+      "raw_English": "Decreases enemy male ninjas' avoid injury and defenses by 40%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 6,
+      "evidence": "User confirmation; current crates/domain/src/lib.rs read-only.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Male / Female",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Gender-based selection/conditions, not stats/statuses.",
+      "domain_gap": "DG-04",
+      "raw_English": "Upon death, applies 250% DoT to male enemies and decreases their attack by 60% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 7,
+      "evidence": "User confirmation; current crates/domain/src/lib.rs read-only.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Male / Female",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Gender-based selection/conditions, not stats/statuses.",
+      "domain_gap": "DG-04",
+      "raw_English": "Awaken Violent Whirlwind: Increases ally female ninjas' control rate by 10%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 10,
+      "evidence": "User confirmation; current crates/domain/src/lib.rs read-only.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Male / Female",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Gender-based selection/conditions, not stats/statuses.",
+      "domain_gap": "DG-04",
+      "raw_English": "Awaken Nadeshiko Style, Roaring Gale Chop: After being attacked, 70% chance to dispel male enemies' buffs.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 12,
+      "evidence": "User confirmation; current crates/domain/src/lib.rs read-only.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Male / Female",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Gender-based selection/conditions, not stats/statuses.",
+      "domain_gap": "DG-04",
+      "raw_English": "Deals a second hit to male enemies with 200% rate.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 15,
+      "evidence": "User confirmation; current crates/domain/src/lib.rs read-only.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Male / Female",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Gender-based selection/conditions, not stats/statuses.",
+      "domain_gap": "DG-04",
+      "raw_English": "100% rate to blind or imprison and expel or paralyze enemy male ninjas for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 16,
+      "evidence": "User confirmation; current crates/domain/src/lib.rs read-only.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Chaos",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Cleansable; affected ninja attacks itself. Distinct from uncleansable Charm. Undocumented historical passive interactions are not assumed.",
+      "domain_gap": "DG-08",
+      "raw_English": "Immune to 50% enemy control rate, 150% reflect rate, blind, and chaos.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 8,
+      "evidence": "https://discord.com/channels/606786856411201566/1068576616122429610/1074300747157614632",
+      "knowledge_status": "USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Expel / Dispel CC",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Cleansable; affected ninja loses its turn. The CC is separate from DISPEL_BUFFS.",
+      "domain_gap": "DG-11",
+      "raw_English": "100% rate to blind or imprison and expel or paralyze enemy male ninjas for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 16,
+      "evidence": "https://discord.com/channels/606786856411201566/1068576616122429610/1074300565590380614",
+      "knowledge_status": "USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Second hit with 200% rate",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-04",
+      "raw_English": "Deals a second hit to male enemies with 200% rate.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 15,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "A distinct second damage action with stated coefficient/growth, after the first skill portion resolves. Select its target then. Preserve an explicitly stated Attack basis; do not treat Pierce as a second hit. No default Physical/Strategy basis is supplied by these clarifications.",
+      "review_resolution_status": "PARTIALLY_RESOLVED",
+      "active_review_questions": [
+        "U2020-02"
+      ],
+      "reconciliation_rule": "K04",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          5
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "CC application rate and roll scope",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-05",
+      "raw_English": "100% rate to blind or imprison and expel or paralyze enemy male ninjas for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 16,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Stated rate is BASE APPLICATION CHANCE before Control Rate and CC Resistance. Each target and each different status on a target rolls independently. Preserve chance, status, target and duration; no final CC formula is implemented.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K05",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          6
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "Chaos detailed mechanics",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-06",
+      "raw_English": "Immune to 50% enemy control rate, 150% reflect rate, blind, and chaos.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 8,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Cleansable; affected ninja attacks itself. Distinct from uncleansable Charm. Undocumented historical passive interactions are not assumed.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K06",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          7
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "paralyze",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": null,
+      "review_item": "R2020-10",
+      "raw_English": "100% rate to blind or imprison and expel or paralyze enemy male ninjas for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 16,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Cleansable; affected ninja loses its turn. Keep this status identity distinct.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K13",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          12
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "Expel / Dispel CC detailed mechanics",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-11",
+      "raw_English": "100% rate to blind or imprison and expel or paralyze enemy male ninjas for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 16,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Cleansable; affected ninja loses its turn. The CC is separate from DISPEL_BUFFS.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K14",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          13
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "healing state",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-12",
+      "raw_English": "Applies healing state to all allies with 120% rate for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 18,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Healing State is the same state. At the affected ninja's turn, heal based on Attack of the original source/applier times the coefficient. Healing-reduction/prohibition mechanics can affect it. Relative DoT/Continuous Recovery ordering UNKNOWN; remembered DoT-first sequence is PROVISIONAL only.",
+      "review_resolution_status": "PARTIALLY_RESOLVED",
+      "active_review_questions": [
+        "U2020-03"
+      ],
+      "reconciliation_rule": "K15",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          15
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "OR branches",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-19",
+      "raw_English": "100% rate to blind or imprison and expel or paralyze enemy male ninjas for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 16,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Each A OR B clause selects one branch 50/50 for an activation, shared by its affected targets. Separate OR pairs have no invented cross-pair correlation. Subsequent CC application rolls remain independent per target/status after a CC branch is chosen.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K27",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          27,
+          6
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "Unnamed 250% DoT",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-22",
+      "raw_English": "Upon death, applies 250% DoT to male enemies and decreases their attack by 60% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "raw_line": 7,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "On death, source Shizuka applies unnamed 250% source-Attack DoT and Attack -60% to male enemies for 2 rounds. Both effects cannot be removed by cleanse/dispel. This removal decision is specific to this death effect.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K30",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          30,
+          20
+        ],
+        "message_id": null
+      },
+      "resolution_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      }
+    },
+    {
+      "raw_term": "Unspecified second-hit Attack basis",
+      "classification": "NEEDS_REVIEW",
+      "knowledge_status": "UNKNOWN",
+      "current_mapping": null,
+      "active_review_item": "U2020-02",
+      "parent_review_item": "R2020-04",
+      "raw_English": "Deals a second hit to male enemies with 200% rate.",
+      "raw_line": 15,
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "note": "The second action, coefficient and selection timing are confirmed. Neither Gaara nor Shizuka explicitly states Physical Attack or Strategy Attack in this clause, and the clarification does not confirm an implicit default; preserve an unspecified Attack basis."
+    },
+    {
+      "raw_term": "DoT / Continuous Recovery order",
+      "classification": "NEEDS_REVIEW",
+      "knowledge_status": "UNKNOWN",
+      "current_mapping": null,
+      "active_review_item": "U2020-03",
+      "parent_review_item": "R2020-12",
+      "raw_English": "Applies healing state to all allies with 120% rate for 2 rounds.",
+      "raw_line": 18,
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "note": "Turn-start recovery is confirmed; the remembered DoT-before-recovery order is PROVISIONAL / UNKNOWN."
+    },
+    {
+      "raw_term": "Shizuka unnamed DoT / Attack debuff removal",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "current_mapping": null,
+      "parent_review_item": "R2020-22",
+      "raw_English": "Upon death, applies 250% DoT to male enemies and decreases their attack by 60% for 2 rounds.",
+      "raw_line": 7,
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "note": "This specific death DoT and Attack debuff are both UNCLEANSABLE; future other effects not generalized.",
+      "resolved_review_item": "U2020-05",
+      "resolution_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      }
+    },
+    {
+      "raw_term": "Continuous Recovery removal policy",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "current_mapping": null,
+      "parent_review_item": "R2020-12",
+      "raw_English": "Applies healing state to all allies with 120% rate for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+      "note": "Continuous Recovery is CLEANSABLE by default, unless explicitly non-removable. DoT ordering remains UNKNOWN.",
+      "resolved_review_item": "U2020-06",
+      "resolution_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      }
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900295592017944",
+    "thread_id": "1351932709391437925",
+    "thread_name": "Nadeshiko Shizuka",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900295592017944/1351932709391437925",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356205887060185171",
+      "postedAt": "2025-03-31T09:58:00.562Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351932709391437925/1356205887060185171",
+      "excludedLanguage": "Spanish duplicate; English source retained"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1",
+    "Talent Awakening 2"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "raw_English_kit": "FOUND",
+    "biography_transcription": "VISIBLE_ENGLISH_TEXT_TRANSCRIBED",
+    "base_stats_normalization": "READABLE_ENGLISH_FIELDS",
+    "core_source_set": "COMPLETE",
+    "parameter_complete": "NOT_CERTIFIED; REVIEW_PENDING"
+  },
+  "portrait": {
+    "relative_path": "portrait\\Shizuka-portrait.png",
+    "source_relative_path": "sources/latest.png",
+    "source_sha256": "bc86737890db9ea724f46672f122a4b84a6ab53930aef80c4900bef51476a80e",
+    "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1358735898887327965",
+    "crop_box_left_top_right_bottom": [
+      25,
+      23,
+      102,
+      91
+    ],
+    "width": 77,
+    "height": 68,
+    "sha256": "f558685e1ff434e5612004161f72a29c0bbfdecd127203b9c01a5e4b8f605774",
+    "method": "Individually inspected source layout; pixel crop without resampling; original unchanged."
+  },
+  "talent_name": "Hardliner Revolving Cut",
+  "skill_name": "Deep Crimson Dance",
+  "source_image_language": "English",
+  "image_reading": {
+    "source": "sources/latest.png",
+    "source_sha256": "bc86737890db9ea724f46672f122a4b84a6ab53930aef80c4900bef51476a80e",
+    "language": "English",
+    "reading_only": true,
+    "biography": "Visible English text manually transcribed with source line wrapping. Roshi and Miko visibly end mid-sentence; no completion invented. Original remains authoritative.",
+    "English_visible_fields": {
+      "Type": "Taijutsu",
+      "Formation": "Assaulter",
+      "Force": [
+        50000,
+        50
+      ],
+      "Chakra": [
+        27000,
+        27
+      ],
+      "Agility": [
+        35000,
+        35
+      ],
+      "HP": [
+        330000,
+        33
+      ],
+      "Talent": "Hardliner Revolving Cut",
+      "Skill": "Deep Crimson Dance Per",
+      "Rating": "SSS",
+      "Source": "Other",
+      "Name": "Nadeshiko Shizuka"
+    },
+    "transcription_note": "Manual visible-field reading; list values are [Value, Growth Rate]. Not a full biography transcription. Role source remains primary for kit names; card variants retained separately.",
+    "source_note": "Release Order: Shizuka; role/card: Nadeshiko Shizuka. Card skill label Deep Crimson Dance Per is visibly clipped/differs from role Deep Crimson Dance; preserve both.",
+    "raw_English_visible_biography": "Although I carry the fate of the Nadeshiko Village, there is no\nreason to have my heart trapped here as well.",
+    "English_reading_file": "sources\\Shizuka-image-English-reading.md",
+    "English_reading_sha256": "d89807a5a4ac5460e1bf00764954f6f491deae7ccdd57e1ce729d2b11aa9d61d"
+  },
+  "acquisition_scope": "Primary role thread: every English kit post and every directly relevant image/GIF located in that thread; duplicate Spanish translation excluded. Guide/Resources consulted for mechanics. Fallback asset hunting not necessary because primary original image and GIF found.",
+  "GIF_verification": "SHA256, format, animation frame count, and visually inspected middle-frame contact sheet; no recompression.",
+  "auxiliary_research_reference": "batches/2020/research/2020-auxiliary-evidence.json",
+  "raw_sections": [
+    {
+      "section": "Talent / Passive",
+      "raw_English": "Hardliner Revolving Cut\nIncreases self agility, force, and hp (60%), 86% speed, 70% damage rate, and 50% avoid injury.\nIncreases all allies' speed by 112%, and hp by 20%.\nIncreases ally vanguard/supporters/assaulters' damage rate by 20/30/40%.\nIncreases ally female ninjas' attack by 30%.\nDecreases enemy male ninjas' avoid injury and defenses by 40%.\nUpon death, applies 250% DoT to male enemies and decreases their attack by 60% for 2 rounds.\nImmune to 50% enemy control rate, 150% reflect rate, blind, and chaos.",
+      "line_start": 1,
+      "line_end": 8
+    },
+    {
+      "section": "Talent Awakening 1",
+      "raw_English": "Talent Awakening 1\nAwaken Violent Whirlwind: Increases ally female ninjas' control rate by 10%.",
+      "line_start": 9,
+      "line_end": 10
+    },
+    {
+      "section": "Talent Awakening 2",
+      "raw_English": "Talent Awakening 2\nAwaken Nadeshiko Style, Roaring Gale Chop: After being attacked, 70% chance to dispel male enemies' buffs.",
+      "line_start": 11,
+      "line_end": 12
+    },
+    {
+      "section": "Skill",
+      "source_heading": "Deep Crimson Dance",
+      "raw_English": "Deep Crimson Dance\nAttacks enemies with 300% growth rate.\nDeals a second hit to male enemies with 200% rate.\n100% rate to blind or imprison and expel or paralyze enemy male ninjas for 2 rounds.\nDecreases enemies' fury by 40.\nApplies healing state to all allies with 120% rate for 2 rounds.\nDecreases enemies' avoid injury by 40% and speed by 15% for 2 rounds.\nRestores 68 self fury, 30 for allies.",
+      "line_start": 13,
+      "line_end": 20
+    }
+  ],
+  "name_field_provenance": {
+    "release_order": "source_messages[0]",
+    "primary_kit_names": "Main source image for Naraka Path Pain; English role message headings for the other eleven. Card naming variants remain separate.",
+    "intake_name": "Release Order spelling; documented official thread-name variants do not rewrite either source."
+  },
+  "reconciliation": {
+    "run_id": "2020-RECONCILIATION-2026-10-02",
+    "date": "2026-10-02",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "user_acceptance": "ACCEPTED",
+    "provenance_file": "batches/2020/reconciliation/USER-CLARIFICATIONS.md",
+    "knowledge_rules_file": "batches/2020/reconciliation/confirmed-rules.json",
+    "original_question_history": "batches/2020/reconciliation/review-resolution-history.json",
+    "review_decisions": [
+      {
+        "id": "R2020-04",
+        "status": "RESOLVED",
+        "rule": "K04",
+        "active_details": [],
+        "supplemental_resolution_rule": "C2021-12",
+        "supplemental_resolution_provenance": {
+          "knowledge_status": "USER_CONFIRMED",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2021 RECONCILIATION",
+          "date": "2026-10-02",
+          "user_sections": [
+            13
+          ],
+          "message_id": null,
+          "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      },
+      {
+        "id": "R2020-05",
+        "status": "RESOLVED",
+        "rule": "K05",
+        "active_details": []
+      },
+      {
+        "id": "R2020-06",
+        "status": "RESOLVED",
+        "rule": "K06",
+        "active_details": []
+      },
+      {
+        "id": "R2020-10",
+        "status": "RESOLVED",
+        "rule": "K13",
+        "active_details": []
+      },
+      {
+        "id": "R2020-11",
+        "status": "RESOLVED",
+        "rule": "K14",
+        "active_details": []
+      },
+      {
+        "id": "R2020-12",
+        "status": "PARTIALLY_RESOLVED",
+        "rule": "K15",
+        "active_details": [
+          "U2020-03"
+        ]
+      },
+      {
+        "id": "R2020-19",
+        "status": "RESOLVED",
+        "rule": "K27",
+        "active_details": []
+      },
+      {
+        "id": "R2020-22",
+        "status": "RESOLVED",
+        "rule": "K30",
+        "active_details": [],
+        "supplemental_resolution_provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      }
+    ],
+    "normalized_clauses": [
+      {
+        "raw_English": "Upon death, applies 250% DoT to male enemies and decreases their attack by 60% for 2 rounds.",
+        "raw_line": 7,
+        "raw_English_file": "Assaulter\\Shizuka\\sources\\1354186794270331052-raw-English.txt",
+        "message_id": "1354186794270331052",
+        "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K30",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                30,
+                20
+              ],
+              "message_id": null
+            },
+            "interpretation": "On death, Shizuka applies unnamed 250% source-Attack DoT and Attack -60% to male enemies for 2 rounds. Both effects cannot be removed by cleanse/dispel. No status name invented.",
+            "trigger": "UPON_DEATH",
+            "target": "male enemies",
+            "DoT": {
+              "display_concept": "unnamed/generic Shizuka DoT",
+              "source": "Shizuka",
+              "coefficient_percent": 250,
+              "basis": "SOURCE_ATTACK",
+              "timing": "AT_AFFECTED_TURN_START",
+              "duration_rounds": 2,
+              "removal_policy": "UNCLEANSABLE",
+              "application_status_id": null
+            },
+            "Attack_debuff": {
+              "concept": "Attack",
+              "delta_percent": -60,
+              "duration_rounds": 2,
+              "removal_policy": "UNCLEANSABLE"
+            },
+            "removal_provenance": {
+              "knowledge_status": "USER_CONFIRMED_CURRENT",
+              "source": "Direct user clarification in current conversation",
+              "phase": "2023 RECONCILIATION",
+              "date": "2026-10-02",
+              "message_id": null,
+              "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+            },
+            "removal_scope": "THIS_SHIZUKA_DEATH_EFFECT_ONLY"
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-22"
+        ]
+      },
+      {
+        "raw_English": "Immune to 50% enemy control rate, 150% reflect rate, blind, and chaos.",
+        "raw_line": 8,
+        "raw_English_file": "Assaulter\\Shizuka\\sources\\1354186794270331052-raw-English.txt",
+        "message_id": "1354186794270331052",
+        "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K06",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                7
+              ],
+              "message_id": null
+            },
+            "interpretation": "Cleansable; affected ninja attacks itself. Distinct from uncleansable Charm. Undocumented historical passive interactions are not assumed.",
+            "canonical_status": "Chaos",
+            "removal_policy": "CLEANSABLE",
+            "behavior": "SELF_ATTACK",
+            "source_use": "IMMUNITY / NO_STATUS_APPLIED"
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-06"
+        ]
+      },
+      {
+        "raw_English": "Deals a second hit to male enemies with 200% rate.",
+        "raw_line": 15,
+        "raw_English_file": "Assaulter\\Shizuka\\sources\\1354186794270331052-raw-English.txt",
+        "message_id": "1354186794270331052",
+        "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K04",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                5
+              ],
+              "message_id": null
+            },
+            "interpretation": "A distinct second damage action with stated coefficient/growth, after the first skill portion resolves. Select its target then. Preserve an explicitly stated Attack basis; do not treat Pierce as a second hit. Implicit basis now resolved by C2021-12: normal offensive attack basis, with explicit source basis taking precedence.",
+            "action": "DISTINCT_SECOND_DAMAGE_HIT",
+            "coefficient_percent": 200,
+            "sequence": "AFTER_FIRST_SKILL_PORTION_RESOLVED",
+            "target_selection_timing": "AT_SECOND_HIT",
+            "target": "male enemies",
+            "attack_basis": "PHYSICAL_ATTACK",
+            "is_Pierce": false,
+            "default_basis": "PRIMARY_ATTACK",
+            "basis_resolution_provenance": {
+              "knowledge_status": "USER_CONFIRMED",
+              "source": "Direct user clarification in current conversation",
+              "phase": "2021 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                13
+              ],
+              "message_id": null,
+              "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+            },
+            "basis_resolution_rule": "C2021-12",
+            "basis_origin": "USER_CONFIRMED_NORMAL_OFFENSIVE_DEFAULT",
+            "type_mapping_evidence": {
+              "source": "original Shizuka card / image_reading",
+              "type": "Taijutsu",
+              "project_reference": "docs/01-domain-model.md:62",
+              "mapping_status": "PROJECT_EXISTING"
+            }
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-04"
+        ]
+      },
+      {
+        "raw_English": "100% rate to blind or imprison and expel or paralyze enemy male ninjas for 2 rounds.",
+        "raw_line": 16,
+        "raw_English_file": "Assaulter\\Shizuka\\sources\\1354186794270331052-raw-English.txt",
+        "message_id": "1354186794270331052",
+        "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K05",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                6
+              ],
+              "message_id": null
+            },
+            "interpretation": "Stated rate is BASE APPLICATION CHANCE before Control Rate and CC Resistance. Each target and each different status on a target rolls independently. Preserve chance, status, target and duration; no final CC formula is implemented.",
+            "CC_applications": [
+              {
+                "status": "Blind",
+                "source_wording": "blind",
+                "base_chance_percent": 100,
+                "target": "enemy male ninjas",
+                "duration_rounds": 2,
+                "roll_scope": "PER_TARGET",
+                "different_status_rolls": "INDEPENDENT",
+                "removal_policy": "UNCLEANSABLE",
+                "mechanics_rule": "K33",
+                "eligibility": "ONLY_IF_THIS_STATUS_BRANCH_IS_CHOSEN_FOR_ACTIVATION"
+              },
+              {
+                "status": "Imprison",
+                "source_wording": "imprison",
+                "base_chance_percent": 100,
+                "target": "enemy male ninjas",
+                "duration_rounds": 2,
+                "roll_scope": "PER_TARGET",
+                "different_status_rolls": "INDEPENDENT",
+                "removal_policy": "UNCLEANSABLE",
+                "mechanics_rule": "K33",
+                "eligibility": "ONLY_IF_THIS_STATUS_BRANCH_IS_CHOSEN_FOR_ACTIVATION"
+              },
+              {
+                "status": "Expel / Dispel CC",
+                "source_wording": "expel",
+                "base_chance_percent": 100,
+                "target": "enemy male ninjas",
+                "duration_rounds": 2,
+                "roll_scope": "PER_TARGET",
+                "different_status_rolls": "INDEPENDENT",
+                "removal_policy": "CLEANSABLE",
+                "mechanics_rule": "K14",
+                "eligibility": "ONLY_IF_THIS_STATUS_BRANCH_IS_CHOSEN_FOR_ACTIVATION"
+              },
+              {
+                "status": "Paralysis",
+                "source_wording": "paralyze",
+                "base_chance_percent": 100,
+                "target": "enemy male ninjas",
+                "duration_rounds": 2,
+                "roll_scope": "PER_TARGET",
+                "different_status_rolls": "INDEPENDENT",
+                "removal_policy": "CLEANSABLE",
+                "mechanics_rule": "K13",
+                "eligibility": "ONLY_IF_THIS_STATUS_BRANCH_IS_CHOSEN_FOR_ACTIVATION"
+              }
+            ],
+            "base_chance_before_Control_Rate_and_CC_Resistance": true,
+            "OR_choice_rule": "K27"
+          },
+          {
+            "rule_id": "K13",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                12
+              ],
+              "message_id": null
+            },
+            "interpretation": "Cleansable; affected ninja loses its turn. Keep this status identity distinct.",
+            "canonical_status": "Paralysis",
+            "removal_policy": "CLEANSABLE",
+            "behavior": "LOSE_TURN",
+            "source_use": "STATUS_APPLICATION",
+            "lexical_alias_evidence": {
+              "knowledge_status": "GUIDE_SUPPORTED_USER_AUTHORIZED",
+              "user_section": 12,
+              "Guide_message": "https://discord.com/channels/606786856411201566/1068576616122429610/1074300492320084068",
+              "Guide_raw": "Paralysis",
+              "Guide_verified_date": "2026-10-02",
+              "observation": "Paralysis is an official CC label. Consulted CC taxonomy has no independent Paralyze label. UI search displayed in:guide paralyze and returned No hay resultados.",
+              "limit": "Guide confirms the identity label, not an explicit prose alias statement. Alias accepted under the user's conditional authorization, not fuzzy matching."
+            }
+          },
+          {
+            "rule_id": "K14",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                13
+              ],
+              "message_id": null
+            },
+            "interpretation": "Cleansable; affected ninja loses its turn. The CC is separate from DISPEL_BUFFS.",
+            "canonical_status": "Expel / Dispel CC",
+            "removal_policy": "CLEANSABLE",
+            "behavior": "LOSE_TURN",
+            "source_use": "STATUS_APPLICATION"
+          },
+          {
+            "rule_id": "K27",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                27,
+                6
+              ],
+              "message_id": null
+            },
+            "interpretation": "Each A OR B clause selects one branch 50/50 for an activation, shared by its affected targets. Separate OR pairs have no invented cross-pair correlation. Subsequent CC application rolls remain independent per target/status after a CC branch is chosen.",
+            "OR_pairs": [
+              {
+                "branch_A": "Blind",
+                "branch_B": "Imprison",
+                "branch_chances_percent": [
+                  50,
+                  50
+                ],
+                "choice_scope": "ONE_BRANCH_PER_ACTIVATION_SHARED_BY_TARGETS"
+              },
+              {
+                "branch_A": "Expel / Dispel CC",
+                "branch_B": "Paralysis",
+                "branch_chances_percent": [
+                  50,
+                  50
+                ],
+                "choice_scope": "ONE_BRANCH_PER_ACTIVATION_SHARED_BY_TARGETS"
+              }
+            ],
+            "cross_pair_correlation": "NOT_SPECIFIED",
+            "duration_rounds": 2
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-05",
+          "R2020-10",
+          "R2020-11",
+          "R2020-19"
+        ]
+      },
+      {
+        "raw_English": "Applies healing state to all allies with 120% rate for 2 rounds.",
+        "raw_line": 18,
+        "raw_English_file": "Assaulter\\Shizuka\\sources\\1354186794270331052-raw-English.txt",
+        "message_id": "1354186794270331052",
+        "source_message": "https://discord.com/channels/606786856411201566/1351932709391437925/1354186794270331052",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K15",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                15
+              ],
+              "message_id": null
+            },
+            "interpretation": "Healing State is the same state. At the affected ninja's turn, heal based on Attack of the original source/applier times the coefficient. Healing-reduction/prohibition mechanics can affect it. Relative DoT/Continuous Recovery ordering UNKNOWN; remembered DoT-first sequence is PROVISIONAL only.",
+            "canonical_status": "Continuous Recovery",
+            "raw_alias": "healing state",
+            "target": "all allies",
+            "coefficient_percent": 120,
+            "basis": "ORIGINAL_APPLIER_ATTACK",
+            "timing": "AT_AFFECTED_NINJA_TURN_START",
+            "duration_rounds": 2,
+            "relative_DoT_order": "UNKNOWN",
+            "remembered_DoT_first": "PROVISIONAL",
+            "removal_policy": "CLEANSABLE",
+            "removal_default_exception": "Explicit source non-removable clause overrides",
+            "removal_provenance": {
+              "knowledge_status": "USER_CONFIRMED_CURRENT",
+              "source": "Direct user clarification in current conversation",
+              "phase": "2023 RECONCILIATION",
+              "date": "2026-10-02",
+              "message_id": null,
+              "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+            },
+            "turn_start_ordering": "UNKNOWN",
+            "ordering_recollection": {
+              "knowledge_status": "USER_PROVISIONAL",
+              "interpretation": "DoT before Continuous Recovery",
+              "canonical": false,
+              "provenance": {
+                "knowledge_status": "USER_PROVISIONAL",
+                "source": "Direct user clarification in current conversation",
+                "phase": "2023 RECONCILIATION",
+                "date": "2026-10-02",
+                "message_id": null,
+                "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+              }
+            }
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-12"
+        ]
+      }
+    ],
+    "active_review_questions": [
+      "U2020-03"
+    ],
+    "general_knowledge_rules": [
+      "K05",
+      "K09",
+      "K17",
+      "K18",
+      "K20",
+      "K21",
+      "K23",
+      "K26",
+      "K33"
+    ],
+    "no_application_import": true,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "acceptance_provenance": {
+      "knowledge_status": "USER_CONFIRMED",
+      "source": "Direct user acceptance and batch-state correction in current conversation",
+      "date": "2026-10-02",
+      "phase": "2020 RECONCILIATION CLOSURE",
+      "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+      "active_residual_questions": 6,
+      "blocking_review_questions": 0,
+      "ready_to_proceed_to_2021_acquisition": "YES",
+      "next_year_authorized": false,
+      "next_year_started": false,
+      "future_evidence_policy": "When official evidence encountered in future batches resolves a residual item, update VOCABULARY, resolve the open item and retroactively patch affected Intake manifests. Do not separately research or infer answers now."
+    },
+    "blocking_review_questions": 0,
+    "active_residual_questions": 3,
+    "supplemental_reconciliation": {
+      "phase": "2021 RECONCILIATION",
+      "date": "2026-10-02",
+      "resolved_residual": "U2020-02",
+      "provenance": {
+        "knowledge_status": "USER_CONFIRMED",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2021 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          13
+        ],
+        "message_id": null,
+        "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+      },
+      "history": "batches/2021/reconciliation/carried-2020-resolution-history.json",
+      "raw_unchanged": true
+    },
+    "current_active_review_questions": [
+      "U2020-03"
+    ],
+    "subsequent_reconciliation_provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    }
+  },
+  "resolved_review_items": [
+    "R2020-04",
+    "R2020-05",
+    "R2020-06",
+    "R2020-10",
+    "R2020-11",
+    "R2020-19",
+    "R2020-22"
+  ],
+  "partially_resolved_review_items": [
+    "R2020-12"
+  ],
+  "review_status_reason": "Previously accepted batch remains REVIEWED. Latest 2023 user clarifications applied; active specific residuals: U2020-03. Earlier provisional decisions preserved in history.",
+  "subsequent_reconciliations": [
+    {
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      },
+      "before_manifest": "batches/2023/reconciliation/before/Assaulter\\Shizuka\\manifest.json",
+      "raw_and_assets_unchanged": true
+    }
+  ]
+}

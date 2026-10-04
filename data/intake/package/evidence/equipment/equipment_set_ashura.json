@@ -1,0 +1,768 @@
+{
+  "intake_schema_version": "equipment-intake/1.0",
+  "scope": "Equipment Batch 03: Pain exclusive, Amenonuhoko through Heroism inclusive; STOP at Heroism",
+  "batch_id": "equipment-batch-03",
+  "set_name": "Ashura",
+  "slug": "ashura",
+  "category": "EQUIPMENT",
+  "classification_confidence": "HIGH",
+  "classification_evidence": [
+    "Six Equipment stat cells / eight pieces / 2-4-6 bonuses",
+    "All additional images are Accessories, classified before stages"
+  ],
+  "release_status": {
+    "value": "UNKNOWN",
+    "basis": "No sufficient Equipment actual availability confirmation in acquired context; upcoming/Accessory posts not proof",
+    "evidence_source_ids": [],
+    "platform_scope": null,
+    "original_release_date": null
+  },
+  "source_context": {
+    "server_name": "Ninja World online",
+    "server_id": "606786856411201566",
+    "parent_channel_name_observed": "gear-and-accessories",
+    "parent_channel_id": "1351920147572719707",
+    "thread_name": "Ashura",
+    "thread_id": "1369228397120847902",
+    "thread_url": "https://discord.com/channels/606786856411201566/1351920147572719707/threads/1369228397120847902",
+    "parent_thread_creation_date_utc": "2025-05-06T08:24:48.907Z",
+    "author_display_name": "瑪格麗塔",
+    "acquired_on": "2026-10-02",
+    "method": "Authenticated read-only Discord visible DOM; original attachment download; manual full-original extraction"
+  },
+  "source_dates": [
+    "2025-05-06T08:25:00.420Z"
+  ],
+  "sources": [
+    {
+      "source_id": "source-image-1",
+      "metadata_file": "sources/source-image-1.json",
+      "message_id": "1369228445409869885",
+      "message_url": "https://discord.com/channels/606786856411201566/1369228397120847902/1369228445409869885",
+      "source_date_utc": "2025-05-06T08:25:00.420Z",
+      "category": "EQUIPMENT",
+      "usage": "canonical_stage_data"
+    },
+    {
+      "source_id": "source-image-2",
+      "metadata_file": "sources/source-image-2.json",
+      "message_id": "1381180538517323838",
+      "message_url": "https://discord.com/channels/606786856411201566/1369228397120847902/1381180538517323838",
+      "source_date_utc": "2025-06-08T07:58:21.476Z",
+      "category": "ACCESSORY",
+      "usage": "excluded_accessory_classification_evidence"
+    }
+  ],
+  "release_context_sources": [],
+  "pieces": [
+    {
+      "piece_identity": "kunai",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:ashura_kunai",
+      "asset": {
+        "filename": "ashura-kunai.jpg",
+        "path": "assets/cropped/ashura-kunai.jpg",
+        "application_asset_id": "asset:equipment:ashura:kunai",
+        "application_relative_path": "images/equipment/ashura-kunai.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "kunai",
+          "filename": "ashura-kunai.jpg",
+          "path": "assets/cropped/ashura-kunai.jpg",
+          "source": "assets/originals/1369228445409869885-1369228444948500600-Ashura.png",
+          "box_xyxy_exclusive": [
+            183,
+            36,
+            290,
+            142
+          ],
+          "dimensions": [
+            107,
+            106
+          ],
+          "sha256": "9a4066964a5881180424a12e707cc1c9e99bd09f0e1241955d7626e31a215b3c",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS_SOURCE_LIMITED",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": true,
+            "full_artwork_inside_source_tile": false,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Physical Attack"
+        }
+      }
+    },
+    {
+      "piece_identity": "shuriken",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:ashura_shuriken",
+      "asset": {
+        "filename": "ashura-shuriken.jpg",
+        "path": "assets/cropped/ashura-shuriken.jpg",
+        "application_asset_id": "asset:equipment:ashura:shuriken",
+        "application_relative_path": "images/equipment/ashura-shuriken.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "shuriken",
+          "filename": "ashura-shuriken.jpg",
+          "path": "assets/cropped/ashura-shuriken.jpg",
+          "source": "assets/originals/1369228445409869885-1369228444948500600-Ashura.png",
+          "box_xyxy_exclusive": [
+            303,
+            36,
+            410,
+            142
+          ],
+          "dimensions": [
+            107,
+            106
+          ],
+          "sha256": "84616be8b31b1198764bc8b37b322d1afd65f91b2545a47fe11fdda5660e626e",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Physical Attack"
+        }
+      }
+    },
+    {
+      "piece_identity": "headband",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:ashura_headband",
+      "asset": {
+        "filename": "ashura-headband.jpg",
+        "path": "assets/cropped/ashura-headband.jpg",
+        "application_asset_id": "asset:equipment:ashura:headband",
+        "application_relative_path": "images/equipment/ashura-headband.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "headband",
+          "filename": "ashura-headband.jpg",
+          "path": "assets/cropped/ashura-headband.jpg",
+          "source": "assets/originals/1369228445409869885-1369228444948500600-Ashura.png",
+          "box_xyxy_exclusive": [
+            773,
+            36,
+            880,
+            142
+          ],
+          "dimensions": [
+            107,
+            106
+          ],
+          "sha256": "428763d8b667fb7b6c4970cbf3d91b0b13d02e5294c3dcba8cae9d394dae43c4",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Physical Defense"
+        }
+      }
+    },
+    {
+      "piece_identity": "armor",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:ashura_armor",
+      "asset": {
+        "filename": "ashura-armor.jpg",
+        "path": "assets/cropped/ashura-armor.jpg",
+        "application_asset_id": "asset:equipment:ashura:armor",
+        "application_relative_path": "images/equipment/ashura-armor.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "armor",
+          "filename": "ashura-armor.jpg",
+          "path": "assets/cropped/ashura-armor.jpg",
+          "source": "assets/originals/1369228445409869885-1369228444948500600-Ashura.png",
+          "box_xyxy_exclusive": [
+            893,
+            36,
+            1000,
+            142
+          ],
+          "dimensions": [
+            107,
+            106
+          ],
+          "sha256": "fa35101350916375331a07c88d0621d9232e17172b7d579629d0270013802349",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS_SOURCE_LIMITED",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": true,
+            "full_artwork_inside_source_tile": false,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Physical Defense"
+        }
+      }
+    },
+    {
+      "piece_identity": "scroll",
+      "piece_stat": "strategy_attack",
+      "source_stat_label": "Strategy Attack",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:ashura_scroll",
+      "asset": {
+        "filename": "ashura-scroll.jpg",
+        "path": "assets/cropped/ashura-scroll.jpg",
+        "application_asset_id": "asset:equipment:ashura:scroll",
+        "application_relative_path": "images/equipment/ashura-scroll.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "scroll",
+          "filename": "ashura-scroll.jpg",
+          "path": "assets/cropped/ashura-scroll.jpg",
+          "source": "assets/originals/1369228445409869885-1369228444948500600-Ashura.png",
+          "box_xyxy_exclusive": [
+            243,
+            280,
+            350,
+            387
+          ],
+          "dimensions": [
+            107,
+            107
+          ],
+          "sha256": "40717d82ce954c03620d10c9e93fc0467a079b335d00fdee42252939a912e06f",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Strategy Attack"
+        }
+      }
+    },
+    {
+      "piece_identity": "cloak",
+      "piece_stat": "strategy_defense",
+      "source_stat_label": "Strategy Defense",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:ashura_cloak",
+      "asset": {
+        "filename": "ashura-cloak.jpg",
+        "path": "assets/cropped/ashura-cloak.jpg",
+        "application_asset_id": "asset:equipment:ashura:cloak",
+        "application_relative_path": "images/equipment/ashura-cloak.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "cloak",
+          "filename": "ashura-cloak.jpg",
+          "path": "assets/cropped/ashura-cloak.jpg",
+          "source": "assets/originals/1369228445409869885-1369228444948500600-Ashura.png",
+          "box_xyxy_exclusive": [
+            833,
+            280,
+            940,
+            387
+          ],
+          "dimensions": [
+            107,
+            107
+          ],
+          "sha256": "270bf697633db05e0c7e8733372894662e992a1cdcf84438c862c5317c1237ac",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Strategy Defense"
+        }
+      }
+    },
+    {
+      "piece_identity": "boots",
+      "piece_stat": "speed",
+      "source_stat_label": "Speed",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:ashura_boots",
+      "asset": {
+        "filename": "ashura-boots.jpg",
+        "path": "assets/cropped/ashura-boots.jpg",
+        "application_asset_id": "asset:equipment:ashura:boots",
+        "application_relative_path": "images/equipment/ashura-boots.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "boots",
+          "filename": "ashura-boots.jpg",
+          "path": "assets/cropped/ashura-boots.jpg",
+          "source": "assets/originals/1369228445409869885-1369228444948500600-Ashura.png",
+          "box_xyxy_exclusive": [
+            243,
+            525,
+            350,
+            631
+          ],
+          "dimensions": [
+            107,
+            106
+          ],
+          "sha256": "31655a6987c6a9be37a256e8ecc6946d94ef098090a049bf43b332de449680b2",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Speed"
+        }
+      }
+    },
+    {
+      "piece_identity": "belt",
+      "piece_stat": "power",
+      "source_stat_label": "Power",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:ashura_belt",
+      "asset": {
+        "filename": "ashura-belt.jpg",
+        "path": "assets/cropped/ashura-belt.jpg",
+        "application_asset_id": "asset:equipment:ashura:belt",
+        "application_relative_path": "images/equipment/ashura-belt.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "belt",
+          "filename": "ashura-belt.jpg",
+          "path": "assets/cropped/ashura-belt.jpg",
+          "source": "assets/originals/1369228445409869885-1369228444948500600-Ashura.png",
+          "box_xyxy_exclusive": [
+            833,
+            525,
+            940,
+            631
+          ],
+          "dimensions": [
+            107,
+            106
+          ],
+          "sha256": "7de9f97c9fea32279bb39a93d07f3102d1c7468bd8ea72c383164cd151c521a7",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Power"
+        }
+      }
+    }
+  ],
+  "stages": [
+    {
+      "stage": "BASE",
+      "source_id": "source-image-1",
+      "stage_origin": "One Equipment image after excluding Accessories; user confirms older range BASE/R1 only",
+      "piece_stats": [
+        {
+          "piece_identity": "kunai",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 45000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "shuriken",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 45000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "headband",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 44000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "armor",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 44000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "scroll",
+          "stage": "BASE",
+          "piece_stat": "strategy_attack",
+          "source_stat_label": "Strategy Attack",
+          "value": 45000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "cloak",
+          "stage": "BASE",
+          "piece_stat": "strategy_defense",
+          "source_stat_label": "Strategy Defense",
+          "value": 44000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "boots",
+          "stage": "BASE",
+          "piece_stat": "speed",
+          "source_stat_label": "Speed",
+          "value": 45000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "belt",
+          "stage": "BASE",
+          "piece_stat": "power",
+          "source_stat_label": "Power",
+          "value": 460000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "bonuses": [
+        {
+          "required_piece_count": 2,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Agility +10000, Strategy/Physical DEF +30%",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 10000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:physical_defense",
+              "raw_term": "Strategy/Physical DEF",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:strategy_defense",
+              "raw_term": "Strategy/Physical DEF",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; layout wraps/spaces normalized, historical words/typos and values retained. Semantic/default interpretation stored separately."
+        },
+        {
+          "required_piece_count": 4,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Agility +18000, Avoid-Injury Rate +30%, Reduce CC Rate +30%",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 18000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:avoid_injury",
+              "raw_term": "Avoid-Injury Rate",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:control_resistance",
+              "raw_term": "Reduce CC Rate",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; layout wraps/spaces normalized, historical words/typos and values retained. Semantic/default interpretation stored separately."
+        },
+        {
+          "required_piece_count": 6,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Agility +24000, Avoid-Injury Rate +40%, After receiving attack, restore own HP by 40%",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 24000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:avoid_injury",
+              "raw_term": "Avoid-Injury Rate",
+              "value": 40,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            }
+          ],
+          "effects": [
+            {
+              "type": "HEAL",
+              "raw_text": "After receiving attack, restore own HP by 40%",
+              "raw_text_origin": "IMAGE_ONLY",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "timing": "AFTER_ATTACKED",
+              "trigger": "AFTER_ATTACKED",
+              "target": {
+                "side": "SELF",
+                "selection": "ALL",
+                "include_wearer": true
+              },
+              "chance_percent": null,
+              "chance_scope": null,
+              "duration_rounds": null,
+              "normalization_provenance": [
+                {
+                  "authority": "LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES",
+                  "reference": "../../VOCABULARY.md",
+                  "limits": "Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null."
+                },
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-03-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "heal_basis",
+                    "percent_basis",
+                    "coefficient_percent",
+                    "attack_basis",
+                    "confirmed_occurrence_scope"
+                  ],
+                  "resolved_review_ids": [
+                    "EQ-RQ-019"
+                  ]
+                }
+              ],
+              "heal_percent": 40,
+              "raw_percent_wording": "restore own HP by 40%",
+              "heal_basis": "SOURCE_PRIMARY_ATTACK",
+              "percent_basis": "SOURCE_PRIMARY_ATTACK",
+              "coefficient_percent": 40,
+              "attack_basis": {
+                "type": "SOURCE_PRIMARY_ATTACK",
+                "actor": "WEARER",
+                "resolution_policy": "PREFER_EXPLICIT_NINJA_PRIMARY_ATTACK_OR_OFFENSIVE_BASIS; DO_NOT_INFER_ONLY_FROM_ROLE_WHEN_MORE_PRECISE_DATA_EXISTS",
+                "physical_based_wearer": "stat:physical_attack",
+                "strategy_based_wearer": "stat:strategy_attack",
+                "hp_basis": false
+              },
+              "confirmed_occurrence_scope": "ashura",
+              "normalization_status": "USER_CONFIRMED",
+              "resolved_review_ids": [
+                "EQ-RQ-019"
+              ]
+            }
+          ],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; layout wraps/spaces normalized, historical words/typos and values retained. Semantic/default interpretation stored separately."
+        }
+      ],
+      "other_effects_raw": null
+    }
+  ],
+  "stage_detection": {
+    "observed": [
+      "BASE"
+    ],
+    "not_acquired": [
+      "R1"
+    ],
+    "known_stage_context": {
+      "authority": "DIRECT_USER_REQUEST",
+      "evidence_file": "../../batches/equipment-batch-03/scope.json",
+      "r2_exists": false,
+      "r1_exists": null,
+      "r1_note": "R1 possible in range; existence individual UNKNOWN, not inferred from Accessory versions"
+    },
+    "equipment_source_image_count": 1,
+    "no_values_inferred_for_missing_stages": true,
+    "accessory_image_not_used_as_equipment_stage": true
+  },
+  "excluded_material": [
+    {
+      "source_id": "source-image-2",
+      "category": "ACCESSORY",
+      "manifest_created": false,
+      "reason": "Classification evidence retained only; not Equipment R1"
+    }
+  ],
+  "asset_naming_convention": {
+    "pattern": "<lowercase-hyphenated-set-slug>-<english-piece>.jpg",
+    "stage_suffix": false,
+    "read_only_references": [
+      "data/assets.json",
+      "assets/images/equipment/izanami-kunai.jpg",
+      "assets/images/equipment/iron-will-kunai.jpg"
+    ],
+    "folder_slug_decision": "Observed English thread name lowercased; no invented voice-to-text name"
+  },
+  "issues": [
+    "EQ-SI-018",
+    "EQ-SI-019",
+    "EQ-SI-022"
+  ],
+  "review_queue": [],
+  "domain_gaps": [],
+  "quality": {
+    "originals_sha256_verified": true,
+    "originals_full_and_untouched": true,
+    "crop_count": 8,
+    "visual_qa": "PASS_SOURCE_LIMITED",
+    "image_only_extraction": [
+      "piece stats",
+      "2/4/6 raw bonuses",
+      "effect percentages/durations/wording",
+      "eight piece artworks"
+    ],
+    "missing_information": [
+      "R1 Equipment source, if that set has R1",
+      "Original release date / platform",
+      "Explicit omitted fields recorded as null / UNKNOWN"
+    ],
+    "application_data_used_to_fill_missing_values": false
+  },
+  "source_metadata_index": "sources/source-register.json",
+  "review_resolutions": [
+    {
+      "id": "EQ-RQ-019",
+      "status": "RESOLVED",
+      "authority": "DIRECT_USER_CLARIFICATION",
+      "evidence_file": "../../reconciliations/batch-03-user-clarifications/user-clarifications.json"
+    }
+  ],
+  "semantic_reconciliation": {
+    "id": "equipment-batch-03-user-reconciliation",
+    "date": "2026-10-02",
+    "status": "RESOLVED",
+    "evidence_file": "../../reconciliations/batch-03-user-clarifications/user-clarifications.json",
+    "raw_wording_preserved": true,
+    "images_crops_and_attachment_provenance_preserved": true,
+    "piece_stats_preserved": true
+  }
+}

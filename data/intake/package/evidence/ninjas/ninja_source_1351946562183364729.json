@@ -1,0 +1,1285 @@
+{
+  "release_month": 2,
+  "release_year": 2022,
+  "release_order_name": "Hyakki Sasori",
+  "user_seed_name": "Hyakki Sasori",
+  "intake_name": "Hyakki Sasori",
+  "role": "Supporter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457448641003720",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457448641003720",
+      "posted_at": "2025-10-16T18:59:55.212Z",
+      "raw_English_line": "Hyakki Sasori (February 2022)"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351946562183364729",
+      "message_id": "1352372496573399262",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946562183364729/1352372496573399262",
+      "posted_at": "2025-03-20T20:05:29.049Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351946562183364729",
+      "message_id": "1356387869505097871",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946562183364729/1356387869505097871",
+      "posted_at": "2025-03-31T22:01:08.558Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351946562183364729",
+      "message_id": "1356387922403655873",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946562183364729/1356387922403655873",
+      "posted_at": "2025-03-31T22:01:21.170Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "unknown-4.png",
+      "relative_path": "sources\\unknown-4.png",
+      "message_id": "1356387869505097871",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946562183364729/1356387869505097871",
+      "posted_at": "2025-03-31T22:01:08.558Z",
+      "attachment_id": "1356387869668671568",
+      "download_url": "https://cdn.discordapp.com/attachments/1351946562183364729/1356387869668671568/unknown-4.png?ex=6ac0d264&is=6abf80e4&hm=d536620532e7624febd65e714f983fdfa2d03eb5272accb9e00b3b3bac64be45&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351946562183364729/1356387869668671568/unknown-4.png",
+      "sha256": "3dec165e5f960742806b8f88f617b562d1c7799497495b45d6c0a396ffbf9b87",
+      "bytes": 195338,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\unknown-4.png",
+      "format": "PNG",
+      "width": 391,
+      "height": 384,
+      "frames": 1
+    },
+    {
+      "filename": "Sasori_Satk.gif",
+      "relative_path": "skill\\Sasori_Satk.gif",
+      "message_id": "1356387922403655873",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946562183364729/1356387922403655873",
+      "posted_at": "2025-03-31T22:01:21.170Z",
+      "attachment_id": "1356387921980035082",
+      "download_url": "https://cdn.discordapp.com/attachments/1351946562183364729/1356387921980035082/Sasori_Satk.gif?ex=6ac0d271&is=6abf80f1&hm=f8eaaa3a264800a9316d42a89fc70f17c5988371efc01909e00ca17527f8d400&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351946562183364729/1356387921980035082/Sasori_Satk.gif",
+      "sha256": "fa60aeeb5c17ead491b538e80f43a60a0b23a9dab282324b1c6ab6b37b0a1297",
+      "bytes": 21080813,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Sasori_Satk.gif",
+      "format": "GIF",
+      "width": 1258,
+      "height": 648,
+      "frames": 118
+    }
+  ],
+  "unresolved_review_items": [
+    "U2020-03"
+  ],
+  "domain_gaps": [
+    "DG-01",
+    "DG-03",
+    "DG-05",
+    "DG-14",
+    "DG-26",
+    "DG-32",
+    "DG-34",
+    "DG-35",
+    "DG-37",
+    "DG-22"
+  ],
+  "source_issues": [
+    "S2022-02",
+    "S2022-07",
+    "S2022-10",
+    "S2022-14"
+  ],
+  "thread_name": "Hyakki Sasori",
+  "thread_id": "1351946562183364729",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900359312015431",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1352372496573399262",
+      "postedAt": "2025-03-20T20:05:29.049Z",
+      "downloads": [],
+      "messageLink": "https://discord.com/channels/606786856411201566/1351946562183364729/1352372496573399262",
+      "raw_English_file": "sources\\1352372496573399262-raw-English.txt",
+      "sha256": "c29c411de916a78a6489c4db63c594e2d876e29f77fa9fefb7addc54801f3005",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "ninja": "Hyakki Sasori",
+      "release_year": 2022,
+      "release_month": 2,
+      "role": "Supporter",
+      "line": 2,
+      "raw_English": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 60% avoid injury.",
+      "message_id": "1352372496573399262",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946562183364729/1352372496573399262",
+      "raw_English_file": "Supporter\\Hyakki Sasori\\sources\\1352372496573399262-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "pilot"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "chakra",
+          "canonical_concept": "Chakra",
+          "identity": "stat:chakra",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER"
+      },
+      "percent_literals": [
+        "60%",
+        "92%",
+        "70%",
+        "60%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Hyakki Sasori",
+      "release_year": 2022,
+      "release_month": 2,
+      "role": "Supporter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 116%.",
+      "message_id": "1352372496573399262",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946562183364729/1352372496573399262",
+      "raw_English_file": "Supporter\\Hyakki Sasori\\sources\\1352372496573399262-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER"
+      },
+      "percent_literals": [
+        "116%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Hyakki Sasori",
+      "release_year": 2022,
+      "release_month": 2,
+      "role": "Supporter",
+      "line": 4,
+      "raw_English": "Increases thunder chakra allies' attack by 30% and punch rate by 20%.",
+      "message_id": "1352372496573399262",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946562183364729/1352372496573399262",
+      "raw_English_file": "Supporter\\Hyakki Sasori\\sources\\1352372496573399262-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "thunder chakra",
+          "canonical_concept": "Thunder",
+          "identity": "Nature THUNDER",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "Existing Nature enum / cumulative Intake"
+        },
+        {
+          "raw_term": "punch rate",
+          "canonical_concept": "Punch Rate",
+          "identity": "stat:punch_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Generic Attack modifies Physical Attack and Strategy Attack; preserve target/value without application propagation.",
+          "evidence": "confirmed domain / DG-01",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER"
+      },
+      "percent_literals": [
+        "30%",
+        "20%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Hyakki Sasori",
+      "release_year": 2022,
+      "release_month": 2,
+      "role": "Supporter",
+      "line": 5,
+      "raw_English": "Decreases inactivated chakra enemies' immunity to cc by 20%, earth chakra enemies' avoid injury by 30%, and fire chakra enemies' dot damage by 30% (poison, ignite, power loss, orochi poison, vein damage, bleed, split, unification, safeguard, burst, scorching flame, incinerate each by 30% growth rate).",
+      "message_id": "1352372496573399262",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946562183364729/1352372496573399262",
+      "raw_English_file": "Supporter\\Hyakki Sasori\\sources\\1352372496573399262-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "inactivated chakra",
+          "canonical_concept": "Inactive Chakra",
+          "identity": "Nature NONE",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "C2021-11"
+        },
+        {
+          "raw_term": "scorching flame",
+          "canonical_concept": "Scorching Flame",
+          "identity": "status:scorching_flame",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "orochi poison",
+          "canonical_concept": "Orochi Poison",
+          "identity": "status:orochi_poison",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "pilot"
+        },
+        {
+          "raw_term": "earth chakra",
+          "canonical_concept": "Earth",
+          "identity": "Nature EARTH",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "Existing Nature enum / cumulative Intake"
+        },
+        {
+          "raw_term": "vein damage",
+          "canonical_concept": "Vein Damage",
+          "identity": "status:vein_damage",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "unification",
+          "canonical_concept": "Unification",
+          "identity": "status:unification",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "fire chakra",
+          "canonical_concept": "Fire",
+          "identity": "Nature FIRE",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "Existing Nature enum / cumulative Intake"
+        },
+        {
+          "raw_term": "incinerate",
+          "canonical_concept": "Incinerate",
+          "identity": "status:incinerate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "power loss",
+          "canonical_concept": "Power Loss",
+          "identity": "status:power_loss",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "safeguard",
+          "canonical_concept": "Safeguard",
+          "identity": "status:safeguard",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "poison",
+          "canonical_concept": "Poison",
+          "identity": "status:poison",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "ignite",
+          "canonical_concept": "Ignite",
+          "identity": "status:ignite",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "bleed",
+          "canonical_concept": "Bleed",
+          "identity": "status:bleed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "split",
+          "canonical_concept": "Split",
+          "identity": "status:split",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "burst",
+          "canonical_concept": "Burst",
+          "identity": "status:burst",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Named DoT is periodic source-Attack damage at affected turn; preserve coefficient/duration. Incinerate uncleansable; listed Poison/Bleed/Unification/Burst cleansable. Poisonous Wind is a distinct status.",
+          "evidence": "K20 / Guide",
+          "knowledge_status": "CONFIRMED"
+        },
+        {
+          "interpretation": "Outgoing component coefficient changes by signed percentage points. DoT coefficient <=0 produces no DoT damage. Multiple-modifier ordering/stacking not inferred.",
+          "rule_id": "C2023-U22-02",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "normalized_fields": {
+        "DoT_vs_Continuous_Recovery_ordering": "UNKNOWN",
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER",
+        "component_modifier": {
+          "component": "DoT",
+          "direction": "DECREASE",
+          "raw_magnitude_percent": 30,
+          "affected_targets": "FIRE_NATURE_ENEMIES",
+          "confirmed_arithmetic_model": "COEFFICIENT_ADDITIVE_SUBTRACTIVE_PERCENTAGE_POINTS",
+          "arithmetic_knowledge": "USER_CONFIRMED_CURRENT",
+          "lower_bound": 0,
+          "negative_coefficient_handling": "EFFECTIVE_COEFFICIENT_LE_ZERO_NO_DoT_DAMAGE",
+          "stacking_order": "UNKNOWN_UNLESS_EXPLICITLY_ESTABLISHED",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          },
+          "resolved_review_item": "U2022-02"
+        }
+      },
+      "percent_literals": [
+        "20%",
+        "30%",
+        "30%",
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Hyakki Sasori",
+      "release_year": 2022,
+      "release_month": 2,
+      "role": "Supporter",
+      "line": 6,
+      "raw_English": "Immune to 10% enemy attack, 150% reflect rate, super dodge, disable, void, and poisonous wind.",
+      "message_id": "1352372496573399262",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946562183364729/1352372496573399262",
+      "raw_English_file": "Supporter\\Hyakki Sasori\\sources\\1352372496573399262-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "poisonous wind",
+          "canonical_concept": "Poisonous Wind",
+          "identity": "status:poisonous_wind",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "super dodge",
+          "canonical_concept": "Super Dodge",
+          "identity": "status:super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "disable",
+          "canonical_concept": "Petrification",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "C2021-05"
+        },
+        {
+          "raw_term": "void",
+          "canonical_concept": "Void",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "ROLE_SOURCE_CONFIRMED",
+          "evidence": "C2022-01"
+        },
+        {
+          "raw_term": "150% reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "pilot confirmed reflect wording"
+        },
+        {
+          "raw_term": "Immune to 10% enemy attack",
+          "canonical_concept": "Weaken Enemy Attack",
+          "identity": "stat:weaken_enemy_attack",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "PROJECT_EXISTING exact alias"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {},
+      "percent_literals": [
+        "10%",
+        "150%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Hyakki Sasori",
+      "release_year": 2022,
+      "release_month": 2,
+      "role": "Supporter",
+      "line": 10,
+      "raw_English": "Increases block rate by 30% (can exceed cap). Immune to charm.",
+      "message_id": "1352372496573399262",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946562183364729/1352372496573399262",
+      "raw_English_file": "Supporter\\Hyakki Sasori\\sources\\1352372496573399262-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "block rate",
+          "canonical_concept": "Block Rate",
+          "identity": "stat:block_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "charm",
+          "canonical_concept": "Charm",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "K07"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "CC chance is base before Control Rate/CC Resistance, independent per target/status; values such as150% Charm stay unclamped.",
+          "evidence": "K05 / C2021-05 / Guide",
+          "knowledge_status": "CONFIRMED"
+        },
+        {
+          "rule_id": "C2022-R09",
+          "interpretation": "Successful normal Block mitigates33% incoming DIRECT DAMAGE, leaving67% of that component before any applicable later mechanics. Old approximately10% remaining rule is SUPERSEDED. Block Rate/S.Attack/S.Block unchanged.",
+          "knowledge_status": "GUIDE_CONFIRMED",
+          "evidence": "batches/2022/reconciliation/confirmed-rules.json#C2022-R09",
+          "provenance": {
+            "knowledge_status": "GUIDE_CONFIRMED",
+            "source": "Direct user clarification",
+            "phase": "2022 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              12,
+              20
+            ],
+            "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+          }
+        }
+      ],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER",
+        "CC_components": [
+          {
+            "canonical_status": "Charm",
+            "removal_policy": "UNCLEANSEABLE",
+            "known_behavior": "SELF_ATTACK / SOURCE_SPECIFIC_MODIFIERS"
+          }
+        ],
+        "CC_roll_scope": "INDEPENDENT_PER_TARGET_AND_STATUS",
+        "CC_base_chance_literals": []
+      },
+      "percent_literals": [
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Hyakki Sasori",
+      "release_year": 2022,
+      "release_month": 2,
+      "role": "Supporter",
+      "line": 16,
+      "raw_English": "90% rate to void enemies for 2 rounds (void: avoids receiving skill damage but not normal attack damage. Cannot be cleansed).",
+      "message_id": "1352372496573399262",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946562183364729/1352372496573399262",
+      "raw_English_file": "Supporter\\Hyakki Sasori\\sources\\1352372496573399262-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "void",
+          "canonical_concept": "Void",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "ROLE_SOURCE_CONFIRMED",
+          "evidence": "C2022-01"
+        },
+        {
+          "raw_term": "void",
+          "canonical_concept": "Void",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "ROLE_SOURCE_CONFIRMED",
+          "evidence": "C2022-01"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "C2022-R10",
+          "interpretation": "Independent uncleansable identity;90% base application and2rounds. Affected ninja can act and activate Special, but its direct Special Skill damage is suppressed. Normal direct damage and attached Pierce/DoT/secondary damage are not automatically suppressed. No Super Dodge/S-Super Dodge alias or generic CC/CC-free/CC Resistance interactions inferred.",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "evidence": "batches/2022/reconciliation/confirmed-rules.json#C2022-R10",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification",
+            "phase": "2022 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              13
+            ],
+            "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+          }
+        }
+      ],
+      "normalized_fields": {
+        "status": "Void",
+        "removal_policy": "UNCLEANSEABLE",
+        "explicit_duration_rounds": 2,
+        "base_application_chance_percent": 90,
+        "suppression_owner": "AFFECTED_NINJA",
+        "suppressed_component": "OUTGOING_SPECIAL_SKILL_DIRECT_DAMAGE",
+        "blocks_turn": false,
+        "blocks_Special_activation": false,
+        "normal_direct_damage_suppressed": false,
+        "attached_Pierce_DoT_secondary_suppression": false,
+        "CC_family": "NOT_ESTABLISHED",
+        "CC_resistance_interaction": "NOT_INFERRED",
+        "CC_free_interaction": "NOT_INFERRED"
+      },
+      "percent_literals": [
+        "90%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Hyakki Sasori",
+      "release_year": 2022,
+      "release_month": 2,
+      "role": "Supporter",
+      "line": 17,
+      "raw_English": "90% rate to wind bound enemies for 2 rounds.",
+      "message_id": "1352372496573399262",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946562183364729/1352372496573399262",
+      "raw_English_file": "Supporter\\Hyakki Sasori\\sources\\1352372496573399262-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "wind bound",
+          "canonical_concept": "Wind Bound",
+          "identity": "status:wind_bound",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "CC chance is base before Control Rate/CC Resistance, independent per target/status; values such as150% Charm stay unclamped.",
+          "evidence": "K05 / C2021-05 / Guide",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "explicit_duration_rounds": 2,
+        "CC_components": [
+          {
+            "canonical_status": "Wind Bound",
+            "removal_policy": "UNCLEANSEABLE",
+            "known_behavior": "GUIDE_CONFIRMED_CC"
+          }
+        ],
+        "CC_roll_scope": "INDEPENDENT_PER_TARGET_AND_STATUS",
+        "CC_base_chance_literals": [
+          "90"
+        ]
+      },
+      "percent_literals": [
+        "90%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Hyakki Sasori",
+      "release_year": 2022,
+      "release_month": 2,
+      "role": "Supporter",
+      "line": 18,
+      "raw_English": "Allies enter soul imprisonment (unable to restore fury, increases cc rate by 15%, resistance to cc by 15%. Cannot be cleansed).",
+      "message_id": "1352372496573399262",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946562183364729/1352372496573399262",
+      "raw_English_file": "Supporter\\Hyakki Sasori\\sources\\1352372496573399262-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "soul imprisonment",
+          "canonical_concept": "Soul Imprisonment",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "ROLE_SOURCE_CONFIRMED",
+          "evidence": "C2022-02"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Applied historical buff/debuff omitted duration defaults2rounds; explicit source overrides. Not a timed rewrite of intrinsic/passive stat rings.",
+          "evidence": "C2021-13",
+          "knowledge_status": "CONFIRMED"
+        },
+        {
+          "interpretation": "Fury changes are resource amounts; no reset/consumption invented.",
+          "evidence": "K26",
+          "knowledge_status": "CONFIRMED"
+        },
+        {
+          "rule_id": "C2022-R11",
+          "interpretation": "Independent uncleansable identity, not Imprison/Forbid Fury/Curse alias. Control Rate+15pp and CC Resistance+15pp; default2rounds. Fury cannot increase from ANY ordinary source, including normal+50,critical normal+100,ADD/RESTORE or other ordinary gains, while active; only future explicitly documented exceptions may override.",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "evidence": "batches/2022/reconciliation/confirmed-rules.json#C2022-R11",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification",
+            "phase": "2022 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              14
+            ],
+            "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+          }
+        }
+      ],
+      "normalized_fields": {
+        "status": "Soul Imprisonment",
+        "control_rate_pp": 15,
+        "cc_resistance_pp": 15,
+        "removal_policy": "UNCLEANSEABLE",
+        "fury_restriction": "FORBID_ALL_ORDINARY_FURY_GAINS",
+        "default_duration_rounds": 2,
+        "duration_provenance": "USER_CONFIRMED C2021-13",
+        "ordinary_Fury_gain_sources_blocked": [
+          "NORMAL_BASIC_ATTACK_50",
+          "CRITICAL_NORMAL_BASIC_ATTACK_100",
+          "ADD_FURY",
+          "RESTORE_FURY",
+          "OTHER_ORDINARY_GAINS"
+        ]
+      },
+      "percent_literals": [
+        "15%",
+        "15%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Hyakki Sasori",
+      "release_year": 2022,
+      "release_month": 2,
+      "role": "Supporter",
+      "line": 20,
+      "raw_English": "Gives thunder chakra allies heal state of 90% rate.",
+      "message_id": "1352372496573399262",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946562183364729/1352372496573399262",
+      "raw_English_file": "Supporter\\Hyakki Sasori\\sources\\1352372496573399262-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "thunder chakra",
+          "canonical_concept": "Thunder",
+          "identity": "Nature THUNDER",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "Existing Nature enum / cumulative Intake"
+        },
+        {
+          "raw_term": "heal state",
+          "canonical_concept": "Continuous Recovery",
+          "identity": null,
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "evidence": "batches/2022/reconciliation/confirmed-rules.json#C2022-R02"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Applied historical buff/debuff omitted duration defaults2rounds; explicit source overrides. Not a timed rewrite of intrinsic/passive stat rings.",
+          "evidence": "C2021-13",
+          "knowledge_status": "CONFIRMED"
+        },
+        {
+          "interpretation": "Continuous Recovery is cleansable by default; original-applier Attack coefficient and stated duration retained. Explicit non-removable wording overrides. DoT ordering remains UNKNOWN.",
+          "rule_id": "C2023-U20-06",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "normalized_fields": {
+        "default_duration_rounds": 2,
+        "duration_provenance": "USER_CONFIRMED C2021-13",
+        "status": "Continuous Recovery",
+        "coefficient_percent": 90,
+        "healing_basis": "ORIGINAL_APPLIER_ATTACK",
+        "healing_source": "Hyakki Sasori",
+        "removal_policy": "CLEANSABLE",
+        "turn_start_ordering": "UNKNOWN",
+        "removal_default_exception": "Explicit source non-removable clause overrides",
+        "removal_provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        },
+        "ordering_recollection": {
+          "knowledge_status": "USER_PROVISIONAL",
+          "interpretation": "DoT before Continuous Recovery",
+          "canonical": false,
+          "provenance": {
+            "knowledge_status": "USER_PROVISIONAL",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      },
+      "percent_literals": [
+        "90%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Hyakki Sasori",
+      "release_year": 2022,
+      "release_month": 2,
+      "role": "Supporter",
+      "line": 21,
+      "raw_English": "Gives ally assaulters/vanguard shatter storm for 2 rounds.",
+      "message_id": "1352372496573399262",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946562183364729/1352372496573399262",
+      "raw_English_file": "Supporter\\Hyakki Sasori\\sources\\1352372496573399262-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "shatter storm",
+          "canonical_concept": "Shatter Storm",
+          "identity": "status:shatter_storm",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {
+        "explicit_duration_rounds": 2
+      },
+      "percent_literals": [],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Hyakki Sasori",
+      "release_year": 2022,
+      "release_month": 2,
+      "role": "Supporter",
+      "line": 26,
+      "raw_English": "90% rate to imprison enemies for 2 rounds.",
+      "message_id": "1352372496573399262",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946562183364729/1352372496573399262",
+      "raw_English_file": "Supporter\\Hyakki Sasori\\sources\\1352372496573399262-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "imprison",
+          "canonical_concept": "Imprison",
+          "identity": "status:imprison",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "CC chance is base before Control Rate/CC Resistance, independent per target/status; values such as150% Charm stay unclamped.",
+          "evidence": "K05 / C2021-05 / Guide",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "explicit_duration_rounds": 2,
+        "CC_components": [
+          {
+            "canonical_status": "Imprison",
+            "removal_policy": "UNCLEANSEABLE",
+            "known_behavior": "GUIDE_CONFIRMED_CC"
+          }
+        ],
+        "CC_roll_scope": "INDEPENDENT_PER_TARGET_AND_STATUS",
+        "CC_base_chance_literals": [
+          "90"
+        ]
+      },
+      "percent_literals": [
+        "90%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Hyakki Sasori",
+      "release_year": 2022,
+      "release_month": 2,
+      "role": "Supporter",
+      "line": 27,
+      "raw_English": "Poisons enemies with 120% rate for 3 rounds.",
+      "message_id": "1352372496573399262",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946562183364729/1352372496573399262",
+      "raw_English_file": "Supporter\\Hyakki Sasori\\sources\\1352372496573399262-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [],
+      "normalized_fields": {
+        "explicit_duration_rounds": 3
+      },
+      "percent_literals": [
+        "120%"
+      ],
+      "duration_literal": [
+        "for 3 rounds"
+      ]
+    },
+    {
+      "ninja": "Hyakki Sasori",
+      "release_year": 2022,
+      "release_month": 2,
+      "role": "Supporter",
+      "line": 29,
+      "raw_English": "Gives ally vanguard/assaulters fury shield for 3 rounds.",
+      "message_id": "1352372496573399262",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946562183364729/1352372496573399262",
+      "raw_English_file": "Supporter\\Hyakki Sasori\\sources\\1352372496573399262-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "fury shield",
+          "canonical_concept": "Fury Shield",
+          "identity": "status:fury_shield",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Fury changes are resource amounts; no reset/consumption invented.",
+          "evidence": "K26",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "explicit_duration_rounds": 3
+      },
+      "percent_literals": [],
+      "duration_literal": [
+        "for 3 rounds"
+      ]
+    },
+    {
+      "ninja": "Hyakki Sasori",
+      "release_year": 2022,
+      "release_month": 2,
+      "role": "Supporter",
+      "line": 30,
+      "raw_English": "Decreases enemies' counter rate by 40% and healing rate by 50% for 3 rounds.",
+      "message_id": "1352372496573399262",
+      "message_link": "https://discord.com/channels/606786856411201566/1351946562183364729/1352372496573399262",
+      "raw_English_file": "Supporter\\Hyakki Sasori\\sources\\1352372496573399262-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "healing rate",
+          "canonical_concept": "Healing Rate",
+          "identity": "stat:healing_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "counter rate",
+          "canonical_concept": "Counter Rate",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "K21"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {
+        "explicit_duration_rounds": 3
+      },
+      "percent_literals": [
+        "40%",
+        "50%"
+      ],
+      "duration_literal": [
+        "for 3 rounds"
+      ]
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900359312015431",
+    "thread_id": "1351946562183364729",
+    "thread_name": "Hyakki Sasori",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900359312015431/1351946562183364729",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356332481661501571",
+      "postedAt": "2025-03-31T18:21:03.067Z",
+      "downloads": [],
+      "excludedLanguage": "Spanish duplicate",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351946562183364729/1356332481661501571"
+    },
+    {
+      "messageId": "1356332486702927982",
+      "postedAt": "2025-03-31T18:21:04.269Z",
+      "downloads": [],
+      "excludedLanguage": "Spanish duplicate",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351946562183364729/1356332486702927982"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1:"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "core_source_set": "COMPLETE",
+    "separate_awakening_image": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "skill_name": "PARTIAL / MISSING_INDIVIDUAL_NAMES",
+    "talent_name": "FOUND",
+    "talent_awakening": "FOUND",
+    "skill_awakening": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "source_parameter_completeness": "AS_STATED"
+  },
+  "portrait": {
+    "status": "EXTRACTED",
+    "relative_path": "portrait\\Hyakki Sasori portrait.png",
+    "source_relative_path": "sources\\unknown-4.png",
+    "source_sha256": "3dec165e5f960742806b8f88f617b562d1c7799497495b45d6c0a396ffbf9b87",
+    "sha256": "80a895ac491f20d118ee9e52ab62e05e82484d19e690e1b4e66c7eeacd5b1a61",
+    "crop_box": [
+      27,
+      29,
+      104,
+      94
+    ],
+    "method": "Individual visual inspection; crop without resizing; original untouched.",
+    "derivative": true
+  },
+  "image_reading": {
+    "name": "Hyakki Sasori",
+    "type": "Genjutsu",
+    "formation": "Support",
+    "talent": "Red Secret Technique",
+    "skill_visible": "Puppets : Hyakki no Sen",
+    "skill_visibility": "TRUNCATED",
+    "bio": "Fine art, it is something wonderful and eternal beauty!",
+    "language": "English",
+    "rating": "SSS",
+    "source": "Other",
+    "source_relative_path": "sources\\unknown-4.png",
+    "source_message_link": "https://discord.com/channels/606786856411201566/1351946562183364729/1356387869505097871",
+    "source_sha256": "3dec165e5f960742806b8f88f617b562d1c7799497495b45d6c0a396ffbf9b87",
+    "reading_method": "Manual visual transcription; original authoritative; line wraps omitted in biography transcription, clipped strings remain clipped.",
+    "base_stats": {
+      "Force": 25000,
+      "Chakra": 38000,
+      "Agility": 40000,
+      "HP": 420000
+    },
+    "growth_rates": {
+      "Force": 25,
+      "Chakra": 38,
+      "Agility": 40,
+      "HP": 42
+    }
+  },
+  "captured_sections": [
+    {
+      "raw_heading": "Red Secret Technique",
+      "kind": "TALENT",
+      "start_line": 1,
+      "source_message": "https://discord.com/channels/606786856411201566/1351946562183364729/1352372496573399262",
+      "raw_English_file": "sources\\1352372496573399262-raw-English.txt",
+      "end_line": 8,
+      "raw_English": "Red Secret Technique\nIncreases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 60% avoid injury.\nIncreases all allies' speed by 116%.\nIncreases thunder chakra allies' attack by 30% and punch rate by 20%.\nDecreases inactivated chakra enemies' immunity to cc by 20%, earth chakra enemies' avoid injury by 30%, and fire chakra enemies' dot damage by 30% (poison, ignite, power loss, orochi poison, vein damage, bleed, split, unification, safeguard, burst, scorching flame, incinerate each by 30% growth rate).\nImmune to 10% enemy attack, 150% reflect rate, super dodge, disable, void, and poisonous wind.\n\n"
+    },
+    {
+      "raw_heading": "Talent Awakening 1:",
+      "kind": "TALENT_AWAKENING",
+      "start_line": 9,
+      "source_message": "https://discord.com/channels/606786856411201566/1351946562183364729/1352372496573399262",
+      "raw_English_file": "sources\\1352372496573399262-raw-English.txt",
+      "end_line": 13,
+      "raw_English": "Talent Awakening 1:\nIncreases block rate by 30% (can exceed cap). Immune to charm.\n\n\n"
+    },
+    {
+      "raw_heading": "Normal Skill",
+      "kind": "NORMAL_SKILL",
+      "start_line": 14,
+      "source_message": "https://discord.com/channels/606786856411201566/1351946562183364729/1352372496573399262",
+      "raw_English_file": "sources\\1352372496573399262-raw-English.txt",
+      "end_line": 23,
+      "raw_English": "Normal Skill\nAttacks enemies with 330% growth rate.\n90% rate to void enemies for 2 rounds (void: avoids receiving skill damage but not normal attack damage. Cannot be cleansed).\n90% rate to wind bound enemies for 2 rounds.\nAllies enter soul imprisonment (unable to restore fury, increases cc rate by 15%, resistance to cc by 15%. Cannot be cleansed).\nDispels 3 random enemies' buffs.\nGives thunder chakra allies heal state of 90% rate.\nGives ally assaulters/vanguard shatter storm for 2 rounds.\n\n"
+    },
+    {
+      "raw_heading": "Special Skill",
+      "kind": "SPECIAL_SKILL",
+      "start_line": 24,
+      "source_message": "https://discord.com/channels/606786856411201566/1351946562183364729/1352372496573399262",
+      "raw_English_file": "sources\\1352372496573399262-raw-English.txt",
+      "end_line": 30,
+      "raw_English": "Special Skill\nAttacks enemies with 300% growth rate.\n90% rate to imprison enemies for 2 rounds.\nPoisons enemies with 120% rate for 3 rounds.\nDispels all allies' debuffs.\nGives ally vanguard/assaulters fury shield for 3 rounds.\nDecreases enemies' counter rate by 40% and healing rate by 50% for 3 rounds."
+    }
+  ],
+  "talent_name": "Red Secret Technique",
+  "image_skill_name": "Puppets : Hyakki no Sen",
+  "base_skill_names": [],
+  "skill_variants": {
+    "labels": [
+      "Normal Skill",
+      "Special Skill"
+    ],
+    "selection": "Fury >=100 permits Special unless Silence/Seal force Normal. No simultaneous variant execution or invented reset.",
+    "knowledge_status": "USER_CONFIRMED",
+    "evidence": "K26",
+    "individual_name_assignment": "UNKNOWN; keep image name separately"
+  },
+  "residual_review_items": [
+    "U2020-03"
+  ],
+  "interpretation_status": "RECONCILED_WITH_EXPLICIT_RESIDUAL_UNKNOWNS",
+  "research_references": [
+    "batches/2022/research/2022-auxiliary-evidence.json",
+    "batches/2022/vocabulary-evidence.json",
+    "batches/2022/reconciliation/confirmed-rules.json"
+  ],
+  "raw_and_original_integrity": "SHA256_VERIFIED",
+  "confirmed_skill_name_evidence": {
+    "role_names": [],
+    "image_name": "Puppets : Hyakki no Sen",
+    "individual_Normal_Special_assignment": "UNKNOWN"
+  },
+  "resolved_review_items": [
+    "R2022-03",
+    "R2022-10",
+    "R2022-11",
+    "R2022-12",
+    "R2022-09"
+  ],
+  "partially_resolved_review_items": [],
+  "reconciliation": {
+    "run_id": "2022-RECONCILIATION-2026-10-02",
+    "date": "2026-10-02",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "knowledge_status": "USER_CONFIRMED_CURRENT",
+    "provenance_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt",
+    "confirmed_rules_file": "batches/2022/reconciliation/confirmed-rules.json",
+    "probability_decisions_file": "batches/2022/reconciliation/probability-case-decisions.json",
+    "history_file": "batches/2022/reconciliation/review-resolution-history.json",
+    "original_manifest_snapshot": "batches/2022/reconciliation/before/Supporter\\Hyakki Sasori\\manifest.json",
+    "changed_normalized_clauses": [
+      {
+        "message_id": "1352372496573399262",
+        "line": 5,
+        "raw_English_unchanged": true
+      },
+      {
+        "message_id": "1352372496573399262",
+        "line": 10,
+        "raw_English_unchanged": true
+      },
+      {
+        "message_id": "1352372496573399262",
+        "line": 16,
+        "raw_English_unchanged": true
+      },
+      {
+        "message_id": "1352372496573399262",
+        "line": 18,
+        "raw_English_unchanged": true
+      },
+      {
+        "message_id": "1352372496573399262",
+        "line": 20,
+        "raw_English_unchanged": true
+      }
+    ],
+    "active_review_questions": [
+      "U2020-03"
+    ],
+    "blocking_review_questions": 0,
+    "user_closure_acceptance": "ACCEPTED",
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "acceptance_provenance": "batches/2022/acceptance/USER-ACCEPTANCE.json",
+    "current_active_review_questions": [
+      "U2020-03"
+    ],
+    "subsequent_reconciliation_provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    }
+  },
+  "subsequent_reconciliations": [
+    {
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      },
+      "before_manifest": "batches/2023/reconciliation/before/Supporter\\Hyakki Sasori\\manifest.json",
+      "raw_and_assets_unchanged": true
+    }
+  ],
+  "review_status_reason": "Previously accepted batch remains REVIEWED. Latest 2023 user clarifications applied; active specific residuals: U2020-03. Earlier provisional decisions preserved in history."
+}

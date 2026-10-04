@@ -20,6 +20,10 @@ pub struct SummaryDto {
     pub combat_type_code: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub rating: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub release_year: Option<u16>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub release_month: Option<u8>,
     /// Awakening stages the Ninja can be resolved at, in order, starting with `BASE`.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub awakening_stages: Vec<String>,
@@ -134,6 +138,8 @@ pub fn list_catalogue(
                         .map(crate::equipment_build::enum_text)
                 }),
                 rating: ninja.and_then(|n| n.rating.clone()),
+                release_year: ninja.and_then(|n| n.release_year),
+                release_month: ninja.and_then(|n| n.release_month),
                 // A Ninja with an awakening label the engine does not know still lists; the
                 // Ninja Builder reports the problem for that Ninja when it is selected.
                 awakening_stages: ninja

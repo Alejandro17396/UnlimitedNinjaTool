@@ -1,0 +1,1129 @@
+{
+  "release_month": 9,
+  "release_year": 2020,
+  "release_order_name": "Armored Jiraiya",
+  "intake_name": "Armored Jiraiya",
+  "role": "Assaulter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457448641003720",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457448641003720",
+      "posted_at": "2025-10-16T18:59:55.212Z",
+      "raw_English_line": "Armored Jiraiya (September 2020)"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351932391379439738",
+      "message_id": "1358735653629857866",
+      "message_link": "https://discord.com/channels/606786856411201566/1351932391379439738/1358735653629857866",
+      "posted_at": "2025-04-07T09:30:23.913Z",
+      "purpose": "Reused original asset"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351932391379439738",
+      "message_id": "1358735811658645555",
+      "message_link": "https://discord.com/channels/606786856411201566/1351932391379439738/1358735811658645555",
+      "posted_at": "2025-04-07T09:31:01.590Z",
+      "purpose": "Reused original asset"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351932391379439738",
+      "message_id": "1354553078946463848",
+      "message_link": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "posted_at": "2025-03-26T20:30:20.400Z",
+      "purpose": "Reused English kit text"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "latest.png",
+      "relative_path": "sources\\latest.png",
+      "message_id": "1358735653629857866",
+      "message_link": "https://discord.com/channels/606786856411201566/1351932391379439738/1358735653629857866",
+      "posted_at": "2025-04-07T09:30:23.913Z",
+      "attachment_id": "1358735653717671946",
+      "download_url": "https://cdn.discordapp.com/attachments/1351932391379439738/1358735653717671946/latest.png?ex=6ac0226f&is=6abed0ef&hm=5fd91aca511c3f2057af64916c2dfeaf14bcd58286b22c6dfc07987ca7e135b5&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351932391379439738/1358735653717671946/latest.png",
+      "sha256": "d61bc44784bc87fc6831a82b0591db4159f9fa5a36289bc78e28d3a72c543ccf",
+      "bytes": 233720,
+      "format": "PNG",
+      "width": 391,
+      "height": 381,
+      "frames": 1,
+      "reused_from_pilot": true,
+      "original_intact": true
+    },
+    {
+      "filename": "jiraiya.gif",
+      "relative_path": "skill\\jiraiya.gif",
+      "message_id": "1358735811658645555",
+      "message_link": "https://discord.com/channels/606786856411201566/1351932391379439738/1358735811658645555",
+      "posted_at": "2025-04-07T09:31:01.590Z",
+      "attachment_id": "1358735811214053527",
+      "download_url": "https://cdn.discordapp.com/attachments/1351932391379439738/1358735811214053527/jiraiya.gif?ex=6ac02295&is=6abed115&hm=3a1f16bd1cb2fc2a8b9ceeeed334432368784553a568c74b934c845f8f1b8e0e&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351932391379439738/1358735811214053527/jiraiya.gif",
+      "sha256": "ec188006f8bbf2c8c2dc7eaf54ea9a9ad58b5919f21a776e3e01787754ad0cf2",
+      "bytes": 10298347,
+      "format": "GIF",
+      "width": 1196,
+      "height": 649,
+      "frames": 67,
+      "reused_from_pilot": true,
+      "original_intact": true
+    }
+  ],
+  "unresolved_review_items": [
+    "U2020-01"
+  ],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-03",
+    "DG-04",
+    "DG-06",
+    "DG-17"
+  ],
+  "source_issues": [
+    "SI-01",
+    "SI-09"
+  ],
+  "thread_name": "Armored Jiraiya",
+  "thread_id": "1351932391379439738",
+  "source_channel_id": "1351900295592017944",
+  "capture_date": "2026-10-02",
+  "intake_only": true,
+  "raw_sources": [
+    {
+      "messageId": "1354553078946463848",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "postedAt": "2025-03-26T20:30:20.400Z",
+      "raw_English_file": "sources\\1354553078946463848-raw-English.txt",
+      "sha256": "35a84ccd4e8bf1a5268d7c4522c71745e5ee08319d94d127366ade8d4cd46a71",
+      "reused_from_pilot": true
+    }
+  ],
+  "portrait": {
+    "relativePath": "portrait\\Armored Jiraiya-portrait.png",
+    "sourceRelativePath": "sources\\latest.png",
+    "sourceSha256": "d61bc44784bc87fc6831a82b0591db4159f9fa5a36289bc78e28d3a72c543ccf",
+    "cropBoxLeftTopRightBottom": [
+      26,
+      25,
+      103,
+      92
+    ],
+    "method": "Individually inspected image; pixel crop without resampling.",
+    "sha256": "f3121a07f3b7f357a1560fb61bda664f24429a3d57a712f00337956883f9ac04",
+    "width": 77,
+    "height": 67
+  },
+  "raw_section_headings": [
+    "NinpNeedle Jiz",
+    "Talent Awakening 1",
+    "Summoning: Toad Shop"
+  ],
+  "normalized_notes": [
+    {
+      "raw_term": "Force",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:force",
+      "category": "ATTRIBUTE",
+      "raw_English": "Increases self agility, hp, and force (60%), 86% speed, 75% damage rate, and 55% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Agility",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:agility",
+      "category": "ATTRIBUTE",
+      "raw_English": "Increases self agility, hp, and force (60%), 86% speed, 75% damage rate, and 55% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases self agility, hp, and force (60%), 86% speed, 75% damage rate, and 55% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases all allies' speed by 112%, and damage rate by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 3,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases all allies' attack by 30%, and speed by 20% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 18,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases self agility, hp, and force (60%), 86% speed, 75% damage rate, and 55% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "Decreases the highest hp enemy's defenses by 80% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 19,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:attack",
+      "category": "RATE_STAT",
+      "raw_English": "Increases self attack by 10%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 6,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:attack",
+      "category": "RATE_STAT",
+      "raw_English": "Increases male allies' attack by 25%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 12,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:attack",
+      "category": "RATE_STAT",
+      "raw_English": "Increases all allies' attack by 30%, and speed by 20% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 18,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Damage Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:damage_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases self agility, hp, and force (60%), 86% speed, 75% damage rate, and 55% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Damage Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:damage_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases all allies' speed by 112%, and damage rate by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 3,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Final Damage",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:final_damage",
+      "category": "RATE_STAT",
+      "raw_English": "Increases all allies' final damage by 40%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 4,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Control Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:control_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Immune to 50% control rate, 170% reflect rate, super dodge, s-super dodge, fury reduction, and death seed.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 7,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Control Resistance",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:control_resistance",
+      "category": "RATE_STAT",
+      "raw_English": "Decreases female enemies' defenses and control resistance by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 11,
+      "evidence": "Explicit alias in current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Aid Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:aid_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Decreases enemies' counter rate by 30%, and aid rate by 40%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 5,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Incinerate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:incinerate",
+      "category": "STATUS",
+      "raw_English": "Applies enemies collapse with 90% rate and incinerate with 120% rate for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 16,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "S-Super Dodge",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:s_super_dodge",
+      "category": "STATUS",
+      "raw_English": "Immune to 50% control rate, 170% reflect rate, super dodge, s-super dodge, fury reduction, and death seed.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 7,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "removal_policy": "UNCLEANSABLE_UNDER_NORMAL_CONDITIONS",
+        "protection_rule": "K17",
+        "not_Dodge_Rate": true
+      }
+    },
+    {
+      "raw_term": "Death Seed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:death_seed",
+      "category": "STATUS",
+      "raw_English": "Immune to 50% control rate, 170% reflect rate, super dodge, s-super dodge, fury reduction, and death seed.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 7,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Avoid Injury",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:avoid_injury",
+      "category": "STAT",
+      "raw_English": "Increases self agility, hp, and force (60%), 86% speed, 75% damage rate, and 55% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 2,
+      "evidence": "Explicit user confirmation; pilot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "penetration damage",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "PIERCE",
+      "category": "DAMAGE_TYPE",
+      "raw_English": "Deals 45% penetration damage to enemy female ninjas.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 17,
+      "evidence": "Application glossary and official Guide.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Immune to X% control rate",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:control_resistance",
+      "raw_English": "Immune to 50% control rate, 170% reflect rate, super dodge, s-super dodge, fury reduction, and death seed.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 7,
+      "evidence": "Current registered immunity-to-percentage alias; user/pilot distinction from CC-free."
+    },
+    {
+      "raw_term": "Immune to X% reflect rate",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:reflect_resistance",
+      "raw_English": "Immune to 50% control rate, 170% reflect rate, super dodge, s-super dodge, fury reduction, and death seed.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 7,
+      "evidence": "Registered resistance wording; bare reflecting damage is not remapped."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Attack affects Physical Attack and Strategy Attack; specific Attack stats affect only themselves.",
+      "domain_gap": "DG-01",
+      "raw_English": "Increases self attack by 10%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 6,
+      "evidence": "User batch instruction 25; pilot/application audit.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Attack affects Physical Attack and Strategy Attack; specific Attack stats affect only themselves.",
+      "domain_gap": "DG-01",
+      "raw_English": "Increases male allies' attack by 25%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 12,
+      "evidence": "User batch instruction 25; pilot/application audit.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Attack affects Physical Attack and Strategy Attack; specific Attack stats affect only themselves.",
+      "domain_gap": "DG-01",
+      "raw_English": "Increases all allies' attack by 30%, and speed by 20% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 18,
+      "evidence": "User batch instruction 25; pilot/application audit.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Defense",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Defense affects Physical Defense and Strategy Defense.",
+      "domain_gap": "DG-02",
+      "raw_English": "Decreases female enemies' defenses and control resistance by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 11,
+      "evidence": "User batch instruction 25.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Defense",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Defense affects Physical Defense and Strategy Defense.",
+      "domain_gap": "DG-02",
+      "raw_English": "Decreases the highest hp enemy's defenses by 80% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 19,
+      "evidence": "User batch instruction 25.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Counter Rate",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Crit Rate determines Crit probability; Counter Rate directly opposes it. Historical example 90% Crit and 90% Counter gives no effective Crit chance. Normal Crit cap 90%; cap-exceeding mechanics exist. Counter Rate is independent from Block, Reflect and Punch.",
+      "domain_gap": "DG-03",
+      "raw_English": "Decreases enemies' counter rate by 30%, and aid rate by 40%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 5,
+      "evidence": "User confirmation, pilot; Guide counter increase/reduction labels.",
+      "knowledge_status": "USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Male / Female",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Gender-based selection/conditions, not stats/statuses.",
+      "domain_gap": "DG-04",
+      "raw_English": "Decreases female enemies' defenses and control resistance by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 11,
+      "evidence": "User confirmation; current crates/domain/src/lib.rs read-only.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Male / Female",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Gender-based selection/conditions, not stats/statuses.",
+      "domain_gap": "DG-04",
+      "raw_English": "Increases male allies' attack by 25%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 12,
+      "evidence": "User confirmation; current crates/domain/src/lib.rs read-only.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Male / Female",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Gender-based selection/conditions, not stats/statuses.",
+      "domain_gap": "DG-04",
+      "raw_English": "Deals 45% penetration damage to enemy female ninjas.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 17,
+      "evidence": "User confirmation; current crates/domain/src/lib.rs read-only.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Collapse",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Cleansable; affected ninja loses its turn. Keep this status identity distinct.",
+      "domain_gap": "DG-06",
+      "raw_English": "Applies enemies collapse with 90% rate and incinerate with 120% rate for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 16,
+      "evidence": "https://discord.com/channels/606786856411201566/1068576616122429610/1074299618201980968; explicit user confirmation.",
+      "knowledge_status": "USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "HP comparison / highest HP",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-02",
+      "raw_English": "Decreases the highest hp enemy's defenses by 80% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 19,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Both rank by CURRENT ABSOLUTE HP. Exact tie-break UNKNOWN. No percentage tie-break is adopted.",
+      "review_resolution_status": "PARTIALLY_RESOLVED",
+      "active_review_questions": [
+        "U2020-01"
+      ],
+      "reconciliation_rule": "K02",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          3
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "CC application rate and roll scope",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-05",
+      "raw_English": "Applies enemies collapse with 90% rate and incinerate with 120% rate for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "raw_line": 16,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Stated rate is BASE APPLICATION CHANCE before Control Rate and CC Resistance. Each target and each different status on a target rolls independently. Preserve chance, status, target and duration; no final CC formula is implemented.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K05",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          6
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "Exact HP ties / equality",
+      "classification": "NEEDS_REVIEW",
+      "knowledge_status": "UNKNOWN",
+      "current_mapping": null,
+      "active_review_item": "U2020-01",
+      "parent_review_item": "R2020-02",
+      "raw_English": "Decreases the highest hp enemy's defenses by 80% for 2 rounds.",
+      "raw_line": 19,
+      "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "note": "Exact ranked highest/lowest HP tie-break is UNKNOWN. Equal-HP behavior of Naraka's higher/lower comparison is not explicitly established; no tie/equality bonus invented."
+    }
+  ],
+  "pilot_reference": "<local>\\UnlimitedNinjaIntake\\discord-pilot-ninjas\\Assaulter\\Armored Jiraiya\\manifest.json",
+  "pilot_reuse_verification": {
+    "files": [
+      {
+        "pilot_path": "<local>\\UnlimitedNinjaIntake\\discord-pilot-ninjas\\Assaulter\\Armored Jiraiya\\sources\\latest.png",
+        "intake_path": "<local>\\UnlimitedNinjaIntake\\ninjas\\Assaulter\\Armored Jiraiya\\sources\\latest.png",
+        "sha256": "d61bc44784bc87fc6831a82b0591db4159f9fa5a36289bc78e28d3a72c543ccf"
+      },
+      {
+        "pilot_path": "<local>\\UnlimitedNinjaIntake\\discord-pilot-ninjas\\Assaulter\\Armored Jiraiya\\skill\\jiraiya.gif",
+        "intake_path": "<local>\\UnlimitedNinjaIntake\\ninjas\\Assaulter\\Armored Jiraiya\\skill\\jiraiya.gif",
+        "sha256": "ec188006f8bbf2c8c2dc7eaf54ea9a9ad58b5919f21a776e3e01787754ad0cf2"
+      },
+      {
+        "pilot_path": "<local>\\UnlimitedNinjaIntake\\discord-pilot-ninjas\\Assaulter\\Armored Jiraiya\\portrait\\Armored Jiraiya-portrait.png",
+        "intake_path": "<local>\\UnlimitedNinjaIntake\\ninjas\\Assaulter\\Armored Jiraiya\\portrait\\Armored Jiraiya-portrait.png",
+        "sha256": "f3121a07f3b7f357a1560fb61bda664f24429a3d57a712f00337956883f9ac04"
+      },
+      {
+        "pilot_path": "<local>\\UnlimitedNinjaIntake\\discord-pilot-ninjas\\Assaulter\\Armored Jiraiya\\sources\\1354553078946463848-raw-English.txt",
+        "intake_path": "<local>\\UnlimitedNinjaIntake\\ninjas\\Assaulter\\Armored Jiraiya\\sources\\1354553078946463848-raw-English.txt",
+        "sha256": "35a84ccd4e8bf1a5268d7c4522c71745e5ee08319d94d127366ade8d4cd46a71"
+      }
+    ],
+    "live_thread_role_confirmed": true,
+    "live_message_ids_confirmed": true,
+    "live_attachment_ids_match": true,
+    "downloaded_again": false
+  },
+  "role_evidence": {
+    "channel_id": "1351900295592017944",
+    "thread_name": "Armored Jiraiya",
+    "thread_id": "1351932391379439738",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900295592017944/1351932391379439738",
+    "evidence": "Assaulter thread starter and live thread checked against pilot."
+  },
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND_IN_CHINESE_SOURCE_IMAGE",
+    "stats": "FOUND_IN_CHINESE_SOURCE_IMAGE",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED (reused pilot crop)",
+    "raw_English_kit": "FOUND",
+    "biography_transcription": "NOT_FULLY_TRANSCRIBED; ORIGINAL_IMAGE_PRESERVED",
+    "base_stats_normalization": "PARTIAL; CHINESE_LABELS_NOT_TRANSLATED",
+    "core_source_set": "COMPLETE",
+    "parameter_complete": "NOT_CERTIFIED; REVIEW_PENDING"
+  },
+  "talent_name": "NinpNeedle Jiz",
+  "skill_name": "Summoning: Toad Shop",
+  "source_image_language": "Chinese",
+  "image_reading": {
+    "source": "sources/latest.png",
+    "source_sha256": "d61bc44784bc87fc6831a82b0591db4159f9fa5a36289bc78e28d3a72c543ccf",
+    "language": "Chinese",
+    "reading_only": true,
+    "biography": "Available in original source image; not fully transcribed or translated. No invented completion.",
+    "source_note": "Chinese original and English description reused intact from pilot. Talent heading NinpNeedle Jiz appears to be a historical typo; retain it. Talent Awakening 1 has no separate name."
+  },
+  "pilot_classification_notes": [
+    {
+      "rawTerm": "agility",
+      "classification": "KNOWN_CANONICAL",
+      "currentMapping": "stat:agility",
+      "rawEnglishQuotes": [
+        "Increases self agility, hp, and force (60%), 86% speed, 75% damage rate, and 55% avoid injury."
+      ],
+      "sourceMessage": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "note": "Case-only normalization; raw wording unchanged. Recognition does not convert a clause to an effect."
+    },
+    {
+      "rawTerm": "force",
+      "classification": "KNOWN_CANONICAL",
+      "currentMapping": "stat:force",
+      "rawEnglishQuotes": [
+        "Increases self agility, hp, and force (60%), 86% speed, 75% damage rate, and 55% avoid injury."
+      ],
+      "sourceMessage": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "note": "Case-only normalization; raw wording unchanged. Recognition does not convert a clause to an effect."
+    },
+    {
+      "rawTerm": "hp",
+      "classification": "KNOWN_CANONICAL",
+      "currentMapping": "stat:hp",
+      "rawEnglishQuotes": [
+        "Increases self agility, hp, and force (60%), 86% speed, 75% damage rate, and 55% avoid injury.",
+        "Decreases the highest hp enemy's defenses by 80% for 2 rounds."
+      ],
+      "sourceMessage": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "note": "Case-only normalization; raw wording unchanged. Recognition does not convert a clause to an effect."
+    },
+    {
+      "rawTerm": "speed",
+      "classification": "KNOWN_CANONICAL",
+      "currentMapping": "stat:speed",
+      "rawEnglishQuotes": [
+        "Increases self agility, hp, and force (60%), 86% speed, 75% damage rate, and 55% avoid injury.",
+        "Increases all allies' speed by 112%, and damage rate by 30%.",
+        "Increases all allies' attack by 30%, and speed by 20% for 2 rounds."
+      ],
+      "sourceMessage": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "note": "Case-only normalization; raw wording unchanged. Recognition does not convert a clause to an effect."
+    },
+    {
+      "rawTerm": "attack",
+      "classification": "KNOWN_CANONICAL",
+      "currentMapping": "stat:attack",
+      "rawEnglishQuotes": [
+        "Increases self attack by 10%.",
+        "Increases male allies' attack by 25%.",
+        "Increases all allies' attack by 30%, and speed by 20% for 2 rounds."
+      ],
+      "sourceMessage": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "note": "Case-only normalization; raw wording unchanged. Recognition does not convert a clause to an effect."
+    },
+    {
+      "rawTerm": "damage rate",
+      "classification": "KNOWN_CANONICAL",
+      "currentMapping": "stat:damage_rate",
+      "rawEnglishQuotes": [
+        "Increases self agility, hp, and force (60%), 86% speed, 75% damage rate, and 55% avoid injury.",
+        "Increases all allies' speed by 112%, and damage rate by 30%."
+      ],
+      "sourceMessage": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "note": "Case-only normalization; raw wording unchanged. Recognition does not convert a clause to an effect."
+    },
+    {
+      "rawTerm": "final damage",
+      "classification": "KNOWN_CANONICAL",
+      "currentMapping": "stat:final_damage",
+      "rawEnglishQuotes": [
+        "Increases all allies' final damage by 40%."
+      ],
+      "sourceMessage": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "note": "Case-only normalization; raw wording unchanged. Recognition does not convert a clause to an effect."
+    },
+    {
+      "rawTerm": "aid rate",
+      "classification": "KNOWN_CANONICAL",
+      "currentMapping": "stat:aid_rate",
+      "rawEnglishQuotes": [
+        "Decreases enemies' counter rate by 30%, and aid rate by 40%."
+      ],
+      "sourceMessage": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "note": "Case-only normalization; raw wording unchanged. Recognition does not convert a clause to an effect."
+    },
+    {
+      "rawTerm": "control resistance",
+      "classification": "KNOWN_ALIAS",
+      "currentMapping": "stat:control_resistance",
+      "rawEnglishQuotes": [
+        "Decreases female enemies' defenses and control resistance by 30%."
+      ],
+      "sourceMessage": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "note": "Confirmed alias Control Resistance -> CC Resistance."
+    },
+    {
+      "rawTerm": "Immune to 50% control rate",
+      "classification": "KNOWN_ALIAS",
+      "currentMapping": "stat:control_resistance",
+      "rawEnglishQuotes": [
+        "Immune to 50% control rate, 170% reflect rate, super dodge, s-super dodge, fury reduction, and death seed."
+      ],
+      "sourceMessage": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "note": "Registered Immune to X% template. Read in the immunity sentence; no effect emitted."
+    },
+    {
+      "rawTerm": "170% reflect rate",
+      "classification": "KNOWN_ALIAS",
+      "currentMapping": "stat:reflect_resistance",
+      "rawEnglishQuotes": [
+        "Immune to 50% control rate, 170% reflect rate, super dodge, s-super dodge, fury reduction, and death seed."
+      ],
+      "sourceMessage": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "note": "Registered Immune to X% template. Read in the immunity sentence; no effect emitted."
+    },
+    {
+      "rawTerm": "defenses",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "currentMapping": null,
+      "rawEnglishQuotes": [
+        "Decreases female enemies' defenses and control resistance by 30%.",
+        "Decreases the highest hp enemy's defenses by 80% for 2 rounds."
+      ],
+      "sourceMessage": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "note": "Generic Defense concept (plural wording). stat:defense is absent. Do not expand into Physical/Strategy Defense."
+    },
+    {
+      "rawTerm": "avoid injury",
+      "classification": "KNOWN_ALIAS",
+      "currentMapping": "stat:avoid_injury",
+      "rawEnglishQuotes": [
+        "Increases self agility, hp, and force (60%), 86% speed, 75% damage rate, and 55% avoid injury."
+      ],
+      "sourceMessage": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "note": "Avoid Injury == Avoid Injury Rate, confirmed by user. Raw wording remains unchanged.",
+      "category": "STAT",
+      "confirmationSource": {
+        "type": "User clarification",
+        "receivedDate": "2026-10-02",
+        "notesFile": "research/user-domain-clarifications.json",
+        "section": 5
+      },
+      "auxiliarySourceMessages": [
+        "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035"
+      ],
+      "catalogueChanged": false
+    },
+    {
+      "rawTerm": "counter rate",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "currentMapping": null,
+      "rawEnglishQuotes": [
+        "Decreases enemies' counter rate by 30%, and aid rate by 40%."
+      ],
+      "sourceMessage": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "note": "Distinct Counter Rate stat; not Punch Rate, Block Rate or Reflect.",
+      "category": "STAT",
+      "confirmationSource": {
+        "type": "User clarification",
+        "receivedDate": "2026-10-02",
+        "notesFile": "research/user-domain-clarifications.json",
+        "section": 6
+      },
+      "auxiliarySourceMessages": [
+        "https://discord.com/channels/606786856411201566/1068576616122429610/1074323737496797256",
+        "https://discord.com/channels/606786856411201566/1068576616122429610/1074323877309718648"
+      ],
+      "catalogueChanged": false
+    },
+    {
+      "rawTerm": "collapse",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "currentMapping": null,
+      "rawEnglishQuotes": [
+        "Applies enemies collapse with 90% rate and incinerate with 120% rate for 2 rounds."
+      ],
+      "sourceMessage": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "note": "Collapse is a CC status. Guide lists it under CCs but does not establish its exact restriction or cleanse policy.",
+      "category": "STATUS / CROWD_CONTROL",
+      "confirmationSource": {
+        "type": "User clarification",
+        "receivedDate": "2026-10-02",
+        "notesFile": "research/user-domain-clarifications.json",
+        "section": 7
+      },
+      "auxiliarySourceMessages": [
+        "https://discord.com/channels/606786856411201566/1068576616122429610/1074299618201980968"
+      ],
+      "catalogueChanged": false
+    },
+    {
+      "rawTerm": "female",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "currentMapping": null,
+      "rawEnglishQuotes": [
+        "Decreases female enemies' defenses and control resistance by 30%.",
+        "Deals 45% penetration damage to enemy female ninjas."
+      ],
+      "sourceMessage": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "note": "Gender-based selection or condition; not a stat or status.",
+      "category": "TARGET_SELECTOR / CONDITION",
+      "confirmationSource": {
+        "type": "User clarification",
+        "receivedDate": "2026-10-02",
+        "notesFile": "research/user-domain-clarifications.json",
+        "section": 10
+      },
+      "auxiliarySourceMessages": [
+        "https://discord.com/channels/606786856411201566/1068576616122429610/1068577083757957150"
+      ],
+      "catalogueChanged": false
+    },
+    {
+      "rawTerm": "male",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "currentMapping": null,
+      "rawEnglishQuotes": [
+        "Decreases female enemies' defenses and control resistance by 30%.",
+        "Increases male allies' attack by 25%.",
+        "Deals 45% penetration damage to enemy female ninjas."
+      ],
+      "sourceMessage": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "note": "Gender-based selection or condition; not a stat or status.",
+      "category": "TARGET_SELECTOR / CONDITION",
+      "confirmationSource": {
+        "type": "User clarification",
+        "receivedDate": "2026-10-02",
+        "notesFile": "research/user-domain-clarifications.json",
+        "section": 10
+      },
+      "auxiliarySourceMessages": [
+        "https://discord.com/channels/606786856411201566/1068576616122429610/1068577083757957150"
+      ],
+      "catalogueChanged": false
+    },
+    {
+      "rawTerm": "incinerate",
+      "classification": "KNOWN_CANONICAL",
+      "currentMapping": "status:incinerate",
+      "rawEnglishQuotes": [
+        "Applies enemies collapse with 90% rate and incinerate with 120% rate for 2 rounds."
+      ],
+      "sourceMessage": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "note": "Exact registered status name with case-only normalization. No application/immunity effect generated."
+    },
+    {
+      "rawTerm": "super dodge",
+      "classification": "KNOWN_CANONICAL",
+      "currentMapping": "status:super_dodge",
+      "rawEnglishQuotes": [
+        "Immune to 50% control rate, 170% reflect rate, super dodge, s-super dodge, fury reduction, and death seed."
+      ],
+      "sourceMessage": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "note": "Exact registered status name with case-only normalization. No application/immunity effect generated."
+    },
+    {
+      "rawTerm": "s-super dodge",
+      "classification": "KNOWN_CANONICAL",
+      "currentMapping": "status:s_super_dodge",
+      "rawEnglishQuotes": [
+        "Immune to 50% control rate, 170% reflect rate, super dodge, s-super dodge, fury reduction, and death seed."
+      ],
+      "sourceMessage": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "note": "Exact registered status name with case-only normalization. No application/immunity effect generated."
+    },
+    {
+      "rawTerm": "death seed",
+      "classification": "KNOWN_CANONICAL",
+      "currentMapping": "status:death_seed",
+      "rawEnglishQuotes": [
+        "Immune to 50% control rate, 170% reflect rate, super dodge, s-super dodge, fury reduction, and death seed."
+      ],
+      "sourceMessage": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "note": "Exact registered status name with case-only normalization. No application/immunity effect generated."
+    },
+    {
+      "rawTerm": "penetration damage",
+      "classification": "KNOWN_ALIAS",
+      "currentMapping": "PIERCE damage type",
+      "rawEnglishQuotes": [
+        "Deals 45% penetration damage to enemy female ninjas."
+      ],
+      "sourceMessage": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+      "note": "Explicitly confirmed wording in docs/02-mechanics-glossary.md; separate damage concept, not a stat."
+    }
+  ],
+  "acquisition_scope": "Primary role thread: every English kit post and every directly relevant image/GIF located in that thread; duplicate Spanish translation excluded. Guide/Resources consulted for mechanics. Fallback asset hunting not necessary because primary original image and GIF found.",
+  "GIF_verification": "SHA256, format, animation frame count, and visually inspected middle-frame contact sheet; no recompression.",
+  "auxiliary_research_reference": "batches/2020/research/2020-auxiliary-evidence.json",
+  "raw_sections": [
+    {
+      "section": "Talent / Passive",
+      "raw_English": "NinpNeedle Jiz\nIncreases self agility, hp, and force (60%), 86% speed, 75% damage rate, and 55% avoid injury.\nIncreases all allies' speed by 112%, and damage rate by 30%.\nIncreases all allies' final damage by 40%.\nDecreases enemies' counter rate by 30%, and aid rate by 40%.\nIncreases self attack by 10%.\nImmune to 50% control rate, 170% reflect rate, super dodge, s-super dodge, fury reduction, and death seed.\n",
+      "line_start": 1,
+      "line_end": 8
+    },
+    {
+      "section": "Talent Awakening 1",
+      "raw_English": "Talent Awakening 1\n\nDecreases female enemies' defenses and control resistance by 30%.\nIncreases male allies' attack by 25%.\n",
+      "line_start": 9,
+      "line_end": 13
+    },
+    {
+      "section": "Skill",
+      "source_heading": "Summoning: Toad Shop",
+      "raw_English": "Summoning: Toad Shop\nAttacks enemies with 380%/360%/330% growth rate (vanguard/assaulters/supporters).\nApplies enemies collapse with 90% rate and incinerate with 120% rate for 2 rounds.\nDeals 45% penetration damage to enemy female ninjas.\nIncreases all allies' attack by 30%, and speed by 20% for 2 rounds.\nDecreases the highest hp enemy's defenses by 80% for 2 rounds.\nRestores 68 self fury, 30 for allies.",
+      "line_start": 14,
+      "line_end": 20
+    }
+  ],
+  "name_field_provenance": {
+    "release_order": "source_messages[0]",
+    "primary_kit_names": "Main source image for Naraka Path Pain; English role message headings for the other eleven. Card naming variants remain separate.",
+    "intake_name": "Release Order spelling; documented official thread-name variants do not rewrite either source."
+  },
+  "reconciliation": {
+    "run_id": "2020-RECONCILIATION-2026-10-02",
+    "date": "2026-10-02",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "user_acceptance": "ACCEPTED",
+    "provenance_file": "batches/2020/reconciliation/USER-CLARIFICATIONS.md",
+    "knowledge_rules_file": "batches/2020/reconciliation/confirmed-rules.json",
+    "original_question_history": "batches/2020/reconciliation/review-resolution-history.json",
+    "review_decisions": [
+      {
+        "id": "R2020-02",
+        "status": "PARTIALLY_RESOLVED",
+        "rule": "K02",
+        "active_details": [
+          "U2020-01"
+        ]
+      },
+      {
+        "id": "R2020-05",
+        "status": "RESOLVED",
+        "rule": "K05",
+        "active_details": []
+      }
+    ],
+    "normalized_clauses": [
+      {
+        "raw_English": "Decreases enemies' counter rate by 30%, and aid rate by 40%.",
+        "raw_line": 5,
+        "raw_English_file": "Assaulter\\Armored Jiraiya\\sources\\1354553078946463848-raw-English.txt",
+        "message_id": "1354553078946463848",
+        "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+        "review_resolution_ids": [],
+        "normalized_interpretations": [
+          {
+            "rule_id": "K21",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                21
+              ],
+              "message_id": null
+            },
+            "concept": "Counter Rate",
+            "target": "enemies",
+            "delta_pp": -30,
+            "current_application_mapping": null,
+            "distinct_from": [
+              "Block Rate",
+              "Reflect Resistance",
+              "Punch Rate"
+            ],
+            "interaction": "Counter Rate opposes incoming normal Crit Rate"
+          }
+        ]
+      },
+      {
+        "raw_English": "Applies enemies collapse with 90% rate and incinerate with 120% rate for 2 rounds.",
+        "raw_line": 16,
+        "raw_English_file": "Assaulter\\Armored Jiraiya\\sources\\1354553078946463848-raw-English.txt",
+        "message_id": "1354553078946463848",
+        "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K05",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                6
+              ],
+              "message_id": null
+            },
+            "interpretation": "Stated rate is BASE APPLICATION CHANCE before Control Rate and CC Resistance. Each target and each different status on a target rolls independently. Preserve chance, status, target and duration; no final CC formula is implemented.",
+            "CC_applications": [
+              {
+                "status": "Collapse",
+                "source_wording": "collapse",
+                "base_chance_percent": 90,
+                "target": "enemies",
+                "duration_rounds": 2,
+                "roll_scope": "PER_TARGET",
+                "different_status_rolls": "INDEPENDENT",
+                "removal_policy": "CLEANSABLE",
+                "mechanics_rule": "K11"
+              }
+            ],
+            "base_chance_before_Control_Rate_and_CC_Resistance": true,
+            "OR_choice_rule": null
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-05"
+        ]
+      },
+      {
+        "raw_English": "Decreases the highest hp enemy's defenses by 80% for 2 rounds.",
+        "raw_line": 19,
+        "raw_English_file": "Assaulter\\Armored Jiraiya\\sources\\1354553078946463848-raw-English.txt",
+        "message_id": "1354553078946463848",
+        "source_message": "https://discord.com/channels/606786856411201566/1351932391379439738/1354553078946463848",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K02",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                3
+              ],
+              "message_id": null
+            },
+            "interpretation": "Both rank by CURRENT ABSOLUTE HP. Exact tie-break UNKNOWN. No percentage tie-break is adopted.",
+            "HP_basis": "CURRENT_ABSOLUTE_HP",
+            "tie_or_equal_HP_behavior": "UNKNOWN",
+            "comparison_or_selector": "ENEMY_HIGHEST_CURRENT_ABSOLUTE_HP"
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-02"
+        ]
+      }
+    ],
+    "active_review_questions": [
+      "U2020-01"
+    ],
+    "general_knowledge_rules": [
+      "K05",
+      "K09",
+      "K17",
+      "K18",
+      "K20",
+      "K21",
+      "K23",
+      "K26",
+      "K33"
+    ],
+    "no_application_import": true,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "acceptance_provenance": {
+      "knowledge_status": "USER_CONFIRMED",
+      "source": "Direct user acceptance and batch-state correction in current conversation",
+      "date": "2026-10-02",
+      "phase": "2020 RECONCILIATION CLOSURE",
+      "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+      "active_residual_questions": 6,
+      "blocking_review_questions": 0,
+      "ready_to_proceed_to_2021_acquisition": "YES",
+      "next_year_authorized": false,
+      "next_year_started": false,
+      "future_evidence_policy": "When official evidence encountered in future batches resolves a residual item, update VOCABULARY, resolve the open item and retroactively patch affected Intake manifests. Do not separately research or infer answers now."
+    },
+    "blocking_review_questions": 0,
+    "active_residual_questions": 1
+  },
+  "resolved_review_items": [
+    "R2020-05"
+  ],
+  "partially_resolved_review_items": [
+    "R2020-02"
+  ],
+  "review_status_reason": "User accepted reconciliation with residual UNKNOWN details. These details and known application gaps do not block Intake or the next year."
+}

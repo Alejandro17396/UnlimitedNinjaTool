@@ -1,0 +1,900 @@
+{
+  "intake_schema_version": "equipment-intake/1.0",
+  "scope": "Batch 01, Summoning through Baryon; no app import",
+  "set_name": "Baryon",
+  "slug": "baryon",
+  "category": "EQUIPMENT",
+  "classification_confidence": "HIGH",
+  "classification_evidence": [
+    "Eight Equipment identities in six Physical/Strategy Attack/Defense, Speed/Power stat cells",
+    "2/4/6 set bonus blocks",
+    "Accessory images separately identified by four stat pairs, pair bonuses and 8-effect blocks",
+    "Upgrade message labels interpreted only after category classification"
+  ],
+  "release_status": {
+    "value": "RELEASED",
+    "basis": "Explicit Gear listing in archived Persian Merchant event, corroborating historical availability; original launch date/platform unknown",
+    "evidence_source_ids": [
+      "release-context-1545902238726099017",
+      "release-context-1439599793512124448"
+    ],
+    "platform_scope": null,
+    "original_release_date": null,
+    "source_truth_level": "OFFICIAL_DISCORD_DOCUMENTATION_NOT_IN_GAME_TEST",
+    "announcement_observed": false,
+    "historical_announcement_status": null
+  },
+  "source_context": {
+    "server_name": "Ninja World online",
+    "server_id": "606786856411201566",
+    "parent_channel_name_observed": "gear-and-accessories",
+    "parent_channel_id": "1351920147572719707",
+    "thread_name": "Baryon",
+    "thread_id": "1370353101634015242",
+    "thread_url": "https://discord.com/channels/606786856411201566/1351920147572719707/threads/1370353101634015242",
+    "author_display_name": "瑪格麗塔",
+    "acquired_on": "2026-10-02",
+    "method": "Authenticated read-only Discord DOM + original attachment download; manual visual transcription"
+  },
+  "source_dates": [
+    "2025-05-09T10:54:08.738Z"
+  ],
+  "sources": [
+    {
+      "source_id": "equipment-base",
+      "metadata_file": "sources/equipment-base.json",
+      "message_id": "1370353140972650558",
+      "message_url": "https://discord.com/channels/606786856411201566/1370353101634015242/1370353140972650558",
+      "source_date_utc": "2025-05-09T10:54:08.738Z",
+      "category": "EQUIPMENT",
+      "usage": "canonical_stage_data"
+    },
+    {
+      "source_id": "accessory-evidence-2",
+      "metadata_file": "sources/accessory-evidence-2.json",
+      "message_id": "1381182911314788405",
+      "message_url": "https://discord.com/channels/606786856411201566/1370353101634015242/1381182911314788405",
+      "source_date_utc": "2025-06-08T08:07:47.195Z",
+      "category": "ACCESSORY",
+      "usage": "excluded_accessory_classification_evidence"
+    }
+  ],
+  "release_context_sources": [
+    {
+      "source_id": "release-context-1545902238726099017",
+      "metadata_file": "sources/release-context-1545902238726099017.json",
+      "message_id": "1545902238726099017",
+      "message_url": "https://discord.com/channels/606786856411201566/1387870661552242960/1545902238726099017",
+      "evidence_kind": "PREDICTION_NOT_RELEASE_CONFIRMATION"
+    },
+    {
+      "source_id": "release-context-1439599793512124448",
+      "metadata_file": "sources/release-context-1439599793512124448.json",
+      "message_id": "1439599793512124448",
+      "message_url": "https://discord.com/channels/606786856411201566/1082687494014894162/1439599793512124448",
+      "evidence_kind": "ARCHIVED_EVENT_GEAR_LIST"
+    }
+  ],
+  "pieces": [
+    {
+      "piece_identity": "kunai",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:baryon_kunai",
+      "asset": {
+        "filename": "baryon-kunai.jpg",
+        "path": "assets/cropped/baryon-kunai.jpg",
+        "application_asset_id": "asset:equipment:baryon:kunai",
+        "application_relative_path": "images/equipment/baryon-kunai.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "crop_evidence": {
+          "piece": "kunai",
+          "filename": "baryon-kunai.jpg",
+          "path": "assets/cropped/baryon-kunai.jpg",
+          "box_xyxy_exclusive": [
+            177,
+            36,
+            290,
+            149
+          ],
+          "dimensions": [
+            113,
+            113
+          ],
+          "sha256": "5dc3e389e3d8792418d9688786a14b343d8502ec295d7803a5b3744a47236966",
+          "source": "assets/originals/1370353140972650558-1370353140431327232-Baryoon.png",
+          "base_r2_mean_absolute_channel_difference_0_255": null,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": false,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "shuriken",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:baryon_shuriken",
+      "asset": {
+        "filename": "baryon-shuriken.jpg",
+        "path": "assets/cropped/baryon-shuriken.jpg",
+        "application_asset_id": "asset:equipment:baryon:shuriken",
+        "application_relative_path": "images/equipment/baryon-shuriken.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "crop_evidence": {
+          "piece": "shuriken",
+          "filename": "baryon-shuriken.jpg",
+          "path": "assets/cropped/baryon-shuriken.jpg",
+          "box_xyxy_exclusive": [
+            307,
+            36,
+            421,
+            149
+          ],
+          "dimensions": [
+            114,
+            113
+          ],
+          "sha256": "fd2406663e7e62cccdf4da12169b120f2b619f7b60046329ec741ca97508e040",
+          "source": "assets/originals/1370353140972650558-1370353140431327232-Baryoon.png",
+          "base_r2_mean_absolute_channel_difference_0_255": null,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": false,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "headband",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:baryon_headband",
+      "asset": {
+        "filename": "baryon-headband.jpg",
+        "path": "assets/cropped/baryon-headband.jpg",
+        "application_asset_id": "asset:equipment:baryon:headband",
+        "application_relative_path": "images/equipment/baryon-headband.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "crop_evidence": {
+          "piece": "headband",
+          "filename": "baryon-headband.jpg",
+          "path": "assets/cropped/baryon-headband.jpg",
+          "box_xyxy_exclusive": [
+            766,
+            36,
+            879,
+            149
+          ],
+          "dimensions": [
+            113,
+            113
+          ],
+          "sha256": "58b32abc279e18f734fd96936b8dc5acf9a3f49b2b4a101d136478bfd4bdd6e4",
+          "source": "assets/originals/1370353140972650558-1370353140431327232-Baryoon.png",
+          "base_r2_mean_absolute_channel_difference_0_255": null,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": false,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "armor",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:baryon_armor",
+      "asset": {
+        "filename": "baryon-armor.jpg",
+        "path": "assets/cropped/baryon-armor.jpg",
+        "application_asset_id": "asset:equipment:baryon:armor",
+        "application_relative_path": "images/equipment/baryon-armor.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "crop_evidence": {
+          "piece": "armor",
+          "filename": "baryon-armor.jpg",
+          "path": "assets/cropped/baryon-armor.jpg",
+          "box_xyxy_exclusive": [
+            897,
+            36,
+            1010,
+            149
+          ],
+          "dimensions": [
+            113,
+            113
+          ],
+          "sha256": "bb0443409fe4bf703039e83ff8c6bfc1edfab88e286a4e66f778886e047eadae",
+          "source": "assets/originals/1370353140972650558-1370353140431327232-Baryoon.png",
+          "base_r2_mean_absolute_channel_difference_0_255": null,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": false,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "scroll",
+      "piece_stat": "strategy_attack",
+      "source_stat_label": "Strategy Attack",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:baryon_scroll",
+      "asset": {
+        "filename": "baryon-scroll.jpg",
+        "path": "assets/cropped/baryon-scroll.jpg",
+        "application_asset_id": "asset:equipment:baryon:scroll",
+        "application_relative_path": "images/equipment/baryon-scroll.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "crop_evidence": {
+          "piece": "scroll",
+          "filename": "baryon-scroll.jpg",
+          "path": "assets/cropped/baryon-scroll.jpg",
+          "box_xyxy_exclusive": [
+            242,
+            288,
+            355,
+            401
+          ],
+          "dimensions": [
+            113,
+            113
+          ],
+          "sha256": "f57a1ee338179f5942e5d741a80ac33ba331e2ecd35a728e925bae4d3c0427cf",
+          "source": "assets/originals/1370353140972650558-1370353140431327232-Baryoon.png",
+          "base_r2_mean_absolute_channel_difference_0_255": null,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": false,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "cloak",
+      "piece_stat": "strategy_defense",
+      "source_stat_label": "Strategy Defense",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:baryon_cloak",
+      "asset": {
+        "filename": "baryon-cloak.jpg",
+        "path": "assets/cropped/baryon-cloak.jpg",
+        "application_asset_id": "asset:equipment:baryon:cloak",
+        "application_relative_path": "images/equipment/baryon-cloak.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "crop_evidence": {
+          "piece": "cloak",
+          "filename": "baryon-cloak.jpg",
+          "path": "assets/cropped/baryon-cloak.jpg",
+          "box_xyxy_exclusive": [
+            832,
+            288,
+            945,
+            401
+          ],
+          "dimensions": [
+            113,
+            113
+          ],
+          "sha256": "616ea2c73c65aa2a8eb40d3f5fccc4d6867bcaef1c0bc1c3efaf94aa7b462549",
+          "source": "assets/originals/1370353140972650558-1370353140431327232-Baryoon.png",
+          "base_r2_mean_absolute_channel_difference_0_255": null,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": false,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "boots",
+      "piece_stat": "speed",
+      "source_stat_label": "Speed",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:baryon_boots",
+      "asset": {
+        "filename": "baryon-boots.jpg",
+        "path": "assets/cropped/baryon-boots.jpg",
+        "application_asset_id": "asset:equipment:baryon:boots",
+        "application_relative_path": "images/equipment/baryon-boots.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "crop_evidence": {
+          "piece": "boots",
+          "filename": "baryon-boots.jpg",
+          "path": "assets/cropped/baryon-boots.jpg",
+          "box_xyxy_exclusive": [
+            242,
+            541,
+            355,
+            654
+          ],
+          "dimensions": [
+            113,
+            113
+          ],
+          "sha256": "9f06e4c581db22301fb4529e02a2d9643ae050f37bd74f93b295abe2251826f7",
+          "source": "assets/originals/1370353140972650558-1370353140431327232-Baryoon.png",
+          "base_r2_mean_absolute_channel_difference_0_255": null,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": false,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    },
+    {
+      "piece_identity": "belt",
+      "piece_stat": "power",
+      "source_stat_label": "Power",
+      "identity_evidence": "User Equipment layout, visual artwork and 2/4/6 bonus structure; two alternatives share Physical Attack or Physical Defense cell value",
+      "application_piece_id": "equipment_piece:baryon_belt",
+      "asset": {
+        "filename": "baryon-belt.jpg",
+        "path": "assets/cropped/baryon-belt.jpg",
+        "application_asset_id": "asset:equipment:baryon:belt",
+        "application_relative_path": "images/equipment/baryon-belt.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "crop_evidence": {
+          "piece": "belt",
+          "filename": "baryon-belt.jpg",
+          "path": "assets/cropped/baryon-belt.jpg",
+          "box_xyxy_exclusive": [
+            832,
+            541,
+            945,
+            654
+          ],
+          "dimensions": [
+            113,
+            113
+          ],
+          "sha256": "9cfd49e29039853b8ac5820a92c114850a3b4f44356b30494389473c01fd94bc",
+          "source": "assets/originals/1370353140972650558-1370353140431327232-Baryoon.png",
+          "base_r2_mean_absolute_channel_difference_0_255": null,
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "full_artwork_inside_source_tile": true,
+            "source_artwork_limitation": false,
+            "same_artwork_across_observed_stages": false,
+            "note": "Visually reviewed all eight native crops against full source. Frame retained, no adjacent piece or table text. BASE/R2 artwork unchanged where both observed; tiny raster differences retained in evidence."
+          },
+          "processing": "Crop at native resolution; JPEG quality 98, subsampling 0; no reconstruction"
+        }
+      }
+    }
+  ],
+  "stages": [
+    {
+      "stage": "BASE",
+      "source_id": "equipment-base",
+      "source_image": "assets/originals/1370353140972650558-1370353140431327232-Baryoon.png",
+      "identification_method": "Single Equipment source + user contextual BASE identification; upgrade not inferred from Accessory images",
+      "confidence": "HIGH_OPERATIONAL",
+      "piece_stats": [
+        {
+          "piece_identity": "kunai",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 74000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "shuriken",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 74000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "headband",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 74000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "armor",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 74000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "scroll",
+          "stage": "BASE",
+          "piece_stat": "strategy_attack",
+          "source_stat_label": "Strategy Attack",
+          "value": 74000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "cloak",
+          "stage": "BASE",
+          "piece_stat": "strategy_defense",
+          "source_stat_label": "Strategy Defense",
+          "value": 74000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "boots",
+          "stage": "BASE",
+          "piece_stat": "speed",
+          "source_stat_label": "Speed",
+          "value": 74000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "belt",
+          "stage": "BASE",
+          "piece_stat": "power",
+          "source_stat_label": "Power",
+          "value": 740000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "bonuses": [
+        {
+          "required_piece_count": 2,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_english_text": "Agility +25000, Force +25000, Attack +20%, Damage rate +20%",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 25000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:force",
+              "raw_term": "Force",
+              "value": 25000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:attack",
+              "raw_term": "Attack",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:damage_rate",
+              "raw_term": "Damage rate",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "required_piece_count": 4,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_english_text": "Agility +35000, Force +35000, Bonus damage after attack +20%, Weaken enemy’s ATK +30%\nAfter released a skill, has 50% chance to make 1 random ally enter super armor state for 2 rounds",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 35000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:force",
+              "raw_term": "Force",
+              "value": 35000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:final_damage",
+              "raw_term": "Bonus damage after attack",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:weaken_enemy_attack",
+              "raw_term": "Weaken enemy’s ATK",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            }
+          ],
+          "effects": [
+            {
+              "raw_text": "After released a skill, has 50% chance to make 1 random ally enter super armor state for 2 rounds",
+              "trigger_actor": "WEARER",
+              "chance_scope": null,
+              "origin": "IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS",
+              "trigger": "AFTER_SKILL",
+              "trigger_interpretation": "After the Equipment wearer completes their own skill; historical wording variants denote the same mechanic.",
+              "type": "APPLY_STATUS",
+              "target": {
+                "side": "ALLY",
+                "selection": "RANDOM",
+                "count": 1,
+                "include_wearer": true,
+                "wearer_eligibility": "Subject to the same role/nature filters as every other ally"
+              },
+              "status_id": "status:superarmor",
+              "magnitude_percent": null,
+              "chance_percent": 50,
+              "duration_rounds": 2,
+              "source_actor": "WEARER",
+              "timing": "AFTER_SKILL",
+              "event_sequence": [
+                "WEARER_SKILL_STARTS",
+                "WEARER_SKILL_RESOLVES_AND_FINISHES",
+                "AFTER_SKILL_EFFECTS_TRIGGER"
+              ],
+              "normalization_provenance": [
+                {
+                  "review_id": "EQ-RQ-002",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "trigger_actor",
+                    "source_actor",
+                    "timing",
+                    "trigger_interpretation",
+                    "event_sequence"
+                  ]
+                },
+                {
+                  "review_id": "EQ-RQ-007",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "target.include_wearer",
+                    "target.selection",
+                    "target.wearer_eligibility"
+                  ]
+                },
+                {
+                  "review_id": "EQ-RQ-006",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "target.include_wearer"
+                  ]
+                }
+              ],
+              "raw_text_origin": "IMAGE_ONLY",
+              "chance_scope_note": "Single selected target. No unconfirmed multi-target probability rule inferred for this 50 percent clause.",
+              "resolved_review_id": "EQ-RQ-006"
+            }
+          ],
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "required_piece_count": 6,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_english_text": "Attack +20%, Decrease CC Rate +25%, Damage rate +10%, Bonus damage after attack +10%\nAfter released a skill, has 75% chances to make 2 random enemies enter Chaotic Storm state for 2 rounds",
+          "static_stats": [
+            {
+              "stat_id": "stat:attack",
+              "raw_term": "Attack",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:control_resistance",
+              "raw_term": "Decrease CC Rate",
+              "value": 25,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:damage_rate",
+              "raw_term": "Damage rate",
+              "value": 10,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            },
+            {
+              "stat_id": "stat:final_damage",
+              "raw_term": "Bonus damage after attack",
+              "value": 10,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "read-only application stat registry/glossary; values exclusively image"
+            }
+          ],
+          "effects": [
+            {
+              "raw_text": "After released a skill, has 75% chances to make 2 random enemies enter Chaotic Storm state for 2 rounds",
+              "trigger_actor": "WEARER",
+              "chance_scope": "PER_ACTIVATION",
+              "origin": "IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS",
+              "trigger": "AFTER_SKILL",
+              "trigger_interpretation": "After the Equipment wearer completes their own skill; historical wording variants denote the same mechanic.",
+              "type": "APPLY_STATUS",
+              "target": {
+                "side": "ENEMY",
+                "selection": "RANDOM",
+                "count": 2,
+                "include_wearer": false
+              },
+              "status_id": "status:chaotic_storm",
+              "magnitude_percent": 20,
+              "chance_percent": 75,
+              "duration_rounds": 2,
+              "source_actor": "WEARER",
+              "timing": "AFTER_SKILL",
+              "event_sequence": [
+                "WEARER_SKILL_STARTS",
+                "WEARER_SKILL_RESOLVES_AND_FINISHES",
+                "AFTER_SKILL_EFFECTS_TRIGGER"
+              ],
+              "normalization_provenance": [
+                {
+                  "review_id": "EQ-RQ-002",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "trigger_actor",
+                    "source_actor",
+                    "timing",
+                    "trigger_interpretation",
+                    "event_sequence"
+                  ]
+                },
+                {
+                  "review_id": "EQ-RQ-006",
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "chance_scope",
+                    "roll_model",
+                    "magnitude_percent",
+                    "magnitude_origin",
+                    "magnitude_rule"
+                  ]
+                }
+              ],
+              "raw_text_origin": "IMAGE_ONLY",
+              "roll_model": {
+                "scope": "PER_ACTIVATION",
+                "shared_activation_rolls": 1,
+                "chance_percent": 75,
+                "sequence": [
+                  "ROLL_ONCE",
+                  "IF_FAIL_APPLY_TO_NO_TARGETS",
+                  "IF_SUCCESS_SELECT_2_RANDOM_ENEMIES",
+                  "APPLY_CHAOTIC_STORM_TO_BOTH"
+                ],
+                "per_target_rolls": false
+              },
+              "explicit_magnitude_percent": null,
+              "magnitude_origin": "USER_CONFIRMED_CANONICAL_DEFAULT",
+              "magnitude_rule": {
+                "status_id": "status:chaotic_storm",
+                "explicit_magnitude_wins": true,
+                "omitted_magnitude_percent": 20
+              },
+              "resolved_review_id": "EQ-RQ-006"
+            }
+          ],
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "other_effects_raw": null
+    }
+  ],
+  "stage_detection": {
+    "observed": [
+      "BASE"
+    ],
+    "not_acquired": [
+      "R1"
+    ],
+    "known_stage_context": {
+      "source": "USER_CLARIFICATION_2026-10-02",
+      "text": "Sand Burial is the first R2 Equipment. Requested sets from Summoning through Sand Burial have R2. Baryon has R1, no R2; acquire BASE now, defer R1 elsewhere.",
+      "r2_exists": false,
+      "r1_exists": true
+    },
+    "no_values_inferred_for_missing_stages": true,
+    "accessory_upgrade_labels_do_not_identify_equipment_stages": true
+  },
+  "excluded_material": [
+    {
+      "source_id": "accessory-evidence-2",
+      "category": "ACCESSORY",
+      "manifest_created": false,
+      "reason": "Four pairs and pair/8-piece bonuses; preserved only as Equipment classification evidence"
+    }
+  ],
+  "asset_naming_convention": {
+    "pattern": "<lowercase-hyphenated-set-slug>-<english-piece>.jpg",
+    "stage_suffix": false,
+    "read_only_references": [
+      "data/assets.json",
+      "assets/images/equipment/izanami-kunai.jpg",
+      "assets/images/equipment/iron-will-kunai.jpg"
+    ],
+    "folder_slug_decision": "Observed Discord spelling normalized to lowercase hyphenated slug; Baryoon is a raw attachment filename, canonical set name is observed Baryon"
+  },
+  "issues": [
+    "EQ-SI-010",
+    "EQ-SI-007"
+  ],
+  "review_queue": [],
+  "domain_gaps": [],
+  "quality": {
+    "originals_sha256_verified": true,
+    "originals_full_and_untouched": true,
+    "crop_count": 8,
+    "visual_qa": "PASS",
+    "same_artwork_in_observed_base_r2": null,
+    "artwork_exception_observed": false,
+    "image_only_extraction": [
+      "piece stats",
+      "2/4/6 bonuses",
+      "mechanic descriptions and magnitudes",
+      "piece artwork",
+      "Crystalys Strong State footer"
+    ],
+    "missing_information": [
+      "Original release date and platform scope",
+      "Missing stage sources, if listed"
+    ],
+    "application_data_used_to_fill_missing_values": false
+  },
+  "source_metadata_index": "sources/source-register.json",
+  "review_resolutions": [
+    {
+      "id": "EQ-RQ-002",
+      "status": "RESOLVED",
+      "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json"
+    },
+    {
+      "id": "EQ-RQ-006",
+      "status": "RESOLVED",
+      "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json"
+    }
+  ],
+  "semantic_reconciliation": {
+    "id": "equipment-batch-01-user-reconciliation",
+    "date": "2026-10-02",
+    "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+    "status": "RESOLVED",
+    "raw_source_preserved": true,
+    "images_preserved": true,
+    "piece_stats_preserved": true,
+    "static_bonus_values_preserved": true
+  }
+}

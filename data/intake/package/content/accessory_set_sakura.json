@@ -1,0 +1,330 @@
+{
+  "schema_version": "0.4",
+  "kind": "accessory_set_definition",
+  "id": "accessory_set:sakura",
+  "name": "Sakura",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "accessory_piece:sakura_headband",
+      "name": "Headband",
+      "slot": "HEADBAND",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 53500
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:sakura_necklace",
+      "name": "Necklace",
+      "slot": "NECKLACE",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 53500
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:sakura_pendant",
+      "name": "Pendant",
+      "slot": "PENDANT",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 53500
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:sakura_amulet",
+      "name": "Amulet",
+      "slot": "AMULET",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 53500
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:sakura_bangle",
+      "name": "Bangle",
+      "slot": "BANGLE",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 55000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:sakura_bracelet",
+      "name": "Bracelet",
+      "slot": "BRACELET",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 55000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:sakura_gloves",
+      "name": "Gloves",
+      "slot": "GLOVES",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 540000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:sakura_ring",
+      "name": "Ring",
+      "slot": "RING",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 540000
+        }
+      ]
+    }
+  ],
+  "pair_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Avoid-Injury Rate +20%\nAfter getting hit, reduce enemy Control success rate +25% 2 rounds",
+      "display_text": "Avoid Injury Rate +20%\nAfter getting hit, reduce enemy Control success rate +25% 2 rounds",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_sakura:08acb717cfe2799c:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Avoid-Injury Rate +20%\nAfter getting hit, reduce enemy Control success rate +25% 2 rounds"
+        }
+      ],
+      "category": "FORCE",
+      "required_slots": [
+        "HEADBAND",
+        "NECKLACE"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": [{\"raw_source_clause\": \"After getting hit, reduce enemy Control success rate +25% 2 rounds\", \"source_id\": \"1381181437432299520\", \"normalization_status\": \"CONFIRMED_MEANING_WITH_EXPLICIT_SOURCE_GAPS_OR_RESIDUALS\", \"trigger\": \"AFTER_BEING_ATTACKED\", \"chance_percent\": null, \"chance_status\": \"NOT_STATED\", \"duration_rounds\": 2, \"duration_status\": \"EXPLICIT_SOURCE\", \"review_queue_ids\": [], \"target\": {\"side\": \"ENEMY\", \"selector\": \"ALL\", \"evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U07\", \"source_file\": \"reconciliation/U07/USER-CLARIFICATIONS.json\", \"rule\": \"MQ06\"}}, \"resolution_order\": [\"RESOLVE_RECEIVED_ATTACK\", \"ACTIVATION_ROLL_IF_STATED\", \"RESOLVE_ACCESSORY_EFFECT\"], \"kind\": \"MODIFY_STAT\", \"action_normalization_status\": \"CONFIRMED\", \"normalized_stat_modifiers\": [{\"stat_id\": \"stat:control_rate\", \"value\": -25, \"unit\": \"PERCENTAGE_POINTS\"}], \"interpretation_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U07\", \"source_file\": \"reconciliation/U07/USER-CLARIFICATIONS.json\", \"rule\": \"MQ06\"}}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Avoid-Injury Rate +20%\nAfter getting hit, reduce enemy Control success rate +25% 2 rounds"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "HP +25%\nAfter getting hit, reduce enemy ATK −25% 2 rounds",
+      "display_text": "HP +25%\nAfter getting hit, reduce enemy ATK −25% 2 rounds",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_sakura:77d34544cf2a76c4:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 25,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "HP +25%\nAfter getting hit, reduce enemy ATK −25% 2 rounds"
+        }
+      ],
+      "category": "CHAKRA",
+      "required_slots": [
+        "PENDANT",
+        "AMULET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": [{\"raw_source_clause\": \"After getting hit, reduce enemy ATK −25% 2 rounds\", \"source_id\": \"1381181437432299520\", \"normalization_status\": \"CONFIRMED_MEANING_WITH_EXPLICIT_SOURCE_GAPS_OR_RESIDUALS\", \"trigger\": \"AFTER_BEING_ATTACKED\", \"chance_percent\": null, \"chance_status\": \"NOT_STATED\", \"duration_rounds\": 2, \"duration_status\": \"EXPLICIT_SOURCE\", \"review_queue_ids\": [], \"target\": {\"side\": \"ENEMY\", \"selector\": \"ALL\", \"evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U07\", \"source_file\": \"reconciliation/U07/USER-CLARIFICATIONS.json\", \"rule\": \"MQ06\"}}, \"resolution_order\": [\"RESOLVE_RECEIVED_ATTACK\", \"ACTIVATION_ROLL_IF_STATED\", \"RESOLVE_ACCESSORY_EFFECT\"], \"kind\": \"MODIFY_STAT\", \"action_normalization_status\": \"CONFIRMED\", \"normalized_stat_modifiers\": [{\"stat_id\": \"stat:attack\", \"value\": -25, \"unit\": \"PERCENTAGE_POINTS\"}], \"interpretation_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U07\", \"source_file\": \"reconciliation/U07/USER-CLARIFICATIONS.json\", \"rule\": \"MQ06\"}}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: HP +25%\nAfter getting hit, reduce enemy ATK −25% 2 rounds"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Avoid-Injury Rate +20%\nAfter getting hit, reduce enemy Damage Rate +20% 2 rounds",
+      "display_text": "Avoid Injury Rate +20%\nAfter getting hit, reduce enemy Damage Rate +20% 2 rounds",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_sakura:9ef6db33afe9ab93:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Avoid-Injury Rate +20%\nAfter getting hit, reduce enemy Damage Rate +20% 2 rounds"
+        }
+      ],
+      "category": "AGILITY",
+      "required_slots": [
+        "BANGLE",
+        "BRACELET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": [{\"raw_source_clause\": \"After getting hit, reduce enemy Damage Rate +20% 2 rounds\", \"source_id\": \"1381181437432299520\", \"normalization_status\": \"CONFIRMED_MEANING_WITH_EXPLICIT_SOURCE_GAPS_OR_RESIDUALS\", \"trigger\": \"AFTER_BEING_ATTACKED\", \"chance_percent\": null, \"chance_status\": \"NOT_STATED\", \"duration_rounds\": 2, \"duration_status\": \"EXPLICIT_SOURCE\", \"review_queue_ids\": [], \"target\": {\"side\": \"ENEMY\", \"selector\": \"ALL\", \"evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U07\", \"source_file\": \"reconciliation/U07/USER-CLARIFICATIONS.json\", \"rule\": \"MQ06\"}}, \"resolution_order\": [\"RESOLVE_RECEIVED_ATTACK\", \"ACTIVATION_ROLL_IF_STATED\", \"RESOLVE_ACCESSORY_EFFECT\"], \"kind\": \"MODIFY_STAT\", \"action_normalization_status\": \"CONFIRMED\", \"normalized_stat_modifiers\": [{\"stat_id\": \"stat:damage_rate\", \"value\": -20, \"unit\": \"PERCENTAGE_POINTS\"}], \"interpretation_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U07\", \"source_file\": \"reconciliation/U07/USER-CLARIFICATIONS.json\", \"rule\": \"MQ06\"}}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Avoid-Injury Rate +20%\nAfter getting hit, reduce enemy Damage Rate +20% 2 rounds"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "HP +25%\nAfter getting hit, reduce enemy Final Damage reduction −25%",
+      "display_text": "HP +25%\nAfter getting hit, reduce enemy Final Damage reduction −25%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_sakura:7dfd48dff58cf0b6:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 25,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "HP +25%\nAfter getting hit, reduce enemy Final Damage reduction −25%"
+        }
+      ],
+      "category": "POWER",
+      "required_slots": [
+        "GLOVES",
+        "RING"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": [{\"raw_source_clause\": \"After getting hit, reduce enemy Final Damage reduction −25%\", \"source_id\": \"1381181437432299520\", \"normalization_status\": \"CONFIRMED_MEANING_WITH_EXPLICIT_SOURCE_GAPS_OR_RESIDUALS\", \"trigger\": \"AFTER_BEING_ATTACKED\", \"chance_percent\": null, \"chance_status\": \"NOT_STATED\", \"duration_rounds\": null, \"duration_status\": \"NOT_FOUND\", \"review_queue_ids\": [], \"target\": {\"side\": \"ENEMY\", \"selector\": \"ALL\", \"evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U07\", \"source_file\": \"reconciliation/U07/USER-CLARIFICATIONS.json\", \"rule\": \"MQ06\"}}, \"resolution_order\": [\"RESOLVE_RECEIVED_ATTACK\", \"ACTIVATION_ROLL_IF_STATED\", \"RESOLVE_ACCESSORY_EFFECT\"], \"kind\": \"MODIFY_STAT\", \"action_normalization_status\": \"CONFIRMED\", \"normalized_stat_modifiers\": [{\"stat_id\": \"stat:final_damage_reduction\", \"value\": -25, \"unit\": \"PERCENTAGE_POINTS\"}], \"interpretation_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U07\", \"source_file\": \"reconciliation/U07/USER-CLARIFICATIONS.json\", \"rule\": \"MQ06\"}, \"source_issue_ids\": [\"MI07\"]}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: HP +25%\nAfter getting hit, reduce enemy Final Damage reduction −25%"
+        }
+      ]
+    }
+  ],
+  "full_set_bonus": {
+    "stage": "BASE",
+    "source_text": "Weaken enemy ATK +20%\nAfter getting hit, 50% chance to enter Control-Free State 2 rounds",
+    "display_text": "Weaken Enemy Attack +20%\nAfter getting hit, 50% chance to enter Control-Free State 2 rounds",
+    "effects": [
+      {
+        "id": "effect:intake:accessory_set_sakura:55e73de9d68d01b7:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:weaken_enemy_attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 20,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Weaken enemy ATK +20%\nAfter getting hit, 50% chance to enter Control-Free State 2 rounds"
+      }
+    ],
+    "required_pieces": 8,
+    "documented_mechanics_json": "{\"mechanics\": [{\"raw_source_clause\": \"After getting hit, 50% chance to enter Control-Free State 2 rounds\", \"source_id\": \"1381181437432299520\", \"normalization_status\": \"CONFIRMED_MEANING_WITH_EXPLICIT_SOURCE_GAPS_OR_RESIDUALS\", \"trigger\": \"AFTER_BEING_ATTACKED\", \"chance_percent\": 50, \"chance_status\": \"EXPLICIT_SOURCE_NO_CLAMP\", \"duration_rounds\": 2, \"duration_status\": \"EXPLICIT_SOURCE\", \"review_queue_ids\": [], \"target\": {\"side\": \"SELF\"}, \"resolution_order\": [\"RESOLVE_RECEIVED_ATTACK\", \"ACTIVATION_ROLL_IF_STATED\", \"RESOLVE_ACCESSORY_EFFECT\"], \"kind\": \"APPLY_STATUS\", \"normalized_status\": \"CC-free State\", \"canonical_status_id\": \"status:cc_free\", \"status_kind\": \"BUFF\", \"removal_policy\": \"CLEANSABLE\", \"cleansable\": true, \"normalized_status_effects\": [{\"kind\": \"IMMUNITY\", \"scope\": \"ALL_CC\", \"binary\": true}], \"definition_evidence\": {\"authority\": \"GUIDE_CONFIRMED\", \"source_id\": \"U05-GUIDE\", \"source_file\": \"reconciliation/U05/GUIDE-REFERENCE-USER-SUPPLIED.txt\", \"delivery\": \"Game Guide reference supplied and explicitly confirmed by human in current request; not independently fetched or attributed to an invented Discord message\"}, \"reapplication\": {\"same_status_stacks\": false, \"refresh_duration\": true, \"explicit_stacking_source_wins\": true, \"authority\": \"USER_CONFIRMED U03/U05\"}, \"intensity\": {\"value\": null, \"status\": \"BINARY_OR_NO_NUMERIC_DEFAULT\"}}]}",
+    "editorial_notes": [
+      {
+        "field": "effects",
+        "source": "Intake + user import policy, 2026-10-03",
+        "validation": "Source retained; pending mechanics excluded from static totals",
+        "note": "Pending combat mechanics: Weaken enemy ATK +20%\nAfter getting hit, 50% chance to enter Control-Free State 2 rounds"
+      }
+    ]
+  },
+  "variants": [],
+  "official_name": "Sakura"
+}

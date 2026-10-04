@@ -21,6 +21,7 @@ serde.workspace = true
 serde_json.workspace = true
 rusqlite = { version = "0.40", features = ["bundled"] }
 tempfile = "3"
+sha2 = "0.10"
 
 [dev-dependencies]
 

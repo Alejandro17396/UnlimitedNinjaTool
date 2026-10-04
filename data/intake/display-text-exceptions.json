@@ -1,0 +1,137 @@
+{
+  "note": "Reviewed snapshot of clauses that keep their source wording. Regenerate with `python tools/display_text.py exceptions <package>/display-normalization.json`; every change must be reviewed.",
+  "exceptions": [
+    {
+      "definition": "accessory_set:cursed",
+      "stage": "BASE",
+      "scope": "pair:AGILITY",
+      "label": "Immune to S. Block",
+      "clause": "Immune to S. Block +15%",
+      "stat_ids": [
+        "stat:s_block_damage_resistance"
+      ],
+      "code": "QUALIFIER_CONTEXT",
+      "reason": "The manifest row carries structured qualifiers (scope, beneficiary, immunity or component fields); the wording is kept until each case is reviewed individually."
+    },
+    {
+      "definition": "accessory_set:cursed",
+      "stage": "BASE",
+      "scope": "pair:POWER",
+      "label": "Immune to S. Block",
+      "clause": "Immune to S. Block +10%",
+      "stat_ids": [
+        "stat:s_block_damage_resistance"
+      ],
+      "code": "QUALIFIER_CONTEXT",
+      "reason": "The manifest row carries structured qualifiers (scope, beneficiary, immunity or component fields); the wording is kept until each case is reviewed individually."
+    },
+    {
+      "definition": "accessory_set:devout",
+      "stage": "BASE",
+      "scope": "pair:AGILITY",
+      "label": "Increase ally CC Rate",
+      "clause": "Increase ally CC Rate +20%",
+      "stat_ids": [
+        "stat:control_rate"
+      ],
+      "code": "QUALIFIER_CONTEXT",
+      "reason": "The manifest row carries structured qualifiers (scope, beneficiary, immunity or component fields); the wording is kept until each case is reviewed individually."
+    },
+    {
+      "definition": "accessory_set:kumogakure_physical",
+      "stage": "BASE",
+      "scope": "full",
+      "label": "Immune S.Block",
+      "clause": "Immune S.Block +30%",
+      "stat_ids": [
+        "stat:s_block_damage_resistance"
+      ],
+      "code": "QUALIFIER_CONTEXT",
+      "reason": "The manifest row carries structured qualifiers (scope, beneficiary, immunity or component fields); the wording is kept until each case is reviewed individually."
+    },
+    {
+      "definition": "accessory_set:kumogakure_physical",
+      "stage": "BASE",
+      "scope": "pair:POWER",
+      "label": "Immune S. Block",
+      "clause": "Immune S. Block +20%",
+      "stat_ids": [
+        "stat:s_block_damage_resistance"
+      ],
+      "code": "QUALIFIER_CONTEXT",
+      "reason": "The manifest row carries structured qualifiers (scope, beneficiary, immunity or component fields); the wording is kept until each case is reviewed individually."
+    },
+    {
+      "definition": "accessory_set:kumogakure_strategy",
+      "stage": "BASE",
+      "scope": "full",
+      "label": "Immune S.Block",
+      "clause": "Immune S.Block +30%",
+      "stat_ids": [
+        "stat:s_block_damage_resistance"
+      ],
+      "code": "QUALIFIER_CONTEXT",
+      "reason": "The manifest row carries structured qualifiers (scope, beneficiary, immunity or component fields); the wording is kept until each case is reviewed individually."
+    },
+    {
+      "definition": "accessory_set:kumogakure_strategy",
+      "stage": "BASE",
+      "scope": "pair:POWER",
+      "label": "Immune S. Block",
+      "clause": "Immune S. Block +20%",
+      "stat_ids": [
+        "stat:s_block_damage_resistance"
+      ],
+      "code": "QUALIFIER_CONTEXT",
+      "reason": "The manifest row carries structured qualifiers (scope, beneficiary, immunity or component fields); the wording is kept until each case is reviewed individually."
+    },
+    {
+      "definition": "accessory_set:sunagakure",
+      "stage": "BASE",
+      "scope": "pair:AGILITY",
+      "label": "Immune Disable",
+      "clause": "Immune Disable +60%",
+      "stat_ids": [
+        "stat:disable_resistance"
+      ],
+      "code": "QUALIFIER_CONTEXT",
+      "reason": "The manifest row carries structured qualifiers (scope, beneficiary, immunity or component fields); the wording is kept until each case is reviewed individually."
+    },
+    {
+      "definition": "accessory_set:sunagakure",
+      "stage": "BASE",
+      "scope": "pair:CHAKRA",
+      "label": "Immune Seal",
+      "clause": "Immune Seal +60%",
+      "stat_ids": [
+        "stat:seal_resistance"
+      ],
+      "code": "QUALIFIER_CONTEXT",
+      "reason": "The manifest row carries structured qualifiers (scope, beneficiary, immunity or component fields); the wording is kept until each case is reviewed individually."
+    },
+    {
+      "definition": "accessory_set:sunagakure",
+      "stage": "BASE",
+      "scope": "pair:FORCE",
+      "label": "Immune to Disable",
+      "clause": "Immune to Disable +60%",
+      "stat_ids": [
+        "stat:disable_resistance"
+      ],
+      "code": "QUALIFIER_CONTEXT",
+      "reason": "The manifest row carries structured qualifiers (scope, beneficiary, immunity or component fields); the wording is kept until each case is reviewed individually."
+    },
+    {
+      "definition": "accessory_set:sunagakure",
+      "stage": "BASE",
+      "scope": "pair:POWER",
+      "label": "Immune Seal",
+      "clause": "Immune Seal +60%",
+      "stat_ids": [
+        "stat:seal_resistance"
+      ],
+      "code": "QUALIFIER_CONTEXT",
+      "reason": "The manifest row carries structured qualifiers (scope, beneficiary, immunity or component fields); the wording is kept until each case is reviewed individually."
+    }
+  ]
+}

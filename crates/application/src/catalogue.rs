@@ -114,6 +114,17 @@ impl ValidatedCatalogue {
                 return Err("Unknown stat relationship endpoint".into());
             }
         }
+        let mut group_ids = BTreeSet::new();
+        for group in &stats.display_groups {
+            if group.id.trim().is_empty()
+                || group.display_name.trim().is_empty()
+                || group.stat_ids.len() < 2
+                || !group_ids.insert(group.id.clone())
+                || group.stat_ids.iter().any(|s| !ids.contains(&s.0))
+            {
+                return Err(format!("Invalid stat display group {}", group.id).into());
+            }
+        }
         let mut content_ids = BTreeSet::new();
         let mut entities = Vec::new();
         for content in &contents {

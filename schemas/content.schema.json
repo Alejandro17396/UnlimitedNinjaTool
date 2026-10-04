@@ -794,6 +794,16 @@
             "minLength": 1,
             "pattern": "\\S"
           },
+          "release_year": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9999
+          },
+          "release_month": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
           "talent_awakenings": {
             "type": "array",
             "items": {

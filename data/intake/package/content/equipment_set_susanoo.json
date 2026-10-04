@@ -1,0 +1,565 @@
+{
+  "schema_version": "0.4",
+  "kind": "equipment_set_definition",
+  "id": "equipment_set:susanoo",
+  "name": "Susanoo",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "equipment_piece:susanoo_kunai",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 76500
+        }
+      ],
+      "weapon_kind": "KUNAI"
+    },
+    {
+      "id": "equipment_piece:susanoo_shuriken",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 76500
+        }
+      ],
+      "weapon_kind": "SHURIKEN"
+    },
+    {
+      "id": "equipment_piece:susanoo_headband",
+      "slot": "HEADBAND",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 76500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:susanoo_armor",
+      "slot": "ARMOR",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 76500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:susanoo_scroll",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_attack",
+          "value": 76500
+        }
+      ],
+      "weapon_kind": "SCROLL"
+    },
+    {
+      "id": "equipment_piece:susanoo_cloak",
+      "slot": "CLOAK",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": 76500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:susanoo_boots",
+      "slot": "BOOTS",
+      "stats": [
+        {
+          "stat_id": "stat:speed",
+          "value": 76500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:susanoo_belt",
+      "slot": "BELT",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 765000
+        }
+      ]
+    }
+  ],
+  "set_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "HP +35%, Punch Rate +30%, Strat/Phys Defense +30%",
+      "display_text": "HP +35%, Punch Rate +30%, Defense +30%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_susanoo:1d8fb3db5bebe1be:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 35,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:punch_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:strategy_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:physical_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "HP +35%, Punch Rate +30%, Strat/Phys Defense +30%"
+        }
+      ],
+      "required_pieces": 2,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +30000, Increase CC Rate +40%, Avoid injury rate +30%\nAfter releases skill, a random enemy enter Forbidden Heal state for 2 rounds",
+      "display_text": "Agility +30000, Control Rate +40%, Avoid Injury Rate +30%\nAfter releases skill, a random enemy enter Forbidden Heal state for 2 rounds",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_susanoo:042c7aafcc268a38:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 30000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 40,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +30000, Increase CC Rate +40%, Avoid injury rate +30%\nAfter releases skill, a random enemy enter Forbidden Heal state for 2 rounds"
+        },
+        {
+          "id": "effect:intake:equipment_set_susanoo:cbc5fa6dfca05de0:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "AFTER_SKILL",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "RANDOM",
+            "quantity": 1
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:heal_forbid",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "NONE",
+          "source_text": "After releases skill, a random enemy enter Forbidden Heal state for 2 rounds"
+        }
+      ],
+      "required_pieces": 4,
+      "documented_mechanics_json": "{\"effects\": [{\"raw_text\": \"After releases skill, a random enemy enter Forbidden Heal state for 2 rounds\", \"trigger_actor\": \"WEARER\", \"chance_scope\": null, \"origin\": \"IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS\", \"trigger\": \"AFTER_SKILL\", \"trigger_interpretation\": \"After the Equipment wearer completes their own skill; historical wording variants denote the same mechanic.\", \"type\": \"APPLY_STATUS\", \"target\": {\"side\": \"ENEMY\", \"selection\": \"RANDOM\", \"count\": 1}, \"status_id\": \"status:heal_forbid\", \"magnitude_percent\": null, \"duration_rounds\": 2, \"source_actor\": \"WEARER\", \"timing\": \"AFTER_SKILL\", \"event_sequence\": [\"WEARER_SKILL_STARTS\", \"WEARER_SKILL_RESOLVES_AND_FINISHES\", \"AFTER_SKILL_EFFECTS_TRIGGER\"], \"normalization_provenance\": [{\"review_id\": \"EQ-RQ-002\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"trigger_actor\", \"source_actor\", \"timing\", \"trigger_interpretation\", \"event_sequence\"]}], \"raw_text_origin\": \"IMAGE_ONLY\"}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Agility +30000, Increase CC Rate +40%, Avoid injury rate +30%\nAfter releases skill, a random enemy enter Forbidden Heal state for 2 rounds"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +40000, Increase CC Rate +15%, Weaken enemy’s ATK +33%, Final DMG reduction +35%\nAfter releasing skill, ally Supporters enter Shatter Storm state (10%) for 2 rounds and recover 40% HP",
+      "display_text": "Agility +40000, Control Rate +15%, Weaken Enemy Attack +33%, Final Damage Reduction +35%\nAfter releasing skill, ally Supporters enter Shatter Storm state (10%) for 2 rounds and recover 40% HP",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_susanoo:13646c6bf205e0ab:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 40000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 15,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:weaken_enemy_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 33,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:final_damage_reduction",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 35,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +40000, Increase CC Rate +15%, Weaken enemy’s ATK +33%, Final DMG reduction +35%\nAfter releasing skill, ally Supporters enter Shatter Storm state (10%) for 2 rounds and recover 40% HP"
+        }
+      ],
+      "required_pieces": 6,
+      "documented_mechanics_json": "{\"effects\": [{\"raw_text\": \"After releasing skill, ally Supporters enter Shatter Storm state (10%) for 2 rounds and recover 40% HP\", \"trigger_actor\": \"WEARER\", \"chance_scope\": null, \"origin\": \"IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS\", \"trigger\": \"AFTER_SKILL\", \"trigger_interpretation\": \"After the Equipment wearer completes their own skill; historical wording variants denote the same mechanic.\", \"type\": \"APPLY_STATUS\", \"target\": {\"side\": \"ALLY\", \"role\": \"SUPPORTER\", \"selection\": \"ALL\", \"include_wearer\": true, \"wearer_eligibility\": \"Wearer included only if matching SUPPORTER\"}, \"status_id\": \"status:shatter_storm\", \"magnitude_percent\": 10, \"duration_rounds\": 2, \"source_actor\": \"WEARER\", \"timing\": \"AFTER_SKILL\", \"event_sequence\": [\"WEARER_SKILL_STARTS\", \"WEARER_SKILL_RESOLVES_AND_FINISHES\", \"AFTER_SKILL_EFFECTS_TRIGGER\"], \"normalization_provenance\": [{\"review_id\": \"EQ-RQ-002\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"trigger_actor\", \"source_actor\", \"timing\", \"trigger_interpretation\", \"event_sequence\"]}, {\"review_id\": \"EQ-RQ-007\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"target.include_wearer\", \"target.selection\", \"target.wearer_eligibility\"]}, {\"review_id\": \"EQ-RQ-007\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"target\", \"target_group_id\"]}], \"raw_text_origin\": \"IMAGE_ONLY\", \"target_group_id\": \"ALL_ALLIED_SUPPORTERS\"}, {\"raw_text\": \"After releasing skill, ally Supporters enter Shatter Storm state (10%) for 2 rounds and recover 40% HP\", \"trigger_actor\": \"WEARER\", \"chance_scope\": null, \"origin\": \"IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS\", \"trigger\": \"AFTER_SKILL\", \"trigger_interpretation\": \"After the Equipment wearer completes their own skill; historical wording variants denote the same mechanic.\", \"type\": \"HEAL\", \"percent\": 40, \"percent_basis\": \"SOURCE_PRIMARY_ATTACK\", \"target\": {\"side\": \"ALLY\", \"role\": \"SUPPORTER\", \"selection\": \"ALL\", \"include_wearer\": true, \"wearer_eligibility\": \"Wearer included only if matching SUPPORTER\"}, \"source_actor\": \"WEARER\", \"timing\": \"AFTER_SKILL\", \"event_sequence\": [\"WEARER_SKILL_STARTS\", \"WEARER_SKILL_RESOLVES_AND_FINISHES\", \"AFTER_SKILL_EFFECTS_TRIGGER\"], \"normalization_provenance\": [{\"review_id\": \"EQ-RQ-002\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"trigger_actor\", \"source_actor\", \"timing\", \"trigger_interpretation\", \"event_sequence\"]}, {\"review_id\": \"EQ-RQ-007\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"target\", \"target_group_id\"]}, {\"review_id\": \"EQ-RQ-003\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"target\", \"percent_basis\", \"coefficient_percent\", \"heal_basis\", \"formula\", \"basis_source_actor\"]}], \"raw_text_origin\": \"IMAGE_ONLY\", \"target_group_id\": \"ALL_ALLIED_SUPPORTERS\", \"coefficient_percent\": 40, \"basis_source_actor\": \"WEARER\", \"heal_basis\": {\"type\": \"SOURCE_PRIMARY_ATTACK\", \"source_actor\": \"WEARER\", \"selection_by_primary_offensive_type\": {\"PHYSICAL_BASED\": \"PHYSICAL_ATTACK\", \"STRATEGY_BASED\": \"STRATEGY_ATTACK\"}, \"hp_fraction_basis\": \"NOT_APPLICABLE\", \"coefficient_percent\": 40}, \"formula\": \"0.40 * wearers_primary_attack\", \"resolved_review_id\": \"EQ-RQ-003\"}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Agility +40000, Increase CC Rate +15%, Weaken enemy’s ATK +33%, Final DMG reduction +35%\nAfter releasing skill, ally Supporters enter Shatter Storm state (10%) for 2 rounds and recover 40% HP"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "stage": "R2",
+      "piece_stats": [
+        {
+          "piece_id": "equipment_piece:susanoo_kunai",
+          "stats": [
+            {
+              "stat_id": "stat:physical_attack",
+              "value": 84500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:susanoo_shuriken",
+          "stats": [
+            {
+              "stat_id": "stat:physical_attack",
+              "value": 84500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:susanoo_headband",
+          "stats": [
+            {
+              "stat_id": "stat:physical_defense",
+              "value": 84500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:susanoo_armor",
+          "stats": [
+            {
+              "stat_id": "stat:physical_defense",
+              "value": 84500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:susanoo_scroll",
+          "stats": [
+            {
+              "stat_id": "stat:strategy_attack",
+              "value": 84500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:susanoo_cloak",
+          "stats": [
+            {
+              "stat_id": "stat:strategy_defense",
+              "value": 84500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:susanoo_boots",
+          "stats": [
+            {
+              "stat_id": "stat:speed",
+              "value": 84500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:susanoo_belt",
+          "stats": [
+            {
+              "stat_id": "stat:power",
+              "value": 845000
+            }
+          ]
+        }
+      ],
+      "set_bonuses": [
+        {
+          "stage": "R2",
+          "source_text": "HP +35%, Punch Rate +30%, Strat/Phys Defense +35%",
+          "display_text": "HP +35%, Punch Rate +30%, Defense +35%",
+          "effects": [
+            {
+              "id": "effect:intake:equipment_set_susanoo:4f1f7052748bd312:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:hp",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 35,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:punch_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:strategy_defense",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 35,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:physical_defense",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 35,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "HP +35%, Punch Rate +30%, Strat/Phys Defense +35%"
+            }
+          ],
+          "required_pieces": 2,
+          "documented_mechanics_json": "{\"effects\": []}"
+        },
+        {
+          "stage": "R2",
+          "source_text": "Agility +30000, Increase CC Rate +40%, Avoid injury rate +33%\nAfter releases skill, a random enemy enter Forbidden Heal state for 2 rounds",
+          "display_text": "Agility +30000, Control Rate +40%, Avoid Injury Rate +33%\nAfter releases skill, a random enemy enter Forbidden Heal state for 2 rounds",
+          "effects": [
+            {
+              "id": "effect:intake:equipment_set_susanoo:59c297d21c927d0d:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:agility",
+                  "operation": "ADD_FLAT",
+                  "value": 30000,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:control_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 40,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:avoid_injury",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 33,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Agility +30000, Increase CC Rate +40%, Avoid injury rate +33%\nAfter releases skill, a random enemy enter Forbidden Heal state for 2 rounds"
+            },
+            {
+              "id": "effect:intake:equipment_set_susanoo:cbc5fa6dfca05de0:2",
+              "trigger": "ON_SKILL",
+              "resolution_timing": "AFTER_SKILL",
+              "lifetime": {
+                "type": "TIMED",
+                "duration_rounds": 2
+              },
+              "target": {
+                "side": "ENEMY",
+                "selection": "RANDOM",
+                "quantity": 1
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "APPLY_STATUS",
+                  "status_id": "status:heal_forbid",
+                  "duration_rounds": 2
+                }
+              ],
+              "calculation_support": "NONE",
+              "source_text": "After releases skill, a random enemy enter Forbidden Heal state for 2 rounds"
+            }
+          ],
+          "required_pieces": 4,
+          "documented_mechanics_json": "{\"effects\": [{\"raw_text\": \"After releases skill, a random enemy enter Forbidden Heal state for 2 rounds\", \"trigger_actor\": \"WEARER\", \"chance_scope\": null, \"origin\": \"IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS\", \"trigger\": \"AFTER_SKILL\", \"trigger_interpretation\": \"After the Equipment wearer completes their own skill; historical wording variants denote the same mechanic.\", \"type\": \"APPLY_STATUS\", \"target\": {\"side\": \"ENEMY\", \"selection\": \"RANDOM\", \"count\": 1}, \"status_id\": \"status:heal_forbid\", \"magnitude_percent\": null, \"duration_rounds\": 2, \"source_actor\": \"WEARER\", \"timing\": \"AFTER_SKILL\", \"event_sequence\": [\"WEARER_SKILL_STARTS\", \"WEARER_SKILL_RESOLVES_AND_FINISHES\", \"AFTER_SKILL_EFFECTS_TRIGGER\"], \"normalization_provenance\": [{\"review_id\": \"EQ-RQ-002\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"trigger_actor\", \"source_actor\", \"timing\", \"trigger_interpretation\", \"event_sequence\"]}], \"raw_text_origin\": \"IMAGE_ONLY\"}]}",
+          "editorial_notes": [
+            {
+              "field": "effects",
+              "source": "Intake + user import policy, 2026-10-03",
+              "validation": "Source retained; pending mechanics excluded from static totals",
+              "note": "Pending combat mechanics: Agility +30000, Increase CC Rate +40%, Avoid injury rate +33%\nAfter releases skill, a random enemy enter Forbidden Heal state for 2 rounds"
+            }
+          ]
+        },
+        {
+          "stage": "R2",
+          "source_text": "Agility +40000, Increase CC Rate +18%, Weaken enemy’s ATK +37%, Final DMG reduction +35%\nAfter releasing skill, ally Supporters enter Shatter Storm state (10%) for 2 rounds and recover 40% HP",
+          "display_text": "Agility +40000, Control Rate +18%, Weaken Enemy Attack +37%, Final Damage Reduction +35%\nAfter releasing skill, ally Supporters enter Shatter Storm state (10%) for 2 rounds and recover 40% HP",
+          "effects": [
+            {
+              "id": "effect:intake:equipment_set_susanoo:d4939710d53904cc:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:agility",
+                  "operation": "ADD_FLAT",
+                  "value": 40000,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:control_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 18,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:weaken_enemy_attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 37,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:final_damage_reduction",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 35,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Agility +40000, Increase CC Rate +18%, Weaken enemy’s ATK +37%, Final DMG reduction +35%\nAfter releasing skill, ally Supporters enter Shatter Storm state (10%) for 2 rounds and recover 40% HP"
+            }
+          ],
+          "required_pieces": 6,
+          "documented_mechanics_json": "{\"effects\": [{\"raw_text\": \"After releasing skill, ally Supporters enter Shatter Storm state (10%) for 2 rounds and recover 40% HP\", \"trigger_actor\": \"WEARER\", \"chance_scope\": null, \"origin\": \"IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS\", \"trigger\": \"AFTER_SKILL\", \"trigger_interpretation\": \"After the Equipment wearer completes their own skill; historical wording variants denote the same mechanic.\", \"type\": \"APPLY_STATUS\", \"target\": {\"side\": \"ALLY\", \"role\": \"SUPPORTER\", \"selection\": \"ALL\", \"include_wearer\": true, \"wearer_eligibility\": \"Wearer included only if matching SUPPORTER\"}, \"status_id\": \"status:shatter_storm\", \"magnitude_percent\": 10, \"duration_rounds\": 2, \"source_actor\": \"WEARER\", \"timing\": \"AFTER_SKILL\", \"event_sequence\": [\"WEARER_SKILL_STARTS\", \"WEARER_SKILL_RESOLVES_AND_FINISHES\", \"AFTER_SKILL_EFFECTS_TRIGGER\"], \"normalization_provenance\": [{\"review_id\": \"EQ-RQ-002\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"trigger_actor\", \"source_actor\", \"timing\", \"trigger_interpretation\", \"event_sequence\"]}, {\"review_id\": \"EQ-RQ-007\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"target.include_wearer\", \"target.selection\", \"target.wearer_eligibility\"]}, {\"review_id\": \"EQ-RQ-007\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"target\", \"target_group_id\"]}], \"raw_text_origin\": \"IMAGE_ONLY\", \"target_group_id\": \"ALL_ALLIED_SUPPORTERS\"}, {\"raw_text\": \"After releasing skill, ally Supporters enter Shatter Storm state (10%) for 2 rounds and recover 40% HP\", \"trigger_actor\": \"WEARER\", \"chance_scope\": null, \"origin\": \"IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS\", \"trigger\": \"AFTER_SKILL\", \"trigger_interpretation\": \"After the Equipment wearer completes their own skill; historical wording variants denote the same mechanic.\", \"type\": \"HEAL\", \"percent\": 40, \"percent_basis\": \"SOURCE_PRIMARY_ATTACK\", \"target\": {\"side\": \"ALLY\", \"role\": \"SUPPORTER\", \"selection\": \"ALL\", \"include_wearer\": true, \"wearer_eligibility\": \"Wearer included only if matching SUPPORTER\"}, \"source_actor\": \"WEARER\", \"timing\": \"AFTER_SKILL\", \"event_sequence\": [\"WEARER_SKILL_STARTS\", \"WEARER_SKILL_RESOLVES_AND_FINISHES\", \"AFTER_SKILL_EFFECTS_TRIGGER\"], \"normalization_provenance\": [{\"review_id\": \"EQ-RQ-002\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"trigger_actor\", \"source_actor\", \"timing\", \"trigger_interpretation\", \"event_sequence\"]}, {\"review_id\": \"EQ-RQ-007\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"target\", \"target_group_id\"]}, {\"review_id\": \"EQ-RQ-003\", \"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"target\", \"percent_basis\", \"coefficient_percent\", \"heal_basis\", \"formula\", \"basis_source_actor\"]}], \"raw_text_origin\": \"IMAGE_ONLY\", \"target_group_id\": \"ALL_ALLIED_SUPPORTERS\", \"coefficient_percent\": 40, \"basis_source_actor\": \"WEARER\", \"heal_basis\": {\"type\": \"SOURCE_PRIMARY_ATTACK\", \"source_actor\": \"WEARER\", \"selection_by_primary_offensive_type\": {\"PHYSICAL_BASED\": \"PHYSICAL_ATTACK\", \"STRATEGY_BASED\": \"STRATEGY_ATTACK\"}, \"hp_fraction_basis\": \"NOT_APPLICABLE\", \"coefficient_percent\": 40}, \"formula\": \"0.40 * wearers_primary_attack\", \"resolved_review_id\": \"EQ-RQ-003\"}]}",
+          "editorial_notes": [
+            {
+              "field": "effects",
+              "source": "Intake + user import policy, 2026-10-03",
+              "validation": "Source retained; pending mechanics excluded from static totals",
+              "note": "Pending combat mechanics: Agility +40000, Increase CC Rate +18%, Weaken enemy’s ATK +37%, Final DMG reduction +35%\nAfter releasing skill, ally Supporters enter Shatter Storm state (10%) for 2 rounds and recover 40% HP"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

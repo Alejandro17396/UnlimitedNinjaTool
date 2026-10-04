@@ -1,0 +1,361 @@
+{
+  "schema_version": "0.3",
+  "kind": "ninja_definition",
+  "id": "ninja:source_1351950795557568573",
+  "name": "Uchiha Hikari",
+  "role": "SUPPORT",
+  "combat_type": "GENJUTSU",
+  "base_attributes": {
+    "force": {
+      "value": 22000,
+      "growth": 22
+    },
+    "chakra": {
+      "value": 40000,
+      "growth": 40
+    },
+    "agility": {
+      "value": 42000,
+      "growth": 42
+    },
+    "power": {
+      "value": 46000,
+      "growth": 46
+    }
+  },
+  "talent": {
+    "name": "Eight Thousand Spear",
+    "original_text": {
+      "text": "Eight Thousand Spear\nIncreases self agility, chakra, and hp (60%), 92% speed, 60% damage rate, and 80% avoid injury.\nIncreases all allies' speed by 116%, hp by 35%, attack by 30%, and final damage reduction by 40%.\nIncreases thunder, water, and earth allies' control resistance by 25%, defenses by 50%, and resistance to ignore defense by 45%.\nDecreases enemies' attack by 30% and punch rate by 45%.\nImmune to chaos, charm, death seed, fury reduction, and weakened state.",
+      "language": "en",
+      "provenance": "https://discord.com/channels/606786856411201566/1351950795557568573/1352521156896358433"
+    },
+    "effects": [
+      {
+        "id": "effect:intake:ninja_source_1351950795557568573:13b21836c2274d1a:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:agility",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:chakra",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 92.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 80.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp (60%), 92% speed, 60% damage rate, and 80% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351950795557568573:6ad83324e692b336:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 116.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 116%, hp by 35%, attack by 30%, and final damage reduction by 40%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351950795557568573:c453f559209d0954:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 35.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 116%, hp by 35%, attack by 30%, and final damage reduction by 40%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351950795557568573:2d348bdbb94ad88d:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 116%, hp by 35%, attack by 30%, and final damage reduction by 40%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351950795557568573:a1fcaec85af52ac3:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:final_damage_reduction",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 116%, hp by 35%, attack by 30%, and final damage reduction by 40%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351950795557568573:8603d274fa0b72f8:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "natures": [
+            "WATER",
+            "EARTH",
+            "THUNDER"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases thunder, water, and earth allies' control resistance by 25%, defenses by 50%, and resistance to ignore defense by 45%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351950795557568573:18fe17bb83f0e494:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "natures": [
+            "WATER",
+            "EARTH",
+            "THUNDER"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:physical_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 50.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:strategy_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 50.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases thunder, water, and earth allies' control resistance by 25%, defenses by 50%, and resistance to ignore defense by 45%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351950795557568573:b1ab68430237b7a3:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemies' attack by 30% and punch rate by 45%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351950795557568573:66cc5c7b06c85169:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:punch_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -45.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemies' attack by 30% and punch rate by 45%."
+      }
+    ],
+    "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown.",
+    "documented_mechanics_json": "[{\"ninja\": \"Uchiha Hikari\", \"release_year\": 2024, \"release_month\": 1, \"role\": \"Supporter\", \"line\": 2, \"raw_English\": \"Increases self agility, chakra, and hp (60%), 92% speed, 60% damage rate, and 80% avoid injury.\", \"message_id\": \"1352521156896358433\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351950795557568573/1352521156896358433\", \"raw_English_file\": \"Supporter\\\\Uchiha Hikari\\\\sources\\\\1352521156896358433-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Eight Thousand Spear\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [{\"raw_term\": \"avoid injury\", \"canonical_concept\": \"Avoid Injury Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:avoid_injury\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"damage rate\", \"canonical_concept\": \"Damage Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:damage_rate\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"speed\", \"canonical_concept\": \"Speed\", \"category\": \"STAT\", \"current_application_identity\": \"stat:speed\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"agility\", \"canonical_concept\": \"Agility\", \"category\": \"STAT\", \"current_application_identity\": \"stat:agility\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"chakra\", \"canonical_concept\": \"Chakra\", \"category\": \"STAT\", \"current_application_identity\": \"stat:chakra\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"hp\", \"canonical_concept\": \"HP\", \"category\": \"STAT\", \"current_application_identity\": \"stat:hp\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Increases self agility, chakra, and hp (60%), 92% speed, 60% damage rate, and 80% avoid injury.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SELF\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [60.0, 92.0, 60.0, 80.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Agility\", \"Chakra\", \"HP\"], \"source_percent\": 60, \"operation\": \"INCREASE\", \"unit\": \"SOURCE_PERCENT\", \"source_group_parentheses\": true}, {\"concepts\": [\"Speed\"], \"source_percent\": 92, \"operation\": \"INCREASE\", \"raw_segment\": \"92% speed\", \"unit\": \"SOURCE_PERCENT\", \"mapping_pending\": false}, {\"concepts\": [\"Damage Rate\"], \"source_percent\": 60, \"operation\": \"INCREASE\", \"raw_segment\": \"60% damage rate\", \"unit\": \"SOURCE_PERCENT\", \"mapping_pending\": false}, {\"concepts\": [\"Avoid Injury Rate\"], \"source_percent\": 80, \"operation\": \"INCREASE\", \"raw_segment\": \"80% avoid injury\", \"unit\": \"SOURCE_PERCENT\", \"mapping_pending\": false}], \"targets\": {\"raw_wording\": \"Increases self agility, chakra, and hp (60%), 92% speed, 60% damage rate, and 80% avoid injury.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SELF\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": []}, {\"ninja\": \"Uchiha Hikari\", \"release_year\": 2024, \"release_month\": 1, \"role\": \"Supporter\", \"line\": 3, \"raw_English\": \"Increases all allies' speed by 116%, hp by 35%, attack by 30%, and final damage reduction by 40%.\", \"message_id\": \"1352521156896358433\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351950795557568573/1352521156896358433\", \"raw_English_file\": \"Supporter\\\\Uchiha Hikari\\\\sources\\\\1352521156896358433-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Eight Thousand Spear\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [{\"raw_term\": \"final damage reduction\", \"canonical_concept\": \"Final Damage Reduction\", \"category\": \"STAT\", \"current_application_identity\": \"stat:final_damage_reduction\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"speed\", \"canonical_concept\": \"Speed\", \"category\": \"STAT\", \"current_application_identity\": \"stat:speed\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"hp\", \"canonical_concept\": \"HP\", \"category\": \"STAT\", \"current_application_identity\": \"stat:hp\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"attack\", \"canonical_concept\": \"Attack\", \"category\": \"STAT\", \"current_application_identity\": \"stat:attack\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Increases all allies' speed by 116%, hp by 35%, attack by 30%, and final damage reduction by 40%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [116.0, 35.0, 30.0, 40.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Speed\"], \"source_percent\": 116, \"operation\": \"INCREASE\", \"raw_segment\": \" all allies' speed by 116%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"HP\"], \"source_percent\": 35, \"operation\": \"INCREASE\", \"raw_segment\": \", hp by 35%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Attack\"], \"source_percent\": 30, \"operation\": \"INCREASE\", \"raw_segment\": \", attack by 30%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Final Damage Reduction\"], \"source_percent\": 40, \"operation\": \"INCREASE\", \"raw_segment\": \", and final damage reduction by 40%\", \"unit\": \"SOURCE_PERCENT\"}], \"targets\": {\"raw_wording\": \"Increases all allies' speed by 116%, hp by 35%, attack by 30%, and final damage reduction by 40%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": [\"DG-01\"]}, {\"ninja\": \"Uchiha Hikari\", \"release_year\": 2024, \"release_month\": 1, \"role\": \"Supporter\", \"line\": 4, \"raw_English\": \"Increases thunder, water, and earth allies' control resistance by 25%, defenses by 50%, and resistance to ignore defense by 45%.\", \"message_id\": \"1352521156896358433\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351950795557568573/1352521156896358433\", \"raw_English_file\": \"Supporter\\\\Uchiha Hikari\\\\sources\\\\1352521156896358433-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Eight Thousand Spear\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [{\"raw_term\": \"resistance to ignore defense\", \"canonical_concept\": \"Resistance to Ignore Defense\", \"category\": \"STAT\", \"current_application_identity\": \"stat:resistance_to_ignore_defense\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"control resistance\", \"canonical_concept\": \"CC Resistance\", \"category\": \"STAT\", \"current_application_identity\": \"stat:control_resistance\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"defenses\", \"canonical_concept\": \"Defense\", \"category\": \"STAT_MODIFIER\", \"current_application_identity\": null, \"classification\": \"KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL\", \"semantics\": \"Generic Defense modifies Physical Defense and Strategy Defense; do not expand the raw source.\", \"evidence\": \"USER_CONFIRMED_CURRENT, prior batch rules\"}], \"targets\": {\"raw_wording\": \"Increases thunder, water, and earth allies' control resistance by 25%, defenses by 50%, and resistance to ignore defense by 45%.\", \"roles\": [], \"nature_union\": [\"Water\", \"Earth\", \"Thunder\"], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [25.0, 50.0, 45.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"CC Resistance\"], \"source_percent\": 25, \"operation\": \"INCREASE\", \"raw_segment\": \" thunder, water, and earth allies' control resistance by 25%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Defense\"], \"source_percent\": 50, \"operation\": \"INCREASE\", \"raw_segment\": \", defenses by 50%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Resistance to Ignore Defense\"], \"source_percent\": 45, \"operation\": \"INCREASE\", \"raw_segment\": \", and resistance to ignore defense by 45%\", \"unit\": \"SOURCE_PERCENT\"}], \"targets\": {\"raw_wording\": \"Increases thunder, water, and earth allies' control resistance by 25%, defenses by 50%, and resistance to ignore defense by 45%.\", \"roles\": [], \"nature_union\": [\"Water\", \"Earth\", \"Thunder\"], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": [\"DG-02\"]}, {\"ninja\": \"Uchiha Hikari\", \"release_year\": 2024, \"release_month\": 1, \"role\": \"Supporter\", \"line\": 5, \"raw_English\": \"Decreases enemies' attack by 30% and punch rate by 45%.\", \"message_id\": \"1352521156896358433\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351950795557568573/1352521156896358433\", \"raw_English_file\": \"Supporter\\\\Uchiha Hikari\\\\sources\\\\1352521156896358433-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Eight Thousand Spear\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [{\"raw_term\": \"punch rate\", \"canonical_concept\": \"Punch Rate\", \"category\": \"STAT\", \"current_application_identity\": \"stat:punch_rate\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}, {\"raw_term\": \"attack\", \"canonical_concept\": \"Attack\", \"category\": \"STAT\", \"current_application_identity\": \"stat:attack\", \"classification\": \"KNOWN_CANONICAL\", \"evidence\": \"VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT\"}], \"targets\": {\"raw_wording\": \"Decreases enemies' attack by 30% and punch rate by 45%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [30.0, 45.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"STAT_MODIFIERS\", \"modifiers\": [{\"concepts\": [\"Attack\"], \"source_percent\": 30, \"operation\": \"DECREASE\", \"raw_segment\": \" enemies' attack by 30%\", \"unit\": \"SOURCE_PERCENT\"}, {\"concepts\": [\"Punch Rate\"], \"source_percent\": 45, \"operation\": \"DECREASE\", \"raw_segment\": \" and punch rate by 45%\", \"unit\": \"SOURCE_PERCENT\"}], \"targets\": {\"raw_wording\": \"Decreases enemies' attack by 30% and punch rate by 45%.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"raw_target_groups_retained\": true}], \"domain_gaps\": [\"DG-01\", \"DG-14\"]}, {\"ninja\": \"Uchiha Hikari\", \"release_year\": 2024, \"release_month\": 1, \"role\": \"Supporter\", \"line\": 6, \"raw_English\": \"Immune to chaos, charm, death seed, fury reduction, and weakened state.\", \"message_id\": \"1352521156896358433\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351950795557568573/1352521156896358433\", \"raw_English_file\": \"Supporter\\\\Uchiha Hikari\\\\sources\\\\1352521156896358433-raw-English.txt\", \"section\": \"TALENT\", \"section_title\": \"Eight Thousand Spear\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [{\"raw_term\": \"weakened state\", \"source_span\": [56, 70], \"canonical_concept\": \"Weakened State\", \"category\": \"STATUS\", \"current_application_identity\": \"status:weakened_state\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}, {\"raw_term\": \"death seed\", \"source_span\": [24, 34], \"canonical_concept\": \"Death Seed\", \"category\": \"STATUS\", \"current_application_identity\": \"status:death_seed\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}, {\"raw_term\": \"chaos\", \"source_span\": [10, 15], \"canonical_concept\": \"Chaos\", \"category\": \"STATUS\", \"current_application_identity\": null, \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"CLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": true}, {\"raw_term\": \"charm\", \"source_span\": [17, 22], \"canonical_concept\": \"Charm\", \"category\": \"STATUS\", \"current_application_identity\": null, \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": true}], \"targets\": {\"raw_wording\": \"Immune to chaos, charm, death seed, fury reduction, and weakened state.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SOURCE_UNSPECIFIED\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SOURCE_ACTIVE_TALENT\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"IMMUNITY_OR_RESISTANCE\", \"percentage_resistances\": [], \"absolute_status_immunities\": [\"Weakened State\", \"Death Seed\", \"Chaos\", \"Charm\"], \"attacker_bypass_states\": [], \"absolute_mechanic_immunities\": [\"FURY_REDUCTION\"], \"bypass_note\": \"Immune to enemy Super Dodge/S-Super Dodge is the accepted attacking bypass mechanic, not an allied status immunity or Dodge Rate modifier.\", \"do_not_convert_percent_resistance_to_absolute_state\": true}], \"domain_gaps\": [\"DG-05\", \"DG-08\", \"DG-26\"]}]"
+  },
+  "skills": [
+    {
+      "name": "Unlimited Engraving Tsukuyomi",
+      "original_text": {
+        "text": "Unlimited Engraving Tsukuyomi\nAttacks enemies with 300% growth rate.\n90% rate to curse fixation enemies for 2 rounds.\nMakes 1 random ally enter superarmor for 2 rounds.\nMakes 2 random allies enter bond state for 2 rounds.\nMakes 2 random enemies enter corrosion for 2 rounds.\nDispels all allies' debuffs.\nRestores 68 self fury, 30 for allies.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351950795557568573/1352521156896358433"
+      },
+      "effects": [],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "documented_mechanics_json": "[{\"ninja\": \"Uchiha Hikari\", \"release_year\": 2024, \"release_month\": 1, \"role\": \"Supporter\", \"line\": 15, \"raw_English\": \"Attacks enemies with 300% growth rate.\", \"message_id\": \"1352521156896358433\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351950795557568573/1352521156896358433\", \"raw_English_file\": \"Supporter\\\\Uchiha Hikari\\\\sources\\\\1352521156896358433-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Unlimited Engraving Tsukuyomi\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Attacks enemies with 300% growth rate.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [300.0], \"growth_coefficients\": [300.0]}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"DIRECT_DAMAGE\", \"coefficient_percent\": 300.0, \"basis\": \"PRIMARY_ATTACK\", \"targets\": {\"raw_wording\": \"Attacks enemies with 300% growth rate.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"coefficient_not_stat\": \"Skill Growth Rate\"}], \"domain_gaps\": []}, {\"ninja\": \"Uchiha Hikari\", \"release_year\": 2024, \"release_month\": 1, \"role\": \"Supporter\", \"line\": 16, \"raw_English\": \"90% rate to curse fixation enemies for 2 rounds.\", \"message_id\": \"1352521156896358433\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351950795557568573/1352521156896358433\", \"raw_English_file\": \"Supporter\\\\Uchiha Hikari\\\\sources\\\\1352521156896358433-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Unlimited Engraving Tsukuyomi\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [{\"raw_term\": \"curse fixation\", \"source_span\": [12, 26], \"canonical_concept\": \"Curse Fixation\", \"category\": \"STATUS\", \"current_application_identity\": \"status:curse_fixation\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": true}], \"targets\": {\"raw_wording\": \"90% rate to curse fixation enemies for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [90.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Curse Fixation\", \"application_identity\": \"status:curse_fixation\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"90% rate to curse fixation enemies for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"duration_rounds\": 2, \"base_application_chance_percent\": 90, \"roll_scope\": \"PER_TARGET_PER_STATUS_INDEPENDENT\", \"chance_before_Control_Rate_CC_Resistance\": true, \"eligible_selection\": \"SOURCE_ENEMIES\"}], \"domain_gaps\": []}, {\"ninja\": \"Uchiha Hikari\", \"release_year\": 2024, \"release_month\": 1, \"role\": \"Supporter\", \"line\": 17, \"raw_English\": \"Makes 1 random ally enter superarmor for 2 rounds.\", \"message_id\": \"1352521156896358433\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351950795557568573/1352521156896358433\", \"raw_English_file\": \"Supporter\\\\Uchiha Hikari\\\\sources\\\\1352521156896358433-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Unlimited Engraving Tsukuyomi\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [{\"raw_term\": \"superarmor\", \"source_span\": [26, 36], \"canonical_concept\": \"Superarmor State\", \"category\": \"STATUS\", \"current_application_identity\": \"status:superarmor\", \"classification\": \"KNOWN_ALIAS\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}], \"targets\": {\"raw_wording\": \"Makes 1 random ally enter superarmor for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 1, \"side\": \"ALLY\", \"raw\": \"1 random ally\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Superarmor State\", \"application_identity\": \"status:superarmor\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"Makes 1 random ally enter superarmor for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 1, \"side\": \"ALLY\", \"raw\": \"1 random ally\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"duration_rounds\": 2}], \"domain_gaps\": []}, {\"ninja\": \"Uchiha Hikari\", \"release_year\": 2024, \"release_month\": 1, \"role\": \"Supporter\", \"line\": 18, \"raw_English\": \"Makes 2 random allies enter bond state for 2 rounds.\", \"message_id\": \"1352521156896358433\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351950795557568573/1352521156896358433\", \"raw_English_file\": \"Supporter\\\\Uchiha Hikari\\\\sources\\\\1352521156896358433-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Unlimited Engraving Tsukuyomi\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [{\"raw_term\": \"bond state\", \"source_span\": [28, 38], \"canonical_concept\": \"Bond State\", \"category\": \"STATUS\", \"current_application_identity\": \"status:bond\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}], \"targets\": {\"raw_wording\": \"Makes 2 random allies enter bond state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ALLY\", \"raw\": \"2 random allies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Bond State\", \"application_identity\": \"status:bond\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"Makes 2 random allies enter bond state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ALLY\", \"raw\": \"2 random allies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"duration_rounds\": 2}], \"domain_gaps\": []}, {\"ninja\": \"Uchiha Hikari\", \"release_year\": 2024, \"release_month\": 1, \"role\": \"Supporter\", \"line\": 19, \"raw_English\": \"Makes 2 random enemies enter corrosion for 2 rounds.\", \"message_id\": \"1352521156896358433\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351950795557568573/1352521156896358433\", \"raw_English_file\": \"Supporter\\\\Uchiha Hikari\\\\sources\\\\1352521156896358433-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Unlimited Engraving Tsukuyomi\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [{\"raw_term\": \"corrosion\", \"source_span\": [29, 38], \"canonical_concept\": \"Corrosion State\", \"category\": \"STATUS\", \"current_application_identity\": \"status:corrosion\", \"classification\": \"KNOWN_ALIAS\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}], \"targets\": {\"raw_wording\": \"Makes 2 random enemies enter corrosion for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ENEMY\", \"raw\": \"2 random enemies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Corrosion State\", \"application_identity\": \"status:corrosion\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"Makes 2 random enemies enter corrosion for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ENEMY\", \"raw\": \"2 random enemies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"duration_rounds\": 2}], \"domain_gaps\": []}, {\"ninja\": \"Uchiha Hikari\", \"release_year\": 2024, \"release_month\": 1, \"role\": \"Supporter\", \"line\": 20, \"raw_English\": \"Dispels all allies' debuffs.\", \"message_id\": \"1352521156896358433\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351950795557568573/1352521156896358433\", \"raw_English_file\": \"Supporter\\\\Uchiha Hikari\\\\sources\\\\1352521156896358433-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Unlimited Engraving Tsukuyomi\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Dispels all allies' debuffs.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"CLEANSE_DEBUFFS\", \"targets\": {\"raw_wording\": \"Dispels all allies' debuffs.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"chance_scope\": \"DETERMINISTIC\", \"not_Expel_CC\": true}], \"domain_gaps\": []}, {\"ninja\": \"Uchiha Hikari\", \"release_year\": 2024, \"release_month\": 1, \"role\": \"Supporter\", \"line\": 21, \"raw_English\": \"Restores 68 self fury, 30 for allies.\", \"message_id\": \"1352521156896358433\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351950795557568573/1352521156896358433\", \"raw_English_file\": \"Supporter\\\\Uchiha Hikari\\\\sources\\\\1352521156896358433-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Unlimited Engraving Tsukuyomi\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Restores 68 self fury, 30 for allies.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SELF_AND_ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"FURY_RESTORATION\", \"raw_targets_and_amounts\": \"Restores 68 self fury, 30 for allies.\", \"amounts\": [68, 30], \"avoid_double_counting_self\": \"Separate self and allies portions retained; no new reset/consumption rule.\"}], \"domain_gaps\": [\"DG-26\"]}]",
+      "id": "skill:ninja_source_1351950795557568573:1"
+    }
+  ],
+  "talent_awakenings": [
+    {
+      "stage": "AW1",
+      "name": "Talent Awakening 1: Pupil Technique",
+      "original_text": {
+        "text": "Talent Awakening 1: Pupil Technique\nWhen attacked, has a 35% chance to dispel 2 random enemies' buffs.",
+        "language": "en",
+        "provenance": "https://discord.com/channels/606786856411201566/1351950795557568573/1352521156896358433"
+      },
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:ninja_source_1351950795557568573:aw1",
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "editorial_notes": [
+    {
+      "field": "effects",
+      "source": "Intake + user import policy, 2026-10-03",
+      "validation": "Source retained; pending mechanics excluded from static totals",
+      "note": "These source clauses require additional representation. Their supported contributions are structured; remaining target/stat semantics stay documented and are excluded from static totals: Increases thunder, water, and earth allies' control resistance by 25%, defenses by 50%, and resistance to ignore defense by 45%."
+    }
+  ],
+  "biography": "He is born with the ability of the Eight Thousand Spear Eye Technique and can easily manipulate the spirit and chakra of others.",
+  "catalogue_identity": {
+    "namespace": "discord-role-thread",
+    "key": "1351950795557568573"
+  },
+  "release_year": 2024,
+  "release_month": 1,
+  "rating": "SR"
+}

@@ -1,0 +1,1425 @@
+{
+  "release_month": 6,
+  "release_year": 2023,
+  "release_order_name": "Summer Pain",
+  "intake_name": "Summer Pain",
+  "role": "Supporter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457505922748537",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+      "posted_at": "2025-10-16T19:00:08.869Z",
+      "capture_scope": "January–December 2023 excerpt",
+      "capture_method": "read-only rendered Discord DOM; accessibility separator-only comma lines excluded",
+      "raw_file": "batches\\2023\\research\\Release Order 2023 raw English.txt",
+      "raw_sha256": "49d2cff4d97b43948b0da78448f20240abf92a07bb887382edd01010be2980bd",
+      "raw_English_line": "Summer Pain (June 2023)"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351948300554735719",
+      "message_id": "1352522933297348668",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1352522933297348668",
+      "posted_at": "2025-03-21T06:03:15.959Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351948300554735719",
+      "message_id": "1356377916870754467",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1356377916870754467",
+      "posted_at": "2025-03-31T21:21:35.665Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351948300554735719",
+      "message_id": "1356377945203282022",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1356377945203282022",
+      "posted_at": "2025-03-31T21:21:42.420Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "824688909928759296",
+      "message_id": "1161650225212047421",
+      "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1161650225212047421",
+      "posted_at": "2023-10-11T13:03:16.108Z",
+      "purpose": "Auxiliary official evidence"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "image-3.png",
+      "relative_path": "sources\\image-3.png",
+      "message_id": "1356377916870754467",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1356377916870754467",
+      "posted_at": "2025-03-31T21:21:35.665Z",
+      "attachment_id": "1356377916962897940",
+      "download_url": "https://cdn.discordapp.com/attachments/1351948300554735719/1356377916962897940/image-3.png?ex=6ac0c91f&is=6abf779f&hm=36ce8e0847262b524df72070110ef6e274d7200a7ecc74ba9e0076cceb937042&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351948300554735719/1356377916962897940/image-3.png",
+      "sha256": "77ff724e9b7170e394d43ef742e40694f0521e4600c7137d027e074130e7b4ed",
+      "bytes": 145068,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\image-3.png",
+      "format": "PNG",
+      "width": 393,
+      "height": 389,
+      "frames": 1
+    },
+    {
+      "filename": "Summer_pain.gif",
+      "relative_path": "skill\\Summer_pain.gif",
+      "message_id": "1356377945203282022",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1356377945203282022",
+      "posted_at": "2025-03-31T21:21:42.420Z",
+      "attachment_id": "1356377945060540506",
+      "download_url": "https://cdn.discordapp.com/attachments/1351948300554735719/1356377945060540506/Summer_pain.gif?ex=6ac0c926&is=6abf77a6&hm=8a98da3abfa6d3608332cc4c301adbb751234dfa749367ea9c554e9b5ca5e4e0&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351948300554735719/1356377945060540506/Summer_pain.gif",
+      "sha256": "b73e0014f778550ad8a4014a3e03012ff6b7665a4adbd91ae244b110918ec166",
+      "bytes": 10454219,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Summer_pain.gif",
+      "format": "GIF",
+      "width": 1236,
+      "height": 634,
+      "frames": 89
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-33",
+    "DG-36",
+    "DG-05"
+  ],
+  "source_issues": [
+    "S2023-04",
+    "S2023-05",
+    "S2023-06",
+    "S2023-07",
+    "S2023-11"
+  ],
+  "thread_name": "Summer Pain",
+  "thread_id": "1351948300554735719",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900359312015431",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1352522933297348668",
+      "postedAt": "2025-03-21T06:03:15.959Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351948300554735719/1352522933297348668",
+      "downloads": [],
+      "raw_English_file": "sources\\1352522933297348668-raw-English.txt",
+      "sha256": "5c5154236cb9ebecd8bf8e0ec1ea2a724a4a25a4b6f0846dd70fbf762286f03d",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    },
+    {
+      "messageId": "1161650225212047421",
+      "postedAt": "2023-10-11T13:03:16.108Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/824688909928759296/1161650225212047421",
+      "raw_English_file": "sources\\1161650225212047421-raw-English.txt",
+      "sha256": "369a543ee0f03c15efe824b5087d767885a3a76c016e9c168b429a94b24a02a6",
+      "capture_method": "Rendered English auxiliary message; localized edit marker/date and separator-only accessibility comma lines excluded.",
+      "source_channel_id": "824688909928759296",
+      "purpose": "auxiliary official evidence"
+    }
+  ],
+  "normalized_notes": [
+    {
+      "interpretation": "Strategy Defense Shield +50%: Guide-backed corresponding recipient Strategy Defense coefficient; damage mitigation for direct/DoT, not Final Damage Reduction or a Strategy Defense stat increase. Lifecycle unresolved under carried shield residual U2022-01.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "After attacked: Weakened State on attacker has 40% application chance and explicit duration 1 round; Fury -45 on 2 random ninjas has 75% application chance, target side UNKNOWN; other allies Fury +30 is deterministic.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Official 2023 notice says water allies' Defense elimination was intentional. Current role message still includes water allies Defense +50%; preserve contradiction.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Freeze 90% is base CC application per target; three separately worded random-2 selections remain distinct, overlap/correlation not invented.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900359312015431",
+    "thread_id": "1351948300554735719",
+    "thread_name": "Summer Pain",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900359312015431/1351948300554735719",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "raw_section_headings": [
+    "Talent Awakening 1: The Art of Turning Images"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "normal_skill": "MISSING / UNRESOLVED",
+    "full_skill_name": "FOUND",
+    "core_source_set": "COMPLETE",
+    "core_source_set_definition": "English kit + main stats card + original GIF + derived portrait; source omissions still explicit."
+  },
+  "portrait": {
+    "relative_path": "portrait\\Summer Pain portrait.png",
+    "sha256": "2e22bd9c036cbc2a8f8504a25ec9407569c8aa249431131130f4b8b8ce37ea93",
+    "original_relative_path": "sources\\image-3.png",
+    "original_sha256": "77ff724e9b7170e394d43ef742e40694f0521e4600c7137d027e074130e7b4ed",
+    "original_message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1356377916870754467",
+    "crop_box_xyxy": [
+      25,
+      31,
+      101,
+      95
+    ],
+    "method": "Lossless derivative crop; coordinates individually selected after visual inspection of each source layout. Original unchanged."
+  },
+  "base_information": {
+    "card_name": "Summer Pain",
+    "Type": "Genjutsu",
+    "Formation": "Support",
+    "Rating": "SR",
+    "Source": "Other",
+    "evidence": "sources\\image-3.png",
+    "source_sha256": "77ff724e9b7170e394d43ef742e40694f0521e4600c7137d027e074130e7b4ed",
+    "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1356377916870754467",
+    "capture_method": "Manual image reading verified with enlarged source stat rows; role additionally demonstrated by role-channel thread."
+  },
+  "stats": {
+    "Force": {
+      "value": 22000,
+      "Growth Rate": 22,
+      "source_asset": "sources\\image-3.png",
+      "source_sha256": "77ff724e9b7170e394d43ef742e40694f0521e4600c7137d027e074130e7b4ed"
+    },
+    "Chakra": {
+      "value": 40000,
+      "Growth Rate": 40,
+      "source_asset": "sources\\image-3.png",
+      "source_sha256": "77ff724e9b7170e394d43ef742e40694f0521e4600c7137d027e074130e7b4ed"
+    },
+    "Agility": {
+      "value": 42000,
+      "Growth Rate": 42,
+      "source_asset": "sources\\image-3.png",
+      "source_sha256": "77ff724e9b7170e394d43ef742e40694f0521e4600c7137d027e074130e7b4ed"
+    },
+    "HP": {
+      "value": 460000,
+      "Growth Rate": 46,
+      "source_asset": "sources\\image-3.png",
+      "source_sha256": "77ff724e9b7170e394d43ef742e40694f0521e4600c7137d027e074130e7b4ed"
+    }
+  },
+  "card_titles": {
+    "Talent": "Rain Tiger at Will",
+    "Skill": "Wild Water Wave",
+    "source_asset": "sources\\image-3.png",
+    "clipped_or_variant": false
+  },
+  "name_variants": {
+    "Release Order": "Summer Pain",
+    "role_thread": "Summer Pain",
+    "card": "Summer Pain",
+    "scope": "SOURCE_IDENTITY_VARIATION_ONLY; no global stat/effect aliases"
+  },
+  "skill_structure": {
+    "normal_skill": "MISSING / UNRESOLVED",
+    "special_skill": {
+      "name": "Wild Water Wave",
+      "raw_section_title": "Wild Water Wave",
+      "evidence": "Primary role message + card Skill field"
+    },
+    "no_arbitrary_simultaneous_variants": true
+  },
+  "structured_extraction": [
+    {
+      "ninja": "Summer Pain",
+      "release_year": 2023,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 1,
+      "raw_English": "Rain Tiger at Will Technique",
+      "message_id": "1352522933297348668",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1352522933297348668",
+      "raw_English_file": "Supporter\\Summer Pain\\sources\\1352522933297348668-raw-English.txt",
+      "section": "TALENT",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Summer Pain",
+      "release_year": 2023,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 2,
+      "raw_English": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury.",
+      "message_id": "1352522933297348668",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1352522933297348668",
+      "raw_English_file": "Supporter\\Summer Pain\\sources\\1352522933297348668-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "current_application_identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "chakra",
+          "canonical_concept": "Chakra",
+          "current_application_identity": "stat:chakra",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Summer Pain",
+      "release_year": 2023,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 116%, hp by 30%, avoid injury by 30%, and strategy defense shield by 50%.",
+      "message_id": "1352522933297348668",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1352522933297348668",
+      "raw_English_file": "Supporter\\Summer Pain\\sources\\1352522933297348668-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases all allies' speed by 116%, hp by 30%, avoid injury by 30%, and strategy defense shield by 50%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "shield": {
+        "base": "RECIPIENT_CORRESPONDING_DEFENSE",
+        "strategy_coefficient_percent": 50,
+        "physical_coefficient_percent": null,
+        "target_wording": "Increases all allies' speed by 116%, hp by 30%, avoid injury by 30%, and strategy defense shield by 50%.",
+        "damage_categories": [
+          "DIRECT",
+          "DoT"
+        ],
+        "placement": "POST_DAMAGE_CALCULATION mitigation",
+        "lifecycle": "WHILE_PROVIDER_NINJA_ACTIVE",
+        "not_FDR_or_Defense_stat_modifier": true,
+        "evidence": {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        },
+        "consumed_after_single_hit": false,
+        "independent_fixed_duration": false,
+        "lifecycle_provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md#supplemental-shield-lifecycle",
+          "clarification": "User explicitly confirmed that provider-active lifecycle also applies to Strategy Defense Shield"
+        },
+        "resolved_review_item": "U2022-01"
+      },
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases all allies' speed by 116%, hp by 30%, avoid injury by 30%, and strategy defense shield by 50%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Summer Pain",
+      "release_year": 2023,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 4,
+      "raw_English": "Increases assaulters' attack and damage rate by 35%.",
+      "message_id": "1352522933297348668",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1352522933297348668",
+      "raw_English_file": "Supporter\\Summer Pain\\sources\\1352522933297348668-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases assaulters' attack and damage rate by 35%.",
+        "roles": [
+          "assaulters"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases assaulters' attack and damage rate by 35%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Summer Pain",
+      "release_year": 2023,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 5,
+      "raw_English": "Increases water, fire, and thunder chakra allies' control resistance by 25%, and defenses by 50%.",
+      "message_id": "1352522933297348668",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1352522933297348668",
+      "raw_English_file": "Supporter\\Summer Pain\\sources\\1352522933297348668-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "control resistance",
+          "canonical_concept": "CC Resistance",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases water, fire, and thunder chakra allies' control resistance by 25%, and defenses by 50%.",
+        "roles": [],
+        "natures": [
+          "WATER",
+          "FIRE",
+          "THUNDER"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases water, fire, and thunder chakra allies' control resistance by 25%, and defenses by 50%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Summer Pain",
+      "release_year": 2023,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 6,
+      "raw_English": "Decreases enemies' attack by 30%.",
+      "message_id": "1352522933297348668",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1352522933297348668",
+      "raw_English_file": "Supporter\\Summer Pain\\sources\\1352522933297348668-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Decreases enemies' attack by 30%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Decreases enemies' attack by 30%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Summer Pain",
+      "release_year": 2023,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 7,
+      "raw_English": "After being attacked, has a 40% chance to make the attacker enter weakened state for 1 round, 75% chance to decrease 2 random ninjas' fury by 45, and restores all allies' (except self) fury by 30.",
+      "message_id": "1352522933297348668",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1352522933297348668",
+      "raw_English_file": "Supporter\\Summer Pain\\sources\\1352522933297348668-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "weakened state",
+          "canonical_concept": "Weakened State",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        1
+      ],
+      "probabilities": [
+        {
+          "base_application_chance_percent": 40,
+          "chance_scope": "UNKNOWN"
+        },
+        {
+          "base_application_chance_percent": 75,
+          "chance_scope": "SHARED_ACTIVATION",
+          "effect": "FURY_REDUCTION_45",
+          "eligible_targets": "2_RANDOM_ENEMIES",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          },
+          "selection_timing": "AFTER_SUCCESSFUL_ACTIVATION_ROLL",
+          "individual_target_immunity": "Fury Reduction immunity may prevent effect on that target"
+        }
+      ],
+      "targets": {
+        "raw_wording": "After being attacked, has a 40% chance to make the attacker enter weakened state for 1 round, 75% chance to decrease 2 random ninjas' fury by 45, and restores all allies' (except self) fury by 30.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [
+          2
+        ],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "AFTER_BEING_ATTACKED",
+        "exact_raw_clause": "After being attacked, has a 40% chance to make the attacker enter weakened state for 1 round, 75% chance to decrease 2 random ninjas' fury by 45, and restores all allies' (except self) fury by 30."
+      },
+      "Fury_resource_effect": {
+        "exact_raw_wording": "After being attacked, has a 40% chance to make the attacker enter weakened state for 1 round, 75% chance to decrease 2 random ninjas' fury by 45, and restores all allies' (except self) fury by 30.",
+        "instant_resource_change": true,
+        "no_reset_consumption_rule_inferred": true
+      },
+      "paired_roll_relationship": {
+        "relationship": "INDEPENDENT_ROLLS",
+        "effects_lines": [
+          7,
+          7
+        ],
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      },
+      "Fury_resource_effect_confirmed": {
+        "enemy_reduction": {
+          "target": "2_RANDOM_ENEMIES",
+          "amount": -45,
+          "chance_percent": 75,
+          "chance_scope": "SHARED_ACTIVATION",
+          "selection_timing": "AFTER_SUCCESSFUL_ACTIVATION_ROLL",
+          "subject_to_target_Fury_Reduction_immunity": true
+        },
+        "separate_ally_restoration": {
+          "amount": 30,
+          "target": "ALL_OTHER_ALLIES_EXCEPT_SELF",
+          "source_wording_retained": true
+        },
+        "provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      },
+      "resolved_review_items": [
+        "R2023-01",
+        "R2023-02",
+        "R2023-07"
+      ],
+      "reconciliation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      }
+    },
+    {
+      "ninja": "Summer Pain",
+      "release_year": 2023,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 8,
+      "raw_English": "Immune to weakened state, fury reduction, and death seed.",
+      "message_id": "1352522933297348668",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1352522933297348668",
+      "raw_English_file": "Supporter\\Summer Pain\\sources\\1352522933297348668-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "weakened state",
+          "canonical_concept": "Weakened State",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "current_application_identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Immune to weakened state, fury reduction, and death seed.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Immune to weakened state, fury reduction, and death seed."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Summer Pain",
+      "release_year": 2023,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 11,
+      "raw_English": "Talent Awakening 1: The Art of Turning Images",
+      "message_id": "1352522933297348668",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1352522933297348668",
+      "raw_English_file": "Supporter\\Summer Pain\\sources\\1352522933297348668-raw-English.txt",
+      "section": "AWAKENING",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Summer Pain",
+      "release_year": 2023,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 12,
+      "raw_English": "Immune to charm and poisonous wind.",
+      "message_id": "1352522933297348668",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1352522933297348668",
+      "raw_English_file": "Supporter\\Summer Pain\\sources\\1352522933297348668-raw-English.txt",
+      "section": "AWAKENING",
+      "awakening": "Talent Awakening 1: The Art of Turning Images",
+      "recognized_terms": [
+        {
+          "raw_term": "poisonous wind",
+          "canonical_concept": "Poisonous Wind",
+          "current_application_identity": "status:poisonous_wind",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "charm",
+          "canonical_concept": "Charm",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Immune to charm and poisonous wind.",
+        "roles": [],
+        "natures": [
+          "WIND"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Immune to charm and poisonous wind."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Summer Pain",
+      "release_year": 2023,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 16,
+      "raw_English": "Wild Water Wave",
+      "message_id": "1352522933297348668",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1352522933297348668",
+      "raw_English_file": "Supporter\\Summer Pain\\sources\\1352522933297348668-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Summer Pain",
+      "release_year": 2023,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 17,
+      "raw_English": "Attacks enemies with 200% growth rate.",
+      "message_id": "1352522933297348668",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1352522933297348668",
+      "raw_English_file": "Supporter\\Summer Pain\\sources\\1352522933297348668-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Attacks enemies with 200% growth rate.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "damage_component": {
+        "category": "DIRECT",
+        "coefficient_percent": 200,
+        "basis": "NORMAL_OFFENSIVE_BASIS",
+        "target_wording": "Attacks enemies with 200% growth rate.",
+        "coefficient_is_skill_growth_not_a_stat": true
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Attacks enemies with 200% growth rate."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Summer Pain",
+      "release_year": 2023,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 18,
+      "raw_English": "90% rate to freeze enemies for 2 rounds.",
+      "message_id": "1352522933297348668",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1352522933297348668",
+      "raw_English_file": "Supporter\\Summer Pain\\sources\\1352522933297348668-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "freeze",
+          "canonical_concept": "Freeze",
+          "current_application_identity": "status:freeze",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "90% rate to freeze enemies for 2 rounds.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "90% rate to freeze enemies for 2 rounds."
+      },
+      "CC_applications": [
+        {
+          "status": "Freeze",
+          "base_application_chance_percent": 90,
+          "scope": "PER_TARGET",
+          "independent_from_other_CC_rolls": true,
+          "target_wording": "90% rate to freeze enemies for 2 rounds.",
+          "duration_rounds": 2,
+          "duration_source": "EXPLICIT",
+          "evidence": "Source probability + C2020-05 USER_CONFIRMED independent CC checks."
+        }
+      ],
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Summer Pain",
+      "release_year": 2023,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 19,
+      "raw_English": "2 random enemies enter heal forbid state for 2 rounds,",
+      "message_id": "1352522933297348668",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1352522933297348668",
+      "raw_English_file": "Supporter\\Summer Pain\\sources\\1352522933297348668-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "heal forbid state",
+          "canonical_concept": "Untreatment State",
+          "current_application_identity": "status:heal_forbid",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "2 random enemies enter heal forbid state for 2 rounds,",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [
+          2
+        ],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "2 random enemies enter heal forbid state for 2 rounds,"
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Summer Pain",
+      "release_year": 2023,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 20,
+      "raw_English": "2 random enemies enter weakened state for 2 rounds, and",
+      "message_id": "1352522933297348668",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1352522933297348668",
+      "raw_English_file": "Supporter\\Summer Pain\\sources\\1352522933297348668-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "weakened state",
+          "canonical_concept": "Weakened State",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "2 random enemies enter weakened state for 2 rounds, and",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [
+          2
+        ],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "2 random enemies enter weakened state for 2 rounds, and"
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Summer Pain",
+      "release_year": 2023,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 21,
+      "raw_English": "2 random enemies enter corrosion state for 2 rounds.",
+      "message_id": "1352522933297348668",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1352522933297348668",
+      "raw_English_file": "Supporter\\Summer Pain\\sources\\1352522933297348668-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "corrosion state",
+          "canonical_concept": "Corrosion State",
+          "current_application_identity": "status:corrosion",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "2 random enemies enter corrosion state for 2 rounds.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [
+          2
+        ],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "2 random enemies enter corrosion state for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Summer Pain",
+      "release_year": 2023,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 22,
+      "raw_English": "Dispels enemies' buffs.",
+      "message_id": "1352522933297348668",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1352522933297348668",
+      "raw_English_file": "Supporter\\Summer Pain\\sources\\1352522933297348668-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Dispels enemies' buffs.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Dispels enemies' buffs."
+      },
+      "cleanse_or_dispel": {
+        "category": "DISPEL_BUFFS",
+        "target_wording": "Dispels enemies' buffs.",
+        "not_Expel_Dispel_CC_identity": true
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Summer Pain",
+      "release_year": 2023,
+      "release_month": 6,
+      "role": "Supporter",
+      "line": 23,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1352522933297348668",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1352522933297348668",
+      "raw_English_file": "Supporter\\Summer Pain\\sources\\1352522933297348668-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Restores 68 self fury, 30 for allies.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Restores 68 self fury, 30 for allies."
+      },
+      "Fury_resource_effect": {
+        "exact_raw_wording": "Restores 68 self fury, 30 for allies.",
+        "instant_resource_change": true,
+        "no_reset_consumption_rule_inferred": true
+      },
+      "resolved_review_items": []
+    }
+  ],
+  "carried_residual_items": [],
+  "review_provenance": {
+    "semantic_reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "administrative_acceptance": "ACCEPTED",
+    "date": "2026-10-02",
+    "evidence": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    }
+  },
+  "official_source_conflicts": [
+    {
+      "source_issue": "S2023-11",
+      "detail": "October2023 official notice says water allies Defense elimination intentional; March2025 role includes water/fire/thunder Defense+50%. Preserve both dates and source versions.",
+      "primary_source_preference": "Role source retained separately; do not merge official versions. Source-specific unresolved values remain visible.",
+      "sources": [
+        {
+          "ninja": "Summer Pain",
+          "release_month": 6,
+          "source_messages": [
+            {
+              "channel": "release-order",
+              "channel_id": "1058103959115546755",
+              "message_id": "1428457505922748537",
+              "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+              "posted_at": "2025-10-16T19:00:08.869Z",
+              "capture_scope": "January–December 2023 excerpt",
+              "capture_method": "read-only rendered Discord DOM; accessibility separator-only comma lines excluded",
+              "raw_file": "batches\\2023\\research\\Release Order 2023 raw English.txt",
+              "raw_sha256": "49d2cff4d97b43948b0da78448f20240abf92a07bb887382edd01010be2980bd",
+              "raw_English_line": "Summer Pain (June 2023)"
+            },
+            {
+              "channel_id": "1351900359312015431",
+              "thread_id": "1351948300554735719",
+              "message_id": "1352522933297348668",
+              "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1352522933297348668",
+              "posted_at": "2025-03-21T06:03:15.959Z",
+              "purpose": "English kit text"
+            },
+            {
+              "channel_id": "1351900359312015431",
+              "thread_id": "1351948300554735719",
+              "message_id": "1356377916870754467",
+              "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1356377916870754467",
+              "posted_at": "2025-03-31T21:21:35.665Z",
+              "purpose": "Original asset"
+            },
+            {
+              "channel_id": "1351900359312015431",
+              "thread_id": "1351948300554735719",
+              "message_id": "1356377945203282022",
+              "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1356377945203282022",
+              "posted_at": "2025-03-31T21:21:42.420Z",
+              "purpose": "Original asset"
+            },
+            {
+              "channel_id": "824688909928759296",
+              "message_id": "1161650225212047421",
+              "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1161650225212047421",
+              "posted_at": "2023-10-11T13:03:16.108Z",
+              "purpose": "Auxiliary official evidence"
+            }
+          ],
+          "source_assets": [
+            {
+              "filename": "image-3.png",
+              "relative_path": "sources\\image-3.png",
+              "message_id": "1356377916870754467",
+              "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1356377916870754467",
+              "posted_at": "2025-03-31T21:21:35.665Z",
+              "attachment_id": "1356377916962897940",
+              "download_url": "https://cdn.discordapp.com/attachments/1351948300554735719/1356377916962897940/image-3.png?ex=6ac0c91f&is=6abf779f&hm=36ce8e0847262b524df72070110ef6e274d7200a7ecc74ba9e0076cceb937042&",
+              "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351948300554735719/1356377916962897940/image-3.png",
+              "sha256": "77ff724e9b7170e394d43ef742e40694f0521e4600c7137d027e074130e7b4ed",
+              "bytes": 145068,
+              "original_intact": true,
+              "temporary_download_path": "<local>\\Downloads\\image-3.png",
+              "format": "PNG",
+              "width": 393,
+              "height": 389,
+              "frames": 1
+            },
+            {
+              "filename": "Summer_pain.gif",
+              "relative_path": "skill\\Summer_pain.gif",
+              "message_id": "1356377945203282022",
+              "message_link": "https://discord.com/channels/606786856411201566/1351948300554735719/1356377945203282022",
+              "posted_at": "2025-03-31T21:21:42.420Z",
+              "attachment_id": "1356377945060540506",
+              "download_url": "https://cdn.discordapp.com/attachments/1351948300554735719/1356377945060540506/Summer_pain.gif?ex=6ac0c926&is=6abf77a6&hm=8a98da3abfa6d3608332cc4c301adbb751234dfa749367ea9c554e9b5ca5e4e0&",
+              "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351948300554735719/1356377945060540506/Summer_pain.gif",
+              "sha256": "b73e0014f778550ad8a4014a3e03012ff6b7665a4adbd91ae244b110918ec166",
+              "bytes": 10454219,
+              "original_intact": true,
+              "temporary_download_path": "<local>\\Downloads\\Summer_pain.gif",
+              "format": "GIF",
+              "width": 1236,
+              "height": 634,
+              "frames": 89
+            }
+          ],
+          "manifest": "Supporter\\Summer Pain\\manifest.json"
+        }
+      ],
+      "extra_evidence": []
+    }
+  ],
+  "classification_policy": "Existing catalogue stats AND statuses lists read separately; existing identities only, no newly created ids.",
+  "resolved_review_items": [
+    "R2023-01",
+    "R2023-02",
+    "R2023-07"
+  ],
+  "reconciliation": {
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "date": "2026-10-02",
+    "user_acceptance": "ACCEPTED",
+    "knowledge_status": "USER_CONFIRMED_CURRENT",
+    "provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    },
+    "history_snapshot": "batches/2023/reconciliation/before/Supporter\\Summer Pain\\manifest.json",
+    "active_review_questions": [],
+    "blocking_review_questions": 0,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "source_issues_preserved": true,
+    "no_application_import": true,
+    "acceptance_provenance": "batches/2023/acceptance/USER-ACCEPTANCE.json"
+  },
+  "reviewed_at": "2026-10-02"
+}

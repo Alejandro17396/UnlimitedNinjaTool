@@ -1,0 +1,723 @@
+{
+  "intake_schema_version": "equipment-intake/1.0",
+  "scope": "Batch04: Heroism exclusive, Devout through Stormrage inclusive; STOP",
+  "batch_id": "equipment-batch-04",
+  "set_name": "Stormrage",
+  "slug": "stormrage",
+  "category": "EQUIPMENT",
+  "classification_confidence": "HIGH",
+  "classification_evidence": [
+    "Six Equipment stat cells; eight English pieces; 2/4/6 bonus blocks",
+    "Other images classified separately; Accessories not counted as Equipment R1"
+  ],
+  "release_status": {
+    "value": "UNKNOWN",
+    "basis": "No sufficient actual Equipment release/availability evidence in acquired text/image/thread/search context; Discord post exists is not release proof",
+    "evidence_source_ids": [],
+    "original_release_date": null,
+    "context_source_ids": [],
+    "historical_equipment_announcements_observed": false
+  },
+  "source_context": {
+    "server_name": "Ninja World online",
+    "server_id": "606786856411201566",
+    "parent_channel_name_observed": "gear-and-accessories",
+    "parent_channel_id": "1351920147572719707",
+    "thread_name": "Stormrage",
+    "thread_id": "1369211117909311579",
+    "thread_url": "https://discord.com/channels/606786856411201566/1369211117909311579",
+    "parent_thread_creation_date_utc": "2025-05-06T07:16:09.222Z",
+    "author_display_name": "瑪格麗塔",
+    "acquired_on": "2026-10-02",
+    "method": "Authenticated read-only Discord visible DOM; native attachment download; manual full-original visual extraction"
+  },
+  "source_dates": [
+    "2025-05-06T07:16:29.109Z"
+  ],
+  "sources": [
+    {
+      "source_id": "source-image-1",
+      "metadata_file": "sources/source-image-1.json",
+      "message_id": "1369211201321439282",
+      "message_url": "https://discord.com/channels/606786856411201566/1369211117909311579/1369211201321439282",
+      "source_date_utc": "2025-05-06T07:16:29.109Z",
+      "category": "EQUIPMENT",
+      "usage": "canonical_stage_data"
+    }
+  ],
+  "pieces": [
+    {
+      "piece_identity": "kunai",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:stormrage_kunai",
+      "asset": {
+        "filename": "stormrage-kunai.jpg",
+        "path": "assets/cropped/stormrage-kunai.jpg",
+        "application_asset_id": "asset:equipment:stormrage:kunai",
+        "application_relative_path": "images/equipment/stormrage-kunai.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "kunai",
+          "filename": "stormrage-kunai.jpg",
+          "path": "assets/cropped/stormrage-kunai.jpg",
+          "source": "assets/originals/1369211201321439282-1369211200830963782-storm.png",
+          "box_xyxy_exclusive": [
+            199,
+            36,
+            290,
+            126
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "4bf218aa2e07f81cc5288c0c73493287ac0aad1e18ceffb881753aa61ceb5e2d",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "shuriken",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:stormrage_shuriken",
+      "asset": {
+        "filename": "stormrage-shuriken.jpg",
+        "path": "assets/cropped/stormrage-shuriken.jpg",
+        "application_asset_id": "asset:equipment:stormrage:shuriken",
+        "application_relative_path": "images/equipment/stormrage-shuriken.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "shuriken",
+          "filename": "stormrage-shuriken.jpg",
+          "path": "assets/cropped/stormrage-shuriken.jpg",
+          "source": "assets/originals/1369211201321439282-1369211200830963782-storm.png",
+          "box_xyxy_exclusive": [
+            307,
+            36,
+            398,
+            126
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "28d3bb66d5fca26175e1e7c0626a4f0707a5b70470d45ab6c90b6fdf8a1a14ef",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "headband",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:stormrage_headband",
+      "asset": {
+        "filename": "stormrage-headband.jpg",
+        "path": "assets/cropped/stormrage-headband.jpg",
+        "application_asset_id": "asset:equipment:stormrage:headband",
+        "application_relative_path": "images/equipment/stormrage-headband.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "headband",
+          "filename": "stormrage-headband.jpg",
+          "path": "assets/cropped/stormrage-headband.jpg",
+          "source": "assets/originals/1369211201321439282-1369211200830963782-storm.png",
+          "box_xyxy_exclusive": [
+            789,
+            36,
+            880,
+            126
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "1bd4eb3cd3dce1e0046fae00c3ac9da99b921007b1ca75717f9007b55e4f7d71",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "armor",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:stormrage_armor",
+      "asset": {
+        "filename": "stormrage-armor.jpg",
+        "path": "assets/cropped/stormrage-armor.jpg",
+        "application_asset_id": "asset:equipment:stormrage:armor",
+        "application_relative_path": "images/equipment/stormrage-armor.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "armor",
+          "filename": "stormrage-armor.jpg",
+          "path": "assets/cropped/stormrage-armor.jpg",
+          "source": "assets/originals/1369211201321439282-1369211200830963782-storm.png",
+          "box_xyxy_exclusive": [
+            897,
+            36,
+            988,
+            126
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "740b7a352475d99887d9bb72945ac3e200f803c56ee55c433185dde89e6fcf28",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "scroll",
+      "piece_stat": "strategy_attack",
+      "source_stat_label": "Strategy Attack",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:stormrage_scroll",
+      "asset": {
+        "filename": "stormrage-scroll.jpg",
+        "path": "assets/cropped/stormrage-scroll.jpg",
+        "application_asset_id": "asset:equipment:stormrage:scroll",
+        "application_relative_path": "images/equipment/stormrage-scroll.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "scroll",
+          "filename": "stormrage-scroll.jpg",
+          "path": "assets/cropped/stormrage-scroll.jpg",
+          "source": "assets/originals/1369211201321439282-1369211200830963782-storm.png",
+          "box_xyxy_exclusive": [
+            253,
+            265,
+            344,
+            355
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "ea13d14a09468ae1a6d9949147bae4f1c1e47f1eed65611d7ef34762d28aa008",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "cloak",
+      "piece_stat": "strategy_defense",
+      "source_stat_label": "Strategy Defense",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:stormrage_cloak",
+      "asset": {
+        "filename": "stormrage-cloak.jpg",
+        "path": "assets/cropped/stormrage-cloak.jpg",
+        "application_asset_id": "asset:equipment:stormrage:cloak",
+        "application_relative_path": "images/equipment/stormrage-cloak.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "cloak",
+          "filename": "stormrage-cloak.jpg",
+          "path": "assets/cropped/stormrage-cloak.jpg",
+          "source": "assets/originals/1369211201321439282-1369211200830963782-storm.png",
+          "box_xyxy_exclusive": [
+            843,
+            265,
+            934,
+            355
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "89b522588bbe56f07a293b4b9cdb54236ca976d5d6863658d0095f63db19f629",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "boots",
+      "piece_stat": "speed",
+      "source_stat_label": "Speed",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:stormrage_boots",
+      "asset": {
+        "filename": "stormrage-boots.jpg",
+        "path": "assets/cropped/stormrage-boots.jpg",
+        "application_asset_id": "asset:equipment:stormrage:boots",
+        "application_relative_path": "images/equipment/stormrage-boots.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "boots",
+          "filename": "stormrage-boots.jpg",
+          "path": "assets/cropped/stormrage-boots.jpg",
+          "source": "assets/originals/1369211201321439282-1369211200830963782-storm.png",
+          "box_xyxy_exclusive": [
+            253,
+            497,
+            344,
+            587
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "b709e473f47ad7eb44c4a556ca06bd794de61e38d6d228e08ca29850a076d6f7",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "belt",
+      "piece_stat": "power",
+      "source_stat_label": "Power",
+      "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+      "application_piece_id": "equipment_piece:stormrage_belt",
+      "asset": {
+        "filename": "stormrage-belt.jpg",
+        "path": "assets/cropped/stormrage-belt.jpg",
+        "application_asset_id": "asset:equipment:stormrage:belt",
+        "application_relative_path": "images/equipment/stormrage-belt.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse when a later Equipment source confirms same artwork; no missing stats inferred",
+        "crop_evidence": {
+          "piece": "belt",
+          "filename": "stormrage-belt.jpg",
+          "path": "assets/cropped/stormrage-belt.jpg",
+          "source": "assets/originals/1369211201321439282-1369211200830963782-storm.png",
+          "box_xyxy_exclusive": [
+            843,
+            497,
+            934,
+            587
+          ],
+          "dimensions": [
+            91,
+            90
+          ],
+          "sha256": "01bff193d2bf2e2a9b23fbb3f38b91571442ac73cf7016a7ab9748fc4b77e7ef",
+          "processing": "Native crop, JPEG quality98 subsampling0; no resampling/reconstruction",
+          "identity_evidence": "Equipment layout confirmed by user and visually checked on full original; kunai left/shuriken right, headband left/armor right",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_edge_contact": false,
+            "note": "All available pixels of native artwork tile preserved. Edge contact where flagged is already present in original; no crop-induced clipping/resampling/reconstruction."
+          }
+        }
+      }
+    }
+  ],
+  "stages": [
+    {
+      "stage": "BASE",
+      "source_id": "source-image-1",
+      "stage_origin": "One Equipment image after classifying attachments; historical range BASE/R1 only per user",
+      "piece_stats": [
+        {
+          "piece_identity": "kunai",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 22000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "shuriken",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 22000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "headband",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 20000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "armor",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 20000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "scroll",
+          "stage": "BASE",
+          "piece_stat": "strategy_attack",
+          "source_stat_label": "Strategy Attack",
+          "value": 22000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "cloak",
+          "stage": "BASE",
+          "piece_stat": "strategy_defense",
+          "source_stat_label": "Strategy Defense",
+          "value": 24000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "boots",
+          "stage": "BASE",
+          "piece_stat": "speed",
+          "source_stat_label": "Speed",
+          "value": 22000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "belt",
+          "stage": "BASE",
+          "piece_stat": "power",
+          "source_stat_label": "Power",
+          "value": 260000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "bonuses": [
+        {
+          "required_piece_count": 2,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Agility +6000, Avoid-Injury Rate +40%",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 6000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            },
+            {
+              "stat_id": "stat:avoid_injury",
+              "raw_term": "Avoid-Injury Rate",
+              "value": 40,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; line wraps/spaces normalized; historical words/typos/values retained. Interpretation separate."
+        },
+        {
+          "required_piece_count": 4,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Agility +10000, Weaken Enemy DEF +20%, Damage taken Reduction +30%",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 10000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            },
+            {
+              "stat_id": "stat:ignore_defense",
+              "raw_term": "Weaken Enemy DEF",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            },
+            {
+              "stat_id": "stat:final_damage_reduction",
+              "raw_term": "Damage taken Reduction",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; line wraps/spaces normalized; historical words/typos/values retained. Interpretation separate."
+        },
+        {
+          "required_piece_count": 6,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Agility +15000, Damage Rate +50%, After Skill, enter Super Flash for 1 round",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 15000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            },
+            {
+              "stat_id": "stat:damage_rate",
+              "raw_term": "Damage Rate",
+              "value": 50,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing confirmed Equipment/Ninja vocabulary and registry READ-ONLY; no values filled from application"
+            }
+          ],
+          "effects": [
+            {
+              "type": "APPLY_STATUS",
+              "raw_text": "After Skill, enter Super Flash for 1 round",
+              "raw_text_origin": "IMAGE_ONLY",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "timing": "AFTER_SKILL",
+              "trigger": "AFTER_SKILL",
+              "target": {
+                "side": "SELF",
+                "selection": "ALL",
+                "include_wearer": true
+              },
+              "chance_percent": null,
+              "chance_scope": null,
+              "duration_rounds": 1,
+              "normalization_provenance": [
+                {
+                  "authority": "LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES",
+                  "reference": "../../VOCABULARY.md",
+                  "limits": "Numbers/raw from original image; missing target/timing/chance scope remain UNKNOWN/null. No new occurrence confirmation inferred."
+                },
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "date": "2026-10-03",
+                  "reference": "../../../reconciliations/batch-04-user-clarifications/user-clarifications.json",
+                  "review_ids": [
+                    "EQ-RQ-030"
+                  ],
+                  "status": "CONFIRMED",
+                  "limits": "Occurrence-specific resolution; earlier UNKNOWN in provenance describes acquisition state and is superseded for these resolved fields; raw wording untouched"
+                }
+              ],
+              "status_id": "status:super_dodge",
+              "raw_status_name": "Super Flash",
+              "status_identity": "CONFIRMED",
+              "removal_policy": "CLEANSABLE",
+              "review_ids": [],
+              "canonical_status_name": "Super Dodge",
+              "raw_alias": "Super Flash",
+              "identity_reference": "NinjaK17 Guide + registry status:super_dodge READ_ONLY; historical alias direct user EQ-RQ-030",
+              "mechanics": [
+                {
+                  "type": "PROTECTION",
+                  "protects_from": [
+                    "INCOMING_DAMAGE",
+                    "DEBUFFS",
+                    "DOT",
+                    "PIERCE",
+                    "FURY_REDUCTION"
+                  ],
+                  "excludes": [],
+                  "bypass": "IMMUNE_TO_SUPER_DODGE"
+                }
+              ],
+              "trigger_resolution": "AFTER_WEARER_OWN_SKILL_FINISHES_RESOLVES",
+              "normal_basic_attack_triggers": false,
+              "resolved_review_ids": [
+                "EQ-RQ-030"
+              ]
+            }
+          ],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; line wraps/spaces normalized; historical words/typos/values retained. Interpretation separate."
+        }
+      ],
+      "other_effects_raw": null
+    }
+  ],
+  "stage_detection": {
+    "observed": [
+      "BASE"
+    ],
+    "not_acquired": [
+      "R1"
+    ],
+    "known_stage_context": {
+      "authority": "DIRECT_USER_REQUEST_PRIOR_SCOPE",
+      "evidence_file": "../../batches/equipment-batch-04/scope.json",
+      "r2_exists": false,
+      "r1_exists": null,
+      "r1_note": "Individual R1 existence unconfirmed; no source acquired, not filled from application"
+    },
+    "equipment_source_image_count": 1,
+    "no_values_inferred_for_missing_stages": true,
+    "accessory_image_not_used_as_equipment_stage": true
+  },
+  "excluded_material": [],
+  "asset_naming_convention": {
+    "pattern": "<lowercase-hyphenated-set-slug>-<english-piece>.jpg",
+    "stage_suffix": false,
+    "read_only_references": [
+      "data/assets.json",
+      "assets/images/equipment/izanami-kunai.jpg"
+    ],
+    "folder_slug_decision": "Exact observed thread/title spelling lowercased; Deatbone preserved without silently changing to Deathbone"
+  },
+  "issues": [
+    "EQ-SI-024",
+    "EQ-SI-025"
+  ],
+  "review_queue": [],
+  "domain_gaps": [],
+  "quality": {
+    "originals_sha256_verified": true,
+    "originals_full_and_untouched": true,
+    "crop_count": 8,
+    "visual_qa": "PASS",
+    "image_only_extraction": [
+      "eight piece stats",
+      "2/4/6 raw bonus text and numbers",
+      "artwork"
+    ],
+    "missing_information": [
+      "Equipment R1 source if it exists",
+      "Actual release date/availability/platform evidence"
+    ],
+    "application_data_used_to_fill_missing_values": false
+  },
+  "source_metadata_index": "sources/source-register.json",
+  "release_context_sources": [],
+  "release_search_evidence_file": "../../batches/equipment-batch-04/search-coverage.json",
+  "resolved_review_ids": [
+    "EQ-RQ-030"
+  ],
+  "semantic_reconciliation": {
+    "id": "equipment-batch-04-user-reconciliation",
+    "date": "2026-10-03",
+    "status": "RESOLVED",
+    "evidence": "../../reconciliations/batch-04-user-clarifications/user-clarifications.json",
+    "remaining_semantic_questions": []
+  }
+}

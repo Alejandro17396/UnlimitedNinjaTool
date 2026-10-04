@@ -1,0 +1,180 @@
+{
+  "ninja_cards": {
+    "1351924604968501370": {
+      "name": "1-Tail Gaara",
+      "attributes": {
+        "force": {
+          "value": 34000,
+          "growth": 33
+        },
+        "chakra": {
+          "value": 29000,
+          "growth": 30
+        },
+        "agility": {
+          "value": 29000,
+          "growth": 30
+        },
+        "power": {
+          "value": 350000,
+          "growth": 35
+        }
+      },
+      "combat_type": "TAIJUTSU",
+      "source": "ninjas/Assaulter/1-Tail Gaara/sources/latest.png",
+      "sha256": "97fa2cc192aa8098078b88e1fa9fb5ef29f5406312397aac07e97842ae57c940",
+      "evidence": "Visual verification of all seven Chinese cards during conversion 2026-10-03: wrist strength=Force; spirit=Chakra; swiftness=Agility; vitality=Power in current catalogue convention. Printed growth copied literally; no value/growth formula."
+    },
+    "1351925123506241647": {
+      "name": "Cursed Tayuya",
+      "attributes": {
+        "force": {
+          "value": 30000,
+          "growth": 29
+        },
+        "chakra": {
+          "value": 35000,
+          "growth": 36
+        },
+        "agility": {
+          "value": 35000,
+          "growth": 36
+        },
+        "power": {
+          "value": 360000,
+          "growth": 35
+        }
+      },
+      "combat_type": "GENJUTSU",
+      "source": "ninjas/Supporter/Cursed Tayuya/sources/unknown.png",
+      "sha256": "d04f2578f32a19fb9e9f96aa7ccc3d3040adc22d0000dfca156a649eb7557b08",
+      "evidence": "Visual verification of all seven Chinese cards during conversion 2026-10-03: wrist strength=Force; spirit=Chakra; swiftness=Agility; vitality=Power in current catalogue convention. Printed growth copied literally; no value/growth formula."
+    },
+    "1351931160669720666": {
+      "name": "Sage Dragon Kabuto",
+      "attributes": {
+        "force": {
+          "value": 31000,
+          "growth": 30
+        },
+        "chakra": {
+          "value": 35000,
+          "growth": 36
+        },
+        "agility": {
+          "value": 35000,
+          "growth": 36
+        },
+        "power": {
+          "value": 370000,
+          "growth": 36
+        }
+      },
+      "combat_type": "GENJUTSU",
+      "source": "ninjas/Supporter/Sage Dragon Kabuto/sources/unknown.png",
+      "sha256": "3c5e0cc2c913d434ff692187d556a34da39155e780a9203ddbb6285ef3f30e89",
+      "evidence": "Visual verification of all seven Chinese cards during conversion 2026-10-03: wrist strength=Force; spirit=Chakra; swiftness=Agility; vitality=Power in current catalogue convention. Printed growth copied literally; no value/growth formula."
+    },
+    "1351932391379439738": {
+      "name": "Armored Jiraiya",
+      "attributes": {
+        "force": {
+          "value": 42000,
+          "growth": 42
+        },
+        "chakra": {
+          "value": 25000,
+          "growth": 25
+        },
+        "agility": {
+          "value": 38000,
+          "growth": 38
+        },
+        "power": {
+          "value": 400000,
+          "growth": 40
+        }
+      },
+      "combat_type": "TAIJUTSU",
+      "source": "ninjas/Assaulter/Armored Jiraiya/sources/latest.png",
+      "sha256": "d61bc44784bc87fc6831a82b0591db4159f9fa5a36289bc78e28d3a72c543ccf",
+      "evidence": "Visual verification of all seven Chinese cards during conversion 2026-10-03: wrist strength=Force; spirit=Chakra; swiftness=Agility; vitality=Power in current catalogue convention. Printed growth copied literally; no value/growth formula."
+    },
+    "1351932901050159244": {
+      "name": "Mitsuki",
+      "attributes": {
+        "force": {
+          "value": 22000,
+          "growth": 22
+        },
+        "chakra": {
+          "value": 46000,
+          "growth": 46
+        },
+        "agility": {
+          "value": 37000,
+          "growth": 37
+        },
+        "power": {
+          "value": 400000,
+          "growth": 40
+        }
+      },
+      "combat_type": "GENJUTSU",
+      "source": "ninjas/Supporter/Mitsuki/sources/unknown.png",
+      "sha256": "a5002773e59d7c9725f7afac43018f7607f9de17883dcce84257d5d8716637c0",
+      "evidence": "Visual verification of all seven Chinese cards during conversion 2026-10-03: wrist strength=Force; spirit=Chakra; swiftness=Agility; vitality=Power in current catalogue convention. Printed growth copied literally; no value/growth formula."
+    },
+    "1351933968085418096": {
+      "name": "Uzumaki Naruko",
+      "attributes": {
+        "force": {
+          "value": 27000,
+          "growth": 27
+        },
+        "chakra": {
+          "value": 38000,
+          "growth": 38
+        },
+        "agility": {
+          "value": 38000,
+          "growth": 38
+        },
+        "power": {
+          "value": 420000,
+          "growth": 42
+        }
+      },
+      "combat_type": "GENJUTSU",
+      "source": "ninjas/Supporter/Uzumaki Naruko/sources/unknown.png",
+      "sha256": "8a0fdeec67dc3ddbb43b043e1f67e5964db8e098a7671a300c25f79be97b6022",
+      "evidence": "Visual verification of all seven Chinese cards during conversion 2026-10-03: wrist strength=Force; spirit=Chakra; swiftness=Agility; vitality=Power in current catalogue convention. Printed growth copied literally; no value/growth formula."
+    },
+    "1351935068695826466": {
+      "name": "Yugao Uzuki",
+      "attributes": {
+        "force": {
+          "value": 28000,
+          "growth": 28
+        },
+        "chakra": {
+          "value": 37000,
+          "growth": 37
+        },
+        "agility": {
+          "value": 38000,
+          "growth": 38
+        },
+        "power": {
+          "value": 420000,
+          "growth": 42
+        }
+      },
+      "combat_type": "GENJUTSU",
+      "source": "ninjas/Supporter/Yugao Uzuki/sources/unknown.png",
+      "sha256": "e92607e3692e564b93643ce12b360921d7b58ca5eeee9b05aaf1201fdfb7cb1d",
+      "evidence": "Visual verification of all seven Chinese cards during conversion 2026-10-03: wrist strength=Force; spirit=Chakra; swiftness=Agility; vitality=Power in current catalogue convention. Printed growth copied literally; no value/growth formula."
+    }
+  },
+  "susano": "User-supplied pictures: January lower snapshot BASE, January higher R1; discard contradictory September transcript as a separate version. Saint, Bloodfang, Otsutsuki, Heroism, Devout have no eight-piece bonus."
+}

@@ -1,0 +1,836 @@
+{
+  "intake_schema_version": "equipment-intake/1.0",
+  "scope": "Authorized Equipment Batch 02, Tarrasque to Pain inclusive; stop at Pain",
+  "batch_id": "equipment-batch-02",
+  "set_name": "Black Feather",
+  "slug": "black-feather",
+  "category": "EQUIPMENT",
+  "classification_confidence": "HIGH",
+  "classification_evidence": [
+    "Six Equipment stat cells, eight mapped piece identities, 2/4/6 set bonuses",
+    "Other sheet is four paired Accessory stat cells with pair/full 8-effect bonuses; excluded before stage detection"
+  ],
+  "release_status": {
+    "value": "RELEASED",
+    "basis": "Explicit Gear listing in archived official Persian Merchant event; historical availability only",
+    "evidence_source_ids": [
+      "release-context-1499058787628224595"
+    ],
+    "platform_scope": null,
+    "original_release_date": null
+  },
+  "source_context": {
+    "server_name": "Ninja World online",
+    "server_id": "606786856411201566",
+    "parent_channel_name_observed": "gear-and-accessories",
+    "parent_channel_id": "1351920147572719707",
+    "thread_name": "Black Feather",
+    "thread_id": "1370343765579010068",
+    "thread_url": "https://discord.com/channels/606786856411201566/1351920147572719707/threads/1370343765579010068",
+    "author_display_name": "瑪格麗塔",
+    "acquired_on": "2026-10-02",
+    "method": "Authenticated read-only Discord DOM; original attachment download; manual visual extraction"
+  },
+  "source_dates": [
+    "2025-05-09T10:17:04.323Z"
+  ],
+  "sources": [
+    {
+      "source_id": "equipment-base",
+      "metadata_file": "sources/equipment-base.json",
+      "message_id": "1370343811099787334",
+      "message_url": "https://discord.com/channels/606786856411201566/1370343765579010068/1370343811099787334",
+      "source_date_utc": "2025-05-09T10:17:04.323Z",
+      "category": "EQUIPMENT",
+      "usage": "canonical_stage_data"
+    },
+    {
+      "source_id": "accessory-evidence-2",
+      "metadata_file": "sources/accessory-evidence-2.json",
+      "message_id": "1381182665029455955",
+      "message_url": "https://discord.com/channels/606786856411201566/1370343765579010068/1381182665029455955",
+      "source_date_utc": "2025-06-08T08:06:48.476Z",
+      "category": "ACCESSORY",
+      "usage": "excluded_accessory_classification_evidence"
+    }
+  ],
+  "release_context_sources": [
+    {
+      "source_id": "release-context-1499058787628224595",
+      "metadata_file": "sources/release-context-1499058787628224595.json",
+      "message_id": "1499058787628224595",
+      "message_url": "https://discord.com/channels/606786856411201566/1082687494014894162/1499058787628224595",
+      "evidence_kind": "ARCHIVED_EVENT_GEAR_LIST"
+    }
+  ],
+  "pieces": [
+    {
+      "piece_identity": "kunai",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:black_feather_kunai",
+      "asset": {
+        "filename": "black-feather-kunai.jpg",
+        "path": "assets/cropped/black-feather-kunai.jpg",
+        "application_asset_id": "asset:equipment:black_feather:kunai",
+        "application_relative_path": "images/equipment/black-feather-kunai.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "kunai",
+          "filename": "black-feather-kunai.jpg",
+          "path": "assets/cropped/black-feather-kunai.jpg",
+          "source": "assets/originals/1370343811099787334-1370343810529230878-Black_Feather.png",
+          "box_xyxy_exclusive": [
+            176,
+            36,
+            290,
+            149
+          ],
+          "dimensions": [
+            114,
+            113
+          ],
+          "sha256": "e847cb82179d7d29e1add87445c83c2e0366149d949c96f6f7ea710a36c55f89",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "shuriken",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:black_feather_shuriken",
+      "asset": {
+        "filename": "black-feather-shuriken.jpg",
+        "path": "assets/cropped/black-feather-shuriken.jpg",
+        "application_asset_id": "asset:equipment:black_feather:shuriken",
+        "application_relative_path": "images/equipment/black-feather-shuriken.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "shuriken",
+          "filename": "black-feather-shuriken.jpg",
+          "path": "assets/cropped/black-feather-shuriken.jpg",
+          "source": "assets/originals/1370343811099787334-1370343810529230878-Black_Feather.png",
+          "box_xyxy_exclusive": [
+            307,
+            36,
+            421,
+            149
+          ],
+          "dimensions": [
+            114,
+            113
+          ],
+          "sha256": "fa7f10e8deca28d5d0990a81edea5a467f3278e988aadd0f3bb1850873024d33",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "headband",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:black_feather_headband",
+      "asset": {
+        "filename": "black-feather-headband.jpg",
+        "path": "assets/cropped/black-feather-headband.jpg",
+        "application_asset_id": "asset:equipment:black_feather:headband",
+        "application_relative_path": "images/equipment/black-feather-headband.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "headband",
+          "filename": "black-feather-headband.jpg",
+          "path": "assets/cropped/black-feather-headband.jpg",
+          "source": "assets/originals/1370343811099787334-1370343810529230878-Black_Feather.png",
+          "box_xyxy_exclusive": [
+            766,
+            36,
+            880,
+            149
+          ],
+          "dimensions": [
+            114,
+            113
+          ],
+          "sha256": "813f2e4bdaa9b1fa484c87e3737b9f68bcac8209b315613c5d78d4734ea9ce8b",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "armor",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:black_feather_armor",
+      "asset": {
+        "filename": "black-feather-armor.jpg",
+        "path": "assets/cropped/black-feather-armor.jpg",
+        "application_asset_id": "asset:equipment:black_feather:armor",
+        "application_relative_path": "images/equipment/black-feather-armor.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "armor",
+          "filename": "black-feather-armor.jpg",
+          "path": "assets/cropped/black-feather-armor.jpg",
+          "source": "assets/originals/1370343811099787334-1370343810529230878-Black_Feather.png",
+          "box_xyxy_exclusive": [
+            897,
+            36,
+            1011,
+            149
+          ],
+          "dimensions": [
+            114,
+            113
+          ],
+          "sha256": "f18386f7bf450bc192d7d8095888998eceaa01d878fec85f7e13a77d9d988b67",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "scroll",
+      "piece_stat": "strategy_attack",
+      "source_stat_label": "Strategy Attack",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:black_feather_scroll",
+      "asset": {
+        "filename": "black-feather-scroll.jpg",
+        "path": "assets/cropped/black-feather-scroll.jpg",
+        "application_asset_id": "asset:equipment:black_feather:scroll",
+        "application_relative_path": "images/equipment/black-feather-scroll.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "scroll",
+          "filename": "black-feather-scroll.jpg",
+          "path": "assets/cropped/black-feather-scroll.jpg",
+          "source": "assets/originals/1370343811099787334-1370343810529230878-Black_Feather.png",
+          "box_xyxy_exclusive": [
+            242,
+            287,
+            356,
+            401
+          ],
+          "dimensions": [
+            114,
+            114
+          ],
+          "sha256": "5d469057eede48f069ec12cf19965ae82f09a2b0d92f3715d4c39bdbadf518c4",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "cloak",
+      "piece_stat": "strategy_defense",
+      "source_stat_label": "Strategy Defense",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:black_feather_cloak",
+      "asset": {
+        "filename": "black-feather-cloak.jpg",
+        "path": "assets/cropped/black-feather-cloak.jpg",
+        "application_asset_id": "asset:equipment:black_feather:cloak",
+        "application_relative_path": "images/equipment/black-feather-cloak.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "cloak",
+          "filename": "black-feather-cloak.jpg",
+          "path": "assets/cropped/black-feather-cloak.jpg",
+          "source": "assets/originals/1370343811099787334-1370343810529230878-Black_Feather.png",
+          "box_xyxy_exclusive": [
+            832,
+            287,
+            946,
+            401
+          ],
+          "dimensions": [
+            114,
+            114
+          ],
+          "sha256": "1b63536a2afcf7d2269d6cc1c9e17d7fca72189014735dea62f7fffc3f33e3d3",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "boots",
+      "piece_stat": "speed",
+      "source_stat_label": "Speed",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:black_feather_boots",
+      "asset": {
+        "filename": "black-feather-boots.jpg",
+        "path": "assets/cropped/black-feather-boots.jpg",
+        "application_asset_id": "asset:equipment:black_feather:boots",
+        "application_relative_path": "images/equipment/black-feather-boots.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "boots",
+          "filename": "black-feather-boots.jpg",
+          "path": "assets/cropped/black-feather-boots.jpg",
+          "source": "assets/originals/1370343811099787334-1370343810529230878-Black_Feather.png",
+          "box_xyxy_exclusive": [
+            242,
+            539,
+            356,
+            653
+          ],
+          "dimensions": [
+            114,
+            114
+          ],
+          "sha256": "d678a9cc7b69845712ea3438f35c3cc2d941c3d1beea732d82c10f48ece13678",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "belt",
+      "piece_stat": "power",
+      "source_stat_label": "Power",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:black_feather_belt",
+      "asset": {
+        "filename": "black-feather-belt.jpg",
+        "path": "assets/cropped/black-feather-belt.jpg",
+        "application_asset_id": "asset:equipment:black_feather:belt",
+        "application_relative_path": "images/equipment/black-feather-belt.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "belt",
+          "filename": "black-feather-belt.jpg",
+          "path": "assets/cropped/black-feather-belt.jpg",
+          "source": "assets/originals/1370343811099787334-1370343810529230878-Black_Feather.png",
+          "box_xyxy_exclusive": [
+            832,
+            539,
+            946,
+            653
+          ],
+          "dimensions": [
+            114,
+            114
+          ],
+          "sha256": "76957b152dfbb82378e9cd73cab34327451e6912fec3a7bcef7848d7c9968c45",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    }
+  ],
+  "stages": [
+    {
+      "stage": "BASE",
+      "source_id": "equipment-base",
+      "source_image": "assets/originals/1370343811099787334-1370343810529230878-Black_Feather.png",
+      "identification_method": "One Equipment sheet; user explicitly instructs single observed version = BASE in this older BASE/R1-only range. Other image classified Accessory, not Equipment R1.",
+      "confidence": "HIGH_OPERATIONAL_WITH_USER_CONTEXT",
+      "piece_stats": [
+        {
+          "piece_identity": "kunai",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 72000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "shuriken",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 72000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "headband",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 72000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "armor",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 72000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "scroll",
+          "stage": "BASE",
+          "piece_stat": "strategy_attack",
+          "source_stat_label": "Strategy Attack",
+          "value": 72000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "cloak",
+          "stage": "BASE",
+          "piece_stat": "strategy_defense",
+          "source_stat_label": "Strategy Defense",
+          "value": 72000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "boots",
+          "stage": "BASE",
+          "piece_stat": "speed",
+          "source_stat_label": "Speed",
+          "value": 72000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "belt",
+          "stage": "BASE",
+          "piece_stat": "power",
+          "source_stat_label": "Power",
+          "value": 720000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "bonuses": [
+        {
+          "required_piece_count": 2,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_english_text": "HP +30%, Punch Rate +30%, Avoid injury rate +30%",
+          "static_stats": [
+            {
+              "stat_id": "stat:hp",
+              "raw_term": "HP",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:punch_rate",
+              "raw_term": "Punch Rate",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:avoid_injury",
+              "raw_term": "Avoid injury rate",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual visual transcription; layout line wraps/spacing normalized, wording and numeric source claims retained"
+        },
+        {
+          "required_piece_count": 4,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_english_text": "Agility +25000, Increase The Success rate of control skills +40%, HP +30%\nAfter released a skill, recover all allies health by 40%(P.ATK)",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 25000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:control_rate",
+              "raw_term": "Increase The Success rate of control skills",
+              "value": 40,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:hp",
+              "raw_term": "HP",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            }
+          ],
+          "effects": [
+            {
+              "type": "HEAL",
+              "raw_text": "After released a skill, recover all allies health by 40%(P.ATK)",
+              "raw_text_origin": "IMAGE_ONLY",
+              "origin": "IMAGE_SOURCE_WITH_CONFIRMED_VOCABULARY",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "trigger": "AFTER_SKILL",
+              "timing": "AFTER_SKILL",
+              "target": {
+                "side": "ALLY",
+                "selection": "ALL",
+                "include_wearer": true,
+                "wearer_eligibility": "Same role/nature filters; includes self unless except self"
+              },
+              "chance_percent": null,
+              "chance_scope": null,
+              "duration_rounds": null,
+              "normalization_provenance": [
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "review_id": "EQ-RQ-002",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "source_actor",
+                    "trigger_actor",
+                    "timing"
+                  ]
+                },
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "review_id": "EQ-RQ-007",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "target.include_wearer",
+                    "target.selection when named plural group"
+                  ]
+                }
+              ],
+              "coefficient_percent": 40,
+              "heal_basis": "PHYSICAL_ATTACK",
+              "damage_basis_source": "Explicit P.ATK in source; do not replace with wearer primary Attack",
+              "source_attack_actor": "WEARER",
+              "review_ids": []
+            }
+          ],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual visual transcription; layout line wraps/spacing normalized, wording and numeric source claims retained"
+        },
+        {
+          "required_piece_count": 6,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_english_text": "Agility +35000, Increase CC Rate +15%, Weaken enemy's ATK +33%, Damage taken reduction +40%\nAfter released skill, has 35% chances makes 2 random allies enter position interchange state for 2 rounds",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 35000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:control_rate",
+              "raw_term": "Increase CC Rate",
+              "value": 15,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:weaken_enemy_attack",
+              "raw_term": "Weaken enemy's ATK",
+              "value": 33,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:final_damage_reduction",
+              "raw_term": "Damage taken reduction",
+              "value": 40,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            }
+          ],
+          "effects": [
+            {
+              "type": "APPLY_STATUS",
+              "raw_text": "After released skill, has 35% chances makes 2 random allies enter position interchange state for 2 rounds",
+              "raw_text_origin": "IMAGE_ONLY",
+              "origin": "IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "trigger": "AFTER_SKILL",
+              "timing": "AFTER_SKILL",
+              "target": {
+                "side": "ALLY",
+                "selection": "RANDOM",
+                "include_wearer": true,
+                "count": 2,
+                "wearer_eligibility": "Same role/nature filters; includes self unless except self"
+              },
+              "chance_percent": 35,
+              "chance_scope": "PER_ACTIVATION",
+              "duration_rounds": 2,
+              "normalization_provenance": [
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "review_id": "EQ-RQ-002",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "source_actor",
+                    "trigger_actor",
+                    "timing"
+                  ]
+                },
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "review_id": "EQ-RQ-007",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "target.include_wearer",
+                    "target.selection when named plural group"
+                  ]
+                },
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "review_id": "EQ-RQ-009",
+                  "evidence_file": "../../reconciliations/batch-02-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "chance_scope",
+                    "roll_semantics"
+                  ]
+                }
+              ],
+              "status_id": "status:position_interchange",
+              "magnitude_percent": null,
+              "explicit_magnitude_percent": null,
+              "roll_semantics": {
+                "roll_count_per_activation": 1,
+                "sequence": [
+                  "ROLL_ONCE",
+                  "FAILURE_NO_TARGET",
+                  "SUCCESS_SELECT_TARGETS",
+                  "APPLY_TO_BOTH"
+                ],
+                "independent_rolls_for_selected_targets": false
+              },
+              "resolved_review_ids": [
+                "EQ-RQ-009"
+              ],
+              "review_ids": []
+            }
+          ],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual visual transcription; layout line wraps/spacing normalized, wording and numeric source claims retained"
+        }
+      ],
+      "other_effects_raw": null
+    }
+  ],
+  "stage_detection": {
+    "observed": [
+      "BASE"
+    ],
+    "not_acquired": [
+      "R1"
+    ],
+    "known_stage_context": {
+      "authority": "DIRECT_USER_REQUEST",
+      "evidence_file": "../../batches/equipment-batch-02/scope.json",
+      "r2_exists": false,
+      "r1_exists": null,
+      "r1_note": "User confirms older range can have R1 and several do; per-set existence not established by this source"
+    },
+    "no_values_inferred_for_missing_stages": true,
+    "accessory_image_not_used_as_equipment_stage": true
+  },
+  "excluded_material": [
+    {
+      "source_id": "accessory-evidence-2",
+      "category": "ACCESSORY",
+      "manifest_created": false,
+      "reason": "Preserved only for classification; no Accessory intake created"
+    }
+  ],
+  "asset_naming_convention": {
+    "pattern": "<lowercase-hyphenated-set-slug>-<english-piece>.jpg",
+    "stage_suffix": false,
+    "read_only_references": [
+      "data/assets.json",
+      "assets/images/equipment/izanami-kunai.jpg",
+      "assets/images/equipment/iron-will-kunai.jpg"
+    ],
+    "folder_slug_decision": "Observed thread names normalized lowercase/hyphen; MEKA image title retained as alias of renamed Mekansm thread"
+  },
+  "issues": [
+    "EQ-SI-013"
+  ],
+  "review_queue": [],
+  "domain_gaps": [],
+  "quality": {
+    "originals_sha256_verified": true,
+    "originals_full_and_untouched": true,
+    "crop_count": 8,
+    "visual_qa": "PASS",
+    "image_only_extraction": [
+      "piece stats",
+      "2/4/6 bonuses",
+      "mechanics/percentages/durations",
+      "eight piece artworks"
+    ],
+    "missing_information": [
+      "R1 source, where R1 exists",
+      "Original release date and platform",
+      "Explicit missing fields and semantic residuals in source/review queues"
+    ],
+    "application_data_used_to_fill_missing_values": false
+  },
+  "source_metadata_index": "sources/source-register.json",
+  "semantic_reconciliation": {
+    "id": "equipment-batch-02-user-reconciliation",
+    "date": "2026-10-02",
+    "evidence_file": "../../reconciliations/batch-02-user-clarifications/user-clarifications.json",
+    "status": "RESOLVED",
+    "raw_source_preserved": true,
+    "images_preserved": true,
+    "piece_stats_preserved": true,
+    "source_static_bonus_values_preserved": true
+  },
+  "review_resolutions": [
+    {
+      "id": "EQ-RQ-009",
+      "status": "RESOLVED",
+      "residual_id": null,
+      "evidence_file": "../../reconciliations/batch-02-user-clarifications/user-clarifications.json"
+    }
+  ]
+}

@@ -67,7 +67,7 @@ fn disk_import_reopen_and_repeat_preserve_all_five_documents() -> AppResult<()> 
         connection.query_row("SELECT count(*) FROM catalogue_migrations", [], |r| {
             r.get(0)
         })?;
-    assert_eq!(count, 1);
+    assert_eq!(count, 2);
     Ok(())
 }
 #[test]
@@ -184,7 +184,7 @@ fn newer_or_modified_migration_history_is_rejected_without_writing() -> AppResul
         }
         let conn = Connection::open(&path)?;
         if newer {
-            conn.execute("INSERT INTO catalogue_migrations VALUES (2,'future')", [])?;
+            conn.execute("INSERT INTO catalogue_migrations VALUES (3,'future')", [])?;
         } else {
             conn.execute(
                 "UPDATE catalogue_migrations SET sql='modified' WHERE version=1",

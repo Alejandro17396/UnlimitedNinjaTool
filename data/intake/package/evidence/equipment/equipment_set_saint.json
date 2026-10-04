@@ -1,0 +1,855 @@
+{
+  "intake_schema_version": "equipment-intake/1.0",
+  "scope": "Equipment Batch 03: Pain exclusive, Amenonuhoko through Heroism inclusive; STOP at Heroism",
+  "batch_id": "equipment-batch-03",
+  "set_name": "Saint",
+  "slug": "saint",
+  "category": "EQUIPMENT",
+  "classification_confidence": "HIGH",
+  "classification_evidence": [
+    "Six Equipment stat cells / eight pieces / 2-4-6 bonuses",
+    "All additional images are Accessories, classified before stages"
+  ],
+  "release_status": {
+    "value": "UNKNOWN",
+    "basis": "No sufficient Equipment actual availability confirmation in acquired context; upcoming/Accessory posts not proof",
+    "evidence_source_ids": [],
+    "platform_scope": null,
+    "original_release_date": null
+  },
+  "source_context": {
+    "server_name": "Ninja World online",
+    "server_id": "606786856411201566",
+    "parent_channel_name_observed": "gear-and-accessories",
+    "parent_channel_id": "1351920147572719707",
+    "thread_name": "Saint",
+    "thread_id": "1369229740602429460",
+    "thread_url": "https://discord.com/channels/606786856411201566/1351920147572719707/threads/1369229740602429460",
+    "parent_thread_creation_date_utc": "2025-05-06T08:30:09.218Z",
+    "author_display_name": "瑪格麗塔",
+    "acquired_on": "2026-10-02",
+    "method": "Authenticated read-only Discord visible DOM; original attachment download; manual full-original extraction"
+  },
+  "source_dates": [
+    "2025-05-06T08:30:21.508Z"
+  ],
+  "sources": [
+    {
+      "source_id": "source-image-1",
+      "metadata_file": "sources/source-image-1.json",
+      "message_id": "1369229792150290502",
+      "message_url": "https://discord.com/channels/606786856411201566/1369229740602429460/1369229792150290502",
+      "source_date_utc": "2025-05-06T08:30:21.508Z",
+      "category": "EQUIPMENT",
+      "usage": "canonical_stage_data"
+    },
+    {
+      "source_id": "source-image-2",
+      "metadata_file": "sources/source-image-2.json",
+      "message_id": "1381180062669344819",
+      "message_url": "https://discord.com/channels/606786856411201566/1369229740602429460/1381180062669344819",
+      "source_date_utc": "2025-06-08T07:56:28.025Z",
+      "category": "ACCESSORY",
+      "usage": "excluded_accessory_classification_evidence"
+    }
+  ],
+  "release_context_sources": [
+    {
+      "source_id": "release-context-1036309249493577758",
+      "metadata_file": "sources/release-context-1036309249493577758.json",
+      "message_id": "1036309249493577758",
+      "message_url": "https://discord.com/channels/606786856411201566/844242950887964692/1036309249493577758",
+      "evidence_kind": "UPCOMING_OR_CONTEXT_NOT_RELEASE_PROOF"
+    }
+  ],
+  "pieces": [
+    {
+      "piece_identity": "kunai",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:saint_kunai",
+      "asset": {
+        "filename": "saint-kunai.jpg",
+        "path": "assets/cropped/saint-kunai.jpg",
+        "application_asset_id": "asset:equipment:saint:kunai",
+        "application_relative_path": "images/equipment/saint-kunai.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "kunai",
+          "filename": "saint-kunai.jpg",
+          "path": "assets/cropped/saint-kunai.jpg",
+          "source": "assets/originals/1369229792150290502-1369229791563354132-Saint.png",
+          "box_xyxy_exclusive": [
+            184,
+            35,
+            290,
+            141
+          ],
+          "dimensions": [
+            106,
+            106
+          ],
+          "sha256": "8532d2080aaeea1866ee666d38d3c5fab5c78af71f13e2100c3e4c26b4681598",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Physical Attack"
+        }
+      }
+    },
+    {
+      "piece_identity": "shuriken",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:saint_shuriken",
+      "asset": {
+        "filename": "saint-shuriken.jpg",
+        "path": "assets/cropped/saint-shuriken.jpg",
+        "application_asset_id": "asset:equipment:saint:shuriken",
+        "application_relative_path": "images/equipment/saint-shuriken.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "shuriken",
+          "filename": "saint-shuriken.jpg",
+          "path": "assets/cropped/saint-shuriken.jpg",
+          "source": "assets/originals/1369229792150290502-1369229791563354132-Saint.png",
+          "box_xyxy_exclusive": [
+            303,
+            35,
+            409,
+            141
+          ],
+          "dimensions": [
+            106,
+            106
+          ],
+          "sha256": "30b0b43bda9d547ac9c2052e2f1af8a621ebd0ed7f63686997f7526cdf44b15c",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Physical Attack"
+        }
+      }
+    },
+    {
+      "piece_identity": "headband",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:saint_headband",
+      "asset": {
+        "filename": "saint-headband.jpg",
+        "path": "assets/cropped/saint-headband.jpg",
+        "application_asset_id": "asset:equipment:saint:headband",
+        "application_relative_path": "images/equipment/saint-headband.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "headband",
+          "filename": "saint-headband.jpg",
+          "path": "assets/cropped/saint-headband.jpg",
+          "source": "assets/originals/1369229792150290502-1369229791563354132-Saint.png",
+          "box_xyxy_exclusive": [
+            774,
+            35,
+            880,
+            141
+          ],
+          "dimensions": [
+            106,
+            106
+          ],
+          "sha256": "85ce2cc297cdb244472a7507cf5ba4b90d5459b228fb4e77fe93c602d6d62189",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Physical Defense"
+        }
+      }
+    },
+    {
+      "piece_identity": "armor",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:saint_armor",
+      "asset": {
+        "filename": "saint-armor.jpg",
+        "path": "assets/cropped/saint-armor.jpg",
+        "application_asset_id": "asset:equipment:saint:armor",
+        "application_relative_path": "images/equipment/saint-armor.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "armor",
+          "filename": "saint-armor.jpg",
+          "path": "assets/cropped/saint-armor.jpg",
+          "source": "assets/originals/1369229792150290502-1369229791563354132-Saint.png",
+          "box_xyxy_exclusive": [
+            893,
+            35,
+            999,
+            141
+          ],
+          "dimensions": [
+            106,
+            106
+          ],
+          "sha256": "455fc678e9ad4fbca5891641487f21acceda38ab6d4c1ddf165f6f9d142545f3",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Physical Defense"
+        }
+      }
+    },
+    {
+      "piece_identity": "scroll",
+      "piece_stat": "strategy_attack",
+      "source_stat_label": "Strategy Attack",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:saint_scroll",
+      "asset": {
+        "filename": "saint-scroll.jpg",
+        "path": "assets/cropped/saint-scroll.jpg",
+        "application_asset_id": "asset:equipment:saint:scroll",
+        "application_relative_path": "images/equipment/saint-scroll.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "scroll",
+          "filename": "saint-scroll.jpg",
+          "path": "assets/cropped/saint-scroll.jpg",
+          "source": "assets/originals/1369229792150290502-1369229791563354132-Saint.png",
+          "box_xyxy_exclusive": [
+            244,
+            279,
+            350,
+            385
+          ],
+          "dimensions": [
+            106,
+            106
+          ],
+          "sha256": "ac03e4a6d831deaf53e776e9fdc9848e1c17a300b892cfefd9e32c361d78c742",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Strategy Attack"
+        }
+      }
+    },
+    {
+      "piece_identity": "cloak",
+      "piece_stat": "strategy_defense",
+      "source_stat_label": "Strategy Defense",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:saint_cloak",
+      "asset": {
+        "filename": "saint-cloak.jpg",
+        "path": "assets/cropped/saint-cloak.jpg",
+        "application_asset_id": "asset:equipment:saint:cloak",
+        "application_relative_path": "images/equipment/saint-cloak.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "cloak",
+          "filename": "saint-cloak.jpg",
+          "path": "assets/cropped/saint-cloak.jpg",
+          "source": "assets/originals/1369229792150290502-1369229791563354132-Saint.png",
+          "box_xyxy_exclusive": [
+            833,
+            279,
+            939,
+            385
+          ],
+          "dimensions": [
+            106,
+            106
+          ],
+          "sha256": "7ab002472e47efe1de4b6db9ac6117a36b0afb5e4442781e9913e0816afa161f",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Strategy Defense"
+        }
+      }
+    },
+    {
+      "piece_identity": "boots",
+      "piece_stat": "speed",
+      "source_stat_label": "Speed",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:saint_boots",
+      "asset": {
+        "filename": "saint-boots.jpg",
+        "path": "assets/cropped/saint-boots.jpg",
+        "application_asset_id": "asset:equipment:saint:boots",
+        "application_relative_path": "images/equipment/saint-boots.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "boots",
+          "filename": "saint-boots.jpg",
+          "path": "assets/cropped/saint-boots.jpg",
+          "source": "assets/originals/1369229792150290502-1369229791563354132-Saint.png",
+          "box_xyxy_exclusive": [
+            244,
+            523,
+            350,
+            629
+          ],
+          "dimensions": [
+            106,
+            106
+          ],
+          "sha256": "7287245fab435623f44ba1f54a90c26912c4e57092e69359eac94d01849feea6",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Speed"
+        }
+      }
+    },
+    {
+      "piece_identity": "belt",
+      "piece_stat": "power",
+      "source_stat_label": "Power",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:saint_belt",
+      "asset": {
+        "filename": "saint-belt.jpg",
+        "path": "assets/cropped/saint-belt.jpg",
+        "application_asset_id": "asset:equipment:saint:belt",
+        "application_relative_path": "images/equipment/saint-belt.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "belt",
+          "filename": "saint-belt.jpg",
+          "path": "assets/cropped/saint-belt.jpg",
+          "source": "assets/originals/1369229792150290502-1369229791563354132-Saint.png",
+          "box_xyxy_exclusive": [
+            833,
+            523,
+            939,
+            629
+          ],
+          "dimensions": [
+            106,
+            106
+          ],
+          "sha256": "8e371f4df07d726933906cc2ad5992e30b25323372e297298c4c0142005b302f",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Power"
+        }
+      }
+    }
+  ],
+  "stages": [
+    {
+      "stage": "BASE",
+      "source_id": "source-image-1",
+      "stage_origin": "One Equipment image after excluding Accessories; user confirms older range BASE/R1 only",
+      "piece_stats": [
+        {
+          "piece_identity": "kunai",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 49000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "shuriken",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 49000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "headband",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 48000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "armor",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 48000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "scroll",
+          "stage": "BASE",
+          "piece_stat": "strategy_attack",
+          "source_stat_label": "Strategy Attack",
+          "value": 49000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "cloak",
+          "stage": "BASE",
+          "piece_stat": "strategy_defense",
+          "source_stat_label": "Strategy Defense",
+          "value": 48000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "boots",
+          "stage": "BASE",
+          "piece_stat": "speed",
+          "source_stat_label": "Speed",
+          "value": 49000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "belt",
+          "stage": "BASE",
+          "piece_stat": "power",
+          "source_stat_label": "Power",
+          "value": 500000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "bonuses": [
+        {
+          "required_piece_count": 2,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Punch Rate +25%, Attack +20%, HP +20%",
+          "static_stats": [
+            {
+              "stat_id": "stat:punch_rate",
+              "raw_term": "Punch Rate",
+              "value": 25,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:attack",
+              "raw_term": "Attack",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:hp",
+              "raw_term": "HP",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; layout wraps/spaces normalized, historical words/typos and values retained. Semantic/default interpretation stored separately."
+        },
+        {
+          "required_piece_count": 4,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Agility +20000, Damage Rate +30%, After Skill, recover 120% HP",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 20000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:damage_rate",
+              "raw_term": "Damage Rate",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            }
+          ],
+          "effects": [
+            {
+              "type": "HEAL",
+              "raw_text": "After Skill, recover 120% HP",
+              "raw_text_origin": "IMAGE_ONLY",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "timing": "AFTER_SKILL",
+              "trigger": "AFTER_SKILL",
+              "target": {
+                "side": "SELF",
+                "selection": "ALL",
+                "include_wearer": true
+              },
+              "chance_percent": null,
+              "chance_scope": null,
+              "duration_rounds": null,
+              "normalization_provenance": [
+                {
+                  "authority": "LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES",
+                  "reference": "../../VOCABULARY.md",
+                  "limits": "Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null."
+                },
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-03-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "heal_basis",
+                    "percent_basis",
+                    "coefficient_percent",
+                    "attack_basis",
+                    "confirmed_occurrence_scope"
+                  ],
+                  "resolved_review_ids": [
+                    "EQ-RQ-019"
+                  ]
+                }
+              ],
+              "heal_percent": 120,
+              "raw_percent_wording": "120% HP",
+              "heal_basis": "SOURCE_PRIMARY_ATTACK",
+              "target_evidence": "Implicit recover subject = skill wearer; no other target named",
+              "percent_basis": "SOURCE_PRIMARY_ATTACK",
+              "coefficient_percent": 120,
+              "attack_basis": {
+                "type": "SOURCE_PRIMARY_ATTACK",
+                "actor": "WEARER",
+                "resolution_policy": "PREFER_EXPLICIT_NINJA_PRIMARY_ATTACK_OR_OFFENSIVE_BASIS; DO_NOT_INFER_ONLY_FROM_ROLE_WHEN_MORE_PRECISE_DATA_EXISTS",
+                "physical_based_wearer": "stat:physical_attack",
+                "strategy_based_wearer": "stat:strategy_attack",
+                "hp_basis": false
+              },
+              "confirmed_occurrence_scope": "saint",
+              "normalization_status": "USER_CONFIRMED",
+              "resolved_review_ids": [
+                "EQ-RQ-019"
+              ]
+            }
+          ],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; layout wraps/spaces normalized, historical words/typos and values retained. Semantic/default interpretation stored separately."
+        },
+        {
+          "required_piece_count": 6,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Agility +30000, Reduce enemy DEF +40%, After Skill, remove all debuff from Support and give them immunity to CC for 1 round",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 30000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:ignore_defense",
+              "raw_term": "Reduce enemy DEF",
+              "value": 40,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Direct user clarification EQ-RQ-023; canonical Ignore Defense",
+              "normalization_status": "USER_CONFIRMED",
+              "normalization_provenance": [
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-03-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "stat_id",
+                    "target",
+                    "normalization_status",
+                    "identity_interpretation_source"
+                  ],
+                  "resolved_review_ids": [
+                    "EQ-RQ-023"
+                  ]
+                }
+              ],
+              "resolved_review_ids": [
+                "EQ-RQ-023"
+              ]
+            }
+          ],
+          "effects": [
+            {
+              "type": "CLEANSE_DEBUFFS",
+              "raw_text": "After Skill, remove all debuff from Support",
+              "raw_text_origin": "IMAGE_ONLY",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "timing": "AFTER_SKILL",
+              "trigger": "AFTER_SKILL",
+              "target": {
+                "side": "ALLY",
+                "selection": "ALL",
+                "include_wearer": true,
+                "role": "SUPPORTER"
+              },
+              "chance_percent": null,
+              "chance_scope": null,
+              "duration_rounds": null,
+              "normalization_provenance": [
+                {
+                  "authority": "LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES",
+                  "reference": "../../VOCABULARY.md",
+                  "limits": "Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null."
+                }
+              ],
+              "debuff_selection": "ALL_CLEANSABLE",
+              "quantity_source": "Explicit all debuff; no ability to remove uncleansable inferred"
+            },
+            {
+              "type": "APPLY_STATUS",
+              "raw_text": "and give them immunity to CC for 1 round",
+              "raw_text_origin": "IMAGE_ONLY",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "timing": "AFTER_SKILL",
+              "trigger": "AFTER_SKILL",
+              "target": {
+                "side": "ALLY",
+                "selection": "ALL",
+                "include_wearer": true,
+                "role": "SUPPORTER"
+              },
+              "chance_percent": null,
+              "chance_scope": null,
+              "duration_rounds": 1,
+              "normalization_provenance": [
+                {
+                  "authority": "LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES",
+                  "reference": "../../VOCABULARY.md",
+                  "limits": "Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null."
+                }
+              ],
+              "status_id": "status:cc_free",
+              "explicit_magnitude_percent": null,
+              "magnitude_percent": null,
+              "mechanics": [
+                {
+                  "type": "IMMUNITY",
+                  "scope": "ALL_CC"
+                }
+              ],
+              "removal_policy": "CLEANSABLE"
+            }
+          ],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; layout wraps/spaces normalized, historical words/typos and values retained. Semantic/default interpretation stored separately."
+        }
+      ],
+      "other_effects_raw": null
+    }
+  ],
+  "stage_detection": {
+    "observed": [
+      "BASE"
+    ],
+    "not_acquired": [
+      "R1"
+    ],
+    "known_stage_context": {
+      "authority": "DIRECT_USER_REQUEST",
+      "evidence_file": "../../batches/equipment-batch-03/scope.json",
+      "r2_exists": false,
+      "r1_exists": null,
+      "r1_note": "R1 possible in range; existence individual UNKNOWN, not inferred from Accessory versions"
+    },
+    "equipment_source_image_count": 1,
+    "no_values_inferred_for_missing_stages": true,
+    "accessory_image_not_used_as_equipment_stage": true
+  },
+  "excluded_material": [
+    {
+      "source_id": "source-image-2",
+      "category": "ACCESSORY",
+      "manifest_created": false,
+      "reason": "Classification evidence retained only; not Equipment R1"
+    }
+  ],
+  "asset_naming_convention": {
+    "pattern": "<lowercase-hyphenated-set-slug>-<english-piece>.jpg",
+    "stage_suffix": false,
+    "read_only_references": [
+      "data/assets.json",
+      "assets/images/equipment/izanami-kunai.jpg",
+      "assets/images/equipment/iron-will-kunai.jpg"
+    ],
+    "folder_slug_decision": "Observed English thread name lowercased; no invented voice-to-text name"
+  },
+  "issues": [
+    "EQ-SI-018",
+    "EQ-SI-019"
+  ],
+  "review_queue": [],
+  "domain_gaps": [],
+  "quality": {
+    "originals_sha256_verified": true,
+    "originals_full_and_untouched": true,
+    "crop_count": 8,
+    "visual_qa": "PASS",
+    "image_only_extraction": [
+      "piece stats",
+      "2/4/6 raw bonuses",
+      "effect percentages/durations/wording",
+      "eight piece artworks"
+    ],
+    "missing_information": [
+      "R1 Equipment source, if that set has R1",
+      "Original release date / platform",
+      "Explicit omitted fields recorded as null / UNKNOWN"
+    ],
+    "application_data_used_to_fill_missing_values": false
+  },
+  "source_metadata_index": "sources/source-register.json",
+  "review_resolutions": [
+    {
+      "id": "EQ-RQ-019",
+      "status": "RESOLVED",
+      "authority": "DIRECT_USER_CLARIFICATION",
+      "evidence_file": "../../reconciliations/batch-03-user-clarifications/user-clarifications.json"
+    },
+    {
+      "id": "EQ-RQ-023",
+      "status": "RESOLVED",
+      "authority": "DIRECT_USER_CLARIFICATION",
+      "evidence_file": "../../reconciliations/batch-03-user-clarifications/user-clarifications.json"
+    }
+  ],
+  "semantic_reconciliation": {
+    "id": "equipment-batch-03-user-reconciliation",
+    "date": "2026-10-02",
+    "status": "RESOLVED",
+    "evidence_file": "../../reconciliations/batch-03-user-clarifications/user-clarifications.json",
+    "raw_wording_preserved": true,
+    "images_crops_and_attachment_provenance_preserved": true,
+    "piece_stats_preserved": true
+  }
+}

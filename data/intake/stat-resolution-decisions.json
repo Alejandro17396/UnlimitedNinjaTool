@@ -1,0 +1,29 @@
+{
+  "note": "Explicit human decisions that give a manifest clause the Intake left in REVIEW a stat. Unlike display-label-confirmations.json this changes the structured effects. A decision applies to the REVIEW rows of one definition whose source clause matches exactly, must match exactly `rows` of them, and the package diff verifier expects exactly these additions.",
+  "decisions": [
+    {
+      "definition": "accessory_set:summoning",
+      "clause": "Decrease CC Rate +30%",
+      "stat_id": "stat:control_resistance",
+      "value": 30,
+      "rows": 4,
+      "source": "User decision, 2026-10-04 (chat): `Decrease CC Rate` is the wearer's CC Resistance (Summoning Accessories FORCE, CHAKRA, AGILITY and POWER pairs). Resolves RC01."
+    },
+    {
+      "definition": "accessory_set:summoning",
+      "clause": "Decrease CC Rate +10%",
+      "stat_id": "stat:control_resistance",
+      "value": 10,
+      "rows": 1,
+      "source": "User decision, 2026-10-04 (chat): `Decrease CC Rate` is the wearer's CC Resistance (Summoning Accessories full-set bonus). Resolves RC01."
+    },
+    {
+      "definition": "accessory_set:amenonuhoko",
+      "clause": "Decrease CC Rate +32%",
+      "stat_id": "stat:control_resistance",
+      "value": 32,
+      "rows": 1,
+      "source": "User decision, 2026-10-04 (chat): `Decrease CC Rate` is the wearer's CC Resistance (Amenonuhoko Accessories AGILITY pair). Resolves RC01."
+    }
+  ]
+}

@@ -3,6 +3,55 @@ use domain::*;
 use serde_json::json;
 
 #[test]
+fn release_date_is_typed_optional_validated_and_visible_without_changing_identity() -> AppResult<()>
+{
+    let mut document: serde_json::Value = serde_json::from_str(include_str!(
+        "../../../data/examples/ninjas/natsu_dragneel.json"
+    ))?;
+    let Content::NinjaDefinition(ninja) = parse_content(&document.to_string())? else {
+        panic!()
+    };
+    assert_eq!(ninja.release_year, Some(2025));
+    assert_eq!(ninja.release_month, Some(11));
+    let seed = reference_catalogue()?;
+    let mut repo = InMemoryCatalogue::default();
+    import_catalogue(&mut repo, &seed)?;
+    let summary = list_catalogue(&repo, ContentKind::NinjaDefinition)?;
+    let natsu = summary
+        .iter()
+        .find(|n| n.id == "ninja:natsu_dragneel")
+        .unwrap();
+    assert_eq!(natsu.release_year, Some(2025));
+    let detail = catalogue_detail(&repo, ContentKind::NinjaDefinition, &natsu.id)?.unwrap();
+    assert!(
+        detail
+            .player
+            .facts
+            .iter()
+            .any(|f| f.label == "Release Year" && f.value == "2025")
+    );
+    for (field, bad) in [
+        ("release_year", json!("2025")),
+        ("release_year", json!(0)),
+        ("release_year", json!(10000)),
+        ("release_month", json!(13)),
+        ("release_month", json!(0)),
+    ] {
+        let mut invalid = document.clone();
+        invalid[field] = bad;
+        assert!(parse_content(&invalid.to_string()).is_err());
+    }
+    document.as_object_mut().unwrap().remove("release_year");
+    document.as_object_mut().unwrap().remove("release_month");
+    let Content::NinjaDefinition(legacy) = parse_content(&document.to_string())? else {
+        panic!()
+    };
+    assert_eq!(legacy.release_year, None);
+    assert_eq!(legacy.id, ninja.id);
+    Ok(())
+}
+
+#[test]
 fn original_sections_and_natsu_metadata_are_independent_of_mechanics() -> AppResult<()> {
     let seed = reference_catalogue()?;
     let mut repo = InMemoryCatalogue::default();

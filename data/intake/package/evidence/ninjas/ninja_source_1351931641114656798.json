@@ -1,0 +1,925 @@
+{
+  "release_month": 6,
+  "release_year": 2020,
+  "release_order_name": "Jugo Sage",
+  "intake_name": "Jugo Sage",
+  "role": "Vanguard",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457448641003720",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457448641003720",
+      "posted_at": "2025-10-16T18:59:55.212Z",
+      "raw_English_line": "Jugo Sage (June 2020)"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1351931641114656798",
+      "message_id": "1355947549353181207",
+      "message_link": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "posted_at": "2025-03-30T16:51:28.053Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1351931641114656798",
+      "message_id": "1356203009238896670",
+      "message_link": "https://discord.com/channels/606786856411201566/1351931641114656798/1356203009238896670",
+      "posted_at": "2025-03-31T09:46:34.436Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1351931641114656798",
+      "message_id": "1356203128781017099",
+      "message_link": "https://discord.com/channels/606786856411201566/1351931641114656798/1356203128781017099",
+      "posted_at": "2025-03-31T09:47:02.937Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "image.png",
+      "relative_path": "sources\\image.png",
+      "message_id": "1356203009238896670",
+      "message_link": "https://discord.com/channels/606786856411201566/1351931641114656798/1356203009238896670",
+      "posted_at": "2025-03-31T09:46:34.436Z",
+      "attachment_id": "1356203008937033859",
+      "download_url": "https://cdn.discordapp.com/attachments/1351931641114656798/1356203008937033859/image.png?ex=6ac0263a&is=6abed4ba&hm=d63e868821baadf7613fb56de8b9522274c390412096d87c28564635563273a8&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351931641114656798/1356203008937033859/image.png",
+      "sha256": "a8811ffee0a7f8c9cfe580183d2b60aa9dae71079b2e1b48b0876574f772ddfc",
+      "bytes": 192700,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\image.png",
+      "format": "PNG",
+      "width": 395,
+      "height": 385,
+      "frames": 1
+    },
+    {
+      "filename": "jugo.gif",
+      "relative_path": "skill\\jugo.gif",
+      "message_id": "1356203128781017099",
+      "message_link": "https://discord.com/channels/606786856411201566/1351931641114656798/1356203128781017099",
+      "posted_at": "2025-03-31T09:47:02.937Z",
+      "attachment_id": "1356203128852058132",
+      "download_url": "https://cdn.discordapp.com/attachments/1351931641114656798/1356203128852058132/jugo.gif?ex=6ac02656&is=6abed4d6&hm=e76dc5cb693c89ad0d5f3d201b5d39f34a89746bb4ab2a0f829b95ce76e3f91d&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351931641114656798/1356203128852058132/jugo.gif",
+      "sha256": "cf254ed4756a2f7f632b6a8bb57f5c4b184ffcb3015cfbcb9ad23756d55c53f9",
+      "bytes": 11494319,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\jugo.gif",
+      "format": "GIF",
+      "width": 1245,
+      "height": 641,
+      "frames": 98
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-05",
+    "DG-16"
+  ],
+  "source_issues": [
+    "SI-02",
+    "SI-03"
+  ],
+  "thread_name": "Sage Jugo",
+  "thread_id": "1351931641114656798",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351896153473683478",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1355947549353181207",
+      "postedAt": "2025-03-30T16:51:28.053Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_English_file": "sources\\1355947549353181207-raw-English.txt",
+      "sha256": "0d50fc9af41425ad051b69200c086cb6551f5a27b2f0509ca41d257cce37f8f2",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "raw_term": "Force",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:force",
+      "category": "ATTRIBUTE",
+      "raw_English": "Increases self force, agility, and hp, 83% speed, 10% attack, 70% damage rate, and 60% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Agility",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:agility",
+      "category": "ATTRIBUTE",
+      "raw_English": "Increases self force, agility, and hp, 83% speed, 10% attack, 70% damage rate, and 60% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases self force, agility, and hp, 83% speed, 10% attack, 70% damage rate, and 60% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases all allies' speed by 110%, hp by 40%, and avoid injury by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 3,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases self speed from 83% → 86%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 12,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases all allies' speed from 110% → 112%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 13,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases self force, agility, and hp, 83% speed, 10% attack, 70% damage rate, and 60% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases all allies' speed by 110%, hp by 40%, and avoid injury by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 3,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases self hp by 100%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 4,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "For every 10% hp loss, increases self final damage by 4% and s.attack by 10% (can exceed cap).",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 6,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "Initiating skill deducts 60% of all allies' current hp.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 7,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:attack",
+      "category": "RATE_STAT",
+      "raw_English": "Increases self force, agility, and hp, 83% speed, 10% attack, 70% damage rate, and 60% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:attack",
+      "category": "RATE_STAT",
+      "raw_English": "Decreases enemy assaulters' and supporters' attack by 30% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 21,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Damage Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:damage_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases self force, agility, and hp, 83% speed, 10% attack, 70% damage rate, and 60% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Damage Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:damage_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases self damage rate by 40%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 14,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Final Damage",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:final_damage",
+      "category": "RATE_STAT",
+      "raw_English": "For every 10% hp loss, increases self final damage by 4% and s.attack by 10% (can exceed cap).",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 6,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Final Damage Reduction",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:final_damage_reduction",
+      "category": "RATE_STAT",
+      "raw_English": "Increases final damage reduction for ally assaulters and supporters by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 5,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Control Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:control_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Immune to 60% control rate, 150% reflect rate, seal, fury reduction, and death seed.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 8,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "S.Attack",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:s_attack",
+      "category": "RATE_STAT",
+      "raw_English": "For every 10% hp loss, increases self final damage by 4% and s.attack by 10% (can exceed cap).",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 6,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Upwind State",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:upwind",
+      "category": "STATUS",
+      "raw_English": "Enemy assaulters enter upwind state for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 26,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Shielding State",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "status:position_interchange",
+      "category": "STATUS",
+      "raw_English": "Ally assaulters and supporters enter shielding state for 1 round and super dodge for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 20,
+      "evidence": "Explicit alias in current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Painful Will",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:painful_will",
+      "category": "STATUS",
+      "raw_English": "3 random enemies enter painful will for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 19,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Painful Will",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:painful_will",
+      "category": "STATUS",
+      "raw_English": "3 random enemies enter painful will for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 24,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Weakened State",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:weakened_state",
+      "category": "STATUS",
+      "raw_English": "Gains immunity to weakened state and charm.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 15,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Weakened State",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:weakened_state",
+      "category": "STATUS",
+      "raw_English": "2 random enemies enter weakened state for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 25,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Seal",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:seal",
+      "category": "STATUS",
+      "raw_English": "Immune to 60% control rate, 150% reflect rate, seal, fury reduction, and death seed.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 8,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "canonical_concept": "Seal",
+        "removal_policy": "UNCLEANSABLE",
+        "knowledge_status": "USER_CONFIRMED / GUIDE_CONFIRMED",
+        "rule": "K09",
+        "behavior": "PREVENT_SPECIAL_SKILL_AND_FORCE_NORMAL_BEHAVIOR"
+      }
+    },
+    {
+      "raw_term": "Super Dodge",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:super_dodge",
+      "category": "STATUS",
+      "raw_English": "Ally assaulters and supporters enter shielding state for 1 round and super dodge for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 20,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "removal_policy": "CLEANSABLE",
+        "protection_rule": "K17",
+        "not_Dodge_Rate": true
+      }
+    },
+    {
+      "raw_term": "Death Seed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:death_seed",
+      "category": "STATUS",
+      "raw_English": "Immune to 60% control rate, 150% reflect rate, seal, fury reduction, and death seed.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 8,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Split",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:split",
+      "category": "STATUS",
+      "raw_English": "Applies split with 100% rate to enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 18,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Avoid Injury",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:avoid_injury",
+      "category": "STAT",
+      "raw_English": "Increases self force, agility, and hp, 83% speed, 10% attack, 70% damage rate, and 60% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 2,
+      "evidence": "Explicit user confirmation; pilot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Avoid Injury",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:avoid_injury",
+      "category": "STAT",
+      "raw_English": "Increases all allies' speed by 110%, hp by 40%, and avoid injury by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 3,
+      "evidence": "Explicit user confirmation; pilot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Immune to X% control rate",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:control_resistance",
+      "raw_English": "Immune to 60% control rate, 150% reflect rate, seal, fury reduction, and death seed.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 8,
+      "evidence": "Current registered immunity-to-percentage alias; user/pilot distinction from CC-free."
+    },
+    {
+      "raw_term": "Immune to X% reflect rate",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:reflect_resistance",
+      "raw_English": "Immune to 60% control rate, 150% reflect rate, seal, fury reduction, and death seed.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 8,
+      "evidence": "Registered resistance wording; bare reflecting damage is not remapped."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Attack affects Physical Attack and Strategy Attack; specific Attack stats affect only themselves.",
+      "domain_gap": "DG-01",
+      "raw_English": "Increases self force, agility, and hp, 83% speed, 10% attack, 70% damage rate, and 60% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 2,
+      "evidence": "User batch instruction 25; pilot/application audit.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Attack affects Physical Attack and Strategy Attack; specific Attack stats affect only themselves.",
+      "domain_gap": "DG-01",
+      "raw_English": "Talent Awakening 2: Decreases enemies' attack by 30%. After being attacked, increases self speed by 20%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 10,
+      "evidence": "User batch instruction 25; pilot/application audit.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Attack affects Physical Attack and Strategy Attack; specific Attack stats affect only themselves.",
+      "domain_gap": "DG-01",
+      "raw_English": "Decreases enemy assaulters' and supporters' attack by 30% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 21,
+      "evidence": "User batch instruction 25; pilot/application audit.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Charm / Charm State",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Uncleansable; related self-attack/chaos behavior. Any offensive modifiers must come from that ninja's wording; no universal magnitude. Distinct identity from Chaos.",
+      "domain_gap": "DG-05",
+      "raw_English": "Gains immunity to weakened state and charm.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 15,
+      "evidence": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035; explicit user confirmation.",
+      "knowledge_status": "USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "HP-loss threshold buffs",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-01",
+      "raw_English": "For every 10% hp loss, increases self final damage by 4% and s.attack by 10% (can exceed cap).",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 6,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Based on source MAX HP currently missing. Active count = floor(((MAX HP - CURRENT HP) / MAX HP * 100) / threshold_percentage). Healing removes thresholds no longer satisfied; losing HP reactivates them. Multiple crossed thresholds all apply. No historical permanent stacks. A living ninja normally has at most nine 10% thresholds; targets remain source-specific.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K01",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          2
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "Special Jugo Card skill awakening composition",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-20",
+      "raw_English": "3 random enemies enter painful will for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 19,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Repeated/modified corresponding base skill clause is replaced. The repeated 3-random-enemies Painful Will clause is one effective application, not two independent applications.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K28",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          28
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "Special Jugo Card skill awakening composition",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-20",
+      "raw_English": "3 random enemies enter painful will for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+      "raw_line": 24,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Repeated/modified corresponding base skill clause is replaced. The repeated 3-random-enemies Painful Will clause is one effective application, not two independent applications.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K28",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          28
+        ],
+        "message_id": null
+      }
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351896153473683478",
+    "thread_id": "1351931641114656798",
+    "thread_name": "Sage Jugo",
+    "message_link": "https://discord.com/channels/606786856411201566/1351896153473683478/1351931641114656798",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356170546852659212",
+      "postedAt": "2025-03-31T07:37:34.800Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351931641114656798/1356170546852659212",
+      "excludedLanguage": "Spanish duplicate; English source retained"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1: Immune to super dodge and s-super dodge.",
+    "Talent Awakening 2: Decreases enemies' attack by 30%. After being attacked, increases self speed by 20%.",
+    "Talent Awakening 3 (Special Jugo Card Awakening):",
+    "Skill Awakening 1 (Special Jugo Card Awakening):"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "raw_English_kit": "FOUND",
+    "biography_transcription": "VISIBLE_ENGLISH_TEXT_TRANSCRIBED",
+    "base_stats_normalization": "READABLE_ENGLISH_FIELDS",
+    "core_source_set": "COMPLETE",
+    "parameter_complete": false
+  },
+  "portrait": {
+    "relative_path": "portrait\\Jugo Sage-portrait.png",
+    "source_relative_path": "sources/image.png",
+    "source_sha256": "a8811ffee0a7f8c9cfe580183d2b60aa9dae71079b2e1b48b0876574f772ddfc",
+    "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1356203009238896670",
+    "crop_box_left_top_right_bottom": [
+      28,
+      27,
+      107,
+      95
+    ],
+    "width": 79,
+    "height": 68,
+    "sha256": "8cd8e561990fc8b64d9e15f101802472776519dfd1b6071acb299a5b039592e9",
+    "method": "Individually inspected source layout; pixel crop without resampling; original unchanged."
+  },
+  "talent_name": "Sage Mode",
+  "skill_name": "Taren Fujizuho",
+  "source_image_language": "English",
+  "image_reading": {
+    "source": "sources/image.png",
+    "source_sha256": "a8811ffee0a7f8c9cfe580183d2b60aa9dae71079b2e1b48b0876574f772ddfc",
+    "language": "English",
+    "reading_only": true,
+    "biography": "Visible English text manually transcribed with source line wrapping. Roshi and Miko visibly end mid-sentence; no completion invented. Original remains authoritative.",
+    "English_visible_fields": {
+      "Type": "GreatJutsu",
+      "Formation": "Vanguard",
+      "Force": [
+        35000,
+        34
+      ],
+      "Chakra": [
+        28000,
+        29
+      ],
+      "Agility": [
+        34000,
+        34
+      ],
+      "HP": [
+        360000,
+        34
+      ],
+      "Talent": "Sage Mode",
+      "Skill": "Taren Fujizuho",
+      "Rating": "SSS",
+      "Source": "Other",
+      "Name": "JugoSage"
+    },
+    "transcription_note": "Manual visible-field reading; list values are [Value, Growth Rate]. Not a full biography transcription. Role source remains primary for kit names; card variants retained separately.",
+    "source_note": "Release Order: Jugo Sage; role thread: Sage Jugo. Both source names retained, rather than rewriting either.",
+    "raw_English_visible_biography": "Kill everyone who gets in my way!",
+    "English_reading_file": "sources\\Jugo Sage-image-English-reading.md",
+    "English_reading_sha256": "4f6f9e0f1559c8220d40c44e3974e2a0fce84e9e9568c26d72560a1140b9e101"
+  },
+  "acquisition_scope": "Primary role thread: every English kit post and every directly relevant image/GIF located in that thread; duplicate Spanish translation excluded. Guide/Resources consulted for mechanics. Fallback asset hunting not necessary because primary original image and GIF found.",
+  "GIF_verification": "SHA256, format, animation frame count, and visually inspected middle-frame contact sheet; no recompression.",
+  "auxiliary_research_reference": "batches/2020/research/2020-auxiliary-evidence.json",
+  "raw_sections": [
+    {
+      "section": "Talent / Passive",
+      "raw_English": "Sage Mode\nIncreases self force, agility, and hp, 83% speed, 10% attack, 70% damage rate, and 60% avoid injury.\nIncreases all allies' speed by 110%, hp by 40%, and avoid injury by 30%.\nIncreases self hp by 100%.\nIncreases final damage reduction for ally assaulters and supporters by 30%.\nFor every 10% hp loss, increases self final damage by 4% and s.attack by 10% (can exceed cap).\nInitiating skill deducts 60% of all allies' current hp.\nImmune to 60% control rate, 150% reflect rate, seal, fury reduction, and death seed.",
+      "line_start": 1,
+      "line_end": 8
+    },
+    {
+      "section": "Talent Awakening 1: Immune to super dodge and s-super dodge.",
+      "raw_English": "Talent Awakening 1: Immune to super dodge and s-super dodge.",
+      "line_start": 9,
+      "line_end": 9
+    },
+    {
+      "section": "Talent Awakening 2: Decreases enemies' attack by 30%. After being attacked, increases self speed by 20%.",
+      "raw_English": "Talent Awakening 2: Decreases enemies' attack by 30%. After being attacked, increases self speed by 20%.",
+      "line_start": 10,
+      "line_end": 10
+    },
+    {
+      "section": "Talent Awakening 3 (Special Jugo Card Awakening):",
+      "raw_English": "Talent Awakening 3 (Special Jugo Card Awakening):\nIncreases self speed from 83% → 86%.\nIncreases all allies' speed from 110% → 112%.\nIncreases self damage rate by 40%.\nGains immunity to weakened state and charm.",
+      "line_start": 11,
+      "line_end": 15
+    },
+    {
+      "section": "Skill",
+      "source_heading": "Taren Fujizuho",
+      "raw_English": "Taren Fujizuho\nAttacks enemy vanguard/assaulters/supporters with 380/330/300% growth rate.\nApplies split with 100% rate to enemies for 2 rounds.\n3 random enemies enter painful will for 2 rounds.\nAlly assaulters and supporters enter shielding state for 1 round and super dodge for 2 rounds.\nDecreases enemy assaulters' and supporters' attack by 30% for 2 rounds.\nRestores 50 self fury, 30 for allies.",
+      "line_start": 16,
+      "line_end": 22
+    },
+    {
+      "section": "Skill Awakening 1 (Special Jugo Card Awakening):",
+      "raw_English": "Skill Awakening 1 (Special Jugo Card Awakening):\n3 random enemies enter painful will for 2 rounds.\n2 random enemies enter weakened state for 2 rounds.\nEnemy assaulters enter upwind state for 2 rounds.",
+      "line_start": 23,
+      "line_end": 26
+    }
+  ],
+  "name_field_provenance": {
+    "release_order": "source_messages[0]",
+    "primary_kit_names": "Main source image for Naraka Path Pain; English role message headings for the other eleven. Card naming variants remain separate.",
+    "intake_name": "Release Order spelling; documented official thread-name variants do not rewrite either source."
+  },
+  "reconciliation": {
+    "run_id": "2020-RECONCILIATION-2026-10-02",
+    "date": "2026-10-02",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "user_acceptance": "ACCEPTED",
+    "provenance_file": "batches/2020/reconciliation/USER-CLARIFICATIONS.md",
+    "knowledge_rules_file": "batches/2020/reconciliation/confirmed-rules.json",
+    "original_question_history": "batches/2020/reconciliation/review-resolution-history.json",
+    "review_decisions": [
+      {
+        "id": "R2020-01",
+        "status": "RESOLVED",
+        "rule": "K01",
+        "active_details": []
+      },
+      {
+        "id": "R2020-20",
+        "status": "RESOLVED",
+        "rule": "K28",
+        "active_details": []
+      }
+    ],
+    "normalized_clauses": [
+      {
+        "raw_English": "For every 10% hp loss, increases self final damage by 4% and s.attack by 10% (can exceed cap).",
+        "raw_line": 6,
+        "raw_English_file": "Vanguard\\Jugo Sage\\sources\\1355947549353181207-raw-English.txt",
+        "message_id": "1355947549353181207",
+        "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K01",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                2
+              ],
+              "message_id": null
+            },
+            "interpretation": "Based on source MAX HP currently missing. Active count = floor(((MAX HP - CURRENT HP) / MAX HP * 100) / threshold_percentage). Healing removes thresholds no longer satisfied; losing HP reactivates them. Multiple crossed thresholds all apply. No historical permanent stacks. A living ninja normally has at most nine 10% thresholds; targets remain source-specific.",
+            "threshold_percentage": 10,
+            "threshold_basis": "SOURCE_MAX_HP",
+            "count_formula": "floor(current_missing_max_hp_percentage / threshold_percentage)",
+            "modifiers_per_active_threshold": [
+              {
+                "target": "self",
+                "concept": "Final Damage",
+                "delta_pp": 4
+              },
+              {
+                "target": "self",
+                "concept": "S.Attack",
+                "delta_pp": 10,
+                "can_exceed_cap": true
+              }
+            ],
+            "reevaluates_with_current_HP": true,
+            "healing_reduces_active_thresholds": true,
+            "historical_stacks": false
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-01"
+        ]
+      },
+      {
+        "raw_English": "3 random enemies enter painful will for 2 rounds.",
+        "raw_line": 19,
+        "raw_English_file": "Vanguard\\Jugo Sage\\sources\\1355947549353181207-raw-English.txt",
+        "message_id": "1355947549353181207",
+        "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K28",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                28
+              ],
+              "message_id": null
+            },
+            "interpretation": "Repeated/modified corresponding base skill clause is replaced. The repeated 3-random-enemies Painful Will clause is one effective application, not two independent applications.",
+            "composition": "REPLACE_CORRESPONDING_BASE_CLAUSE",
+            "effective_Painful_Will_application_count": 1,
+            "base_clause_line": 19,
+            "awakening_clause_line": 24,
+            "target": "3 random enemies",
+            "duration_rounds": 2,
+            "not_duplicate_independent_applications": true
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-20"
+        ]
+      },
+      {
+        "raw_English": "3 random enemies enter painful will for 2 rounds.",
+        "raw_line": 24,
+        "raw_English_file": "Vanguard\\Jugo Sage\\sources\\1355947549353181207-raw-English.txt",
+        "message_id": "1355947549353181207",
+        "source_message": "https://discord.com/channels/606786856411201566/1351931641114656798/1355947549353181207",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K28",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                28
+              ],
+              "message_id": null
+            },
+            "interpretation": "Repeated/modified corresponding base skill clause is replaced. The repeated 3-random-enemies Painful Will clause is one effective application, not two independent applications.",
+            "composition": "REPLACE_CORRESPONDING_BASE_CLAUSE",
+            "effective_Painful_Will_application_count": 1,
+            "base_clause_line": 19,
+            "awakening_clause_line": 24,
+            "target": "3 random enemies",
+            "duration_rounds": 2,
+            "not_duplicate_independent_applications": true
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-20"
+        ]
+      }
+    ],
+    "active_review_questions": [],
+    "general_knowledge_rules": [
+      "K05",
+      "K09",
+      "K17",
+      "K18",
+      "K20",
+      "K21",
+      "K23",
+      "K26",
+      "K33"
+    ],
+    "no_application_import": true,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "awakening_composition": {
+      "base_Painful_Will_line": 19,
+      "awakening_Painful_Will_line": 24,
+      "operation": "REPLACEMENT",
+      "effective_application_count": 1,
+      "base_and_awakened_text_both_retained": true,
+      "existing_project_support": "ReplaceEffectGroup / PatchSkill"
+    },
+    "acceptance_provenance": {
+      "knowledge_status": "USER_CONFIRMED",
+      "source": "Direct user acceptance and batch-state correction in current conversation",
+      "date": "2026-10-02",
+      "phase": "2020 RECONCILIATION CLOSURE",
+      "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+      "active_residual_questions": 6,
+      "blocking_review_questions": 0,
+      "ready_to_proceed_to_2021_acquisition": "YES",
+      "next_year_authorized": false,
+      "next_year_started": false,
+      "future_evidence_policy": "When official evidence encountered in future batches resolves a residual item, update VOCABULARY, resolve the open item and retroactively patch affected Intake manifests. Do not separately research or infer answers now."
+    },
+    "blocking_review_questions": 0,
+    "active_residual_questions": 0
+  },
+  "resolved_review_items": [
+    "R2020-01",
+    "R2020-20"
+  ],
+  "partially_resolved_review_items": [],
+  "review_status_reason": "User accepted reconciliation with residual UNKNOWN details. These details and known application gaps do not block Intake or the next year."
+}

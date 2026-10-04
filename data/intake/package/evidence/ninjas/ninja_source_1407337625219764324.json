@@ -1,0 +1,2008 @@
+{
+  "release_month": 8,
+  "release_year": 2025,
+  "release_order_name": "Sai (Errant Knight)",
+  "intake_name": "Sai (Errant Knight)",
+  "role": "Vanguard",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457505922748537",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+      "posted_at": "2025-10-16T19:00:08.869Z",
+      "edited_at_observed_local": "2026-09-07 13:17 Europe/Madrid",
+      "capture_date": "2026-10-02",
+      "raw_English_line": "Sai (Errant Knight) (August 2025)"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1407337625219764324",
+      "message_id": "1407337629262811168",
+      "message_link": "https://discord.com/channels/606786856411201566/1407337625219764324/1407337629262811168",
+      "posted_at": "2025-08-19T12:17:17.885Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1407337625219764324",
+      "message_id": "1407969188982554646",
+      "message_link": "https://discord.com/channels/606786856411201566/1407337625219764324/1407969188982554646",
+      "posted_at": "2025-08-21T06:06:53.456Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1407337625219764324",
+      "message_id": "1407969229738610832",
+      "message_link": "https://discord.com/channels/606786856411201566/1407337625219764324/1407969229738610832",
+      "posted_at": "2025-08-21T06:07:03.173Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1407337625219764324",
+      "message_id": "1407957903297613968",
+      "message_link": "https://discord.com/channels/606786856411201566/1407337625219764324/1407957903297613968",
+      "posted_at": "2025-08-21T05:22:02.739Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "image.png",
+      "relative_path": "sources\\image.png",
+      "message_id": "1407969188982554646",
+      "message_link": "https://discord.com/channels/606786856411201566/1407337625219764324/1407969188982554646",
+      "posted_at": "2025-08-21T06:06:53.456Z",
+      "attachment_id": "1407969189184012438",
+      "download_url": "https://cdn.discordapp.com/attachments/1407337625219764324/1407969189184012438/image.png?ex=6ac1443d&is=6abff2bd&hm=f39648807d8bfd5e7dbb7a656f1d0045a7b0a908adc42ed111c8329df7e20297&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1407337625219764324/1407969189184012438/image.png",
+      "sha256": "64fa2e2a5240e242a6418598b0b982c7906f847381e08c4a7b5d55eda3574a2c",
+      "bytes": 174001,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\image (4).png",
+      "format": "PNG",
+      "width": 397,
+      "height": 390,
+      "frames": 1
+    },
+    {
+      "filename": "sai.gif",
+      "relative_path": "skill\\sai.gif",
+      "message_id": "1407969229738610832",
+      "message_link": "https://discord.com/channels/606786856411201566/1407337625219764324/1407969229738610832",
+      "posted_at": "2025-08-21T06:07:03.173Z",
+      "attachment_id": "1407969229432553582",
+      "download_url": "https://cdn.discordapp.com/attachments/1407337625219764324/1407969229432553582/sai.gif?ex=6ac14447&is=6abff2c7&hm=57f75789dc842e0eee8e3703c38a4fd0fb1b6a6ef83c8ea316a77a7210f20451&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1407337625219764324/1407969229432553582/sai.gif",
+      "sha256": "e703e86579053cf407fad657072b7250538edf2e34a66d17f51c92c1ee4b7289",
+      "bytes": 21778010,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\sai.gif",
+      "format": "GIF",
+      "width": 1247,
+      "height": 643,
+      "frames": 198
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-18",
+    "DG-25",
+    "DG-33"
+  ],
+  "source_issues": [
+    "S2025-01",
+    "S2025-03",
+    "S2025-07"
+  ],
+  "thread_name": "Sai (Knight Errant)",
+  "thread_id": "1407337625219764324",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351896153473683478",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1407337629262811168",
+      "postedAt": "2025-08-19T12:17:17.885Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1407337625219764324/1407337629262811168",
+      "downloads": [],
+      "raw_English_file": "sources\\1407337629262811168-raw-English.txt",
+      "sha256": "02815e52cf87569ba6a6581b692b924930141559fffcb168794f26ea1e3db374",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained.",
+      "edited_at_observed_local": "miércoles, 27 de agosto de 2025, 11:29",
+      "DOM_fidelity_check": {
+        "length": 1047,
+        "fnv1a": 3031037350,
+        "matches_live_capture": true
+      }
+    }
+  ],
+  "normalized_notes": [
+    {
+      "knowledge": "ACCUMULATED_CONFIRMED / SOURCE_EXPLICIT",
+      "scope": "2025 ACQUISITION only; not semantic reconciliation",
+      "vocabulary": "VOCABULARY.md",
+      "raw_source_unchanged": true,
+      "probability_scope": "Case-specific; UNKNOWN where no exact evidence",
+      "generic_Attack": "Both Physical and Strategy Attack",
+      "generic_Defense": "Both Physical and Strategy Defense",
+      "normal_skill": "Not separately posted; no fabricated Normal Skill"
+    },
+    "2025 RECONCILIATION: exact user-confirmed decisions applied on2026-10-03; raw/provenance/source limitations preserved; prior residuals unchanged; no application changes. Detailed history: batches/2025/reconciliation/."
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351896153473683478",
+    "thread_id": "1407337625219764324",
+    "thread_name": "Sai (Knight Errant)",
+    "message_link": "https://discord.com/channels/606786856411201566/1351896153473683478/1407337625219764324",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1407957903297613968",
+      "postedAt": "2025-08-21T05:22:02.739Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1407337625219764324/1407957903297613968",
+      "excludedLanguage": "Non-English duplicate"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent: Ink Flush",
+    "Awakening 1: Ink Clone  ",
+    "Skill: Choshin Giga"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "normal_skill": "MISSING / UNRESOLVED",
+    "skill_name": "FOUND",
+    "awakening_names": "FOUND"
+  },
+  "portrait": {
+    "relative_path": "portrait\\Sai (Errant Knight)-portrait.png",
+    "sha256": "ae6da9d41465bef247999010b4e0c7a3de63a0813c25cbd50b0e60de15637448",
+    "source_asset": "sources\\image.png",
+    "source_sha256": "64fa2e2a5240e242a6418598b0b982c7906f847381e08c4a7b5d55eda3574a2c",
+    "source_message": "https://discord.com/channels/606786856411201566/1407337625219764324/1407969188982554646",
+    "crop_box_xyxy": [
+      25,
+      27,
+      108,
+      100
+    ],
+    "dimensions": [
+      83,
+      73
+    ],
+    "derivation": "Exact pixel crop; each original viewed and bounds chosen individually. Original unchanged.",
+    "status": "EXTRACTED"
+  },
+  "base_information": {
+    "card_name": "Sai Knight-Errant",
+    "Type": "Great Jutsu",
+    "Formation": "Vanguard",
+    "Rating": "SSR",
+    "Source": "Other",
+    "raw_English_description": "I have feelings too! I can't contain my anger any longer!",
+    "evidence": "sources\\image.png",
+    "source_sha256": "64fa2e2a5240e242a6418598b0b982c7906f847381e08c4a7b5d55eda3574a2c",
+    "message_link": "https://discord.com/channels/606786856411201566/1407337625219764324/1407969188982554646",
+    "capture_method": "Manual reading of original card; spelling/visible labels retained."
+  },
+  "stats": {
+    "Force": {
+      "value": 45000,
+      "Growth Rate": 45,
+      "source_asset": "sources\\image.png",
+      "source_sha256": "64fa2e2a5240e242a6418598b0b982c7906f847381e08c4a7b5d55eda3574a2c"
+    },
+    "Chakra": {
+      "value": 23000,
+      "Growth Rate": 23,
+      "source_asset": "sources\\image.png",
+      "source_sha256": "64fa2e2a5240e242a6418598b0b982c7906f847381e08c4a7b5d55eda3574a2c"
+    },
+    "Agility": {
+      "value": 42000,
+      "Growth Rate": 42,
+      "source_asset": "sources\\image.png",
+      "source_sha256": "64fa2e2a5240e242a6418598b0b982c7906f847381e08c4a7b5d55eda3574a2c"
+    },
+    "HP": {
+      "value": 450000,
+      "Growth Rate": 45,
+      "source_asset": "sources\\image.png",
+      "source_sha256": "64fa2e2a5240e242a6418598b0b982c7906f847381e08c4a7b5d55eda3574a2c"
+    }
+  },
+  "card_titles": {
+    "Talent": "Ink Flush",
+    "Skill": "Choshin Giga",
+    "role_message_skill_title": "Skill: Choshin Giga",
+    "source": "sources\\image.png",
+    "clipped_skill_label": false
+  },
+  "name_variants": {
+    "release_order": "Sai (Errant Knight)",
+    "role_thread": "Sai (Knight Errant)",
+    "card": "Sai Knight-Errant",
+    "scope": "Identity established through official chronological index and corresponding role thread attachment, not family eligibility."
+  },
+  "normal_skill_structure": {
+    "status": "NOT_SEPARATELY_DOCUMENTED",
+    "note": "Do not invent an unposted Normal Skill."
+  },
+  "card_transcription": {
+    "file": "sources\\main-image-English-transcription.txt",
+    "sha256": "62ecbf442c17c56f6ebcc79c95471c5c0ad923f655a542340774e9b2e86f6a61",
+    "source_asset": "sources\\image.png",
+    "kind": "MANUAL_DERIVATIVE_TRANSCRIPTION",
+    "raw_source_unchanged": true
+  },
+  "structured_extraction": [
+    {
+      "ninja": "Sai (Errant Knight)",
+      "release_year": 2025,
+      "release_month": 8,
+      "role": "Vanguard",
+      "line": 1,
+      "raw_English": "Talent: Ink Flush",
+      "message_id": "1407337629262811168",
+      "message_link": "https://discord.com/channels/606786856411201566/1407337625219764324/1407337629262811168",
+      "raw_English_file": "Vanguard\\Sai (Errant Knight)\\sources\\1407337629262811168-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Talent: Ink Flush",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "Sai (Errant Knight)",
+      "release_year": 2025,
+      "release_month": 8,
+      "role": "Vanguard",
+      "line": 2,
+      "raw_English": "Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury.",
+      "message_id": "1407337629262811168",
+      "message_link": "https://discord.com/channels/606786856411201566/1407337625219764324/1407337629262811168",
+      "raw_English_file": "Vanguard\\Sai (Errant Knight)\\sources\\1407337629262811168-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Talent: Ink Flush",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "category": "STAT",
+          "current_application_identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "force",
+          "canonical_concept": "Force",
+          "category": "STAT",
+          "current_application_identity": "stat:force",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          60.0,
+          87.0,
+          75.0,
+          75.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Agility",
+                "Force",
+                "HP"
+              ],
+              "source_percent": 60,
+              "operation": "INCREASE",
+              "unit": "SOURCE_PERCENT",
+              "source_group_parentheses": true
+            },
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 87,
+              "operation": "INCREASE",
+              "raw_segment": "87% speed",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 75,
+              "operation": "INCREASE",
+              "raw_segment": "75% damage rate",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Avoid Injury Rate"
+              ],
+              "source_percent": 75,
+              "operation": "INCREASE",
+              "raw_segment": "75% avoid injury",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "SELF"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Sai (Errant Knight)",
+      "release_year": 2025,
+      "release_month": 8,
+      "role": "Vanguard",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 118%, attack by 30%, damage rate by 30%, and hp by 35%.",
+      "message_id": "1407337629262811168",
+      "message_link": "https://discord.com/channels/606786856411201566/1407337625219764324/1407337629262811168",
+      "raw_English_file": "Vanguard\\Sai (Errant Knight)\\sources\\1407337629262811168-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Talent: Ink Flush",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases all allies' speed by 118%, attack by 30%, damage rate by 30%, and hp by 35%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          118.0,
+          30.0,
+          30.0,
+          35.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 118,
+              "operation": "INCREASE",
+              "raw_segment": " all allies' speed by 118%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", attack by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", damage rate by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "HP"
+              ],
+              "source_percent": 35,
+              "operation": "INCREASE",
+              "raw_segment": ", and hp by 35%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases all allies' speed by 118%, attack by 30%, damage rate by 30%, and hp by 35%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-01"
+      ]
+    },
+    {
+      "ninja": "Sai (Errant Knight)",
+      "release_year": 2025,
+      "release_month": 8,
+      "role": "Vanguard",
+      "line": 4,
+      "raw_English": "Increases earth, fire, and thunder chakra allies' control resistance by 25%, and resistance to ignore defense by 30%.",
+      "message_id": "1407337629262811168",
+      "message_link": "https://discord.com/channels/606786856411201566/1407337625219764324/1407337629262811168",
+      "raw_English_file": "Vanguard\\Sai (Errant Knight)\\sources\\1407337629262811168-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Talent: Ink Flush",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "resistance to ignore defense",
+          "canonical_concept": "Resistance to Ignore Defense",
+          "category": "STAT",
+          "current_application_identity": "stat:resistance_to_ignore_defense",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "control resistance",
+          "canonical_concept": "CC Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases earth, fire, and thunder chakra allies' control resistance by 25%, and resistance to ignore defense by 30%.",
+        "roles": [],
+        "nature_union": [
+          "Earth",
+          "Thunder",
+          "Fire"
+        ],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          25.0,
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "CC Resistance"
+              ],
+              "source_percent": 25,
+              "operation": "INCREASE",
+              "raw_segment": " earth, fire, and thunder chakra allies' control resistance by 25%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Resistance to Ignore Defense"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", and resistance to ignore defense by 30%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases earth, fire, and thunder chakra allies' control resistance by 25%, and resistance to ignore defense by 30%.",
+            "roles": [],
+            "nature_union": [
+              "Earth",
+              "Thunder",
+              "Fire"
+            ],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Sai (Errant Knight)",
+      "release_year": 2025,
+      "release_month": 8,
+      "role": "Vanguard",
+      "line": 5,
+      "raw_English": "Decreases all enemies' attack by 30%, damage rate by 30%, and punch rate by 45%.",
+      "message_id": "1407337629262811168",
+      "message_link": "https://discord.com/channels/606786856411201566/1407337625219764324/1407337629262811168",
+      "raw_English_file": "Vanguard\\Sai (Errant Knight)\\sources\\1407337629262811168-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Talent: Ink Flush",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "punch rate",
+          "canonical_concept": "Punch Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:punch_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases all enemies' attack by 30%, damage rate by 30%, and punch rate by 45%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          30.0,
+          30.0,
+          45.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 30,
+              "operation": "DECREASE",
+              "raw_segment": " all enemies' attack by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 30,
+              "operation": "DECREASE",
+              "raw_segment": ", damage rate by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Punch Rate"
+              ],
+              "source_percent": 45,
+              "operation": "DECREASE",
+              "raw_segment": ", and punch rate by 45%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases all enemies' attack by 30%, damage rate by 30%, and punch rate by 45%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-01"
+      ]
+    },
+    {
+      "ninja": "Sai (Errant Knight)",
+      "release_year": 2025,
+      "release_month": 8,
+      "role": "Vanguard",
+      "line": 6,
+      "raw_English": "After being attacked, 30% chance to dispel all allies' debuffs, and 60% chance to make 1 random ally enter (10%) shatter storm for 2 rounds.",
+      "message_id": "1407337629262811168",
+      "message_link": "https://discord.com/channels/606786856411201566/1407337625219764324/1407337629262811168",
+      "raw_English_file": "Vanguard\\Sai (Errant Knight)\\sources\\1407337629262811168-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Talent: Ink Flush",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "shatter storm",
+          "source_span": [
+            113,
+            126
+          ],
+          "canonical_concept": "Shatter Storm",
+          "category": "STATUS",
+          "current_application_identity": "status:shatter_storm",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "After being attacked, 30% chance to dispel all allies' debuffs, and 60% chance to make 1 random ally enter (10%) shatter storm for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 1,
+            "side": "ALLY",
+            "raw": "1 random ally"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          30.0,
+          60.0,
+          10.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "AFTER_SOURCE_IS_ATTACKED",
+      "probabilities": [
+        {
+          "base_chance_percent": 30.0,
+          "chance_scope": "PER_TARGET",
+          "origin": "SOURCE_EXPLICIT",
+          "action": "CLEANSE_DEBUFFS",
+          "target_selector": "ALL_ALLIES",
+          "scope_evidence": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2025 RECONCILIATION",
+            "date": "2026-10-03",
+            "message_id": null,
+            "message_id_note": "No persistent conversation message ID was supplied. Do not invent a Discord source for user decisions.",
+            "evidence_file": "batches/2025/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "These exact cases only; no universal plural-target scope rule; earlier residual questions unchanged.",
+            "application_changes_authorized": false
+          },
+          "roll_relation": "INDEPENDENT_ROLLS"
+        },
+        {
+          "base_chance_percent": 60.0,
+          "chance_scope": "SHARED_ACTIVATION",
+          "origin": "SOURCE_EXPLICIT",
+          "action": "APPLY_STATUS",
+          "identity": "Shatter Storm",
+          "target_selector": "ONE_RANDOM_ALLY",
+          "selection_timing": "AFTER_SUCCESSFUL_ROLL",
+          "independent_of": "CLEANSE_DEBUFFS_TARGET_ROLLS",
+          "scope_evidence": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2025 RECONCILIATION",
+            "date": "2026-10-03",
+            "message_id": null,
+            "message_id_note": "No persistent conversation message ID was supplied. Do not invent a Discord source for user decisions.",
+            "evidence_file": "batches/2025/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "These exact cases only; no universal plural-target scope rule; earlier residual questions unchanged.",
+            "application_changes_authorized": false
+          },
+          "roll_relation": "INDEPENDENT_ROLLS"
+        }
+      ],
+      "normalized_mechanics": [
+        {
+          "kind": "CLEANSE_DEBUFFS",
+          "targets": {
+            "raw_wording": "After being attacked, 30% chance to dispel all allies' debuffs, and 60% chance to make 1 random ally enter (10%) shatter storm for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "chance_scope": "PER_TARGET",
+          "not_Expel_CC": true,
+          "base_chance_percent": 30,
+          "target_selector": "ALL_ALLIES",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2025 RECONCILIATION",
+            "date": "2026-10-03",
+            "message_id": null,
+            "message_id_note": "No persistent conversation message ID was supplied. Do not invent a Discord source for user decisions.",
+            "evidence_file": "batches/2025/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "These exact cases only; no universal plural-target scope rule; earlier residual questions unchanged.",
+            "application_changes_authorized": false
+          }
+        },
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Shatter Storm",
+          "application_identity": "status:shatter_storm",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "After being attacked, 30% chance to dispel all allies' debuffs, and 60% chance to make 1 random ally enter (10%) shatter storm for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 1,
+                "side": "ALLY",
+                "raw": "1 random ally"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 2,
+          "chance_scope": "SHARED_ACTIVATION",
+          "base_application_chance_percent": 60.0,
+          "source_configured_parameter_percent": 10,
+          "parameter_not_probability": true,
+          "configured_magnitude_percent": 10,
+          "evidence": "SOURCE_EXPLICIT parameter; Guide configurable-state/reapplication knowledge",
+          "target_selector": "ONE_RANDOM_ALLY",
+          "selection_timing": "AFTER_SUCCESSFUL_ROLL",
+          "independent_of": "CLEANSE_DEBUFFS_TARGET_ROLLS",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2025 RECONCILIATION",
+            "date": "2026-10-03",
+            "message_id": null,
+            "message_id_note": "No persistent conversation message ID was supplied. Do not invent a Discord source for user decisions.",
+            "evidence_file": "batches/2025/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "These exact cases only; no universal plural-target scope rule; earlier residual questions unchanged.",
+            "application_changes_authorized": false
+          }
+        }
+      ],
+      "domain_gaps": [
+        "DG-33"
+      ],
+      "resolved_review_items": [
+        "R2025-01",
+        "R2025-02"
+      ],
+      "reconciliation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in this conversation",
+        "phase": "2025 RECONCILIATION",
+        "date": "2026-10-03",
+        "message_id": null,
+        "message_id_note": "No persistent conversation message ID was supplied. Do not invent a Discord source for user decisions.",
+        "evidence_file": "batches/2025/reconciliation/USER-CLARIFICATIONS.md",
+        "scope_policy": "These exact cases only; no universal plural-target scope rule; earlier residual questions unchanged.",
+        "application_changes_authorized": false
+      },
+      "paired_effect_roll_relation": "INDEPENDENT_ROLLS"
+    },
+    {
+      "ninja": "Sai (Errant Knight)",
+      "release_year": 2025,
+      "release_month": 8,
+      "role": "Vanguard",
+      "line": 7,
+      "raw_English": "Born with 50% block rate (can exceed cap).",
+      "message_id": "1407337629262811168",
+      "message_link": "https://discord.com/channels/606786856411201566/1407337625219764324/1407337629262811168",
+      "raw_English_file": "Vanguard\\Sai (Errant Knight)\\sources\\1407337629262811168-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Talent: Ink Flush",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "block rate",
+          "canonical_concept": "Block Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:block_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Born with 50% block rate (can exceed cap).",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SOURCE_UNSPECIFIED"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          50.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIER",
+          "concept": "Block Rate",
+          "target": "SELF",
+          "percentage_points": 50,
+          "can_exceed_normal_cap": true,
+          "evidence": "Source explicit; accumulated cap rules"
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Sai (Errant Knight)",
+      "release_year": 2025,
+      "release_month": 8,
+      "role": "Vanguard",
+      "line": 8,
+      "raw_English": "Immune to 55% control rate, super dodge, s-super dodge, death seed, poisonous wind, and weakened state.",
+      "message_id": "1407337629262811168",
+      "message_link": "https://discord.com/channels/606786856411201566/1407337625219764324/1407337629262811168",
+      "raw_English_file": "Vanguard\\Sai (Errant Knight)\\sources\\1407337629262811168-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Talent: Ink Flush",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "s-super dodge",
+          "source_span": [
+            41,
+            54
+          ],
+          "canonical_concept": "S-Super Dodge",
+          "category": "STATUS",
+          "current_application_identity": "status:s_super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "super dodge",
+          "source_span": [
+            28,
+            39
+          ],
+          "canonical_concept": "Super Dodge",
+          "category": "STATUS",
+          "current_application_identity": "status:super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "CLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "weakened state",
+          "source_span": [
+            88,
+            102
+          ],
+          "canonical_concept": "Weakened State",
+          "category": "STATUS",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "poisonous wind",
+          "source_span": [
+            68,
+            82
+          ],
+          "canonical_concept": "Poisonous Wind",
+          "category": "STATUS",
+          "current_application_identity": "status:poisonous_wind",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": true
+        },
+        {
+          "raw_term": "death seed",
+          "source_span": [
+            56,
+            66
+          ],
+          "canonical_concept": "Death Seed",
+          "category": "STATUS",
+          "current_application_identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "CC Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Immune to 55% control rate, super dodge, s-super dodge, death seed, poisonous wind, and weakened state.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SOURCE_UNSPECIFIED"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          55.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "IMMUNITY_OR_RESISTANCE",
+          "percentage_resistances": [
+            {
+              "raw_term": "control rate",
+              "canonical_concept": "CC Resistance",
+              "category": "STAT",
+              "current_application_identity": "stat:control_resistance",
+              "classification": "KNOWN_ALIAS",
+              "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+            }
+          ],
+          "absolute_status_immunities": [
+            "Weakened State",
+            "Poisonous Wind",
+            "Death Seed"
+          ],
+          "attacker_bypass_states": [
+            "S-Super Dodge",
+            "Super Dodge"
+          ],
+          "absolute_mechanic_immunities": [],
+          "bypass_note": "Immune to enemy Super Dodge/S-Super Dodge is the accepted attacking bypass mechanic, not an allied status immunity or Dodge Rate modifier.",
+          "do_not_convert_percent_resistance_to_absolute_state": true,
+          "explicit_resistance_parameters": [
+            {
+              "concept": "CC Resistance",
+              "percentage_points": 55,
+              "target": "SELF",
+              "interpretation": "Resistance amount, not immunity proc chance",
+              "evidence": "SOURCE_EXPLICIT plus accumulated confirmed exact terminology"
+            }
+          ]
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Sai (Errant Knight)",
+      "release_year": 2025,
+      "release_month": 8,
+      "role": "Vanguard",
+      "line": 11,
+      "raw_English": "Awakening 1: Ink Clone  ",
+      "message_id": "1407337629262811168",
+      "message_link": "https://discord.com/channels/606786856411201566/1407337625219764324/1407337629262811168",
+      "raw_English_file": "Vanguard\\Sai (Errant Knight)\\sources\\1407337629262811168-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Awakening 1: Ink Clone  ",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "Sai (Errant Knight)",
+      "release_year": 2025,
+      "release_month": 8,
+      "role": "Vanguard",
+      "line": 12,
+      "raw_English": "Born with 50% s.block (not effective in PvE).",
+      "message_id": "1407337629262811168",
+      "message_link": "https://discord.com/channels/606786856411201566/1407337625219764324/1407337629262811168",
+      "raw_English_file": "Vanguard\\Sai (Errant Knight)\\sources\\1407337629262811168-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Awakening 1: Ink Clone  ",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Born with 50% s.block (not effective in PvE).",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SOURCE_UNSPECIFIED"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          50.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "AWAKENING_ACTIVE",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "SECONDARY_OFFENSIVE_MECHANIC",
+          "identity": "S.Block",
+          "configured_percent": 50,
+          "not_Crit_Damage_or_Block_Rate": true,
+          "requires_successful_primary": "BLOCK",
+          "extra_damage_basis": "TARGET_CURRENT_HP",
+          "effective_in_PvE": false,
+          "evidence": "2020 USER_CONFIRMED semantics; exact kit parameter SOURCE_EXPLICIT"
+        }
+      ],
+      "domain_gaps": [
+        "DG-25"
+      ]
+    },
+    {
+      "ninja": "Sai (Errant Knight)",
+      "release_year": 2025,
+      "release_month": 8,
+      "role": "Vanguard",
+      "line": 16,
+      "raw_English": "Skill: Choshin Giga",
+      "message_id": "1407337629262811168",
+      "message_link": "https://discord.com/channels/606786856411201566/1407337625219764324/1407337629262811168",
+      "raw_English_file": "Vanguard\\Sai (Errant Knight)\\sources\\1407337629262811168-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Skill: Choshin Giga",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "Sai (Errant Knight)",
+      "release_year": 2025,
+      "release_month": 8,
+      "role": "Vanguard",
+      "line": 17,
+      "raw_English": "Attacks enemies with 300% growth rate.",
+      "message_id": "1407337629262811168",
+      "message_link": "https://discord.com/channels/606786856411201566/1407337625219764324/1407337629262811168",
+      "raw_English_file": "Vanguard\\Sai (Errant Knight)\\sources\\1407337629262811168-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Skill: Choshin Giga",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Attacks enemies with 300% growth rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          300.0
+        ],
+        "growth_coefficients": [
+          300.0
+        ]
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DIRECT_DAMAGE",
+          "coefficient_percent": 300.0,
+          "basis": "PRIMARY_ATTACK",
+          "targets": {
+            "raw_wording": "Attacks enemies with 300% growth rate.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "coefficient_not_stat": "Skill Growth Rate",
+          "target_selector": "SOURCE_ENEMIES",
+          "target_note": "Source plural wording retained; no narrower target invented."
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Sai (Errant Knight)",
+      "release_year": 2025,
+      "release_month": 8,
+      "role": "Vanguard",
+      "line": 18,
+      "raw_English": "Heals all allies with 50% rate.",
+      "message_id": "1407337629262811168",
+      "message_link": "https://discord.com/channels/606786856411201566/1407337625219764324/1407337629262811168",
+      "raw_English_file": "Vanguard\\Sai (Errant Knight)\\sources\\1407337629262811168-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Skill: Choshin Giga",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Heals all allies with 50% rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          50.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DIRECT_HEAL",
+          "coefficient_percent": 50.0,
+          "basis": "APPLIER_ATTACK",
+          "target": "ALL_ALLIES",
+          "not_stat_healing_rate": true,
+          "evidence": "2020 USER_CONFIRMED"
+        }
+      ],
+      "domain_gaps": [
+        "DG-18"
+      ]
+    },
+    {
+      "ninja": "Sai (Errant Knight)",
+      "release_year": 2025,
+      "release_month": 8,
+      "role": "Vanguard",
+      "line": 19,
+      "raw_English": "Makes 2 random allies enter (10%) bond state for 2 rounds.",
+      "message_id": "1407337629262811168",
+      "message_link": "https://discord.com/channels/606786856411201566/1407337625219764324/1407337629262811168",
+      "raw_English_file": "Vanguard\\Sai (Errant Knight)\\sources\\1407337629262811168-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Skill: Choshin Giga",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "bond state",
+          "source_span": [
+            34,
+            44
+          ],
+          "canonical_concept": "Bond State",
+          "category": "STATUS",
+          "current_application_identity": "status:bond",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "Makes 2 random allies enter (10%) bond state for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ALLY",
+            "raw": "2 random allies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          10.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Bond State",
+          "application_identity": "status:bond",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Makes 2 random allies enter (10%) bond state for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ALLY",
+                "raw": "2 random allies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 2,
+          "source_configured_parameter_percent": 10,
+          "parameter_not_probability": true,
+          "configured_magnitude_percent": 10,
+          "evidence": "SOURCE_EXPLICIT parameter; Guide configurable-state/reapplication knowledge"
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Sai (Errant Knight)",
+      "release_year": 2025,
+      "release_month": 8,
+      "role": "Vanguard",
+      "line": 20,
+      "raw_English": "Makes 2 random enemies enter (10%) chaotic storm state for 2 rounds.",
+      "message_id": "1407337629262811168",
+      "message_link": "https://discord.com/channels/606786856411201566/1407337625219764324/1407337629262811168",
+      "raw_English_file": "Vanguard\\Sai (Errant Knight)\\sources\\1407337629262811168-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Skill: Choshin Giga",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "chaotic storm",
+          "source_span": [
+            35,
+            48
+          ],
+          "canonical_concept": "Chaotic Storm",
+          "category": "STATUS",
+          "current_application_identity": "status:chaotic_storm",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "Makes 2 random enemies enter (10%) chaotic storm state for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ENEMY",
+            "raw": "2 random enemies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          10.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Chaotic Storm",
+          "application_identity": "status:chaotic_storm",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Makes 2 random enemies enter (10%) chaotic storm state for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ENEMY",
+                "raw": "2 random enemies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2,
+          "source_configured_parameter_percent": 10,
+          "parameter_not_probability": true,
+          "configured_magnitude_percent": 10,
+          "evidence": "SOURCE_EXPLICIT parameter; Guide configurable-state/reapplication knowledge"
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Sai (Errant Knight)",
+      "release_year": 2025,
+      "release_month": 8,
+      "role": "Vanguard",
+      "line": 21,
+      "raw_English": "Dispels all enemies' buffs.",
+      "message_id": "1407337629262811168",
+      "message_link": "https://discord.com/channels/606786856411201566/1407337625219764324/1407337629262811168",
+      "raw_English_file": "Vanguard\\Sai (Errant Knight)\\sources\\1407337629262811168-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Skill: Choshin Giga",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Dispels all enemies' buffs.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DISPEL_BUFFS",
+          "targets": {
+            "raw_wording": "Dispels all enemies' buffs.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "chance_scope": "DETERMINISTIC",
+          "not_Expel_CC": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Sai (Errant Knight)",
+      "release_year": 2025,
+      "release_month": 8,
+      "role": "Vanguard",
+      "line": 22,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1407337629262811168",
+      "message_link": "https://discord.com/channels/606786856411201566/1407337625219764324/1407337629262811168",
+      "raw_English_file": "Vanguard\\Sai (Errant Knight)\\sources\\1407337629262811168-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Skill: Choshin Giga",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_2024_rules": "batches/2024/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Restores 68 self fury, 30 for allies.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF_AND_ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "FURY_RESTORATION",
+          "raw_targets_and_amounts": "Restores 68 self fury, 30 for allies.",
+          "amounts": [
+            68,
+            30
+          ],
+          "avoid_double_counting_self": "Separate self and allies portions retained; no new reset/consumption rule."
+        }
+      ],
+      "domain_gaps": []
+    }
+  ],
+  "kit_sections": [
+    {
+      "section": "TALENT",
+      "title": "Talent: Ink Flush",
+      "raw_clause_count": 7,
+      "source_message": "https://discord.com/channels/606786856411201566/1407337625219764324/1407337629262811168"
+    },
+    {
+      "section": "TALENT_AWAKENING",
+      "title": "Awakening 1: Ink Clone  ",
+      "raw_clause_count": 1,
+      "source_message": "https://discord.com/channels/606786856411201566/1407337625219764324/1407337629262811168"
+    },
+    {
+      "section": "SPECIAL_SKILL",
+      "title": "Skill: Choshin Giga",
+      "raw_clause_count": 6,
+      "source_message": "https://discord.com/channels/606786856411201566/1407337625219764324/1407337629262811168"
+    }
+  ],
+  "reconciliation": {
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "semantic_review_complete": true,
+    "user_acceptance": "ACCEPTED",
+    "date": "2026-10-03",
+    "provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in this conversation",
+      "phase": "2025 RECONCILIATION",
+      "date": "2026-10-03",
+      "message_id": null,
+      "message_id_note": "No persistent conversation message ID was supplied. Do not invent a Discord source for user decisions.",
+      "evidence_file": "batches/2025/reconciliation/USER-CLARIFICATIONS.md",
+      "scope_policy": "These exact cases only; no universal plural-target scope rule; earlier residual questions unchanged.",
+      "application_changes_authorized": false
+    },
+    "resolved_review_items": [
+      "R2025-01",
+      "R2025-02"
+    ],
+    "active_residual_items": [],
+    "blocking_review_questions": 0,
+    "changed_semantic_lines": [
+      6
+    ],
+    "history_before_manifest": "batches/2025/reconciliation/before/Vanguard/Sai (Errant Knight)/manifest.json",
+    "administrative_acceptance_provenance": "batches/2025/acceptance/USER-ACCEPTANCE.json"
+  },
+  "source_set_status": "CORE_COMPLETE_WITH_SOURCE_LIMITATIONS",
+  "batch": {
+    "year": 2025,
+    "phase": "RECONCILIATION_COMPLETE",
+    "reconciliation_started": true,
+    "2026_started": false,
+    "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS"
+  }
+}

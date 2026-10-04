@@ -22,3 +22,14 @@ __pycache__/
 # Tauri-generated ACL/config schemas and frontend test output.
 /src-tauri/gen/
 coverage/
+
+# Generated content-package media (regenerate from the read-only Intake).
+/data/intake/package/assets/
+# Local installation evidence names a physical Windows profile; do not distribute it.
+/data/intake/install-report.json
+/data/intake/final-verification.json
+/data/intake/user-data-before.json
+/data/intake/reproduction-before.json
+/data/intake/normal-launch-*.json
+/Actualizar-catalogo.lnk
+/Unlimited Ninja Tool.lnk

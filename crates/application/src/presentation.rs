@@ -402,6 +402,9 @@ pub fn player(content: &Content, stats: &StatCatalogue) -> AppResult<PlayerDto> 
             if let Some(s) = &d.catalog_source {
                 result.facts.push(fact("Catalog Source", s));
             }
+            if let Some(year) = d.release_year {
+                result.facts.push(fact("Release Year", year.to_string()));
+            }
             result.prose.push(prose(
                 "Talent".into(),
                 d.talent.name.clone(),

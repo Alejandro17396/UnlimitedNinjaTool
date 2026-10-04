@@ -1,0 +1,230 @@
+{
+  "schema_version": "0.4",
+  "kind": "equipment_set_definition",
+  "id": "equipment_set:bloodfang",
+  "name": "Bloodfang",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "equipment_piece:bloodfang_kunai",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 42000
+        }
+      ],
+      "weapon_kind": "KUNAI"
+    },
+    {
+      "id": "equipment_piece:bloodfang_shuriken",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 42000
+        }
+      ],
+      "weapon_kind": "SHURIKEN"
+    },
+    {
+      "id": "equipment_piece:bloodfang_headband",
+      "slot": "HEADBAND",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 40000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:bloodfang_armor",
+      "slot": "ARMOR",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 40000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:bloodfang_scroll",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_attack",
+          "value": 42000
+        }
+      ],
+      "weapon_kind": "SCROLL"
+    },
+    {
+      "id": "equipment_piece:bloodfang_cloak",
+      "slot": "CLOAK",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": 40000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:bloodfang_boots",
+      "slot": "BOOTS",
+      "stats": [
+        {
+          "stat_id": "stat:speed",
+          "value": 42000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:bloodfang_belt",
+      "slot": "BELT",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 420000
+        }
+      ]
+    }
+  ],
+  "set_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Damage Rate +30%, Aid Rate +20%",
+      "display_text": "Damage Rate +30%, Aid Rate +20%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_bloodfang:49992b154ef1345a:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:aid_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Damage Rate +30%, Aid Rate +20%"
+        }
+      ],
+      "required_pieces": 2,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +18000, HP +30%, Weaken Enemy ATK +30%",
+      "display_text": "Agility +18000, HP +30%, Weaken Enemy Attack +30%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_bloodfang:f2369c1778d52aa5:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 18000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:weaken_enemy_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +18000, HP +30%, Weaken Enemy ATK +30%"
+        }
+      ],
+      "required_pieces": 4,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +28000, Weaken Enemy DEF +30%, After attack, dispel debuffs from 2 random allies",
+      "display_text": "Agility +28000, Ignore Defense +30%, After attack, dispel debuffs from 2 random allies",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_bloodfang:483957def0774a4b:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 28000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:ignore_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +28000, Weaken Enemy DEF +30%, After attack, dispel debuffs from 2 random allies"
+        }
+      ],
+      "required_pieces": 6,
+      "documented_mechanics_json": "{\"effects\": [{\"type\": \"CLEANSE_DEBUFFS\", \"raw_text\": \"After attack, dispel debuffs from 2 random allies\", \"raw_text_origin\": \"IMAGE_ONLY\", \"source_actor\": \"WEARER\", \"trigger_actor\": \"WEARER\", \"timing\": \"AFTER_SKILL\", \"trigger\": \"AFTER_SKILL\", \"target\": {\"side\": \"ALLY\", \"selection\": \"RANDOM\", \"include_wearer\": true, \"count\": 2, \"replacement\": \"WITHOUT_REPLACEMENT\", \"shortage_policy\": \"USE_ALL_AVAILABLE_ELIGIBLE_TARGETS\"}, \"chance_percent\": null, \"chance_scope\": null, \"duration_rounds\": null, \"normalization_provenance\": [{\"authority\": \"LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES\", \"reference\": \"../../VOCABULARY.md\", \"limits\": \"Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null.\"}, {\"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-03-user-clarifications/user-clarifications.json\", \"fields\": [\"timing\", \"trigger\", \"trigger_actor\", \"trigger_policy\"], \"resolved_review_ids\": [\"EQ-RQ-021\"]}, {\"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-03-user-clarifications/user-clarifications.json\", \"fields\": [\"debuff_selection\", \"exclude_uncleansable\", \"quantity_source\", \"target.replacement\", \"target.shortage_policy\"], \"resolved_review_ids\": [\"EQ-RQ-024\"]}], \"debuff_selection\": \"ALL_CLEANSABLE\", \"raw_timing\": \"After attack\", \"trigger_policy\": {\"event\": \"WEARER_OWN_SKILL_FINISHES_OR_RESOLVES\", \"ordinary_normal_attack_triggers\": false, \"being_attacked_triggers\": false, \"special_normal_attack_interaction\": \"NOT_ESTABLISHED\", \"special_normal_attack_blocking\": false, \"confirmed_occurrences_only\": true}, \"normalization_status\": \"USER_CONFIRMED\", \"exclude_uncleansable\": true, \"quantity_source\": \"Direct user clarification for this clause: remove ALL currently cleansable debuffs per eligible/selected target\", \"resolved_review_ids\": [\"EQ-RQ-021\", \"EQ-RQ-024\"]}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Agility +28000, Weaken Enemy DEF +30%, After attack, dispel debuffs from 2 random allies"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

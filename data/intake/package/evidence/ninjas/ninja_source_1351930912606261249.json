@@ -1,0 +1,1284 @@
+{
+  "release_month": 4,
+  "release_year": 2020,
+  "release_order_name": "4-Tail Roshi",
+  "intake_name": "4-Tail Roshi",
+  "role": "Assaulter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457448641003720",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457448641003720",
+      "posted_at": "2025-10-16T18:59:55.212Z",
+      "raw_English_line": "4-Tail Roshi (April 2020)"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351930912606261249",
+      "message_id": "1354555544945561633",
+      "message_link": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "posted_at": "2025-03-26T20:40:08.340Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351930912606261249",
+      "message_id": "1358735249118593056",
+      "message_link": "https://discord.com/channels/606786856411201566/1351930912606261249/1358735249118593056",
+      "posted_at": "2025-04-07T09:28:47.470Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351930912606261249",
+      "message_id": "1358735402546106491",
+      "message_link": "https://discord.com/channels/606786856411201566/1351930912606261249/1358735402546106491",
+      "posted_at": "2025-04-07T09:29:24.050Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "latest.png",
+      "relative_path": "sources\\latest.png",
+      "message_id": "1358735249118593056",
+      "message_link": "https://discord.com/channels/606786856411201566/1351930912606261249/1358735249118593056",
+      "posted_at": "2025-04-07T09:28:47.470Z",
+      "attachment_id": "1358735249206542437",
+      "download_url": "https://cdn.discordapp.com/attachments/1351930912606261249/1358735249206542437/latest.png?ex=6ac0220f&is=6abed08f&hm=92c215fc8b421f17455ec1a7b4cf2fde354541fa99cdecfc0573b0e00c39ff5c&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351930912606261249/1358735249206542437/latest.png",
+      "sha256": "5d5c7ef41b54251c542a112cd57e037fbe549ec43e60b0dcda4250df9fa81821",
+      "bytes": 271755,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\latest.png",
+      "format": "PNG",
+      "width": 394,
+      "height": 390,
+      "frames": 1
+    },
+    {
+      "filename": "Roshi.gif",
+      "relative_path": "skill\\Roshi.gif",
+      "message_id": "1358735402546106491",
+      "message_link": "https://discord.com/channels/606786856411201566/1351930912606261249/1358735402546106491",
+      "posted_at": "2025-04-07T09:29:24.050Z",
+      "attachment_id": "1358735402155905064",
+      "download_url": "https://cdn.discordapp.com/attachments/1351930912606261249/1358735402155905064/Roshi.gif?ex=6ac02233&is=6abed0b3&hm=e1df54fe49e257b42f83b4a69c8dc47f7beb15e90bbeb0066c2f7745bb9105c1&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351930912606261249/1358735402155905064/Roshi.gif",
+      "sha256": "c04facc3f62e49ff1cd4a2fb0d96a409ae2d113f94749ad7f6e90443d28ba74f",
+      "bytes": 7996698,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Roshi.gif",
+      "format": "GIF",
+      "width": 1197,
+      "height": 644,
+      "frames": 62
+    }
+  ],
+  "unresolved_review_items": [
+    "U2020-01"
+  ],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-12",
+    "DG-16",
+    "DG-17",
+    "DG-20",
+    "DG-23",
+    "DG-26"
+  ],
+  "source_issues": [
+    "SI-05",
+    "SI-10"
+  ],
+  "thread_name": "4-tail Roshi",
+  "thread_id": "1351930912606261249",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900295592017944",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1354555544945561633",
+      "postedAt": "2025-03-26T20:40:08.340Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_English_file": "sources\\1354555544945561633-raw-English.txt",
+      "sha256": "556518e7c1966b964236e9e1834e123aa8fb2ac84397ab911b233dc4a5600bd3",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "raw_term": "Force",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:force",
+      "category": "ATTRIBUTE",
+      "raw_English": "Increases self agility, hp, and force (60%), 84% speed, 55% damage rate, and 70% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Agility",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:agility",
+      "category": "ATTRIBUTE",
+      "raw_English": "Increases self agility, hp, and force (60%), 84% speed, 55% damage rate, and 70% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases self agility, hp, and force (60%), 84% speed, 55% damage rate, and 70% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases all allies' speed by 111%, hp by 30%, and damage rate by 40%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 3,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases self agility, hp, and force (60%), 84% speed, 55% damage rate, and 70% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases all allies' speed by 111%, hp by 30%, and damage rate by 40%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 3,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "Every 10% hp loss increases self defenses by 10%, and all allies' avoid injury by 10%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 6,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "Applies 130% rate incinerate to the highest hp enemy for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 23,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:attack",
+      "category": "RATE_STAT",
+      "raw_English": "Decreases enemies' attack by 25%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 4,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:attack",
+      "category": "RATE_STAT",
+      "raw_English": "Increases ally vanguard's attack by 60% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 26,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Damage Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:damage_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases self agility, hp, and force (60%), 84% speed, 55% damage rate, and 70% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Damage Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:damage_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases all allies' speed by 111%, hp by 30%, and damage rate by 40%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 3,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Damage Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:damage_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases ally vanguards' and assaulters' damage rate by 60%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 19,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Final Damage Reduction",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:final_damage_reduction",
+      "category": "RATE_STAT",
+      "raw_English": "Increases all allies' final damage reduction by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 5,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Control Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:control_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Immune to 50% control rate and 150% reflect rate, imprison, and freeze.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 7,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Control Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:control_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Decreases enemy supporters' crit rate by 50%, block rate by 30%, control rate by 30%, and avoid injury by 30% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 17,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Crit Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:crit_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Decreases enemy supporters' crit rate by 50%, block rate by 30%, control rate by 30%, and avoid injury by 30% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 17,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Block Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:block_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Decreases enemy supporters' crit rate by 50%, block rate by 30%, control rate by 30%, and avoid injury by 30% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 17,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Incinerate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:incinerate",
+      "category": "STATUS",
+      "raw_English": "Applies 130% rate incinerate to the highest hp enemy for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 23,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Painful Will",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:painful_will",
+      "category": "STATUS",
+      "raw_English": "Applies painful will to enemy supporters for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 16,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Freeze",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:freeze",
+      "category": "STATUS",
+      "raw_English": "Immune to 50% control rate and 150% reflect rate, imprison, and freeze.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 7,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "canonical_concept": "Freeze",
+        "removal_policy": "UNCLEANSABLE",
+        "knowledge_status": "USER_CONFIRMED / GUIDE_CONFIRMED",
+        "rule": "K33"
+      }
+    },
+    {
+      "raw_term": "Imprison",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:imprison",
+      "category": "STATUS",
+      "raw_English": "Immune to 50% control rate and 150% reflect rate, imprison, and freeze.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 7,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "canonical_concept": "Imprison",
+        "removal_policy": "UNCLEANSABLE",
+        "knowledge_status": "USER_CONFIRMED / GUIDE_CONFIRMED",
+        "rule": "K33"
+      }
+    },
+    {
+      "raw_term": "Burst",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:burst",
+      "category": "STATUS",
+      "raw_English": "Applies 100% rate burst to enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 22,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Avoid Injury",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:avoid_injury",
+      "category": "STAT",
+      "raw_English": "Increases self agility, hp, and force (60%), 84% speed, 55% damage rate, and 70% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 2,
+      "evidence": "Explicit user confirmation; pilot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Avoid Injury",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:avoid_injury",
+      "category": "STAT",
+      "raw_English": "Every 10% hp loss increases self defenses by 10%, and all allies' avoid injury by 10%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 6,
+      "evidence": "Explicit user confirmation; pilot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Avoid Injury",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:avoid_injury",
+      "category": "STAT",
+      "raw_English": "Decreases enemy supporters' crit rate by 50%, block rate by 30%, control rate by 30%, and avoid injury by 30% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 17,
+      "evidence": "Explicit user confirmation; pilot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "penetration damage",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "PIERCE",
+      "category": "DAMAGE_TYPE",
+      "raw_English": "Immune to 30% rate penetration damage.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 11,
+      "evidence": "Application glossary and official Guide.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Immune to X% control rate",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:control_resistance",
+      "raw_English": "Immune to 50% control rate and 150% reflect rate, imprison, and freeze.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 7,
+      "evidence": "Current registered immunity-to-percentage alias; user/pilot distinction from CC-free."
+    },
+    {
+      "raw_term": "Immune to X% reflect rate",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:reflect_resistance",
+      "raw_English": "Immune to 50% control rate and 150% reflect rate, imprison, and freeze.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 7,
+      "evidence": "Registered resistance wording; bare reflecting damage is not remapped."
+    },
+    {
+      "raw_term": "control immunity",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "status:cc_free",
+      "raw_English": "Self and ally vanguard gain control immunity for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 25,
+      "evidence": "Guide control immunity (CC-free state) label and cleansable CC-free definition."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Attack affects Physical Attack and Strategy Attack; specific Attack stats affect only themselves.",
+      "domain_gap": "DG-01",
+      "raw_English": "Decreases enemies' attack by 25%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 4,
+      "evidence": "User batch instruction 25; pilot/application audit.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Attack affects Physical Attack and Strategy Attack; specific Attack stats affect only themselves.",
+      "domain_gap": "DG-01",
+      "raw_English": "Increases ally vanguard's attack by 60% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 26,
+      "evidence": "User batch instruction 25; pilot/application audit.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Defense",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Defense affects Physical Defense and Strategy Defense.",
+      "domain_gap": "DG-02",
+      "raw_English": "Every 10% hp loss increases self defenses by 10%, and all allies' avoid injury by 10%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 6,
+      "evidence": "User batch instruction 25.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Defense",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Defense affects Physical Defense and Strategy Defense.",
+      "domain_gap": "DG-02",
+      "raw_English": "Increases self defenses by 20%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 9,
+      "evidence": "User batch instruction 25.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Defense",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Defense affects Physical Defense and Strategy Defense.",
+      "domain_gap": "DG-02",
+      "raw_English": "Decreases enemy supporters' and assaulters' defenses by 30% for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 27,
+      "evidence": "User batch instruction 25.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Dodge modifier",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Successful normal Dodge avoids direct hit damage, not necessarily attached CC, debuffs, statuses or Pierce. Hit Rate directly counters Dodge Rate. Confirmed simplified example Hit Rate 100%, Dodge Rate 90% gives 10% direct-hit chance. Normal Dodge cap 90%; cap-exceeding skill/passive buffs such as +300/+340 are preserved, not clamped. Hit Rate does not share Dodge's normal cap. Omitted buff duration remains UNKNOWN.",
+      "domain_gap": "DG-12",
+      "raw_English": "Increases self dodge rate by 300%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 18,
+      "evidence": "https://discord.com/channels/606786856411201566/1068576616122429610/1074320087894466581; role messages.",
+      "knowledge_status": "USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "HP-loss threshold buffs",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-01",
+      "raw_English": "Every 10% hp loss increases self defenses by 10%, and all allies' avoid injury by 10%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 6,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Based on source MAX HP currently missing. Active count = floor(((MAX HP - CURRENT HP) / MAX HP * 100) / threshold_percentage). Healing removes thresholds no longer satisfied; losing HP reactivates them. Multiple crossed thresholds all apply. No historical permanent stacks. A living ninja normally has at most nine 10% thresholds; targets remain source-specific.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K01",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          2
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "HP comparison / highest HP",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-02",
+      "raw_English": "Applies 130% rate incinerate to the highest hp enemy for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 23,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Both rank by CURRENT ABSOLUTE HP. Exact tie-break UNKNOWN. No percentage tie-break is adopted.",
+      "review_resolution_status": "PARTIALLY_RESOLVED",
+      "active_review_questions": [
+        "U2020-01"
+      ],
+      "reconciliation_rule": "K02",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          3
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "CC application rate and roll scope",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-05",
+      "raw_English": "Applies Petrochemical state with 100% rate to enemy supporters for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 15,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Stated rate is BASE APPLICATION CHANCE before Control Rate and CC Resistance. Each target and each different status on a target rolls independently. Preserve chance, status, target and duration; no final CC formula is implemented.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K05",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          6
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "Petrochemical state",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-09",
+      "raw_English": "Applies Petrochemical state with 100% rate to enemy supporters for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 15,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Cleansable; affected ninja loses its turn. Petrochemical is explicitly NOT Petrification.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K12",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          11
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "Dodge Rate numeric behavior",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-13",
+      "raw_English": "Increases self dodge rate by 300%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 18,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Successful normal Dodge avoids direct hit damage, not necessarily attached CC, debuffs, statuses or Pierce. Hit Rate directly counters Dodge Rate. Confirmed simplified example Hit Rate 100%, Dodge Rate 90% gives 10% direct-hit chance. Normal Dodge cap 90%; cap-exceeding skill/passive buffs such as +300/+340 are preserved, not clamped. Hit Rate does not share Dodge's normal cap. Omitted buff duration remains UNKNOWN.",
+      "review_resolution_status": "PARTIALLY_RESOLVED",
+      "active_review_questions": [
+        "U2020-04"
+      ],
+      "reconciliation_rule": "K16",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          16,
+          17
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "Immune to 30% rate penetration damage",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-14",
+      "raw_English": "Immune to 30% rate penetration damage.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 11,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Immune to 30% rate penetration damage reduces incoming Pierce damage by 30%. Not a 30% immunity chance, Reflect Resistance or generic Final Damage Reduction.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K19",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          19
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "Normal Skill / Special Skill",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-18",
+      "raw_English": "Normal Skill",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 13,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Fury >=100 permits Special Skill unless blocked by Silence/Seal, which force normal behavior. Historical starting Fury 50; normal/basic attack gives +50, critical normal/basic attack +100 instead. Other effects may alter Fury. Consumption/reset rules remain unspecified. Roshi's Normal/Special are Fury-selected variants, not simultaneous arbitrary skills.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K26",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          26
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "Normal Skill / Special Skill",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-18",
+      "raw_English": "Special Skill",
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "raw_line": 20,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Fury >=100 permits Special Skill unless blocked by Silence/Seal, which force normal behavior. Historical starting Fury 50; normal/basic attack gives +50, critical normal/basic attack +100 instead. Other effects may alter Fury. Consumption/reset rules remain unspecified. Roshi's Normal/Special are Fury-selected variants, not simultaneous arbitrary skills.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K26",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          26
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "Exact HP ties / equality",
+      "classification": "NEEDS_REVIEW",
+      "knowledge_status": "UNKNOWN",
+      "current_mapping": null,
+      "active_review_item": "U2020-01",
+      "parent_review_item": "R2020-02",
+      "raw_English": "Applies 130% rate incinerate to the highest hp enemy for 2 rounds.",
+      "raw_line": 23,
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "note": "Exact ranked highest/lowest HP tie-break is UNKNOWN. Equal-HP behavior of Naraka's higher/lower comparison is not explicitly established; no tie/equality bonus invented."
+    },
+    {
+      "raw_term": "Dodge Rate buff duration",
+      "classification": "NEEDS_REVIEW",
+      "knowledge_status": "UNKNOWN",
+      "current_mapping": null,
+      "active_review_item": "U2020-04",
+      "parent_review_item": "R2020-13",
+      "raw_English": "Increases self dodge rate by 300%.",
+      "raw_line": 18,
+      "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+      "note": "Numeric behavior and over-cap values are confirmed; no duration is stated for Roshi's +300% or Kabuto's +340% Dodge Rate buffs."
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900295592017944",
+    "thread_id": "1351930912606261249",
+    "thread_name": "4-tail Roshi",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900295592017944/1351930912606261249",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356206497776013356",
+      "postedAt": "2025-03-31T10:00:26.168Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351930912606261249/1356206497776013356",
+      "excludedLanguage": "Spanish duplicate; English source retained"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1",
+    "Talent Awakening 2"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "raw_English_kit": "FOUND",
+    "biography_transcription": "VISIBLE_ENGLISH_TEXT_TRANSCRIBED; SOURCE_TRUNCATION_PRESERVED",
+    "base_stats_normalization": "READABLE_ENGLISH_FIELDS",
+    "core_source_set": "COMPLETE",
+    "parameter_complete": "NOT_CERTIFIED; REVIEW_PENDING"
+  },
+  "portrait": {
+    "relative_path": "portrait\\4-Tail Roshi-portrait.png",
+    "source_relative_path": "sources/latest.png",
+    "source_sha256": "5d5c7ef41b54251c542a112cd57e037fbe549ec43e60b0dcda4250df9fa81821",
+    "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1358735249118593056",
+    "crop_box_left_top_right_bottom": [
+      28,
+      29,
+      105,
+      96
+    ],
+    "width": 77,
+    "height": 67,
+    "sha256": "390e9c3a26707fe7bffcd258f3b321c08fdce066c7579d276e557cbbaf48dbc7",
+    "method": "Individually inspected source layout; pixel crop without resampling; original unchanged."
+  },
+  "talent_name": "Yoton",
+  "skill_name": "Mountain of Flower",
+  "source_image_language": "English",
+  "image_reading": {
+    "source": "sources/latest.png",
+    "source_sha256": "5d5c7ef41b54251c542a112cd57e037fbe549ec43e60b0dcda4250df9fa81821",
+    "language": "English",
+    "reading_only": true,
+    "biography": "Visible English text manually transcribed with source line wrapping. Roshi and Miko visibly end mid-sentence; no completion invented. Original remains authoritative.",
+    "English_visible_fields": {
+      "Type": "Taijutsu",
+      "Formation": "Assaulter",
+      "Force": [
+        34000,
+        33
+      ],
+      "Chakra": [
+        30000,
+        31
+      ],
+      "Agility": [
+        30000,
+        31
+      ],
+      "HP": [
+        350000,
+        35
+      ],
+      "Talent": "Yoton",
+      "Skill": "YotonMountain of Flowe",
+      "Rating": "SSS",
+      "Source": "Other",
+      "Name": "4-Tail Roshi"
+    },
+    "transcription_note": "Manual visible-field reading; list values are [Value, Growth Rate]. Not a full biography transcription. Role source remains primary for kit names; card variants retained separately.",
+    "source_note": "Card skill label is truncated/differs: YotonMountain of Flowe; role heading is Mountain of Flower. Biography visibly ends at 'to'; not silently completed.",
+    "raw_English_visible_biography": "He was originally the ninja of the rock hidden village of the\nkingdom of the earth, and the earth shadow is a stubborn\nold man, so and the earth shadow discord.He was dressed\nin purple and had a breastplate, his hair was tied up like a\nponytail, and he had a big beard.After leaving the village, he\nbecame a wandering monk. He practiced hard every day to",
+    "English_reading_file": "sources\\4-Tail Roshi-image-English-reading.md",
+    "English_reading_sha256": "c4d6101783764883677da29533280aa79f855f1d37b56b3f29227127a6e4de9e"
+  },
+  "acquisition_scope": "Primary role thread: every English kit post and every directly relevant image/GIF located in that thread; duplicate Spanish translation excluded. Guide/Resources consulted for mechanics. Fallback asset hunting not necessary because primary original image and GIF found.",
+  "GIF_verification": "SHA256, format, animation frame count, and visually inspected middle-frame contact sheet; no recompression.",
+  "auxiliary_research_reference": "batches/2020/research/2020-auxiliary-evidence.json",
+  "raw_sections": [
+    {
+      "section": "Talent / Passive",
+      "raw_English": "Yoton\nIncreases self agility, hp, and force (60%), 84% speed, 55% damage rate, and 70% avoid injury.\nIncreases all allies' speed by 111%, hp by 30%, and damage rate by 40%.\nDecreases enemies' attack by 25%.\nIncreases all allies' final damage reduction by 30%.\nEvery 10% hp loss increases self defenses by 10%, and all allies' avoid injury by 10%.\nImmune to 50% control rate and 150% reflect rate, imprison, and freeze.",
+      "line_start": 1,
+      "line_end": 7
+    },
+    {
+      "section": "Talent Awakening 1",
+      "raw_English": "Talent Awakening 1\nIncreases self defenses by 20%.",
+      "line_start": 8,
+      "line_end": 9
+    },
+    {
+      "section": "Talent Awakening 2",
+      "raw_English": "Talent Awakening 2\nImmune to 30% rate penetration damage.",
+      "line_start": 10,
+      "line_end": 11
+    },
+    {
+      "section": "Skill",
+      "source_heading": "Mountain of Flower",
+      "raw_English": "Mountain of Flower\nNormal Skill\nAttacks enemy supporters with 450% growth rate.\nApplies Petrochemical state with 100% rate to enemy supporters for 2 rounds.\nApplies painful will to enemy supporters for 2 rounds.\nDecreases enemy supporters' crit rate by 50%, block rate by 30%, control rate by 30%, and avoid injury by 30% for 2 rounds.\nIncreases self dodge rate by 300%.\nIncreases ally vanguards' and assaulters' damage rate by 60%.\nSpecial Skill\nAttacks enemies with 320% growth rate.\nApplies 100% rate burst to enemies for 2 rounds.\nApplies 130% rate incinerate to the highest hp enemy for 2 rounds.\nDispels enemies' buffs.\nSelf and ally vanguard gain control immunity for 2 rounds.\nIncreases ally vanguard's attack by 60% for 2 rounds.\nDecreases enemy supporters' and assaulters' defenses by 30% for 2 rounds.\nRestores 50 self fury, 30 for allies.",
+      "line_start": 12,
+      "line_end": 28
+    }
+  ],
+  "name_field_provenance": {
+    "release_order": "source_messages[0]",
+    "primary_kit_names": "Main source image for Naraka Path Pain; English role message headings for the other eleven. Card naming variants remain separate.",
+    "intake_name": "Release Order spelling; documented official thread-name variants do not rewrite either source."
+  },
+  "reconciliation": {
+    "run_id": "2020-RECONCILIATION-2026-10-02",
+    "date": "2026-10-02",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "user_acceptance": "ACCEPTED",
+    "provenance_file": "batches/2020/reconciliation/USER-CLARIFICATIONS.md",
+    "knowledge_rules_file": "batches/2020/reconciliation/confirmed-rules.json",
+    "original_question_history": "batches/2020/reconciliation/review-resolution-history.json",
+    "review_decisions": [
+      {
+        "id": "R2020-01",
+        "status": "RESOLVED",
+        "rule": "K01",
+        "active_details": []
+      },
+      {
+        "id": "R2020-02",
+        "status": "PARTIALLY_RESOLVED",
+        "rule": "K02",
+        "active_details": [
+          "U2020-01"
+        ]
+      },
+      {
+        "id": "R2020-05",
+        "status": "RESOLVED",
+        "rule": "K05",
+        "active_details": []
+      },
+      {
+        "id": "R2020-09",
+        "status": "RESOLVED",
+        "rule": "K12",
+        "active_details": []
+      },
+      {
+        "id": "R2020-13",
+        "status": "RESOLVED",
+        "rule": "K16",
+        "active_details": [],
+        "supplemental_resolution_rule": "C2021-13",
+        "supplemental_resolution_provenance": {
+          "knowledge_status": "USER_CONFIRMED",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2021 RECONCILIATION",
+          "date": "2026-10-02",
+          "user_sections": [
+            14
+          ],
+          "message_id": null,
+          "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      },
+      {
+        "id": "R2020-14",
+        "status": "RESOLVED",
+        "rule": "K19",
+        "active_details": []
+      },
+      {
+        "id": "R2020-18",
+        "status": "RESOLVED",
+        "rule": "K26",
+        "active_details": []
+      }
+    ],
+    "normalized_clauses": [
+      {
+        "raw_English": "Every 10% hp loss increases self defenses by 10%, and all allies' avoid injury by 10%.",
+        "raw_line": 6,
+        "raw_English_file": "Assaulter\\4-Tail Roshi\\sources\\1354555544945561633-raw-English.txt",
+        "message_id": "1354555544945561633",
+        "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K01",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                2
+              ],
+              "message_id": null
+            },
+            "interpretation": "Based on source MAX HP currently missing. Active count = floor(((MAX HP - CURRENT HP) / MAX HP * 100) / threshold_percentage). Healing removes thresholds no longer satisfied; losing HP reactivates them. Multiple crossed thresholds all apply. No historical permanent stacks. A living ninja normally has at most nine 10% thresholds; targets remain source-specific.",
+            "threshold_percentage": 10,
+            "threshold_basis": "SOURCE_MAX_HP",
+            "count_formula": "floor(current_missing_max_hp_percentage / threshold_percentage)",
+            "modifiers_per_active_threshold": [
+              {
+                "target": "self",
+                "concept": "Defense",
+                "delta_percent": 10
+              },
+              {
+                "target": "all allies",
+                "concept": "Avoid Injury Rate",
+                "delta_pp": 10
+              }
+            ],
+            "reevaluates_with_current_HP": true,
+            "healing_reduces_active_thresholds": true,
+            "historical_stacks": false
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-01"
+        ]
+      },
+      {
+        "raw_English": "Immune to 30% rate penetration damage.",
+        "raw_line": 11,
+        "raw_English_file": "Assaulter\\4-Tail Roshi\\sources\\1354555544945561633-raw-English.txt",
+        "message_id": "1354555544945561633",
+        "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K19",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                19
+              ],
+              "message_id": null
+            },
+            "interpretation": "Immune to 30% rate penetration damage reduces incoming Pierce damage by 30%. Not a 30% immunity chance, Reflect Resistance or generic Final Damage Reduction.",
+            "concept": "Pierce / Penetration resistance",
+            "target": "self",
+            "incoming_Pierce_reduction_percent": 30,
+            "is_chance": false,
+            "not_Reflect_Resistance": true,
+            "not_generic_Final_Damage_Reduction": true
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-14"
+        ]
+      },
+      {
+        "raw_English": "Normal Skill",
+        "raw_line": 13,
+        "raw_English_file": "Assaulter\\4-Tail Roshi\\sources\\1354555544945561633-raw-English.txt",
+        "message_id": "1354555544945561633",
+        "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K26",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                26
+              ],
+              "message_id": null
+            },
+            "interpretation": "Fury >=100 permits Special Skill unless blocked by Silence/Seal, which force normal behavior. Historical starting Fury 50; normal/basic attack gives +50, critical normal/basic attack +100 instead. Other effects may alter Fury. Consumption/reset rules remain unspecified. Roshi's Normal/Special are Fury-selected variants, not simultaneous arbitrary skills.",
+            "variant": "Normal Skill",
+            "Fury_gate": "Fury >=100 permits Special Skill; otherwise normal behavior, also forced by Silence/Seal",
+            "consumption_or_reset": "UNKNOWN",
+            "not_simultaneous_arbitrary_skills": true
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-18"
+        ]
+      },
+      {
+        "raw_English": "Applies Petrochemical state with 100% rate to enemy supporters for 2 rounds.",
+        "raw_line": 15,
+        "raw_English_file": "Assaulter\\4-Tail Roshi\\sources\\1354555544945561633-raw-English.txt",
+        "message_id": "1354555544945561633",
+        "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K05",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                6
+              ],
+              "message_id": null
+            },
+            "interpretation": "Stated rate is BASE APPLICATION CHANCE before Control Rate and CC Resistance. Each target and each different status on a target rolls independently. Preserve chance, status, target and duration; no final CC formula is implemented.",
+            "CC_applications": [
+              {
+                "status": "Petrochemical",
+                "source_wording": "Petrochemical",
+                "base_chance_percent": 100,
+                "target": "enemy supporters",
+                "duration_rounds": 2,
+                "roll_scope": "PER_TARGET",
+                "different_status_rolls": "INDEPENDENT",
+                "removal_policy": "CLEANSABLE",
+                "mechanics_rule": "K12"
+              }
+            ],
+            "base_chance_before_Control_Rate_and_CC_Resistance": true,
+            "OR_choice_rule": null
+          },
+          {
+            "rule_id": "K12",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                11
+              ],
+              "message_id": null
+            },
+            "interpretation": "Cleansable; affected ninja loses its turn. Petrochemical is explicitly NOT Petrification.",
+            "canonical_status": "Petrochemical",
+            "removal_policy": "CLEANSABLE",
+            "behavior": "LOSE_TURN",
+            "source_use": "STATUS_APPLICATION",
+            "not_Petrification": true
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-05",
+          "R2020-09"
+        ]
+      },
+      {
+        "raw_English": "Increases self dodge rate by 300%.",
+        "raw_line": 18,
+        "raw_English_file": "Assaulter\\4-Tail Roshi\\sources\\1354555544945561633-raw-English.txt",
+        "message_id": "1354555544945561633",
+        "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K16",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                16,
+                17
+              ],
+              "message_id": null
+            },
+            "interpretation": "Successful normal Dodge avoids direct hit damage, not necessarily attached CC, debuffs, statuses or Pierce. Hit Rate directly counters Dodge Rate. Confirmed simplified example Hit Rate 100%, Dodge Rate 90% gives 10% direct-hit chance. Normal Dodge cap 90%; cap-exceeding skill/passive buffs such as +300/+340 are preserved, not clamped. Hit Rate does not share Dodge's normal cap. Omitted buff duration now resolves to 2 rounds under C2021-13; explicit duration overrides default.",
+            "canonical_concept": "Dodge Rate",
+            "target": "self",
+            "delta_pp": 300,
+            "normal_cap_percent": 90,
+            "preserve_full_source_modifier": true,
+            "auto_clamp": false,
+            "duration": 2,
+            "not_Super_Dodge": true,
+            "duration_rounds": 2,
+            "duration_origin": "USER_CONFIRMED_HISTORICAL_DEFAULT",
+            "duration_resolution_provenance": {
+              "knowledge_status": "USER_CONFIRMED",
+              "source": "Direct user clarification in current conversation",
+              "phase": "2021 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                14
+              ],
+              "message_id": null,
+              "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+            },
+            "duration_resolution_rule": "C2021-13"
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-13"
+        ]
+      },
+      {
+        "raw_English": "Special Skill",
+        "raw_line": 20,
+        "raw_English_file": "Assaulter\\4-Tail Roshi\\sources\\1354555544945561633-raw-English.txt",
+        "message_id": "1354555544945561633",
+        "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K26",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                26
+              ],
+              "message_id": null
+            },
+            "interpretation": "Fury >=100 permits Special Skill unless blocked by Silence/Seal, which force normal behavior. Historical starting Fury 50; normal/basic attack gives +50, critical normal/basic attack +100 instead. Other effects may alter Fury. Consumption/reset rules remain unspecified. Roshi's Normal/Special are Fury-selected variants, not simultaneous arbitrary skills.",
+            "variant": "Special Skill",
+            "Fury_gate": "Fury >=100 permits Special Skill; otherwise normal behavior, also forced by Silence/Seal",
+            "consumption_or_reset": "UNKNOWN",
+            "not_simultaneous_arbitrary_skills": true
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-18"
+        ]
+      },
+      {
+        "raw_English": "Applies 130% rate incinerate to the highest hp enemy for 2 rounds.",
+        "raw_line": 23,
+        "raw_English_file": "Assaulter\\4-Tail Roshi\\sources\\1354555544945561633-raw-English.txt",
+        "message_id": "1354555544945561633",
+        "source_message": "https://discord.com/channels/606786856411201566/1351930912606261249/1354555544945561633",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K02",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                3
+              ],
+              "message_id": null
+            },
+            "interpretation": "Both rank by CURRENT ABSOLUTE HP. Exact tie-break UNKNOWN. No percentage tie-break is adopted.",
+            "HP_basis": "CURRENT_ABSOLUTE_HP",
+            "tie_or_equal_HP_behavior": "UNKNOWN",
+            "comparison_or_selector": "ENEMY_HIGHEST_CURRENT_ABSOLUTE_HP"
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-02"
+        ]
+      }
+    ],
+    "active_review_questions": [
+      "U2020-01"
+    ],
+    "general_knowledge_rules": [
+      "K05",
+      "K09",
+      "K17",
+      "K18",
+      "K20",
+      "K21",
+      "K23",
+      "K26",
+      "K33"
+    ],
+    "no_application_import": true,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "acceptance_provenance": {
+      "knowledge_status": "USER_CONFIRMED",
+      "source": "Direct user acceptance and batch-state correction in current conversation",
+      "date": "2026-10-02",
+      "phase": "2020 RECONCILIATION CLOSURE",
+      "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+      "active_residual_questions": 6,
+      "blocking_review_questions": 0,
+      "ready_to_proceed_to_2021_acquisition": "YES",
+      "next_year_authorized": false,
+      "next_year_started": false,
+      "future_evidence_policy": "When official evidence encountered in future batches resolves a residual item, update VOCABULARY, resolve the open item and retroactively patch affected Intake manifests. Do not separately research or infer answers now."
+    },
+    "blocking_review_questions": 0,
+    "active_residual_questions": 1,
+    "supplemental_reconciliation": {
+      "phase": "2021 RECONCILIATION",
+      "date": "2026-10-02",
+      "resolved_residual": "U2020-04",
+      "provenance": {
+        "knowledge_status": "USER_CONFIRMED",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2021 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          14
+        ],
+        "message_id": null,
+        "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+      },
+      "history": "batches/2021/reconciliation/carried-2020-resolution-history.json",
+      "raw_unchanged": true
+    }
+  },
+  "resolved_review_items": [
+    "R2020-01",
+    "R2020-05",
+    "R2020-09",
+    "R2020-13",
+    "R2020-14",
+    "R2020-18"
+  ],
+  "partially_resolved_review_items": [
+    "R2020-02"
+  ],
+  "review_status_reason": "User accepted reconciliation with residual UNKNOWN details. These details and known application gaps do not block Intake or the next year."
+}

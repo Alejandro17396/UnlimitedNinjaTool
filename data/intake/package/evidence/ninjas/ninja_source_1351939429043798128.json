@@ -1,0 +1,890 @@
+{
+  "release_month": 8,
+  "release_year": 2022,
+  "release_order_name": "Reanimated Hanzo",
+  "user_seed_name": "Reanimated Hanzo",
+  "intake_name": "Reanimated Hanzo",
+  "role": "Vanguard",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457448641003720",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457448641003720",
+      "posted_at": "2025-10-16T18:59:55.212Z",
+      "raw_English_line": "Reanimated Hanzo (August 2022)"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1351939429043798128",
+      "message_id": "1355931175138496645",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939429043798128/1355931175138496645",
+      "posted_at": "2025-03-30T15:46:24.136Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1351939429043798128",
+      "message_id": "1356206157731070022",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939429043798128/1356206157731070022",
+      "posted_at": "2025-03-31T09:59:05.095Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1351939429043798128",
+      "message_id": "1356206225586524192",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939429043798128/1356206225586524192",
+      "posted_at": "2025-03-31T09:59:21.273Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "hanzo.png",
+      "relative_path": "sources\\hanzo.png",
+      "message_id": "1356206157731070022",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939429043798128/1356206157731070022",
+      "posted_at": "2025-03-31T09:59:05.095Z",
+      "attachment_id": "1356206157466697768",
+      "download_url": "https://cdn.discordapp.com/attachments/1351939429043798128/1356206157466697768/hanzo.png?ex=6ac0d1e9&is=6abf8069&hm=0619374f48bc5a8667f44867b8b76ef9edb1db7292c5968044ef3e97acfdcd4f&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351939429043798128/1356206157466697768/hanzo.png",
+      "sha256": "7ff27b9d7c7d7b7fd6d51d309b5e000b4b5f2f6cd05e668785b1835d6423a2d5",
+      "bytes": 232271,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\hanzo.png",
+      "format": "PNG",
+      "width": 392,
+      "height": 385,
+      "frames": 1
+    },
+    {
+      "filename": "ReanimatedHanzo.gif",
+      "relative_path": "skill\\ReanimatedHanzo.gif",
+      "message_id": "1356206225586524192",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939429043798128/1356206225586524192",
+      "posted_at": "2025-03-31T09:59:21.273Z",
+      "attachment_id": "1356206225599102986",
+      "download_url": "https://cdn.discordapp.com/attachments/1351939429043798128/1356206225599102986/ReanimatedHanzo.gif?ex=6ac0d1f9&is=6abf8079&hm=a3451270eb98eb7df7a2aa95035ec759f706ae3e64f0284a29d9091942c8ae7c&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351939429043798128/1356206225599102986/ReanimatedHanzo.gif",
+      "sha256": "136a6a6887e3333b2f3123a90478ff425cae3aecc5b3c0832d27cd2519524f92",
+      "bytes": 6316364,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\ReanimatedHanzo.gif",
+      "format": "GIF",
+      "width": 600,
+      "height": 311,
+      "frames": 67
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-18",
+    "DG-33",
+    "DG-37"
+  ],
+  "source_issues": [
+    "S2022-01",
+    "S2022-10",
+    "S2022-11",
+    "S2022-13"
+  ],
+  "thread_name": "Reanimated Hanzo",
+  "thread_id": "1351939429043798128",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351896153473683478",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1355931175138496645",
+      "postedAt": "2025-03-30T15:46:24.136Z",
+      "downloads": [],
+      "messageLink": "https://discord.com/channels/606786856411201566/1351939429043798128/1355931175138496645",
+      "raw_English_file": "sources\\1355931175138496645-raw-English.txt",
+      "sha256": "711f60f52f634f08418dca594f3dd8dd8d6a0294c0c95c3080f9fbf0aa7996c6",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "ninja": "Reanimated Hanzo",
+      "release_year": 2022,
+      "release_month": 8,
+      "role": "Vanguard",
+      "line": 2,
+      "raw_English": "Increases self agility, force, and hp (60%), 86% speed, 65% damage rate, and 65% avoid injury rate.",
+      "message_id": "1355931175138496645",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939429043798128/1355931175138496645",
+      "raw_English_file": "Vanguard\\Reanimated Hanzo\\sources\\1355931175138496645-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury rate",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "force",
+          "canonical_concept": "Force",
+          "identity": "stat:force",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER"
+      },
+      "percent_literals": [
+        "60%",
+        "86%",
+        "65%",
+        "65%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Reanimated Hanzo",
+      "release_year": 2022,
+      "release_month": 8,
+      "role": "Vanguard",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 112%, avoid injury by 30%, hp by 30%, and penetration damage by 30%.",
+      "message_id": "1355931175138496645",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939429043798128/1355931175138496645",
+      "raw_English_file": "Vanguard\\Reanimated Hanzo\\sources\\1355931175138496645-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "penetration damage",
+          "canonical_concept": "Pierce / Penetration Damage",
+          "identity": "PIERCE mechanic",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "K18"
+        },
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "pilot"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Outgoing component coefficient changes by signed percentage points. DoT coefficient <=0 produces no DoT damage. Multiple-modifier ordering/stacking not inferred.",
+          "rule_id": "C2023-U22-02",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER",
+        "component_modifier": {
+          "component": "Pierce",
+          "direction": "INCREASE",
+          "raw_magnitude_percent": 30,
+          "affected_targets": "ALL_ALLIES",
+          "confirmed_arithmetic_model": "COEFFICIENT_ADDITIVE_SUBTRACTIVE_PERCENTAGE_POINTS",
+          "arithmetic_knowledge": "USER_CONFIRMED_CURRENT",
+          "stacking_order": "UNKNOWN_UNLESS_EXPLICITLY_ESTABLISHED",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          },
+          "resolved_review_item": "U2022-02",
+          "coefficient_floor_note": "User explicitly defined no-damage floor for DoT; no additional Pierce floor behavior invented."
+        }
+      },
+      "percent_literals": [
+        "112%",
+        "30%",
+        "30%",
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Reanimated Hanzo",
+      "release_year": 2022,
+      "release_month": 8,
+      "role": "Vanguard",
+      "line": 4,
+      "raw_English": "Increases water and fire chakra allies' damage rate by 30%, attack by 30%, defenses by 30%, and final damage reduction by 20%.",
+      "message_id": "1355931175138496645",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939429043798128/1355931175138496645",
+      "raw_English_file": "Vanguard\\Reanimated Hanzo\\sources\\1355931175138496645-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "final damage reduction",
+          "canonical_concept": "Final Damage Reduction",
+          "identity": "stat:final_damage_reduction",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "fire chakra",
+          "canonical_concept": "Fire",
+          "identity": "Nature FIRE",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "Existing Nature enum / cumulative Intake"
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "confirmed ordinary plural"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Generic Attack modifies Physical Attack and Strategy Attack; preserve target/value without application propagation.",
+          "evidence": "confirmed domain / DG-01",
+          "knowledge_status": "CONFIRMED"
+        },
+        {
+          "interpretation": "Defense affects Physical Defense and Strategy Defense, not Ignore Defense.",
+          "evidence": "confirmed domain / DG-02",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER"
+      },
+      "percent_literals": [
+        "30%",
+        "30%",
+        "30%",
+        "20%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Reanimated Hanzo",
+      "release_year": 2022,
+      "release_month": 8,
+      "role": "Vanguard",
+      "line": 5,
+      "raw_English": "Decreases enemies' block rate and crit rate by 20%.",
+      "message_id": "1355931175138496645",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939429043798128/1355931175138496645",
+      "raw_English_file": "Vanguard\\Reanimated Hanzo\\sources\\1355931175138496645-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "block rate",
+          "canonical_concept": "Block Rate",
+          "identity": "stat:block_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "crit rate",
+          "canonical_concept": "Crit Rate",
+          "identity": "stat:crit_rate",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "C2022-R09",
+          "interpretation": "Successful normal Block mitigates33% incoming DIRECT DAMAGE, leaving67% of that component before any applicable later mechanics. Old approximately10% remaining rule is SUPERSEDED. Block Rate/S.Attack/S.Block unchanged.",
+          "knowledge_status": "GUIDE_CONFIRMED",
+          "evidence": "batches/2022/reconciliation/confirmed-rules.json#C2022-R09",
+          "provenance": {
+            "knowledge_status": "GUIDE_CONFIRMED",
+            "source": "Direct user clarification",
+            "phase": "2022 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              12,
+              20
+            ],
+            "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+          }
+        }
+      ],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER"
+      },
+      "percent_literals": [
+        "20%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Reanimated Hanzo",
+      "release_year": 2022,
+      "release_month": 8,
+      "role": "Vanguard",
+      "line": 6,
+      "raw_English": "Immune to 55% control rate, 150% reflect rate, imprison, freeze, and death seed.",
+      "message_id": "1355931175138496645",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939429043798128/1355931175138496645",
+      "raw_English_file": "Vanguard\\Reanimated Hanzo\\sources\\1355931175138496645-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "CC Resistance",
+          "identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "Confirmed Immune to X% control rate template"
+        },
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "imprison",
+          "canonical_concept": "Imprison",
+          "identity": "status:imprison",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "freeze",
+          "canonical_concept": "Freeze",
+          "identity": "status:freeze",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "150% reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "CONFIRMED",
+          "evidence": "pilot confirmed reflect wording"
+        }
+      ],
+      "normalized_interpretations": [],
+      "normalized_fields": {},
+      "percent_literals": [
+        "55%",
+        "150%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Reanimated Hanzo",
+      "release_year": 2022,
+      "release_month": 8,
+      "role": "Vanguard",
+      "line": 11,
+      "raw_English": "Increases self resistance to ignore defense by 50%. After being attacked, 80% chance to add 30 fury to water chakra allies, and dispels 2 random allies' debuffs.",
+      "message_id": "1355931175138496645",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939429043798128/1355931175138496645",
+      "raw_English_file": "Vanguard\\Reanimated Hanzo\\sources\\1355931175138496645-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "resistance to ignore defense",
+          "canonical_concept": "Resistance to Ignore Defense",
+          "identity": "stat:resistance_to_ignore_defense",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "water chakra",
+          "canonical_concept": "Water",
+          "identity": "Nature WATER",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "Existing Nature enum / cumulative Intake"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Resistance to Ignore Defense is defensive protection against offensive bypass, not Ignore Defense or Reduce Defense.",
+          "evidence": "existing stat:resistance_to_ignore_defense",
+          "knowledge_status": "CONFIRMED"
+        },
+        {
+          "interpretation": "Fury changes are resource amounts; no reset/consumption invented.",
+          "evidence": "K26",
+          "knowledge_status": "CONFIRMED"
+        },
+        {
+          "rule_id": "C2022-R12",
+          "interpretation": "Use explicit current2022 kit decisions: P2022-10, P2022-11. No scope inferred from plural/group wording.",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "evidence": "batches/2022/reconciliation/confirmed-rules.json#C2022-R12",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification",
+            "phase": "2022 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              3,
+              11,
+              19
+            ],
+            "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+          }
+        }
+      ],
+      "normalized_fields": {
+        "duration_context": "SOURCE_PASSIVE / NO_TIMED_DEFAULT_FOR_INTRINSIC_MODIFIER",
+        "probability_effects": [
+          {
+            "id": "P2022-10",
+            "effect": "Fury grant",
+            "chance_percent": 80,
+            "chance_scope": "PER_TARGET",
+            "target": "WATER_NATURE_ALLIES",
+            "resource": "Fury",
+            "delta": 30,
+            "provenance": {
+              "knowledge_status": "USER_CONFIRMED_CURRENT",
+              "source": "Direct user clarification",
+              "phase": "2022 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                3.8
+              ],
+              "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+            }
+          },
+          {
+            "id": "P2022-11",
+            "effect": "Two-ally cleanse",
+            "chance_percent": 80,
+            "chance_scope": "PER_TARGET",
+            "target": "TWO_RANDOM_ALLIES",
+            "selection_before_roll": true,
+            "action": "CLEANSE_DEBUFFS",
+            "source_explicit_chance": false,
+            "chance_assigned_by": "USER_CONFIRMED_CURRENT",
+            "not_unconditional": true,
+            "no_shared_global_gate": true,
+            "provenance": {
+              "knowledge_status": "USER_CONFIRMED_CURRENT",
+              "source": "Direct user clarification",
+              "phase": "2022 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                3.9
+              ],
+              "evidence_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt"
+            }
+          }
+        ]
+      },
+      "percent_literals": [
+        "50%",
+        "80%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Reanimated Hanzo",
+      "release_year": 2022,
+      "release_month": 8,
+      "role": "Vanguard",
+      "line": 17,
+      "raw_English": "Applies poison, burst, and bleed with 120% rate, painful will, and corrosion state to enemies for 2 rounds.",
+      "message_id": "1355931175138496645",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939429043798128/1355931175138496645",
+      "raw_English_file": "Vanguard\\Reanimated Hanzo\\sources\\1355931175138496645-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "corrosion state",
+          "canonical_concept": "Corrosion State",
+          "identity": "status:corrosion",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "painful will",
+          "canonical_concept": "Painful Will",
+          "identity": "status:painful_will",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "poison",
+          "canonical_concept": "Poison",
+          "identity": "status:poison",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "bleed",
+          "canonical_concept": "Bleed",
+          "identity": "status:bleed",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        },
+        {
+          "raw_term": "burst",
+          "canonical_concept": "Burst",
+          "identity": "status:burst",
+          "classification": "KNOWN_CANONICAL",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / application snapshot"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Named DoT is periodic source-Attack damage at affected turn; preserve coefficient/duration. Incinerate uncleansable; listed Poison/Bleed/Unification/Burst cleansable. Poisonous Wind is a distinct status.",
+          "evidence": "K20 / Guide",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "DoT_vs_Continuous_Recovery_ordering": "UNKNOWN",
+        "explicit_duration_rounds": 2
+      },
+      "percent_literals": [
+        "120%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Reanimated Hanzo",
+      "release_year": 2022,
+      "release_month": 8,
+      "role": "Vanguard",
+      "line": 19,
+      "raw_English": "Heals all allies' with 120% rate.",
+      "message_id": "1355931175138496645",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939429043798128/1355931175138496645",
+      "raw_English_file": "Vanguard\\Reanimated Hanzo\\sources\\1355931175138496645-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Direct healing uses source Attack x stated rate, not recipient HP or Healing Rate stat.",
+          "evidence": "K03",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {
+        "healing_basis": "SOURCE_ATTACK"
+      },
+      "percent_literals": [
+        "120%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Reanimated Hanzo",
+      "release_year": 2022,
+      "release_month": 8,
+      "role": "Vanguard",
+      "line": 21,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1355931175138496645",
+      "message_link": "https://discord.com/channels/606786856411201566/1351939429043798128/1355931175138496645",
+      "raw_English_file": "Vanguard\\Reanimated Hanzo\\sources\\1355931175138496645-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Fury changes are resource amounts; no reset/consumption invented.",
+          "evidence": "K26",
+          "knowledge_status": "CONFIRMED"
+        }
+      ],
+      "normalized_fields": {},
+      "percent_literals": [],
+      "duration_literal": []
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351896153473683478",
+    "thread_id": "1351939429043798128",
+    "thread_name": "Reanimated Hanzo",
+    "message_link": "https://discord.com/channels/606786856411201566/1351896153473683478/1351939429043798128",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356169209976983654",
+      "postedAt": "2025-03-31T07:32:16.064Z",
+      "downloads": [],
+      "excludedLanguage": "Spanish duplicate",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351939429043798128/1356169209976983654"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1:"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "core_source_set": "COMPLETE",
+    "separate_awakening_image": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "skill_name": "FOUND",
+    "talent_name": "FOUND",
+    "talent_awakening": "FOUND",
+    "skill_awakening": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "source_parameter_completeness": "AS_STATED"
+  },
+  "portrait": {
+    "status": "EXTRACTED",
+    "relative_path": "portrait\\Reanimated Hanzo portrait.png",
+    "source_relative_path": "sources\\hanzo.png",
+    "source_sha256": "7ff27b9d7c7d7b7fd6d51d309b5e000b4b5f2f6cd05e668785b1835d6423a2d5",
+    "sha256": "3dd06d5ab7d1c137a298a1b89668463ff133325917ed521c1e6f14fe60b0a325",
+    "crop_box": [
+      27,
+      28,
+      104,
+      94
+    ],
+    "method": "Individual visual inspection; crop without resizing; original untouched.",
+    "derivative": true
+  },
+  "image_reading": {
+    "name": "Reanimated Hanzou",
+    "type": "Great Jutsu",
+    "formation": "Vanguard",
+    "talent": "Blade Dance",
+    "skill": "Sanshoyu Bifu",
+    "bio": "Those without faith will be eliminated. I will do it myself.",
+    "language": "English",
+    "rating": "SSS",
+    "source": "Other",
+    "source_relative_path": "sources\\hanzo.png",
+    "source_message_link": "https://discord.com/channels/606786856411201566/1351939429043798128/1356206157731070022",
+    "source_sha256": "7ff27b9d7c7d7b7fd6d51d309b5e000b4b5f2f6cd05e668785b1835d6423a2d5",
+    "reading_method": "Manual visual transcription; original authoritative; line wraps omitted in biography transcription, clipped strings remain clipped.",
+    "base_stats": {
+      "Force": 40000,
+      "Chakra": 25000,
+      "Agility": 38000,
+      "HP": 420000
+    },
+    "growth_rates": {
+      "Force": 40,
+      "Chakra": 25,
+      "Agility": 38,
+      "HP": 42
+    }
+  },
+  "captured_sections": [
+    {
+      "raw_heading": "Blade Dance",
+      "kind": "TALENT",
+      "start_line": 1,
+      "source_message": "https://discord.com/channels/606786856411201566/1351939429043798128/1355931175138496645",
+      "raw_English_file": "sources\\1355931175138496645-raw-English.txt",
+      "end_line": 8,
+      "raw_English": "Blade Dance\nIncreases self agility, force, and hp (60%), 86% speed, 65% damage rate, and 65% avoid injury rate.\nIncreases all allies' speed by 112%, avoid injury by 30%, hp by 30%, and penetration damage by 30%.\nIncreases water and fire chakra allies' damage rate by 30%, attack by 30%, defenses by 30%, and final damage reduction by 20%.\nDecreases enemies' block rate and crit rate by 20%.\nImmune to 55% control rate, 150% reflect rate, imprison, freeze, and death seed.\n\n"
+    },
+    {
+      "raw_heading": "Talent Awakening 1:",
+      "kind": "TALENT_AWAKENING",
+      "start_line": 9,
+      "source_message": "https://discord.com/channels/606786856411201566/1351939429043798128/1355931175138496645",
+      "raw_English_file": "sources\\1355931175138496645-raw-English.txt",
+      "end_line": 14,
+      "raw_English": "Talent Awakening 1:\nAwaken Body Flicker Technique\nIncreases self resistance to ignore defense by 50%. After being attacked, 80% chance to add 30 fury to water chakra allies, and dispels 2 random allies' debuffs.\n\n\n"
+    },
+    {
+      "raw_heading": "Sanshoyu Bifu",
+      "kind": "SKILL",
+      "start_line": 15,
+      "source_message": "https://discord.com/channels/606786856411201566/1351939429043798128/1355931175138496645",
+      "raw_English_file": "sources\\1355931175138496645-raw-English.txt",
+      "end_line": 21,
+      "raw_English": "Sanshoyu Bifu\nAttacks enemies with 360% growth rate.\nApplies poison, burst, and bleed with 120% rate, painful will, and corrosion state to enemies for 2 rounds.\nAllies enter pyroblast for 2 rounds.\nHeals all allies' with 120% rate.\nDispels enemies' buffs.\nRestores 68 self fury, 30 for allies."
+    }
+  ],
+  "talent_name": "Blade Dance",
+  "image_skill_name": "Sanshoyu Bifu",
+  "base_skill_names": [
+    "Sanshoyu Bifu"
+  ],
+  "residual_review_items": [],
+  "interpretation_status": "RECONCILED_CONFIRMED_CURRENT_SEMANTICS",
+  "research_references": [
+    "batches/2022/research/2022-auxiliary-evidence.json",
+    "batches/2022/vocabulary-evidence.json",
+    "batches/2022/reconciliation/confirmed-rules.json"
+  ],
+  "raw_and_original_integrity": "SHA256_VERIFIED",
+  "confirmed_skill_name_evidence": {
+    "role_names": [
+      "Sanshoyu Bifu"
+    ],
+    "image_name": "Sanshoyu Bifu",
+    "individual_Normal_Special_assignment": "AS_STATED"
+  },
+  "resolved_review_items": [
+    "R2022-01",
+    "R2022-10",
+    "R2022-09"
+  ],
+  "partially_resolved_review_items": [],
+  "reconciliation": {
+    "run_id": "2022-RECONCILIATION-2026-10-02",
+    "date": "2026-10-02",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "knowledge_status": "USER_CONFIRMED_CURRENT",
+    "provenance_file": "batches/2022/reconciliation/USER-CLARIFICATIONS.txt",
+    "confirmed_rules_file": "batches/2022/reconciliation/confirmed-rules.json",
+    "probability_decisions_file": "batches/2022/reconciliation/probability-case-decisions.json",
+    "history_file": "batches/2022/reconciliation/review-resolution-history.json",
+    "original_manifest_snapshot": "batches/2022/reconciliation/before/Vanguard\\Reanimated Hanzo\\manifest.json",
+    "changed_normalized_clauses": [
+      {
+        "message_id": "1355931175138496645",
+        "line": 3,
+        "raw_English_unchanged": true
+      },
+      {
+        "message_id": "1355931175138496645",
+        "line": 5,
+        "raw_English_unchanged": true
+      },
+      {
+        "message_id": "1355931175138496645",
+        "line": 11,
+        "raw_English_unchanged": true
+      }
+    ],
+    "active_review_questions": [],
+    "blocking_review_questions": 0,
+    "user_closure_acceptance": "ACCEPTED",
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "acceptance_provenance": "batches/2022/acceptance/USER-ACCEPTANCE.json",
+    "current_active_review_questions": [],
+    "subsequent_reconciliation_provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    }
+  },
+  "subsequent_reconciliations": [
+    {
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      },
+      "before_manifest": "batches/2023/reconciliation/before/Vanguard\\Reanimated Hanzo\\manifest.json",
+      "raw_and_assets_unchanged": true
+    }
+  ],
+  "review_status_reason": "Previously accepted batch remains REVIEWED. Latest 2023 user clarifications applied; active specific residuals: None. Earlier provisional decisions preserved in history."
+}

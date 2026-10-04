@@ -1,0 +1,330 @@
+{
+  "schema_version": "0.4",
+  "kind": "accessory_set_definition",
+  "id": "accessory_set:guard",
+  "name": "Guard",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "accessory_piece:guard_headband",
+      "name": "Headband",
+      "slot": "HEADBAND",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 57000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:guard_necklace",
+      "name": "Necklace",
+      "slot": "NECKLACE",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 57000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:guard_pendant",
+      "name": "Pendant",
+      "slot": "PENDANT",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 57000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:guard_amulet",
+      "name": "Amulet",
+      "slot": "AMULET",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 57000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:guard_bangle",
+      "name": "Bangle",
+      "slot": "BANGLE",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 57000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:guard_bracelet",
+      "name": "Bracelet",
+      "slot": "BRACELET",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 57000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:guard_gloves",
+      "name": "Gloves",
+      "slot": "GLOVES",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 570000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:guard_ring",
+      "name": "Ring",
+      "slot": "RING",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 570000
+        }
+      ]
+    }
+  ],
+  "pair_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Decrease enemy CC Rate +30%\nAfter being attacked, increase all allies Avoid-Injury Rate +30% for 2 rounds.",
+      "display_text": "CC Resistance +30%\nAfter being attacked, increase all allies Avoid-Injury Rate +30% for 2 rounds.",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_guard:fc15666349c2d38b:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decrease enemy CC Rate +30%\nAfter being attacked, increase all allies Avoid-Injury Rate +30% for 2 rounds."
+        }
+      ],
+      "category": "FORCE",
+      "required_slots": [
+        "HEADBAND",
+        "NECKLACE"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": [{\"raw_source_clause\": \"After being attacked, increase all allies Avoid-Injury Rate +30% for 2 rounds.\", \"source_id\": \"1381181745600139409\", \"normalization_status\": \"EXPLICIT_SOURCE_ACTION_WITH_CONFIRMED_STAT_IDENTITY\", \"trigger\": \"AFTER_BEING_ATTACKED\", \"chance_percent\": null, \"chance_status\": \"NOT_STATED\", \"duration_rounds\": 2, \"duration_status\": \"EXPLICIT_SOURCE\", \"review_queue_ids\": [], \"target\": {\"side\": \"ALLY\", \"selector\": \"ALL\", \"self_eligible\": true}, \"resolution_order\": [\"RESOLVE_RECEIVED_ATTACK\", \"ACTIVATION_ROLL_IF_STATED\", \"RESOLVE_ACCESSORY_EFFECT\"], \"kind\": \"MODIFY_STAT\", \"normalized_stat_modifiers\": [{\"stat_id\": \"stat:avoid_injury\", \"value\": 30, \"unit\": \"PERCENTAGE_POINTS\"}]}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Decrease enemy CC Rate +30%\nAfter being attacked, increase all allies Avoid-Injury Rate +30% for 2 rounds."
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "HP +30%\nAfter being attacked, increase all allies Final Damage decrease +20% for 2 rounds.",
+      "display_text": "HP +30%\nAfter being attacked, increase all allies Final Damage decrease +20% for 2 rounds.",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_guard:3408fce4a4036bb2:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "HP +30%\nAfter being attacked, increase all allies Final Damage decrease +20% for 2 rounds."
+        }
+      ],
+      "category": "CHAKRA",
+      "required_slots": [
+        "PENDANT",
+        "AMULET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": [{\"raw_source_clause\": \"After being attacked, increase all allies Final Damage decrease +20% for 2 rounds.\", \"source_id\": \"1381181745600139409\", \"normalization_status\": \"EXPLICIT_SOURCE_ACTION_WITH_CONFIRMED_STAT_IDENTITY\", \"trigger\": \"AFTER_BEING_ATTACKED\", \"chance_percent\": null, \"chance_status\": \"NOT_STATED\", \"duration_rounds\": 2, \"duration_status\": \"EXPLICIT_SOURCE\", \"review_queue_ids\": [], \"target\": {\"side\": \"ALLY\", \"selector\": \"ALL\", \"self_eligible\": true}, \"resolution_order\": [\"RESOLVE_RECEIVED_ATTACK\", \"ACTIVATION_ROLL_IF_STATED\", \"RESOLVE_ACCESSORY_EFFECT\"], \"kind\": \"MODIFY_STAT\", \"normalized_stat_modifiers\": [{\"stat_id\": \"stat:final_damage_reduction\", \"value\": 20, \"unit\": \"PERCENTAGE_POINTS\"}], \"action_normalization_status\": \"CONFIRMED\", \"interpretation_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U07\", \"source_file\": \"reconciliation/U07/USER-CLARIFICATIONS.json\", \"rule\": \"SOURCE_SIGN_CORRECTION\"}, \"interpretation_note\": \"increase modifies Final Damage decrease (= Final Damage Reduction); previous -20 parser output corrected to +20 using preserved raw source\"}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: HP +30%\nAfter being attacked, increase all allies Final Damage decrease +20% for 2 rounds."
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Decrease enemy CC Rate +30%\nAfter being attacked, increase all allies Success Rate of Immune Control +25% for 2 rounds",
+      "display_text": "CC Resistance +30%\nAfter being attacked, increase all allies Success Rate of Immune Control +25% for 2 rounds",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_guard:02c5b650a956fe83:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decrease enemy CC Rate +30%\nAfter being attacked, increase all allies Success Rate of Immune Control +25% for 2 rounds"
+        }
+      ],
+      "category": "AGILITY",
+      "required_slots": [
+        "BANGLE",
+        "BRACELET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": [{\"raw_source_clause\": \"After being attacked, increase all allies Success Rate of Immune Control +25% for 2 rounds\", \"source_id\": \"1381181745600139409\", \"normalization_status\": \"CONFIRMED_MEANING_WITH_EXPLICIT_SOURCE_GAPS_OR_RESIDUALS\", \"trigger\": \"AFTER_BEING_ATTACKED\", \"chance_percent\": null, \"chance_status\": \"NOT_STATED\", \"duration_rounds\": 2, \"duration_status\": \"EXPLICIT_SOURCE\", \"review_queue_ids\": [], \"target\": {\"side\": \"ALLY\", \"selector\": \"ALL\", \"self_eligible\": true}, \"resolution_order\": [\"RESOLVE_RECEIVED_ATTACK\", \"ACTIVATION_ROLL_IF_STATED\", \"RESOLVE_ACCESSORY_EFFECT\"], \"kind\": \"MODIFY_STAT\", \"action_normalization_status\": \"CONFIRMED\", \"normalized_stat_modifiers\": [{\"stat_id\": \"stat:control_resistance\", \"value\": 25, \"unit\": \"PERCENTAGE_POINTS\"}], \"interpretation_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U07\", \"source_file\": \"reconciliation/U07/USER-CLARIFICATIONS.json\", \"rule\": \"MQ02\"}}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Decrease enemy CC Rate +30%\nAfter being attacked, increase all allies Success Rate of Immune Control +25% for 2 rounds"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Decrease enemy CC Rate +30%\nAfter being attacked, increase all allies Defence +40% for 2 rounds",
+      "display_text": "CC Resistance +30%\nAfter being attacked, increase all allies Defence +40% for 2 rounds",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_guard:359b91e20bdd119d:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decrease enemy CC Rate +30%\nAfter being attacked, increase all allies Defence +40% for 2 rounds"
+        }
+      ],
+      "category": "POWER",
+      "required_slots": [
+        "GLOVES",
+        "RING"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": [{\"raw_source_clause\": \"After being attacked, increase all allies Defence +40% for 2 rounds\", \"source_id\": \"1381181745600139409\", \"normalization_status\": \"EXPLICIT_SOURCE_ACTION_WITH_CONFIRMED_STAT_IDENTITY\", \"trigger\": \"AFTER_BEING_ATTACKED\", \"chance_percent\": null, \"chance_status\": \"NOT_STATED\", \"duration_rounds\": 2, \"duration_status\": \"EXPLICIT_SOURCE\", \"review_queue_ids\": [], \"target\": {\"side\": \"ALLY\", \"selector\": \"ALL\", \"self_eligible\": true}, \"resolution_order\": [\"RESOLVE_RECEIVED_ATTACK\", \"ACTIVATION_ROLL_IF_STATED\", \"RESOLVE_ACCESSORY_EFFECT\"], \"kind\": \"MODIFY_STAT\", \"normalized_stat_modifiers\": [{\"stat_id\": \"stat:physical_defense\", \"value\": 40, \"unit\": \"PERCENTAGE_POINTS\"}, {\"stat_id\": \"stat:strategy_defense\", \"value\": 40, \"unit\": \"PERCENTAGE_POINTS\"}]}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Decrease enemy CC Rate +30%\nAfter being attacked, increase all allies Defence +40% for 2 rounds"
+        }
+      ]
+    }
+  ],
+  "full_set_bonus": {
+    "stage": "BASE",
+    "source_text": "Weaken enemy's ATK +25%\nAfter being attacked, 70% chance to make attacker enter Expel State for 2 rounds",
+    "display_text": "Weaken Enemy Attack +25%\nAfter being attacked, 70% chance to make attacker enter Expel State for 2 rounds",
+    "effects": [
+      {
+        "id": "effect:intake:accessory_set_guard:88c0ba8dea87ae68:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:weaken_enemy_attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 25,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Weaken enemy's ATK +25%\nAfter being attacked, 70% chance to make attacker enter Expel State for 2 rounds"
+      }
+    ],
+    "required_pieces": 8,
+    "documented_mechanics_json": "{\"mechanics\": [{\"raw_source_clause\": \"After being attacked, 70% chance to make attacker enter Expel State for 2 rounds\", \"source_id\": \"1381181745600139409\", \"normalization_status\": \"CONFIRMED_MEANING_WITH_EXPLICIT_SOURCE_GAPS_OR_RESIDUALS\", \"trigger\": \"AFTER_BEING_ATTACKED\", \"chance_percent\": 70, \"chance_status\": \"EXPLICIT_SOURCE_NO_CLAMP\", \"duration_rounds\": 2, \"duration_status\": \"EXPLICIT_SOURCE\", \"review_queue_ids\": [], \"target\": {\"side\": \"ENEMY\", \"selector\": \"ATTACKER\"}, \"resolution_order\": [\"RESOLVE_RECEIVED_ATTACK\", \"ACTIVATION_ROLL_IF_STATED\", \"RESOLVE_ACCESSORY_EFFECT\"], \"kind\": \"APPLY_STATUS\", \"normalized_status\": \"Expel / Dispel CC\", \"canonical_status_id\": null, \"status_kind\": \"CC\", \"removal_policy\": \"CLEANSABLE\", \"cleansable\": true, \"normalized_status_effects\": [{\"kind\": \"LOSE_TURN\"}], \"definition_evidence\": {\"authority\": \"USER_CONFIRMED_READ_ONLY_VOCABULARY\", \"source_file\": \"acquisitions/U06/READ-ONLY-VOCABULARY-REFERENCES.json\", \"origin\": \"ninjas/VOCABULARY.md K14\"}, \"reapplication\": {\"same_status_stacks\": false, \"refresh_duration\": true, \"explicit_stacking_source_wins\": true, \"authority\": \"USER_CONFIRMED U03/U05\"}, \"intensity\": {\"value\": null, \"status\": \"BINARY_OR_NO_NUMERIC_DEFAULT\"}}]}",
+    "editorial_notes": [
+      {
+        "field": "effects",
+        "source": "Intake + user import policy, 2026-10-03",
+        "validation": "Source retained; pending mechanics excluded from static totals",
+        "note": "Pending combat mechanics: Weaken enemy's ATK +25%\nAfter being attacked, 70% chance to make attacker enter Expel State for 2 rounds"
+      }
+    ]
+  },
+  "variants": [],
+  "official_name": "Guard"
+}

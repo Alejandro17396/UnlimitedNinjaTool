@@ -16,6 +16,7 @@ use std::{
     sync::{Arc, Mutex},
 };
 use tauri::Manager;
+mod catalogue_install;
 mod generators;
 #[cfg(test)]
 mod integrity;
@@ -662,6 +663,8 @@ async fn load_saved_ninja_build(
 }
 
 pub fn run() {
+    let install = catalogue_install::Request::from_args(std::env::args_os().skip(1))
+        .expect("Invalid catalogue installation arguments");
     tauri::Builder::default()
         .register_asynchronous_uri_scheme_protocol("catalogue-asset", |ctx, request, responder| {
             let state = ctx.app_handle().state::<DesktopState>().inner().clone();
@@ -674,7 +677,9 @@ pub fn run() {
                 let result = root.and_then(|root| {
                     id.map_err(|e| e.to_string()).and_then(|id| {
                         state
-                            .with(|repo| media::read(repo, &root, &id).map_err(ApiError::invalid))
+                            .with(|repo| {
+                                media::read_from_roots(repo, &root, &id).map_err(ApiError::invalid)
+                            })
                             .map_err(|e| e.message)
                     })
                 });
@@ -702,13 +707,12 @@ pub fn run() {
                 responder.respond(response);
             });
         })
-        .setup(|app| {
+        .setup(move |app| {
             let asset_root = app
                 .path()
                 .resource_dir()
                 .map(|p| p.join("assets"))
                 .map_err(|e| e.to_string());
-            app.manage(media::MediaRoot(asset_root.clone()));
             let directory = app
                 .path()
                 .app_local_data_dir()
@@ -718,7 +722,23 @@ pub fn run() {
             let directory = std::env::var_os("UNLIMITED_NINJA_TEST_DATA_DIR")
                 .map(|path| Ok(std::path::PathBuf::from(path)))
                 .unwrap_or(directory);
+            let media_roots = asset_root.clone().map(|bundled| {
+                let mut roots = Vec::new();
+                if let Ok(directory) = &directory {
+                    roots.push(directory.join("assets"));
+                }
+                roots.push(bundled);
+                roots
+            });
+            app.manage(media::MediaRoot(media_roots));
             let path = directory.clone().map(|p| p.join("catalogue.sqlite"));
+            if let Some(request) = &install {
+                let database = path.as_ref().map_err(Clone::clone).map_err(|e| e.message)?;
+                // Resolve the target in this application's launch context, not in a parent CLI
+                // that Windows may redirect into a packaged application's private AppData.
+                let _ = open_catalogue(database).map_err(|e| e.message)?;
+                catalogue_install::apply(request, database).map_err(|e| e.to_string())?;
+            }
             let user_path = directory.map(|p| p.join("user-data.sqlite"));
             let repository = path
                 .as_ref()

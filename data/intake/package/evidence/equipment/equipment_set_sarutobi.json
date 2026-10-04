@@ -1,0 +1,810 @@
+{
+  "intake_schema_version": "equipment-intake/1.0",
+  "scope": "Equipment Batch 03: Pain exclusive, Amenonuhoko through Heroism inclusive; STOP at Heroism",
+  "batch_id": "equipment-batch-03",
+  "set_name": "Sarutobi",
+  "slug": "sarutobi",
+  "category": "EQUIPMENT",
+  "classification_confidence": "HIGH",
+  "classification_evidence": [
+    "Six Equipment stat cells / eight pieces / 2-4-6 bonuses",
+    "All additional images are Accessories, classified before stages"
+  ],
+  "release_status": {
+    "value": "UNKNOWN",
+    "basis": "No sufficient Equipment actual availability confirmation in acquired context; upcoming/Accessory posts not proof",
+    "evidence_source_ids": [],
+    "platform_scope": null,
+    "original_release_date": null
+  },
+  "source_context": {
+    "server_name": "Ninja World online",
+    "server_id": "606786856411201566",
+    "parent_channel_name_observed": "gear-and-accessories",
+    "parent_channel_id": "1351920147572719707",
+    "thread_name": "Sarutobi",
+    "thread_id": "1369231837427404842",
+    "thread_url": "https://discord.com/channels/606786856411201566/1351920147572719707/threads/1369231837427404842",
+    "parent_thread_creation_date_utc": "2025-05-06T08:38:29.140Z",
+    "author_display_name": "瑪格麗塔",
+    "acquired_on": "2026-10-02",
+    "method": "Authenticated read-only Discord visible DOM; original attachment download; manual full-original extraction"
+  },
+  "source_dates": [
+    "2025-05-06T08:38:40.722Z"
+  ],
+  "sources": [
+    {
+      "source_id": "source-image-1",
+      "metadata_file": "sources/source-image-1.json",
+      "message_id": "1369231886005698580",
+      "message_url": "https://discord.com/channels/606786856411201566/1369231837427404842/1369231886005698580",
+      "source_date_utc": "2025-05-06T08:38:40.722Z",
+      "category": "EQUIPMENT",
+      "usage": "canonical_stage_data"
+    },
+    {
+      "source_id": "source-image-2",
+      "metadata_file": "sources/source-image-2.json",
+      "message_id": "1381180971247992883",
+      "message_url": "https://discord.com/channels/606786856411201566/1369231837427404842/1381180971247992883",
+      "source_date_utc": "2025-06-08T08:00:04.647Z",
+      "category": "ACCESSORY",
+      "usage": "excluded_accessory_classification_evidence"
+    },
+    {
+      "source_id": "source-image-3",
+      "metadata_file": "sources/source-image-3.json",
+      "message_id": "1381180983721725962",
+      "message_url": "https://discord.com/channels/606786856411201566/1369231837427404842/1381180983721725962",
+      "source_date_utc": "2025-06-08T08:00:07.621Z",
+      "category": "ACCESSORY",
+      "usage": "excluded_accessory_classification_evidence"
+    }
+  ],
+  "release_context_sources": [],
+  "pieces": [
+    {
+      "piece_identity": "kunai",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "VISUAL_ARTWORK_EXCEPTION: kunai dagger on right; shuriken throwing star on left in this original",
+      "application_piece_id": "equipment_piece:sarutobi_kunai",
+      "asset": {
+        "filename": "sarutobi-kunai.jpg",
+        "path": "assets/cropped/sarutobi-kunai.jpg",
+        "application_asset_id": "asset:equipment:sarutobi:kunai",
+        "application_relative_path": "images/equipment/sarutobi-kunai.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "kunai",
+          "filename": "sarutobi-kunai.jpg",
+          "path": "assets/cropped/sarutobi-kunai.jpg",
+          "source": "assets/originals/1369231886005698580-1369231885540261978-Sarutobi.png",
+          "box_xyxy_exclusive": [
+            303,
+            36,
+            409,
+            141
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "1eab73e01d42d8c9b76be6a32154a7d7a830e5d633ff81eff4d4b9b6e2ae4a8f",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "VISUAL_ARTWORK_EXCEPTION: kunai dagger on right; shuriken throwing star on left in this original",
+          "source_cell": "Physical Attack right"
+        }
+      }
+    },
+    {
+      "piece_identity": "shuriken",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "VISUAL_ARTWORK_EXCEPTION: kunai dagger on right; shuriken throwing star on left in this original",
+      "application_piece_id": "equipment_piece:sarutobi_shuriken",
+      "asset": {
+        "filename": "sarutobi-shuriken.jpg",
+        "path": "assets/cropped/sarutobi-shuriken.jpg",
+        "application_asset_id": "asset:equipment:sarutobi:shuriken",
+        "application_relative_path": "images/equipment/sarutobi-shuriken.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "shuriken",
+          "filename": "sarutobi-shuriken.jpg",
+          "path": "assets/cropped/sarutobi-shuriken.jpg",
+          "source": "assets/originals/1369231886005698580-1369231885540261978-Sarutobi.png",
+          "box_xyxy_exclusive": [
+            184,
+            36,
+            290,
+            141
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "041e75a684930f8f23fbcbc6a955b9773827aa34c75e68869ebb682c707b2322",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "VISUAL_ARTWORK_EXCEPTION: kunai dagger on right; shuriken throwing star on left in this original",
+          "source_cell": "Physical Attack left"
+        }
+      }
+    },
+    {
+      "piece_identity": "headband",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:sarutobi_headband",
+      "asset": {
+        "filename": "sarutobi-headband.jpg",
+        "path": "assets/cropped/sarutobi-headband.jpg",
+        "application_asset_id": "asset:equipment:sarutobi:headband",
+        "application_relative_path": "images/equipment/sarutobi-headband.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "headband",
+          "filename": "sarutobi-headband.jpg",
+          "path": "assets/cropped/sarutobi-headband.jpg",
+          "source": "assets/originals/1369231886005698580-1369231885540261978-Sarutobi.png",
+          "box_xyxy_exclusive": [
+            774,
+            36,
+            880,
+            141
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "0d9962ba0d940757269a743a9b9da7ee676ed9076db23009b6576ac6481cbd09",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Physical Defense"
+        }
+      }
+    },
+    {
+      "piece_identity": "armor",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:sarutobi_armor",
+      "asset": {
+        "filename": "sarutobi-armor.jpg",
+        "path": "assets/cropped/sarutobi-armor.jpg",
+        "application_asset_id": "asset:equipment:sarutobi:armor",
+        "application_relative_path": "images/equipment/sarutobi-armor.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "armor",
+          "filename": "sarutobi-armor.jpg",
+          "path": "assets/cropped/sarutobi-armor.jpg",
+          "source": "assets/originals/1369231886005698580-1369231885540261978-Sarutobi.png",
+          "box_xyxy_exclusive": [
+            893,
+            36,
+            999,
+            141
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "f13a7d05e821f478fbc1fd7a39ca44cb96341fa81b149f4b5b0653febe4c27e2",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Physical Defense"
+        }
+      }
+    },
+    {
+      "piece_identity": "scroll",
+      "piece_stat": "strategy_attack",
+      "source_stat_label": "Strategy Attack",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:sarutobi_scroll",
+      "asset": {
+        "filename": "sarutobi-scroll.jpg",
+        "path": "assets/cropped/sarutobi-scroll.jpg",
+        "application_asset_id": "asset:equipment:sarutobi:scroll",
+        "application_relative_path": "images/equipment/sarutobi-scroll.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "scroll",
+          "filename": "sarutobi-scroll.jpg",
+          "path": "assets/cropped/sarutobi-scroll.jpg",
+          "source": "assets/originals/1369231886005698580-1369231885540261978-Sarutobi.png",
+          "box_xyxy_exclusive": [
+            244,
+            280,
+            350,
+            385
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "ea21e9cbff43410a261f01ee24cf976e0947a3bad9611e9835107bb3754b6e93",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Strategy Attack"
+        }
+      }
+    },
+    {
+      "piece_identity": "cloak",
+      "piece_stat": "strategy_defense",
+      "source_stat_label": "Strategy Defense",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:sarutobi_cloak",
+      "asset": {
+        "filename": "sarutobi-cloak.jpg",
+        "path": "assets/cropped/sarutobi-cloak.jpg",
+        "application_asset_id": "asset:equipment:sarutobi:cloak",
+        "application_relative_path": "images/equipment/sarutobi-cloak.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "cloak",
+          "filename": "sarutobi-cloak.jpg",
+          "path": "assets/cropped/sarutobi-cloak.jpg",
+          "source": "assets/originals/1369231886005698580-1369231885540261978-Sarutobi.png",
+          "box_xyxy_exclusive": [
+            833,
+            280,
+            939,
+            385
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "d29a9ea709ab3f5d0495b5c84a61711eed513b6b96b5426345828141ac162cda",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Strategy Defense"
+        }
+      }
+    },
+    {
+      "piece_identity": "boots",
+      "piece_stat": "speed",
+      "source_stat_label": "Speed",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:sarutobi_boots",
+      "asset": {
+        "filename": "sarutobi-boots.jpg",
+        "path": "assets/cropped/sarutobi-boots.jpg",
+        "application_asset_id": "asset:equipment:sarutobi:boots",
+        "application_relative_path": "images/equipment/sarutobi-boots.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "boots",
+          "filename": "sarutobi-boots.jpg",
+          "path": "assets/cropped/sarutobi-boots.jpg",
+          "source": "assets/originals/1369231886005698580-1369231885540261978-Sarutobi.png",
+          "box_xyxy_exclusive": [
+            244,
+            524,
+            350,
+            629
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "f543840f2a1b72451c9f3567af2e7b97e2ed9b06d8ce88f63c6ec2181656efab",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Speed"
+        }
+      }
+    },
+    {
+      "piece_identity": "belt",
+      "piece_stat": "power",
+      "source_stat_label": "Power",
+      "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+      "application_piece_id": "equipment_piece:sarutobi_belt",
+      "asset": {
+        "filename": "sarutobi-belt.jpg",
+        "path": "assets/cropped/sarutobi-belt.jpg",
+        "application_asset_id": "asset:equipment:sarutobi:belt",
+        "application_relative_path": "images/equipment/sarutobi-belt.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Reuse this artwork if later R1 source confirms same icon; no R1 stats inferred",
+        "crop_evidence": {
+          "piece": "belt",
+          "filename": "sarutobi-belt.jpg",
+          "path": "assets/cropped/sarutobi-belt.jpg",
+          "source": "assets/originals/1369231886005698580-1369231885540261978-Sarutobi.png",
+          "box_xyxy_exclusive": [
+            833,
+            524,
+            939,
+            629
+          ],
+          "dimensions": [
+            106,
+            105
+          ],
+          "sha256": "1f9e4811fc2560ac9a9f17ea149285e68161e52aece28344197ddf5d1bc25d67",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_available_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "All available artwork pixels retained; full native tile crop. Edge contact/clipping, where flagged, already occurs in original. No artistic reconstruction."
+          },
+          "identity_evidence": "User confirmed Equipment cell layout, visually checked against original",
+          "source_cell": "Power"
+        }
+      }
+    }
+  ],
+  "stages": [
+    {
+      "stage": "BASE",
+      "source_id": "source-image-1",
+      "stage_origin": "One Equipment image after excluding Accessories; user confirms older range BASE/R1 only",
+      "piece_stats": [
+        {
+          "piece_identity": "kunai",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 55000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "shuriken",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 55000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "headband",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 54000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "armor",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 54000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "scroll",
+          "stage": "BASE",
+          "piece_stat": "strategy_attack",
+          "source_stat_label": "Strategy Attack",
+          "value": 55000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "cloak",
+          "stage": "BASE",
+          "piece_stat": "strategy_defense",
+          "source_stat_label": "Strategy Defense",
+          "value": 54000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "boots",
+          "stage": "BASE",
+          "piece_stat": "speed",
+          "source_stat_label": "Speed",
+          "value": 55000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "belt",
+          "stage": "BASE",
+          "piece_stat": "power",
+          "source_stat_label": "Power",
+          "value": 560000,
+          "unit": "FLAT",
+          "source_id": "source-image-1",
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "bonuses": [
+        {
+          "required_piece_count": 2,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Damage Rate +30%, Force +20000, Chakra +20000, Agility +20000",
+          "static_stats": [
+            {
+              "stat_id": "stat:damage_rate",
+              "raw_term": "Damage Rate",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:force",
+              "raw_term": "Force",
+              "value": 20000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:chakra",
+              "raw_term": "Chakra",
+              "value": 20000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 20000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; layout wraps/spaces normalized, historical words/typos and values retained. Semantic/default interpretation stored separately."
+        },
+        {
+          "required_piece_count": 4,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Force +22000, Chakra +22000, Attack +25%, HP +30%",
+          "static_stats": [
+            {
+              "stat_id": "stat:force",
+              "raw_term": "Force",
+              "value": 22000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:chakra",
+              "raw_term": "Chakra",
+              "value": 22000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:attack",
+              "raw_term": "Attack",
+              "value": 25,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:hp",
+              "raw_term": "HP",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; layout wraps/spaces normalized, historical words/typos and values retained. Semantic/default interpretation stored separately."
+        },
+        {
+          "required_piece_count": 6,
+          "stage": "BASE",
+          "source_id": "source-image-1",
+          "raw_english_text": "Damage Rate +30%, Avoid-Injury Rate +30%, Every 10% HP loss will ignore 6% enemy attack power",
+          "static_stats": [
+            {
+              "stat_id": "stat:damage_rate",
+              "raw_term": "Damage Rate",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            },
+            {
+              "stat_id": "stat:avoid_injury",
+              "raw_term": "Avoid-Injury Rate",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Existing Equipment vocabulary / read-only Ninja vocabulary and application glossary; source numbers never filled from catalogue"
+            }
+          ],
+          "effects": [
+            {
+              "type": "CONDITIONAL_STAT",
+              "raw_text": "Every 10% HP loss will ignore 6% enemy attack power",
+              "raw_text_origin": "IMAGE_ONLY",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "timing": "HP_LOSS_CONDITION",
+              "trigger": "HP_LOSS_CONDITION",
+              "target": {
+                "side": "SELF",
+                "selection": "ALL",
+                "include_wearer": true
+              },
+              "chance_percent": null,
+              "chance_scope": null,
+              "duration_rounds": null,
+              "normalization_provenance": [
+                {
+                  "authority": "LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES",
+                  "reference": "../../VOCABULARY.md",
+                  "limits": "Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null."
+                },
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "evidence_file": "../../reconciliations/batch-03-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "hp_loss_basis",
+                    "accumulation_scope",
+                    "cap_policy",
+                    "recalculation_policy",
+                    "scaling",
+                    "enemy_attack_debuff"
+                  ],
+                  "resolved_review_ids": [
+                    "EQ-RQ-022"
+                  ]
+                }
+              ],
+              "stat_id": "stat:weaken_enemy_attack",
+              "every_hp_loss_percent": 10,
+              "increment_percent_points": 6,
+              "hp_loss_basis": "CURRENT_MISSING_HP_AS_PERCENT_OF_MAX_HP",
+              "accumulation_scope": "CURRENT_STATE_DYNAMIC",
+              "cap_policy": "NO_ADDITIONAL_ARTIFICIAL_CAP; NATURAL_ALIVE_LIMIT",
+              "recalculation_policy": "RECOMPUTE_FROM_CURRENT_HP; HEALING_REMOVES_UNSATISFIED_STEPS",
+              "scaling": {
+                "threshold_mode": "DISCRETE_10_PERCENT_STEPS",
+                "missing_hp_percent_formula": "100 * (MAX_HP - CURRENT_HP) / MAX_HP",
+                "active_steps_formula": "floor(current_missing_hp_percent / 10)",
+                "bonus_percent_points_formula": "active_steps * 6",
+                "active_condition": "CURRENT_HP > 0",
+                "dead_wearer": "NO_ACTIVE_BONUS",
+                "historical_maximum_retained": false,
+                "healing_removes_steps": true,
+                "additional_cap": null,
+                "natural_max_active_steps_while_alive": 9,
+                "derived_max_bonus_pp_while_alive": 54,
+                "maxima_origin": "MATHEMATICALLY_DERIVED_FROM_CONFIRMED_ALIVE_THRESHOLD_RULE"
+              },
+              "enemy_attack_debuff": false,
+              "normalization_status": "USER_CONFIRMED",
+              "resolved_review_ids": [
+                "EQ-RQ-022"
+              ]
+            }
+          ],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual full-original visual transcription; layout wraps/spaces normalized, historical words/typos and values retained. Semantic/default interpretation stored separately."
+        }
+      ],
+      "other_effects_raw": null
+    }
+  ],
+  "stage_detection": {
+    "observed": [
+      "BASE"
+    ],
+    "not_acquired": [
+      "R1"
+    ],
+    "known_stage_context": {
+      "authority": "DIRECT_USER_REQUEST",
+      "evidence_file": "../../batches/equipment-batch-03/scope.json",
+      "r2_exists": false,
+      "r1_exists": null,
+      "r1_note": "R1 possible in range; existence individual UNKNOWN, not inferred from Accessory versions"
+    },
+    "equipment_source_image_count": 1,
+    "no_values_inferred_for_missing_stages": true,
+    "accessory_image_not_used_as_equipment_stage": true
+  },
+  "excluded_material": [
+    {
+      "source_id": "source-image-2",
+      "category": "ACCESSORY",
+      "manifest_created": false,
+      "reason": "Classification evidence retained only; not Equipment R1"
+    },
+    {
+      "source_id": "source-image-3",
+      "category": "ACCESSORY",
+      "manifest_created": false,
+      "reason": "Classification evidence retained only; not Equipment R1"
+    }
+  ],
+  "asset_naming_convention": {
+    "pattern": "<lowercase-hyphenated-set-slug>-<english-piece>.jpg",
+    "stage_suffix": false,
+    "read_only_references": [
+      "data/assets.json",
+      "assets/images/equipment/izanami-kunai.jpg",
+      "assets/images/equipment/iron-will-kunai.jpg"
+    ],
+    "folder_slug_decision": "Observed English thread name lowercased; no invented voice-to-text name"
+  },
+  "issues": [
+    "EQ-SI-018",
+    "EQ-SI-019",
+    "EQ-SI-020"
+  ],
+  "review_queue": [],
+  "domain_gaps": [],
+  "quality": {
+    "originals_sha256_verified": true,
+    "originals_full_and_untouched": true,
+    "crop_count": 8,
+    "visual_qa": "PASS",
+    "image_only_extraction": [
+      "piece stats",
+      "2/4/6 raw bonuses",
+      "effect percentages/durations/wording",
+      "eight piece artworks"
+    ],
+    "missing_information": [
+      "R1 Equipment source, if that set has R1",
+      "Original release date / platform",
+      "Explicit omitted fields recorded as null / UNKNOWN"
+    ],
+    "application_data_used_to_fill_missing_values": false
+  },
+  "source_metadata_index": "sources/source-register.json",
+  "review_resolutions": [
+    {
+      "id": "EQ-RQ-022",
+      "status": "RESOLVED",
+      "authority": "DIRECT_USER_CLARIFICATION",
+      "evidence_file": "../../reconciliations/batch-03-user-clarifications/user-clarifications.json"
+    }
+  ],
+  "semantic_reconciliation": {
+    "id": "equipment-batch-03-user-reconciliation",
+    "date": "2026-10-02",
+    "status": "RESOLVED",
+    "evidence_file": "../../reconciliations/batch-03-user-clarifications/user-clarifications.json",
+    "raw_wording_preserved": true,
+    "images_crops_and_attachment_provenance_preserved": true,
+    "piece_stats_preserved": true
+  }
+}

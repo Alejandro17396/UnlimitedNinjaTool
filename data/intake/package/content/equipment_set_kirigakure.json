@@ -1,0 +1,244 @@
+{
+  "schema_version": "0.4",
+  "kind": "equipment_set_definition",
+  "id": "equipment_set:kirigakure",
+  "name": "Kirigakure",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "equipment_piece:kirigakure_kunai",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 57000
+        }
+      ],
+      "weapon_kind": "KUNAI"
+    },
+    {
+      "id": "equipment_piece:kirigakure_shuriken",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 57000
+        }
+      ],
+      "weapon_kind": "SHURIKEN"
+    },
+    {
+      "id": "equipment_piece:kirigakure_headband",
+      "slot": "HEADBAND",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 56000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:kirigakure_armor",
+      "slot": "ARMOR",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 56000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:kirigakure_scroll",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_attack",
+          "value": 57000
+        }
+      ],
+      "weapon_kind": "SCROLL"
+    },
+    {
+      "id": "equipment_piece:kirigakure_cloak",
+      "slot": "CLOAK",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": 56000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:kirigakure_boots",
+      "slot": "BOOTS",
+      "stats": [
+        {
+          "stat_id": "stat:speed",
+          "value": 57000
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:kirigakure_belt",
+      "slot": "BELT",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 580000
+        }
+      ]
+    }
+  ],
+  "set_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Attack +20%, Avoid-injury Rate +30%",
+      "display_text": "Attack +20%, Avoid Injury Rate +30%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_kirigakure:984367fb37198be6:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Attack +20%, Avoid-injury Rate +30%"
+        }
+      ],
+      "required_pieces": 2,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Force +25000, Agility +25000, Avoid-injury Rate +30%, control skill success rate +20%",
+      "display_text": "Force +25000, Agility +25000, Avoid Injury Rate +30%, Control Rate +20%",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_kirigakure:d2068aaf9329e43f:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:force",
+              "operation": "ADD_FLAT",
+              "value": 25000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 25000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Force +25000, Agility +25000, Avoid-injury Rate +30%, control skill success rate +20%"
+        }
+      ],
+      "required_pieces": 4,
+      "documented_mechanics_json": "{\"effects\": []}"
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Force +25000, Agility +25000, Damage Rate +30%, When attacked, 80% chance to Disable enemy male ninja for 2 rounds",
+      "display_text": "Force +25000, Agility +25000, Damage Rate +30%, When attacked, 80% chance to Disable enemy male ninja for 2 rounds",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_kirigakure:1e8660bdebfb91ba:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:force",
+              "operation": "ADD_FLAT",
+              "value": 25000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 25000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Force +25000, Agility +25000, Damage Rate +30%, When attacked, 80% chance to Disable enemy male ninja for 2 rounds"
+        }
+      ],
+      "required_pieces": 6,
+      "documented_mechanics_json": "{\"effects\": [{\"type\": \"APPLY_STATUS\", \"raw_text\": \"When attacked, 80% chance to Disable enemy male ninja for 2 rounds\", \"raw_text_origin\": \"IMAGE_ONLY\", \"source_actor\": \"WEARER\", \"trigger_actor\": \"WEARER\", \"timing\": \"AFTER_ATTACKED\", \"trigger\": \"AFTER_ATTACKED\", \"target\": {\"side\": \"ENEMY\", \"selection\": \"ALL\", \"include_wearer\": false, \"sex\": \"MALE\"}, \"chance_percent\": 80, \"chance_scope\": \"PER_TARGET\", \"duration_rounds\": 2, \"normalization_provenance\": [{\"authority\": \"LOCAL_CONFIRMED_VOCABULARY_AND_READ_ONLY_CANONICAL_IDENTITIES\", \"reference\": \"../../VOCABULARY.md\", \"limits\": \"Raw numeric claims from this image only; unspecified fields remain UNKNOWN/null.\"}, {\"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-03-user-clarifications/user-clarifications.json\", \"fields\": [\"chance_scope\", \"roll_semantics\"], \"resolved_review_ids\": [\"EQ-RQ-018\"]}, {\"authority\": \"DIRECT_USER_CLARIFICATION\", \"evidence_file\": \"../../reconciliations/batch-03-user-clarifications/user-clarifications.json\", \"fields\": [\"target.selection\", \"target_selection_basis\"], \"resolved_review_ids\": [\"EQ-RQ-020\"]}], \"status_id\": null, \"explicit_magnitude_percent\": null, \"magnitude_percent\": null, \"raw_status_name\": \"Disable\", \"canonical_status_name\": \"Petrification\", \"canonical_identity_reference\": \"Ninja VOCABULARY C2021-05 / DOMAIN-GAPS DG-32\", \"status_identity\": \"CONFIRMED\", \"application_mapping\": \"ABSENT\", \"removal_policy\": \"CLEANSABLE\", \"mechanics\": [{\"type\": \"TURN_LOSS_CC\"}], \"domain_gap_id\": \"EQ-DG-003\", \"roll_semantics\": {\"independent_roll_per_eligible_target\": true, \"possible_results\": [\"NONE\", \"SOME\", \"ALL\"], \"no_eligible_target\": \"NO_VALID_TARGET\"}, \"normalization_status\": \"USER_CONFIRMED\", \"target_selection_basis\": \"Direct user clarification: ALL enemy males for this source; no attacker-only/random/count limit\", \"resolved_review_ids\": [\"EQ-RQ-018\", \"EQ-RQ-020\"]}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Force +25000, Agility +25000, Damage Rate +30%, When attacked, 80% chance to Disable enemy male ninja for 2 rounds"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

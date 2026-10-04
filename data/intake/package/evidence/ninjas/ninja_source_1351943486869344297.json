@@ -1,0 +1,1759 @@
+{
+  "release_month": 12,
+  "release_year": 2023,
+  "release_order_name": "Hashirama-Madara",
+  "intake_name": "Hashirama-Madara",
+  "role": "Assaulter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457505922748537",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+      "posted_at": "2025-10-16T19:00:08.869Z",
+      "capture_scope": "January–December 2023 excerpt",
+      "capture_method": "read-only rendered Discord DOM; accessibility separator-only comma lines excluded",
+      "raw_file": "batches\\2023\\research\\Release Order 2023 raw English.txt",
+      "raw_sha256": "49d2cff4d97b43948b0da78448f20240abf92a07bb887382edd01010be2980bd",
+      "raw_English_line": "Hashirama-Madara (December 2023)"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351943486869344297",
+      "message_id": "1354135498741911574",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1354135498741911574",
+      "posted_at": "2025-03-25T16:51:01.521Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351943486869344297",
+      "message_id": "1356382183928889456",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1356382183928889456",
+      "posted_at": "2025-03-31T21:38:33.011Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351943486869344297",
+      "message_id": "1356382235993047132",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1356382235993047132",
+      "posted_at": "2025-03-31T21:38:45.424Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "Hashidara_Big_Grid.png",
+      "relative_path": "sources\\Hashidara_Big_Grid.png",
+      "message_id": "1356382183928889456",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1356382183928889456",
+      "posted_at": "2025-03-31T21:38:33.011Z",
+      "attachment_id": "1356382183769772032",
+      "download_url": "https://cdn.discordapp.com/attachments/1351943486869344297/1356382183769772032/Hashidara_Big_Grid.png?ex=6ac0cd18&is=6abf7b98&hm=275f1dc47bfca3a7935e2ee863f9d8ef320727778da594e18581c6203c41ec00&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351943486869344297/1356382183769772032/Hashidara_Big_Grid.png",
+      "sha256": "4d2187cd17f6c5f15ce54b4e782768424cefad2c82d2c3b225e758b24c9137ff",
+      "bytes": 137283,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Hashidara_Big_Grid.png",
+      "format": "PNG",
+      "width": 395,
+      "height": 389,
+      "frames": 1
+    },
+    {
+      "filename": "Hashidara.gif",
+      "relative_path": "skill\\Hashidara.gif",
+      "message_id": "1356382235993047132",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1356382235993047132",
+      "posted_at": "2025-03-31T21:38:45.424Z",
+      "attachment_id": "1356382230645051452",
+      "download_url": "https://cdn.discordapp.com/attachments/1351943486869344297/1356382230645051452/Hashidara.gif?ex=6ac0cd24&is=6abf7ba4&hm=588c3ab125d980f65bad36e6f31e05679a2eeffd9193ef890d9d7fdeb121355d&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351943486869344297/1356382230645051452/Hashidara.gif",
+      "sha256": "6f07f9a063e7e4621dd6a2bdddc0f5f40189d6b29747db72997ad17a1b67e507",
+      "bytes": 18868094,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Hashidara.gif",
+      "format": "GIF",
+      "width": 1000,
+      "height": 540,
+      "frames": 91
+    }
+  ],
+  "unresolved_review_items": [
+    "R2023-03"
+  ],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-16",
+    "DG-18",
+    "DG-29",
+    "DG-33",
+    "DG-36"
+  ],
+  "source_issues": [
+    "S2023-01",
+    "S2023-02",
+    "S2023-04",
+    "S2023-05",
+    "S2023-06",
+    "S2023-07",
+    "S2023-13"
+  ],
+  "thread_name": "Hashirama & Madara",
+  "thread_id": "1351943486869344297",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900295592017944",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1354135498741911574",
+      "postedAt": "2025-03-25T16:51:01.521Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351943486869344297/1354135498741911574",
+      "downloads": [],
+      "raw_English_file": "sources\\1354135498741911574-raw-English.txt",
+      "sha256": "728fa1b3226b4bfd1e2df33e23208a57ae252ef72f375d7501ae05abd8271a93",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "interpretation": "Every 10% self HP loss uses missing MAX HP dynamic thresholds; all allies Attack +8% and Defense +8% per active threshold. Do not model historical permanent stacks.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Physical Defense Shield coefficient 60% for ally Vanguard/Assaulters, Strategy Defense Shield 60% for Supporters; lifecycle UNKNOWN (U2022-01). No stat/FDR substitution.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Pierce coefficient 40% is immediate Attack-based component. Source omits targets; leave target UNKNOWN.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Healing reduction 90% for 2 rounds uses the confirmed Heal Forbid / Untreatment status family with configured healing suppression strength 90%; it is not a 90% application chance or stat Healing Rate -90%.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Imprison 80% / Freeze 90% are base CC application rates. Omitted applied durations use confirmed 2-round default.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Self + Hashirama Shielding 30% and Supporters + Madara Super Dodge 40%: named eligibility and non-CC scopes/roll relation UNKNOWN.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900295592017944",
+    "thread_id": "1351943486869344297",
+    "thread_name": "Hashirama & Madara",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900295592017944/1351943486869344297",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "raw_section_headings": [
+    "Talent Awakening 1: Seal of Reconciliation"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "normal_skill": "MISSING / UNRESOLVED",
+    "full_skill_name": "FOUND",
+    "core_source_set": "COMPLETE",
+    "core_source_set_definition": "English kit + main stats card + original GIF + derived portrait; source omissions still explicit."
+  },
+  "portrait": {
+    "relative_path": "portrait\\Hashirama-Madara portrait.png",
+    "sha256": "51455a309e93c704cf205078ead2611aaa42bd4dc685e36cb24db5d67e88f81b",
+    "original_relative_path": "sources\\Hashidara_Big_Grid.png",
+    "original_sha256": "4d2187cd17f6c5f15ce54b4e782768424cefad2c82d2c3b225e758b24c9137ff",
+    "original_message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1356382183928889456",
+    "crop_box_xyxy": [
+      26,
+      32,
+      101,
+      94
+    ],
+    "method": "Lossless derivative crop; coordinates individually selected after visual inspection of each source layout. Original unchanged."
+  },
+  "base_information": {
+    "card_name": "Hashirama & Madara",
+    "Type": "Taijutsu",
+    "Formation": "Assaulter",
+    "Rating": "SR",
+    "Source": "Other",
+    "evidence": "sources\\Hashidara_Big_Grid.png",
+    "source_sha256": "4d2187cd17f6c5f15ce54b4e782768424cefad2c82d2c3b225e758b24c9137ff",
+    "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1356382183928889456",
+    "capture_method": "Manual image reading verified with enlarged source stat rows; role additionally demonstrated by role-channel thread."
+  },
+  "stats": {
+    "Force": {
+      "value": 44000,
+      "Growth Rate": 44,
+      "source_asset": "sources\\Hashidara_Big_Grid.png",
+      "source_sha256": "4d2187cd17f6c5f15ce54b4e782768424cefad2c82d2c3b225e758b24c9137ff"
+    },
+    "Chakra": {
+      "value": 22000,
+      "Growth Rate": 22,
+      "source_asset": "sources\\Hashidara_Big_Grid.png",
+      "source_sha256": "4d2187cd17f6c5f15ce54b4e782768424cefad2c82d2c3b225e758b24c9137ff"
+    },
+    "Agility": {
+      "value": 42000,
+      "Growth Rate": 42,
+      "source_asset": "sources\\Hashidara_Big_Grid.png",
+      "source_sha256": "4d2187cd17f6c5f15ce54b4e782768424cefad2c82d2c3b225e758b24c9137ff"
+    },
+    "HP": {
+      "value": 420000,
+      "Growth Rate": 42,
+      "source_asset": "sources\\Hashidara_Big_Grid.png",
+      "source_sha256": "4d2187cd17f6c5f15ce54b4e782768424cefad2c82d2c3b225e758b24c9137ff"
+    }
+  },
+  "card_titles": {
+    "Talent": "The Power of Kokane",
+    "Skill": "Immortal Technique Susa",
+    "source_asset": "sources\\Hashidara_Big_Grid.png",
+    "clipped_or_variant": true
+  },
+  "name_variants": {
+    "Release Order": "Hashirama-Madara",
+    "role_thread": "Hashirama & Madara",
+    "card": "Hashirama & Madara",
+    "scope": "SOURCE_IDENTITY_VARIATION_ONLY; no global stat/effect aliases"
+  },
+  "skill_structure": {
+    "normal_skill": "MISSING / UNRESOLVED",
+    "special_skill": {
+      "name": "Immortal Technique: Susanoo Senju Fall",
+      "raw_section_title": "Immortal Technique: Susanoo Senju Fall",
+      "evidence": "Primary role message + card Skill field"
+    },
+    "no_arbitrary_simultaneous_variants": true
+  },
+  "structured_extraction": [
+    {
+      "ninja": "Hashirama-Madara",
+      "release_year": 2023,
+      "release_month": 12,
+      "role": "Assaulter",
+      "line": 1,
+      "raw_English": "The Power of Konoha Village",
+      "message_id": "1354135498741911574",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1354135498741911574",
+      "raw_English_file": "Assaulter\\Hashirama-Madara\\sources\\1354135498741911574-raw-English.txt",
+      "section": "TALENT",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Hashirama-Madara",
+      "release_year": 2023,
+      "release_month": 12,
+      "role": "Assaulter",
+      "line": 2,
+      "raw_English": "Increases self agility, force, and hp (60%), 86% speed, 70% damage rate, 70% avoid injury, 80% hp and defenses.",
+      "message_id": "1354135498741911574",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1354135498741911574",
+      "raw_English_file": "Assaulter\\Hashirama-Madara\\sources\\1354135498741911574-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "force",
+          "canonical_concept": "Force",
+          "current_application_identity": "stat:force",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "current_application_identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases self agility, force, and hp (60%), 86% speed, 70% damage rate, 70% avoid injury, 80% hp and defenses.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases self agility, force, and hp (60%), 86% speed, 70% damage rate, 70% avoid injury, 80% hp and defenses."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Hashirama-Madara",
+      "release_year": 2023,
+      "release_month": 12,
+      "role": "Assaulter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 116%, damage rate by 40%, hp by 35%, and defenses by 35%.",
+      "message_id": "1354135498741911574",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1354135498741911574",
+      "raw_English_file": "Assaulter\\Hashirama-Madara\\sources\\1354135498741911574-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases all allies' speed by 116%, damage rate by 40%, hp by 35%, and defenses by 35%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases all allies' speed by 116%, damage rate by 40%, hp by 35%, and defenses by 35%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Hashirama-Madara",
+      "release_year": 2023,
+      "release_month": 12,
+      "role": "Assaulter",
+      "line": 4,
+      "raw_English": "Increases water, fire, and earth chakra allies' avoid control by 25%, avoid injury by 40%, and attack by 30%.",
+      "message_id": "1354135498741911574",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1354135498741911574",
+      "raw_English_file": "Assaulter\\Hashirama-Madara\\sources\\1354135498741911574-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "avoid control",
+          "canonical_concept": "CC Resistance",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "resolved_review_item": "R2023-04",
+          "evidence": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases water, fire, and earth chakra allies' avoid control by 25%, avoid injury by 40%, and attack by 30%.",
+        "roles": [],
+        "natures": [
+          "WATER",
+          "FIRE",
+          "EARTH"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases water, fire, and earth chakra allies' avoid control by 25%, avoid injury by 40%, and attack by 30%."
+      },
+      "stat_modifiers_confirmed": [
+        {
+          "raw_term": "avoid control",
+          "canonical_concept": "CC Resistance",
+          "identity": "stat:control_resistance",
+          "delta_percentage_points": 25,
+          "target_natures": [
+            "WATER",
+            "FIRE",
+            "EARTH"
+          ],
+          "target_side": "ALLY",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "resolved_review_items": [
+        "R2023-04"
+      ],
+      "reconciliation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      }
+    },
+    {
+      "ninja": "Hashirama-Madara",
+      "release_year": 2023,
+      "release_month": 12,
+      "role": "Assaulter",
+      "line": 5,
+      "raw_English": "Decreases enemies' attack and defenses by 30%, and punch rate by 45%.",
+      "message_id": "1354135498741911574",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1354135498741911574",
+      "raw_English_file": "Assaulter\\Hashirama-Madara\\sources\\1354135498741911574-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Decreases enemies' attack and defenses by 30%, and punch rate by 45%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Decreases enemies' attack and defenses by 30%, and punch rate by 45%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Hashirama-Madara",
+      "release_year": 2023,
+      "release_month": 12,
+      "role": "Assaulter",
+      "line": 6,
+      "raw_English": "Increases ally vanguard and assaulters' physical defense shield by 60%, and supporters' strategy defense shield by 60%.",
+      "message_id": "1354135498741911574",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1354135498741911574",
+      "raw_English_file": "Assaulter\\Hashirama-Madara\\sources\\1354135498741911574-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases ally vanguard and assaulters' physical defense shield by 60%, and supporters' strategy defense shield by 60%.",
+        "roles": [
+          "vanguard",
+          "assaulters",
+          "supporters"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "shield": {
+        "base": "RECIPIENT_CORRESPONDING_DEFENSE",
+        "strategy_coefficient_percent": 60,
+        "physical_coefficient_percent": 60,
+        "target_wording": "Increases ally vanguard and assaulters' physical defense shield by 60%, and supporters' strategy defense shield by 60%.",
+        "damage_categories": [
+          "DIRECT",
+          "DoT"
+        ],
+        "placement": "POST_DAMAGE_CALCULATION mitigation",
+        "lifecycle": "WHILE_PROVIDER_NINJA_ACTIVE",
+        "not_FDR_or_Defense_stat_modifier": true,
+        "evidence": {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        },
+        "consumed_after_single_hit": false,
+        "independent_fixed_duration": false,
+        "lifecycle_provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md#supplemental-shield-lifecycle",
+          "clarification": "User explicitly confirmed that provider-active lifecycle also applies to Strategy Defense Shield"
+        },
+        "resolved_review_item": "U2022-01"
+      },
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases ally vanguard and assaulters' physical defense shield by 60%, and supporters' strategy defense shield by 60%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Hashirama-Madara",
+      "release_year": 2023,
+      "release_month": 12,
+      "role": "Assaulter",
+      "line": 7,
+      "raw_English": "Every 10% self hp loss increases all allies' attack and defenses by 8%.",
+      "message_id": "1354135498741911574",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1354135498741911574",
+      "raw_English_file": "Assaulter\\Hashirama-Madara\\sources\\1354135498741911574-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Every 10% self hp loss increases all allies' attack and defenses by 8%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "dynamic_threshold": {
+        "threshold_percent_MAX_HP": 10,
+        "active_count": "floor(100*(MAX_HP-CURRENT_HP)/MAX_HP/10)",
+        "recalculate_after_healing": true,
+        "permanent_historical_stacks": false,
+        "target": "ALL_ALLIES",
+        "per_threshold": {
+          "Attack_percent": 8,
+          "Defense_percent": 8
+        },
+        "knowledge_status": "USER_CONFIRMED_CURRENT + kit source coefficients"
+      },
+      "trigger": {
+        "source_wording": "WHILE_CURRENT_HP_THRESHOLD_MET",
+        "exact_raw_clause": "Every 10% self hp loss increases all allies' attack and defenses by 8%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Hashirama-Madara",
+      "release_year": 2023,
+      "release_month": 12,
+      "role": "Assaulter",
+      "line": 8,
+      "raw_English": "Immune to 55% control rate, 150% reflect rate, s-super dodge, death seed, fury reduction, poisonous wind, and weakened state.",
+      "message_id": "1354135498741911574",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1354135498741911574",
+      "raw_English_file": "Assaulter\\Hashirama-Madara\\sources\\1354135498741911574-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "150% reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "current_application_identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "s-super dodge",
+          "canonical_concept": "S-Super Dodge",
+          "current_application_identity": "status:s_super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "weakened state",
+          "canonical_concept": "Weakened State",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "poisonous wind",
+          "canonical_concept": "Poisonous Wind",
+          "current_application_identity": "status:poisonous_wind",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "current_application_identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "55% control rate",
+          "canonical_concept": "CC Resistance",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "magnitude_percentage_points": 55,
+          "evidence": "Existing Immune to X% control rate alias."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Immune to 55% control rate, 150% reflect rate, s-super dodge, death seed, fury reduction, poisonous wind, and weakened state.",
+        "roles": [],
+        "natures": [
+          "WIND"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Immune to 55% control rate, 150% reflect rate, s-super dodge, death seed, fury reduction, poisonous wind, and weakened state."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Hashirama-Madara",
+      "release_year": 2023,
+      "release_month": 12,
+      "role": "Assaulter",
+      "line": 11,
+      "raw_English": "Talent Awakening 1: Seal of Reconciliation",
+      "message_id": "1354135498741911574",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1354135498741911574",
+      "raw_English_file": "Assaulter\\Hashirama-Madara\\sources\\1354135498741911574-raw-English.txt",
+      "section": "AWAKENING",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Hashirama-Madara",
+      "release_year": 2023,
+      "release_month": 12,
+      "role": "Assaulter",
+      "line": 12,
+      "raw_English": "After being attacked, has 30% chance to dispel all allies' debuffs.",
+      "message_id": "1354135498741911574",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1354135498741911574",
+      "raw_English_file": "Assaulter\\Hashirama-Madara\\sources\\1354135498741911574-raw-English.txt",
+      "section": "AWAKENING",
+      "awakening": "Talent Awakening 1: Seal of Reconciliation",
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [
+        {
+          "base_application_chance_percent": 30,
+          "chance_scope": "PER_TARGET",
+          "effect": "CLEANSE_DEBUFFS",
+          "eligible_targets": "ALL_ALLIES",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "targets": {
+        "raw_wording": "After being attacked, has 30% chance to dispel all allies' debuffs.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "AFTER_BEING_ATTACKED",
+        "exact_raw_clause": "After being attacked, has 30% chance to dispel all allies' debuffs."
+      },
+      "cleanse_or_dispel": {
+        "category": "CLEANSE_DEBUFFS",
+        "target_wording": "After being attacked, has 30% chance to dispel all allies' debuffs.",
+        "not_Expel_Dispel_CC_identity": true
+      },
+      "resolved_review_items": [
+        "R2023-01"
+      ],
+      "reconciliation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      }
+    },
+    {
+      "ninja": "Hashirama-Madara",
+      "release_year": 2023,
+      "release_month": 12,
+      "role": "Assaulter",
+      "line": 16,
+      "raw_English": "Immortal Technique: Susanoo Senju Fall",
+      "message_id": "1354135498741911574",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1354135498741911574",
+      "raw_English_file": "Assaulter\\Hashirama-Madara\\sources\\1354135498741911574-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Hashirama-Madara",
+      "release_year": 2023,
+      "release_month": 12,
+      "role": "Assaulter",
+      "line": 17,
+      "raw_English": "Attacks enemies with 350% growth rate.",
+      "message_id": "1354135498741911574",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1354135498741911574",
+      "raw_English_file": "Assaulter\\Hashirama-Madara\\sources\\1354135498741911574-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Attacks enemies with 350% growth rate.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "damage_component": {
+        "category": "DIRECT",
+        "coefficient_percent": 350,
+        "basis": "NORMAL_OFFENSIVE_BASIS",
+        "target_wording": "Attacks enemies with 350% growth rate.",
+        "coefficient_is_skill_growth_not_a_stat": true
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Attacks enemies with 350% growth rate."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Hashirama-Madara",
+      "release_year": 2023,
+      "release_month": 12,
+      "role": "Assaulter",
+      "line": 18,
+      "raw_English": "Deals 40% penetration damage.",
+      "message_id": "1354135498741911574",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1354135498741911574",
+      "raw_English_file": "Assaulter\\Hashirama-Madara\\sources\\1354135498741911574-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Deals 40% penetration damage.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "damage_component": {
+        "category": "PIERCE",
+        "coefficient_percent": 40,
+        "basis": "ATTACK_OF_ATTACKER",
+        "timing": "IMMEDIATE_ON_ATTACK",
+        "target": "ALL_ENEMIES",
+        "knowledge_status": "SOURCE_EXPLICIT + GUIDE_CONFIRMED",
+        "no_U2022_02_arithmetic_assumption": true,
+        "target_knowledge": "USER_CONFIRMED_CURRENT",
+        "additional_skill_damage_component": true,
+        "not_second_hit": true,
+        "provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Deals 40% penetration damage."
+      },
+      "resolved_review_items": [
+        "R2023-08"
+      ],
+      "reconciliation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      }
+    },
+    {
+      "ninja": "Hashirama-Madara",
+      "release_year": 2023,
+      "release_month": 12,
+      "role": "Assaulter",
+      "line": 19,
+      "raw_English": "80% rate to imprison enemies.",
+      "message_id": "1354135498741911574",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1354135498741911574",
+      "raw_English_file": "Assaulter\\Hashirama-Madara\\sources\\1354135498741911574-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "imprison",
+          "canonical_concept": "Imprison",
+          "current_application_identity": "status:imprison",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "80% rate to imprison enemies.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "duration_normalized": {
+        "rounds": 2,
+        "source_duration": "OMITTED",
+        "evidence": "C2021-13 USER_CONFIRMED historical applied-effect default; explicit source overrides."
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "80% rate to imprison enemies."
+      },
+      "CC_applications": [
+        {
+          "status": "Imprison",
+          "base_application_chance_percent": 80,
+          "scope": "PER_TARGET",
+          "independent_from_other_CC_rolls": true,
+          "target_wording": "80% rate to imprison enemies.",
+          "duration_rounds": 2,
+          "duration_source": "USER_CONFIRMED_DEFAULT_2",
+          "evidence": "Source probability + C2020-05 USER_CONFIRMED independent CC checks."
+        }
+      ],
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Hashirama-Madara",
+      "release_year": 2023,
+      "release_month": 12,
+      "role": "Assaulter",
+      "line": 20,
+      "raw_English": "90% rate to freeze 1 random enemy.",
+      "message_id": "1354135498741911574",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1354135498741911574",
+      "raw_English_file": "Assaulter\\Hashirama-Madara\\sources\\1354135498741911574-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "freeze",
+          "canonical_concept": "Freeze",
+          "current_application_identity": "status:freeze",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "90% rate to freeze 1 random enemy.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [
+          1
+        ],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "duration_normalized": {
+        "rounds": 2,
+        "source_duration": "OMITTED",
+        "evidence": "C2021-13 USER_CONFIRMED historical applied-effect default; explicit source overrides."
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "90% rate to freeze 1 random enemy."
+      },
+      "CC_applications": [
+        {
+          "status": "Freeze",
+          "base_application_chance_percent": 90,
+          "scope": "PER_TARGET",
+          "independent_from_other_CC_rolls": true,
+          "target_wording": "90% rate to freeze 1 random enemy.",
+          "duration_rounds": 2,
+          "duration_source": "USER_CONFIRMED_DEFAULT_2",
+          "evidence": "Source probability + C2020-05 USER_CONFIRMED independent CC checks."
+        }
+      ],
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Hashirama-Madara",
+      "release_year": 2023,
+      "release_month": 12,
+      "role": "Assaulter",
+      "line": 21,
+      "raw_English": "Heals all allies with 100% rate.",
+      "message_id": "1354135498741911574",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1354135498741911574",
+      "raw_English_file": "Assaulter\\Hashirama-Madara\\sources\\1354135498741911574-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Heals all allies with 100% rate.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "healing": {
+        "coefficient_percent": 100,
+        "base": "SOURCE_ATTACK",
+        "target": "ALL_ALLIES",
+        "application_chances_separate": [],
+        "not_Healing_Rate_stat": true,
+        "knowledge_status": "SOURCE_EXPLICIT + USER_CONFIRMED"
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Heals all allies with 100% rate."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Hashirama-Madara",
+      "release_year": 2023,
+      "release_month": 12,
+      "role": "Assaulter",
+      "line": 22,
+      "raw_English": "2 random enemies enter 90% rate healing reduction for 2 rounds.",
+      "message_id": "1354135498741911574",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1354135498741911574",
+      "raw_English_file": "Assaulter\\Hashirama-Madara\\sources\\1354135498741911574-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "2 random enemies enter 90% rate healing reduction for 2 rounds.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [
+          2
+        ],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "healing_suppression": {
+        "status_family": "Untreatment State / Heal Forbid",
+        "strength_percent": 90,
+        "duration_rounds": 2,
+        "application_chance": "90% is strength, not application chance",
+        "not_Healing_Rate_stat": true,
+        "knowledge_status": "USER_CONFIRMED pilot configured healing prohibition"
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "2 random enemies enter 90% rate healing reduction for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Hashirama-Madara",
+      "release_year": 2023,
+      "release_month": 12,
+      "role": "Assaulter",
+      "line": 23,
+      "raw_English": "30% chance to put self and ally Hashiramas into shielding state for 2 rounds.",
+      "message_id": "1354135498741911574",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1354135498741911574",
+      "raw_English_file": "Assaulter\\Hashirama-Madara\\sources\\1354135498741911574-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "shielding state",
+          "canonical_concept": "Position Interchange",
+          "current_application_identity": "status:position_interchange",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [
+        {
+          "base_application_chance_percent": 30,
+          "chance_scope": "PER_TARGET",
+          "effect": "Shielding State",
+          "eligible_targets": "SELF_AND_ELIGIBLE_ALLY_HASHIRAMAS",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "targets": {
+        "raw_wording": "30% chance to put self and ally Hashiramas into shielding state for 2 rounds.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [
+        "R2023-03"
+      ],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "30% chance to put self and ally Hashiramas into shielding state for 2 rounds."
+      },
+      "paired_roll_relationship": {
+        "relationship": "INDEPENDENT_ROLLS",
+        "effects_lines": [
+          23,
+          24
+        ],
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      },
+      "named_family_eligibility": {
+        "confirmed_examples_reference": "batches/2023/reconciliation/named-family-membership.json",
+        "exhaustive": false,
+        "unlisted_membership": "UNKNOWN",
+        "automatic_all_versions_rule": false,
+        "review_item": "R2023-03",
+        "provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      },
+      "resolved_review_items": [
+        "R2023-01",
+        "R2023-02"
+      ],
+      "reconciliation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      }
+    },
+    {
+      "ninja": "Hashirama-Madara",
+      "release_year": 2023,
+      "release_month": 12,
+      "role": "Assaulter",
+      "line": 24,
+      "raw_English": "40% chance to put ally supporters and Madaras into super dodge for 2 rounds.",
+      "message_id": "1354135498741911574",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1354135498741911574",
+      "raw_English_file": "Assaulter\\Hashirama-Madara\\sources\\1354135498741911574-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "super dodge",
+          "canonical_concept": "Super Dodge",
+          "current_application_identity": "status:super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [
+        {
+          "base_application_chance_percent": 40,
+          "chance_scope": "PER_TARGET",
+          "effect": "Super Dodge",
+          "eligible_targets": "ELIGIBLE_ALLY_SUPPORTERS_OR_MADARAS",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "targets": {
+        "raw_wording": "40% chance to put ally supporters and Madaras into super dodge for 2 rounds.",
+        "roles": [
+          "supporters"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [
+        "R2023-03"
+      ],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "40% chance to put ally supporters and Madaras into super dodge for 2 rounds."
+      },
+      "paired_roll_relationship": {
+        "relationship": "INDEPENDENT_ROLLS",
+        "effects_lines": [
+          23,
+          24
+        ],
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      },
+      "named_family_eligibility": {
+        "confirmed_examples_reference": "batches/2023/reconciliation/named-family-membership.json",
+        "exhaustive": false,
+        "unlisted_membership": "UNKNOWN",
+        "automatic_all_versions_rule": false,
+        "review_item": "R2023-03",
+        "provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      },
+      "resolved_review_items": [
+        "R2023-01"
+      ],
+      "reconciliation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      }
+    },
+    {
+      "ninja": "Hashirama-Madara",
+      "release_year": 2023,
+      "release_month": 12,
+      "role": "Assaulter",
+      "line": 25,
+      "raw_English": "Increases ally supporters' defenses by 60% for 2 rounds.",
+      "message_id": "1354135498741911574",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1354135498741911574",
+      "raw_English_file": "Assaulter\\Hashirama-Madara\\sources\\1354135498741911574-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases ally supporters' defenses by 60% for 2 rounds.",
+        "roles": [
+          "supporters"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Increases ally supporters' defenses by 60% for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Hashirama-Madara",
+      "release_year": 2023,
+      "release_month": 12,
+      "role": "Assaulter",
+      "line": 26,
+      "raw_English": "Ally assaulters enter pyroblast for 2 rounds.",
+      "message_id": "1354135498741911574",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1354135498741911574",
+      "raw_English_file": "Assaulter\\Hashirama-Madara\\sources\\1354135498741911574-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "pyroblast",
+          "canonical_concept": "Pyroblast State",
+          "current_application_identity": "status:pyroblast",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Ally assaulters enter pyroblast for 2 rounds.",
+        "roles": [
+          "assaulters"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Ally assaulters enter pyroblast for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Hashirama-Madara",
+      "release_year": 2023,
+      "release_month": 12,
+      "role": "Assaulter",
+      "line": 27,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1354135498741911574",
+      "message_link": "https://discord.com/channels/606786856411201566/1351943486869344297/1354135498741911574",
+      "raw_English_file": "Assaulter\\Hashirama-Madara\\sources\\1354135498741911574-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Restores 68 self fury, 30 for allies.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Restores 68 self fury, 30 for allies."
+      },
+      "Fury_resource_effect": {
+        "exact_raw_wording": "Restores 68 self fury, 30 for allies.",
+        "instant_resource_change": true,
+        "no_reset_consumption_rule_inferred": true
+      },
+      "resolved_review_items": []
+    }
+  ],
+  "carried_residual_items": [],
+  "review_provenance": {
+    "semantic_reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "administrative_acceptance": "ACCEPTED",
+    "date": "2026-10-02",
+    "evidence": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    }
+  },
+  "classification_policy": "Existing catalogue stats AND statuses lists read separately; existing identities only, no newly created ids.",
+  "resolved_review_items": [
+    "R2023-01",
+    "R2023-02",
+    "R2023-04",
+    "R2023-08"
+  ],
+  "reconciliation": {
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "date": "2026-10-02",
+    "user_acceptance": "ACCEPTED",
+    "knowledge_status": "USER_CONFIRMED_CURRENT",
+    "provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    },
+    "history_snapshot": "batches/2023/reconciliation/before/Assaulter\\Hashirama-Madara\\manifest.json",
+    "active_review_questions": [
+      "R2023-03"
+    ],
+    "blocking_review_questions": 0,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "source_issues_preserved": true,
+    "no_application_import": true,
+    "acceptance_provenance": "batches/2023/acceptance/USER-ACCEPTANCE.json"
+  },
+  "reviewed_at": "2026-10-02"
+}

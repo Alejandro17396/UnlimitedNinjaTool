@@ -1,0 +1,3382 @@
+{
+  "release_month": 2,
+  "release_year": 2024,
+  "release_order_name": "Ōtsutsuki Jigen",
+  "intake_name": "Ōtsutsuki Jigen",
+  "role": "Assaulter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "release_order_source": {
+    "channel": "release-order",
+    "channel_id": "1058103959115546755",
+    "message_id": "1428457505922748537",
+    "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+    "posted_at": "2025-10-16T19:00:08.869Z",
+    "capture_scope": "January–December 2024 excerpt",
+    "capture_method": "Read-only rendered Discord DOM. Raw English wording and spellings retained; accessibility comma separator lines excluded.",
+    "raw_file": "batches\\2024\\research\\Release Order 2024 raw English.txt",
+    "raw_sha256": "debfa4fbcb8064b7a516c6eab0b1eee0ea9af64d3f955c86636cb1fd99a3bd4a"
+  },
+  "source_messages": [
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351944185657163776",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "posted_at": "2025-03-25T16:40:45.965Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351944185657163776",
+      "message_id": "1356382113305333882",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1356382113305333882",
+      "posted_at": "2025-03-31T21:38:16.173Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351944185657163776",
+      "message_id": "1356382153516122212",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1356382153516122212",
+      "posted_at": "2025-03-31T21:38:25.76Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "Jigen_Big_Grid.png",
+      "relative_path": "sources\\Jigen_Big_Grid.png",
+      "message_id": "1356382113305333882",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1356382113305333882",
+      "posted_at": "2025-03-31T21:38:16.173Z",
+      "attachment_id": "1356382113406128248",
+      "download_url": "https://cdn.discordapp.com/attachments/1351944185657163776/1356382113406128248/Jigen_Big_Grid.png?ex=6ac0cd08&is=6abf7b88&hm=08d6551f73b34059a2ea3008d40149e42ffab2e13abb1117b766e83eb8a9f849&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351944185657163776/1356382113406128248/Jigen_Big_Grid.png",
+      "sha256": "9b52f56aeea733a4be73c053d1c570acff17871f0136faf05490aa3934084ce6",
+      "bytes": 141558,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Jigen_Big_Grid.png",
+      "format": "PNG",
+      "width": 393,
+      "height": 383,
+      "frames": 1
+    },
+    {
+      "filename": "Jigen.gif",
+      "relative_path": "skill\\Jigen.gif",
+      "message_id": "1356382153516122212",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1356382153516122212",
+      "posted_at": "2025-03-31T21:38:25.76Z",
+      "attachment_id": "1356382152954089502",
+      "download_url": "https://cdn.discordapp.com/attachments/1351944185657163776/1356382152954089502/Jigen.gif?ex=6ac0cd11&is=6abf7b91&hm=6a22367f3644eff3763d9124560c4ccd5dfedc751f37d39c0344fe911c1b6916&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351944185657163776/1356382152954089502/Jigen.gif",
+      "sha256": "a54f36f8640f05633fb382519c85d073588790b24e2858b366ca5332066c0d37",
+      "bytes": 17411708,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Jigen.gif",
+      "format": "GIF",
+      "width": 1000,
+      "height": 520,
+      "frames": 190
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-14",
+    "DG-18",
+    "DG-26",
+    "DG-33",
+    "DG-38"
+  ],
+  "source_issues": [
+    "S2024-01",
+    "S2024-04",
+    "S2024-09",
+    "S2024-10"
+  ],
+  "thread_name": "Ōtsutsuki Jigen",
+  "thread_id": "1351944185657163776",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900295592017944",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1354132916912914453",
+      "postedAt": "2025-03-25T16:40:45.965Z",
+      "downloads": [],
+      "messageLink": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "sources\\1354132916912914453-raw-English.txt",
+      "sha256": "bcd152fa4ad0698a2e375afd5ebe910c5dfafd2cde318580bc8c9f3836ca0a4a",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "knowledge_status": "ACCUMULATED_CONFIRMED",
+      "note": "Raw English source and original assets remain separate. Generic Attack/Defense semantics, explicit duration overrides, source-Attack healing/Pierce/DoT and CC per-target/per-status base chance rules reuse accepted vocabulary."
+    },
+    {
+      "knowledge_status": "PROJECT_EXISTING",
+      "note": "No new application stat/status/effect/alias created. Intake metadata is provisional, not NinjaDefinition."
+    },
+    {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "note": "All seven2024 review items resolved in separate2024 reconciliation. Case-specific scopes, independent relations, selectors, timing and existing Crit Resistance mapping preserve original raw wording. Prior residuals remain unchanged.",
+      "provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in this conversation",
+        "phase": "2024 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+        "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+        "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+        "application_changes_authorized": false
+      }
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900295592017944",
+    "thread_id": "1351944185657163776",
+    "thread_name": "Ōtsutsuki Jigen",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900295592017944/1351944185657163776",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356177709952139346",
+      "postedAt": "2025-03-31T08:06:02.616Z",
+      "excludedLanguage": "Non-English duplicate",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351944185657163776/1356177709952139346"
+    },
+    {
+      "messageId": "1356177714444370001",
+      "postedAt": "2025-03-31T08:06:03.687Z",
+      "excludedLanguage": "Non-English duplicate",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351944185657163776/1356177714444370001"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1: Wedge·Absorption"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "Normal_Skill": "FOUND",
+    "core_source_set": "COMPLETE",
+    "complete_core_definition": "English primary kit + base/stats card + talents/awakening effects + original image + original GIF + extracted portrait. Does not imply every omitted parameter or Normal Skill description is known."
+  },
+  "portrait": {
+    "relative_path": "portrait\\Ōtsutsuki Jigen-portrait.png",
+    "sha256": "d8c5b546523a9d6fc6250cda56ba1cb37e2903f4006ddcbb431884bf42b2fcf0",
+    "source_asset": "sources\\Jigen_Big_Grid.png",
+    "source_sha256": "9b52f56aeea733a4be73c053d1c570acff17871f0136faf05490aa3934084ce6",
+    "source_message": "https://discord.com/channels/606786856411201566/1351944185657163776/1356382113305333882",
+    "crop_box_xyxy": [
+      31,
+      29,
+      103,
+      94
+    ],
+    "dimensions": [
+      72,
+      65
+    ],
+    "derivation": "Exact pixel crop, individually inspected source layout; original unchanged.",
+    "status": "EXTRACTED"
+  },
+  "base_information": {
+    "card_name": "Jigen",
+    "Type": "Taijutsu",
+    "Formation": "Assaulter",
+    "Rating": "SR",
+    "Source": "Other",
+    "raw_English_description": "Jigen is a monk from ancient times. Otsutsuki Ishiki was sneak-attacked by Otsutsuki Kaguya, and when he was about to die, he parasitized the body of Ci Xian who was passing by, and controlled his consciousness, which also allowed Ci Xian to survive for thousands of years.",
+    "evidence": "sources\\Jigen_Big_Grid.png",
+    "source_sha256": "9b52f56aeea733a4be73c053d1c570acff17871f0136faf05490aa3934084ce6",
+    "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1356382113305333882",
+    "capture_method": "Manual visual reading of original card. No correction of apparent source defects."
+  },
+  "stats": {
+    "Force": {
+      "value": 44000,
+      "Growth Rate": 44,
+      "source_asset": "sources\\Jigen_Big_Grid.png",
+      "source_sha256": "9b52f56aeea733a4be73c053d1c570acff17871f0136faf05490aa3934084ce6"
+    },
+    "Chakra": {
+      "value": 22000,
+      "Growth Rate": 22,
+      "source_asset": "sources\\Jigen_Big_Grid.png",
+      "source_sha256": "9b52f56aeea733a4be73c053d1c570acff17871f0136faf05490aa3934084ce6"
+    },
+    "Agility": {
+      "value": 42000,
+      "Growth Rate": 42,
+      "source_asset": "sources\\Jigen_Big_Grid.png",
+      "source_sha256": "9b52f56aeea733a4be73c053d1c570acff17871f0136faf05490aa3934084ce6"
+    },
+    "HP": {
+      "value": 420000,
+      "Growth Rate": 42,
+      "source_asset": "sources\\Jigen_Big_Grid.png",
+      "source_sha256": "9b52f56aeea733a4be73c053d1c570acff17871f0136faf05490aa3934084ce6"
+    }
+  },
+  "card_titles": {
+    "Talent": "Pupil Technique",
+    "Skill": "WedgeMahakala",
+    "role_message_skill_title": "Wedge·Mahakala",
+    "source": "sources\\Jigen_Big_Grid.png",
+    "labels_may_be_clipped": false
+  },
+  "name_variants": {
+    "release_order": "Ōtsutsuki Jigen",
+    "role_thread": "Ōtsutsuki Jigen",
+    "card": "Jigen",
+    "scope": "Same release verified through its role thread and attached card; no general character-family eligibility inference."
+  },
+  "card_transcription": {
+    "file": "sources\\main-image-English-transcription.txt",
+    "sha256": "3cd03febe282830f1d403d241d27103003586d3a2c37f9d23adbf8ea1af0411f",
+    "source_asset": "sources\\Jigen_Big_Grid.png",
+    "kind": "MANUAL_DERIVATIVE_TRANSCRIPTION",
+    "raw_source_unchanged": true
+  },
+  "structured_extraction": [
+    {
+      "ninja": "Ōtsutsuki Jigen",
+      "release_year": 2024,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 1,
+      "raw_English": "Pupil Technique",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "Assaulter\\Ōtsutsuki Jigen\\sources\\1354132916912914453-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Pupil Technique",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Ōtsutsuki Jigen",
+      "release_year": 2024,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 2,
+      "raw_English": "Increases self agility, force, and hp (60%), 86% speed, 80% damage rate, and 60% avoid injury.",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "Assaulter\\Ōtsutsuki Jigen\\sources\\1354132916912914453-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Pupil Technique",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "category": "STAT",
+          "current_application_identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "force",
+          "canonical_concept": "Force",
+          "category": "STAT",
+          "current_application_identity": "stat:force",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases self agility, force, and hp (60%), 86% speed, 80% damage rate, and 60% avoid injury.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          60.0,
+          86.0,
+          80.0,
+          60.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Agility",
+                "Force",
+                "HP"
+              ],
+              "source_percent": 60,
+              "operation": "INCREASE",
+              "unit": "SOURCE_PERCENT",
+              "source_group_parentheses": true
+            },
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 86,
+              "operation": "INCREASE",
+              "raw_segment": "86% speed",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 80,
+              "operation": "INCREASE",
+              "raw_segment": "80% damage rate",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Avoid Injury Rate"
+              ],
+              "source_percent": 60,
+              "operation": "INCREASE",
+              "raw_segment": "60% avoid injury",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases self agility, force, and hp (60%), 86% speed, 80% damage rate, and 60% avoid injury.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "SELF"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Ōtsutsuki Jigen",
+      "release_year": 2024,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 116%, damage rate by 30%, final damage by 30%, and hp by 45%.",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "Assaulter\\Ōtsutsuki Jigen\\sources\\1354132916912914453-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Pupil Technique",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "final damage",
+          "canonical_concept": "Final Damage",
+          "category": "STAT",
+          "current_application_identity": "stat:final_damage",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases all allies' speed by 116%, damage rate by 30%, final damage by 30%, and hp by 45%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          116.0,
+          30.0,
+          30.0,
+          45.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 116,
+              "operation": "INCREASE",
+              "raw_segment": " all allies' speed by 116%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", damage rate by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Final Damage"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", final damage by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "HP"
+              ],
+              "source_percent": 45,
+              "operation": "INCREASE",
+              "raw_segment": ", and hp by 45%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases all allies' speed by 116%, damage rate by 30%, final damage by 30%, and hp by 45%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Ōtsutsuki Jigen",
+      "release_year": 2024,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 4,
+      "raw_English": "Increases water, earth, and thunder chakra allies' control resistance by 25%, attack by 30%, and resistance to ignore defense by 30%.",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "Assaulter\\Ōtsutsuki Jigen\\sources\\1354132916912914453-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Pupil Technique",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "resistance to ignore defense",
+          "canonical_concept": "Resistance to Ignore Defense",
+          "category": "STAT",
+          "current_application_identity": "stat:resistance_to_ignore_defense",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "control resistance",
+          "canonical_concept": "CC Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases water, earth, and thunder chakra allies' control resistance by 25%, attack by 30%, and resistance to ignore defense by 30%.",
+        "roles": [],
+        "nature_union": [
+          "Water",
+          "Earth",
+          "Thunder"
+        ],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          25.0,
+          30.0,
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "CC Resistance"
+              ],
+              "source_percent": 25,
+              "operation": "INCREASE",
+              "raw_segment": " water, earth, and thunder chakra allies' control resistance by 25%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", attack by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Resistance to Ignore Defense"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", and resistance to ignore defense by 30%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases water, earth, and thunder chakra allies' control resistance by 25%, attack by 30%, and resistance to ignore defense by 30%.",
+            "roles": [],
+            "nature_union": [
+              "Water",
+              "Earth",
+              "Thunder"
+            ],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-01"
+      ]
+    },
+    {
+      "ninja": "Ōtsutsuki Jigen",
+      "release_year": 2024,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 5,
+      "raw_English": "Decreases enemies' attack by 30%, and punch rate by 45%.",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "Assaulter\\Ōtsutsuki Jigen\\sources\\1354132916912914453-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Pupil Technique",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "punch rate",
+          "canonical_concept": "Punch Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:punch_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases enemies' attack by 30%, and punch rate by 45%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          30.0,
+          45.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 30,
+              "operation": "DECREASE",
+              "raw_segment": " enemies' attack by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Punch Rate"
+              ],
+              "source_percent": 45,
+              "operation": "DECREASE",
+              "raw_segment": ", and punch rate by 45%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases enemies' attack by 30%, and punch rate by 45%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "domain_gaps": [
+        "DG-01",
+        "DG-14"
+      ]
+    },
+    {
+      "ninja": "Ōtsutsuki Jigen",
+      "release_year": 2024,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 6,
+      "raw_English": "After being attacked, cleanses self debuffs and 30% chance to dispel 2 random enemies' buffs.",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "Assaulter\\Ōtsutsuki Jigen\\sources\\1354132916912914453-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Pupil Technique",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "2024_user_confirmation": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in this conversation",
+          "phase": "2024 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+          "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+          "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+          "application_changes_authorized": false
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "After being attacked, cleanses self debuffs and 30% chance to dispel 2 random enemies' buffs.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ENEMY",
+            "raw": "2 random enemies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY",
+        "selector": "TWO_RANDOM_ENEMIES",
+        "selection_timing": "AFTER_SUCCESSFUL_ROLL"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "AFTER_SOURCE_IS_ATTACKED",
+      "probabilities": [
+        {
+          "base_chance_percent": 30.0,
+          "chance_scope": "SHARED_ACTIVATION",
+          "origin": "SOURCE_EXPLICIT",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "scope_evidence": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2024 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+            "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+            "application_changes_authorized": false
+          },
+          "selection_timing": "AFTER_SUCCESSFUL_ROLL",
+          "operation_order": [
+            "ROLL_ONCE",
+            "IF_SUCCESS_SELECT_TWO_RANDOM_TARGETS",
+            "APPLY_TO_BOTH"
+          ]
+        }
+      ],
+      "normalized_mechanics": [
+        {
+          "kind": "CLEANSE_DEBUFFS",
+          "target": "SELF",
+          "chance_scope": "DETERMINISTIC",
+          "evidence": "SOURCE_EXPLICIT self cleanse; does not share the30% conditional enemy dispel."
+        },
+        {
+          "kind": "DISPEL_BUFFS",
+          "chance_scope": "SHARED_ACTIVATION",
+          "base_chance_percent": 30,
+          "target": "TWO_RANDOM_ENEMIES",
+          "selection_timing": "AFTER_SUCCESSFUL_ROLL",
+          "operation_order": [
+            "ROLL_ONCE",
+            "IF_SUCCESS_SELECT_TWO_RANDOM_TARGETS",
+            "APPLY_TO_BOTH"
+          ],
+          "not_Expel_CC": true,
+          "scope_evidence": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2024 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+            "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+            "application_changes_authorized": false
+          }
+        }
+      ],
+      "domain_gaps": [
+        "DG-33"
+      ],
+      "resolved_review_items": [
+        "R2024-01"
+      ],
+      "user_clarifications": [
+        {
+          "review_item": "R2024-01",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2024 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+            "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+            "application_changes_authorized": false
+          }
+        }
+      ]
+    },
+    {
+      "ninja": "Ōtsutsuki Jigen",
+      "release_year": 2024,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 7,
+      "raw_English": "Immune to 9% attack reduction, 55% control rate, 150% reflect rate, super dodge, s-super dodge, death seed, poisonous wind, and weakened state.",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "Assaulter\\Ōtsutsuki Jigen\\sources\\1354132916912914453-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Pupil Technique",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "s-super dodge",
+          "source_span": [
+            81,
+            94
+          ],
+          "canonical_concept": "S-Super Dodge",
+          "category": "STATUS",
+          "current_application_identity": "status:s_super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "super dodge",
+          "source_span": [
+            68,
+            79
+          ],
+          "canonical_concept": "Super Dodge",
+          "category": "STATUS",
+          "current_application_identity": "status:super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "CLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "weakened state",
+          "source_span": [
+            128,
+            142
+          ],
+          "canonical_concept": "Weakened State",
+          "category": "STATUS",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "poisonous wind",
+          "source_span": [
+            108,
+            122
+          ],
+          "canonical_concept": "Poisonous Wind",
+          "category": "STATUS",
+          "current_application_identity": "status:poisonous_wind",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": true
+        },
+        {
+          "raw_term": "death seed",
+          "source_span": [
+            96,
+            106
+          ],
+          "canonical_concept": "Death Seed",
+          "category": "STATUS",
+          "current_application_identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "attack reduction",
+          "canonical_concept": "Attack Reduction Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:attack_reduction_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "CC Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Immune to 9% attack reduction, 55% control rate, 150% reflect rate, super dodge, s-super dodge, death seed, poisonous wind, and weakened state.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SOURCE_UNSPECIFIED"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          9.0,
+          55.0,
+          150.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "IMMUNITY_OR_RESISTANCE",
+          "percentage_resistances": [
+            {
+              "raw_term": "attack reduction",
+              "canonical_concept": "Attack Reduction Resistance",
+              "category": "STAT",
+              "current_application_identity": "stat:attack_reduction_resistance",
+              "classification": "KNOWN_ALIAS",
+              "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+            },
+            {
+              "raw_term": "reflect rate",
+              "canonical_concept": "Reflect Resistance",
+              "category": "STAT",
+              "current_application_identity": "stat:reflect_resistance",
+              "classification": "KNOWN_ALIAS",
+              "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+            },
+            {
+              "raw_term": "control rate",
+              "canonical_concept": "CC Resistance",
+              "category": "STAT",
+              "current_application_identity": "stat:control_resistance",
+              "classification": "KNOWN_ALIAS",
+              "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+            }
+          ],
+          "absolute_status_immunities": [
+            "Weakened State",
+            "Poisonous Wind",
+            "Death Seed"
+          ],
+          "attacker_bypass_states": [
+            "S-Super Dodge",
+            "Super Dodge"
+          ],
+          "absolute_mechanic_immunities": [],
+          "bypass_note": "Immune to enemy Super Dodge/S-Super Dodge is the accepted attacking bypass mechanic, not an allied status immunity or Dodge Rate modifier.",
+          "do_not_convert_percent_resistance_to_absolute_state": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Ōtsutsuki Jigen",
+      "release_year": 2024,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 10,
+      "raw_English": "Talent Awakening 1: Wedge·Absorption",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "Assaulter\\Ōtsutsuki Jigen\\sources\\1354132916912914453-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 1: Wedge·Absorption",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Ōtsutsuki Jigen",
+      "release_year": 2024,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 12,
+      "raw_English": "Increases ally Hashirama & Madara's avoid injury by 20%.",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "Assaulter\\Ōtsutsuki Jigen\\sources\\1354132916912914453-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 1: Wedge·Absorption",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [
+        "R2023-03"
+      ],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases ally Hashirama & Madara's avoid injury by 20%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          20.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "AWAKENING_ACTIVE",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Avoid Injury Rate"
+              ],
+              "source_percent": 20,
+              "operation": "INCREASE",
+              "raw_segment": " ally Hashirama & Madara's avoid injury by 20%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases ally Hashirama & Madara's avoid injury by 20%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ],
+      "named_unit_selector_notes": {
+        "raw": "Increases ally Hashirama & Madara's avoid injury by 20%.",
+        "candidate_existing_units": [
+          "Hashirama-Madara",
+          "7th hokage & shadow"
+        ],
+        "candidate_names_not_confirmed_new_aliases": true,
+        "do_not_expand_to_character_families": true,
+        "existing_deferred_question": "R2023-03",
+        "exact_eligibility": "NOT_EXHAUSTIVELY_ENUMERATED"
+      },
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Ōtsutsuki Jigen",
+      "release_year": 2024,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 15,
+      "raw_English": "Sealed Cauldron",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "Assaulter\\Ōtsutsuki Jigen\\sources\\1354132916912914453-raw-English.txt",
+      "section": "NORMAL_SKILL",
+      "section_title": "Sealed Cauldron",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "2024_user_confirmation": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in this conversation",
+          "phase": "2024 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+          "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+          "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+          "application_changes_authorized": false
+        }
+      },
+      "domain_gaps": [
+        "DG-26"
+      ],
+      "acquisition_section": "UNLABELED_ATTACK_SECTION",
+      "skill_variant_evidence": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in this conversation",
+        "phase": "2024 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+        "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+        "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+        "application_changes_authorized": false
+      },
+      "resolved_review_items": [
+        "R2024-03"
+      ],
+      "user_clarifications": [
+        {
+          "review_item": "R2024-03",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2024 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+            "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+            "application_changes_authorized": false
+          }
+        }
+      ]
+    },
+    {
+      "ninja": "Ōtsutsuki Jigen",
+      "release_year": 2024,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 16,
+      "raw_English": "Attacks enemies with 100% growth rate.",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "Assaulter\\Ōtsutsuki Jigen\\sources\\1354132916912914453-raw-English.txt",
+      "section": "NORMAL_SKILL",
+      "section_title": "Sealed Cauldron",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "2024_user_confirmation": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in this conversation",
+          "phase": "2024 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+          "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+          "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+          "application_changes_authorized": false
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Attacks enemies with 100% growth rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          100.0
+        ],
+        "growth_coefficients": [
+          100.0
+        ]
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DIRECT_DAMAGE",
+          "coefficient_percent": 100.0,
+          "basis": "PRIMARY_ATTACK",
+          "targets": {
+            "raw_wording": "Attacks enemies with 100% growth rate.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "coefficient_not_stat": "Skill Growth Rate"
+        }
+      ],
+      "domain_gaps": [],
+      "acquisition_section": "UNLABELED_ATTACK_SECTION",
+      "skill_variant_evidence": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in this conversation",
+        "phase": "2024 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+        "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+        "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+        "application_changes_authorized": false
+      },
+      "resolved_review_items": [
+        "R2024-03"
+      ],
+      "user_clarifications": [
+        {
+          "review_item": "R2024-03",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2024 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+            "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+            "application_changes_authorized": false
+          }
+        }
+      ]
+    },
+    {
+      "ninja": "Ōtsutsuki Jigen",
+      "release_year": 2024,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 17,
+      "raw_English": "Deals 80% penetration damage.",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "Assaulter\\Ōtsutsuki Jigen\\sources\\1354132916912914453-raw-English.txt",
+      "section": "NORMAL_SKILL",
+      "section_title": "Sealed Cauldron",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "2024_user_confirmation": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in this conversation",
+          "phase": "2024 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+          "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+          "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+          "application_changes_authorized": false
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "penetration damage",
+          "canonical_concept": "Pierce Damage",
+          "category": "DAMAGE_COMPONENT",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "Guide Penetration/Pierce lexical pair"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Deals 80% penetration damage.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SOURCE_UNSPECIFIED",
+        "selector": "ALL_ENEMIES"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          80.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "PIERCE_DAMAGE",
+          "coefficient_percent": 80.0,
+          "basis": "SOURCE_ATTACK",
+          "timing": "IMMEDIATE_WHEN_ATTACKING",
+          "target": "ALL_ENEMIES",
+          "target_evidence": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2024 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+            "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+            "application_changes_authorized": false
+          },
+          "resolved_review_item": "R2024-04"
+        }
+      ],
+      "domain_gaps": [],
+      "acquisition_section": "UNLABELED_ATTACK_SECTION",
+      "skill_variant_evidence": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in this conversation",
+        "phase": "2024 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+        "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+        "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+        "application_changes_authorized": false
+      },
+      "resolved_review_items": [
+        "R2024-03",
+        "R2024-04"
+      ],
+      "user_clarifications": [
+        {
+          "review_item": "R2024-03",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2024 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+            "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+            "application_changes_authorized": false
+          }
+        },
+        {
+          "review_item": "R2024-04",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2024 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+            "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+            "application_changes_authorized": false
+          }
+        }
+      ]
+    },
+    {
+      "ninja": "Ōtsutsuki Jigen",
+      "release_year": 2024,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 18,
+      "raw_English": "Incinerates enemies with 70% rate for 2 rounds.",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "Assaulter\\Ōtsutsuki Jigen\\sources\\1354132916912914453-raw-English.txt",
+      "section": "NORMAL_SKILL",
+      "section_title": "Sealed Cauldron",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "2024_user_confirmation": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in this conversation",
+          "phase": "2024 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+          "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+          "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+          "application_changes_authorized": false
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "Incinerates",
+          "source_span": [
+            0,
+            11
+          ],
+          "canonical_concept": "Incinerate",
+          "category": "STATUS",
+          "current_application_identity": "status:incinerate",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "Incinerates enemies with 70% rate for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          70.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DOT_APPLICATION",
+          "identity": "Incinerate",
+          "coefficient_percent": 70,
+          "basis": "SOURCE_ATTACK",
+          "timing": "AFFECTED_TURN_START",
+          "duration_rounds": 2,
+          "removal_policy": "UNCLEANSABLE",
+          "rate_is_coefficient_not_CC_chance": true,
+          "evidence": "Guide DoT meaning, accepted source-Attack coefficient knowledge"
+        },
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Incinerate",
+          "application_identity": "status:incinerate",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Incinerates enemies with 70% rate for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": [],
+      "acquisition_section": "UNLABELED_ATTACK_SECTION",
+      "skill_variant_evidence": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in this conversation",
+        "phase": "2024 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+        "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+        "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+        "application_changes_authorized": false
+      },
+      "resolved_review_items": [
+        "R2024-03"
+      ],
+      "user_clarifications": [
+        {
+          "review_item": "R2024-03",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2024 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+            "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+            "application_changes_authorized": false
+          }
+        }
+      ]
+    },
+    {
+      "ninja": "Ōtsutsuki Jigen",
+      "release_year": 2024,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 19,
+      "raw_English": "Heals all allies with 100% rate.",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "Assaulter\\Ōtsutsuki Jigen\\sources\\1354132916912914453-raw-English.txt",
+      "section": "NORMAL_SKILL",
+      "section_title": "Sealed Cauldron",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "2024_user_confirmation": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in this conversation",
+          "phase": "2024 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+          "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+          "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+          "application_changes_authorized": false
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Heals all allies with 100% rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          100.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DIRECT_HEAL",
+          "coefficient_percent": 100.0,
+          "basis": "APPLIER_ATTACK",
+          "target": "ALL_ALLIES",
+          "not_stat_healing_rate": true,
+          "evidence": "2020 USER_CONFIRMED"
+        }
+      ],
+      "domain_gaps": [
+        "DG-18"
+      ],
+      "acquisition_section": "UNLABELED_ATTACK_SECTION",
+      "skill_variant_evidence": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in this conversation",
+        "phase": "2024 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+        "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+        "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+        "application_changes_authorized": false
+      },
+      "resolved_review_items": [
+        "R2024-03"
+      ],
+      "user_clarifications": [
+        {
+          "review_item": "R2024-03",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2024 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+            "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+            "application_changes_authorized": false
+          }
+        }
+      ]
+    },
+    {
+      "ninja": "Ōtsutsuki Jigen",
+      "release_year": 2024,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 20,
+      "raw_English": "50% chance to make ally assaulters enter superarmor for 2 rounds.",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "Assaulter\\Ōtsutsuki Jigen\\sources\\1354132916912914453-raw-English.txt",
+      "section": "NORMAL_SKILL",
+      "section_title": "Sealed Cauldron",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "2024_user_confirmation": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in this conversation",
+          "phase": "2024 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+          "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+          "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+          "application_changes_authorized": false
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "superarmor",
+          "source_span": [
+            41,
+            51
+          ],
+          "canonical_concept": "Superarmor State",
+          "category": "STATUS",
+          "current_application_identity": "status:superarmor",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "50% chance to make ally assaulters enter superarmor for 2 rounds.",
+        "roles": [
+          "Assaulter"
+        ],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY",
+        "selector": "ALL_ELIGIBLE_ALLY_ASSAULTERS"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          50.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [
+        {
+          "base_chance_percent": 50.0,
+          "chance_scope": "SHARED_ACTIVATION",
+          "origin": "SOURCE_EXPLICIT",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "scope_evidence": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2024 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+            "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+            "application_changes_authorized": false
+          }
+        }
+      ],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Superarmor State",
+          "application_identity": "status:superarmor",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "50% chance to make ally assaulters enter superarmor for 2 rounds.",
+            "roles": [
+              "Assaulter"
+            ],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY",
+            "selector": "ALL_ELIGIBLE_ALLY_ASSAULTERS"
+          },
+          "duration_rounds": 2,
+          "chance_scope": "SHARED_ACTIVATION",
+          "base_application_chance_percent": 50,
+          "scope_evidence": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2024 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+            "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+            "application_changes_authorized": false
+          }
+        }
+      ],
+      "domain_gaps": [
+        "DG-33"
+      ],
+      "resolved_review_items": [
+        "R2024-01",
+        "R2024-03"
+      ],
+      "user_clarifications": [
+        {
+          "review_item": "R2024-01",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2024 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+            "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+            "application_changes_authorized": false
+          }
+        },
+        {
+          "review_item": "R2024-03",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2024 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+            "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+            "application_changes_authorized": false
+          }
+        }
+      ],
+      "acquisition_section": "UNLABELED_ATTACK_SECTION",
+      "skill_variant_evidence": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in this conversation",
+        "phase": "2024 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+        "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+        "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+        "application_changes_authorized": false
+      }
+    },
+    {
+      "ninja": "Ōtsutsuki Jigen",
+      "release_year": 2024,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 21,
+      "raw_English": "Enemy assaulters enter upwind state for 2 rounds.",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "Assaulter\\Ōtsutsuki Jigen\\sources\\1354132916912914453-raw-English.txt",
+      "section": "NORMAL_SKILL",
+      "section_title": "Sealed Cauldron",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "2024_user_confirmation": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in this conversation",
+          "phase": "2024 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+          "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+          "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+          "application_changes_authorized": false
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "upwind",
+          "source_span": [
+            23,
+            29
+          ],
+          "canonical_concept": "Upwind State",
+          "category": "STATUS",
+          "current_application_identity": "status:upwind",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "Enemy assaulters enter upwind state for 2 rounds.",
+        "roles": [
+          "Assaulter"
+        ],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Upwind State",
+          "application_identity": "status:upwind",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Enemy assaulters enter upwind state for 2 rounds.",
+            "roles": [
+              "Assaulter"
+            ],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": [],
+      "acquisition_section": "UNLABELED_ATTACK_SECTION",
+      "skill_variant_evidence": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in this conversation",
+        "phase": "2024 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+        "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+        "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+        "application_changes_authorized": false
+      },
+      "resolved_review_items": [
+        "R2024-03"
+      ],
+      "user_clarifications": [
+        {
+          "review_item": "R2024-03",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2024 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+            "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+            "application_changes_authorized": false
+          }
+        }
+      ]
+    },
+    {
+      "ninja": "Ōtsutsuki Jigen",
+      "release_year": 2024,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 22,
+      "raw_English": "2 random enemies enter weakened state for 2 rounds.",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "Assaulter\\Ōtsutsuki Jigen\\sources\\1354132916912914453-raw-English.txt",
+      "section": "NORMAL_SKILL",
+      "section_title": "Sealed Cauldron",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "2024_user_confirmation": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in this conversation",
+          "phase": "2024 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+          "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+          "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+          "application_changes_authorized": false
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "weakened state",
+          "source_span": [
+            23,
+            37
+          ],
+          "canonical_concept": "Weakened State",
+          "category": "STATUS",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "2 random enemies enter weakened state for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ENEMY",
+            "raw": "2 random enemies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Weakened State",
+          "application_identity": "status:weakened_state",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "2 random enemies enter weakened state for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ENEMY",
+                "raw": "2 random enemies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": [],
+      "acquisition_section": "UNLABELED_ATTACK_SECTION",
+      "skill_variant_evidence": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in this conversation",
+        "phase": "2024 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+        "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+        "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+        "application_changes_authorized": false
+      },
+      "resolved_review_items": [
+        "R2024-03"
+      ],
+      "user_clarifications": [
+        {
+          "review_item": "R2024-03",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2024 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+            "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+            "application_changes_authorized": false
+          }
+        }
+      ]
+    },
+    {
+      "ninja": "Ōtsutsuki Jigen",
+      "release_year": 2024,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 23,
+      "raw_English": "Restores 30 fury for allies except self.",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "Assaulter\\Ōtsutsuki Jigen\\sources\\1354132916912914453-raw-English.txt",
+      "section": "NORMAL_SKILL",
+      "section_title": "Sealed Cauldron",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "2024_user_confirmation": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in this conversation",
+          "phase": "2024 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+          "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+          "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+          "application_changes_authorized": false
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Restores 30 fury for allies except self.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": true,
+        "source_target_side": "SELF_AND_ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "FURY_RESTORATION",
+          "raw_targets_and_amounts": "Restores 30 fury for allies except self.",
+          "amounts": [
+            30
+          ],
+          "avoid_double_counting_self": "Separate self and allies portions retained; no new reset/consumption rule."
+        }
+      ],
+      "domain_gaps": [
+        "DG-26"
+      ],
+      "acquisition_section": "UNLABELED_ATTACK_SECTION",
+      "skill_variant_evidence": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in this conversation",
+        "phase": "2024 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+        "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+        "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+        "application_changes_authorized": false
+      },
+      "resolved_review_items": [
+        "R2024-03"
+      ],
+      "user_clarifications": [
+        {
+          "review_item": "R2024-03",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in this conversation",
+            "phase": "2024 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+            "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+            "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+            "application_changes_authorized": false
+          }
+        }
+      ]
+    },
+    {
+      "ninja": "Ōtsutsuki Jigen",
+      "release_year": 2024,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 26,
+      "raw_English": "Wedge·Mahakala",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "Assaulter\\Ōtsutsuki Jigen\\sources\\1354132916912914453-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Wedge·Mahakala",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Ōtsutsuki Jigen",
+      "release_year": 2024,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 27,
+      "raw_English": "Attacks enemies with 390% growth rate.",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "Assaulter\\Ōtsutsuki Jigen\\sources\\1354132916912914453-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Wedge·Mahakala",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Attacks enemies with 390% growth rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          390.0
+        ],
+        "growth_coefficients": [
+          390.0
+        ]
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DIRECT_DAMAGE",
+          "coefficient_percent": 390.0,
+          "basis": "PRIMARY_ATTACK",
+          "targets": {
+            "raw_wording": "Attacks enemies with 390% growth rate.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "coefficient_not_stat": "Skill Growth Rate"
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Ōtsutsuki Jigen",
+      "release_year": 2024,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 28,
+      "raw_English": "Heals all allies with 100% rate.",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "Assaulter\\Ōtsutsuki Jigen\\sources\\1354132916912914453-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Wedge·Mahakala",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Heals all allies with 100% rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          100.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DIRECT_HEAL",
+          "coefficient_percent": 100.0,
+          "basis": "APPLIER_ATTACK",
+          "target": "ALL_ALLIES",
+          "not_stat_healing_rate": true,
+          "evidence": "2020 USER_CONFIRMED"
+        }
+      ],
+      "domain_gaps": [
+        "DG-18"
+      ]
+    },
+    {
+      "ninja": "Ōtsutsuki Jigen",
+      "release_year": 2024,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 29,
+      "raw_English": "1 random ally enters superarmor for 2 rounds.",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "Assaulter\\Ōtsutsuki Jigen\\sources\\1354132916912914453-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Wedge·Mahakala",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "superarmor",
+          "source_span": [
+            21,
+            31
+          ],
+          "canonical_concept": "Superarmor State",
+          "category": "STATUS",
+          "current_application_identity": "status:superarmor",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "1 random ally enters superarmor for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 1,
+            "side": "ALLY",
+            "raw": "1 random ally"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Superarmor State",
+          "application_identity": "status:superarmor",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "1 random ally enters superarmor for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 1,
+                "side": "ALLY",
+                "raw": "1 random ally"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Ōtsutsuki Jigen",
+      "release_year": 2024,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 30,
+      "raw_English": "2 random allies enter bond state for 2 rounds.",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "Assaulter\\Ōtsutsuki Jigen\\sources\\1354132916912914453-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Wedge·Mahakala",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "bond state",
+          "source_span": [
+            22,
+            32
+          ],
+          "canonical_concept": "Bond State",
+          "category": "STATUS",
+          "current_application_identity": "status:bond",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "2 random allies enter bond state for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ALLY",
+            "raw": "2 random allies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Bond State",
+          "application_identity": "status:bond",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "2 random allies enter bond state for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ALLY",
+                "raw": "2 random allies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Ōtsutsuki Jigen",
+      "release_year": 2024,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 31,
+      "raw_English": "2 random allies enter 10% wind escape for 2 rounds.",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "Assaulter\\Ōtsutsuki Jigen\\sources\\1354132916912914453-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Wedge·Mahakala",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "wind escape",
+          "source_span": [
+            26,
+            37
+          ],
+          "canonical_concept": "Wind Release",
+          "category": "STATUS",
+          "current_application_identity": "status:wind_release",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "2 random allies enter 10% wind escape for 2 rounds.",
+        "roles": [],
+        "nature_union": [
+          "Wind"
+        ],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ALLY",
+            "raw": "2 random allies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          10.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Wind Release",
+          "application_identity": "status:wind_release",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "2 random allies enter 10% wind escape for 2 rounds.",
+            "roles": [],
+            "nature_union": [
+              "Wind"
+            ],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ALLY",
+                "raw": "2 random allies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 2,
+          "configured_magnitude_percent": 10,
+          "semantics": "Configured reduction of incoming enemy Attack contribution; not a chance."
+        }
+      ],
+      "domain_gaps": [
+        "DG-38"
+      ]
+    },
+    {
+      "ninja": "Ōtsutsuki Jigen",
+      "release_year": 2024,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 32,
+      "raw_English": "2 random enemies enter corrosion state for 2 rounds.",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "Assaulter\\Ōtsutsuki Jigen\\sources\\1354132916912914453-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Wedge·Mahakala",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "corrosion",
+          "source_span": [
+            23,
+            32
+          ],
+          "canonical_concept": "Corrosion State",
+          "category": "STATUS",
+          "current_application_identity": "status:corrosion",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "2 random enemies enter corrosion state for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ENEMY",
+            "raw": "2 random enemies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Corrosion State",
+          "application_identity": "status:corrosion",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "2 random enemies enter corrosion state for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ENEMY",
+                "raw": "2 random enemies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Ōtsutsuki Jigen",
+      "release_year": 2024,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 33,
+      "raw_English": "Dispels all enemies' buffs.",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "Assaulter\\Ōtsutsuki Jigen\\sources\\1354132916912914453-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Wedge·Mahakala",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Dispels all enemies' buffs.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DISPEL_BUFFS",
+          "targets": {
+            "raw_wording": "Dispels all enemies' buffs.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "chance_scope": "DETERMINISTIC",
+          "not_Expel_CC": true
+        }
+      ],
+      "domain_gaps": []
+    },
+    {
+      "ninja": "Ōtsutsuki Jigen",
+      "release_year": 2024,
+      "release_month": 2,
+      "role": "Assaulter",
+      "line": 34,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1354132916912914453",
+      "message_link": "https://discord.com/channels/606786856411201566/1351944185657163776/1354132916912914453",
+      "raw_English_file": "Assaulter\\Ōtsutsuki Jigen\\sources\\1354132916912914453-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Wedge·Mahakala",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2023/reconciliation/confirmed-rules.json",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified": "2026-10-02"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified": "2026-10-02"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Restores 68 self fury, 30 for allies.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF_AND_ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "FURY_RESTORATION",
+          "raw_targets_and_amounts": "Restores 68 self fury, 30 for allies.",
+          "amounts": [
+            68,
+            30
+          ],
+          "avoid_double_counting_self": "Separate self and allies portions retained; no new reset/consumption rule."
+        }
+      ],
+      "domain_gaps": [
+        "DG-26"
+      ]
+    }
+  ],
+  "phase": "2024 RECONCILIATION",
+  "reconciliation_status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+  "carried_residual_items": [
+    "R2023-03"
+  ],
+  "skill_structure": {
+    "source_card_Skill_title": "WedgeMahakala",
+    "role_message_Special_title": "Wedge·Mahakala",
+    "Normal_Skill": {
+      "status": "FOUND",
+      "raw_section": "Sealed Cauldron",
+      "source_issue": "S2024-01",
+      "name": "Sealed Cauldron",
+      "interpretation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in this conversation",
+        "phase": "2024 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+        "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+        "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+        "application_changes_authorized": false
+      }
+    },
+    "Special_Skill": {
+      "status": "FOUND",
+      "name": "Wedge·Mahakala",
+      "relationship_of_extra_attack_section": "SEPARATE_NORMAL_AND_SPECIAL_VARIANTS",
+      "interpretation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in this conversation",
+        "phase": "2024 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+        "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+        "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+        "application_changes_authorized": false
+      }
+    },
+    "source_labeling_limit": "The original post did not label Sealed Cauldron Normal Skill; source issue S2024-01 remains."
+  },
+  "asset_reuse": {
+    "pilot_assets_reused": 0,
+    "prior_assets_reused": 0,
+    "notes": "No2024 release is an identical previously acquired pilot release. Guide/Resources text reused by reference only."
+  },
+  "normalization_history": [
+    {
+      "phase": "2024 ACQUISITION",
+      "notes": [
+        {
+          "knowledge_status": "ACCUMULATED_CONFIRMED",
+          "note": "Raw English source and original assets remain separate. Generic Attack/Defense semantics, explicit duration overrides, source-Attack healing/Pierce/DoT and CC per-target/per-status base chance rules reuse accepted vocabulary."
+        },
+        {
+          "knowledge_status": "UNKNOWN",
+          "note": "Non-CC chance scopes and paired-roll relations are not inferred from plural wording. New kit-specific unresolved parameters remain in review ledger."
+        },
+        {
+          "knowledge_status": "PROJECT_EXISTING",
+          "note": "No new application stat/status/effect/alias created. Intake metadata is provisional, not NinjaDefinition."
+        }
+      ],
+      "snapshot": "batches/2024/reconciliation/before/Assaulter\\Ōtsutsuki Jigen\\manifest.json"
+    }
+  ],
+  "resolved_review_items": [
+    "R2024-01",
+    "R2024-03",
+    "R2024-04"
+  ],
+  "reconciliation": {
+    "batch_year": 2024,
+    "phase": "2024 RECONCILIATION",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "new2024_active_review_items": [],
+    "carried_residual_items": [
+      "R2023-03"
+    ],
+    "user_acceptance": "ACCEPTED",
+    "provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in this conversation",
+      "phase": "2024 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "message_id_note": "Conversation message has no externally supplied persistent message ID; do not invent a Discord source.",
+      "evidence_file": "batches/2024/reconciliation/USER-CLARIFICATIONS.md",
+      "scope_policy": "Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.",
+      "application_changes_authorized": false
+    },
+    "resolved_review_items": [
+      "R2024-01",
+      "R2024-03",
+      "R2024-04"
+    ],
+    "acceptance_provenance": "batches/2024/acceptance/USER-ACCEPTANCE.json"
+  },
+  "semantic_review_status": "RECONCILED_WITH_CARRIED_RESIDUALS",
+  "reviewed_at": "2026-10-02",
+  "administrative_acceptance": {
+    "status": "ACCEPTED",
+    "provenance": "batches/2024/acceptance/USER-ACCEPTANCE.json"
+  }
+}

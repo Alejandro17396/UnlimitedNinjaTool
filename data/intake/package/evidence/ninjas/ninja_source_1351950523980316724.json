@@ -1,0 +1,1157 @@
+{
+  "release_month": 11,
+  "release_year": 2023,
+  "release_order_name": "Orochimaru from Boruto",
+  "intake_name": "Orochimaru from Boruto",
+  "role": "Supporter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457505922748537",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+      "posted_at": "2025-10-16T19:00:08.869Z",
+      "capture_scope": "January–December 2023 excerpt",
+      "capture_method": "read-only rendered Discord DOM; accessibility separator-only comma lines excluded",
+      "raw_file": "batches\\2023\\research\\Release Order 2023 raw English.txt",
+      "raw_sha256": "49d2cff4d97b43948b0da78448f20240abf92a07bb887382edd01010be2980bd",
+      "raw_English_line": "Orochimaru from Boruto (November 2023)"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351950523980316724",
+      "message_id": "1352521461784645706",
+      "message_link": "https://discord.com/channels/606786856411201566/1351950523980316724/1352521461784645706",
+      "posted_at": "2025-03-21T05:57:25.123Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351950523980316724",
+      "message_id": "1356304050433294349",
+      "message_link": "https://discord.com/channels/606786856411201566/1351950523980316724/1356304050433294349",
+      "posted_at": "2025-03-31T16:28:04.534Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351950523980316724",
+      "message_id": "1356304070230413495",
+      "message_link": "https://discord.com/channels/606786856411201566/1351950523980316724/1356304070230413495",
+      "posted_at": "2025-03-31T16:28:09.254Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "image.png",
+      "relative_path": "sources\\image.png",
+      "message_id": "1356304050433294349",
+      "message_link": "https://discord.com/channels/606786856411201566/1351950523980316724/1356304050433294349",
+      "posted_at": "2025-03-31T16:28:04.534Z",
+      "attachment_id": "1356304050521510091",
+      "download_url": "https://cdn.discordapp.com/attachments/1351950523980316724/1356304050521510091/image.png?ex=6ac12d14&is=6abfdb94&hm=526e395b6eaf2705d1ee199ecf98dff30fa5c4144bb1d6254d0c7d122d91c6ea&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351950523980316724/1356304050521510091/image.png",
+      "sha256": "f8ff51cfafc47e52e35239428eabf909007720203c1734d83766a697a064d35f",
+      "bytes": 194837,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\image (10).png",
+      "format": "PNG",
+      "width": 393,
+      "height": 387,
+      "frames": 1
+    },
+    {
+      "filename": "orochimaru.gif",
+      "relative_path": "skill\\orochimaru.gif",
+      "message_id": "1356304070230413495",
+      "message_link": "https://discord.com/channels/606786856411201566/1351950523980316724/1356304070230413495",
+      "posted_at": "2025-03-31T16:28:09.254Z",
+      "attachment_id": "1356304069928419449",
+      "download_url": "https://cdn.discordapp.com/attachments/1351950523980316724/1356304069928419449/orochimaru.gif?ex=6ac12d19&is=6abfdb99&hm=2ded9f82b4162eb3418d42617646d8d9fd6d0098dec54b876d6714b1e2cf4455&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351950523980316724/1356304069928419449/orochimaru.gif",
+      "sha256": "e675009139047bc03e514dcd0e0a6e1ef21d74bbaaaff24ac28370cf8247bf29",
+      "bytes": 1980447,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\orochimaru.gif",
+      "format": "GIF",
+      "width": 550,
+      "height": 284,
+      "frames": 75
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-07",
+    "DG-17",
+    "DG-27",
+    "DG-29",
+    "DG-38"
+  ],
+  "source_issues": [
+    "S2023-01",
+    "S2023-04",
+    "S2023-06",
+    "S2023-13"
+  ],
+  "thread_name": "Orochimaru (New Era)",
+  "thread_id": "1351950523980316724",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900359312015431",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1352521461784645706",
+      "postedAt": "2025-03-21T05:57:25.123Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351950523980316724/1352521461784645706",
+      "downloads": [],
+      "raw_English_file": "sources\\1352521461784645706-raw-English.txt",
+      "sha256": "273dd488e9481f7efb0fe2ef50f0356c70540955ab07a141985c761cf24484aa",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "interpretation": "Reanimates once per battle with 60% HP: revival/reanimation mechanic, not a stat; preserve coefficient and do not invent additional resets or Fury retention.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "OR selection uses confirmed 50/50 branch once per activation. Exact grouping of Wind Bound AND Curse Fixation OR Seal / 90% association remains a precise review question.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Lowest HP target uses CURRENT ABSOLUTE HP, with tie behavior UNKNOWN.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Wind Escape 10% explicit coefficient, 2 rounds; incoming Attack-contribution protection, not FDR.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900359312015431",
+    "thread_id": "1351950523980316724",
+    "thread_name": "Orochimaru (New Era)",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900359312015431/1351950523980316724",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "raw_section_headings": [
+    "Talent Awakening 1: Four Black Snakes Formation"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "normal_skill": "MISSING / UNRESOLVED",
+    "full_skill_name": "FOUND",
+    "core_source_set": "COMPLETE",
+    "core_source_set_definition": "English kit + main stats card + original GIF + derived portrait; source omissions still explicit."
+  },
+  "portrait": {
+    "relative_path": "portrait\\Orochimaru from Boruto portrait.png",
+    "sha256": "d423653710d574c13173c3e649ef501baa49e152f594f6d9fcba1c0cae991ed3",
+    "original_relative_path": "sources\\image.png",
+    "original_sha256": "f8ff51cfafc47e52e35239428eabf909007720203c1734d83766a697a064d35f",
+    "original_message_link": "https://discord.com/channels/606786856411201566/1351950523980316724/1356304050433294349",
+    "crop_box_xyxy": [
+      25,
+      31,
+      100,
+      94
+    ],
+    "method": "Lossless derivative crop; coordinates individually selected after visual inspection of each source layout. Original unchanged."
+  },
+  "base_information": {
+    "card_name": "Orochimaru (Boruto)",
+    "Type": "Genjutsu",
+    "Formation": "Support",
+    "Rating": "SR",
+    "Source": "Other",
+    "evidence": "sources\\image.png",
+    "source_sha256": "f8ff51cfafc47e52e35239428eabf909007720203c1734d83766a697a064d35f",
+    "message_link": "https://discord.com/channels/606786856411201566/1351950523980316724/1356304050433294349",
+    "capture_method": "Manual image reading verified with enlarged source stat rows; role additionally demonstrated by role-channel thread."
+  },
+  "stats": {
+    "Force": {
+      "value": 24000,
+      "Growth Rate": 24,
+      "source_asset": "sources\\image.png",
+      "source_sha256": "f8ff51cfafc47e52e35239428eabf909007720203c1734d83766a697a064d35f"
+    },
+    "Chakra": {
+      "value": 38000,
+      "Growth Rate": 38,
+      "source_asset": "sources\\image.png",
+      "source_sha256": "f8ff51cfafc47e52e35239428eabf909007720203c1734d83766a697a064d35f"
+    },
+    "Agility": {
+      "value": 44000,
+      "Growth Rate": 44,
+      "source_asset": "sources\\image.png",
+      "source_sha256": "f8ff51cfafc47e52e35239428eabf909007720203c1734d83766a697a064d35f"
+    },
+    "HP": {
+      "value": 440000,
+      "Growth Rate": 44,
+      "source_asset": "sources\\image.png",
+      "source_sha256": "f8ff51cfafc47e52e35239428eabf909007720203c1734d83766a697a064d35f"
+    }
+  },
+  "card_titles": {
+    "Talent": "Snake-Limb Sclerosis",
+    "Skill": "Naga's Curse",
+    "source_asset": "sources\\image.png",
+    "clipped_or_variant": false
+  },
+  "name_variants": {
+    "Release Order": "Orochimaru from Boruto",
+    "role_thread": "Orochimaru (New Era)",
+    "card": "Orochimaru (Boruto)",
+    "scope": "SOURCE_IDENTITY_VARIATION_ONLY; no global stat/effect aliases"
+  },
+  "skill_structure": {
+    "normal_skill": "MISSING / UNRESOLVED",
+    "special_skill": {
+      "name": "Naga's Curse",
+      "raw_section_title": "Naga's Curse",
+      "evidence": "Primary role message + card Skill field"
+    },
+    "no_arbitrary_simultaneous_variants": true
+  },
+  "structured_extraction": [
+    {
+      "ninja": "Orochimaru from Boruto",
+      "release_year": 2023,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 1,
+      "raw_English": "Snake-limb Sclerosis",
+      "message_id": "1352521461784645706",
+      "message_link": "https://discord.com/channels/606786856411201566/1351950523980316724/1352521461784645706",
+      "raw_English_file": "Supporter\\Orochimaru from Boruto\\sources\\1352521461784645706-raw-English.txt",
+      "section": "TALENT",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Orochimaru from Boruto",
+      "release_year": 2023,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 2,
+      "raw_English": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury.",
+      "message_id": "1352521461784645706",
+      "message_link": "https://discord.com/channels/606786856411201566/1351950523980316724/1352521461784645706",
+      "raw_English_file": "Supporter\\Orochimaru from Boruto\\sources\\1352521461784645706-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "current_application_identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "chakra",
+          "canonical_concept": "Chakra",
+          "current_application_identity": "stat:chakra",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Orochimaru from Boruto",
+      "release_year": 2023,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 116%, health by 40%, final damage by 30%, and attack by 30%.",
+      "message_id": "1352521461784645706",
+      "message_link": "https://discord.com/channels/606786856411201566/1351950523980316724/1352521461784645706",
+      "raw_English_file": "Supporter\\Orochimaru from Boruto\\sources\\1352521461784645706-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "final damage",
+          "canonical_concept": "Final Damage",
+          "current_application_identity": "stat:final_damage",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "health",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases all allies' speed by 116%, health by 40%, final damage by 30%, and attack by 30%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases all allies' speed by 116%, health by 40%, final damage by 30%, and attack by 30%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Orochimaru from Boruto",
+      "release_year": 2023,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 4,
+      "raw_English": "Decreases enemies' block rate by 30%, damage rate by 35%, and vanguard and assaulters' attack by 30%.",
+      "message_id": "1352521461784645706",
+      "message_link": "https://discord.com/channels/606786856411201566/1351950523980316724/1352521461784645706",
+      "raw_English_file": "Supporter\\Orochimaru from Boruto\\sources\\1352521461784645706-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "block rate",
+          "canonical_concept": "Block Rate",
+          "current_application_identity": "stat:block_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Decreases enemies' block rate by 30%, damage rate by 35%, and vanguard and assaulters' attack by 30%.",
+        "roles": [
+          "vanguard",
+          "assaulters"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Decreases enemies' block rate by 30%, damage rate by 35%, and vanguard and assaulters' attack by 30%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Orochimaru from Boruto",
+      "release_year": 2023,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 5,
+      "raw_English": "Once per battle, reanimates with 60% hp.",
+      "message_id": "1352521461784645706",
+      "message_link": "https://discord.com/channels/606786856411201566/1351950523980316724/1352521461784645706",
+      "raw_English_file": "Supporter\\Orochimaru from Boruto\\sources\\1352521461784645706-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Once per battle, reanimates with 60% hp.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "revival": {
+        "max_activations_per_battle": 1,
+        "stated_HP_percent": 60,
+        "additional_Fury_reset_retention_rules": "UNKNOWN",
+        "knowledge_status": "SOURCE_EXPLICIT + existing revival concept",
+        "domain_gap": "DG-07"
+      },
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Once per battle, reanimates with 60% hp."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Orochimaru from Boruto",
+      "release_year": 2023,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 6,
+      "raw_English": "Immune to 150% reflect rate, wind bound, poisonous wind, weakened state, and death seed.",
+      "message_id": "1352521461784645706",
+      "message_link": "https://discord.com/channels/606786856411201566/1351950523980316724/1352521461784645706",
+      "raw_English_file": "Supporter\\Orochimaru from Boruto\\sources\\1352521461784645706-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "150% reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "current_application_identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "weakened state",
+          "canonical_concept": "Weakened State",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "poisonous wind",
+          "canonical_concept": "Poisonous Wind",
+          "current_application_identity": "status:poisonous_wind",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "current_application_identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "wind bound",
+          "canonical_concept": "Wind Bound",
+          "current_application_identity": "status:wind_bound",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Immune to 150% reflect rate, wind bound, poisonous wind, weakened state, and death seed.",
+        "roles": [],
+        "natures": [
+          "WIND"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Immune to 150% reflect rate, wind bound, poisonous wind, weakened state, and death seed."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Orochimaru from Boruto",
+      "release_year": 2023,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 9,
+      "raw_English": "Talent Awakening 1: Four Black Snakes Formation",
+      "message_id": "1352521461784645706",
+      "message_link": "https://discord.com/channels/606786856411201566/1351950523980316724/1352521461784645706",
+      "raw_English_file": "Supporter\\Orochimaru from Boruto\\sources\\1352521461784645706-raw-English.txt",
+      "section": "AWAKENING",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Orochimaru from Boruto",
+      "release_year": 2023,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 10,
+      "raw_English": "Increases wind, earth, and water allies' damage rate by 30%.",
+      "message_id": "1352521461784645706",
+      "message_link": "https://discord.com/channels/606786856411201566/1351950523980316724/1352521461784645706",
+      "raw_English_file": "Supporter\\Orochimaru from Boruto\\sources\\1352521461784645706-raw-English.txt",
+      "section": "AWAKENING",
+      "awakening": "Talent Awakening 1: Four Black Snakes Formation",
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases wind, earth, and water allies' damage rate by 30%.",
+        "roles": [],
+        "natures": [
+          "WATER",
+          "WIND",
+          "EARTH"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases wind, earth, and water allies' damage rate by 30%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Orochimaru from Boruto",
+      "release_year": 2023,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 14,
+      "raw_English": "Naga's Curse",
+      "message_id": "1352521461784645706",
+      "message_link": "https://discord.com/channels/606786856411201566/1351950523980316724/1352521461784645706",
+      "raw_English_file": "Supporter\\Orochimaru from Boruto\\sources\\1352521461784645706-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Orochimaru from Boruto",
+      "release_year": 2023,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 15,
+      "raw_English": "Attacks 1 random enemy with 420% growth rate.",
+      "message_id": "1352521461784645706",
+      "message_link": "https://discord.com/channels/606786856411201566/1351950523980316724/1352521461784645706",
+      "raw_English_file": "Supporter\\Orochimaru from Boruto\\sources\\1352521461784645706-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Attacks 1 random enemy with 420% growth rate.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [
+          1
+        ],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "damage_component": {
+        "category": "DIRECT",
+        "coefficient_percent": 420,
+        "basis": "NORMAL_OFFENSIVE_BASIS",
+        "target_wording": "Attacks 1 random enemy with 420% growth rate.",
+        "coefficient_is_skill_growth_not_a_stat": true
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Attacks 1 random enemy with 420% growth rate."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Orochimaru from Boruto",
+      "release_year": 2023,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 16,
+      "raw_English": "90% rate to wind bound, and curse fixation or seal enemies for 2 rounds.",
+      "message_id": "1352521461784645706",
+      "message_link": "https://discord.com/channels/606786856411201566/1351950523980316724/1352521461784645706",
+      "raw_English_file": "Supporter\\Orochimaru from Boruto\\sources\\1352521461784645706-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "wind bound",
+          "canonical_concept": "Wind Bound",
+          "current_application_identity": "status:wind_bound",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "curse fixation",
+          "canonical_concept": "Curse Fixation",
+          "current_application_identity": "status:curse_fixation",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "seal",
+          "canonical_concept": "Seal",
+          "current_application_identity": "status:seal",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "90% rate to wind bound, and curse fixation or seal enemies for 2 rounds.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "90% rate to wind bound, and curse fixation or seal enemies for 2 rounds."
+      },
+      "CC_applications": {
+        "applications": [
+          {
+            "status": "Wind Bound",
+            "base_application_chance_percent": 90,
+            "duration_rounds": 2,
+            "target": "ALL_ENEMIES",
+            "chance_scope": "PER_TARGET_PER_STATUS_INDEPENDENT"
+          },
+          {
+            "status": "Curse Fixation",
+            "base_application_chance_percent": 90,
+            "duration_rounds": 2,
+            "target": "ALL_ENEMIES",
+            "chance_scope": "PER_TARGET_PER_STATUS_INDEPENDENT"
+          },
+          {
+            "status": "Seal",
+            "base_application_chance_percent": 90,
+            "duration_rounds": 2,
+            "target": "ALL_ENEMIES",
+            "chance_scope": "PER_TARGET_PER_STATUS_INDEPENDENT"
+          }
+        ],
+        "logical_grouping": "ALL_THREE_ALWAYS_ATTEMPTED",
+        "control_modifiers": "Control Rate / CC Resistance",
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        },
+        "source_malformed_or_preserved": true
+      },
+      "not_OR_branch": true,
+      "resolved_review_items": [
+        "R2023-09"
+      ],
+      "reconciliation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      }
+    },
+    {
+      "ninja": "Orochimaru from Boruto",
+      "release_year": 2023,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 17,
+      "raw_English": "Makes the lowest hp enemy enter poisonous wind for 2 rounds.",
+      "message_id": "1352521461784645706",
+      "message_link": "https://discord.com/channels/606786856411201566/1351950523980316724/1352521461784645706",
+      "raw_English_file": "Supporter\\Orochimaru from Boruto\\sources\\1352521461784645706-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "poisonous wind",
+          "canonical_concept": "Poisonous Wind",
+          "current_application_identity": "status:poisonous_wind",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Makes the lowest hp enemy enter poisonous wind for 2 rounds.",
+        "roles": [],
+        "natures": [
+          "WIND"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": [
+          "lowest hp enemy"
+        ]
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "hp_comparison": {
+        "basis": "CURRENT_ABSOLUTE_HP",
+        "tie_equality": "UNKNOWN",
+        "residual_item": "U2020-01",
+        "no_percentage_tiebreak": true
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Makes the lowest hp enemy enter poisonous wind for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Orochimaru from Boruto",
+      "release_year": 2023,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 18,
+      "raw_English": "Makes ally vanguard and assaulters enter pyroblast for 2 rounds, and ally supporters enter 10% wind escape for 2 rounds.",
+      "message_id": "1352521461784645706",
+      "message_link": "https://discord.com/channels/606786856411201566/1351950523980316724/1352521461784645706",
+      "raw_English_file": "Supporter\\Orochimaru from Boruto\\sources\\1352521461784645706-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "wind escape",
+          "canonical_concept": "Wind Release",
+          "current_application_identity": "status:wind_release",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "pyroblast",
+          "canonical_concept": "Pyroblast State",
+          "current_application_identity": "status:pyroblast",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2,
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Makes ally vanguard and assaulters enter pyroblast for 2 rounds, and ally supporters enter 10% wind escape for 2 rounds.",
+        "roles": [
+          "vanguard",
+          "assaulters",
+          "supporters"
+        ],
+        "natures": [
+          "WIND"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Makes ally vanguard and assaulters enter pyroblast for 2 rounds, and ally supporters enter 10% wind escape for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Orochimaru from Boruto",
+      "release_year": 2023,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 19,
+      "raw_English": "Dispels enemies' buffs.",
+      "message_id": "1352521461784645706",
+      "message_link": "https://discord.com/channels/606786856411201566/1351950523980316724/1352521461784645706",
+      "raw_English_file": "Supporter\\Orochimaru from Boruto\\sources\\1352521461784645706-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Dispels enemies' buffs.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Dispels enemies' buffs."
+      },
+      "cleanse_or_dispel": {
+        "category": "DISPEL_BUFFS",
+        "target_wording": "Dispels enemies' buffs.",
+        "not_Expel_Dispel_CC_identity": true
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Orochimaru from Boruto",
+      "release_year": 2023,
+      "release_month": 11,
+      "role": "Supporter",
+      "line": 20,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1352521461784645706",
+      "message_link": "https://discord.com/channels/606786856411201566/1351950523980316724/1352521461784645706",
+      "raw_English_file": "Supporter\\Orochimaru from Boruto\\sources\\1352521461784645706-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Restores 68 self fury, 30 for allies.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Restores 68 self fury, 30 for allies."
+      },
+      "Fury_resource_effect": {
+        "exact_raw_wording": "Restores 68 self fury, 30 for allies.",
+        "instant_resource_change": true,
+        "no_reset_consumption_rule_inferred": true
+      },
+      "resolved_review_items": []
+    }
+  ],
+  "carried_residual_items": [
+    "U2020-01"
+  ],
+  "review_provenance": {
+    "semantic_reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "administrative_acceptance": "ACCEPTED",
+    "date": "2026-10-02",
+    "evidence": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    }
+  },
+  "classification_policy": "Existing catalogue stats AND statuses lists read separately; existing identities only, no newly created ids.",
+  "resolved_review_items": [
+    "R2023-09"
+  ],
+  "reconciliation": {
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "date": "2026-10-02",
+    "user_acceptance": "ACCEPTED",
+    "knowledge_status": "USER_CONFIRMED_CURRENT",
+    "provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    },
+    "history_snapshot": "batches/2023/reconciliation/before/Supporter\\Orochimaru from Boruto\\manifest.json",
+    "active_review_questions": [
+      "U2020-01"
+    ],
+    "blocking_review_questions": 0,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "source_issues_preserved": true,
+    "no_application_import": true,
+    "acceptance_provenance": "batches/2023/acceptance/USER-ACCEPTANCE.json"
+  },
+  "reviewed_at": "2026-10-02"
+}

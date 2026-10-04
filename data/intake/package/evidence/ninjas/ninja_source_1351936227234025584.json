@@ -1,0 +1,1059 @@
+{
+  "release_month": 8,
+  "release_year": 2021,
+  "release_order_name": "Daiguren Toshiro",
+  "intake_name": "Daiguren Toshiro",
+  "role": "Assaulter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457448641003720",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457448641003720",
+      "posted_at": "2025-10-16T18:59:55.212Z",
+      "raw_English_line": "Daiguren Toshiro (August 2021)"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351936227234025584",
+      "message_id": "1354167414501277848",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936227234025584/1354167414501277848",
+      "posted_at": "2025-03-25T18:57:50.831Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351936227234025584",
+      "message_id": "1356391154777849899",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936227234025584/1356391154777849899",
+      "posted_at": "2025-03-31T22:14:11.828Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1351936227234025584",
+      "message_id": "1356391172205187196",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936227234025584/1356391172205187196",
+      "posted_at": "2025-03-31T22:14:15.983Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "ToshiroStats.png",
+      "relative_path": "sources\\ToshiroStats.png",
+      "message_id": "1356391154777849899",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936227234025584/1356391154777849899",
+      "posted_at": "2025-03-31T22:14:11.828Z",
+      "attachment_id": "1356391154899353620",
+      "download_url": "https://cdn.discordapp.com/attachments/1351936227234025584/1356391154899353620/ToshiroStats.png?ex=6ac0d573&is=6abf83f3&hm=58b6a5368836c67707bead9e54b308f58584cbe79a2cc0f9af568a426923c6d5&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351936227234025584/1356391154899353620/ToshiroStats.png",
+      "sha256": "044db5ad72daa36305f8672e2b8d1fec55858e7336d39f82450450fd3a5e03f8",
+      "bytes": 198297,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\ToshiroStats.png",
+      "format": "PNG",
+      "width": 394,
+      "height": 383,
+      "frames": 1
+    },
+    {
+      "filename": "Toshiro_Satk.gif",
+      "relative_path": "skill\\Toshiro_Satk.gif",
+      "message_id": "1356391172205187196",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936227234025584/1356391172205187196",
+      "posted_at": "2025-03-31T22:14:15.983Z",
+      "attachment_id": "1356391172221698088",
+      "download_url": "https://cdn.discordapp.com/attachments/1351936227234025584/1356391172221698088/Toshiro_Satk.gif?ex=6ac0d577&is=6abf83f7&hm=599a968c89f4a18b4b7987a917446bef5cb9a0e48f8b9b536d36e5cb58467a22&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351936227234025584/1356391172221698088/Toshiro_Satk.gif",
+      "sha256": "27090a72a96804ee8126c126d049345033c8b2c4d7c899a9e38794d190cb0f2a",
+      "bytes": 4851105,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Toshiro_Satk.gif",
+      "format": "GIF",
+      "width": 600,
+      "height": 311,
+      "frames": 72
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-04",
+    "DG-05",
+    "DG-08",
+    "DG-25",
+    "DG-32"
+  ],
+  "source_issues": [
+    "S2021-05",
+    "S2021-08"
+  ],
+  "thread_name": "Daiguren Toshiro",
+  "thread_id": "1351936227234025584",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900295592017944",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1354167414501277848",
+      "postedAt": "2025-03-25T18:57:50.831Z",
+      "downloads": [],
+      "messageLink": "https://discord.com/channels/606786856411201566/1351936227234025584/1354167414501277848",
+      "raw_English_file": "sources\\1354167414501277848-raw-English.txt",
+      "sha256": "1d1157183f1d561df11fdbb6fe1860f012fb1e317e4f564cfbdcd3fda49b661b",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "ninja": "Daiguren Toshiro",
+      "release_year": 2021,
+      "release_month": 8,
+      "role": "Assaulter",
+      "line": 2,
+      "raw_English": "Increases self agility, hp, and force (60%), 86% speed, 70% damage rate, and 60% avoid injury.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936227234025584/1354167414501277848",
+      "message_id": "1354167414501277848",
+      "raw_English_file": "Assaulter\\Daiguren Toshiro\\sources\\1354167414501277848-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "Retained pilot clarification; VOCABULARY.md"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "force",
+          "canonical_concept": "Force",
+          "identity": "stat:force",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "60%",
+        "86%",
+        "70%",
+        "60%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Daiguren Toshiro",
+      "release_year": 2021,
+      "release_month": 8,
+      "role": "Assaulter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 112%, attack by 30%, and hp by 30%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936227234025584/1354167414501277848",
+      "message_id": "1354167414501277848",
+      "raw_English_file": "Assaulter\\Daiguren Toshiro\\sources\\1354167414501277848-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Attack is the generic modifier affecting Physical Attack and Strategy Attack; raw scalar/target retained. No application propagation implemented.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "Pilot / user2020section25 / DG-01"
+        }
+      ],
+      "percent_literals": [
+        "112%",
+        "30%",
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Daiguren Toshiro",
+      "release_year": 2021,
+      "release_month": 8,
+      "role": "Assaulter",
+      "line": 4,
+      "raw_English": "Decreases enemies' damage rate by 30%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936227234025584/1354167414501277848",
+      "message_id": "1354167414501277848",
+      "raw_English_file": "Assaulter\\Daiguren Toshiro\\sources\\1354167414501277848-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [],
+      "percent_literals": [
+        "30%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Daiguren Toshiro",
+      "release_year": 2021,
+      "release_month": 8,
+      "role": "Assaulter",
+      "line": 5,
+      "raw_English": "After being attacked, 50% chance to dispel enemies' buffs, and 50% chance to petrify the attacker for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936227234025584/1354167414501277848",
+      "message_id": "1354167414501277848",
+      "raw_English_file": "Assaulter\\Daiguren Toshiro\\sources\\1354167414501277848-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "petrify",
+          "canonical_concept": "Petrification",
+          "identity": null,
+          "classification": "KNOWN_ALIAS",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "C2021-05; 2021 RECONCILIATION"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "C2021-05",
+          "knowledge_status": "USER_CONFIRMED",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2021 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              6
+            ],
+            "message_id": null,
+            "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+          },
+          "interpretation": "Petrification is a distinct cleansable turn-loss crowd-control status. Preserve source immunity/application context.",
+          "canonical_status": "Petrification",
+          "removal_policy": "CLEANSABLE",
+          "turn_behavior": "LOSE_TURN",
+          "source_action": "APPLY_STATUS"
+        },
+        {
+          "rule_id": "C2021-10",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          },
+          "interpretation": "Exact source effect now USER_CONFIRMED_CURRENT. Enemy buff dispel checks independently per enemy and is independent from attacker Petrification.",
+          "confirmed_components": {
+            "trigger": "AFTER_BEING_ATTACKED",
+            "effects": [
+              {
+                "action": "DISPEL_BUFFS",
+                "target": "ENEMIES",
+                "base_chance_percent": 50
+              },
+              {
+                "action": "APPLY_STATUS",
+                "status": "Petrification",
+                "target": "ATTACKER",
+                "base_chance_percent": 50,
+                "duration_rounds": 2,
+                "removal_policy": "CLEANSABLE"
+              }
+            ]
+          },
+          "relation": "INDEPENDENT_ROLLS",
+          "dispel_buff_chance_scope": "PER_TARGET",
+          "resolved_review_item": "U2021-04"
+        }
+      ],
+      "percent_literals": [
+        "50%",
+        "50%"
+      ],
+      "duration_literal": [
+        "2 rounds"
+      ],
+      "probability_metadata": {
+        "confirmed_components": {
+          "trigger": "AFTER_BEING_ATTACKED",
+          "effects": [
+            {
+              "action": "DISPEL_BUFFS",
+              "target": "ENEMIES",
+              "base_chance_percent": 50
+            },
+            {
+              "action": "APPLY_STATUS",
+              "status": "Petrification",
+              "target": "ATTACKER",
+              "base_chance_percent": 50,
+              "duration_rounds": 2,
+              "removal_policy": "CLEANSABLE"
+            }
+          ]
+        },
+        "relation": "INDEPENDENT_ROLLS",
+        "dispel_buff_chance_scope": "PER_TARGET",
+        "provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        },
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "resolved_review_item": "U2021-04"
+      }
+    },
+    {
+      "ninja": "Daiguren Toshiro",
+      "release_year": 2021,
+      "release_month": 8,
+      "role": "Assaulter",
+      "line": 6,
+      "raw_English": "Immune to 10% enemy attack, 75% control rate, 150% reflect rate, charm, fury reduction, and death seed.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936227234025584/1354167414501277848",
+      "message_id": "1354167414501277848",
+      "raw_English_file": "Assaulter\\Daiguren Toshiro\\sources\\1354167414501277848-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "Control Rate",
+          "identity": "stat:control_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "charm",
+          "canonical_concept": "Charm",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "K07"
+        },
+        {
+          "raw_term": "150% reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "Pilot confirmed reflect damage/rate wording; existing vocabulary"
+        },
+        {
+          "raw_term": "10% enemy attack",
+          "canonical_concept": "Weaken Enemy Attack",
+          "identity": "stat:weaken_enemy_attack",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "PROJECT_EXISTING exact template; distinct from Attack Reduction Resistance"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K07",
+          "interpretation": "Charm is uncleansable self-attack/chaos-like CC. Offensive modifiers are source-specific; no universal strength.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K07"
+        },
+        {
+          "interpretation": "Immune to10% enemy attack is existing Weaken Enemy Attack template; do not substitute Attack Reduction Resistance.",
+          "knowledge_status": "PROJECT_EXISTING",
+          "evidence": "Current vocabulary confirmed alias"
+        },
+        {
+          "interpretation": "Fury is a resource, not one of the six global damage modifiers; restoration/reduction numbers are resource amounts as stated.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "K26 / raw source"
+        }
+      ],
+      "percent_literals": [
+        "10%",
+        "75%",
+        "150%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Daiguren Toshiro",
+      "release_year": 2021,
+      "release_month": 8,
+      "role": "Assaulter",
+      "line": 10,
+      "raw_English": "Awaken Ice Dragon: Immune to 40% s.block.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936227234025584/1354167414501277848",
+      "message_id": "1354167414501277848",
+      "raw_English_file": "Assaulter\\Daiguren Toshiro\\sources\\1354167414501277848-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "s.block",
+          "canonical_concept": "S.Block",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "K24; numeric immunity wording still R2021-06"
+        },
+        {
+          "raw_term": "Immune to 40% s.block",
+          "canonical_concept": "S.Block damage resistance",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "C2021-06; 2021 RECONCILIATION"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K24",
+          "interpretation": "S.Block is distinct from Block Rate/FDR. Immune to 40% resolves to 40% reduction of incoming S.Block extra damage under C2021-06.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K24",
+          "resolution_provenance": {
+            "knowledge_status": "USER_CONFIRMED",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2021 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              7
+            ],
+            "message_id": null,
+            "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        },
+        {
+          "rule_id": "C2021-06",
+          "knowledge_status": "USER_CONFIRMED",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2021 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              7
+            ],
+            "message_id": null,
+            "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+          },
+          "interpretation": "SELF incoming S.Block extra damage is reduced by 40%; proc chance, normal Block damage and generic FDR are not changed.",
+          "target": "SELF",
+          "damage_component": "S_BLOCK_EXTRA_DAMAGE",
+          "incoming_damage_reduction_percent": 40,
+          "not_proc_chance": true
+        }
+      ],
+      "percent_literals": [
+        "40%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Daiguren Toshiro",
+      "release_year": 2021,
+      "release_month": 8,
+      "role": "Assaulter",
+      "line": 14,
+      "raw_English": "Deals 60% penetration damage to male enemies.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936227234025584/1354167414501277848",
+      "message_id": "1354167414501277848",
+      "raw_English_file": "Assaulter\\Daiguren Toshiro\\sources\\1354167414501277848-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "penetration damage",
+          "canonical_concept": "Pierce / Penetration Damage",
+          "identity": "PIERCE mechanic",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "K18"
+        },
+        {
+          "raw_term": "male",
+          "canonical_concept": "Male",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "Pilot; DG-04"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K18",
+          "interpretation": "Immediate Pierce/Penetration damage when attacking, based on attacker Attack. Coefficient is separate from ordinary skill growth and DoT.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K18",
+          "basis": "SOURCE_ATTACK / no Physical-Strategy default assigned",
+          "coefficient_literal": "60%"
+        }
+      ],
+      "percent_literals": [
+        "60%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Daiguren Toshiro",
+      "release_year": 2021,
+      "release_month": 8,
+      "role": "Assaulter",
+      "line": 15,
+      "raw_English": "95% rate to charm all enemies for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936227234025584/1354167414501277848",
+      "message_id": "1354167414501277848",
+      "raw_English_file": "Assaulter\\Daiguren Toshiro\\sources\\1354167414501277848-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "charm",
+          "canonical_concept": "Charm",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "K07"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K05",
+          "interpretation": "Any stated CC application rate is BASE chance before Control Rate/CC Resistance; independent per target and per status. Preserve raw target/duration including chances above100%; do not clamp. Buff/penetration proc scopes separately unresolved.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K05"
+        },
+        {
+          "rule_id": "K07",
+          "interpretation": "Charm is uncleansable self-attack/chaos-like CC. Offensive modifiers are source-specific; no universal strength.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K07"
+        }
+      ],
+      "percent_literals": [
+        "95%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Daiguren Toshiro",
+      "release_year": 2021,
+      "release_month": 8,
+      "role": "Assaulter",
+      "line": 16,
+      "raw_English": "Decreases enemies' healing rate by 60%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936227234025584/1354167414501277848",
+      "message_id": "1354167414501277848",
+      "raw_English_file": "Assaulter\\Daiguren Toshiro\\sources\\1354167414501277848-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "healing rate",
+          "canonical_concept": "Healing Rate",
+          "identity": "stat:healing_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "C2021-13",
+          "knowledge_status": "USER_CONFIRMED",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2021 RECONCILIATION",
+            "date": "2026-10-02",
+            "user_sections": [
+              14
+            ],
+            "message_id": null,
+            "evidence_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md"
+          },
+          "interpretation": "Applied Healing Rate modifier has 2-round historical default duration; raw omission remains visible.",
+          "concept": "Healing Rate",
+          "delta_pp": -60,
+          "target": {
+            "side": "ENEMY"
+          },
+          "duration_rounds": 2,
+          "duration_origin": "USER_CONFIRMED_HISTORICAL_DEFAULT",
+          "explicit_source_duration_for_this_component": false
+        }
+      ],
+      "percent_literals": [
+        "60%"
+      ],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Daiguren Toshiro",
+      "release_year": 2021,
+      "release_month": 8,
+      "role": "Assaulter",
+      "line": 17,
+      "raw_English": "Makes self and ally vanguard immune to control for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936227234025584/1354167414501277848",
+      "message_id": "1354167414501277848",
+      "raw_English_file": "Assaulter\\Daiguren Toshiro\\sources\\1354167414501277848-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Explicit absolute CC protection is CC-free State. Confirmed Control-free/Immune Control aliases; source chance/duration retained. Percentage CC Resistance is separate.",
+          "knowledge_status": "USER_CONFIRMED / PROJECT_EXISTING",
+          "evidence": "VOCABULARY.md / pilot / Guide CC-free"
+        }
+      ],
+      "percent_literals": [],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Daiguren Toshiro",
+      "release_year": 2021,
+      "release_month": 8,
+      "role": "Assaulter",
+      "line": 18,
+      "raw_English": "Increases ally vanguard's defenses by 500% for 2 rounds.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936227234025584/1354167414501277848",
+      "message_id": "1354167414501277848",
+      "raw_English_file": "Assaulter\\Daiguren Toshiro\\sources\\1354167414501277848-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "Confirmed generic defensive modifier; ordinary plural normalization"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Generic Defense affects Physical Defense and Strategy Defense. Specific defense modifiers remain specific; no stat:defense created.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "Pilot / user2020section25 / DG-02"
+        }
+      ],
+      "percent_literals": [
+        "500%"
+      ],
+      "duration_literal": [
+        "for 2 rounds"
+      ]
+    },
+    {
+      "ninja": "Daiguren Toshiro",
+      "release_year": 2021,
+      "release_month": 8,
+      "role": "Assaulter",
+      "line": 19,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936227234025584/1354167414501277848",
+      "message_id": "1354167414501277848",
+      "raw_English_file": "Assaulter\\Daiguren Toshiro\\sources\\1354167414501277848-raw-English.txt",
+      "recognized_terms": [],
+      "normalized_interpretations": [
+        {
+          "interpretation": "Fury is a resource, not one of the six global damage modifiers; restoration/reduction numbers are resource amounts as stated.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "K26 / raw source"
+        }
+      ],
+      "percent_literals": [],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Daiguren Toshiro",
+      "release_year": 2021,
+      "release_month": 8,
+      "role": "Assaulter",
+      "line": 21,
+      "raw_English": "Charm",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936227234025584/1354167414501277848",
+      "message_id": "1354167414501277848",
+      "raw_English_file": "Assaulter\\Daiguren Toshiro\\sources\\1354167414501277848-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "Charm",
+          "canonical_concept": "Charm",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "K07"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K05",
+          "interpretation": "Any stated CC application rate is BASE chance before Control Rate/CC Resistance; independent per target and per status. Preserve raw target/duration including chances above100%; do not clamp. Buff/penetration proc scopes separately unresolved.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K05"
+        },
+        {
+          "rule_id": "K07",
+          "interpretation": "Charm is uncleansable self-attack/chaos-like CC. Offensive modifiers are source-specific; no universal strength.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K07"
+        }
+      ],
+      "percent_literals": [],
+      "duration_literal": []
+    },
+    {
+      "ninja": "Daiguren Toshiro",
+      "release_year": 2021,
+      "release_month": 8,
+      "role": "Assaulter",
+      "line": 22,
+      "raw_English": "Uncleansable chaos effect, and increases final damage and damage rate by 220%.",
+      "message_link": "https://discord.com/channels/606786856411201566/1351936227234025584/1354167414501277848",
+      "message_id": "1354167414501277848",
+      "raw_English_file": "Assaulter\\Daiguren Toshiro\\sources\\1354167414501277848-raw-English.txt",
+      "recognized_terms": [
+        {
+          "raw_term": "final damage",
+          "canonical_concept": "Final Damage",
+          "identity": "stat:final_damage",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "batches/2020/current-application-vocabulary-snapshot.json; VOCABULARY.md"
+        },
+        {
+          "raw_term": "chaos",
+          "canonical_concept": "Chaos",
+          "identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "K06"
+        }
+      ],
+      "normalized_interpretations": [
+        {
+          "rule_id": "K05",
+          "interpretation": "Any stated CC application rate is BASE chance before Control Rate/CC Resistance; independent per target and per status. Preserve raw target/duration including chances above100%; do not clamp. Buff/penetration proc scopes separately unresolved.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K05"
+        },
+        {
+          "rule_id": "K06",
+          "interpretation": "Chaos stays a distinct cleansable self-attack CC. Charm does not become Chaos identity.",
+          "knowledge_status": "USER_CONFIRMED",
+          "evidence": "batches/2020/reconciliation/confirmed-rules.json#K06"
+        }
+      ],
+      "percent_literals": [
+        "220%"
+      ],
+      "duration_literal": []
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900295592017944",
+    "thread_id": "1351936227234025584",
+    "thread_name": "Daiguren Toshiro",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900295592017944/1351936227234025584",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356204136470679554",
+      "postedAt": "2025-03-31T09:51:03.189Z",
+      "excludedLanguage": "Spanish duplicate",
+      "downloads": [],
+      "messageLink": "https://discord.com/channels/606786856411201566/1351936227234025584/1356204136470679554"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "skill_name": "FOUND",
+    "talent_name": "FOUND",
+    "talent_awakening": "FOUND",
+    "skill_awakening": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "separate_awakening_image": "NOT_PRESENT_IN_CAPTURED_SOURCE",
+    "core_source_set": "COMPLETE"
+  },
+  "portrait": {
+    "status": "EXTRACTED",
+    "relative_path": "portrait\\Daiguren Toshiro portrait.png",
+    "source_relative_path": "sources\\ToshiroStats.png",
+    "source_sha256": "044db5ad72daa36305f8672e2b8d1fec55858e7336d39f82450450fd3a5e03f8",
+    "sha256": "37a360c0dc03317cfd7a9ef1e39e2dca285423e62212f3eb5f7793c0ecc839cc",
+    "crop_box": [
+      28,
+      27,
+      105,
+      94
+    ],
+    "method": "Individually inspected portrait region; PIL crop; no resizing or original rewrite.",
+    "derivative": true
+  },
+  "image_reading": {
+    "name": "Daiguren Toshiro",
+    "type": "Taijutsu",
+    "formation": "Assaulter",
+    "bio": "Hitsugaya is generally mature and serious, in contrast to his free-spirited lieutenant.",
+    "talent": "Daiguren",
+    "skill_visible": "Sennen Hyr",
+    "skill_visibility": "TRUNCATED",
+    "language": "English",
+    "source_relative_path": "sources\\ToshiroStats.png",
+    "source_message_link": "https://discord.com/channels/606786856411201566/1351936227234025584/1356391154777849899",
+    "source_sha256": "044db5ad72daa36305f8672e2b8d1fec55858e7336d39f82450450fd3a5e03f8",
+    "reading_method": "Manual visual inspection; original authoritative for every visible field.",
+    "rating": "SSS",
+    "base_stats": {
+      "Force": {
+        "value": 48000,
+        "Growth Rate": 48
+      },
+      "Chakra": {
+        "value": 22000,
+        "Growth Rate": 22
+      },
+      "Agility": {
+        "value": 35000,
+        "Growth Rate": 35
+      },
+      "HP": {
+        "value": 400000,
+        "Growth Rate": 40
+      }
+    }
+  },
+  "captured_sections": [
+    {
+      "raw_heading": "Daiguren",
+      "kind": "TALENT",
+      "start_line": 1,
+      "end_line": 7,
+      "raw_English": "Daiguren\nIncreases self agility, hp, and force (60%), 86% speed, 70% damage rate, and 60% avoid injury.\nIncreases all allies' speed by 112%, attack by 30%, and hp by 30%.\nDecreases enemies' damage rate by 30%.\nAfter being attacked, 50% chance to dispel enemies' buffs, and 50% chance to petrify the attacker for 2 rounds.\nImmune to 10% enemy attack, 75% control rate, 150% reflect rate, charm, fury reduction, and death seed.\n",
+      "source_message": "https://discord.com/channels/606786856411201566/1351936227234025584/1354167414501277848"
+    },
+    {
+      "raw_heading": "Talent Awakening 1",
+      "kind": "TALENT_AWAKENING",
+      "start_line": 8,
+      "end_line": 11,
+      "raw_English": "Talent Awakening 1\n\nAwaken Ice Dragon: Immune to 40% s.block.\n",
+      "source_message": "https://discord.com/channels/606786856411201566/1351936227234025584/1354167414501277848"
+    },
+    {
+      "raw_heading": "Sennen Hyoro",
+      "kind": "SKILL",
+      "start_line": 12,
+      "end_line": 20,
+      "raw_English": "Sennen Hyoro\nAttacks enemies with 350% growth rate.\nDeals 60% penetration damage to male enemies.\n95% rate to charm all enemies for 2 rounds.\nDecreases enemies' healing rate by 60%.\nMakes self and ally vanguard immune to control for 2 rounds.\nIncreases ally vanguard's defenses by 500% for 2 rounds.\nRestores 68 self fury, 30 for allies.\n",
+      "source_message": "https://discord.com/channels/606786856411201566/1351936227234025584/1354167414501277848"
+    },
+    {
+      "raw_heading": "Charm",
+      "kind": "STATUS_DETAIL",
+      "start_line": 21,
+      "end_line": 22,
+      "raw_English": "Charm\nUncleansable chaos effect, and increases final damage and damage rate by 220%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351936227234025584/1354167414501277848"
+    }
+  ],
+  "base_skill_names": [
+    "Sennen Hyoro"
+  ],
+  "image_skill_name": "Sennen Hyr",
+  "talent_name": "Daiguren",
+  "residual_review_items": [],
+  "interpretation_status": "RECONCILED_CONFIRMED_CURRENT_SEMANTICS",
+  "review_status_reason": "Previously accepted batch remains REVIEWED. Latest 2023 user clarifications applied; active specific residuals: None. Earlier provisional decisions preserved in history.",
+  "recognized_term_count": 27,
+  "research_references": [
+    "batches\\2021\\research\\2021-auxiliary-evidence.json",
+    "batches\\2021\\vocabulary-evidence.json"
+  ],
+  "Charm_source_specific_modifiers": {
+    "Final Damage_percent": 220,
+    "Damage Rate_percent": 220,
+    "source_scope": "Only this applying ninja; not universal.",
+    "source_message_link": "https://discord.com/channels/606786856411201566/1351936227234025584/1354167414501277848",
+    "knowledge_status": "ROLE_SOURCE / GUIDE_CONFIRMED"
+  },
+  "acquisition_review_items": [
+    "R2021-05",
+    "R2021-06",
+    "R2021-09"
+  ],
+  "resolved_review_items": [
+    "R2021-05",
+    "R2021-06",
+    "R2021-09"
+  ],
+  "partially_resolved_review_items": [],
+  "reconciliation": {
+    "run_id": "2021-RECONCILIATION-2026-10-02",
+    "date": "2026-10-02",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "user_acceptance": "ACCEPTED",
+    "provenance_file": "batches/2021/reconciliation/USER-CLARIFICATIONS.md",
+    "knowledge_rules_file": "batches/2021/reconciliation/confirmed-rules.json",
+    "original_question_history": "batches/2021/reconciliation/review-resolution-history.json",
+    "review_decisions": [
+      {
+        "id": "R2021-05",
+        "status": "RESOLVED",
+        "resolution_rule_ids": [
+          "C2021-05"
+        ],
+        "active_details": []
+      },
+      {
+        "id": "R2021-06",
+        "status": "RESOLVED",
+        "resolution_rule_ids": [
+          "C2021-06"
+        ],
+        "active_details": []
+      },
+      {
+        "id": "R2021-09",
+        "status": "RESOLVED",
+        "resolution_rule_ids": [
+          "C2021-09",
+          "C2021-10"
+        ],
+        "active_details": [],
+        "supplemental_resolution_provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      }
+    ],
+    "active_review_questions": [],
+    "active_residual_questions": 1,
+    "blocking_review_questions": 0,
+    "no_application_import": true,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "source_issues_preserved": [
+      "S2021-05",
+      "S2021-08"
+    ],
+    "general_normalization_rules": [
+      "C2021-10",
+      "C2021-12",
+      "C2021-13"
+    ],
+    "history_snapshot": "batches/2021/reconciliation/pre-reconciliation/Assaulter\\Daiguren Toshiro\\manifest.json",
+    "acceptance_provenance": {
+      "knowledge_status": "USER_CONFIRMED",
+      "source": "Direct user acceptance in current conversation",
+      "phase": "2021 ADMINISTRATIVE CLOSURE",
+      "date": "2026-10-02",
+      "recorded_at_utc": "2026-10-02T13:28:25.288971+00:00",
+      "user_acceptance": "ACCEPTED",
+      "acquisition": "COMPLETE",
+      "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+      "active_residual_2020_questions": 4,
+      "active_residual_2021_questions": 6,
+      "blocking_review_questions": 0,
+      "known_domain_gaps": 33,
+      "ready_to_proceed_to_2022_acquisition": "YES",
+      "next_year_authorized": false,
+      "next_year_started": false,
+      "residual_policy": "Keep residual UNKNOWN details and USER_PROVISIONAL interpretations separate from confirmed vocabulary. Do not investigate residuals separately. When future batch official evidence resolves a residual: capture evidence, resolve residual, update vocabulary if appropriate, retroactively patch affected Intake manifests, preserving provenance and history.",
+      "evidence_file": "batches/2021/acceptance/USER-ACCEPTANCE.md"
+    },
+    "current_active_review_questions": [],
+    "subsequent_reconciliation_provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    }
+  },
+  "reviewed_at": "2026-10-02",
+  "subsequent_reconciliations": [
+    {
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      },
+      "before_manifest": "batches/2023/reconciliation/before/Assaulter\\Daiguren Toshiro\\manifest.json",
+      "raw_and_assets_unchanged": true
+    }
+  ]
+}

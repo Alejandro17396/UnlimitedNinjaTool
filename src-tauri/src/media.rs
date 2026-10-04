@@ -1,13 +1,24 @@
 //! Resolve registered IDs only; no filename inference or arbitrary file API.
 use application::catalogue::CatalogueRepository;
 use domain::AssetId;
-use std::path::{Path, PathBuf};
+#[cfg(test)]
+use std::path::Path;
+use std::path::PathBuf;
 
-pub struct MediaRoot(pub Result<PathBuf, String>);
+pub struct MediaRoot(pub Result<Vec<PathBuf>, String>);
 
+#[cfg(test)]
 pub fn read(
     repository: &impl CatalogueRepository,
     root: &Path,
+    id: &str,
+) -> Result<(Vec<u8>, &'static str), String> {
+    read_from_roots(repository, &[root.to_owned()], id)
+}
+
+pub fn read_from_roots(
+    repository: &impl CatalogueRepository,
+    roots: &[PathBuf],
     id: &str,
 ) -> Result<(Vec<u8>, &'static str), String> {
     let id = AssetId::try_from(id.to_owned())?;
@@ -28,16 +39,22 @@ pub fn read(
         "image/webp" => "image/webp",
         _ => return Err("Unsupported media type".into()),
     };
-    let root = root.canonicalize().map_err(|e| e.to_string())?;
-    let path = root
-        .join(asset.relative_path.as_str())
-        .canonicalize()
-        .map_err(|e| e.to_string())?;
-    if !path.starts_with(&root) || !path.is_file() {
-        return Err("Asset outside configured root".into());
+    for root in roots {
+        if !root.exists() {
+            continue;
+        }
+        let root = root.canonicalize().map_err(|e| e.to_string())?;
+        let candidate = root.join(asset.relative_path.as_str());
+        if !candidate.exists() {
+            continue;
+        }
+        let path = candidate.canonicalize().map_err(|e| e.to_string())?;
+        if !path.starts_with(&root) || !path.is_file() {
+            return Err("Asset outside configured root".into());
+        }
+        return Ok((std::fs::read(path).map_err(|e| e.to_string())?, mime));
     }
-    let data = std::fs::read(path).map_err(|e| e.to_string())?;
-    Ok((data, mime))
+    Err("Registered media file unavailable".into())
 }
 
 #[cfg(test)]
@@ -75,6 +92,40 @@ mod tests {
         let mut repo = InMemoryCatalogue::default();
         import_catalogue(&mut repo, &pack)?;
         assert!(read(&repo, Path::new("."), "asset:natsu:portrait").is_err());
+        Ok(())
+    }
+    #[test]
+    fn installed_package_media_precedes_bundled_media_with_fallback() -> AppResult<()> {
+        let mut repo = InMemoryCatalogue::default();
+        import_catalogue(&mut repo, &reference_catalogue()?)?;
+        let overlay = tempfile::tempdir()?;
+        let bundled = Path::new(env!("CARGO_MANIFEST_DIR")).join("../assets");
+        let asset = repo
+            .snapshot()?
+            .unwrap()
+            .assets
+            .assets
+            .into_iter()
+            .find(|a| a.id.as_str() == "asset:natsu:portrait")
+            .unwrap();
+        let roots = [overlay.path().to_owned(), bundled.clone()];
+        let original = read_from_roots(&repo, &roots, "asset:natsu:portrait")?.0;
+        let path = overlay.path().join(asset.relative_path.as_str());
+        std::fs::create_dir_all(path.parent().unwrap())?;
+        std::fs::write(&path, &original)?;
+        assert_eq!(
+            read_from_roots(&repo, &roots, "asset:natsu:portrait")?.0,
+            original
+        );
+        assert!(
+            read_from_roots(
+                &repo,
+                &[overlay.path().to_owned()],
+                "asset:natsu:skill_preview"
+            )
+            .is_err()
+        );
+        assert!(read_from_roots(&repo, &roots, "asset:natsu:skill_preview").is_ok());
         Ok(())
     }
 }

@@ -1,0 +1,862 @@
+{
+  "intake_schema_version": "equipment-intake/1.0",
+  "scope": "Authorized Equipment Batch 02, Tarrasque to Pain inclusive; stop at Pain",
+  "batch_id": "equipment-batch-02",
+  "set_name": "Guren",
+  "slug": "guren",
+  "category": "EQUIPMENT",
+  "classification_confidence": "HIGH",
+  "classification_evidence": [
+    "Six Equipment stat cells, eight mapped piece identities, 2/4/6 set bonuses",
+    "Other sheet is four paired Accessory stat cells with pair/full 8-effect bonuses; excluded before stage detection"
+  ],
+  "release_status": {
+    "value": "RELEASED",
+    "basis": "Explicit Gear listing in archived official Persian Merchant event; historical availability only",
+    "evidence_source_ids": [
+      "release-context-1449518697608777978"
+    ],
+    "platform_scope": null,
+    "original_release_date": null
+  },
+  "source_context": {
+    "server_name": "Ninja World online",
+    "server_id": "606786856411201566",
+    "parent_channel_name_observed": "gear-and-accessories",
+    "parent_channel_id": "1351920147572719707",
+    "thread_name": "Guren",
+    "thread_id": "1370117179692945479",
+    "thread_url": "https://discord.com/channels/606786856411201566/1351920147572719707/threads/1370117179692945479",
+    "author_display_name": "瑪格麗塔",
+    "acquired_on": "2026-10-02",
+    "method": "Authenticated read-only Discord DOM; original attachment download; manual visual extraction"
+  },
+  "source_dates": [
+    "2025-05-08T19:16:49.079Z"
+  ],
+  "sources": [
+    {
+      "source_id": "equipment-base",
+      "metadata_file": "sources/equipment-base.json",
+      "message_id": "1370117254745690212",
+      "message_url": "https://discord.com/channels/606786856411201566/1370117179692945479/1370117254745690212",
+      "source_date_utc": "2025-05-08T19:16:49.079Z",
+      "category": "EQUIPMENT",
+      "usage": "canonical_stage_data"
+    },
+    {
+      "source_id": "accessory-evidence-2",
+      "metadata_file": "sources/accessory-evidence-2.json",
+      "message_id": "1381181810528223243",
+      "message_url": "https://discord.com/channels/606786856411201566/1370117179692945479/1381181810528223243",
+      "source_date_utc": "2025-06-08T08:03:24.747Z",
+      "category": "ACCESSORY",
+      "usage": "excluded_accessory_classification_evidence"
+    }
+  ],
+  "release_context_sources": [
+    {
+      "source_id": "release-context-1449518697608777978",
+      "metadata_file": "sources/release-context-1449518697608777978.json",
+      "message_id": "1449518697608777978",
+      "message_url": "https://discord.com/channels/606786856411201566/1082687494014894162/1449518697608777978",
+      "evidence_kind": "ARCHIVED_EVENT_GEAR_LIST"
+    }
+  ],
+  "pieces": [
+    {
+      "piece_identity": "kunai",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:guren_kunai",
+      "asset": {
+        "filename": "guren-kunai.jpg",
+        "path": "assets/cropped/guren-kunai.jpg",
+        "application_asset_id": "asset:equipment:guren:kunai",
+        "application_relative_path": "images/equipment/guren-kunai.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "kunai",
+          "filename": "guren-kunai.jpg",
+          "path": "assets/cropped/guren-kunai.jpg",
+          "source": "assets/originals/1370117254745690212-1370117254204756158-Guren.png",
+          "box_xyxy_exclusive": [
+            184,
+            36,
+            291,
+            142
+          ],
+          "dimensions": [
+            107,
+            106
+          ],
+          "sha256": "68dabbb932592a969f764c1c5aa203df81db7e64ef1381766a36a8b61d5ae2d1",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "shuriken",
+      "piece_stat": "physical_attack",
+      "source_stat_label": "Physical Attack",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:guren_shuriken",
+      "asset": {
+        "filename": "guren-shuriken.jpg",
+        "path": "assets/cropped/guren-shuriken.jpg",
+        "application_asset_id": "asset:equipment:guren:shuriken",
+        "application_relative_path": "images/equipment/guren-shuriken.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "shuriken",
+          "filename": "guren-shuriken.jpg",
+          "path": "assets/cropped/guren-shuriken.jpg",
+          "source": "assets/originals/1370117254745690212-1370117254204756158-Guren.png",
+          "box_xyxy_exclusive": [
+            303,
+            36,
+            410,
+            142
+          ],
+          "dimensions": [
+            107,
+            106
+          ],
+          "sha256": "02ac8f6fdac4a7432d56ea2415291a301139287066901c3c8e2e99174222e083",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "headband",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:guren_headband",
+      "asset": {
+        "filename": "guren-headband.jpg",
+        "path": "assets/cropped/guren-headband.jpg",
+        "application_asset_id": "asset:equipment:guren:headband",
+        "application_relative_path": "images/equipment/guren-headband.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "headband",
+          "filename": "guren-headband.jpg",
+          "path": "assets/cropped/guren-headband.jpg",
+          "source": "assets/originals/1370117254745690212-1370117254204756158-Guren.png",
+          "box_xyxy_exclusive": [
+            773,
+            36,
+            880,
+            142
+          ],
+          "dimensions": [
+            107,
+            106
+          ],
+          "sha256": "0273b20b8e2060fbf259065d04efc568d53e51f4abfd412eeba68da186d364b3",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "armor",
+      "piece_stat": "physical_defense",
+      "source_stat_label": "Physical Defense",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:guren_armor",
+      "asset": {
+        "filename": "guren-armor.jpg",
+        "path": "assets/cropped/guren-armor.jpg",
+        "application_asset_id": "asset:equipment:guren:armor",
+        "application_relative_path": "images/equipment/guren-armor.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "armor",
+          "filename": "guren-armor.jpg",
+          "path": "assets/cropped/guren-armor.jpg",
+          "source": "assets/originals/1370117254745690212-1370117254204756158-Guren.png",
+          "box_xyxy_exclusive": [
+            893,
+            36,
+            1000,
+            142
+          ],
+          "dimensions": [
+            107,
+            106
+          ],
+          "sha256": "d60d194a03bd95c7edf3b5cd772eb25f848daa0821e49911a20280e24b4e234e",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "scroll",
+      "piece_stat": "strategy_attack",
+      "source_stat_label": "Strategy Attack",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:guren_scroll",
+      "asset": {
+        "filename": "guren-scroll.jpg",
+        "path": "assets/cropped/guren-scroll.jpg",
+        "application_asset_id": "asset:equipment:guren:scroll",
+        "application_relative_path": "images/equipment/guren-scroll.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "scroll",
+          "filename": "guren-scroll.jpg",
+          "path": "assets/cropped/guren-scroll.jpg",
+          "source": "assets/originals/1370117254745690212-1370117254204756158-Guren.png",
+          "box_xyxy_exclusive": [
+            243,
+            280,
+            350,
+            387
+          ],
+          "dimensions": [
+            107,
+            107
+          ],
+          "sha256": "407678383819393286fe7a9d2dcefaa80517ab43608ce344356a03915d61be97",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "cloak",
+      "piece_stat": "strategy_defense",
+      "source_stat_label": "Strategy Defense",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:guren_cloak",
+      "asset": {
+        "filename": "guren-cloak.jpg",
+        "path": "assets/cropped/guren-cloak.jpg",
+        "application_asset_id": "asset:equipment:guren:cloak",
+        "application_relative_path": "images/equipment/guren-cloak.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "cloak",
+          "filename": "guren-cloak.jpg",
+          "path": "assets/cropped/guren-cloak.jpg",
+          "source": "assets/originals/1370117254745690212-1370117254204756158-Guren.png",
+          "box_xyxy_exclusive": [
+            833,
+            280,
+            940,
+            387
+          ],
+          "dimensions": [
+            107,
+            107
+          ],
+          "sha256": "2a10cc32d6b9b5abefcb160bd150dd3b72d4292b1e88c9b9a28efd37ccc443e6",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "boots",
+      "piece_stat": "speed",
+      "source_stat_label": "Speed",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:guren_boots",
+      "asset": {
+        "filename": "guren-boots.jpg",
+        "path": "assets/cropped/guren-boots.jpg",
+        "application_asset_id": "asset:equipment:guren:boots",
+        "application_relative_path": "images/equipment/guren-boots.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "boots",
+          "filename": "guren-boots.jpg",
+          "path": "assets/cropped/guren-boots.jpg",
+          "source": "assets/originals/1370117254745690212-1370117254204756158-Guren.png",
+          "box_xyxy_exclusive": [
+            243,
+            525,
+            350,
+            631
+          ],
+          "dimensions": [
+            107,
+            106
+          ],
+          "sha256": "091a7c72a421c091951fce0e8fe1d8f0ef4e1b9fb2350718691221f321d22f30",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    },
+    {
+      "piece_identity": "belt",
+      "piece_stat": "power",
+      "source_stat_label": "Power",
+      "identity_evidence": "User confirmed Equipment layout + visual source, two alternate attack/defense icons share the cell stat",
+      "application_piece_id": "equipment_piece:guren_belt",
+      "asset": {
+        "filename": "guren-belt.jpg",
+        "path": "assets/cropped/guren-belt.jpg",
+        "application_asset_id": "asset:equipment:guren:belt",
+        "application_relative_path": "images/equipment/guren-belt.jpg",
+        "reusable_stages": [
+          "BASE"
+        ],
+        "future_stage_reuse": "Same artwork reusable if later R1 source confirms; no missing-stage artwork change inferred",
+        "crop_evidence": {
+          "piece": "belt",
+          "filename": "guren-belt.jpg",
+          "path": "assets/cropped/guren-belt.jpg",
+          "source": "assets/originals/1370117254745690212-1370117254204756158-Guren.png",
+          "box_xyxy_exclusive": [
+            833,
+            525,
+            940,
+            631
+          ],
+          "dimensions": [
+            107,
+            106
+          ],
+          "sha256": "a211191cd28e5e9cc3ac795cf2d5d8664e9953de5275041d061855e76a7a295d",
+          "processing": "Native crop, JPEG quality 98, subsampling 0; no resampling/reconstruction",
+          "visual_verification": {
+            "status": "PASS",
+            "piece_identity_correct": true,
+            "no_other_piece": true,
+            "no_stat_text_or_surrounding_table": true,
+            "full_source_tile_preserved": true,
+            "source_artwork_limitation": false,
+            "full_artwork_inside_source_tile": true,
+            "note": "Reviewed native contact sheet against full original; entire available tile preserved. Any clipped artwork is already clipped in the source, not caused by this crop."
+          }
+        }
+      }
+    }
+  ],
+  "stages": [
+    {
+      "stage": "BASE",
+      "source_id": "equipment-base",
+      "source_image": "assets/originals/1370117254745690212-1370117254204756158-Guren.png",
+      "identification_method": "One Equipment sheet; user explicitly instructs single observed version = BASE in this older BASE/R1-only range. Other image classified Accessory, not Equipment R1.",
+      "confidence": "HIGH_OPERATIONAL_WITH_USER_CONTEXT",
+      "piece_stats": [
+        {
+          "piece_identity": "kunai",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 64000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "shuriken",
+          "stage": "BASE",
+          "piece_stat": "physical_attack",
+          "source_stat_label": "Physical Attack",
+          "value": 64000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "headband",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 64000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "armor",
+          "stage": "BASE",
+          "piece_stat": "physical_defense",
+          "source_stat_label": "Physical Defense",
+          "value": 64000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "scroll",
+          "stage": "BASE",
+          "piece_stat": "strategy_attack",
+          "source_stat_label": "Strategy Attack",
+          "value": 64000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "cloak",
+          "stage": "BASE",
+          "piece_stat": "strategy_defense",
+          "source_stat_label": "Strategy Defense",
+          "value": 64000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "boots",
+          "stage": "BASE",
+          "piece_stat": "speed",
+          "source_stat_label": "Speed",
+          "value": 64000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        },
+        {
+          "piece_identity": "belt",
+          "stage": "BASE",
+          "piece_stat": "power",
+          "source_stat_label": "Power",
+          "value": 640000,
+          "unit": "FLAT",
+          "source_id": "equipment-base",
+          "origin": "IMAGE_ONLY"
+        }
+      ],
+      "bonuses": [
+        {
+          "required_piece_count": 2,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_english_text": "Agility +10000, Decrease enemy CC success rate +20%, Damage Rate +20%",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 10000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:control_resistance",
+              "raw_term": "Decrease enemy CC success rate",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:damage_rate",
+              "raw_term": "Damage Rate",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            }
+          ],
+          "effects": [],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual visual transcription; layout line wraps/spacing normalized, wording and numeric source claims retained"
+        },
+        {
+          "required_piece_count": 4,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_english_text": "Agility +22000, Attack+20%, Damage Rate +20%, Avoid-Injury Rate +20%, Immune Weaken State +99% > Only affects skill weakening, not on hit passive weakening",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 22000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:attack",
+              "raw_term": "Attack",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:damage_rate",
+              "raw_term": "Damage Rate",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:avoid_injury",
+              "raw_term": "Avoid-Injury Rate",
+              "value": 20,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            }
+          ],
+          "effects": [
+            {
+              "type": "STATUS_APPLICATION_RESISTANCE",
+              "raw_text": "Agility +22000, Attack+20%, Damage Rate +20%, Avoid-Injury Rate +20%, Immune Weaken State +99% > Only affects skill weakening, not on hit passive weakening",
+              "raw_text_origin": "IMAGE_ONLY",
+              "origin": "IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "trigger": "ALWAYS",
+              "timing": "ALWAYS",
+              "target": {
+                "side": "SELF",
+                "selection": "ALL",
+                "include_wearer": true
+              },
+              "chance_percent": null,
+              "chance_scope": null,
+              "duration_rounds": null,
+              "raw_mechanic_name": "Immune Weaken State",
+              "raw_percent": 99,
+              "value_meaning": "RESISTANCE_PROBABILITY",
+              "scope": {
+                "applies_to": "SKILL_APPLIED_WEAKENED_ONLY",
+                "excludes": [
+                  "PASSIVE_WEAKENED",
+                  "ON_HIT_REACTIVE_WEAKENED",
+                  "OTHER_NON_SKILL_SOURCES"
+                ]
+              },
+              "status_id": "status:weakened_state",
+              "resistance_percent": 99,
+              "total_immunity_within_scope": false,
+              "universal_immunity": false,
+              "normalization_provenance": [
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "review_id": "EQ-RQ-013",
+                  "evidence_file": "../../reconciliations/batch-02-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "type",
+                    "status_id",
+                    "value_meaning",
+                    "resistance_percent",
+                    "scope",
+                    "total_immunity_within_scope",
+                    "universal_immunity"
+                  ]
+                }
+              ],
+              "resolved_review_ids": [
+                "EQ-RQ-013"
+              ],
+              "review_ids": []
+            }
+          ],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual visual transcription; layout line wraps/spacing normalized, wording and numeric source claims retained"
+        },
+        {
+          "required_piece_count": 6,
+          "stage": "BASE",
+          "source_id": "equipment-base",
+          "raw_english_text": "Agility +25000, HP +30%, Weaken enemy ATK +30%\nAfter being attacked make ally Water Chakra ninjas enter Shatter Storm State for 2 rounds",
+          "static_stats": [
+            {
+              "stat_id": "stat:agility",
+              "raw_term": "Agility",
+              "value": 25000,
+              "unit": "FLAT",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:hp",
+              "raw_term": "HP",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            },
+            {
+              "stat_id": "stat:weaken_enemy_attack",
+              "raw_term": "Weaken enemy ATK",
+              "value": 30,
+              "unit": "PERCENT_POINTS",
+              "target": "WEARER",
+              "origin": "IMAGE_ONLY",
+              "identity_interpretation_source": "Read-only application stat registry/glossary; all values from this source image"
+            }
+          ],
+          "effects": [
+            {
+              "type": "APPLY_STATUS",
+              "raw_text": "After being attacked make ally Water Chakra ninjas enter Shatter Storm State for 2 rounds",
+              "raw_text_origin": "IMAGE_ONLY",
+              "origin": "IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS",
+              "source_actor": "WEARER",
+              "trigger_actor": "WEARER",
+              "trigger": "AFTER_ATTACKED",
+              "timing": "AFTER_ATTACKED",
+              "target": {
+                "side": "ALLY",
+                "selection": "ALL",
+                "include_wearer": true,
+                "chakra_natures": [
+                  "WATER"
+                ],
+                "wearer_eligibility": "Same role/nature filters; includes self unless except self"
+              },
+              "chance_percent": null,
+              "chance_scope": null,
+              "duration_rounds": 2,
+              "timing_detail": "AFTER_ATTACKED raw reaction; no new reaction ordering inferred",
+              "normalization_provenance": [
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "review_id": "EQ-RQ-007",
+                  "evidence_file": "../../reconciliations/batch-01-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "target.include_wearer",
+                    "target.selection when named plural group"
+                  ]
+                },
+                {
+                  "authority": "DIRECT_USER_CLARIFICATION",
+                  "review_id": "EQ-RQ-016",
+                  "evidence_file": "../../reconciliations/batch-02-user-clarifications/user-clarifications.json",
+                  "fields": [
+                    "magnitude_percent",
+                    "magnitude_origin",
+                    "removal_policy",
+                    "status_definition_context"
+                  ]
+                }
+              ],
+              "status_id": "status:shatter_storm",
+              "magnitude_percent": 15,
+              "explicit_magnitude_percent": null,
+              "registry_context": {
+                "default_magnitude_percent": 15,
+                "authority": "READ_ONLY_REGISTRY_CONTEXT_NOT_SOURCE_VALUE"
+              },
+              "magnitude_origin": "USER_CONFIRMED_GUIDE_DEFAULT",
+              "removal_policy": "UNCLEANSABLE",
+              "status_definition_context": {
+                "purpose": "Definition of applied status, not extra standalone stat applications",
+                "apply_once_via_status": true,
+                "mechanics": [
+                  {
+                    "stat_id": "stat:attack",
+                    "value": 15,
+                    "unit": "PERCENT_POINTS"
+                  },
+                  {
+                    "stat_id": "stat:physical_defense",
+                    "value": 15,
+                    "unit": "PERCENT_POINTS"
+                  },
+                  {
+                    "stat_id": "stat:strategy_defense",
+                    "value": 15,
+                    "unit": "PERCENT_POINTS"
+                  }
+                ]
+              },
+              "resolved_review_ids": [
+                "EQ-RQ-016"
+              ],
+              "review_ids": []
+            }
+          ],
+          "origin": "IMAGE_ONLY",
+          "transcription_note": "Manual visual transcription; layout line wraps/spacing normalized, wording and numeric source claims retained"
+        }
+      ],
+      "other_effects_raw": null
+    }
+  ],
+  "stage_detection": {
+    "observed": [
+      "BASE"
+    ],
+    "not_acquired": [
+      "R1"
+    ],
+    "known_stage_context": {
+      "authority": "DIRECT_USER_REQUEST",
+      "evidence_file": "../../batches/equipment-batch-02/scope.json",
+      "r2_exists": false,
+      "r1_exists": null,
+      "r1_note": "User confirms older range can have R1 and several do; per-set existence not established by this source"
+    },
+    "no_values_inferred_for_missing_stages": true,
+    "accessory_image_not_used_as_equipment_stage": true
+  },
+  "excluded_material": [
+    {
+      "source_id": "accessory-evidence-2",
+      "category": "ACCESSORY",
+      "manifest_created": false,
+      "reason": "Preserved only for classification; no Accessory intake created"
+    }
+  ],
+  "asset_naming_convention": {
+    "pattern": "<lowercase-hyphenated-set-slug>-<english-piece>.jpg",
+    "stage_suffix": false,
+    "read_only_references": [
+      "data/assets.json",
+      "assets/images/equipment/izanami-kunai.jpg",
+      "assets/images/equipment/iron-will-kunai.jpg"
+    ],
+    "folder_slug_decision": "Observed thread names normalized lowercase/hyphen; MEKA image title retained as alias of renamed Mekansm thread"
+  },
+  "issues": [
+    "EQ-SI-013"
+  ],
+  "review_queue": [],
+  "domain_gaps": [],
+  "quality": {
+    "originals_sha256_verified": true,
+    "originals_full_and_untouched": true,
+    "crop_count": 8,
+    "visual_qa": "PASS",
+    "image_only_extraction": [
+      "piece stats",
+      "2/4/6 bonuses",
+      "mechanics/percentages/durations",
+      "eight piece artworks"
+    ],
+    "missing_information": [
+      "R1 source, where R1 exists",
+      "Original release date and platform",
+      "Explicit missing fields and semantic residuals in source/review queues"
+    ],
+    "application_data_used_to_fill_missing_values": false
+  },
+  "source_metadata_index": "sources/source-register.json",
+  "semantic_reconciliation": {
+    "id": "equipment-batch-02-user-reconciliation",
+    "date": "2026-10-02",
+    "evidence_file": "../../reconciliations/batch-02-user-clarifications/user-clarifications.json",
+    "status": "RESOLVED",
+    "raw_source_preserved": true,
+    "images_preserved": true,
+    "piece_stats_preserved": true,
+    "source_static_bonus_values_preserved": true
+  },
+  "review_resolutions": [
+    {
+      "id": "EQ-RQ-013",
+      "status": "RESOLVED",
+      "residual_id": null,
+      "evidence_file": "../../reconciliations/batch-02-user-clarifications/user-clarifications.json"
+    },
+    {
+      "id": "EQ-RQ-016",
+      "status": "RESOLVED",
+      "residual_id": null,
+      "evidence_file": "../../reconciliations/batch-02-user-clarifications/user-clarifications.json"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "note": "Explicit decisions about source labels, kept as evidence for display_text (never for effects; effect changes live in stat-resolution-decisions.json). A label listed here is replaced by the canonical name of exactly these stats, only for clauses whose manifest row resolves to the same stat ids and carries no qualifier. A display group stands for conjoint wordings only (generic Defense), never for an arbitrary pair of stats. Add an entry only after the decision is explicit.",
+  "confirmations": [
+    {
+      "label": "Strat Def",
+      "stat_ids": ["stat:strategy_defense"],
+      "source": "User confirmation, 2026-10-04 (chat): `Strat Def` = Strategy Defense."
+    },
+    {
+      "label": "Phys Def",
+      "stat_ids": ["stat:physical_defense"],
+      "source": "User confirmation, 2026-10-04 (chat): `Phys Def` = Physical Defense."
+    },
+    {
+      "label": "Damager Rate",
+      "stat_ids": ["stat:damage_rate"],
+      "source": "Intake equipment/VOCABULARY.md:146 (historical spelling error in the Uchiha source, raw kept) and the user's reading of 2026-10-04 (errata of Damage Rate)."
+    },
+    {
+      "label": "Reduce Final Damage Taken",
+      "stat_ids": ["stat:final_damage_reduction"],
+      "source": "Intake equipment/VOCABULARY.md:147 (defensive stat, distinct from Final Damage) and the user's reading of 2026-10-04 (= Final Damage Reduction)."
+    },
+    {
+      "label": "Reduce CC Rate",
+      "stat_ids": ["stat:control_resistance"],
+      "source": "User confirmation, 2026-10-04 (chat): `Reduce CC Rate +30%` (Ashura Equipment) = CC Resistance. Intake equipment/VOCABULARY.md:148 (defensive wearer alias)."
+    },
+    {
+      "label": "Weaken ATK",
+      "stat_ids": ["stat:weaken_enemy_attack"],
+      "source": "User confirmation, 2026-10-04 (chat): `Weaken ATK +30%` (Radiance Equipment) = Weaken Enemy Attack; the structured mapping was already correct."
+    },
+    {
+      "label": "S Attack Rate",
+      "stat_ids": ["stat:s_attack"],
+      "source": "User confirmation, 2026-10-04 (chat): S.Attack is a stat of its own, not Strategy Attack. Intake equipment/VOCABULARY.md:83 (`S Attack Rate / S.ATK Rate` -> stat:s_attack, a rate stat)."
+    },
+    {
+      "label": "Weekend enemies' ATK",
+      "stat_ids": ["stat:weaken_enemy_attack"],
+      "source": "User decision, 2026-10-04 (chat): `Weekend` is the historical source typo of `Weaken` (Kirigakure Accessories, full set); the row is already mapped to stat:weaken_enemy_attack (LOCAL_CONTEXTUAL_TYPO, explicit enemies ATK context). Display only: no global alias, source_text keeps the typo."
+    }
+  ],
+  "display_groups": [
+    {
+      "group": "group:defense",
+      "labels": ["Defense", "Strat/Phys Defense", "Strategy/Physical DEF", "Phy/Str. DEF", "Phy/Str DEF"],
+      "source": "User approval, 2026-10-04 (chat): a conjoint Physical + Strategy Defense wording reads `Defense`, mechanics unchanged. Intake equipment/VOCABULARY.md:38, 84, 110, 159 (generic Defense = Physical Defense + Strategy Defense, the same value to both)."
+    }
+  ]
+}

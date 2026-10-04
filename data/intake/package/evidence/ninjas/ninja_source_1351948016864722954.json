@@ -1,0 +1,1461 @@
+{
+  "release_month": 4,
+  "release_year": 2023,
+  "release_order_name": "Uzumaki Menma",
+  "intake_name": "Uzumaki Menma",
+  "role": "Supporter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457505922748537",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+      "posted_at": "2025-10-16T19:00:08.869Z",
+      "capture_scope": "January–December 2023 excerpt",
+      "capture_method": "read-only rendered Discord DOM; accessibility separator-only comma lines excluded",
+      "raw_file": "batches\\2023\\research\\Release Order 2023 raw English.txt",
+      "raw_sha256": "49d2cff4d97b43948b0da78448f20240abf92a07bb887382edd01010be2980bd",
+      "raw_English_line": "Uzumaki Menma (April 2023)"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351948016864722954",
+      "message_id": "1352535975645151252",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1352535975645151252",
+      "posted_at": "2025-03-21T06:55:05.497Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351948016864722954",
+      "message_id": "1356383735398006874",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1356383735398006874",
+      "posted_at": "2025-03-31T21:44:42.910Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351948016864722954",
+      "message_id": "1356383762602266686",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1356383762602266686",
+      "posted_at": "2025-03-31T21:44:49.396Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "Uzumaki_Menma_Big_Grid.png",
+      "relative_path": "sources\\Uzumaki_Menma_Big_Grid.png",
+      "message_id": "1356383735398006874",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1356383735398006874",
+      "posted_at": "2025-03-31T21:44:42.910Z",
+      "attachment_id": "1356383735150415942",
+      "download_url": "https://cdn.discordapp.com/attachments/1351948016864722954/1356383735150415942/Uzumaki_Menma_Big_Grid.png?ex=6ac0ce8a&is=6abf7d0a&hm=b219aee13f991969c0f76568da4cb68f68be480ba3f91f38aced73b3c59831ea&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351948016864722954/1356383735150415942/Uzumaki_Menma_Big_Grid.png",
+      "sha256": "299f6debae4266f2c57b06203a9b3cf11d066f474a7bfe70a7e161f4381eaae0",
+      "bytes": 164299,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Uzumaki_Menma_Big_Grid.png",
+      "format": "PNG",
+      "width": 428,
+      "height": 415,
+      "frames": 1
+    },
+    {
+      "filename": "Uzumaki_Menma.gif",
+      "relative_path": "skill\\Uzumaki_Menma.gif",
+      "message_id": "1356383762602266686",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1356383762602266686",
+      "posted_at": "2025-03-31T21:44:49.396Z",
+      "attachment_id": "1356383762090426468",
+      "download_url": "https://cdn.discordapp.com/attachments/1351948016864722954/1356383762090426468/Uzumaki_Menma.gif?ex=6ac0ce91&is=6abf7d11&hm=6eeb883b0194a0d8d699c25d34709699adc6a7d8f9755fb6e77679ebc7840b11&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351948016864722954/1356383762090426468/Uzumaki_Menma.gif",
+      "sha256": "01eb4468b259bb0d2870c920388d4490c6d9eb356dad8cf6249278d105d0edac",
+      "bytes": 8221123,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Uzumaki_Menma.gif",
+      "format": "GIF",
+      "width": 1236,
+      "height": 639,
+      "frames": 72
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-18",
+    "DG-33",
+    "DG-05",
+    "DG-08"
+  ],
+  "source_issues": [
+    "S2023-04",
+    "S2023-05",
+    "S2023-12",
+    "S2023-13"
+  ],
+  "thread_name": "Uzumaki Menma",
+  "thread_id": "1351948016864722954",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900359312015431",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1352535975645151252",
+      "postedAt": "2025-03-21T06:55:05.497Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351948016864722954/1352535975645151252",
+      "downloads": [],
+      "raw_English_file": "sources\\1352535975645151252-raw-English.txt",
+      "sha256": "62843ef0a9e5c2dd88095ddb2a5ea7a65a2ce174f42e5f191b9ca0400d55fe53",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "interpretation": "Control immunity +25% is CC Resistance +25 pp by the confirmed percentage-specific rule, not CC-free State.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "After attacked: all-allies direct heal coefficient 40% of source Attack is deterministic. The 30% is a separate enemy-buff removal application chance; it is not the healing coefficient.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Born with 30% HP and 30% defenses remains raw; HP clause meaning UNKNOWN.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Skill Attack -30% and Final Damage -30% omitted applied duration -> 2 rounds default. Do not apply that default to standing talent stats.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Menma-specific Shatter Storm +30% claim in historical bug report conflicts with Guide default +15% unless otherwise stated. Preserve claim; do not overwrite default globally.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900359312015431",
+    "thread_id": "1351948016864722954",
+    "thread_name": "Uzumaki Menma",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900359312015431/1351948016864722954",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "raw_section_headings": [
+    "Talent Awakening 1: Kumen Sowaka"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "normal_skill": "MISSING / UNRESOLVED",
+    "full_skill_name": "FOUND",
+    "core_source_set": "COMPLETE",
+    "core_source_set_definition": "English kit + main stats card + original GIF + derived portrait; source omissions still explicit."
+  },
+  "portrait": {
+    "relative_path": "portrait\\Uzumaki Menma portrait.png",
+    "sha256": "1bdad21d1ffb1aa303e031549b038a1870233c77f9b51dd2d439c43ce01f1f27",
+    "original_relative_path": "sources\\Uzumaki_Menma_Big_Grid.png",
+    "original_sha256": "299f6debae4266f2c57b06203a9b3cf11d066f474a7bfe70a7e161f4381eaae0",
+    "original_message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1356383735398006874",
+    "crop_box_xyxy": [
+      31,
+      28,
+      110,
+      101
+    ],
+    "method": "Lossless derivative crop; coordinates individually selected after visual inspection of each source layout. Original unchanged."
+  },
+  "base_information": {
+    "card_name": "Uzumaki Menma",
+    "Type": "Genjutsu",
+    "Formation": "Support",
+    "Rating": "SR",
+    "Source": "Other",
+    "evidence": "sources\\Uzumaki_Menma_Big_Grid.png",
+    "source_sha256": "299f6debae4266f2c57b06203a9b3cf11d066f474a7bfe70a7e161f4381eaae0",
+    "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1356383735398006874",
+    "capture_method": "Manual image reading verified with enlarged source stat rows; role additionally demonstrated by role-channel thread."
+  },
+  "stats": {
+    "Force": {
+      "value": 20000,
+      "Growth Rate": 20,
+      "source_asset": "sources\\Uzumaki_Menma_Big_Grid.png",
+      "source_sha256": "299f6debae4266f2c57b06203a9b3cf11d066f474a7bfe70a7e161f4381eaae0"
+    },
+    "Chakra": {
+      "value": 40000,
+      "Growth Rate": 40,
+      "source_asset": "sources\\Uzumaki_Menma_Big_Grid.png",
+      "source_sha256": "299f6debae4266f2c57b06203a9b3cf11d066f474a7bfe70a7e161f4381eaae0"
+    },
+    "Agility": {
+      "value": 42000,
+      "Growth Rate": 42,
+      "source_asset": "sources\\Uzumaki_Menma_Big_Grid.png",
+      "source_sha256": "299f6debae4266f2c57b06203a9b3cf11d066f474a7bfe70a7e161f4381eaae0"
+    },
+    "HP": {
+      "value": 430000,
+      "Growth Rate": 43,
+      "source_asset": "sources\\Uzumaki_Menma_Big_Grid.png",
+      "source_sha256": "299f6debae4266f2c57b06203a9b3cf11d066f474a7bfe70a7e161f4381eaae0"
+    }
+  },
+  "card_titles": {
+    "Talent": "Sharingan",
+    "Skill": "Great Spiralling Ring",
+    "source_asset": "sources\\Uzumaki_Menma_Big_Grid.png",
+    "clipped_or_variant": false
+  },
+  "name_variants": {
+    "Release Order": "Uzumaki Menma",
+    "role_thread": "Uzumaki Menma",
+    "card": "Uzumaki Menma",
+    "scope": "SOURCE_IDENTITY_VARIATION_ONLY; no global stat/effect aliases"
+  },
+  "skill_structure": {
+    "normal_skill": "MISSING / UNRESOLVED",
+    "special_skill": {
+      "name": "Great Spiralling Ring",
+      "raw_section_title": "Great Spiralling Ring",
+      "evidence": "Primary role message + card Skill field"
+    },
+    "no_arbitrary_simultaneous_variants": true
+  },
+  "structured_extraction": [
+    {
+      "ninja": "Uzumaki Menma",
+      "release_year": 2023,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 1,
+      "raw_English": "Sharingan",
+      "message_id": "1352535975645151252",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1352535975645151252",
+      "raw_English_file": "Supporter\\Uzumaki Menma\\sources\\1352535975645151252-raw-English.txt",
+      "section": "TALENT",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Uzumaki Menma",
+      "release_year": 2023,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 2,
+      "raw_English": "Increases self agility, chakra, and hp (60%), 92% speed, 65% damage rate, and 75% avoid injury.",
+      "message_id": "1352535975645151252",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1352535975645151252",
+      "raw_English_file": "Supporter\\Uzumaki Menma\\sources\\1352535975645151252-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "current_application_identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "chakra",
+          "canonical_concept": "Chakra",
+          "current_application_identity": "stat:chakra",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases self agility, chakra, and hp (60%), 92% speed, 65% damage rate, and 75% avoid injury.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases self agility, chakra, and hp (60%), 92% speed, 65% damage rate, and 75% avoid injury."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Menma",
+      "release_year": 2023,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 116%, hp and attack by 30%.",
+      "message_id": "1352535975645151252",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1352535975645151252",
+      "raw_English_file": "Supporter\\Uzumaki Menma\\sources\\1352535975645151252-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases all allies' speed by 116%, hp and attack by 30%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases all allies' speed by 116%, hp and attack by 30%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Menma",
+      "release_year": 2023,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 4,
+      "raw_English": "Increases thunder, earth, and water chakra allies' control immunity by 25%.",
+      "message_id": "1352535975645151252",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1352535975645151252",
+      "raw_English_file": "Supporter\\Uzumaki Menma\\sources\\1352535975645151252-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "control immunity",
+          "canonical_concept": "CC Resistance",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases thunder, earth, and water chakra allies' control immunity by 25%.",
+        "roles": [],
+        "natures": [
+          "WATER",
+          "EARTH",
+          "THUNDER"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases thunder, earth, and water chakra allies' control immunity by 25%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Menma",
+      "release_year": 2023,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 5,
+      "raw_English": "Decreases enemies' attack by 30%, damage rate by 40%, and crit damage by 30%.",
+      "message_id": "1352535975645151252",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1352535975645151252",
+      "raw_English_file": "Supporter\\Uzumaki Menma\\sources\\1352535975645151252-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "crit damage",
+          "canonical_concept": "Crit Damage",
+          "current_application_identity": "stat:crit_damage",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Decreases enemies' attack by 30%, damage rate by 40%, and crit damage by 30%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Decreases enemies' attack by 30%, damage rate by 40%, and crit damage by 30%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Menma",
+      "release_year": 2023,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 6,
+      "raw_English": "After being attacked, heals all allies with 40% rate, and has 30% chance to dispel 2 random enemies' buffs.",
+      "message_id": "1352535975645151252",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1352535975645151252",
+      "raw_English_file": "Supporter\\Uzumaki Menma\\sources\\1352535975645151252-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [
+        {
+          "base_application_chance_percent": 30,
+          "chance_scope": "SHARED_ACTIVATION",
+          "effect": "DISPEL_BUFFS",
+          "eligible_targets": "2_RANDOM_ENEMIES",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          },
+          "selection_timing": "AFTER_SUCCESSFUL_ACTIVATION_ROLL"
+        }
+      ],
+      "targets": {
+        "raw_wording": "After being attacked, heals all allies with 40% rate, and has 30% chance to dispel 2 random enemies' buffs.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [
+          2
+        ],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "healing": {
+        "coefficient_percent": 40,
+        "base": "SOURCE_ATTACK",
+        "target": "ALL_ALLIES",
+        "application_chances_separate": [
+          30
+        ],
+        "not_Healing_Rate_stat": true,
+        "knowledge_status": "SOURCE_EXPLICIT + USER_CONFIRMED"
+      },
+      "trigger": {
+        "source_wording": "AFTER_BEING_ATTACKED",
+        "exact_raw_clause": "After being attacked, heals all allies with 40% rate, and has 30% chance to dispel 2 random enemies' buffs."
+      },
+      "cleanse_or_dispel": {
+        "category": "DISPEL_BUFFS",
+        "target_wording": "After being attacked, heals all allies with 40% rate, and has 30% chance to dispel 2 random enemies' buffs.",
+        "not_Expel_Dispel_CC_identity": true
+      },
+      "resolved_review_items": [
+        "R2023-01"
+      ],
+      "reconciliation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      }
+    },
+    {
+      "ninja": "Uzumaki Menma",
+      "release_year": 2023,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 7,
+      "raw_English": "Born with 30% hp and 30% defenses.",
+      "message_id": "1352535975645151252",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1352535975645151252",
+      "raw_English_file": "Supporter\\Uzumaki Menma\\sources\\1352535975645151252-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Born with 30% hp and 30% defenses.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Born with 30% hp and 30% defenses."
+      },
+      "standing_stat_modifiers": [
+        {
+          "canonical_concept": "HP",
+          "identity": "stat:hp",
+          "delta_percent": 30,
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        },
+        {
+          "canonical_concept": "Physical Defense",
+          "identity": "stat:physical_defense",
+          "delta_percent": 30,
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        },
+        {
+          "canonical_concept": "Strategy Defense",
+          "identity": "stat:strategy_defense",
+          "delta_percent": 30,
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "not_starting_hp_fraction": true,
+      "resolved_review_items": [
+        "R2023-06"
+      ],
+      "reconciliation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      }
+    },
+    {
+      "ninja": "Uzumaki Menma",
+      "release_year": 2023,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 8,
+      "raw_English": "Immune to chaos, charm, and death seed.",
+      "message_id": "1352535975645151252",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1352535975645151252",
+      "raw_English_file": "Supporter\\Uzumaki Menma\\sources\\1352535975645151252-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "current_application_identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "chaos",
+          "canonical_concept": "Chaos",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "charm",
+          "canonical_concept": "Charm",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Immune to chaos, charm, and death seed.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Immune to chaos, charm, and death seed."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Menma",
+      "release_year": 2023,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 11,
+      "raw_English": "Talent Awakening 1: Kumen Sowaka",
+      "message_id": "1352535975645151252",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1352535975645151252",
+      "raw_English_file": "Supporter\\Uzumaki Menma\\sources\\1352535975645151252-raw-English.txt",
+      "section": "AWAKENING",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Uzumaki Menma",
+      "release_year": 2023,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 12,
+      "raw_English": "After being attacked, has 30% chance to dispel 2 random allies' debuffs, immune to freeze.",
+      "message_id": "1352535975645151252",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1352535975645151252",
+      "raw_English_file": "Supporter\\Uzumaki Menma\\sources\\1352535975645151252-raw-English.txt",
+      "section": "AWAKENING",
+      "awakening": "Talent Awakening 1: Kumen Sowaka",
+      "recognized_terms": [
+        {
+          "raw_term": "freeze",
+          "canonical_concept": "Freeze",
+          "current_application_identity": "status:freeze",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [
+        {
+          "base_application_chance_percent": 30,
+          "chance_scope": "SHARED_ACTIVATION",
+          "effect": "CLEANSE_DEBUFFS",
+          "eligible_targets": "2_RANDOM_ALLIES",
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          },
+          "selection_timing": "AFTER_SUCCESSFUL_ACTIVATION_ROLL"
+        }
+      ],
+      "targets": {
+        "raw_wording": "After being attacked, has 30% chance to dispel 2 random allies' debuffs, immune to freeze.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [
+          2
+        ],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "AFTER_BEING_ATTACKED",
+        "exact_raw_clause": "After being attacked, has 30% chance to dispel 2 random allies' debuffs, immune to freeze."
+      },
+      "cleanse_or_dispel": {
+        "category": "CLEANSE_DEBUFFS",
+        "target_wording": "After being attacked, has 30% chance to dispel 2 random allies' debuffs, immune to freeze.",
+        "not_Expel_Dispel_CC_identity": true
+      },
+      "resolved_review_items": [
+        "R2023-01"
+      ],
+      "reconciliation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      }
+    },
+    {
+      "ninja": "Uzumaki Menma",
+      "release_year": 2023,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 16,
+      "raw_English": "Great Spiralling Ring",
+      "message_id": "1352535975645151252",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1352535975645151252",
+      "raw_English_file": "Supporter\\Uzumaki Menma\\sources\\1352535975645151252-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Uzumaki Menma",
+      "release_year": 2023,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 17,
+      "raw_English": "Attacks enemies with 250% growth rate.",
+      "message_id": "1352535975645151252",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1352535975645151252",
+      "raw_English_file": "Supporter\\Uzumaki Menma\\sources\\1352535975645151252-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Attacks enemies with 250% growth rate.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "damage_component": {
+        "category": "DIRECT",
+        "coefficient_percent": 250,
+        "basis": "NORMAL_OFFENSIVE_BASIS",
+        "target_wording": "Attacks enemies with 250% growth rate.",
+        "coefficient_is_skill_growth_not_a_stat": true
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Attacks enemies with 250% growth rate."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Menma",
+      "release_year": 2023,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 18,
+      "raw_English": "90% rate to imprison enemies for 2 rounds,",
+      "message_id": "1352535975645151252",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1352535975645151252",
+      "raw_English_file": "Supporter\\Uzumaki Menma\\sources\\1352535975645151252-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "imprison",
+          "canonical_concept": "Imprison",
+          "current_application_identity": "status:imprison",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "90% rate to imprison enemies for 2 rounds,",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "90% rate to imprison enemies for 2 rounds,"
+      },
+      "CC_applications": [
+        {
+          "status": "Imprison",
+          "base_application_chance_percent": 90,
+          "scope": "PER_TARGET",
+          "independent_from_other_CC_rolls": true,
+          "target_wording": "90% rate to imprison enemies for 2 rounds,",
+          "duration_rounds": 2,
+          "duration_source": "EXPLICIT",
+          "evidence": "Source probability + C2020-05 USER_CONFIRMED independent CC checks."
+        }
+      ],
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Menma",
+      "release_year": 2023,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 19,
+      "raw_English": "1 random enemy enters poisonous wind for 2 rounds,",
+      "message_id": "1352535975645151252",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1352535975645151252",
+      "raw_English_file": "Supporter\\Uzumaki Menma\\sources\\1352535975645151252-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "poisonous wind",
+          "canonical_concept": "Poisonous Wind",
+          "current_application_identity": "status:poisonous_wind",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "1 random enemy enters poisonous wind for 2 rounds,",
+        "roles": [],
+        "natures": [
+          "WIND"
+        ],
+        "random_quantity_mentions": [
+          1
+        ],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "1 random enemy enters poisonous wind for 2 rounds,"
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Menma",
+      "release_year": 2023,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 20,
+      "raw_English": "Ally assaulters enter shatter storm for 2 rounds,",
+      "message_id": "1352535975645151252",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1352535975645151252",
+      "raw_English_file": "Supporter\\Uzumaki Menma\\sources\\1352535975645151252-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "shatter storm",
+          "canonical_concept": "Shatter Storm",
+          "current_application_identity": "status:shatter_storm",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Ally assaulters enter shatter storm for 2 rounds,",
+        "roles": [
+          "assaulters"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Ally assaulters enter shatter storm for 2 rounds,"
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Menma",
+      "release_year": 2023,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 21,
+      "raw_English": "Ally supporters enter bond state for 2 rounds.",
+      "message_id": "1352535975645151252",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1352535975645151252",
+      "raw_English_file": "Supporter\\Uzumaki Menma\\sources\\1352535975645151252-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "bond state",
+          "canonical_concept": "Bond State",
+          "current_application_identity": "status:bond",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Ally supporters enter bond state for 2 rounds.",
+        "roles": [
+          "supporters"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Ally supporters enter bond state for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Menma",
+      "release_year": 2023,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 22,
+      "raw_English": "Decreases enemies' attack and final damage by 30%.",
+      "message_id": "1352535975645151252",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1352535975645151252",
+      "raw_English_file": "Supporter\\Uzumaki Menma\\sources\\1352535975645151252-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "final damage",
+          "canonical_concept": "Final Damage",
+          "current_application_identity": "stat:final_damage",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Decreases enemies' attack and final damage by 30%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "duration_normalized": {
+        "rounds": 2,
+        "source_duration": "OMITTED",
+        "evidence": "C2021-13 USER_CONFIRMED historical applied-effect default; explicit source overrides."
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Decreases enemies' attack and final damage by 30%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Uzumaki Menma",
+      "release_year": 2023,
+      "release_month": 4,
+      "role": "Supporter",
+      "line": 23,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1352535975645151252",
+      "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1352535975645151252",
+      "raw_English_file": "Supporter\\Uzumaki Menma\\sources\\1352535975645151252-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Restores 68 self fury, 30 for allies.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Restores 68 self fury, 30 for allies."
+      },
+      "Fury_resource_effect": {
+        "exact_raw_wording": "Restores 68 self fury, 30 for allies.",
+        "instant_resource_change": true,
+        "no_reset_consumption_rule_inferred": true
+      },
+      "resolved_review_items": []
+    }
+  ],
+  "carried_residual_items": [],
+  "review_provenance": {
+    "semantic_reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "administrative_acceptance": "ACCEPTED",
+    "date": "2026-10-02",
+    "evidence": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    }
+  },
+  "official_source_conflicts": [
+    {
+      "source_issue": "S2023-12",
+      "detail": "May2023 bug list:Menma Shatter Storm15 should30. Role names state without coefficient; Guide15 unless otherwise stated. Preserve historical source-specific override claim, no global change.",
+      "primary_source_preference": "Role source retained separately; do not merge official versions. Source-specific unresolved values remain visible.",
+      "sources": [
+        {
+          "ninja": "Uzumaki Menma",
+          "release_month": 4,
+          "source_messages": [
+            {
+              "channel": "release-order",
+              "channel_id": "1058103959115546755",
+              "message_id": "1428457505922748537",
+              "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+              "posted_at": "2025-10-16T19:00:08.869Z",
+              "capture_scope": "January–December 2023 excerpt",
+              "capture_method": "read-only rendered Discord DOM; accessibility separator-only comma lines excluded",
+              "raw_file": "batches\\2023\\research\\Release Order 2023 raw English.txt",
+              "raw_sha256": "49d2cff4d97b43948b0da78448f20240abf92a07bb887382edd01010be2980bd",
+              "raw_English_line": "Uzumaki Menma (April 2023)"
+            },
+            {
+              "channel_id": "1351900359312015431",
+              "thread_id": "1351948016864722954",
+              "message_id": "1352535975645151252",
+              "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1352535975645151252",
+              "posted_at": "2025-03-21T06:55:05.497Z",
+              "purpose": "English kit text"
+            },
+            {
+              "channel_id": "1351900359312015431",
+              "thread_id": "1351948016864722954",
+              "message_id": "1356383735398006874",
+              "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1356383735398006874",
+              "posted_at": "2025-03-31T21:44:42.910Z",
+              "purpose": "Original asset"
+            },
+            {
+              "channel_id": "1351900359312015431",
+              "thread_id": "1351948016864722954",
+              "message_id": "1356383762602266686",
+              "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1356383762602266686",
+              "posted_at": "2025-03-31T21:44:49.396Z",
+              "purpose": "Original asset"
+            }
+          ],
+          "source_assets": [
+            {
+              "filename": "Uzumaki_Menma_Big_Grid.png",
+              "relative_path": "sources\\Uzumaki_Menma_Big_Grid.png",
+              "message_id": "1356383735398006874",
+              "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1356383735398006874",
+              "posted_at": "2025-03-31T21:44:42.910Z",
+              "attachment_id": "1356383735150415942",
+              "download_url": "https://cdn.discordapp.com/attachments/1351948016864722954/1356383735150415942/Uzumaki_Menma_Big_Grid.png?ex=6ac0ce8a&is=6abf7d0a&hm=b219aee13f991969c0f76568da4cb68f68be480ba3f91f38aced73b3c59831ea&",
+              "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351948016864722954/1356383735150415942/Uzumaki_Menma_Big_Grid.png",
+              "sha256": "299f6debae4266f2c57b06203a9b3cf11d066f474a7bfe70a7e161f4381eaae0",
+              "bytes": 164299,
+              "original_intact": true,
+              "temporary_download_path": "<local>\\Downloads\\Uzumaki_Menma_Big_Grid.png",
+              "format": "PNG",
+              "width": 428,
+              "height": 415,
+              "frames": 1
+            },
+            {
+              "filename": "Uzumaki_Menma.gif",
+              "relative_path": "skill\\Uzumaki_Menma.gif",
+              "message_id": "1356383762602266686",
+              "message_link": "https://discord.com/channels/606786856411201566/1351948016864722954/1356383762602266686",
+              "posted_at": "2025-03-31T21:44:49.396Z",
+              "attachment_id": "1356383762090426468",
+              "download_url": "https://cdn.discordapp.com/attachments/1351948016864722954/1356383762090426468/Uzumaki_Menma.gif?ex=6ac0ce91&is=6abf7d11&hm=6eeb883b0194a0d8d699c25d34709699adc6a7d8f9755fb6e77679ebc7840b11&",
+              "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351948016864722954/1356383762090426468/Uzumaki_Menma.gif",
+              "sha256": "01eb4468b259bb0d2870c920388d4490c6d9eb356dad8cf6249278d105d0edac",
+              "bytes": 8221123,
+              "original_intact": true,
+              "temporary_download_path": "<local>\\Downloads\\Uzumaki_Menma.gif",
+              "format": "GIF",
+              "width": 1236,
+              "height": 639,
+              "frames": 72
+            }
+          ],
+          "manifest": "Supporter\\Uzumaki Menma\\manifest.json"
+        }
+      ],
+      "extra_evidence": [
+        {
+          "reference_manifest": "Assaulter/First Hokage/manifest.json",
+          "message_id": "1113517093875372042",
+          "excerpt": "His shatter storm gives15% attack and defenses,it should be30%."
+        }
+      ]
+    }
+  ],
+  "status_parameter_conflict": {
+    "status": "Shatter Storm",
+    "Guide_default_percent": 15,
+    "historical_Menma_specific_bug_report_should_be_percent": 30,
+    "primary_role_parameter": "OMITTED",
+    "effective_current_Menma_parameter": "UNKNOWN / SOURCE_CONFLICT",
+    "preserve_general_Guide_default": true,
+    "provenance": [
+      "S2023-12",
+      "https://discord.com/channels/606786856411201566/824688909928759296/1113517093875372042"
+    ]
+  },
+  "classification_policy": "Existing catalogue stats AND statuses lists read separately; existing identities only, no newly created ids.",
+  "resolved_review_items": [
+    "R2023-01",
+    "R2023-06"
+  ],
+  "reconciliation": {
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "date": "2026-10-02",
+    "user_acceptance": "ACCEPTED",
+    "knowledge_status": "USER_CONFIRMED_CURRENT",
+    "provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    },
+    "history_snapshot": "batches/2023/reconciliation/before/Supporter\\Uzumaki Menma\\manifest.json",
+    "active_review_questions": [],
+    "blocking_review_questions": 0,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "source_issues_preserved": true,
+    "no_application_import": true,
+    "acceptance_provenance": "batches/2023/acceptance/USER-ACCEPTANCE.json"
+  },
+  "reviewed_at": "2026-10-02"
+}

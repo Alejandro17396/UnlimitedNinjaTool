@@ -1,0 +1,661 @@
+{
+  "release_month": 7,
+  "release_year": 2020,
+  "release_order_name": "Boa Hancock",
+  "intake_name": "Boa Hancock",
+  "role": "Vanguard",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457448641003720",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457448641003720",
+      "posted_at": "2025-10-16T18:59:55.212Z",
+      "raw_English_line": "Boa Hancock (July 2020)"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1351931845633245286",
+      "message_id": "1355945897351184417",
+      "message_link": "https://discord.com/channels/606786856411201566/1351931845633245286/1355945897351184417",
+      "posted_at": "2025-03-30T16:44:54.185Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1351931845633245286",
+      "message_id": "1356203719200473131",
+      "message_link": "https://discord.com/channels/606786856411201566/1351931845633245286/1356203719200473131",
+      "posted_at": "2025-03-31T09:49:23.704Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1351931845633245286",
+      "message_id": "1356203788251168838",
+      "message_link": "https://discord.com/channels/606786856411201566/1351931845633245286/1356203788251168838",
+      "posted_at": "2025-03-31T09:49:40.167Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "image.png",
+      "relative_path": "sources\\image.png",
+      "message_id": "1356203719200473131",
+      "message_link": "https://discord.com/channels/606786856411201566/1351931845633245286/1356203719200473131",
+      "posted_at": "2025-03-31T09:49:23.704Z",
+      "attachment_id": "1356203719292878869",
+      "download_url": "https://cdn.discordapp.com/attachments/1351931845633245286/1356203719292878869/image.png?ex=6ac026e3&is=6abed563&hm=6fdd2da0d143fcaa95b7e7acacab71298af7f2f9e96872915f3555aab913de68&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351931845633245286/1356203719292878869/image.png",
+      "sha256": "2121790ef39bd42f2bb18ae115e78baf387bc9aaf20304799231eca981aad14b",
+      "bytes": 202040,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\image.png",
+      "format": "PNG",
+      "width": 394,
+      "height": 387,
+      "frames": 1
+    },
+    {
+      "filename": "boa.gif",
+      "relative_path": "skill\\boa.gif",
+      "message_id": "1356203788251168838",
+      "message_link": "https://discord.com/channels/606786856411201566/1351931845633245286/1356203788251168838",
+      "posted_at": "2025-03-31T09:49:40.167Z",
+      "attachment_id": "1356203787970281492",
+      "download_url": "https://cdn.discordapp.com/attachments/1351931845633245286/1356203787970281492/boa.gif?ex=6ac026f4&is=6abed574&hm=96df85e3751e5bc704651d6195ccd3ef26dd9d4edb8bb6f3de638065600b9874&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351931845633245286/1356203787970281492/boa.gif",
+      "sha256": "04780fcf8897d8ad02522909a328683baec79c1b9a5bf77c76f116066d60a527",
+      "bytes": 6546500,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\boa.gif",
+      "format": "GIF",
+      "width": 1245,
+      "height": 641,
+      "frames": 73
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-13",
+    "DG-18"
+  ],
+  "source_issues": [
+    "SI-02"
+  ],
+  "thread_name": "Boa Hancock",
+  "thread_id": "1351931845633245286",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351896153473683478",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1355945897351184417",
+      "postedAt": "2025-03-30T16:44:54.185Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351931845633245286/1355945897351184417",
+      "raw_English_file": "sources\\1355945897351184417-raw-English.txt",
+      "sha256": "59425263220b6c55d2d12ae5dd0986f4eb488674e3a3942c33c6132d9635695a",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "raw_term": "Force",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:force",
+      "category": "ATTRIBUTE",
+      "raw_English": "Increases self force and hp, 80% speed, 60% damage rate, and 40% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931845633245286/1355945897351184417",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases self force and hp, 80% speed, 60% damage rate, and 40% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931845633245286/1355945897351184417",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases all allies' speed by 102%, damage rate by 30%, and attack by 20%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931845633245286/1355945897351184417",
+      "raw_line": 3,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases self force and hp, 80% speed, 60% damage rate, and 40% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931845633245286/1355945897351184417",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases ally vanguard/assaulters/supporters hp by 50/30/30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931845633245286/1355945897351184417",
+      "raw_line": 4,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "After being attacked, 25% chance to decrease all enemies' fury by 30, and 60% chance to reflect 200% of lost hp as damage.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931845633245286/1355945897351184417",
+      "raw_line": 5,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:attack",
+      "category": "RATE_STAT",
+      "raw_English": "Increases all allies' speed by 102%, damage rate by 30%, and attack by 20%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931845633245286/1355945897351184417",
+      "raw_line": 3,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Damage Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:damage_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases self force and hp, 80% speed, 60% damage rate, and 40% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931845633245286/1355945897351184417",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Damage Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:damage_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases all allies' speed by 102%, damage rate by 30%, and attack by 20%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931845633245286/1355945897351184417",
+      "raw_line": 3,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Damage Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:damage_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases self damage rate and avoid injury by 10%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931845633245286/1355945897351184417",
+      "raw_line": 9,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Control Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:control_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Immune to 50% control rate, imprison, fury reduction, and death seed.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931845633245286/1355945897351184417",
+      "raw_line": 6,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Aid Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:aid_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases all allies' defenses and aid rate by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931845633245286/1355945897351184417",
+      "raw_line": 14,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Imprison",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:imprison",
+      "category": "STATUS",
+      "raw_English": "Immune to 50% control rate, imprison, fury reduction, and death seed.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931845633245286/1355945897351184417",
+      "raw_line": 6,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "canonical_concept": "Imprison",
+        "removal_policy": "UNCLEANSABLE",
+        "knowledge_status": "USER_CONFIRMED / GUIDE_CONFIRMED",
+        "rule": "K33"
+      }
+    },
+    {
+      "raw_term": "Death Seed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:death_seed",
+      "category": "STATUS",
+      "raw_English": "Immune to 50% control rate, imprison, fury reduction, and death seed.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931845633245286/1355945897351184417",
+      "raw_line": 6,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Avoid Injury",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:avoid_injury",
+      "category": "STAT",
+      "raw_English": "Increases self force and hp, 80% speed, 60% damage rate, and 40% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931845633245286/1355945897351184417",
+      "raw_line": 2,
+      "evidence": "Explicit user confirmation; pilot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Avoid Injury",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:avoid_injury",
+      "category": "STAT",
+      "raw_English": "Increases self damage rate and avoid injury by 10%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931845633245286/1355945897351184417",
+      "raw_line": 9,
+      "evidence": "Explicit user confirmation; pilot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Immune to X% control rate",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:control_resistance",
+      "raw_English": "Immune to 50% control rate, imprison, fury reduction, and death seed.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931845633245286/1355945897351184417",
+      "raw_line": 6,
+      "evidence": "Current registered immunity-to-percentage alias; user/pilot distinction from CC-free."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Attack affects Physical Attack and Strategy Attack; specific Attack stats affect only themselves.",
+      "domain_gap": "DG-01",
+      "raw_English": "Increases all allies' speed by 102%, damage rate by 30%, and attack by 20%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931845633245286/1355945897351184417",
+      "raw_line": 3,
+      "evidence": "User batch instruction 25; pilot/application audit.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Defense",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Defense affects Physical Defense and Strategy Defense.",
+      "domain_gap": "DG-02",
+      "raw_English": "Increases all allies' defenses and aid rate by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931845633245286/1355945897351184417",
+      "raw_line": 14,
+      "evidence": "User batch instruction 25.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Defense",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Defense affects Physical Defense and Strategy Defense.",
+      "domain_gap": "DG-02",
+      "raw_English": "Decreases enemy vanguard/assaulters/supporters defenses by 50/40/30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931845633245286/1355945897351184417",
+      "raw_line": 15,
+      "evidence": "User batch instruction 25.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Damage reflection",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "On being attacked: separate independent 25% roll decreases all enemies' Fury by 30; independent 60% roll reflects 200% of HP actually lost from this incoming hit back to attacker. Reflect Resistance may reduce that reflected damage.",
+      "domain_gap": "DG-13",
+      "raw_English": "After being attacked, 25% chance to decrease all enemies' fury by 30, and 60% chance to reflect 200% of lost hp as damage.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931845633245286/1355945897351184417",
+      "raw_line": 5,
+      "evidence": "Boa role message; application glossary states no reflect formula.",
+      "knowledge_status": "USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Direct healing percentage",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-03",
+      "raw_English": "Heals all allies with 120% rate.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931845633245286/1355945897351184417",
+      "raw_line": 12,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Base heal uses Attack of the ninja producing the heal times the stated coefficient. Receiver modifiers may affect received healing. This coefficient is not Healing Rate unless the raw clause explicitly modifies that stat.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K03",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          4
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "reflect 200% of lost hp as damage",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-21",
+      "raw_English": "After being attacked, 25% chance to decrease all enemies' fury by 30, and 60% chance to reflect 200% of lost hp as damage.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351931845633245286/1355945897351184417",
+      "raw_line": 5,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "On being attacked: separate independent 25% roll decreases all enemies' Fury by 30; independent 60% roll reflects 200% of HP actually lost from this incoming hit back to attacker. Reflect Resistance may reduce that reflected damage.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K29",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          29
+        ],
+        "message_id": null
+      }
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351896153473683478",
+    "thread_id": "1351931845633245286",
+    "thread_name": "Boa Hancock",
+    "message_link": "https://discord.com/channels/606786856411201566/1351896153473683478/1351931845633245286",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356170352559915102",
+      "postedAt": "2025-03-31T07:36:48.477Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351931845633245286/1356170352559915102",
+      "excludedLanguage": "Spanish duplicate; English source retained"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1:"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "raw_English_kit": "FOUND",
+    "biography_transcription": "VISIBLE_ENGLISH_TEXT_TRANSCRIBED",
+    "base_stats_normalization": "READABLE_ENGLISH_FIELDS",
+    "core_source_set": "COMPLETE",
+    "parameter_complete": false
+  },
+  "portrait": {
+    "relative_path": "portrait\\Boa Hancock-portrait.png",
+    "source_relative_path": "sources/image.png",
+    "source_sha256": "2121790ef39bd42f2bb18ae115e78baf387bc9aaf20304799231eca981aad14b",
+    "source_message": "https://discord.com/channels/606786856411201566/1351931845633245286/1356203719200473131",
+    "crop_box_left_top_right_bottom": [
+      28,
+      29,
+      106,
+      97
+    ],
+    "width": 78,
+    "height": 68,
+    "sha256": "b04c2e03688ea65520db5a266a78265d161e804bcb2f032cf5843bc620b9b125",
+    "method": "Individually inspected source layout; pixel crop without resampling; original unchanged."
+  },
+  "talent_name": "Haoshoku Haki",
+  "skill_name": "Mero Mero no Mi",
+  "source_image_language": "English",
+  "image_reading": {
+    "source": "sources/image.png",
+    "source_sha256": "2121790ef39bd42f2bb18ae115e78baf387bc9aaf20304799231eca981aad14b",
+    "language": "English",
+    "reading_only": true,
+    "biography": "Visible English text manually transcribed with source line wrapping. Roshi and Miko visibly end mid-sentence; no completion invented. Original remains authoritative.",
+    "English_visible_fields": {
+      "Type": "GreatJutsu",
+      "Formation": "Vanguard",
+      "Force": [
+        33000,
+        33
+      ],
+      "Chakra": [
+        29000,
+        29
+      ],
+      "Agility": [
+        29000,
+        29
+      ],
+      "HP": [
+        350000,
+        34
+      ],
+      "Talent": "Haoshoku Haki",
+      "Skill": "Mero Mero no Mi",
+      "Rating": "SSS",
+      "Source": "Other",
+      "Name": "Boa Hancock"
+    },
+    "transcription_note": "Manual visible-field reading; list values are [Value, Growth Rate]. Not a full biography transcription. Role source remains primary for kit names; card variants retained separately.",
+    "raw_English_visible_biography": "Boa Hancock, who had suffered all kinds of humiliations\nthrough ups and downs since childhood, was rescued by\ngloriosa from the sea, and later founded the Nine Snake\npirates group as captain, and became the emperor of\nHiroshima.Because she was frightened that others knew that\nshe had once been a slave, she usually behaved very arrogant",
+    "English_reading_file": "sources\\Boa Hancock-image-English-reading.md",
+    "English_reading_sha256": "e75634dee9da0e628cc0833206e1534a4192ba76a1954b46fd19772082050a17"
+  },
+  "acquisition_scope": "Primary role thread: every English kit post and every directly relevant image/GIF located in that thread; duplicate Spanish translation excluded. Guide/Resources consulted for mechanics. Fallback asset hunting not necessary because primary original image and GIF found.",
+  "GIF_verification": "SHA256, format, animation frame count, and visually inspected middle-frame contact sheet; no recompression.",
+  "auxiliary_research_reference": "batches/2020/research/2020-auxiliary-evidence.json",
+  "raw_sections": [
+    {
+      "section": "Talent / Passive",
+      "raw_English": "Haoshoku Haki\nIncreases self force and hp, 80% speed, 60% damage rate, and 40% avoid injury.\nIncreases all allies' speed by 102%, damage rate by 30%, and attack by 20%.\nIncreases ally vanguard/assaulters/supporters hp by 50/30/30%.\nAfter being attacked, 25% chance to decrease all enemies' fury by 30, and 60% chance to reflect 200% of lost hp as damage.\nImmune to 50% control rate, imprison, fury reduction, and death seed.",
+      "line_start": 1,
+      "line_end": 6
+    },
+    {
+      "section": "Talent Awakening 1:",
+      "raw_English": "Talent Awakening 1:\nAwaken Arrow of the Captives\nIncreases self damage rate and avoid injury by 10%.",
+      "line_start": 7,
+      "line_end": 9
+    },
+    {
+      "section": "Skill",
+      "source_heading": "Mero Mero no Mi",
+      "raw_English": "Mero Mero no Mi\nAttacks enemies with 300% growth rate.\nHeals all allies with 120% rate.\nDispels all allies' debuffs.\nIncreases all allies' defenses and aid rate by 30%.\nDecreases enemy vanguard/assaulters/supporters defenses by 50/40/30%.\nRestores 50 self fury, 30 for allies.",
+      "line_start": 10,
+      "line_end": 16
+    }
+  ],
+  "name_field_provenance": {
+    "release_order": "source_messages[0]",
+    "primary_kit_names": "Main source image for Naraka Path Pain; English role message headings for the other eleven. Card naming variants remain separate.",
+    "intake_name": "Release Order spelling; documented official thread-name variants do not rewrite either source."
+  },
+  "reconciliation": {
+    "run_id": "2020-RECONCILIATION-2026-10-02",
+    "date": "2026-10-02",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "user_acceptance": "ACCEPTED",
+    "provenance_file": "batches/2020/reconciliation/USER-CLARIFICATIONS.md",
+    "knowledge_rules_file": "batches/2020/reconciliation/confirmed-rules.json",
+    "original_question_history": "batches/2020/reconciliation/review-resolution-history.json",
+    "review_decisions": [
+      {
+        "id": "R2020-03",
+        "status": "RESOLVED",
+        "rule": "K03",
+        "active_details": []
+      },
+      {
+        "id": "R2020-21",
+        "status": "RESOLVED",
+        "rule": "K29",
+        "active_details": []
+      }
+    ],
+    "normalized_clauses": [
+      {
+        "raw_English": "After being attacked, 25% chance to decrease all enemies' fury by 30, and 60% chance to reflect 200% of lost hp as damage.",
+        "raw_line": 5,
+        "raw_English_file": "Vanguard\\Boa Hancock\\sources\\1355945897351184417-raw-English.txt",
+        "message_id": "1355945897351184417",
+        "source_message": "https://discord.com/channels/606786856411201566/1351931845633245286/1355945897351184417",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K29",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                29
+              ],
+              "message_id": null
+            },
+            "interpretation": "On being attacked: separate independent 25% roll decreases all enemies' Fury by 30; independent 60% roll reflects 200% of HP actually lost from this incoming hit back to attacker. Reflect Resistance may reduce that reflected damage.",
+            "trigger": "AFTER_BEING_ATTACKED",
+            "effects": [
+              {
+                "action": "Decrease Fury",
+                "target": "all enemies",
+                "amount": 30,
+                "chance_percent": 25
+              },
+              {
+                "action": "Reflect damage",
+                "target": "attacker",
+                "basis": "ACTUAL_HP_LOST_FROM_THIS_INCOMING_HIT",
+                "coefficient_percent": 200,
+                "chance_percent": 60,
+                "affected_by": "Reflect Resistance"
+              }
+            ],
+            "rolls": "TWO_INDEPENDENT_PER_ACTIVATION_ROLLS",
+            "possible_outcomes": [
+              "BOTH",
+              "ONLY_FURY_REDUCTION",
+              "ONLY_REFLECTION",
+              "NEITHER"
+            ]
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-21"
+        ]
+      },
+      {
+        "raw_English": "Heals all allies with 120% rate.",
+        "raw_line": 12,
+        "raw_English_file": "Vanguard\\Boa Hancock\\sources\\1355945897351184417-raw-English.txt",
+        "message_id": "1355945897351184417",
+        "source_message": "https://discord.com/channels/606786856411201566/1351931845633245286/1355945897351184417",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K03",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                4
+              ],
+              "message_id": null
+            },
+            "interpretation": "Base heal uses Attack of the ninja producing the heal times the stated coefficient. Receiver modifiers may affect received healing. This coefficient is not Healing Rate unless the raw clause explicitly modifies that stat.",
+            "coefficient_percent": 120,
+            "basis": "SOURCE_HEALER_ATTACK",
+            "target": "all allies",
+            "activation": "SKILL",
+            "not_Healing_Rate_stat": true
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-03"
+        ]
+      }
+    ],
+    "active_review_questions": [],
+    "general_knowledge_rules": [
+      "K05",
+      "K09",
+      "K17",
+      "K18",
+      "K20",
+      "K21",
+      "K23",
+      "K26",
+      "K33"
+    ],
+    "no_application_import": true,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "acceptance_provenance": {
+      "knowledge_status": "USER_CONFIRMED",
+      "source": "Direct user acceptance and batch-state correction in current conversation",
+      "date": "2026-10-02",
+      "phase": "2020 RECONCILIATION CLOSURE",
+      "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+      "active_residual_questions": 6,
+      "blocking_review_questions": 0,
+      "ready_to_proceed_to_2021_acquisition": "YES",
+      "next_year_authorized": false,
+      "next_year_started": false,
+      "future_evidence_policy": "When official evidence encountered in future batches resolves a residual item, update VOCABULARY, resolve the open item and retroactively patch affected Intake manifests. Do not separately research or infer answers now."
+    },
+    "blocking_review_questions": 0,
+    "active_residual_questions": 0
+  },
+  "resolved_review_items": [
+    "R2020-03",
+    "R2020-21"
+  ],
+  "partially_resolved_review_items": [],
+  "review_status_reason": "User accepted reconciliation with residual UNKNOWN details. These details and known application gaps do not block Intake or the next year."
+}

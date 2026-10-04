@@ -1,0 +1,340 @@
+{
+  "schema_version": "0.3",
+  "kind": "ninja_definition",
+  "id": "ninja:source_1351930912606261249",
+  "name": "4-Tail Roshi",
+  "role": "ASSAULTER",
+  "combat_type": "TAIJUTSU",
+  "base_attributes": {
+    "force": {
+      "value": 34000,
+      "growth": 33
+    },
+    "chakra": {
+      "value": 30000,
+      "growth": 31
+    },
+    "agility": {
+      "value": 30000,
+      "growth": 31
+    },
+    "power": {
+      "value": 350000,
+      "growth": 35
+    }
+  },
+  "talent": {
+    "name": "Yoton",
+    "original_text": {
+      "text": "Yoton\nIncreases self agility, hp, and force (60%), 84% speed, 55% damage rate, and 70% avoid injury.\nIncreases all allies' speed by 111%, hp by 30%, and damage rate by 40%.\nDecreases enemies' attack by 25%.\nIncreases all allies' final damage reduction by 30%.\nEvery 10% hp loss increases self defenses by 10%, and all allies' avoid injury by 10%.\nImmune to 50% control rate and 150% reflect rate, imprison, and freeze.",
+      "language": "en",
+      "provenance": "Intake 1351930912606261249"
+    },
+    "effects": [
+      {
+        "id": "effect:intake:ninja_source_1351930912606261249:0494550bc14b4ec1:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:agility",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:force",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 60.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 84.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 55.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 70.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, hp, and force (60%), 84% speed, 55% damage rate, and 70% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351930912606261249:083ffe7f44d4f8df:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 111.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 111%, hp by 30%, and damage rate by 40%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351930912606261249:b9f80abf5c28937a:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 111%, hp by 30%, and damage rate by 40%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351930912606261249:1c2e3e61d179c2bd:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 111%, hp by 30%, and damage rate by 40%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351930912606261249:c51059f219747968:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -25.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemies' attack by 25%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351930912606261249:21ace7129ef43f0f:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:final_damage_reduction",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' final damage reduction by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351930912606261249:cb35a7638e7ed311:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 50.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:reflect_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 150.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Immune to 50% control rate and 150% reflect rate, imprison, and freeze."
+      }
+    ],
+    "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown."
+  },
+  "skills": [
+    {
+      "name": "Mountain of Flower",
+      "original_text": {
+        "text": "Mountain of Flower\nNormal Skill\nAttacks enemy supporters with 450% growth rate.\nApplies Petrochemical state with 100% rate to enemy supporters for 2 rounds.\nApplies painful will to enemy supporters for 2 rounds.\nDecreases enemy supporters' crit rate by 50%, block rate by 30%, control rate by 30%, and avoid injury by 30% for 2 rounds.\nIncreases self dodge rate by 300%.\nIncreases ally vanguards' and assaulters' damage rate by 60%.\nSpecial Skill\nAttacks enemies with 320% growth rate.\nApplies 100% rate burst to enemies for 2 rounds.\nApplies 130% rate incinerate to the highest hp enemy for 2 rounds.\nDispels enemies' buffs.\nSelf and ally vanguard gain control immunity for 2 rounds.\nIncreases ally vanguard's attack by 60% for 2 rounds.\nDecreases enemy supporters' and assaulters' defenses by 30% for 2 rounds.\nRestores 50 self fury, 30 for allies.",
+        "language": "en",
+        "provenance": "Intake 1351930912606261249"
+      },
+      "effects": [],
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "id": "skill:ninja_source_1351930912606261249:1"
+    }
+  ],
+  "talent_awakenings": [
+    {
+      "stage": "AW1",
+      "name": "Talent Awakening 1",
+      "original_text": {
+        "text": "Talent Awakening 1\nIncreases self defenses by 20%.",
+        "language": "en",
+        "provenance": "Intake 1351930912606261249"
+      },
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:ninja_source_1351930912606261249:aw1",
+          "effects": [
+            {
+              "id": "effect:intake:ninja_source_1351930912606261249:3678c3d7da0f248e:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:physical_defense",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 20.0,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:strategy_defense",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 20.0,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Increases self defenses by 20%."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "AW2",
+      "name": "Talent Awakening 2",
+      "original_text": {
+        "text": "Talent Awakening 2\nImmune to 30% rate penetration damage.",
+        "language": "en",
+        "provenance": "Intake 1351930912606261249"
+      },
+      "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
+      "operations": [
+        {
+          "type": "ADD_EFFECT_GROUP",
+          "group_id": "group:ninja_source_1351930912606261249:aw2",
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "biography": "He was originally the ninja of the rock hidden village of the\nkingdom of the earth, and the earth shadow is a stubborn\nold man, so and the earth shadow discord.He was dressed\nin purple and had a breastplate, his hair was tied up like a\nponytail, and he had a big beard.After leaving the village, he\nbecame a wandering monk. He practiced hard every day to",
+  "catalogue_identity": {
+    "namespace": "discord-role-thread",
+    "key": "1351930912606261249"
+  },
+  "release_year": 2020,
+  "release_month": 4,
+  "rating": "SSS"
+}

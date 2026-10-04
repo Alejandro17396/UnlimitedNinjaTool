@@ -145,6 +145,8 @@ fn ninja(effects: Vec<Effect>) -> NinjaDefinition {
         base_attributes: None,
         rating: None,
         catalog_source: None,
+        release_year: None,
+        release_month: None,
         normal_attack: None,
         skills: vec![],
         extra: Extensions::new(),

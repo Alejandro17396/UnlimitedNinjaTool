@@ -1,0 +1,699 @@
+{
+  "schema_version": "0.4",
+  "kind": "accessory_set_definition",
+  "id": "accessory_set:iron_will",
+  "name": "Iron Will",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "accessory_piece:iron_will_headband",
+      "name": "Headband",
+      "slot": "HEADBAND",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 66500
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:iron_will_necklace",
+      "name": "Necklace",
+      "slot": "NECKLACE",
+      "attribute_family": "FORCE",
+      "stats": [
+        {
+          "stat_id": "stat:force",
+          "value": 66500
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:iron_will_pendant",
+      "name": "Pendant",
+      "slot": "PENDANT",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 66500
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:iron_will_amulet",
+      "name": "Amulet",
+      "slot": "AMULET",
+      "attribute_family": "CHAKRA",
+      "stats": [
+        {
+          "stat_id": "stat:chakra",
+          "value": 66500
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:iron_will_bangle",
+      "name": "Bangle",
+      "slot": "BANGLE",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 66500
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:iron_will_bracelet",
+      "name": "Bracelet",
+      "slot": "BRACELET",
+      "attribute_family": "AGILITY",
+      "stats": [
+        {
+          "stat_id": "stat:agility",
+          "value": 66500
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:iron_will_gloves",
+      "name": "Gloves",
+      "slot": "GLOVES",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 665000
+        }
+      ]
+    },
+    {
+      "id": "accessory_piece:iron_will_ring",
+      "name": "Ring",
+      "slot": "RING",
+      "attribute_family": "POWER",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 665000
+        }
+      ]
+    }
+  ],
+  "pair_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Decrease enemy CC Rate +30%\nHP +20%\nAfter released a skill, puts 2\nrandom allies into Bond\nState(10%) for 2 rounds",
+      "display_text": "CC Resistance +30%\nHP +20%\nAfter released a skill, puts 2 random allies into Bond State(10%) for 2 rounds",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_iron_will:f9df20442f12402c:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decrease enemy CC Rate +30%\nHP +20%\nAfter released a skill, puts 2\nrandom allies into Bond\nState(10%) for 2 rounds"
+        }
+      ],
+      "category": "FORCE",
+      "required_slots": [
+        "HEADBAND",
+        "NECKLACE"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": [{\"scope\": \"FORCE_PAIR\", \"trigger_raw\": \"After released a skill\", \"target_raw\": \"2 random allies\", \"target_count\": 2, \"status_raw\": \"Bond State\", \"strength_percent\": 10, \"duration_rounds\": 2, \"include_self\": true, \"normalization_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"post_skill_selection/allies/random_selection/status_reapplication\"}, \"normalized_trigger\": \"AFTER_PRECEDING_SKILL_FULLY_RESOLVES\", \"resolution_order\": [\"RESOLVE_PRECEDING_SKILL_COMPLETELY\", \"OBSERVE_RESULTING_BATTLE_STATE\", \"SELECT_USING_CURRENT_RANKING_VALUE\", \"RESOLVE_ACCESSORY_FOLLOW_UP\"], \"target_team\": \"ALLIES\", \"valid_target_pool\": \"SOURCE_CARRIER_AND_SURVIVING_VALID_ALLIES\", \"self_inclusion_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"allies\"}, \"normalized_selector\": {\"kind\": \"RANDOM\", \"team\": \"ALLIES\", \"requested_count\": 2, \"without_replacement\": true, \"uniqueness_scope\": \"ONE_SELECTION_INVOCATION\", \"insufficient_valid_targets\": \"SELECT_ALL_AVAILABLE_VALID_TARGETS\", \"independent_source_selections_may_overlap\": true, \"evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"random_selection\"}}, \"normalized_status\": \"Bond State\", \"status_reapplication\": {\"stacks\": false, \"duration\": \"RESET_TO_NEW_APPLICATION_DURATION\", \"explicit_source_rule_overrides\": true, \"evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"status_reapplication\"}}, \"canonical_status_id\": \"status:bond\", \"status_kind\": \"BUFF\", \"cleansable\": false, \"removal_policy\": \"UNCLEANSABLE\", \"definition_status\": \"CONFIRMED\", \"definition_evidence\": {\"authority\": \"GUIDE_CONFIRMED\", \"source_id\": \"U05-GUIDE\", \"source_file\": \"reconciliation/U05/GUIDE-STATUS-DEFINITIONS.json\", \"canonical_id\": \"status:bond\"}, \"intensity\": {\"status\": \"EXPLICIT_SOURCE\", \"value\": 10, \"unit\": \"PERCENTAGE_POINTS\", \"evidence\": {\"authority\": \"OFFICIAL_SOURCE_EXPLICIT_MAGNITUDE\", \"source_raw_preserved\": true}}, \"normalized_status_effects\": [{\"stat\": \"CC Resistance\", \"stat_id\": \"stat:control_resistance\", \"value\": 10, \"unit\": \"PERCENTAGE_POINTS\"}, {\"stat\": \"Block Rate\", \"stat_id\": \"stat:block_rate\", \"value\": 10, \"unit\": \"PERCENTAGE_POINTS\", \"cap_policy\": \"MAY_EXCEED_CAP\"}, {\"stat\": \"Avoid Injury Rate\", \"stat_id\": \"stat:avoid_injury\", \"value\": 10, \"unit\": \"PERCENTAGE_POINTS\"}]}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Decrease enemy CC Rate +30%\nHP +20%\nAfter released a skill, puts 2\nrandom allies into Bond\nState(10%) for 2 rounds"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Decrease enemy CC Rate +30%\nStrat Def +20%\nPhys Def +20%\nAfter released a skill, puts 2\nrandom allies into Strong\nState(10%) for 2 rounds",
+      "display_text": "CC Resistance +30%\nStrategy Defense +20%\nPhysical Defense +20%\nAfter released a skill, puts 2 random allies into Strong State(10%) for 2 rounds",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_iron_will:29989d3aa613479d:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:strategy_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:physical_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decrease enemy CC Rate +30%\nStrat Def +20%\nPhys Def +20%\nAfter released a skill, puts 2\nrandom allies into Strong\nState(10%) for 2 rounds"
+        }
+      ],
+      "category": "CHAKRA",
+      "required_slots": [
+        "PENDANT",
+        "AMULET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": [{\"scope\": \"CHAKRA_PAIR\", \"trigger_raw\": \"After released a skill\", \"target_raw\": \"2 random allies\", \"target_count\": 2, \"status_raw\": \"Strong State\", \"strength_percent\": 10, \"duration_rounds\": 2, \"include_self\": true, \"normalization_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"post_skill_selection/allies/random_selection/status_reapplication\"}, \"normalized_trigger\": \"AFTER_PRECEDING_SKILL_FULLY_RESOLVES\", \"resolution_order\": [\"RESOLVE_PRECEDING_SKILL_COMPLETELY\", \"OBSERVE_RESULTING_BATTLE_STATE\", \"SELECT_USING_CURRENT_RANKING_VALUE\", \"RESOLVE_ACCESSORY_FOLLOW_UP\"], \"target_team\": \"ALLIES\", \"valid_target_pool\": \"SOURCE_CARRIER_AND_SURVIVING_VALID_ALLIES\", \"self_inclusion_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"allies\"}, \"normalized_selector\": {\"kind\": \"RANDOM\", \"team\": \"ALLIES\", \"requested_count\": 2, \"without_replacement\": true, \"uniqueness_scope\": \"ONE_SELECTION_INVOCATION\", \"insufficient_valid_targets\": \"SELECT_ALL_AVAILABLE_VALID_TARGETS\", \"independent_source_selections_may_overlap\": true, \"evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"random_selection\"}}, \"normalized_status\": \"Strong State\", \"status_reapplication\": {\"stacks\": false, \"duration\": \"RESET_TO_NEW_APPLICATION_DURATION\", \"explicit_source_rule_overrides\": true, \"evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"status_reapplication\"}}, \"canonical_status_id\": \"status:strong\", \"status_kind\": \"BUFF\", \"cleansable\": false, \"removal_policy\": \"UNCLEANSABLE\", \"definition_status\": \"CONFIRMED\", \"definition_evidence\": {\"authority\": \"GUIDE_CONFIRMED\", \"source_id\": \"U05-GUIDE\", \"source_file\": \"reconciliation/U05/GUIDE-STATUS-DEFINITIONS.json\", \"canonical_id\": \"status:strong\"}, \"intensity\": {\"status\": \"EXPLICIT_SOURCE\", \"value\": 10, \"unit\": \"PERCENTAGE_POINTS\", \"evidence\": {\"authority\": \"OFFICIAL_SOURCE_EXPLICIT_MAGNITUDE\", \"source_raw_preserved\": true}}, \"normalized_status_effects\": [{\"stat\": \"Avoid Injury Rate\", \"stat_id\": \"stat:avoid_injury\", \"value\": 10, \"unit\": \"PERCENTAGE_POINTS\", \"direction\": \"INCREASE\", \"magnitude_policy\": \"USE_EXPLICIT_SOURCE\"}, {\"stat\": \"Final Damage Reduction\", \"stat_id\": \"stat:final_damage_reduction\", \"value\": 10, \"unit\": \"PERCENTAGE_POINTS\", \"direction\": \"INCREASE\", \"magnitude_policy\": \"USE_EXPLICIT_SOURCE\"}]}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Decrease enemy CC Rate +30%\nStrat Def +20%\nPhys Def +20%\nAfter released a skill, puts 2\nrandom allies into Strong\nState(10%) for 2 rounds"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Decrease enemy CC Rate +30%\nAvoid injury rate +17%\nAfter released a skill, puts 2\nrandom allies into Final DMG\nReduction(20%) for 2 rounds",
+      "display_text": "CC Resistance +30%\nAvoid Injury Rate +17%\nAfter released a skill, puts 2 random allies into Final DMG Reduction(20%) for 2 rounds",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_iron_will:da971245d86e09e4:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 17,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decrease enemy CC Rate +30%\nAvoid injury rate +17%\nAfter released a skill, puts 2\nrandom allies into Final DMG\nReduction(20%) for 2 rounds"
+        }
+      ],
+      "category": "AGILITY",
+      "required_slots": [
+        "BANGLE",
+        "BRACELET"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": [{\"scope\": \"AGILITY_PAIR\", \"trigger_raw\": \"After released a skill\", \"target_raw\": \"2 random allies\", \"target_count\": 2, \"effect_raw\": \"Final DMG Reduction\", \"strength_percent\": 20, \"duration_rounds\": 2, \"include_self\": true, \"normalization_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"post_skill_selection/allies/random_selection/status_reapplication\"}, \"normalized_trigger\": \"AFTER_PRECEDING_SKILL_FULLY_RESOLVES\", \"resolution_order\": [\"RESOLVE_PRECEDING_SKILL_COMPLETELY\", \"OBSERVE_RESULTING_BATTLE_STATE\", \"SELECT_USING_CURRENT_RANKING_VALUE\", \"RESOLVE_ACCESSORY_FOLLOW_UP\"], \"target_team\": \"ALLIES\", \"valid_target_pool\": \"SOURCE_CARRIER_AND_SURVIVING_VALID_ALLIES\", \"self_inclusion_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"allies\"}, \"normalized_selector\": {\"kind\": \"RANDOM\", \"team\": \"ALLIES\", \"requested_count\": 2, \"without_replacement\": true, \"uniqueness_scope\": \"ONE_SELECTION_INVOCATION\", \"insufficient_valid_targets\": \"SELECT_ALL_AVAILABLE_VALID_TARGETS\", \"independent_source_selections_may_overlap\": true, \"evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"random_selection\"}}, \"normalized_effect_stat\": \"Final Damage Reduction\"}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Decrease enemy CC Rate +30%\nAvoid injury rate +17%\nAfter released a skill, puts 2\nrandom allies into Final DMG\nReduction(20%) for 2 rounds"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Decrease enemy CC Rate +30%\nFinal DMG Reduction +17%\nWeaken enemy’s ATK +20%",
+      "display_text": "CC Resistance +30%\nFinal Damage Reduction +17%\nWeaken Enemy Attack +20%",
+      "effects": [
+        {
+          "id": "effect:intake:accessory_set_iron_will:a211f64417cc04bf:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:final_damage_reduction",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 17,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:weaken_enemy_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decrease enemy CC Rate +30%\nFinal DMG Reduction +17%\nWeaken enemy’s ATK +20%"
+        }
+      ],
+      "category": "POWER",
+      "required_slots": [
+        "GLOVES",
+        "RING"
+      ],
+      "documented_mechanics_json": "{\"mechanics\": []}"
+    }
+  ],
+  "full_set_bonus": {
+    "stage": "BASE",
+    "source_text": "Weaken enemy’s ATK +3%\nAfter released a skill, dispels self\ndebuffs",
+    "display_text": "Weaken Enemy Attack +3%\nAfter released a skill, dispels self debuffs",
+    "effects": [
+      {
+        "id": "effect:intake:accessory_set_iron_will:e8120d99606a53bf:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:weaken_enemy_attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 3,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Weaken enemy’s ATK +3%\nAfter released a skill, dispels self\ndebuffs"
+      }
+    ],
+    "required_pieces": 8,
+    "documented_mechanics_json": "{\"mechanics\": [{\"scope\": \"FULL_SET\", \"trigger_raw\": \"After released a skill\", \"action_raw\": \"dispels self debuffs\", \"target_raw\": \"self\", \"debuff_coverage\": \"ALL_CURRENTLY_CLEANSABLE_OR_DISPELLABLE_NEGATIVE_EFFECTS\", \"normalization_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"post_skill_selection/allies/random_selection/status_reapplication\"}, \"normalized_trigger\": \"AFTER_PRECEDING_SKILL_FULLY_RESOLVES\", \"resolution_order\": [\"RESOLVE_PRECEDING_SKILL_COMPLETELY\", \"OBSERVE_RESULTING_BATTLE_STATE\", \"SELECT_USING_CURRENT_RANKING_VALUE\", \"RESOLVE_ACCESSORY_FOLLOW_UP\"], \"normalized_action\": \"REMOVE_NEGATIVE_EFFECTS\", \"target\": \"SELF\", \"cleanse_policy\": {\"includes\": [\"CLEANSABLE_NORMAL_DEBUFFS\", \"CLEANSABLE_CC\", \"CLEANSABLE_DOTS\"], \"excludes\": [\"UNCLEANSABLE_CC\", \"UNCLEANSABLE_DEBUFFS\", \"UNCLEANSABLE_DOTS\"], \"eligibility_time\": \"EFFECT_RESOLUTION\", \"source_specific_exception_overrides\": true, \"evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"cleanse_dispel\"}}}]}",
+    "editorial_notes": [
+      {
+        "field": "effects",
+        "source": "Intake + user import policy, 2026-10-03",
+        "validation": "Source retained; pending mechanics excluded from static totals",
+        "note": "Pending combat mechanics: Weaken enemy’s ATK +3%\nAfter released a skill, dispels self\ndebuffs"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "stage": "R1",
+      "piece_stats": [
+        {
+          "piece_id": "accessory_piece:iron_will_headband",
+          "stats": [
+            {
+              "stat_id": "stat:force",
+              "value": 68000
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:iron_will_necklace",
+          "stats": [
+            {
+              "stat_id": "stat:force",
+              "value": 68000
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:iron_will_pendant",
+          "stats": [
+            {
+              "stat_id": "stat:chakra",
+              "value": 68000
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:iron_will_amulet",
+          "stats": [
+            {
+              "stat_id": "stat:chakra",
+              "value": 68000
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:iron_will_bangle",
+          "stats": [
+            {
+              "stat_id": "stat:agility",
+              "value": 68000
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:iron_will_bracelet",
+          "stats": [
+            {
+              "stat_id": "stat:agility",
+              "value": 68000
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:iron_will_gloves",
+          "stats": [
+            {
+              "stat_id": "stat:power",
+              "value": 680000
+            }
+          ]
+        },
+        {
+          "piece_id": "accessory_piece:iron_will_ring",
+          "stats": [
+            {
+              "stat_id": "stat:power",
+              "value": 680000
+            }
+          ]
+        }
+      ],
+      "pair_bonuses": [
+        {
+          "stage": "R1",
+          "source_text": "Decrease enemy CC Rate +30%\nHP +25%\nAfter released a skill, puts 2\nrandom allies into Bond\nState(10%) for 2 rounds",
+          "display_text": "CC Resistance +30%\nHP +25%\nAfter released a skill, puts 2 random allies into Bond State(10%) for 2 rounds",
+          "effects": [
+            {
+              "id": "effect:intake:accessory_set_iron_will:2d57c1818b574bd1:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:control_resistance",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:hp",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 25,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Decrease enemy CC Rate +30%\nHP +25%\nAfter released a skill, puts 2\nrandom allies into Bond\nState(10%) for 2 rounds"
+            }
+          ],
+          "category": "FORCE",
+          "required_slots": [
+            "HEADBAND",
+            "NECKLACE"
+          ],
+          "documented_mechanics_json": "{\"mechanics\": [{\"scope\": \"FORCE_PAIR\", \"trigger_raw\": \"After released a skill\", \"target_raw\": \"2 random allies\", \"target_count\": 2, \"status_raw\": \"Bond State\", \"strength_percent\": 10, \"duration_rounds\": 2, \"include_self\": true, \"normalization_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"post_skill_selection/allies/random_selection/status_reapplication\"}, \"normalized_trigger\": \"AFTER_PRECEDING_SKILL_FULLY_RESOLVES\", \"resolution_order\": [\"RESOLVE_PRECEDING_SKILL_COMPLETELY\", \"OBSERVE_RESULTING_BATTLE_STATE\", \"SELECT_USING_CURRENT_RANKING_VALUE\", \"RESOLVE_ACCESSORY_FOLLOW_UP\"], \"target_team\": \"ALLIES\", \"valid_target_pool\": \"SOURCE_CARRIER_AND_SURVIVING_VALID_ALLIES\", \"self_inclusion_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"allies\"}, \"normalized_selector\": {\"kind\": \"RANDOM\", \"team\": \"ALLIES\", \"requested_count\": 2, \"without_replacement\": true, \"uniqueness_scope\": \"ONE_SELECTION_INVOCATION\", \"insufficient_valid_targets\": \"SELECT_ALL_AVAILABLE_VALID_TARGETS\", \"independent_source_selections_may_overlap\": true, \"evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"random_selection\"}}, \"normalized_status\": \"Bond State\", \"status_reapplication\": {\"stacks\": false, \"duration\": \"RESET_TO_NEW_APPLICATION_DURATION\", \"explicit_source_rule_overrides\": true, \"evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"status_reapplication\"}}, \"canonical_status_id\": \"status:bond\", \"status_kind\": \"BUFF\", \"cleansable\": false, \"removal_policy\": \"UNCLEANSABLE\", \"definition_status\": \"CONFIRMED\", \"definition_evidence\": {\"authority\": \"GUIDE_CONFIRMED\", \"source_id\": \"U05-GUIDE\", \"source_file\": \"reconciliation/U05/GUIDE-STATUS-DEFINITIONS.json\", \"canonical_id\": \"status:bond\"}, \"intensity\": {\"status\": \"EXPLICIT_SOURCE\", \"value\": 10, \"unit\": \"PERCENTAGE_POINTS\", \"evidence\": {\"authority\": \"OFFICIAL_SOURCE_EXPLICIT_MAGNITUDE\", \"source_raw_preserved\": true}}, \"normalized_status_effects\": [{\"stat\": \"CC Resistance\", \"stat_id\": \"stat:control_resistance\", \"value\": 10, \"unit\": \"PERCENTAGE_POINTS\"}, {\"stat\": \"Block Rate\", \"stat_id\": \"stat:block_rate\", \"value\": 10, \"unit\": \"PERCENTAGE_POINTS\", \"cap_policy\": \"MAY_EXCEED_CAP\"}, {\"stat\": \"Avoid Injury Rate\", \"stat_id\": \"stat:avoid_injury\", \"value\": 10, \"unit\": \"PERCENTAGE_POINTS\"}]}]}",
+          "editorial_notes": [
+            {
+              "field": "effects",
+              "source": "Intake + user import policy, 2026-10-03",
+              "validation": "Source retained; pending mechanics excluded from static totals",
+              "note": "Pending combat mechanics: Decrease enemy CC Rate +30%\nHP +25%\nAfter released a skill, puts 2\nrandom allies into Bond\nState(10%) for 2 rounds"
+            }
+          ]
+        },
+        {
+          "stage": "R1",
+          "source_text": "Decrease enemy CC Rate +30%\nStrat Def +25%\nPhys Def +20%\nAfter released a skill, puts 2\nrandom allies into Strong\nState(10%) for 2 rounds",
+          "display_text": "CC Resistance +30%\nStrategy Defense +25%\nPhysical Defense +20%\nAfter released a skill, puts 2 random allies into Strong State(10%) for 2 rounds",
+          "effects": [
+            {
+              "id": "effect:intake:accessory_set_iron_will:e37b9e65dfda53c9:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:control_resistance",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:strategy_defense",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 25,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:physical_defense",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 20,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Decrease enemy CC Rate +30%\nStrat Def +25%\nPhys Def +20%\nAfter released a skill, puts 2\nrandom allies into Strong\nState(10%) for 2 rounds"
+            }
+          ],
+          "category": "CHAKRA",
+          "required_slots": [
+            "PENDANT",
+            "AMULET"
+          ],
+          "documented_mechanics_json": "{\"mechanics\": [{\"scope\": \"CHAKRA_PAIR\", \"trigger_raw\": \"After released a skill\", \"target_raw\": \"2 random allies\", \"target_count\": 2, \"status_raw\": \"Strong State\", \"strength_percent\": 10, \"duration_rounds\": 2, \"include_self\": true, \"normalization_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"post_skill_selection/allies/random_selection/status_reapplication\"}, \"normalized_trigger\": \"AFTER_PRECEDING_SKILL_FULLY_RESOLVES\", \"resolution_order\": [\"RESOLVE_PRECEDING_SKILL_COMPLETELY\", \"OBSERVE_RESULTING_BATTLE_STATE\", \"SELECT_USING_CURRENT_RANKING_VALUE\", \"RESOLVE_ACCESSORY_FOLLOW_UP\"], \"target_team\": \"ALLIES\", \"valid_target_pool\": \"SOURCE_CARRIER_AND_SURVIVING_VALID_ALLIES\", \"self_inclusion_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"allies\"}, \"normalized_selector\": {\"kind\": \"RANDOM\", \"team\": \"ALLIES\", \"requested_count\": 2, \"without_replacement\": true, \"uniqueness_scope\": \"ONE_SELECTION_INVOCATION\", \"insufficient_valid_targets\": \"SELECT_ALL_AVAILABLE_VALID_TARGETS\", \"independent_source_selections_may_overlap\": true, \"evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"random_selection\"}}, \"normalized_status\": \"Strong State\", \"status_reapplication\": {\"stacks\": false, \"duration\": \"RESET_TO_NEW_APPLICATION_DURATION\", \"explicit_source_rule_overrides\": true, \"evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"status_reapplication\"}}, \"canonical_status_id\": \"status:strong\", \"status_kind\": \"BUFF\", \"cleansable\": false, \"removal_policy\": \"UNCLEANSABLE\", \"definition_status\": \"CONFIRMED\", \"definition_evidence\": {\"authority\": \"GUIDE_CONFIRMED\", \"source_id\": \"U05-GUIDE\", \"source_file\": \"reconciliation/U05/GUIDE-STATUS-DEFINITIONS.json\", \"canonical_id\": \"status:strong\"}, \"intensity\": {\"status\": \"EXPLICIT_SOURCE\", \"value\": 10, \"unit\": \"PERCENTAGE_POINTS\", \"evidence\": {\"authority\": \"OFFICIAL_SOURCE_EXPLICIT_MAGNITUDE\", \"source_raw_preserved\": true}}, \"normalized_status_effects\": [{\"stat\": \"Avoid Injury Rate\", \"stat_id\": \"stat:avoid_injury\", \"value\": 10, \"unit\": \"PERCENTAGE_POINTS\", \"direction\": \"INCREASE\", \"magnitude_policy\": \"USE_EXPLICIT_SOURCE\"}, {\"stat\": \"Final Damage Reduction\", \"stat_id\": \"stat:final_damage_reduction\", \"value\": 10, \"unit\": \"PERCENTAGE_POINTS\", \"direction\": \"INCREASE\", \"magnitude_policy\": \"USE_EXPLICIT_SOURCE\"}]}]}",
+          "editorial_notes": [
+            {
+              "field": "effects",
+              "source": "Intake + user import policy, 2026-10-03",
+              "validation": "Source retained; pending mechanics excluded from static totals",
+              "note": "Pending combat mechanics: Decrease enemy CC Rate +30%\nStrat Def +25%\nPhys Def +20%\nAfter released a skill, puts 2\nrandom allies into Strong\nState(10%) for 2 rounds"
+            }
+          ]
+        },
+        {
+          "stage": "R1",
+          "source_text": "Decrease enemy CC Rate +30%\nAvoid injury rate +20%\nAfter released a skill, puts 2\nrandom allies into Final DMG\nReduction(20%) for 2 rounds",
+          "display_text": "CC Resistance +30%\nAvoid Injury Rate +20%\nAfter released a skill, puts 2 random allies into Final DMG Reduction(20%) for 2 rounds",
+          "effects": [
+            {
+              "id": "effect:intake:accessory_set_iron_will:d934ed3942d1c3bd:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:control_resistance",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:avoid_injury",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 20,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Decrease enemy CC Rate +30%\nAvoid injury rate +20%\nAfter released a skill, puts 2\nrandom allies into Final DMG\nReduction(20%) for 2 rounds"
+            }
+          ],
+          "category": "AGILITY",
+          "required_slots": [
+            "BANGLE",
+            "BRACELET"
+          ],
+          "documented_mechanics_json": "{\"mechanics\": [{\"scope\": \"AGILITY_PAIR\", \"trigger_raw\": \"After released a skill\", \"target_raw\": \"2 random allies\", \"target_count\": 2, \"effect_raw\": \"Final DMG Reduction\", \"strength_percent\": 20, \"duration_rounds\": 2, \"include_self\": true, \"normalization_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"post_skill_selection/allies/random_selection/status_reapplication\"}, \"normalized_trigger\": \"AFTER_PRECEDING_SKILL_FULLY_RESOLVES\", \"resolution_order\": [\"RESOLVE_PRECEDING_SKILL_COMPLETELY\", \"OBSERVE_RESULTING_BATTLE_STATE\", \"SELECT_USING_CURRENT_RANKING_VALUE\", \"RESOLVE_ACCESSORY_FOLLOW_UP\"], \"target_team\": \"ALLIES\", \"valid_target_pool\": \"SOURCE_CARRIER_AND_SURVIVING_VALID_ALLIES\", \"self_inclusion_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"allies\"}, \"normalized_selector\": {\"kind\": \"RANDOM\", \"team\": \"ALLIES\", \"requested_count\": 2, \"without_replacement\": true, \"uniqueness_scope\": \"ONE_SELECTION_INVOCATION\", \"insufficient_valid_targets\": \"SELECT_ALL_AVAILABLE_VALID_TARGETS\", \"independent_source_selections_may_overlap\": true, \"evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"random_selection\"}}, \"normalized_effect_stat\": \"Final Damage Reduction\"}]}",
+          "editorial_notes": [
+            {
+              "field": "effects",
+              "source": "Intake + user import policy, 2026-10-03",
+              "validation": "Source retained; pending mechanics excluded from static totals",
+              "note": "Pending combat mechanics: Decrease enemy CC Rate +30%\nAvoid injury rate +20%\nAfter released a skill, puts 2\nrandom allies into Final DMG\nReduction(20%) for 2 rounds"
+            }
+          ]
+        },
+        {
+          "stage": "R1",
+          "source_text": "Decrease enemy CC Rate +30%\nFinal DMG Reduction +20%\nWeaken enemy’s ATK +20%",
+          "display_text": "CC Resistance +30%\nFinal Damage Reduction +20%\nWeaken Enemy Attack +20%",
+          "effects": [
+            {
+              "id": "effect:intake:accessory_set_iron_will:3d59081157da74d7:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:control_resistance",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:final_damage_reduction",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 20,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:weaken_enemy_attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 20,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Decrease enemy CC Rate +30%\nFinal DMG Reduction +20%\nWeaken enemy’s ATK +20%"
+            }
+          ],
+          "category": "POWER",
+          "required_slots": [
+            "GLOVES",
+            "RING"
+          ],
+          "documented_mechanics_json": "{\"mechanics\": []}"
+        }
+      ],
+      "full_set_bonus": {
+        "stage": "R1",
+        "source_text": "Weaken enemy’s ATK +5%\nAfter released a skill, dispels self\ndebuffs",
+        "display_text": "Weaken Enemy Attack +5%\nAfter released a skill, dispels self debuffs",
+        "effects": [
+          {
+            "id": "effect:intake:accessory_set_iron_will:2c000ec3473ad3a2:1",
+            "trigger": "ALWAYS",
+            "resolution_timing": "IMMEDIATE",
+            "lifetime": {
+              "type": "WHILE_SOURCE_ACTIVE"
+            },
+            "target": {
+              "side": "SELF",
+              "selection": "ALL"
+            },
+            "conditions": [],
+            "actions": [
+              {
+                "type": "MODIFY_STAT",
+                "stat_id": "stat:weaken_enemy_attack",
+                "operation": "ADD_PERCENT_POINTS",
+                "value": 5,
+                "stacking_rule": "ADDITIVE"
+              }
+            ],
+            "calculation_support": "FULL",
+            "source_text": "Weaken enemy’s ATK +5%\nAfter released a skill, dispels self\ndebuffs"
+          }
+        ],
+        "required_pieces": 8,
+        "documented_mechanics_json": "{\"mechanics\": [{\"scope\": \"FULL_SET\", \"trigger_raw\": \"After released a skill\", \"action_raw\": \"dispels self debuffs\", \"target_raw\": \"self\", \"debuff_coverage\": \"ALL_CURRENTLY_CLEANSABLE_OR_DISPELLABLE_NEGATIVE_EFFECTS\", \"normalization_evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"post_skill_selection/allies/random_selection/status_reapplication\"}, \"normalized_trigger\": \"AFTER_PRECEDING_SKILL_FULLY_RESOLVES\", \"resolution_order\": [\"RESOLVE_PRECEDING_SKILL_COMPLETELY\", \"OBSERVE_RESULTING_BATTLE_STATE\", \"SELECT_USING_CURRENT_RANKING_VALUE\", \"RESOLVE_ACCESSORY_FOLLOW_UP\"], \"normalized_action\": \"REMOVE_NEGATIVE_EFFECTS\", \"target\": \"SELF\", \"cleanse_policy\": {\"includes\": [\"CLEANSABLE_NORMAL_DEBUFFS\", \"CLEANSABLE_CC\", \"CLEANSABLE_DOTS\"], \"excludes\": [\"UNCLEANSABLE_CC\", \"UNCLEANSABLE_DEBUFFS\", \"UNCLEANSABLE_DOTS\"], \"eligibility_time\": \"EFFECT_RESOLUTION\", \"source_specific_exception_overrides\": true, \"evidence\": {\"authority\": \"USER_CONFIRMED\", \"source_id\": \"U03\", \"source_file\": \"reconciliation/U03/USER-CLARIFICATIONS.json\", \"rule\": \"cleanse_dispel\"}}}]}",
+        "editorial_notes": [
+          {
+            "field": "effects",
+            "source": "Intake + user import policy, 2026-10-03",
+            "validation": "Source retained; pending mechanics excluded from static totals",
+            "note": "Pending combat mechanics: Weaken enemy’s ATK +5%\nAfter released a skill, dispels self\ndebuffs"
+          }
+        ]
+      }
+    }
+  ],
+  "official_name": "Iron Will"
+}

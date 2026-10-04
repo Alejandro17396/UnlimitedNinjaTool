@@ -1,0 +1,1559 @@
+{
+  "release_month": 9,
+  "release_year": 2023,
+  "release_order_name": "5-tail Han",
+  "intake_name": "5-tail Han",
+  "role": "Vanguard",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457505922748537",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+      "posted_at": "2025-10-16T19:00:08.869Z",
+      "capture_scope": "January–December 2023 excerpt",
+      "capture_method": "read-only rendered Discord DOM; accessibility separator-only comma lines excluded",
+      "raw_file": "batches\\2023\\research\\Release Order 2023 raw English.txt",
+      "raw_sha256": "49d2cff4d97b43948b0da78448f20240abf92a07bb887382edd01010be2980bd",
+      "raw_English_line": "5-tail Han (September 2023)"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1351940010458218598",
+      "message_id": "1355922389325578263",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1355922389325578263",
+      "posted_at": "2025-03-30T15:11:29.435Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1351940010458218598",
+      "message_id": "1356377516151017514",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1356377516151017514",
+      "posted_at": "2025-03-31T21:20:00.126Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351896153473683478",
+      "thread_id": "1351940010458218598",
+      "message_id": "1356377540767518770",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1356377540767518770",
+      "posted_at": "2025-03-31T21:20:05.995Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "824688909928759296",
+      "message_id": "1162279195729207326",
+      "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1162279195729207326",
+      "posted_at": "2023-10-13T06:42:34.365Z",
+      "purpose": "Auxiliary official evidence"
+    },
+    {
+      "channel_id": "824688909928759296",
+      "message_id": "1162331452982177832",
+      "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1162331452982177832",
+      "posted_at": "2023-10-13T10:10:13.465Z",
+      "purpose": "Auxiliary official evidence"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "5-Tails_Han_Big_Grid.png",
+      "relative_path": "sources\\5-Tails_Han_Big_Grid.png",
+      "message_id": "1356377516151017514",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1356377516151017514",
+      "posted_at": "2025-03-31T21:20:00.126Z",
+      "attachment_id": "1356377515861475561",
+      "download_url": "https://cdn.discordapp.com/attachments/1351940010458218598/1356377515861475561/5-Tails_Han_Big_Grid.png?ex=6ac0c8c0&is=6abf7740&hm=e1bf655ee7d28bb78d08b4daf0a917843541a26d7d3c770f90396d4a1129ee7c&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351940010458218598/1356377515861475561/5-Tails_Han_Big_Grid.png",
+      "sha256": "0d25fc5a6fd3c4aa12921c5c4c793d26e8aea5b42dd9604a8792cfe21e2c83e0",
+      "bytes": 137248,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\5-Tails_Han_Big_Grid.png",
+      "format": "PNG",
+      "width": 392,
+      "height": 382,
+      "frames": 1
+    },
+    {
+      "filename": "5-Tails_Han.gif",
+      "relative_path": "skill\\5-Tails_Han.gif",
+      "message_id": "1356377540767518770",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1356377540767518770",
+      "posted_at": "2025-03-31T21:20:05.995Z",
+      "attachment_id": "1356377540465524786",
+      "download_url": "https://cdn.discordapp.com/attachments/1351940010458218598/1356377540465524786/5-Tails_Han.gif?ex=6ac0c8c5&is=6abf7745&hm=65f28068cc03b3bfb196b07141eab031b71031c34d24dac2d2b1a9b4316c559b&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351940010458218598/1356377540465524786/5-Tails_Han.gif",
+      "sha256": "a5c410a41fa5e41e4b8067c023c2bf1e6095d7a6487ba33911d38a61946eb4c1",
+      "bytes": 7933909,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\5-Tails_Han.gif",
+      "format": "GIF",
+      "width": 1242,
+      "height": 636,
+      "frames": 130
+    }
+  ],
+  "unresolved_review_items": [
+    "R2023-03",
+    "R2023-11"
+  ],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-17",
+    "DG-18",
+    "DG-33",
+    "DG-32"
+  ],
+  "source_issues": [
+    "S2023-01",
+    "S2023-04",
+    "S2023-06",
+    "S2023-10"
+  ],
+  "thread_name": "5-tail Han",
+  "thread_id": "1351940010458218598",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351896153473683478",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1355922389325578263",
+      "postedAt": "2025-03-30T15:11:29.435Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351940010458218598/1355922389325578263",
+      "downloads": [],
+      "raw_English_file": "sources\\1355922389325578263-raw-English.txt",
+      "sha256": "d0b2f50b3e61f63881c0657d22769608181faa03d12ffd112664f424076a15ae",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    },
+    {
+      "messageId": "1162279195729207326",
+      "postedAt": "2023-10-13T06:42:34.365Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/824688909928759296/1162279195729207326",
+      "raw_English_file": "sources\\1162279195729207326-raw-English.txt",
+      "sha256": "2caf50e44851a57cc077eebe638b380a12dd89a1a31c80d10dec28b4dafbca58",
+      "capture_method": "Rendered English auxiliary message; localized edit marker/date and separator-only accessibility comma lines excluded.",
+      "source_channel_id": "824688909928759296",
+      "purpose": "auxiliary official evidence"
+    },
+    {
+      "messageId": "1162331452982177832",
+      "postedAt": "2023-10-13T10:10:13.465Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/824688909928759296/1162331452982177832",
+      "raw_English_file": "sources\\1162331452982177832-raw-English.txt",
+      "sha256": "553a26a21b3cdb6ede0b8d94634e5629a24433318e316159bf33e621b65ea5ed",
+      "capture_method": "Rendered English auxiliary message; localized edit marker/date and separator-only accessibility comma lines excluded.",
+      "source_channel_id": "824688909928759296",
+      "purpose": "auxiliary official evidence"
+    }
+  ],
+  "normalized_notes": [
+    {
+      "interpretation": "Highest Avoid Injury enemy is a live ranked stat selector; ranking metric known. Exact tie behavior is not stated.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "80% Physical Penetration coefficient is immediate Pierce based on Physical Attack, directed to highest CURRENT ABSOLUTE HP enemy. It is not a second hit or 80% application chance.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Self Superarmor 50% is application chance on one self target; duration 2 rounds.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "S.Attack counters Block Rate and is distinct from Attack and Strategy Attack.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Jinchuriki selection is a character/class condition; exact members not inferred. Historical announcement has 3 random Bond allies versus role 2.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351896153473683478",
+    "thread_id": "1351940010458218598",
+    "thread_name": "5-tail Han",
+    "message_link": "https://discord.com/channels/606786856411201566/1351896153473683478/1351940010458218598",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "raw_section_headings": [
+    "Talent Awakening 1:"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "normal_skill": "MISSING / UNRESOLVED",
+    "full_skill_name": "FOUND",
+    "core_source_set": "COMPLETE",
+    "core_source_set_definition": "English kit + main stats card + original GIF + derived portrait; source omissions still explicit."
+  },
+  "portrait": {
+    "relative_path": "portrait\\5-tail Han portrait.png",
+    "sha256": "c03b3f65b42e1df45413241e06794f210042c3f0f4876e6fc133633a1239c38b",
+    "original_relative_path": "sources\\5-Tails_Han_Big_Grid.png",
+    "original_sha256": "0d25fc5a6fd3c4aa12921c5c4c793d26e8aea5b42dd9604a8792cfe21e2c83e0",
+    "original_message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1356377516151017514",
+    "crop_box_xyxy": [
+      27,
+      30,
+      102,
+      93
+    ],
+    "method": "Lossless derivative crop; coordinates individually selected after visual inspection of each source layout. Original unchanged."
+  },
+  "base_information": {
+    "card_name": "5-Tails Han",
+    "Type": "Great Jutsu",
+    "Formation": "Vanguard",
+    "Rating": "SR",
+    "Source": "Other",
+    "evidence": "sources\\5-Tails_Han_Big_Grid.png",
+    "source_sha256": "0d25fc5a6fd3c4aa12921c5c4c793d26e8aea5b42dd9604a8792cfe21e2c83e0",
+    "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1356377516151017514",
+    "capture_method": "Manual image reading verified with enlarged source stat rows; role additionally demonstrated by role-channel thread."
+  },
+  "stats": {
+    "Force": {
+      "value": 43000,
+      "Growth Rate": 43,
+      "source_asset": "sources\\5-Tails_Han_Big_Grid.png",
+      "source_sha256": "0d25fc5a6fd3c4aa12921c5c4c793d26e8aea5b42dd9604a8792cfe21e2c83e0"
+    },
+    "Chakra": {
+      "value": 22000,
+      "Growth Rate": 22,
+      "source_asset": "sources\\5-Tails_Han_Big_Grid.png",
+      "source_sha256": "0d25fc5a6fd3c4aa12921c5c4c793d26e8aea5b42dd9604a8792cfe21e2c83e0"
+    },
+    "Agility": {
+      "value": 41000,
+      "Growth Rate": 41,
+      "source_asset": "sources\\5-Tails_Han_Big_Grid.png",
+      "source_sha256": "0d25fc5a6fd3c4aa12921c5c4c793d26e8aea5b42dd9604a8792cfe21e2c83e0"
+    },
+    "HP": {
+      "value": 440000,
+      "Growth Rate": 44,
+      "source_asset": "sources\\5-Tails_Han_Big_Grid.png",
+      "source_sha256": "0d25fc5a6fd3c4aa12921c5c4c793d26e8aea5b42dd9604a8792cfe21e2c83e0"
+    }
+  },
+  "card_titles": {
+    "Talent": "Steam Armor",
+    "Skill": "Five-Mountain Jump",
+    "source_asset": "sources\\5-Tails_Han_Big_Grid.png",
+    "clipped_or_variant": false
+  },
+  "name_variants": {
+    "Release Order": "5-tail Han",
+    "role_thread": "5-tail Han",
+    "card": "5-Tails Han",
+    "scope": "SOURCE_IDENTITY_VARIATION_ONLY; no global stat/effect aliases"
+  },
+  "skill_structure": {
+    "normal_skill": "MISSING / UNRESOLVED",
+    "special_skill": {
+      "name": "Five-Mountain Jump",
+      "raw_section_title": "Five-Mountain Jump",
+      "evidence": "Primary role message + card Skill field"
+    },
+    "no_arbitrary_simultaneous_variants": true
+  },
+  "structured_extraction": [
+    {
+      "ninja": "5-tail Han",
+      "release_year": 2023,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 1,
+      "raw_English": "Steam Armor",
+      "message_id": "1355922389325578263",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1355922389325578263",
+      "raw_English_file": "Vanguard\\5-tail Han\\sources\\1355922389325578263-raw-English.txt",
+      "section": "TALENT",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "5-tail Han",
+      "release_year": 2023,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 2,
+      "raw_English": "Increases self agility, force, and hp (60%), 86% speed, 70% damage rate, and 70% avoid injury rate.",
+      "message_id": "1355922389325578263",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1355922389325578263",
+      "raw_English_file": "Vanguard\\5-tail Han\\sources\\1355922389325578263-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury rate",
+          "canonical_concept": "Avoid Injury Rate",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "force",
+          "canonical_concept": "Force",
+          "current_application_identity": "stat:force",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "current_application_identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases self agility, force, and hp (60%), 86% speed, 70% damage rate, and 70% avoid injury rate.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases self agility, force, and hp (60%), 86% speed, 70% damage rate, and 70% avoid injury rate."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "5-tail Han",
+      "release_year": 2023,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 116%, hp by 35%, attack by 30%, and final damage by 25%.",
+      "message_id": "1355922389325578263",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1355922389325578263",
+      "raw_English_file": "Vanguard\\5-tail Han\\sources\\1355922389325578263-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "final damage",
+          "canonical_concept": "Final Damage",
+          "current_application_identity": "stat:final_damage",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases all allies' speed by 116%, hp by 35%, attack by 30%, and final damage by 25%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases all allies' speed by 116%, hp by 35%, attack by 30%, and final damage by 25%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "5-tail Han",
+      "release_year": 2023,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 4,
+      "raw_English": "Increases wind and thunder chakra allies' control rate by 25%, and avoid injury by 40%.",
+      "message_id": "1355922389325578263",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1355922389325578263",
+      "raw_English_file": "Vanguard\\5-tail Han\\sources\\1355922389325578263-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "Control Rate",
+          "current_application_identity": "stat:control_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases wind and thunder chakra allies' control rate by 25%, and avoid injury by 40%.",
+        "roles": [],
+        "natures": [
+          "WIND",
+          "THUNDER"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases wind and thunder chakra allies' control rate by 25%, and avoid injury by 40%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "5-tail Han",
+      "release_year": 2023,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 5,
+      "raw_English": "Increases water and earth chakra allies' damage rate by 40%, and s.attack by 30%.",
+      "message_id": "1355922389325578263",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1355922389325578263",
+      "raw_English_file": "Vanguard\\5-tail Han\\sources\\1355922389325578263-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "s.attack",
+          "canonical_concept": "S.Attack",
+          "current_application_identity": "stat:s_attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases water and earth chakra allies' damage rate by 40%, and s.attack by 30%.",
+        "roles": [],
+        "natures": [
+          "WATER",
+          "EARTH"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases water and earth chakra allies' damage rate by 40%, and s.attack by 30%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "5-tail Han",
+      "release_year": 2023,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 6,
+      "raw_English": "Increases fire chakra allies' final damage reduction by 30%, crit rate by 30%, and crit damage by 40%.",
+      "message_id": "1355922389325578263",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1355922389325578263",
+      "raw_English_file": "Vanguard\\5-tail Han\\sources\\1355922389325578263-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "final damage reduction",
+          "canonical_concept": "Final Damage Reduction",
+          "current_application_identity": "stat:final_damage_reduction",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "crit rate",
+          "canonical_concept": "Crit Rate",
+          "current_application_identity": "stat:crit_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "crit damage",
+          "canonical_concept": "Crit Damage",
+          "current_application_identity": "stat:crit_damage",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases fire chakra allies' final damage reduction by 30%, crit rate by 30%, and crit damage by 40%.",
+        "roles": [],
+        "natures": [
+          "FIRE"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases fire chakra allies' final damage reduction by 30%, crit rate by 30%, and crit damage by 40%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "5-tail Han",
+      "release_year": 2023,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 7,
+      "raw_English": "Decreases enemies' attack by 30%.",
+      "message_id": "1355922389325578263",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1355922389325578263",
+      "raw_English_file": "Vanguard\\5-tail Han\\sources\\1355922389325578263-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Decreases enemies' attack by 30%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Decreases enemies' attack by 30%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "5-tail Han",
+      "release_year": 2023,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 8,
+      "raw_English": "Immune to 7% attack reduction, 55% control rate, 150% reflect rate, super dodge, death seed, poisonous wind, weakened state, disable, and fury reduction.",
+      "message_id": "1355922389325578263",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1355922389325578263",
+      "raw_English_file": "Vanguard\\5-tail Han\\sources\\1355922389325578263-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "attack reduction",
+          "canonical_concept": "Attack Reduction Resistance",
+          "current_application_identity": "stat:attack_reduction_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "150% reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "current_application_identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "super dodge",
+          "canonical_concept": "Super Dodge",
+          "current_application_identity": "status:super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "weakened state",
+          "canonical_concept": "Weakened State",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "poisonous wind",
+          "canonical_concept": "Poisonous Wind",
+          "current_application_identity": "status:poisonous_wind",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "current_application_identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "disable",
+          "canonical_concept": "Petrification / Disable",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "55% control rate",
+          "canonical_concept": "CC Resistance",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "magnitude_percentage_points": 55,
+          "evidence": "Existing Immune to X% control rate alias."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Immune to 7% attack reduction, 55% control rate, 150% reflect rate, super dodge, death seed, poisonous wind, weakened state, disable, and fury reduction.",
+        "roles": [],
+        "natures": [
+          "WIND"
+        ],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Immune to 7% attack reduction, 55% control rate, 150% reflect rate, super dodge, death seed, poisonous wind, weakened state, disable, and fury reduction."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "5-tail Han",
+      "release_year": 2023,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 11,
+      "raw_English": "Talent Awakening 1:",
+      "message_id": "1355922389325578263",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1355922389325578263",
+      "raw_English_file": "Vanguard\\5-tail Han\\sources\\1355922389325578263-raw-English.txt",
+      "section": "AWAKENING",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "5-tail Han",
+      "release_year": 2023,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 12,
+      "raw_English": "Steam Armor",
+      "message_id": "1355922389325578263",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1355922389325578263",
+      "raw_English_file": "Vanguard\\5-tail Han\\sources\\1355922389325578263-raw-English.txt",
+      "section": "AWAKENING",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "5-tail Han",
+      "release_year": 2023,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 13,
+      "raw_English": "Increases Jinchuriki allies' control resistance by 20% and defenses by 40%.",
+      "message_id": "1355922389325578263",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1355922389325578263",
+      "raw_English_file": "Vanguard\\5-tail Han\\sources\\1355922389325578263-raw-English.txt",
+      "section": "AWAKENING",
+      "awakening": "Talent Awakening 1:",
+      "recognized_terms": [
+        {
+          "raw_term": "control resistance",
+          "canonical_concept": "CC Resistance",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases Jinchuriki allies' control resistance by 20% and defenses by 40%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [
+        "R2023-03"
+      ],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases Jinchuriki allies' control resistance by 20% and defenses by 40%."
+      },
+      "named_family_eligibility": {
+        "confirmed_examples_reference": "batches/2023/reconciliation/named-family-membership.json",
+        "exhaustive": false,
+        "unlisted_membership": "UNKNOWN",
+        "automatic_all_versions_rule": false,
+        "review_item": "R2023-03",
+        "provenance": {
+          "knowledge_status": "USER_CONFIRMED_CURRENT",
+          "source": "Direct user clarification in current conversation",
+          "phase": "2023 RECONCILIATION",
+          "date": "2026-10-02",
+          "message_id": null,
+          "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+        }
+      },
+      "resolved_review_items": [],
+      "reconciliation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      }
+    },
+    {
+      "ninja": "5-tail Han",
+      "release_year": 2023,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 17,
+      "raw_English": "Five-Mountain Jump",
+      "message_id": "1355922389325578263",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1355922389325578263",
+      "raw_English_file": "Vanguard\\5-tail Han\\sources\\1355922389325578263-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "5-tail Han",
+      "release_year": 2023,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 18,
+      "raw_English": "Attacks the highest avoid injury enemy with 600% growth rate.",
+      "message_id": "1355922389325578263",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1355922389325578263",
+      "raw_English_file": "Vanguard\\5-tail Han\\sources\\1355922389325578263-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Attacks the highest avoid injury enemy with 600% growth rate.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": [
+          "highest avoid injury enemy"
+        ]
+      },
+      "review_items": [
+        "R2023-11"
+      ],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "damage_component": {
+        "category": "DIRECT",
+        "coefficient_percent": 600,
+        "basis": "NORMAL_OFFENSIVE_BASIS",
+        "target_wording": "Attacks the highest avoid injury enemy with 600% growth rate.",
+        "coefficient_is_skill_growth_not_a_stat": true
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Attacks the highest avoid injury enemy with 600% growth rate."
+      },
+      "ranked_selectors": [
+        {
+          "ranking_stat": "stat:avoid_injury",
+          "order": "DESCENDING",
+          "exact_tie_behavior": "UNKNOWN",
+          "residual_review_item": "R2023-11",
+          "provenance": {
+            "knowledge_status": "USER_CONFIRMED_CURRENT",
+            "source": "Direct user clarification in current conversation",
+            "phase": "2023 RECONCILIATION",
+            "date": "2026-10-02",
+            "message_id": null,
+            "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+          }
+        }
+      ],
+      "resolved_review_items": [],
+      "reconciliation_provenance": {
+        "knowledge_status": "USER_CONFIRMED_CURRENT",
+        "source": "Direct user clarification in current conversation",
+        "phase": "2023 RECONCILIATION",
+        "date": "2026-10-02",
+        "message_id": null,
+        "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+      }
+    },
+    {
+      "ninja": "5-tail Han",
+      "release_year": 2023,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 19,
+      "raw_English": "Deals 80% physical penetration damage to the highest hp enemy.",
+      "message_id": "1355922389325578263",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1355922389325578263",
+      "raw_English_file": "Vanguard\\5-tail Han\\sources\\1355922389325578263-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Deals 80% physical penetration damage to the highest hp enemy.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": [
+          "highest hp enemy"
+        ]
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "damage_component": {
+        "category": "PIERCE",
+        "coefficient_percent": 80,
+        "basis": "Physical Attack",
+        "timing": "IMMEDIATE_ON_ATTACK",
+        "target": "HIGHEST_CURRENT_ABSOLUTE_HP_ENEMY",
+        "tie_behavior": "UNKNOWN",
+        "knowledge_status": "SOURCE_EXPLICIT + GUIDE_CONFIRMED",
+        "no_U2022_02_arithmetic_assumption": true
+      },
+      "hp_comparison": {
+        "basis": "CURRENT_ABSOLUTE_HP",
+        "tie_equality": "UNKNOWN",
+        "residual_item": "U2020-01",
+        "no_percentage_tiebreak": true
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Deals 80% physical penetration damage to the highest hp enemy."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "5-tail Han",
+      "release_year": 2023,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 20,
+      "raw_English": "Heals all allies with 50% rate.",
+      "message_id": "1355922389325578263",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1355922389325578263",
+      "raw_English_file": "Vanguard\\5-tail Han\\sources\\1355922389325578263-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Heals all allies with 50% rate.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "healing": {
+        "coefficient_percent": 50,
+        "base": "SOURCE_ATTACK",
+        "target": "ALL_ALLIES",
+        "application_chances_separate": [],
+        "not_Healing_Rate_stat": true,
+        "knowledge_status": "SOURCE_EXPLICIT + USER_CONFIRMED"
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Heals all allies with 50% rate."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "5-tail Han",
+      "release_year": 2023,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 21,
+      "raw_English": "2 random allies enter bond state for 2 rounds.",
+      "message_id": "1355922389325578263",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1355922389325578263",
+      "raw_English_file": "Vanguard\\5-tail Han\\sources\\1355922389325578263-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "bond state",
+          "canonical_concept": "Bond State",
+          "current_application_identity": "status:bond",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "2 random allies enter bond state for 2 rounds.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [
+          2
+        ],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "2 random allies enter bond state for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "5-tail Han",
+      "release_year": 2023,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 22,
+      "raw_English": "50% chance to self enter superarmor state for 2 rounds.",
+      "message_id": "1355922389325578263",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1355922389325578263",
+      "raw_English_file": "Vanguard\\5-tail Han\\sources\\1355922389325578263-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "superarmor state",
+          "canonical_concept": "Superarmor State",
+          "current_application_identity": "status:superarmor",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [
+        {
+          "base_application_chance_percent": 50,
+          "chance_scope": "SINGLE_SELECTED_TARGET"
+        }
+      ],
+      "targets": {
+        "raw_wording": "50% chance to self enter superarmor state for 2 rounds.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "50% chance to self enter superarmor state for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "5-tail Han",
+      "release_year": 2023,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 23,
+      "raw_English": "Dispels enemies' buffs.",
+      "message_id": "1355922389325578263",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1355922389325578263",
+      "raw_English_file": "Vanguard\\5-tail Han\\sources\\1355922389325578263-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Dispels enemies' buffs.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Dispels enemies' buffs."
+      },
+      "cleanse_or_dispel": {
+        "category": "DISPEL_BUFFS",
+        "target_wording": "Dispels enemies' buffs.",
+        "not_Expel_Dispel_CC_identity": true
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "5-tail Han",
+      "release_year": 2023,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 24,
+      "raw_English": "2 random enemies enter weakened state for 2 rounds.",
+      "message_id": "1355922389325578263",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1355922389325578263",
+      "raw_English_file": "Vanguard\\5-tail Han\\sources\\1355922389325578263-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "weakened state",
+          "canonical_concept": "Weakened State",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "2 random enemies enter weakened state for 2 rounds.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [
+          2
+        ],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "2 random enemies enter weakened state for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "5-tail Han",
+      "release_year": 2023,
+      "release_month": 9,
+      "role": "Vanguard",
+      "line": 25,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1355922389325578263",
+      "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1355922389325578263",
+      "raw_English_file": "Vanguard\\5-tail Han\\sources\\1355922389325578263-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Restores 68 self fury, 30 for allies.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Restores 68 self fury, 30 for allies."
+      },
+      "Fury_resource_effect": {
+        "exact_raw_wording": "Restores 68 self fury, 30 for allies.",
+        "instant_resource_change": true,
+        "no_reset_consumption_rule_inferred": true
+      },
+      "resolved_review_items": []
+    }
+  ],
+  "carried_residual_items": [
+    "U2020-01"
+  ],
+  "review_provenance": {
+    "semantic_reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "administrative_acceptance": "ACCEPTED",
+    "date": "2026-10-02",
+    "evidence": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    }
+  },
+  "official_source_conflicts": [
+    {
+      "source_issue": "S2023-10",
+      "detail": "Role2random Bond allies and2random Weakened enemies. Announcement3random Bond allies and2random ninjas Weakened (side omitted). Ray/soil/wreck/immune damage raw historical terms retained, no global aliases inferred from clause similarity.",
+      "primary_source_preference": "Role source retained separately; do not merge official versions. Source-specific unresolved values remain visible.",
+      "sources": [
+        {
+          "ninja": "5-tail Han",
+          "release_month": 9,
+          "source_messages": [
+            {
+              "channel": "release-order",
+              "channel_id": "1058103959115546755",
+              "message_id": "1428457505922748537",
+              "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+              "posted_at": "2025-10-16T19:00:08.869Z",
+              "capture_scope": "January–December 2023 excerpt",
+              "capture_method": "read-only rendered Discord DOM; accessibility separator-only comma lines excluded",
+              "raw_file": "batches\\2023\\research\\Release Order 2023 raw English.txt",
+              "raw_sha256": "49d2cff4d97b43948b0da78448f20240abf92a07bb887382edd01010be2980bd",
+              "raw_English_line": "5-tail Han (September 2023)"
+            },
+            {
+              "channel_id": "1351896153473683478",
+              "thread_id": "1351940010458218598",
+              "message_id": "1355922389325578263",
+              "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1355922389325578263",
+              "posted_at": "2025-03-30T15:11:29.435Z",
+              "purpose": "English kit text"
+            },
+            {
+              "channel_id": "1351896153473683478",
+              "thread_id": "1351940010458218598",
+              "message_id": "1356377516151017514",
+              "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1356377516151017514",
+              "posted_at": "2025-03-31T21:20:00.126Z",
+              "purpose": "Original asset"
+            },
+            {
+              "channel_id": "1351896153473683478",
+              "thread_id": "1351940010458218598",
+              "message_id": "1356377540767518770",
+              "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1356377540767518770",
+              "posted_at": "2025-03-31T21:20:05.995Z",
+              "purpose": "Original asset"
+            },
+            {
+              "channel_id": "824688909928759296",
+              "message_id": "1162279195729207326",
+              "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1162279195729207326",
+              "posted_at": "2023-10-13T06:42:34.365Z",
+              "purpose": "Auxiliary official evidence"
+            },
+            {
+              "channel_id": "824688909928759296",
+              "message_id": "1162331452982177832",
+              "message_link": "https://discord.com/channels/606786856411201566/824688909928759296/1162331452982177832",
+              "posted_at": "2023-10-13T10:10:13.465Z",
+              "purpose": "Auxiliary official evidence"
+            }
+          ],
+          "source_assets": [
+            {
+              "filename": "5-Tails_Han_Big_Grid.png",
+              "relative_path": "sources\\5-Tails_Han_Big_Grid.png",
+              "message_id": "1356377516151017514",
+              "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1356377516151017514",
+              "posted_at": "2025-03-31T21:20:00.126Z",
+              "attachment_id": "1356377515861475561",
+              "download_url": "https://cdn.discordapp.com/attachments/1351940010458218598/1356377515861475561/5-Tails_Han_Big_Grid.png?ex=6ac0c8c0&is=6abf7740&hm=e1bf655ee7d28bb78d08b4daf0a917843541a26d7d3c770f90396d4a1129ee7c&",
+              "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351940010458218598/1356377515861475561/5-Tails_Han_Big_Grid.png",
+              "sha256": "0d25fc5a6fd3c4aa12921c5c4c793d26e8aea5b42dd9604a8792cfe21e2c83e0",
+              "bytes": 137248,
+              "original_intact": true,
+              "temporary_download_path": "<local>\\Downloads\\5-Tails_Han_Big_Grid.png",
+              "format": "PNG",
+              "width": 392,
+              "height": 382,
+              "frames": 1
+            },
+            {
+              "filename": "5-Tails_Han.gif",
+              "relative_path": "skill\\5-Tails_Han.gif",
+              "message_id": "1356377540767518770",
+              "message_link": "https://discord.com/channels/606786856411201566/1351940010458218598/1356377540767518770",
+              "posted_at": "2025-03-31T21:20:05.995Z",
+              "attachment_id": "1356377540465524786",
+              "download_url": "https://cdn.discordapp.com/attachments/1351940010458218598/1356377540465524786/5-Tails_Han.gif?ex=6ac0c8c5&is=6abf7745&hm=65f28068cc03b3bfb196b07141eab031b71031c34d24dac2d2b1a9b4316c559b&",
+              "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351940010458218598/1356377540465524786/5-Tails_Han.gif",
+              "sha256": "a5c410a41fa5e41e4b8067c023c2bf1e6095d7a6487ba33911d38a61946eb4c1",
+              "bytes": 7933909,
+              "original_intact": true,
+              "temporary_download_path": "<local>\\Downloads\\5-Tails_Han.gif",
+              "format": "GIF",
+              "width": 1242,
+              "height": 636,
+              "frames": 130
+            }
+          ],
+          "manifest": "Vanguard\\5-tail Han\\manifest.json"
+        }
+      ],
+      "extra_evidence": []
+    }
+  ],
+  "classification_policy": "Existing catalogue stats AND statuses lists read separately; existing identities only, no newly created ids.",
+  "resolved_review_items": [],
+  "reconciliation": {
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "date": "2026-10-02",
+    "user_acceptance": "ACCEPTED",
+    "knowledge_status": "USER_CONFIRMED_CURRENT",
+    "provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    },
+    "history_snapshot": "batches/2023/reconciliation/before/Vanguard\\5-tail Han\\manifest.json",
+    "active_review_questions": [
+      "R2023-03",
+      "R2023-11",
+      "U2020-01"
+    ],
+    "blocking_review_questions": 0,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "source_issues_preserved": true,
+    "no_application_import": true,
+    "acceptance_provenance": "batches/2023/acceptance/USER-ACCEPTANCE.json"
+  },
+  "reviewed_at": "2026-10-02"
+}

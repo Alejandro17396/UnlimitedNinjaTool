@@ -1,0 +1,784 @@
+{
+  "release_month": 11,
+  "release_year": 2020,
+  "release_order_name": "Mitsuki",
+  "intake_name": "Mitsuki",
+  "role": "Supporter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457448641003720",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457448641003720",
+      "posted_at": "2025-10-16T18:59:55.212Z",
+      "raw_English_line": "Mitsuki (November 2020)"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351932901050159244",
+      "message_id": "1356336076448600194",
+      "message_link": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "posted_at": "2025-03-31T18:35:20.131Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351932901050159244",
+      "message_id": "1358712147479236720",
+      "message_link": "https://discord.com/channels/606786856411201566/1351932901050159244/1358712147479236720",
+      "posted_at": "2025-04-07T07:56:59.610Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351932901050159244",
+      "message_id": "1358712172749918259",
+      "message_link": "https://discord.com/channels/606786856411201566/1351932901050159244/1358712172749918259",
+      "posted_at": "2025-04-07T07:57:05.635Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "unknown.png",
+      "relative_path": "sources\\unknown.png",
+      "message_id": "1358712147479236720",
+      "message_link": "https://discord.com/channels/606786856411201566/1351932901050159244/1358712147479236720",
+      "posted_at": "2025-04-07T07:56:59.610Z",
+      "attachment_id": "1358712147181305876",
+      "download_url": "https://cdn.discordapp.com/attachments/1351932901050159244/1358712147181305876/unknown.png?ex=6ac00c8b&is=6abebb0b&hm=a952e998333c1a22ba8cc903132228ecda01f4a668eb025255cb8da24f37e73f&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351932901050159244/1358712147181305876/unknown.png",
+      "sha256": "a5002773e59d7c9725f7afac43018f7607f9de17883dcce84257d5d8716637c0",
+      "bytes": 383295,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\unknown.png",
+      "format": "PNG",
+      "width": 535,
+      "height": 520,
+      "frames": 1
+    },
+    {
+      "filename": "Mitsuki_S.Atk.gif",
+      "relative_path": "skill\\Mitsuki_S.Atk.gif",
+      "message_id": "1358712172749918259",
+      "message_link": "https://discord.com/channels/606786856411201566/1351932901050159244/1358712172749918259",
+      "posted_at": "2025-04-07T07:57:05.635Z",
+      "attachment_id": "1358712172380815360",
+      "download_url": "https://cdn.discordapp.com/attachments/1351932901050159244/1358712172380815360/Mitsuki_S.Atk.gif?ex=6ac00c91&is=6abebb11&hm=e89ae60cdf8f687205d32e5dee97b1cddc34e269e4c42f114a90a51aa43c6846&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351932901050159244/1358712172380815360/Mitsuki_S.Atk.gif",
+      "sha256": "248c01184c958ca72a4d11e64edc8cb4b4630dcbc8dc1d31e02e71df933663e5",
+      "bytes": 2846535,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\Mitsuki_S.Atk.gif",
+      "format": "GIF",
+      "width": 550,
+      "height": 283,
+      "frames": 76
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-21",
+    "DG-28"
+  ],
+  "source_issues": [
+    "SI-01",
+    "SI-02"
+  ],
+  "thread_name": "Mitsuki",
+  "thread_id": "1351932901050159244",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900359312015431",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1356336076448600194",
+      "postedAt": "2025-03-31T18:35:20.131Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_English_file": "sources\\1356336076448600194-raw-English.txt",
+      "sha256": "78d98f64bd7a57f096b5f409ede95765e05d936107bcd39ef945dff0e50408e8",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "raw_term": "Chakra",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:chakra",
+      "category": "ATTRIBUTE",
+      "raw_English": "Increases self agility, chakra, and hp, 92% speed, 65% damage rate, and 60% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Agility",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:agility",
+      "category": "ATTRIBUTE",
+      "raw_English": "Increases self agility, chakra, and hp, 92% speed, 65% damage rate, and 60% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases self agility, chakra, and hp, 92% speed, 65% damage rate, and 60% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases all allies' speed by 116%, and damage rate and avoid injury by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 3,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Speed",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:speed",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases ally vanguard's speed by 20%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 4,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "Increases self agility, chakra, and hp, 92% speed, 65% damage rate, and 60% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "HP",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:hp",
+      "category": "COMBAT_STAT",
+      "raw_English": "When attacking, if self hp is less than 50%, self-ignores 40% of enemy defenses.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 7,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:attack",
+      "category": "RATE_STAT",
+      "raw_English": "Decreases enemy assaulters' and supporters' attack by 25%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 6,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:attack",
+      "category": "RATE_STAT",
+      "raw_English": "Increases all allies' attack by 30%, and aid rate by 40%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 15,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Damage Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:damage_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases self agility, chakra, and hp, 92% speed, 65% damage rate, and 60% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 2,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Damage Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:damage_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases all allies' speed by 116%, and damage rate and avoid injury by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 3,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Aid Rate",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "stat:aid_rate",
+      "category": "RATE_STAT",
+      "raw_English": "Increases all allies' attack by 30%, and aid rate by 40%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 15,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Weakened State",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:weakened_state",
+      "category": "STATUS",
+      "raw_English": "Makes enemy assaulters enter weakened state for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 14,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Imprison",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:imprison",
+      "category": "STATUS",
+      "raw_English": "Immune to 150% reflect rate, wind bound, imprison, and fury reduction.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 8,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "canonical_concept": "Imprison",
+        "removal_policy": "UNCLEANSABLE",
+        "knowledge_status": "USER_CONFIRMED / GUIDE_CONFIRMED",
+        "rule": "K33"
+      }
+    },
+    {
+      "raw_term": "Wind Bound",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:wind_bound",
+      "category": "STATUS",
+      "raw_English": "Immune to 150% reflect rate, wind bound, imprison, and fury reduction.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 8,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "canonical_concept": "Wind Bound",
+        "removal_policy": "UNCLEANSABLE",
+        "knowledge_status": "USER_CONFIRMED / GUIDE_CONFIRMED",
+        "rule": "K33"
+      }
+    },
+    {
+      "raw_term": "Wind Bound",
+      "classification": "KNOWN_CANONICAL",
+      "current_mapping": "status:wind_bound",
+      "category": "STATUS",
+      "raw_English": "80% rate to wind bound and paralyze enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 13,
+      "evidence": "Current application snapshot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item.",
+      "known_status_properties": {
+        "canonical_concept": "Wind Bound",
+        "removal_policy": "UNCLEANSABLE",
+        "knowledge_status": "USER_CONFIRMED / GUIDE_CONFIRMED",
+        "rule": "K33"
+      }
+    },
+    {
+      "raw_term": "Avoid Injury",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:avoid_injury",
+      "category": "STAT",
+      "raw_English": "Increases self agility, chakra, and hp, 92% speed, 65% damage rate, and 60% avoid injury.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 2,
+      "evidence": "Explicit user confirmation; pilot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Avoid Injury",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:avoid_injury",
+      "category": "STAT",
+      "raw_English": "Increases all allies' speed by 116%, and damage rate and avoid injury by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 3,
+      "evidence": "Explicit user confirmation; pilot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Avoid Injury",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:avoid_injury",
+      "category": "STAT",
+      "raw_English": "Decreases enemies' defenses and avoid injury by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 5,
+      "evidence": "Explicit user confirmation; pilot.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "penetration damage",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "PIERCE",
+      "category": "DAMAGE_TYPE",
+      "raw_English": "Upon death, deals 100% penetration damage to 1 random enemy.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 10,
+      "evidence": "Application glossary and official Guide.",
+      "note": "Term recognition only; full clause interpretation may have a separate review item."
+    },
+    {
+      "raw_term": "Immune to X% reflect rate",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:reflect_resistance",
+      "raw_English": "Immune to 150% reflect rate, wind bound, imprison, and fury reduction.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 8,
+      "evidence": "Registered resistance wording; bare reflecting damage is not remapped."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Attack affects Physical Attack and Strategy Attack; specific Attack stats affect only themselves.",
+      "domain_gap": "DG-01",
+      "raw_English": "Decreases enemy assaulters' and supporters' attack by 25%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 6,
+      "evidence": "User batch instruction 25; pilot/application audit.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Attack",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Attack affects Physical Attack and Strategy Attack; specific Attack stats affect only themselves.",
+      "domain_gap": "DG-01",
+      "raw_English": "Increases all allies' attack by 30%, and aid rate by 40%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 15,
+      "evidence": "User batch instruction 25; pilot/application audit.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Defense",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Defense affects Physical Defense and Strategy Defense.",
+      "domain_gap": "DG-02",
+      "raw_English": "Decreases enemies' defenses and avoid injury by 30%.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 5,
+      "evidence": "User batch instruction 25.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "Defense",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "normalized_interpretation": "Generic Defense affects Physical Defense and Strategy Defense.",
+      "domain_gap": "DG-02",
+      "raw_English": "When attacking, if self hp is less than 50%, self-ignores 40% of enemy defenses.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 7,
+      "evidence": "User batch instruction 25.",
+      "knowledge_status": "PROJECT_EXISTING / PRIOR_USER_CONFIRMED",
+      "note": "Known meaning; application representation/resolution pending, not an unresolved base-meaning question."
+    },
+    {
+      "raw_term": "CC application rate and roll scope",
+      "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+      "current_mapping": null,
+      "review_item": "R2020-05",
+      "raw_English": "80% rate to wind bound and paralyze enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 13,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Stated rate is BASE APPLICATION CHANCE before Control Rate and CC Resistance. Each target and each different status on a target rolls independently. Preserve chance, status, target and duration; no final CC formula is implemented.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K05",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          6
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "paralyze",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": null,
+      "review_item": "R2020-10",
+      "raw_English": "80% rate to wind bound and paralyze enemies for 2 rounds.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 13,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Cleansable; affected ninja loses its turn. Keep this status identity distinct.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K13",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          12
+        ],
+        "message_id": null
+      }
+    },
+    {
+      "raw_term": "self-ignores 40% of enemy defenses",
+      "classification": "KNOWN_ALIAS",
+      "current_mapping": "stat:ignore_defense",
+      "review_item": "R2020-24",
+      "raw_English": "When attacking, if self hp is less than 50%, self-ignores 40% of enemy defenses.",
+      "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+      "raw_line": 7,
+      "note": "Confirmed semantics reconciled; only linked specific details remain unresolved. Original acquisition note is retained in pre-reconciliation snapshot.",
+      "knowledge_status": "USER_CONFIRMED",
+      "normalized_interpretation": "Mitsuki: while attacking with SELF CURRENT HP <50% MAX HP, Ignore Defense +40 percentage points on self. Not permanent reduction of enemy Defense. Stacks with other Ignore Defense, can exceed 100%; no Intake clamp. Can produce negative effective defense under the future formula. Historical Weaken Enemy Defense / DEF can name Ignore Defense contextually; do not map ordinary Reduce Defense to it.",
+      "review_resolution_status": "RESOLVED",
+      "active_review_questions": [],
+      "reconciliation_rule": "K32",
+      "provenance": {
+        "source": "Direct user clarification in current conversation",
+        "phase": "2020 RECONCILIATION",
+        "date": "2026-10-02",
+        "user_sections": [
+          32,
+          33
+        ],
+        "message_id": null
+      }
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900359312015431",
+    "thread_id": "1351932901050159244",
+    "thread_name": "Mitsuki",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900359312015431/1351932901050159244",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1356336384188874904",
+      "postedAt": "2025-03-31T18:36:33.502Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336384188874904",
+      "excludedLanguage": "Spanish duplicate; English source retained"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND_IN_CHINESE_SOURCE_IMAGE",
+    "stats": "FOUND_IN_CHINESE_SOURCE_IMAGE",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "raw_English_kit": "FOUND",
+    "biography_transcription": "NOT_FULLY_TRANSCRIBED; ORIGINAL_IMAGE_PRESERVED",
+    "base_stats_normalization": "PARTIAL; CHINESE_LABELS_NOT_TRANSLATED",
+    "core_source_set": "COMPLETE",
+    "parameter_complete": false
+  },
+  "portrait": {
+    "relative_path": "portrait\\Mitsuki-portrait.png",
+    "source_relative_path": "sources/unknown.png",
+    "source_sha256": "a5002773e59d7c9725f7afac43018f7607f9de17883dcce84257d5d8716637c0",
+    "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1358712147479236720",
+    "crop_box_left_top_right_bottom": [
+      43,
+      44,
+      147,
+      137
+    ],
+    "width": 104,
+    "height": 93,
+    "sha256": "c5ebb1da9237566b444d0b7687c148eebce35c2eb4c0097419c93d2c4c8465b3",
+    "method": "Individually inspected source layout; pixel crop without resampling; original unchanged."
+  },
+  "talent_name": "Lightning Release: Snake Lightning",
+  "skill_name": "Sage Art: Great Snake",
+  "source_image_language": "Chinese",
+  "image_reading": {
+    "source": "sources/unknown.png",
+    "source_sha256": "a5002773e59d7c9725f7afac43018f7607f9de17883dcce84257d5d8716637c0",
+    "language": "Chinese",
+    "reading_only": true,
+    "biography": "Available in original source image; not fully transcribed or translated. No invented completion.",
+    "numeric_grid_visual_reading": {
+      "positions": [
+        "top left",
+        "top right",
+        "bottom left",
+        "bottom right"
+      ],
+      "value_and_growth_rate": [
+        [
+          22000,
+          22
+        ],
+        [
+          46000,
+          46
+        ],
+        [
+          37000,
+          37
+        ],
+        [
+          400000,
+          40
+        ]
+      ],
+      "note": "Numeric glyphs only. Chinese field labels remain in the original image; no undocumented English stat-label translation imposed."
+    }
+  },
+  "acquisition_scope": "Primary role thread: every English kit post and every directly relevant image/GIF located in that thread; duplicate Spanish translation excluded. Guide/Resources consulted for mechanics. Fallback asset hunting not necessary because primary original image and GIF found.",
+  "GIF_verification": "SHA256, format, animation frame count, and visually inspected middle-frame contact sheet; no recompression.",
+  "auxiliary_research_reference": "batches/2020/research/2020-auxiliary-evidence.json",
+  "raw_sections": [
+    {
+      "section": "Talent / Passive",
+      "raw_English": "Lightning Release: Snake Lightning\nIncreases self agility, chakra, and hp, 92% speed, 65% damage rate, and 60% avoid injury.\nIncreases all allies' speed by 116%, and damage rate and avoid injury by 30%.\nIncreases ally vanguard's speed by 20%.\nDecreases enemies' defenses and avoid injury by 30%.\nDecreases enemy assaulters' and supporters' attack by 25%.\nWhen attacking, if self hp is less than 50%, self-ignores 40% of enemy defenses.\nImmune to 150% reflect rate, wind bound, imprison, and fury reduction.",
+      "line_start": 1,
+      "line_end": 8
+    },
+    {
+      "section": "Talent Awakening 1",
+      "raw_English": "Talent Awakening 1\nUpon death, deals 100% penetration damage to 1 random enemy.",
+      "line_start": 9,
+      "line_end": 10
+    },
+    {
+      "section": "Skill",
+      "source_heading": "Sage Art: Great Snake",
+      "raw_English": "Sage Art: Great Snake\nAttacks enemy vanguard/assaulters/support with 300/380/300% growth rate.\n80% rate to wind bound and paralyze enemies for 2 rounds.\nMakes enemy assaulters enter weakened state for 2 rounds.\nIncreases all allies' attack by 30%, and aid rate by 40%.\nRestores 68 self fury, 30 for allies.",
+      "line_start": 11,
+      "line_end": 16
+    }
+  ],
+  "name_field_provenance": {
+    "release_order": "source_messages[0]",
+    "primary_kit_names": "Main source image for Naraka Path Pain; English role message headings for the other eleven. Card naming variants remain separate.",
+    "intake_name": "Release Order spelling; documented official thread-name variants do not rewrite either source."
+  },
+  "reconciliation": {
+    "run_id": "2020-RECONCILIATION-2026-10-02",
+    "date": "2026-10-02",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "user_acceptance": "ACCEPTED",
+    "provenance_file": "batches/2020/reconciliation/USER-CLARIFICATIONS.md",
+    "knowledge_rules_file": "batches/2020/reconciliation/confirmed-rules.json",
+    "original_question_history": "batches/2020/reconciliation/review-resolution-history.json",
+    "review_decisions": [
+      {
+        "id": "R2020-05",
+        "status": "RESOLVED",
+        "rule": "K05",
+        "active_details": []
+      },
+      {
+        "id": "R2020-10",
+        "status": "RESOLVED",
+        "rule": "K13",
+        "active_details": []
+      },
+      {
+        "id": "R2020-24",
+        "status": "RESOLVED",
+        "rule": "K32",
+        "active_details": []
+      }
+    ],
+    "normalized_clauses": [
+      {
+        "raw_English": "When attacking, if self hp is less than 50%, self-ignores 40% of enemy defenses.",
+        "raw_line": 7,
+        "raw_English_file": "Supporter\\Mitsuki\\sources\\1356336076448600194-raw-English.txt",
+        "message_id": "1356336076448600194",
+        "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K32",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                32,
+                33
+              ],
+              "message_id": null
+            },
+            "interpretation": "Mitsuki: while attacking with SELF CURRENT HP <50% MAX HP, Ignore Defense +40 percentage points on self. Not permanent reduction of enemy Defense. Stacks with other Ignore Defense, can exceed 100%; no Intake clamp. Can produce negative effective defense under the future formula. Historical Weaken Enemy Defense / DEF can name Ignore Defense contextually; do not map ordinary Reduce Defense to it.",
+            "concept": "Ignore Defense",
+            "current_mapping": "stat:ignore_defense",
+            "target": "self",
+            "delta_pp": 40,
+            "condition": "SELF_CURRENT_HP < 0.50 * SELF_MAX_HP",
+            "scope": "WHILE_ATTACKING_WHEN_CONDITION_TRUE",
+            "stacks_with_other_sources": true,
+            "can_exceed_100_percent": true,
+            "auto_clamp": false,
+            "not_permanent_enemy_Defense_debuff": true
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-24"
+        ]
+      },
+      {
+        "raw_English": "80% rate to wind bound and paralyze enemies for 2 rounds.",
+        "raw_line": 13,
+        "raw_English_file": "Supporter\\Mitsuki\\sources\\1356336076448600194-raw-English.txt",
+        "message_id": "1356336076448600194",
+        "source_message": "https://discord.com/channels/606786856411201566/1351932901050159244/1356336076448600194",
+        "normalized_interpretations": [
+          {
+            "rule_id": "K05",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                6
+              ],
+              "message_id": null
+            },
+            "interpretation": "Stated rate is BASE APPLICATION CHANCE before Control Rate and CC Resistance. Each target and each different status on a target rolls independently. Preserve chance, status, target and duration; no final CC formula is implemented.",
+            "CC_applications": [
+              {
+                "status": "Wind Bound",
+                "source_wording": "wind bound",
+                "base_chance_percent": 80,
+                "target": "enemies",
+                "duration_rounds": 2,
+                "roll_scope": "PER_TARGET",
+                "different_status_rolls": "INDEPENDENT",
+                "removal_policy": "UNCLEANSABLE",
+                "mechanics_rule": "K33"
+              },
+              {
+                "status": "Paralysis",
+                "source_wording": "paralyze",
+                "base_chance_percent": 80,
+                "target": "enemies",
+                "duration_rounds": 2,
+                "roll_scope": "PER_TARGET",
+                "different_status_rolls": "INDEPENDENT",
+                "removal_policy": "CLEANSABLE",
+                "mechanics_rule": "K13"
+              }
+            ],
+            "base_chance_before_Control_Rate_and_CC_Resistance": true,
+            "OR_choice_rule": null
+          },
+          {
+            "rule_id": "K13",
+            "knowledge_status": "USER_CONFIRMED",
+            "provenance": {
+              "source": "Direct user clarification in current conversation",
+              "phase": "2020 RECONCILIATION",
+              "date": "2026-10-02",
+              "user_sections": [
+                12
+              ],
+              "message_id": null
+            },
+            "interpretation": "Cleansable; affected ninja loses its turn. Keep this status identity distinct.",
+            "canonical_status": "Paralysis",
+            "removal_policy": "CLEANSABLE",
+            "behavior": "LOSE_TURN",
+            "source_use": "STATUS_APPLICATION",
+            "lexical_alias_evidence": {
+              "knowledge_status": "GUIDE_SUPPORTED_USER_AUTHORIZED",
+              "user_section": 12,
+              "Guide_message": "https://discord.com/channels/606786856411201566/1068576616122429610/1074300492320084068",
+              "Guide_raw": "Paralysis",
+              "Guide_verified_date": "2026-10-02",
+              "observation": "Paralysis is an official CC label. Consulted CC taxonomy has no independent Paralyze label. UI search displayed in:guide paralyze and returned No hay resultados.",
+              "limit": "Guide confirms the identity label, not an explicit prose alias statement. Alias accepted under the user's conditional authorization, not fuzzy matching."
+            }
+          }
+        ],
+        "review_resolution_ids": [
+          "R2020-05",
+          "R2020-10"
+        ]
+      }
+    ],
+    "active_review_questions": [],
+    "general_knowledge_rules": [
+      "K05",
+      "K09",
+      "K17",
+      "K18",
+      "K20",
+      "K21",
+      "K23",
+      "K26",
+      "K33"
+    ],
+    "no_application_import": true,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "acceptance_provenance": {
+      "knowledge_status": "USER_CONFIRMED",
+      "source": "Direct user acceptance and batch-state correction in current conversation",
+      "date": "2026-10-02",
+      "phase": "2020 RECONCILIATION CLOSURE",
+      "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+      "active_residual_questions": 6,
+      "blocking_review_questions": 0,
+      "ready_to_proceed_to_2021_acquisition": "YES",
+      "next_year_authorized": false,
+      "next_year_started": false,
+      "future_evidence_policy": "When official evidence encountered in future batches resolves a residual item, update VOCABULARY, resolve the open item and retroactively patch affected Intake manifests. Do not separately research or infer answers now."
+    },
+    "blocking_review_questions": 0,
+    "active_residual_questions": 0
+  },
+  "resolved_review_items": [
+    "R2020-05",
+    "R2020-10",
+    "R2020-24"
+  ],
+  "partially_resolved_review_items": [],
+  "review_status_reason": "User accepted reconciliation with residual UNKNOWN details. These details and known application gaps do not block Intake or the next year."
+}

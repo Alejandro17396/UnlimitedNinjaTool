@@ -1,0 +1,1088 @@
+{
+  "release_month": 3,
+  "release_year": 2023,
+  "release_order_name": "Hyūga Neji",
+  "intake_name": "Hyūga Neji",
+  "role": "Supporter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "REVIEWED",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457505922748537",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+      "posted_at": "2025-10-16T19:00:08.869Z",
+      "capture_scope": "January–December 2023 excerpt",
+      "capture_method": "read-only rendered Discord DOM; accessibility separator-only comma lines excluded",
+      "raw_file": "batches\\2023\\research\\Release Order 2023 raw English.txt",
+      "raw_sha256": "49d2cff4d97b43948b0da78448f20240abf92a07bb887382edd01010be2980bd",
+      "raw_English_line": "Hyūga Neji (March 2023)"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351947773494296671",
+      "message_id": "1351981147726544980",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947773494296671/1351981147726544980",
+      "posted_at": "2025-03-19T18:10:24.213Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351947773494296671",
+      "message_id": "1356377996411273308",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947773494296671/1356377996411273308",
+      "posted_at": "2025-03-31T21:21:54.629Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900359312015431",
+      "thread_id": "1351947773494296671",
+      "message_id": "1356378024362250391",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947773494296671/1356378024362250391",
+      "posted_at": "2025-03-31T21:22:01.293Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "image-4.png",
+      "relative_path": "sources\\image-4.png",
+      "message_id": "1356377996411273308",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947773494296671/1356377996411273308",
+      "posted_at": "2025-03-31T21:21:54.629Z",
+      "attachment_id": "1356377996084252722",
+      "download_url": "https://cdn.discordapp.com/attachments/1351947773494296671/1356377996084252722/image-4.png?ex=6ac0c932&is=6abf77b2&hm=05de445fba967b027ac567b1d8a2a80123b04509f1b826ae18de1ceb4df53028&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351947773494296671/1356377996084252722/image-4.png",
+      "sha256": "24b90a3310a4ea84e86e5838d063cd1ae4a957581c0142dc134a396b1c2068ce",
+      "bytes": 151083,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\image-4.png",
+      "format": "PNG",
+      "width": 396,
+      "height": 387,
+      "frames": 1
+    },
+    {
+      "filename": "In_-_Yan_Nedzhi.gif",
+      "relative_path": "skill\\In_-_Yan_Nedzhi.gif",
+      "message_id": "1356378024362250391",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947773494296671/1356378024362250391",
+      "posted_at": "2025-03-31T21:22:01.293Z",
+      "attachment_id": "1356378023645155399",
+      "download_url": "https://cdn.discordapp.com/attachments/1351947773494296671/1356378023645155399/In_-_Yan_Nedzhi.gif?ex=6ac0c939&is=6abf77b9&hm=f72d030c5497da0a44d2de62b2102595d77c4e232f201efc8cf3ceb53b22e7aa&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1351947773494296671/1356378023645155399/In_-_Yan_Nedzhi.gif",
+      "sha256": "2f587ff2b45cb6b28fa22d86242dee9b1fcacd00ca0aa3aaf95dddec96d4d01b",
+      "bytes": 8567892,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\In_-_Yan_Nedzhi.gif",
+      "format": "GIF",
+      "width": 1212,
+      "height": 646,
+      "frames": 71
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-29",
+    "DG-33",
+    "DG-05",
+    "DG-08"
+  ],
+  "source_issues": [
+    "S2023-01",
+    "S2023-02",
+    "S2023-04",
+    "S2023-13"
+  ],
+  "thread_name": "Neji Hyūga",
+  "thread_id": "1351947773494296671",
+  "capture_date": "2026-10-02",
+  "source_channel_id": "1351900359312015431",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1351981147726544980",
+      "postedAt": "2025-03-19T18:10:24.213Z",
+      "messageLink": "https://discord.com/channels/606786856411201566/1351947773494296671/1351981147726544980",
+      "downloads": [],
+      "raw_English_file": "sources\\1351981147726544980-raw-English.txt",
+      "sha256": "3ba0da6a0f2755f402d806a1b559eab10950fd43141465a3444a4a84a4b07b21",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "interpretation": "Random ally immune control state -> existing CC-free State identity, absolute CC immunity. Omitted applied-state duration uses confirmed 2-round default.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Chaos 90% and Seal 90% are independent base CC checks per target and per status; not one combined roll.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    },
+    {
+      "interpretation": "Dispel all allies' debuffs is CLEANSE_DEBUFFS, not Dispel CC or DISPEL_BUFFS.",
+      "knowledge_status": "CONFIRMED_PART_WITH_EXPLICIT_UNKNOWN_DETAILS",
+      "evidence": [
+        "Primary raw clauses in structured_extraction",
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ]
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900359312015431",
+    "thread_id": "1351947773494296671",
+    "thread_name": "Neji Hyūga",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900359312015431/1351947773494296671",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "raw_section_headings": [
+    "Talent Awakening 1: Light of a Firefly"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "FOUND",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "normal_skill": "MISSING / UNRESOLVED",
+    "full_skill_name": "FOUND",
+    "core_source_set": "COMPLETE",
+    "core_source_set_definition": "English kit + main stats card + original GIF + derived portrait; source omissions still explicit."
+  },
+  "portrait": {
+    "relative_path": "portrait\\Hyūga Neji portrait.png",
+    "sha256": "80f4f614b5d10ffddb5df3884c75b4c72225dd42805c3f65490edfa01621ffe7",
+    "original_relative_path": "sources\\image-4.png",
+    "original_sha256": "24b90a3310a4ea84e86e5838d063cd1ae4a957581c0142dc134a396b1c2068ce",
+    "original_message_link": "https://discord.com/channels/606786856411201566/1351947773494296671/1356377996411273308",
+    "crop_box_xyxy": [
+      31,
+      30,
+      102,
+      94
+    ],
+    "method": "Lossless derivative crop; coordinates individually selected after visual inspection of each source layout. Original unchanged."
+  },
+  "base_information": {
+    "card_name": "Neji(YinYang)",
+    "Type": "Genjutsu",
+    "Formation": "Support",
+    "Rating": "SR",
+    "Source": "Other",
+    "evidence": "sources\\image-4.png",
+    "source_sha256": "24b90a3310a4ea84e86e5838d063cd1ae4a957581c0142dc134a396b1c2068ce",
+    "message_link": "https://discord.com/channels/606786856411201566/1351947773494296671/1356377996411273308",
+    "capture_method": "Manual image reading verified with enlarged source stat rows; role additionally demonstrated by role-channel thread."
+  },
+  "stats": {
+    "Force": {
+      "value": 24000,
+      "Growth Rate": 24,
+      "source_asset": "sources\\image-4.png",
+      "source_sha256": "24b90a3310a4ea84e86e5838d063cd1ae4a957581c0142dc134a396b1c2068ce"
+    },
+    "Chakra": {
+      "value": 39000,
+      "Growth Rate": 39,
+      "source_asset": "sources\\image-4.png",
+      "source_sha256": "24b90a3310a4ea84e86e5838d063cd1ae4a957581c0142dc134a396b1c2068ce"
+    },
+    "Agility": {
+      "value": 41000,
+      "Growth Rate": 41,
+      "source_asset": "sources\\image-4.png",
+      "source_sha256": "24b90a3310a4ea84e86e5838d063cd1ae4a957581c0142dc134a396b1c2068ce"
+    },
+    "HP": {
+      "value": 410000,
+      "Growth Rate": 41,
+      "source_asset": "sources\\image-4.png",
+      "source_sha256": "24b90a3310a4ea84e86e5838d063cd1ae4a957581c0142dc134a396b1c2068ce"
+    }
+  },
+  "card_titles": {
+    "Talent": "Art of Becoming Invisible",
+    "Skill": "Dharma Power Sealing",
+    "source_asset": "sources\\image-4.png",
+    "clipped_or_variant": true
+  },
+  "name_variants": {
+    "Release Order": "Hyūga Neji",
+    "role_thread": "Neji Hyūga",
+    "card": "Neji(YinYang)",
+    "scope": "SOURCE_IDENTITY_VARIATION_ONLY; no global stat/effect aliases"
+  },
+  "skill_structure": {
+    "normal_skill": "MISSING / UNRESOLVED",
+    "special_skill": {
+      "name": "Dharma Power Sealing Technique",
+      "raw_section_title": "Dharma Power Sealing Technique",
+      "evidence": "Primary role message + card Skill field"
+    },
+    "no_arbitrary_simultaneous_variants": true
+  },
+  "structured_extraction": [
+    {
+      "ninja": "Hyūga Neji",
+      "release_year": 2023,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 1,
+      "raw_English": "Art of Becoming Invisible",
+      "message_id": "1351981147726544980",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947773494296671/1351981147726544980",
+      "raw_English_file": "Supporter\\Hyūga Neji\\sources\\1351981147726544980-raw-English.txt",
+      "section": "TALENT",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Hyūga Neji",
+      "release_year": 2023,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 2,
+      "raw_English": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury.",
+      "message_id": "1351981147726544980",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947773494296671/1351981147726544980",
+      "raw_English_file": "Supporter\\Hyūga Neji\\sources\\1351981147726544980-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "current_application_identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "chakra",
+          "canonical_concept": "Chakra",
+          "current_application_identity": "stat:chakra",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases self agility, chakra, and hp (60%), 92% speed, 70% damage rate, and 70% avoid injury."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Hyūga Neji",
+      "release_year": 2023,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 116%, hp by 35%, and avoid injury by 40%.",
+      "message_id": "1351981147726544980",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947773494296671/1351981147726544980",
+      "raw_English_file": "Supporter\\Hyūga Neji\\sources\\1351981147726544980-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Increases all allies' speed by 116%, hp by 35%, and avoid injury by 40%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Increases all allies' speed by 116%, hp by 35%, and avoid injury by 40%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Hyūga Neji",
+      "release_year": 2023,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 4,
+      "raw_English": "Decreases enemies' control rate by 30% and attack by 30%.",
+      "message_id": "1351981147726544980",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947773494296671/1351981147726544980",
+      "raw_English_file": "Supporter\\Hyūga Neji\\sources\\1351981147726544980-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "Control Rate",
+          "current_application_identity": "stat:control_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Decreases enemies' control rate by 30% and attack by 30%.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Decreases enemies' control rate by 30% and attack by 30%."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Hyūga Neji",
+      "release_year": 2023,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 5,
+      "raw_English": "After being attacked, 40% chance to make a random ally enter immune control state.",
+      "message_id": "1351981147726544980",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947773494296671/1351981147726544980",
+      "raw_English_file": "Supporter\\Hyūga Neji\\sources\\1351981147726544980-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "immune control state",
+          "canonical_concept": "CC-free State",
+          "current_application_identity": "status:cc_free",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [
+        {
+          "base_application_chance_percent": 40,
+          "chance_scope": "SINGLE_SELECTED_TARGET"
+        }
+      ],
+      "targets": {
+        "raw_wording": "After being attacked, 40% chance to make a random ally enter immune control state.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "AFTER_BEING_ATTACKED",
+        "exact_raw_clause": "After being attacked, 40% chance to make a random ally enter immune control state."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Hyūga Neji",
+      "release_year": 2023,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 6,
+      "raw_English": "Immune to chaos, charm, and death seed.",
+      "message_id": "1351981147726544980",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947773494296671/1351981147726544980",
+      "raw_English_file": "Supporter\\Hyūga Neji\\sources\\1351981147726544980-raw-English.txt",
+      "section": "TALENT",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "death seed",
+          "canonical_concept": "Death Seed",
+          "current_application_identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "chaos",
+          "canonical_concept": "Chaos",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "charm",
+          "canonical_concept": "Charm",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Immune to chaos, charm, and death seed.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Immune to chaos, charm, and death seed."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Hyūga Neji",
+      "release_year": 2023,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 9,
+      "raw_English": "Talent Awakening 1: Light of a Firefly",
+      "message_id": "1351981147726544980",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947773494296671/1351981147726544980",
+      "raw_English_file": "Supporter\\Hyūga Neji\\sources\\1351981147726544980-raw-English.txt",
+      "section": "AWAKENING",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Hyūga Neji",
+      "release_year": 2023,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 10,
+      "raw_English": "Immune to seal.",
+      "message_id": "1351981147726544980",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947773494296671/1351981147726544980",
+      "raw_English_file": "Supporter\\Hyūga Neji\\sources\\1351981147726544980-raw-English.txt",
+      "section": "AWAKENING",
+      "awakening": "Talent Awakening 1: Light of a Firefly",
+      "recognized_terms": [
+        {
+          "raw_term": "seal",
+          "canonical_concept": "Seal",
+          "current_application_identity": "status:seal",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Immune to seal.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "STANDING_OR_INHERITED_FROM_SECTION",
+        "exact_raw_clause": "Immune to seal."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Hyūga Neji",
+      "release_year": 2023,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 14,
+      "raw_English": "Dharma Power Sealing Technique",
+      "message_id": "1351981147726544980",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947773494296671/1351981147726544980",
+      "raw_English_file": "Supporter\\Hyūga Neji\\sources\\1351981147726544980-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "clause_type": "SECTION_HEADING",
+      "resolved_review_items": [],
+      "review_items": []
+    },
+    {
+      "ninja": "Hyūga Neji",
+      "release_year": 2023,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 15,
+      "raw_English": "Attacks enemies with 300% growth rate.",
+      "message_id": "1351981147726544980",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947773494296671/1351981147726544980",
+      "raw_English_file": "Supporter\\Hyūga Neji\\sources\\1351981147726544980-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Attacks enemies with 300% growth rate.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "damage_component": {
+        "category": "DIRECT",
+        "coefficient_percent": 300,
+        "basis": "NORMAL_OFFENSIVE_BASIS",
+        "target_wording": "Attacks enemies with 300% growth rate.",
+        "coefficient_is_skill_growth_not_a_stat": true
+      },
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Attacks enemies with 300% growth rate."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Hyūga Neji",
+      "release_year": 2023,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 16,
+      "raw_English": "90% rate to chaos enemies for 2 rounds, and 90% rate to seal 2 random enemies for 2 rounds.",
+      "message_id": "1351981147726544980",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947773494296671/1351981147726544980",
+      "raw_English_file": "Supporter\\Hyūga Neji\\sources\\1351981147726544980-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "seal",
+          "canonical_concept": "Seal",
+          "current_application_identity": "status:seal",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        },
+        {
+          "raw_term": "chaos",
+          "canonical_concept": "Chaos",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2,
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "90% rate to chaos enemies for 2 rounds, and 90% rate to seal 2 random enemies for 2 rounds.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [
+          2
+        ],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "90% rate to chaos enemies for 2 rounds, and 90% rate to seal 2 random enemies for 2 rounds."
+      },
+      "CC_applications": [
+        {
+          "status": "Chaos",
+          "base_application_chance_percent": 90,
+          "scope": "PER_TARGET",
+          "independent_from_other_CC_rolls": true,
+          "target_wording": "90% rate to chaos enemies for 2 rounds, and 90% rate to seal 2 random enemies for 2 rounds.",
+          "duration_rounds": 2,
+          "duration_source": "EXPLICIT",
+          "evidence": "Source probability + C2020-05 USER_CONFIRMED independent CC checks."
+        },
+        {
+          "status": "Seal",
+          "base_application_chance_percent": 90,
+          "scope": "PER_TARGET",
+          "independent_from_other_CC_rolls": true,
+          "target_wording": "90% rate to chaos enemies for 2 rounds, and 90% rate to seal 2 random enemies for 2 rounds.",
+          "duration_rounds": 2,
+          "duration_source": "EXPLICIT",
+          "evidence": "Source probability + C2020-05 USER_CONFIRMED independent CC checks."
+        }
+      ],
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Hyūga Neji",
+      "release_year": 2023,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 17,
+      "raw_English": "Dispels all allies' debuffs.",
+      "message_id": "1351981147726544980",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947773494296671/1351981147726544980",
+      "raw_English_file": "Supporter\\Hyūga Neji\\sources\\1351981147726544980-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Dispels all allies' debuffs.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Dispels all allies' debuffs."
+      },
+      "cleanse_or_dispel": {
+        "category": "CLEANSE_DEBUFFS",
+        "target_wording": "Dispels all allies' debuffs.",
+        "not_Expel_Dispel_CC_identity": true
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Hyūga Neji",
+      "release_year": 2023,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 18,
+      "raw_English": "Ally vanguard enters bond state for 2 rounds,",
+      "message_id": "1351981147726544980",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947773494296671/1351981147726544980",
+      "raw_English_file": "Supporter\\Hyūga Neji\\sources\\1351981147726544980-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "bond state",
+          "canonical_concept": "Bond State",
+          "current_application_identity": "status:bond",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Ally vanguard enters bond state for 2 rounds,",
+        "roles": [
+          "vanguard"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Ally vanguard enters bond state for 2 rounds,"
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Hyūga Neji",
+      "release_year": 2023,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 19,
+      "raw_English": "ally assaulters enter pyroblast state for 2 rounds,",
+      "message_id": "1351981147726544980",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947773494296671/1351981147726544980",
+      "raw_English_file": "Supporter\\Hyūga Neji\\sources\\1351981147726544980-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "pyroblast state",
+          "canonical_concept": "Pyroblast State",
+          "current_application_identity": "status:pyroblast",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "ally assaulters enter pyroblast state for 2 rounds,",
+        "roles": [
+          "assaulters"
+        ],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "ally assaulters enter pyroblast state for 2 rounds,"
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Hyūga Neji",
+      "release_year": 2023,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 20,
+      "raw_English": "1 random ally enters superarmor state for 2 rounds.",
+      "message_id": "1351981147726544980",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947773494296671/1351981147726544980",
+      "raw_English_file": "Supporter\\Hyūga Neji\\sources\\1351981147726544980-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [
+        {
+          "raw_term": "superarmor state",
+          "canonical_concept": "Superarmor State",
+          "current_application_identity": "status:superarmor",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; existing identities and confirmed pilot/2020-2022 knowledge."
+        }
+      ],
+      "durations": [
+        2
+      ],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "1 random ally enters superarmor state for 2 rounds.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [
+          1
+        ],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "1 random ally enters superarmor state for 2 rounds."
+      },
+      "resolved_review_items": []
+    },
+    {
+      "ninja": "Hyūga Neji",
+      "release_year": 2023,
+      "release_month": 3,
+      "role": "Supporter",
+      "line": 21,
+      "raw_English": "Restores 68 self fury, 30 for allies.",
+      "message_id": "1351981147726544980",
+      "message_link": "https://discord.com/channels/606786856411201566/1351947773494296671/1351981147726544980",
+      "raw_English_file": "Supporter\\Hyūga Neji\\sources\\1351981147726544980-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "awakening": null,
+      "recognized_terms": [],
+      "durations": [],
+      "probabilities": [],
+      "targets": {
+        "raw_wording": "Restores 68 self fury, 30 for allies.",
+        "roles": [],
+        "natures": [],
+        "random_quantity_mentions": [],
+        "ranked_labels": []
+      },
+      "review_items": [],
+      "normalized_evidence": [
+        "VOCABULARY.md",
+        {
+          "channel": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_English_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "verification": "Rendered official message re-read during2023 acquisition; edited UI date2026-09-28; unchanged archive referenced.",
+          "sha256": "3ac7d59466cd6b3743121e5357ea0a262c9a49e36df1774d1150627fe76f9292"
+        }
+      ],
+      "trigger": {
+        "source_wording": "ON_SKILL_COMPONENT",
+        "exact_raw_clause": "Restores 68 self fury, 30 for allies."
+      },
+      "Fury_resource_effect": {
+        "exact_raw_wording": "Restores 68 self fury, 30 for allies.",
+        "instant_resource_change": true,
+        "no_reset_consumption_rule_inferred": true
+      },
+      "resolved_review_items": []
+    }
+  ],
+  "carried_residual_items": [],
+  "review_provenance": {
+    "semantic_reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "administrative_acceptance": "ACCEPTED",
+    "date": "2026-10-02",
+    "evidence": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    }
+  },
+  "classification_policy": "Existing catalogue stats AND statuses lists read separately; existing identities only, no newly created ids.",
+  "resolved_review_items": [],
+  "reconciliation": {
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "date": "2026-10-02",
+    "user_acceptance": "ACCEPTED",
+    "knowledge_status": "USER_CONFIRMED_CURRENT",
+    "provenance": {
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "source": "Direct user clarification in current conversation",
+      "phase": "2023 RECONCILIATION",
+      "date": "2026-10-02",
+      "message_id": null,
+      "evidence_file": "batches/2023/reconciliation/USER-CLARIFICATIONS.md"
+    },
+    "history_snapshot": "batches/2023/reconciliation/before/Supporter\\Hyūga Neji\\manifest.json",
+    "active_review_questions": [],
+    "blocking_review_questions": 0,
+    "raw_sources_changed": false,
+    "original_assets_changed": false,
+    "source_issues_preserved": true,
+    "no_application_import": true,
+    "acceptance_provenance": "batches/2023/acceptance/USER-ACCEPTANCE.json"
+  },
+  "reviewed_at": "2026-10-02"
+}

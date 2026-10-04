@@ -1,0 +1,291 @@
+{
+  "schema_version": "0.4",
+  "kind": "equipment_set_definition",
+  "id": "equipment_set:tarrasque",
+  "name": "Tarrasque",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "equipment_piece:tarrasque_kunai",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 73500
+        }
+      ],
+      "weapon_kind": "KUNAI"
+    },
+    {
+      "id": "equipment_piece:tarrasque_shuriken",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 73500
+        }
+      ],
+      "weapon_kind": "SHURIKEN"
+    },
+    {
+      "id": "equipment_piece:tarrasque_headband",
+      "slot": "HEADBAND",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 73500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:tarrasque_armor",
+      "slot": "ARMOR",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 73500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:tarrasque_scroll",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_attack",
+          "value": 73500
+        }
+      ],
+      "weapon_kind": "SCROLL"
+    },
+    {
+      "id": "equipment_piece:tarrasque_cloak",
+      "slot": "CLOAK",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": 73500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:tarrasque_boots",
+      "slot": "BOOTS",
+      "stats": [
+        {
+          "stat_id": "stat:speed",
+          "value": 73500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:tarrasque_belt",
+      "slot": "BELT",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 735000
+        }
+      ]
+    }
+  ],
+  "set_bonuses": [
+    {
+      "stage": "BASE",
+      "source_text": "Damage rate +40%\nAfter released a skill, decrease all enemies avoid injury rate by 30% for 2 rounds",
+      "display_text": "Damage Rate +40%\nAfter released a skill, decrease all enemies avoid injury rate by 30% for 2 rounds",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_tarrasque:f3fc98398a9c78de:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 40,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Damage rate +40%\nAfter released a skill, decrease all enemies avoid injury rate by 30% for 2 rounds"
+        },
+        {
+          "id": "effect:intake:equipment_set_tarrasque:33085ddcba3f1914:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "AFTER_SKILL",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL",
+            "include_self": false
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": -30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "NONE",
+          "source_text": "After released a skill, decrease all enemies avoid injury rate by 30% for 2 rounds"
+        }
+      ],
+      "required_pieces": 2,
+      "documented_mechanics_json": "{\"effects\": [{\"type\": \"MODIFY_STAT\", \"raw_text\": \"After released a skill, decrease all enemies avoid injury rate by 30% for 2 rounds\", \"raw_text_origin\": \"IMAGE_ONLY\", \"origin\": \"IMAGE_SOURCE_WITH_CONFIRMED_VOCABULARY\", \"source_actor\": \"WEARER\", \"trigger_actor\": \"WEARER\", \"trigger\": \"AFTER_SKILL\", \"timing\": \"AFTER_SKILL\", \"target\": {\"side\": \"ENEMY\", \"selection\": \"ALL\", \"include_wearer\": false}, \"chance_percent\": null, \"chance_scope\": null, \"duration_rounds\": 2, \"normalization_provenance\": [{\"authority\": \"DIRECT_USER_CLARIFICATION\", \"review_id\": \"EQ-RQ-002\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"source_actor\", \"trigger_actor\", \"timing\"]}], \"stat_id\": \"stat:avoid_injury\", \"value\": -30, \"unit\": \"PERCENT_POINTS\", \"review_ids\": []}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Damage rate +40%\nAfter released a skill, decrease all enemies avoid injury rate by 30% for 2 rounds"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +25000, Attack +30%\nAfter released a skill, makes 1 random enemy enter upwind state for 2 rounds",
+      "display_text": "Agility +25000, Attack +30%\nAfter released a skill, makes 1 random enemy enter upwind state for 2 rounds",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_tarrasque:7f415c1aa7276efc:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 25000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +25000, Attack +30%\nAfter released a skill, makes 1 random enemy enter upwind state for 2 rounds"
+        },
+        {
+          "id": "effect:intake:equipment_set_tarrasque:d288317570e99301:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "AFTER_SKILL",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "RANDOM",
+            "quantity": 1,
+            "include_self": false
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:upwind",
+              "duration_rounds": 2,
+              "magnitude": 30
+            }
+          ],
+          "calculation_support": "NONE",
+          "source_text": "After released a skill, makes 1 random enemy enter upwind state for 2 rounds"
+        }
+      ],
+      "required_pieces": 4,
+      "documented_mechanics_json": "{\"effects\": [{\"type\": \"APPLY_STATUS\", \"raw_text\": \"After released a skill, makes 1 random enemy enter upwind state for 2 rounds\", \"raw_text_origin\": \"IMAGE_ONLY\", \"origin\": \"IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS\", \"source_actor\": \"WEARER\", \"trigger_actor\": \"WEARER\", \"trigger\": \"AFTER_SKILL\", \"timing\": \"AFTER_SKILL\", \"target\": {\"side\": \"ENEMY\", \"selection\": \"RANDOM\", \"include_wearer\": false, \"count\": 1}, \"chance_percent\": null, \"chance_scope\": null, \"duration_rounds\": 2, \"normalization_provenance\": [{\"authority\": \"DIRECT_USER_CLARIFICATION\", \"review_id\": \"EQ-RQ-002\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"source_actor\", \"trigger_actor\", \"timing\"]}, {\"authority\": \"DIRECT_USER_CLARIFICATION\", \"review_id\": \"EQ-RQ-016\", \"evidence_file\": \"../../reconciliations/batch-02-user-clarifications/user-clarifications.json\", \"fields\": [\"magnitude_percent\", \"magnitude_origin\", \"removal_policy\", \"status_definition_context\"]}], \"status_id\": \"status:upwind\", \"magnitude_percent\": 30, \"explicit_magnitude_percent\": null, \"registry_context\": {\"default_magnitude_percent\": 30, \"authority\": \"READ_ONLY_REGISTRY_CONTEXT_NOT_SOURCE_VALUE\"}, \"magnitude_origin\": \"USER_CONFIRMED_GUIDE_DEFAULT\", \"removal_policy\": \"UNCLEANSABLE\", \"status_definition_context\": {\"purpose\": \"Definition of applied status, not extra standalone stat applications\", \"apply_once_via_status\": true, \"mechanics\": [{\"stat_id\": \"stat:healing_rate\", \"value\": -30, \"unit\": \"PERCENT_POINTS\"}, {\"stat_id\": \"stat:control_resistance\", \"value\": -30, \"unit\": \"PERCENT_POINTS\"}]}, \"resolved_review_ids\": [\"EQ-RQ-016\"], \"review_ids\": []}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Agility +25000, Attack +30%\nAfter released a skill, makes 1 random enemy enter upwind state for 2 rounds"
+        }
+      ]
+    },
+    {
+      "stage": "BASE",
+      "source_text": "Agility +30000, Weaken enemy's ATK +30%, Weaken enemy's DEF +35%\nAfter released a skill, has 60% chances to make ally assaulter enter 15% acceleration(cannot be dispelled) for 2 rounds",
+      "display_text": "Agility +30000, Weaken Enemy Attack +30%, Ignore Defense +35%\nAfter released a skill, has 60% chances to make ally assaulter enter 15% acceleration(cannot be dispelled) for 2 rounds",
+      "effects": [
+        {
+          "id": "effect:intake:equipment_set_tarrasque:02d011a3df639621:1",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 30000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:weaken_enemy_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:ignore_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 35,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Agility +30000, Weaken enemy's ATK +30%, Weaken enemy's DEF +35%\nAfter released a skill, has 60% chances to make ally assaulter enter 15% acceleration(cannot be dispelled) for 2 rounds"
+        }
+      ],
+      "required_pieces": 6,
+      "documented_mechanics_json": "{\"effects\": [{\"type\": \"APPLY_STATUS\", \"raw_text\": \"After released a skill, has 60% chances to make ally assaulter enter 15% acceleration(cannot be dispelled) for 2 rounds\", \"raw_text_origin\": \"IMAGE_ONLY\", \"origin\": \"IMAGE_SOURCE_WITH_USER_CONFIRMED_SEMANTICS\", \"source_actor\": \"WEARER\", \"trigger_actor\": \"WEARER\", \"trigger\": \"AFTER_SKILL\", \"timing\": \"AFTER_SKILL\", \"target\": {\"side\": \"ALLY\", \"selection\": \"ALL\", \"include_wearer\": true, \"role\": \"ASSAULTER\", \"wearer_eligibility\": \"Same role/nature filters; includes self unless except self\"}, \"chance_percent\": 60, \"chance_scope\": \"PER_TARGET\", \"duration_rounds\": 2, \"normalization_provenance\": [{\"authority\": \"DIRECT_USER_CLARIFICATION\", \"review_id\": \"EQ-RQ-002\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"source_actor\", \"trigger_actor\", \"timing\"]}, {\"authority\": \"DIRECT_USER_CLARIFICATION\", \"review_id\": \"EQ-RQ-007\", \"evidence_file\": \"../../reconciliations/batch-01-user-clarifications/user-clarifications.json\", \"fields\": [\"target.include_wearer\", \"target.selection when named plural group\"]}, {\"authority\": \"DIRECT_USER_CLARIFICATION\", \"review_id\": \"EQ-RQ-008\", \"evidence_file\": \"../../reconciliations/batch-02-user-clarifications/user-clarifications.json\", \"fields\": [\"target.selection\", \"target.include_wearer\"]}, {\"authority\": \"DIRECT_USER_CLARIFICATION\", \"review_id\": \"EQ-RQ-009\", \"evidence_file\": \"../../reconciliations/batch-02-user-clarifications/user-clarifications.json\", \"fields\": [\"chance_scope\", \"roll_semantics\"]}], \"status_id\": \"status:acceleration\", \"magnitude_percent\": 15, \"explicit_magnitude_percent\": 15, \"cannot_be_dispelled\": true, \"roll_semantics\": {\"independent_roll_per_eligible_target\": true, \"some_or_all_or_none_can_succeed\": true}, \"resolved_review_ids\": [\"EQ-RQ-008\", \"EQ-RQ-009\"], \"review_ids\": []}]}",
+      "editorial_notes": [
+        {
+          "field": "effects",
+          "source": "Intake + user import policy, 2026-10-03",
+          "validation": "Source retained; pending mechanics excluded from static totals",
+          "note": "Pending combat mechanics: Agility +30000, Weaken enemy's ATK +30%, Weaken enemy's DEF +35%\nAfter released a skill, has 60% chances to make ally assaulter enter 15% acceleration(cannot be dispelled) for 2 rounds"
+        }
+      ]
+    }
+  ],
+  "variants": []
+}

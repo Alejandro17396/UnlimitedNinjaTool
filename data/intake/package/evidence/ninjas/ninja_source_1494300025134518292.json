@@ -1,0 +1,2075 @@
+{
+  "release_month": 4,
+  "release_year": 2026,
+  "release_order_name": "Kakashi (Kamui)",
+  "intake_name": "Kakashi (Kamui)",
+  "role": "Assaulter",
+  "acquisition_status": "ACQUIRED",
+  "review_status": "NEEDS_REVIEW",
+  "source_messages": [
+    {
+      "channel": "release-order",
+      "channel_id": "1058103959115546755",
+      "message_id": "1428457505922748537",
+      "message_link": "https://discord.com/channels/606786856411201566/1058103959115546755/1428457505922748537",
+      "posted_at": "2025-10-16T19:00:08.869Z",
+      "edited_at_observed_local": "2026-09-07 13:17 Europe/Madrid",
+      "capture_date": "2026-10-03",
+      "raw_English_line": "Kakashi (Kamui) (April 2026)"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1494300025134518292",
+      "message_id": "1494300029559771280",
+      "message_link": "https://discord.com/channels/606786856411201566/1494300025134518292/1494300029559771280",
+      "posted_at": "2026-04-16T11:34:49.799Z",
+      "purpose": "English kit text"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1494300025134518292",
+      "message_id": "1494731617418219711",
+      "message_link": "https://discord.com/channels/606786856411201566/1494300025134518292/1494731617418219711",
+      "posted_at": "2026-04-17T16:09:48.363Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1494300025134518292",
+      "message_id": "1494731675072991304",
+      "message_link": "https://discord.com/channels/606786856411201566/1494300025134518292/1494731675072991304",
+      "posted_at": "2026-04-17T16:10:02.109Z",
+      "purpose": "Original asset"
+    },
+    {
+      "channel_id": "1351900295592017944",
+      "thread_id": "1494300025134518292",
+      "message_id": "1494648880661532782",
+      "message_link": "https://discord.com/channels/606786856411201566/1494300025134518292/1494648880661532782",
+      "posted_at": "2026-04-17T10:41:02.383Z",
+      "purpose": "Original asset"
+    }
+  ],
+  "source_assets": [
+    {
+      "filename": "image.png",
+      "relative_path": "sources\\image.png",
+      "message_id": "1494731617418219711",
+      "message_link": "https://discord.com/channels/606786856411201566/1494300025134518292/1494731617418219711",
+      "posted_at": "2026-04-17T16:09:48.363Z",
+      "attachment_id": "1494731617141264545",
+      "download_url": "https://cdn.discordapp.com/attachments/1494300025134518292/1494731617141264545/image.png?ex=6ac128cc&is=6abfd74c&hm=cf1e1602834108418196b1c6954f00c8a58bf2d078af6737003fe3ec90475cca&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1494300025134518292/1494731617141264545/image.png",
+      "sha256": "c07d93c625dc8451128fa26808972961af31cbf049cc01a54d1ffffb315e6e69",
+      "bytes": 138572,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\image (8).png",
+      "format": "PNG",
+      "width": 393,
+      "height": 385,
+      "frames": 1
+    },
+    {
+      "filename": "kakashi.gif",
+      "relative_path": "skill\\kakashi.gif",
+      "message_id": "1494731675072991304",
+      "message_link": "https://discord.com/channels/606786856411201566/1494300025134518292/1494731675072991304",
+      "posted_at": "2026-04-17T16:10:02.109Z",
+      "attachment_id": "1494731674980974654",
+      "download_url": "https://cdn.discordapp.com/attachments/1494300025134518292/1494731674980974654/kakashi.gif?ex=6ac128da&is=6abfd75a&hm=e8f69e026b95cf68aab95067788def715e2d265c85a7909f4e1ed128630d2f79&",
+      "stable_attachment_url": "https://cdn.discordapp.com/attachments/1494300025134518292/1494731674980974654/kakashi.gif",
+      "sha256": "4e23c71052ee8015d6d80f9b4a2cc93400c9785c583159a01c9f12573b9df173",
+      "bytes": 17528867,
+      "original_intact": true,
+      "temporary_download_path": "<local>\\Downloads\\kakashi.gif",
+      "format": "GIF",
+      "width": 1256,
+      "height": 648,
+      "frames": 150
+    }
+  ],
+  "unresolved_review_items": [],
+  "domain_gaps": [
+    "DG-01",
+    "DG-02",
+    "DG-14",
+    "DG-18",
+    "DG-19",
+    "DG-26",
+    "DG-33"
+  ],
+  "source_issues": [
+    "S2026-01",
+    "S2026-02",
+    "S2026-07"
+  ],
+  "thread_name": "Kakashi (Kamui)",
+  "thread_id": "1494300025134518292",
+  "capture_date": "2026-10-03",
+  "source_channel_id": "1351900295592017944",
+  "source_priority": "Role channel is primary. Exact discrepancies remain visible.",
+  "raw_sources": [
+    {
+      "messageId": "1494300029559771280",
+      "postedAt": "2026-04-16T11:34:49.799Z",
+      "rawFnv1a": "bf6585ac",
+      "rawLength": 1268,
+      "messageLink": "https://discord.com/channels/606786856411201566/1494300025134518292/1494300029559771280",
+      "downloads": [],
+      "raw_English_file": "sources\\1494300029559771280-raw-English.txt",
+      "sha256": "7ff2ec4b19f00744b6c3e12a7d143068827abfccfcf0ed87de9d3b4329e4163a",
+      "capture_method": "Rendered English message. Accessibility comma separator lines and localized UI edit metadata excluded; wording retained."
+    }
+  ],
+  "normalized_notes": [
+    {
+      "knowledge": "ACCUMULATED_CONFIRMED / SOURCE_EXPLICIT",
+      "scope": "2026 ACQUISITION; no2026 reconciliation",
+      "generic_Attack": "Both Physical and Strategy Attack",
+      "generic_Defense": "Both Physical and Strategy Defense",
+      "probability_scope": "Exact evidence only; remaining group cases UNKNOWN",
+      "raw_source_unchanged": true
+    },
+    {
+      "date": "2026-10-03",
+      "phase": "2026 RECONCILIATION",
+      "knowledge_status": "USER_CONFIRMED_CURRENT",
+      "resolved_case_scopes": [],
+      "scope_policy": "Exact cases only; five carried residuals unchanged; original sources intact.",
+      "batch_status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS; administrative acceptance pending"
+    }
+  ],
+  "intake_only": true,
+  "role_evidence": {
+    "channel_id": "1351900295592017944",
+    "thread_id": "1494300025134518292",
+    "thread_name": "Kakashi (Kamui)",
+    "message_link": "https://discord.com/channels/606786856411201566/1351900295592017944/1494300025134518292",
+    "evidence": "Thread starter observed in the corresponding role channel; role is not inferred from skill."
+  },
+  "excluded_duplicate_messages": [
+    {
+      "messageId": "1494648880661532782",
+      "postedAt": "2026-04-17T10:41:02.383Z",
+      "excludedLanguage": "Spanish duplicate",
+      "messageLink": "https://discord.com/channels/606786856411201566/1494300025134518292/1494648880661532782"
+    }
+  ],
+  "raw_section_headings": [
+    "Talent Awakening 1: Shiden"
+  ],
+  "completeness": {
+    "role": "FOUND",
+    "base_information": "FOUND",
+    "stats": "FOUND",
+    "skill_text": "MISSING / UNRESOLVED",
+    "talents_passives": "FOUND",
+    "awakenings": "FOUND",
+    "awakening_effects": "FOUND",
+    "original_images": 1,
+    "skill_GIFs": 1,
+    "portrait": "EXTRACTED",
+    "normal_skill": "MISSING / UNRESOLVED",
+    "skill_name": "FOUND"
+  },
+  "base_information": {
+    "Type": "Taijutsu",
+    "Formation": "Assaulter",
+    "Rating": "SSR",
+    "Source": "Other",
+    "source_card_name": "Kakashi [Kamui]",
+    "source_asset": "sources\\image.png",
+    "sha256": "c07d93c625dc8451128fa26808972961af31cbf049cc01a54d1ffffb315e6e69",
+    "capture_method": "Manual reading of visible source card; source image authoritative. Source name typography preserved as transcribed."
+  },
+  "stats": {
+    "Force": {
+      "value": 46000,
+      "growth_rate": 46,
+      "source_asset": "sources\\image.png"
+    },
+    "Chakra": {
+      "value": 32500,
+      "growth_rate": 32.5,
+      "source_asset": "sources\\image.png"
+    },
+    "Agility": {
+      "value": 43500,
+      "growth_rate": 43.5,
+      "source_asset": "sources\\image.png"
+    },
+    "HP": {
+      "value": 330000,
+      "growth_rate": 33,
+      "source_asset": "sources\\image.png"
+    }
+  },
+  "card_titles": {
+    "Talent": "Raikiri",
+    "Skill": "Susanoo: Kamui Strike",
+    "role_skill_heading": "Susanoo: Kamui Strike",
+    "title_discrepancy": false
+  },
+  "normal_skill_structure": {
+    "status": "MISSING / UNRESOLVED",
+    "note": "Normal Skill/normal attack not separately described in consulted role post; no fabricated section.",
+    "normal_offensive_basis": "PHYSICAL_ATTACK",
+    "basis_evidence": "Source card Type Taijutsu / Genjutsu; existing domain type convention"
+  },
+  "portrait": {
+    "relative_path": "portrait\\Kakashi (Kamui)-portrait.png",
+    "source_relative_path": "sources\\image.png",
+    "source_sha256": "c07d93c625dc8451128fa26808972961af31cbf049cc01a54d1ffffb315e6e69",
+    "sha256": "08dc397e250e2f030377dba66bf17674082735b9d966c1fdaaddf28275a53fb0",
+    "crop_box": [
+      27,
+      25,
+      108,
+      99
+    ],
+    "width": 81,
+    "height": 74,
+    "method": "Individually visually inspected source card; pixel crop without resampling."
+  },
+  "source_set_status": "CORE_COMPLETE_WITH_EXPLICIT_SOURCE_LIMITATIONS",
+  "reconciliation": {
+    "phase": "2026 RECONCILIATION",
+    "status": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "date": "2026-10-03",
+    "user_acceptance": "PENDING",
+    "administrative_acceptance": "PENDING",
+    "provenance": "batches/2026/reconciliation/clarification-provenance.json",
+    "active_new2026_review_questions": 0,
+    "carried_residual_questions": 5,
+    "blocking_review_questions": 0,
+    "raw_sources_unchanged": true
+  },
+  "batch": {
+    "year": 2026,
+    "acquisition": "COMPLETE",
+    "reconciliation": "COMPLETE_WITH_RESIDUAL_UNKNOWNS",
+    "ending_release": "Sasuke (Taka)"
+  },
+  "structured_extraction": [
+    {
+      "ninja": "Kakashi (Kamui)",
+      "release_year": 2026,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 1,
+      "raw_English": "Raikiri",
+      "message_id": "1494300029559771280",
+      "message_link": "https://discord.com/channels/606786856411201566/1494300025134518292/1494300029559771280",
+      "raw_English_file": "Assaulter\\Kakashi (Kamui)\\sources\\1494300029559771280-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Raikiri",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "Kakashi (Kamui)",
+      "release_year": 2026,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 2,
+      "raw_English": "Increases self force, agility, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury.",
+      "message_id": "1494300029559771280",
+      "message_link": "https://discord.com/channels/606786856411201566/1494300025134518292/1494300029559771280",
+      "raw_English_file": "Assaulter\\Kakashi (Kamui)\\sources\\1494300029559771280-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Raikiri",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "agility",
+          "canonical_concept": "Agility",
+          "category": "STAT",
+          "current_application_identity": "stat:agility",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "force",
+          "canonical_concept": "Force",
+          "category": "STAT",
+          "current_application_identity": "stat:force",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases self force, agility, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          60.0,
+          87.0,
+          75.0,
+          75.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Agility",
+                "Force",
+                "HP"
+              ],
+              "source_percent": 60,
+              "operation": "INCREASE",
+              "unit": "SOURCE_PERCENT",
+              "source_group_parentheses": true
+            },
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 87,
+              "operation": "INCREASE",
+              "raw_segment": "87% speed",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 75,
+              "operation": "INCREASE",
+              "raw_segment": "75% damage rate",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            },
+            {
+              "concepts": [
+                "Avoid Injury Rate"
+              ],
+              "source_percent": 75,
+              "operation": "INCREASE",
+              "raw_segment": "75% avoid injury",
+              "unit": "SOURCE_PERCENT",
+              "mapping_pending": false
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases self force, agility, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "SELF"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Kakashi (Kamui)",
+      "release_year": 2026,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 3,
+      "raw_English": "Increases all allies' speed by 118%, hp by 35%, attack by 30%, final damage reduction by 30%, and resistance to ignore defense by 30%.",
+      "message_id": "1494300029559771280",
+      "message_link": "https://discord.com/channels/606786856411201566/1494300025134518292/1494300029559771280",
+      "raw_English_file": "Assaulter\\Kakashi (Kamui)\\sources\\1494300029559771280-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Raikiri",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "resistance to ignore defense",
+          "canonical_concept": "Resistance to Ignore Defense",
+          "category": "STAT",
+          "current_application_identity": "stat:resistance_to_ignore_defense",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "final damage reduction",
+          "canonical_concept": "Final Damage Reduction",
+          "category": "STAT",
+          "current_application_identity": "stat:final_damage_reduction",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "speed",
+          "canonical_concept": "Speed",
+          "category": "STAT",
+          "current_application_identity": "stat:speed",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "hp",
+          "canonical_concept": "HP",
+          "category": "STAT",
+          "current_application_identity": "stat:hp",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases all allies' speed by 118%, hp by 35%, attack by 30%, final damage reduction by 30%, and resistance to ignore defense by 30%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          118.0,
+          35.0,
+          30.0,
+          30.0,
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Speed"
+              ],
+              "source_percent": 118,
+              "operation": "INCREASE",
+              "raw_segment": " all allies' speed by 118%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "HP"
+              ],
+              "source_percent": 35,
+              "operation": "INCREASE",
+              "raw_segment": ", hp by 35%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", attack by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Final Damage Reduction"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", final damage reduction by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Resistance to Ignore Defense"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": ", and resistance to ignore defense by 30%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases all allies' speed by 118%, hp by 35%, attack by 30%, final damage reduction by 30%, and resistance to ignore defense by 30%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Kakashi (Kamui)",
+      "release_year": 2026,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 4,
+      "raw_English": "Increases earth, fire, and thunder chakra allies' defenses by 30%, and control resistance by 25%.",
+      "message_id": "1494300029559771280",
+      "message_link": "https://discord.com/channels/606786856411201566/1494300025134518292/1494300029559771280",
+      "raw_English_file": "Assaulter\\Kakashi (Kamui)\\sources\\1494300029559771280-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Raikiri",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "control resistance",
+          "canonical_concept": "CC Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "defenses",
+          "canonical_concept": "Defense",
+          "category": "STAT_MODIFIER",
+          "current_application_identity": null,
+          "classification": "KNOWN_DOMAIN_CONCEPT_BUT_UNRESOLVED_MODEL",
+          "semantics": "Generic Defense modifies Physical Defense and Strategy Defense; do not expand the raw source.",
+          "evidence": "USER_CONFIRMED_CURRENT, prior batch rules"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases earth, fire, and thunder chakra allies' defenses by 30%, and control resistance by 25%.",
+        "roles": [],
+        "nature_union": [
+          "Earth",
+          "Thunder",
+          "Fire"
+        ],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          30.0,
+          25.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Defense"
+              ],
+              "source_percent": 30,
+              "operation": "INCREASE",
+              "raw_segment": " earth, fire, and thunder chakra allies' defenses by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "CC Resistance"
+              ],
+              "source_percent": 25,
+              "operation": "INCREASE",
+              "raw_segment": ", and control resistance by 25%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases earth, fire, and thunder chakra allies' defenses by 30%, and control resistance by 25%.",
+            "roles": [],
+            "nature_union": [
+              "Earth",
+              "Thunder",
+              "Fire"
+            ],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Kakashi (Kamui)",
+      "release_year": 2026,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 5,
+      "raw_English": "Increases ally supporters' control resistance by 10%.",
+      "message_id": "1494300029559771280",
+      "message_link": "https://discord.com/channels/606786856411201566/1494300025134518292/1494300029559771280",
+      "raw_English_file": "Assaulter\\Kakashi (Kamui)\\sources\\1494300029559771280-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Raikiri",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "control resistance",
+          "canonical_concept": "CC Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Increases ally supporters' control resistance by 10%.",
+        "roles": [
+          "Supporter"
+        ],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          10.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "CC Resistance"
+              ],
+              "source_percent": 10,
+              "operation": "INCREASE",
+              "raw_segment": " ally supporters' control resistance by 10%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Increases ally supporters' control resistance by 10%.",
+            "roles": [
+              "Supporter"
+            ],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Kakashi (Kamui)",
+      "release_year": 2026,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 6,
+      "raw_English": "Decreases all enemies' avoid injury by 30%, attack by 30%, damage rate by 40%, and punch rate by 45%.",
+      "message_id": "1494300029559771280",
+      "message_link": "https://discord.com/channels/606786856411201566/1494300025134518292/1494300029559771280",
+      "raw_English_file": "Assaulter\\Kakashi (Kamui)\\sources\\1494300029559771280-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Raikiri",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "avoid injury",
+          "canonical_concept": "Avoid Injury Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:avoid_injury",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "damage rate",
+          "canonical_concept": "Damage Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:damage_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "punch rate",
+          "canonical_concept": "Punch Rate",
+          "category": "STAT",
+          "current_application_identity": "stat:punch_rate",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "attack",
+          "canonical_concept": "Attack",
+          "category": "STAT",
+          "current_application_identity": "stat:attack",
+          "classification": "KNOWN_CANONICAL",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        }
+      ],
+      "targets": {
+        "raw_wording": "Decreases all enemies' avoid injury by 30%, attack by 30%, damage rate by 40%, and punch rate by 45%.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          30.0,
+          30.0,
+          40.0,
+          45.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "STAT_MODIFIERS",
+          "modifiers": [
+            {
+              "concepts": [
+                "Avoid Injury Rate"
+              ],
+              "source_percent": 30,
+              "operation": "DECREASE",
+              "raw_segment": " all enemies' avoid injury by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Attack"
+              ],
+              "source_percent": 30,
+              "operation": "DECREASE",
+              "raw_segment": ", attack by 30%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Damage Rate"
+              ],
+              "source_percent": 40,
+              "operation": "DECREASE",
+              "raw_segment": ", damage rate by 40%",
+              "unit": "SOURCE_PERCENT"
+            },
+            {
+              "concepts": [
+                "Punch Rate"
+              ],
+              "source_percent": 45,
+              "operation": "DECREASE",
+              "raw_segment": ", and punch rate by 45%",
+              "unit": "SOURCE_PERCENT"
+            }
+          ],
+          "targets": {
+            "raw_wording": "Decreases all enemies' avoid injury by 30%, attack by 30%, damage rate by 40%, and punch rate by 45%.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "raw_target_groups_retained": true
+        }
+      ]
+    },
+    {
+      "ninja": "Kakashi (Kamui)",
+      "release_year": 2026,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 7,
+      "raw_English": "Immune to 10% enemy attack, 55% control rate, 150% reflect rate, super dodge, s-super dodge, death seed, fury reduction, imprison, and weakened state.",
+      "message_id": "1494300029559771280",
+      "message_link": "https://discord.com/channels/606786856411201566/1494300025134518292/1494300029559771280",
+      "raw_English_file": "Assaulter\\Kakashi (Kamui)\\sources\\1494300029559771280-raw-English.txt",
+      "section": "TALENT",
+      "section_title": "Raikiri",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "s-super dodge",
+          "source_span": [
+            78,
+            91
+          ],
+          "canonical_concept": "S-Super Dodge",
+          "category": "STATUS",
+          "current_application_identity": "status:s_super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "super dodge",
+          "source_span": [
+            65,
+            76
+          ],
+          "canonical_concept": "Super Dodge",
+          "category": "STATUS",
+          "current_application_identity": "status:super_dodge",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "CLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "weakened state",
+          "source_span": [
+            135,
+            149
+          ],
+          "canonical_concept": "Weakened State",
+          "category": "STATUS",
+          "current_application_identity": "status:weakened_state",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "imprison",
+          "source_span": [
+            121,
+            129
+          ],
+          "canonical_concept": "Imprison",
+          "category": "STATUS",
+          "current_application_identity": "status:imprison",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": true
+        },
+        {
+          "raw_term": "death seed",
+          "source_span": [
+            93,
+            103
+          ],
+          "canonical_concept": "Death Seed",
+          "category": "STATUS",
+          "current_application_identity": "status:death_seed",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        },
+        {
+          "raw_term": "reflect rate",
+          "canonical_concept": "Reflect Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:reflect_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "control rate",
+          "canonical_concept": "CC Resistance",
+          "category": "STAT",
+          "current_application_identity": "stat:control_resistance",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+        },
+        {
+          "raw_term": "Immune to 10% enemy attack, 55% control rate, 150% reflect rate, super dodge, s-super dodge, death seed, fury reduction, imprison, and weakened state.",
+          "canonical_concept": "Weaken Enemy Attack",
+          "current_application_identity": "stat:weaken_enemy_attack",
+          "category": "STAT",
+          "classification": "KNOWN_ALIAS",
+          "evidence": "PROJECT_EXISTING exact Immune to X% enemy attack alias; not Attack Reduction Resistance."
+        }
+      ],
+      "targets": {
+        "raw_wording": "Immune to 10% enemy attack, 55% control rate, 150% reflect rate, super dodge, s-super dodge, death seed, fury reduction, imprison, and weakened state.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          10.0,
+          55.0,
+          150.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SOURCE_ACTIVE_TALENT",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "IMMUNITY_OR_RESISTANCE",
+          "percentage_resistances": [
+            {
+              "raw_term": "reflect rate",
+              "canonical_concept": "Reflect Resistance",
+              "category": "STAT",
+              "current_application_identity": "stat:reflect_resistance",
+              "classification": "KNOWN_ALIAS",
+              "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+            },
+            {
+              "raw_term": "control rate",
+              "canonical_concept": "CC Resistance",
+              "category": "STAT",
+              "current_application_identity": "stat:control_resistance",
+              "classification": "KNOWN_ALIAS",
+              "evidence": "VOCABULARY.md; PROJECT_EXISTING or accumulated USER_CONFIRMED_CURRENT"
+            },
+            {
+              "raw_term": "Immune to 10% enemy attack, 55% control rate, 150% reflect rate, super dodge, s-super dodge, death seed, fury reduction, imprison, and weakened state.",
+              "canonical_concept": "Weaken Enemy Attack",
+              "current_application_identity": "stat:weaken_enemy_attack",
+              "category": "STAT",
+              "classification": "KNOWN_ALIAS",
+              "evidence": "PROJECT_EXISTING exact Immune to X% enemy attack alias; not Attack Reduction Resistance."
+            }
+          ],
+          "absolute_status_immunities": [
+            "Weakened State",
+            "Imprison",
+            "Death Seed"
+          ],
+          "attacker_bypass_states": [
+            "S-Super Dodge",
+            "Super Dodge"
+          ],
+          "absolute_mechanic_immunities": [
+            "FURY_REDUCTION"
+          ],
+          "bypass_note": "Immune to enemy Super Dodge/S-Super Dodge is the accepted attacking bypass mechanic, not an allied status immunity or Dodge Rate modifier.",
+          "do_not_convert_percent_resistance_to_absolute_state": true
+        }
+      ]
+    },
+    {
+      "ninja": "Kakashi (Kamui)",
+      "release_year": 2026,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 9,
+      "raw_English": "Talent Awakening 1: Shiden",
+      "message_id": "1494300029559771280",
+      "message_link": "https://discord.com/channels/606786856411201566/1494300025134518292/1494300029559771280",
+      "raw_English_file": "Assaulter\\Kakashi (Kamui)\\sources\\1494300029559771280-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 1: Shiden",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "Kakashi (Kamui)",
+      "release_year": 2026,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 10,
+      "raw_English": "After being attacked, heals all allies with 30% rate, and has a 50% chance to make 1 random enemy enter (15%) corrosion state for 2 rounds.",
+      "message_id": "1494300029559771280",
+      "message_link": "https://discord.com/channels/606786856411201566/1494300025134518292/1494300029559771280",
+      "raw_English_file": "Assaulter\\Kakashi (Kamui)\\sources\\1494300029559771280-raw-English.txt",
+      "section": "TALENT_AWAKENING",
+      "section_title": "Talent Awakening 1: Shiden",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "corrosion",
+          "source_span": [
+            110,
+            119
+          ],
+          "canonical_concept": "Corrosion State",
+          "category": "STATUS",
+          "current_application_identity": "status:corrosion",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "After being attacked, heals all allies with 30% rate, and has a 50% chance to make 1 random enemy enter (15%) corrosion state for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 1,
+            "side": "ENEMY",
+            "raw": "1 random enemy"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY_AND_ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          30.0,
+          50.0,
+          15.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "AFTER_SOURCE_IS_ATTACKED",
+      "probabilities": [
+        {
+          "base_chance_percent": 50.0,
+          "chance_scope": "SINGLE_SELECTED_TARGET",
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Corrosion State",
+          "application_identity": "status:corrosion",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "After being attacked, heals all allies with 30% rate, and has a 50% chance to make 1 random enemy enter (15%) corrosion state for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 1,
+                "side": "ENEMY",
+                "raw": "1 random enemy"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY_AND_ALLY"
+          },
+          "duration_rounds": 2,
+          "chance_scope": "SINGLE_SELECTED_TARGET",
+          "base_application_chance_percent": 50.0,
+          "configured_magnitude_percent": 15,
+          "parameter_not_probability": true,
+          "magnitude_origin": "SOURCE_EXPLICIT"
+        },
+        {
+          "kind": "DIRECT_HEAL",
+          "coefficient_percent": 30,
+          "basis": "APPLIER_ATTACK",
+          "target": "ALL_ALLIES",
+          "not_stat_healing_rate": true,
+          "evidence": "Source coefficient;2020 USER_CONFIRMED base"
+        }
+      ]
+    },
+    {
+      "ninja": "Kakashi (Kamui)",
+      "release_year": 2026,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 12,
+      "raw_English": "Susanoo: Kamui Strike",
+      "message_id": "1494300029559771280",
+      "message_link": "https://discord.com/channels/606786856411201566/1494300025134518292/1494300029559771280",
+      "raw_English_file": "Assaulter\\Kakashi (Kamui)\\sources\\1494300029559771280-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Susanoo: Kamui Strike",
+      "clause_type": "SECTION_HEADING",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      }
+    },
+    {
+      "ninja": "Kakashi (Kamui)",
+      "release_year": 2026,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 13,
+      "raw_English": "Attacks all enemies with 300% growth rate.",
+      "message_id": "1494300029559771280",
+      "message_link": "https://discord.com/channels/606786856411201566/1494300025134518292/1494300029559771280",
+      "raw_English_file": "Assaulter\\Kakashi (Kamui)\\sources\\1494300029559771280-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Susanoo: Kamui Strike",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Attacks all enemies with 300% growth rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          300.0
+        ],
+        "growth_coefficients": [
+          300.0
+        ]
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DIRECT_DAMAGE",
+          "coefficient_percent": 300.0,
+          "basis": "PHYSICAL_ATTACK",
+          "targets": {
+            "raw_wording": "Attacks all enemies with 300% growth rate.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "coefficient_not_stat": "Skill Growth Rate",
+          "basis_evidence": "Main card offensive type; Hinata Physical basis confirmed in pilot",
+          "target": "ALL_ENEMIES"
+        }
+      ]
+    },
+    {
+      "ninja": "Kakashi (Kamui)",
+      "release_year": 2026,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 14,
+      "raw_English": "Deals an additional strategy attack based hit to all enemies with 150% growth rate.",
+      "message_id": "1494300029559771280",
+      "message_link": "https://discord.com/channels/606786856411201566/1494300025134518292/1494300029559771280",
+      "raw_English_file": "Assaulter\\Kakashi (Kamui)\\sources\\1494300029559771280-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Susanoo: Kamui Strike",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Deals an additional strategy attack based hit to all enemies with 150% growth rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          150.0
+        ],
+        "growth_coefficients": [
+          150.0
+        ]
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DISTINCT_SEQUENTIAL_SECOND_HIT",
+          "basis": "STRATEGY_ATTACK",
+          "coefficient_percent": 150,
+          "target": "ALL_ENEMIES",
+          "timing": "AFTER_FIRST_SKILL_PORTION; selector evaluated at second action",
+          "not_Pierce": true,
+          "evidence": "Explicit source plus confirmed second-hit semantics"
+        }
+      ]
+    },
+    {
+      "ninja": "Kakashi (Kamui)",
+      "release_year": 2026,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 15,
+      "raw_English": "Heals all allies with 50% rate.",
+      "message_id": "1494300029559771280",
+      "message_link": "https://discord.com/channels/606786856411201566/1494300025134518292/1494300029559771280",
+      "raw_English_file": "Assaulter\\Kakashi (Kamui)\\sources\\1494300029559771280-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Susanoo: Kamui Strike",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Heals all allies with 50% rate.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [
+          50.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "DIRECT_HEAL",
+          "coefficient_percent": 50.0,
+          "basis": "APPLIER_ATTACK",
+          "target": "ALL_ALLIES",
+          "not_stat_healing_rate": true,
+          "evidence": "2020 USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja": "Kakashi (Kamui)",
+      "release_year": 2026,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 16,
+      "raw_English": "Makes all allies enter (20%) super defense state for 2 rounds (uncleansable).",
+      "message_id": "1494300029559771280",
+      "message_link": "https://discord.com/channels/606786856411201566/1494300025134518292/1494300029559771280",
+      "raw_English_file": "Assaulter\\Kakashi (Kamui)\\sources\\1494300029559771280-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Susanoo: Kamui Strike",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "super defense",
+          "source_span": [
+            29,
+            42
+          ],
+          "canonical_concept": "Super Defense",
+          "category": "STATUS",
+          "current_application_identity": "status:super_defense",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "Makes all allies enter (20%) super defense state for 2 rounds (uncleansable).",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          20.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Super Defense",
+          "application_identity": "status:super_defense",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Makes all allies enter (20%) super defense state for 2 rounds (uncleansable).",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "duration_rounds": 2,
+          "configured_magnitude_percent": 20,
+          "parameter_not_probability": true,
+          "magnitude_origin": "SOURCE_EXPLICIT"
+        }
+      ]
+    },
+    {
+      "ninja": "Kakashi (Kamui)",
+      "release_year": 2026,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 17,
+      "raw_English": "Dispels all allies' debuffs.",
+      "message_id": "1494300029559771280",
+      "message_link": "https://discord.com/channels/606786856411201566/1494300025134518292/1494300029559771280",
+      "raw_English_file": "Assaulter\\Kakashi (Kamui)\\sources\\1494300029559771280-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Susanoo: Kamui Strike",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Dispels all allies' debuffs.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "CLEANSE_DEBUFFS",
+          "targets": {
+            "raw_wording": "Dispels all allies' debuffs.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ALLY"
+          },
+          "chance_scope": "DETERMINISTIC",
+          "not_Expel_CC": true
+        }
+      ]
+    },
+    {
+      "ninja": "Kakashi (Kamui)",
+      "release_year": 2026,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 18,
+      "raw_English": "Makes 2 random enemies enter (15%)  corrosion state for 2 rounds.",
+      "message_id": "1494300029559771280",
+      "message_link": "https://discord.com/channels/606786856411201566/1494300025134518292/1494300029559771280",
+      "raw_English_file": "Assaulter\\Kakashi (Kamui)\\sources\\1494300029559771280-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Susanoo: Kamui Strike",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "corrosion",
+          "source_span": [
+            36,
+            45
+          ],
+          "canonical_concept": "Corrosion State",
+          "category": "STATUS",
+          "current_application_identity": "status:corrosion",
+          "classification": "KNOWN_ALIAS",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "Makes 2 random enemies enter (15%)  corrosion state for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 2,
+            "side": "ENEMY",
+            "raw": "2 random enemies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          15.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Corrosion State",
+          "application_identity": "status:corrosion",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Makes 2 random enemies enter (15%)  corrosion state for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 2,
+                "side": "ENEMY",
+                "raw": "2 random enemies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2,
+          "configured_magnitude_percent": 15,
+          "parameter_not_probability": true,
+          "magnitude_origin": "SOURCE_EXPLICIT"
+        }
+      ]
+    },
+    {
+      "ninja": "Kakashi (Kamui)",
+      "release_year": 2026,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 19,
+      "raw_English": "Makes 3 random enemies enter (30%) armor break for 2 rounds.",
+      "message_id": "1494300029559771280",
+      "message_link": "https://discord.com/channels/606786856411201566/1494300025134518292/1494300029559771280",
+      "raw_English_file": "Assaulter\\Kakashi (Kamui)\\sources\\1494300029559771280-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Susanoo: Kamui Strike",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [
+        {
+          "raw_term": "armor break",
+          "source_span": [
+            35,
+            46
+          ],
+          "canonical_concept": "Armor Break",
+          "category": "STATUS",
+          "current_application_identity": "status:armor_break",
+          "classification": "KNOWN_CANONICAL",
+          "removal_policy": "UNCLEANSABLE",
+          "evidence": "VOCABULARY.md; Guide/user provenance retained",
+          "is_CC": false
+        }
+      ],
+      "targets": {
+        "raw_wording": "Makes 3 random enemies enter (30%) armor break for 2 rounds.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [
+          {
+            "quantity": 3,
+            "side": "ENEMY",
+            "raw": "3 random enemies"
+          }
+        ],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "ENEMY"
+      },
+      "durations": [
+        {
+          "rounds": 2,
+          "origin": "SOURCE_EXPLICIT"
+        }
+      ],
+      "quantities": {
+        "percent_literals": [
+          30.0
+        ],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "APPLY_STATUS",
+          "identity": "Armor Break",
+          "application_identity": "status:armor_break",
+          "removal_policy": "UNCLEANSABLE",
+          "targets": {
+            "raw_wording": "Makes 3 random enemies enter (30%) armor break for 2 rounds.",
+            "roles": [],
+            "nature_union": [],
+            "random_selectors": [
+              {
+                "quantity": 3,
+                "side": "ENEMY",
+                "raw": "3 random enemies"
+              }
+            ],
+            "ranked_selectors": [],
+            "self_excluded_explicit": false,
+            "source_target_side": "ENEMY"
+          },
+          "duration_rounds": 2,
+          "configured_magnitude_percent": 30,
+          "parameter_not_probability": true,
+          "magnitude_origin": "SOURCE_EXPLICIT"
+        }
+      ]
+    },
+    {
+      "ninja": "Kakashi (Kamui)",
+      "release_year": 2026,
+      "release_month": 4,
+      "role": "Assaulter",
+      "line": 20,
+      "raw_English": "Restores 68 fury for self, 30 for allies.",
+      "message_id": "1494300029559771280",
+      "message_link": "https://discord.com/channels/606786856411201566/1494300025134518292/1494300029559771280",
+      "raw_English_file": "Assaulter\\Kakashi (Kamui)\\sources\\1494300029559771280-raw-English.txt",
+      "section": "SPECIAL_SKILL",
+      "section_title": "Susanoo: Kamui Strike",
+      "clause_type": "SOURCE_CLAUSE",
+      "review_items": [],
+      "carried_residual_items": [],
+      "normalized_evidence": {
+        "knowledge": "ACCUMULATED_CONFIRMED",
+        "vocabulary": "VOCABULARY.md",
+        "accepted_rules": "batches/2025/reconciliation/confirmed-rules.json",
+        "pilot_reference": "discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md",
+        "guide": {
+          "source": "Guide",
+          "message_id": "1294542897466835035",
+          "message_link": "https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035",
+          "raw_file": "batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt",
+          "reverified_live": "2026-10-03",
+          "edited_at_observed_local": "2026-09-28 12:52 Europe/Madrid"
+        },
+        "resources": {
+          "source": "Resources",
+          "message_id": "1120391770983911542",
+          "message_link": "https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542",
+          "raw_file": "batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt",
+          "reverified_live": "2026-10-03"
+        }
+      },
+      "recognized_terms": [],
+      "targets": {
+        "raw_wording": "Restores 68 fury for self, 30 for allies.",
+        "roles": [],
+        "nature_union": [],
+        "random_selectors": [],
+        "ranked_selectors": [],
+        "self_excluded_explicit": false,
+        "source_target_side": "SELF_AND_ALLY"
+      },
+      "durations": [],
+      "quantities": {
+        "percent_literals": [],
+        "growth_coefficients": []
+      },
+      "conditions": [],
+      "trigger": "SKILL_ACTIVATION",
+      "probabilities": [],
+      "normalized_mechanics": [
+        {
+          "kind": "FURY_RESTORATION",
+          "raw_targets_and_amounts": "Restores 68 fury for self, 30 for allies.",
+          "amounts": [
+            68,
+            30
+          ],
+          "avoid_double_counting_self": "Separate self and allies portions retained; no new reset/consumption rule."
+        }
+      ]
+    }
+  ],
+  "kit_sections": [
+    {
+      "section": "TALENT",
+      "title": "Raikiri",
+      "source_message": "https://discord.com/channels/606786856411201566/1494300025134518292/1494300029559771280",
+      "raw_clause_count": 6
+    },
+    {
+      "section": "TALENT_AWAKENING",
+      "title": "Talent Awakening 1: Shiden",
+      "source_message": "https://discord.com/channels/606786856411201566/1494300025134518292/1494300029559771280",
+      "raw_clause_count": 1
+    },
+    {
+      "section": "SPECIAL_SKILL",
+      "title": "Susanoo: Kamui Strike",
+      "source_message": "https://discord.com/channels/606786856411201566/1494300025134518292/1494300029559771280",
+      "raw_clause_count": 8
+    }
+  ]
+}

@@ -3,6 +3,8 @@
   "kind": "ninja_definition",
   "id": "ninja:kamado_nezuko",
   "name": "Kamado Nezuko",
+  "release_year": 2023,
+  "release_month": 10,
   "franchise": "DEMON_SLAYER",
   "role": "SUPPORT",
   "combat_type": "GENJUTSU",
