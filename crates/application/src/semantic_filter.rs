@@ -147,12 +147,14 @@ fn source_label(source: &BuildSource) -> String {
         (None, None) => "bonus".into(),
     }
 }
-/// The stats a criterion can name, with their contribution types, sorted by label.
+/// The stats a criterion can name, with their contribution types, sorted by label. A generic stat
+/// also lends its types to the stats it counts toward (`requirement_kinds`), so Physical and
+/// Strategy Attack offer what a generic Attack contributes.
 pub(crate) fn stat_rows(
     kinds: std::collections::BTreeMap<StatId, BTreeSet<ContributionKind>>,
     stats: &StatCatalogue,
 ) -> Vec<SemanticStatDto> {
-    let mut stat_rows: Vec<SemanticStatDto> = kinds
+    let mut stat_rows: Vec<SemanticStatDto> = requirement_kinds(&kinds)
         .into_iter()
         .map(|(stat, kinds)| SemanticStatDto {
             label: stat_name(&stat, stats),

@@ -1289,19 +1289,29 @@ fn reference_equipment_uses_only_static_bonus_contributions() {
     let yin = r.matches.iter().find(|m| m.set_name == "Yin-Yang").unwrap();
     assert_eq!(yin.stages[0].criteria[0].calculated, Some(20.0));
     assert!(yin.stages[0].ignored_effects >= 1);
-    // Piece stats are not queryable through set bonuses.
-    let r = query_equipment_sets(
-        &repo,
-        &eq_query(
-            6,
-            "CUMULATIVE",
-            None,
-            "ALL",
-            json!([{"stat_id": "stat:physical_attack", "comparator": "GTE", "value": 1}]),
-        ),
-    )
-    .unwrap();
-    assert!(r.matches.is_empty());
+    // Piece stats are not queryable through set bonuses: Physical Attack is a flat piece stat, and
+    // the flat type is unknown to a set query. Only the percentage that generic Attack bonuses
+    // contribute to it exists, so the percentage is what an unnamed type resolves to.
+    let physical = |kind: Option<&str>| {
+        let mut criterion =
+            json!({"stat_id": "stat:physical_attack", "comparator": "GTE", "value": 1});
+        if let Some(kind) = kind {
+            criterion["kind"] = json!(kind);
+        }
+        query_equipment_sets(
+            &repo,
+            &eq_query(6, "CUMULATIVE", None, "ALL", json!([criterion])),
+        )
+    };
+    assert!(physical(Some("ADD_FLAT|ADDITIVE")).is_err());
+    let r = physical(None).unwrap();
+    assert!(!r.matches.is_empty());
+    assert!(
+        r.matches[0].stages[0].criteria[0]
+            .kind_id
+            .as_deref()
+            .is_some_and(|k| k.starts_with("ADD_PERCENT_POINTS"))
+    );
 }
 #[test]
 fn reference_accessories_pairs_full_set_and_unspecified() {
@@ -1462,13 +1472,25 @@ fn options_come_from_the_catalogue() {
         ),
         ("Attack", 1, "%")
     );
-    // Only stats with a static set-bonus contribution are offered; piece stats are not.
-    assert!(
-        equipment
-            .stats
-            .iter()
-            .all(|s| s.stat_id != "stat:physical_attack")
-    );
+    // Only stats with a static set-bonus contribution are offered; piece stats are not. Physical
+    // and Strategy Attack are offered because the generic Attack bonuses count toward them, and
+    // only with that percentage type (never the flat piece stat).
+    for stat in ["stat:physical_attack", "stat:strategy_attack"] {
+        let offered = equipment.stats.iter().find(|s| s.stat_id == stat).unwrap();
+        assert_eq!(
+            offered
+                .kinds
+                .iter()
+                .map(|k| k.id.clone())
+                .collect::<Vec<_>>(),
+            attack
+                .kinds
+                .iter()
+                .map(|k| k.id.clone())
+                .collect::<Vec<_>>(),
+            "{stat}"
+        );
+    }
     let accessories = acc::accessory_options(&repo).unwrap().semantic;
     assert_eq!(
         accessories

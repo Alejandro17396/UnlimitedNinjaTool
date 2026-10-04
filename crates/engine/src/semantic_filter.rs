@@ -166,10 +166,36 @@ struct ScopeBonus<'a> {
     effects: &'a [Effect],
 }
 struct Group {
+    recipient: ActorId,
     stat: StatId,
     kind: ContributionKind,
     value: f64,
     parts: Vec<ContributionPart>,
+}
+/// What a criterion on `stat` totals for each recipient: the groups of the same contribution type
+/// whose stat counts toward the requirement (`contribution_applies_to_requirement`) are added.
+/// Read-only: no group is consumed, so every criterion sees the full ledger.
+fn requirement_groups(groups: &[Group], stat: &str, kind: Option<&ContributionKind>) -> Vec<Group> {
+    let mut result: Vec<Group> = vec![];
+    for group in groups {
+        if Some(&group.kind) != kind || !contribution_applies_to_requirement(&group.stat.0, stat) {
+            continue;
+        }
+        match result.iter_mut().find(|g| g.recipient == group.recipient) {
+            Some(total) => {
+                total.value += group.value;
+                total.parts.extend(group.parts.iter().cloned());
+            }
+            None => result.push(Group {
+                recipient: group.recipient.clone(),
+                stat: StatId(stat.to_string()),
+                kind: group.kind.clone(),
+                value: group.value,
+                parts: group.parts.clone(),
+            }),
+        }
+    }
+    result
 }
 
 /// Static contributions of some bonuses, through the same rule as the builders' ledger.
@@ -210,6 +236,7 @@ fn groups(ledger: &[BuildContribution]) -> Vec<Group> {
         for summary in summarize(&own) {
             let members = summary.ledger_indices.iter().map(|i| &own[*i]);
             result.push(Group {
+                recipient: recipient.clone(),
                 stat: summary.stat_id.clone(),
                 kind: ContributionKind {
                     operation: summary.operation,
@@ -283,6 +310,36 @@ pub fn accessory_contribution_kinds(definitions: &[&AccessorySetDefinition]) -> 
     Ok(kinds)
 }
 
+/// Whether one aggregable contribution (its stat and contribution type) takes part in the total of
+/// a criterion on `required` with contribution type `kind`. The single applicability rule the
+/// generators' tallies and outcomes share with the filters; it only reads, so one contribution can
+/// serve any number of criteria without being consumed.
+pub(crate) fn counts_toward(
+    contribution_stat: &StatId,
+    contribution_kind: &ContributionKind,
+    required: &StatId,
+    kind: Option<&ContributionKind>,
+) -> bool {
+    kind == Some(contribution_kind)
+        && contribution_applies_to_requirement(&contribution_stat.0, &required.0)
+}
+
+/// The contribution types a requirement on each stat can be compared against: the stat's own and
+/// those of the generic stats that count toward it (`Attack` also feeds Physical and Strategy
+/// Attack requirements). Every stat keeps its own entry, so nothing else changes.
+pub fn requirement_kinds(kinds: &Kinds) -> Kinds {
+    let mut result = Kinds::new();
+    for (stat, list) in kinds {
+        for served in requirement_stats_served_by(&stat.0) {
+            result
+                .entry(StatId(served.to_string()))
+                .or_default()
+                .extend(list.iter().cloned());
+        }
+    }
+    result
+}
+
 pub(crate) fn resolve_kind(
     kinds: &Kinds,
     criterion: &Criterion,
@@ -292,8 +349,13 @@ pub(crate) fn resolve_kind(
     if !stats.stats.iter().any(|s| s.id == stat) {
         return Err(invalid(format!("Unknown stat {}", criterion.stat_id)));
     }
-    let available = kinds.get(&stat);
+    let available = requirement_kinds(kinds).remove(&stat);
     match (&criterion.kind, available) {
+        // An unnamed type keeps resolving to the stat's own single type, as before generic stats
+        // counted toward it; only a stat with no single own type takes the pooled ones.
+        (None, Some(_)) if kinds.get(&stat).is_some_and(|own| own.len() == 1) => {
+            Ok(kinds[&stat].iter().next().cloned())
+        }
         (_, None) => Ok(None),
         (Some(id), Some(list)) => list
             .iter()
@@ -301,7 +363,7 @@ pub(crate) fn resolve_kind(
             .cloned()
             .map(Some)
             .ok_or_else(|| invalid(format!("Unknown contribution type {id} for {stat}"))),
-        (None, Some(list)) if list.len() == 1 => Ok(list.iter().next().cloned()),
+        (None, Some(list)) if list.len() == 1 => Ok(list.into_iter().next()),
         (None, Some(_)) => Err(invalid(format!(
             "{stat} has several contribution types; the criterion must name one"
         ))),
@@ -342,15 +404,11 @@ fn evaluate_stage(
         .iter()
         .map(|(criterion, kind)| {
             let stat = canonical_stat_id(&criterion.stat_id.0);
-            let candidates: Vec<&Group> = groups
-                .iter()
-                .filter(|g| g.stat.0 == stat && Some(&g.kind) == kind.as_ref())
-                .collect();
+            let candidates = requirement_groups(&groups, stat, kind.as_ref());
             let chosen = candidates
                 .iter()
                 .find(|g| criterion.comparator.holds(g.value, criterion.value))
-                .or(candidates.first())
-                .copied();
+                .or(candidates.first());
             CriterionOutcome {
                 criterion: criterion.clone(),
                 kind: kind.clone(),

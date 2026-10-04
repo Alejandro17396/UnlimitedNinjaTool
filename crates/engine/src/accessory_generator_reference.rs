@@ -25,7 +25,8 @@ use super::accessory_generator::{
 use super::equipment_build::SelectionIssue;
 use super::equipment_generator::{GeneratorError, MAX_CRITERIA, progression_level};
 use super::semantic_filter::{
-    Comparator, ContributionKind, Criterion, MatchMode, aggregable, resolve_kind, validate,
+    Comparator, ContributionKind, Criterion, MatchMode, aggregable, counts_toward, resolve_kind,
+    validate,
 };
 use super::*;
 
@@ -377,7 +378,9 @@ impl<'a> ReferenceSolver<'a> {
         self.query.source == ContributionSource::TotalAccessory || leg.piece.is_none()
     }
     fn is_part(&self, leg: &Leg, c: &RefCriterion) -> bool {
-        self.counts(leg) && leg.additive && leg.stat == c.stat && c.kind.as_ref() == Some(&leg.kind)
+        self.counts(leg)
+            && leg.additive
+            && counts_toward(&leg.stat, &leg.kind, &c.stat, c.kind.as_ref())
     }
 
     fn filter(&mut self, e: &Evaluated) {

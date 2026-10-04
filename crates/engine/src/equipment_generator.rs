@@ -69,7 +69,8 @@ use super::equipment_build::{
 };
 use super::semantic_filter::{
     Comparator, ContributionKind, ContributionPart, Criterion, CriterionOutcome, Kinds, MatchMode,
-    aggregable, collect_entry_kinds, equipment_contribution_kinds, resolve_kind, validate,
+    aggregable, collect_entry_kinds, counts_toward, equipment_contribution_kinds, resolve_kind,
+    validate,
 };
 use super::*;
 use serde::Deserialize;
@@ -447,7 +448,7 @@ pub(crate) fn tally<'e>(
             t.full[*i] += e.value;
         }
         for (i, c) in criteria.iter().enumerate() {
-            if c.stat == e.stat_id && c.kind.as_ref() == Some(&kind) {
+            if counts_toward(&e.stat_id, &kind, &c.stat, c.kind.as_ref()) {
                 t.values[i] += e.value;
                 t.mask |= 1 << i;
             }
@@ -2218,8 +2219,12 @@ impl<'a> EquipmentSolver<'a> {
                     .iter()
                     .filter(|b| {
                         aggregable(&b.entry)
-                            && b.entry.stat_id == c.stat
-                            && c.kind.as_ref() == Some(&ContributionKind::of(&b.entry))
+                            && counts_toward(
+                                &b.entry.stat_id,
+                                &ContributionKind::of(&b.entry),
+                                &c.stat,
+                                c.kind.as_ref(),
+                            )
                     })
                     .map(|b| ContributionPart {
                         source: b.source.clone(),

@@ -13,7 +13,7 @@
 //! Each Ninja is evaluated on its own and nothing here combines Ninjas: it is not an optimizer.
 use super::equipment_build::summarize_entries;
 use super::semantic_filter::{
-    Comparator, ContributionKind, Kinds, MatchMode, aggregable, resolve_kind,
+    Comparator, ContributionKind, Kinds, MatchMode, aggregable, counts_toward, resolve_kind,
 };
 use super::*;
 use serde::Deserialize;
@@ -461,27 +461,30 @@ pub fn semantic_filter_ninjas(
                 .iter()
                 .map(|(criterion, kind)| {
                     let stat = canonical_stat_id(&criterion.stat_id.0);
-                    let candidates: Vec<&Group> = profile
-                        .groups
-                        .iter()
-                        .filter(|g| {
-                            g.scope == criterion.target
-                                && g.stat.0 == stat
-                                && Some(&g.kind) == kind.as_ref()
-                        })
-                        .collect();
-                    let chosen = candidates
-                        .iter()
-                        .find(|g| criterion.comparator.holds(g.value, criterion.value))
-                        .or(candidates.first())
-                        .copied();
+                    // Groups of the target whose stat counts toward the requirement are added
+                    // (generic Attack also serves Physical / Strategy Attack); nothing is consumed.
+                    let mut value = 0.0;
+                    let mut parts: Vec<EffectPart> = vec![];
+                    let mut any = false;
+                    for g in profile.groups.iter().filter(|g| {
+                        g.scope == criterion.target
+                            && counts_toward(
+                                &g.stat,
+                                &g.kind,
+                                &StatId(stat.to_string()),
+                                kind.as_ref(),
+                            )
+                    }) {
+                        any = true;
+                        value += g.value;
+                        parts.extend(g.parts.iter().cloned());
+                    }
                     EffectOutcome {
                         criterion: criterion.clone(),
                         kind: kind.clone(),
-                        calculated: chosen.map(|g| g.value),
-                        matched: chosen
-                            .is_some_and(|g| criterion.comparator.holds(g.value, criterion.value)),
-                        parts: chosen.map(|g| g.parts.clone()).unwrap_or_default(),
+                        calculated: any.then_some(value),
+                        matched: any && criterion.comparator.holds(value, criterion.value),
+                        parts,
                     }
                 })
                 .collect();

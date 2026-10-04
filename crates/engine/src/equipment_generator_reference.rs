@@ -22,7 +22,7 @@ use super::equipment_generator::{
 };
 use super::semantic_filter::{
     Comparator, ContributionKind, ContributionPart, Criterion, CriterionOutcome, MatchMode,
-    aggregable, resolve_kind, validate,
+    aggregable, counts_toward, resolve_kind, validate,
 };
 use super::*;
 use std::collections::HashMap;
@@ -183,7 +183,7 @@ fn tally<'e>(
             t.full[*i] += e.value;
         }
         for (i, c) in criteria.iter().enumerate() {
-            if c.stat == e.stat_id && c.kind.as_ref() == Some(&kind) {
+            if counts_toward(&e.stat_id, &kind, &c.stat, c.kind.as_ref()) {
                 t.values[i] += e.value;
                 t.mask |= 1 << i;
             }
@@ -1311,8 +1311,12 @@ impl<'a> ReferenceSolver<'a> {
                     .iter()
                     .filter(|b| {
                         aggregable(&b.entry)
-                            && b.entry.stat_id == c.stat
-                            && c.kind.as_ref() == Some(&ContributionKind::of(&b.entry))
+                            && counts_toward(
+                                &b.entry.stat_id,
+                                &ContributionKind::of(&b.entry),
+                                &c.stat,
+                                c.kind.as_ref(),
+                            )
                     })
                     .map(|b| ContributionPart {
                         source: b.source.clone(),

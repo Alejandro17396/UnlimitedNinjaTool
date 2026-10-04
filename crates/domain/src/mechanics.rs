@@ -153,6 +153,35 @@ impl StatusDefinition {
     }
 }
 
+/// Generic stats that also serve the requirements of other stats: a generic `Attack` benefits both
+/// attack channels, so it counts toward a Physical or Strategy Attack requirement. The relation is
+/// one-way (`Physical Attack` never counts toward an `Attack` requirement) and is evaluated only
+/// when comparing requirements: the contribution itself stays one entry of its own stat.
+const REQUIREMENT_APPLICABILITY: &[(&str, &[&str])] = &[(
+    "stat:attack",
+    &["stat:physical_attack", "stat:strategy_attack"],
+)];
+
+/// Whether a contribution to `contribution_stat` counts toward a requirement on `required_stat`:
+/// the stat itself, or a generic stat registered above as serving it. Both ids are canonical.
+pub fn contribution_applies_to_requirement(contribution_stat: &str, required_stat: &str) -> bool {
+    contribution_stat == required_stat
+        || REQUIREMENT_APPLICABILITY.iter().any(|(generic, served)| {
+            *generic == contribution_stat && served.contains(&required_stat)
+        })
+}
+
+/// The stats whose requirements a contribution to `contribution_stat` counts toward (itself first).
+pub fn requirement_stats_served_by(contribution_stat: &str) -> Vec<&str> {
+    let mut served = vec![contribution_stat];
+    for (generic, targets) in REQUIREMENT_APPLICABILITY {
+        if *generic == contribution_stat {
+            served.extend(targets.iter().copied());
+        }
+    }
+    served
+}
+
 /// Only confirmed identifier aliases are migrated. Human prose is never rewritten.
 pub fn canonical_stat_id(id: &str) -> &str {
     match id {

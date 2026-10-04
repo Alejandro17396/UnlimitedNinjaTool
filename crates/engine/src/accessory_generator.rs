@@ -78,7 +78,8 @@ use super::equipment_generator::{
 };
 use super::semantic_filter::{
     Comparator, ContributionKind, ContributionPart, Criterion, CriterionOutcome, Kinds, MatchMode,
-    accessory_contribution_kinds, aggregable, collect_entry_kinds, resolve_kind, validate,
+    accessory_contribution_kinds, aggregable, collect_entry_kinds, counts_toward, resolve_kind,
+    validate,
 };
 use super::*;
 use serde::Deserialize;
@@ -1930,8 +1931,12 @@ impl<'a> AccessorySolver<'a> {
                     .filter(|b| {
                         self.counts(b)
                             && aggregable(&b.entry)
-                            && b.entry.stat_id == c.stat
-                            && c.kind.as_ref() == Some(&ContributionKind::of(&b.entry))
+                            && counts_toward(
+                                &b.entry.stat_id,
+                                &ContributionKind::of(&b.entry),
+                                &c.stat,
+                                c.kind.as_ref(),
+                            )
                     })
                     .map(|b| ContributionPart {
                         source: b.source.clone(),
@@ -1977,9 +1982,12 @@ impl<'a> AccessorySolver<'a> {
                 b.source.piece_id.is_none() && pair.is_none(),
             );
             for (i, c) in self.criteria.iter().enumerate() {
-                if b.entry.stat_id == c.stat
-                    && c.kind.as_ref() == Some(&ContributionKind::of(&b.entry))
-                {
+                if counts_toward(
+                    &b.entry.stat_id,
+                    &ContributionKind::of(&b.entry),
+                    &c.stat,
+                    c.kind.as_ref(),
+                ) {
                     nets.entry(element.clone())
                         .or_insert_with(|| vec![0.0; self.criteria.len()])[i] += b.entry.value;
                 }

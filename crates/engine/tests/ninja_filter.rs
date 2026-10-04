@@ -193,6 +193,54 @@ fn contributions_to_different_targets_are_never_added() {
 }
 
 #[test]
+fn generic_attack_counts_toward_physical_and_strategy_attack_requirements() {
+    let ninjas = all();
+    let allies = |stat: &str| {
+        effects_query(
+            Some("BASE"),
+            vec![effect(TargetScope::ALLIES, stat, Comparator::Gte, 30.0)],
+        )
+    };
+    // Natsu and Nezuko give every ally +30% generic Attack: it serves both attack channels.
+    let generic = matched(&allies(ATTACK), &ninjas);
+    assert_eq!(generic, ["natsu", "nezuko"]);
+    assert_eq!(matched(&allies("stat:physical_attack"), &ninjas), generic);
+    assert_eq!(matched(&allies("stat:strategy_attack"), &ninjas), generic);
+    // The total is the generic one, read twice without being consumed.
+    let nezuko = ninja("nezuko");
+    let q = effects_query(
+        Some("BASE"),
+        vec![
+            effect(
+                TargetScope::ALLIES,
+                "stat:physical_attack",
+                Comparator::Eq,
+                30.0,
+            ),
+            effect(
+                TargetScope::ALLIES,
+                "stat:strategy_attack",
+                Comparator::Eq,
+                30.0,
+            ),
+            effect(TargetScope::ALLIES, ATTACK, Comparator::Eq, 30.0),
+        ],
+    );
+    assert_eq!(matched(&q, std::slice::from_ref(&nezuko)), ["nezuko"]);
+    // Contributions to another target never reach it through the generic stat either.
+    let q = effects_query(
+        Some("BASE"),
+        vec![effect(
+            TargetScope::SELF,
+            "stat:physical_attack",
+            Comparator::Gte,
+            1.0,
+        )],
+    );
+    assert!(matched(&q, &[nezuko]).is_empty());
+}
+
+#[test]
 fn compatible_contributions_to_one_target_are_summed_with_their_origin() {
     let mut jigen = ninja("jigen");
     let mut second = jigen
