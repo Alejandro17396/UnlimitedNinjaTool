@@ -1,4 +1,6 @@
 export const en = {
+  statusHelp: "Status help",
+  statusHelpPrompt: "Point to an underlined status to see its effect.",
   EquipmentBuilder: "Equipment Builder",
   builders: "Builders",
   temporaryBuild: "Temporary build",

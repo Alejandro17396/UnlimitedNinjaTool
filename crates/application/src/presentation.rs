@@ -53,7 +53,15 @@ pub struct PlayerDto {
     pub effects: Vec<EffectRowDto>,
 }
 #[derive(Debug, Clone, Serialize)]
+pub struct StatusHelpReferenceDto {
+    pub status_id: String,
+    pub magnitude: Option<f64>,
+    pub removal_policy: Option<String>,
+}
+#[derive(Debug, Clone, Serialize)]
 pub struct EffectRowDto {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub status_help: Option<StatusHelpReferenceDto>,
     pub id: String,
     pub effect: String,
     pub value: String,
@@ -262,6 +270,22 @@ pub(crate) fn rows(
                 }
             };
             rows.push(EffectRowDto {
+                status_help: match action {
+                    EffectAction::ApplyStatus { payload } => Some(StatusHelpReferenceDto {
+                        status_id: payload.status_id.clone(),
+                        magnitude: payload.magnitude,
+                        removal_policy: payload.removal_policy.map(|policy| {
+                            match policy {
+                                RemovalPolicy::Cleansable => "CLEANSABLE",
+                                RemovalPolicy::Uncleansable => "UNCLEANSABLE",
+                                RemovalPolicy::Undispellable => "UNDISPELLABLE",
+                                RemovalPolicy::Special => "SPECIAL",
+                            }
+                            .to_owned()
+                        }),
+                    }),
+                    _ => None,
+                },
                 id: format!("{source}/{}:{i}", e.id),
                 effect,
                 value,
@@ -339,6 +363,7 @@ fn awakenings(
                     rows(effects, &format!("{source} · Replacement group"), stats)?,
                 ),
                 _ => result.effects.push(EffectRowDto {
+                    status_help: None,
                     id: format!("{source}/{index}"),
                     effect: match op {
                         AwakeningOperation::RemoveEffectGroup { .. } => "Remove effect group",

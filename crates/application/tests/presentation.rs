@@ -3,6 +3,31 @@ use domain::*;
 use serde_json::json;
 
 #[test]
+fn status_help_keeps_source_identity_strength_and_removal_out_of_display_text() -> AppResult<()> {
+    let seed = reference_catalogue()?;
+    let mut doc: serde_json::Value = serde_json::from_str(&seed.documents()[0])?;
+    for magnitude in [0, 70] {
+        doc["talent"]["effects"][0]["actions"][0] = json!({
+            "type": "APPLY_STATUS", "status_id": "status:heal_forbid",
+            "duration_rounds": 2, "magnitude": magnitude, "removal_policy": "UNCLEANSABLE"
+        });
+        let content = parse_content(&doc.to_string())?;
+        let player = application::presentation::player(&content, &seed.snapshot().stats)?;
+        let row = &player.effects[0];
+        let help = row.status_help.as_ref().unwrap();
+        assert_eq!(help.status_id, "status:heal_forbid");
+        assert_eq!(help.magnitude, Some(magnitude as f64));
+        assert_eq!(help.removal_policy.as_deref(), Some("UNCLEANSABLE"));
+        assert!(!row.effect.contains("70") && !row.effect.contains("UNCLEANSABLE"));
+    }
+    let original = parse_content(&seed.documents()[0])?;
+    let player = application::presentation::player(&original, &seed.snapshot().stats)?;
+    let value = serde_json::to_value(&player.effects[0])?;
+    assert!(value.get("status_help").is_none());
+    Ok(())
+}
+
+#[test]
 fn release_date_is_typed_optional_validated_and_visible_without_changing_identity() -> AppResult<()>
 {
     let mut document: serde_json::Value = serde_json::from_str(include_str!(

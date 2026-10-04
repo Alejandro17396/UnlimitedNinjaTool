@@ -1,0 +1,224 @@
+import catalogue from "./catalogue.json";
+import sourceBindings from "./source-bindings.json";
+import passiveExclusions from "./passive-stat-exclusions.json";
+
+export interface HelpDefinition {
+  id: string;
+  name: string;
+  category: string;
+  description: string;
+  partialDescription?: string;
+  removal: string;
+  aliases: string[];
+  recognition: string;
+  defaultMagnitude?: number;
+  icon?: string;
+  iconVariants: { variant: string; file: string }[];
+  evidence: string[];
+}
+/** Optional presentation metadata from Rust; never executes the state. */
+export interface StatusReference {
+  status_id: string;
+  magnitude?: number | null;
+  removal_policy?: string | null;
+}
+export interface StatusMention {
+  start: number;
+  end: number;
+  definition: HelpDefinition;
+  magnitude?: number;
+  removal?: string;
+  qualification?: string;
+}
+export const helpDefinitions: HelpDefinition[] = catalogue.definitions;
+const byId = new Map(helpDefinitions.map((d) => [d.id, d]));
+// Explicit source evidence; a stat's name alone does not establish an applied state.
+const passiveTexts = new Set(passiveExclusions.records.flatMap((r) => r.texts));
+const passiveActions = new Set(
+  passiveExclusions.records.flatMap((r) =>
+    r.actions.map((a) => `${a.effectId}:${a.index}`),
+  ),
+);
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const expression = (alias: string) =>
+  new RegExp(
+    `(?<![a-zA-Z0-9_])${alias.split(/\s+/).map(escape).join("\\s+")}(?![a-zA-Z0-9_])`,
+    "gi",
+  );
+const aliases = helpDefinitions.flatMap((definition) =>
+  definition.aliases.map((alias) => ({
+    definition,
+    pattern: expression(alias),
+  })),
+);
+const scoped = new Map(
+  sourceBindings.map((b) => [
+    b.text,
+    b.bindings.flatMap(({ alias, id }) => {
+      const definition = byId.get(id);
+      return definition ? [{ definition, pattern: expression(alias) }] : [];
+    }),
+  ]),
+);
+
+function parameters(text: string, mention: StatusMention): StatusMention {
+  const left = text.slice(Math.max(0, mention.start - 220), mention.start);
+  const right = text.slice(mention.end);
+  // Only immediately adjacent strength: a preceding proc chance is not a magnitude.
+  const after = right.match(
+    /^\s*(?:state\b\s*)?(?:\(\s*([+-]?\d+(?:\.\d+)?)\s*%\s*\)|([+-]?\d+(?:\.\d+)?)\s*%)/i,
+  );
+  const before = left.match(
+    /(?:\(\s*([+-]?\d+(?:\.\d+)?)\s*%\s*\)|([+-]?\d+(?:\.\d+)?)\s*%)\s*$/,
+  );
+  const strength = after?.[1] ?? after?.[2] ?? before?.[1] ?? before?.[2];
+  if (strength !== undefined) mention.magnitude = Number(strength);
+  const clauseLeft = left.slice(left.lastIndexOf("\n") + 1);
+  const clauseRight = right.split(/[\n.!]/, 1)[0];
+  if (
+    /cannot be (?:dispelled|cleansed)|can['’]t be dispelled|non-removable/i.test(
+      clauseRight,
+    )
+  )
+    mention.removal = "Cannot be removed in this source.";
+  const spelling = text.slice(mention.start, mention.end);
+  if (/immune weaken state/i.test(spelling)) {
+    mention.qualification =
+      "This source grants resistance only to skill-applied Weakened. Passive and on-hit applications are outside that protection.";
+    // The number is resistance to application, not the strength of Weakened itself.
+    mention.magnitude = undefined;
+  } else if (/immune to|immunity to/i.test(clauseLeft)) {
+    mention.qualification = [
+      "status:super_dodge",
+      "status:s_super_dodge",
+    ].includes(mention.definition.id)
+      ? "This mention describes an attacking bypass of the enemy's protection; it does not grant the protective buff."
+      : "This mention describes immunity to this state, rather than applying the state.";
+  }
+  return mention;
+}
+
+export function recognizeStatuses(
+  text: string,
+  options: {
+    heading?: string;
+    reference?: StatusReference;
+    effectRowId?: string;
+  } = {},
+): StatusMention[] {
+  const typed =
+    options.reference &&
+    (byId.get(options.reference.status_id) ?? {
+      id: options.reference.status_id,
+      name: text,
+      category: "Status",
+      description: "The effect of this status has not been documented yet.",
+      removal: "Removal rules have not been confirmed.",
+      aliases: [],
+      recognition: "named",
+      iconVariants: [],
+      evidence: [],
+    });
+  if (typed && text) {
+    return [
+      {
+        start: 0,
+        end: text.length,
+        definition: typed,
+        magnitude: options.reference?.magnitude ?? undefined,
+        removal: options.reference?.removal_policy
+          ? options.reference.removal_policy === "CLEANSABLE"
+            ? "Can be cleansed in this source."
+            : options.reference.removal_policy === "SPECIAL"
+              ? "Special removal rules apply in this source."
+              : "Cannot be removed in this source."
+          : undefined,
+      },
+    ];
+  }
+  let first = 0;
+  if (
+    options.heading &&
+    text.split("\n", 1)[0].trim() === options.heading.trim()
+  ) {
+    // Some awakening headings are the complete effect itself, not an ability name.
+    if (
+      !/^talent awakening\s*\d+\s*:\s*(?:immune|increases?|decreases?|grants?|applies?)\b/i.test(
+        options.heading,
+      )
+    )
+      first = text.indexOf("\n") < 0 ? text.length : text.indexOf("\n") + 1;
+  }
+  const candidates: StatusMention[] = [];
+  const passive =
+    passiveTexts.has(text) ||
+    (options.effectRowId !== undefined &&
+      passiveActions.has(
+        options.effectRowId.slice(options.effectRowId.lastIndexOf("/") + 1),
+      ));
+  for (const { definition, pattern } of [
+    ...aliases,
+    ...(scoped.get(text) ?? []),
+  ]) {
+    if (passive && definition.id === passiveExclusions.helpId) continue;
+    for (const match of text.matchAll(pattern)) {
+      if (match.index >= first)
+        candidates.push({
+          start: match.index,
+          end: match.index + match[0].length,
+          definition,
+        });
+    }
+  }
+  candidates.sort(
+    (a, b) => a.start - b.start || b.end - b.start - (a.end - a.start),
+  );
+  const result: StatusMention[] = [];
+  for (const candidate of candidates) {
+    if (candidate.start < (result.at(-1)?.end ?? 0)) continue;
+    const mention = parameters(text, candidate);
+    if (/^Immunity\s*·/i.test(text))
+      mention.qualification = [
+        "status:super_dodge",
+        "status:s_super_dodge",
+      ].includes(mention.definition.id)
+        ? "This mention describes an attacking bypass of the enemy's protection; it does not grant the protective buff."
+        : "This mention describes immunity to this state, rather than applying the state.";
+    result.push(mention);
+  }
+  return result;
+}
+
+export function explainStatus(mention: StatusMention) {
+  const d = mention.definition;
+  const value = mention.magnitude;
+  let description = d.description;
+  let magnitudeNote: string | undefined;
+  if (d.partialDescription && value !== undefined && value < 100) {
+    description = d.partialDescription.replaceAll("{value}", String(value));
+  } else if (description.includes("{value}")) {
+    if (value !== undefined) {
+      description = description.replaceAll("{value}", String(value));
+      magnitudeNote = "Uses the strength specified by this source.";
+    } else {
+      const points = description.includes("{value} percentage points");
+      description = description
+        .replaceAll(
+          "{value} percentage points",
+          "the amount specified by the applying source",
+        )
+        .replaceAll(
+          "{value}%",
+          "the percentage specified by the applying source",
+        );
+      if (d.defaultMagnitude !== undefined)
+        magnitudeNote = `If no strength is specified: ${d.defaultMagnitude}${points ? " percentage points" : "%"}.`;
+    }
+  }
+  return {
+    description,
+    magnitudeNote,
+    removal: mention.removal ?? d.removal,
+    qualification: mention.qualification,
+  };
+}

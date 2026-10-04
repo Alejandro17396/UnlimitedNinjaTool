@@ -945,7 +945,9 @@ dialog h2 {
   z-index: 100;
   width: min(380px, calc(100vw - 24px));
   max-height: min(360px, calc(100vh - 24px));
-  overflow: auto;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
   padding: 20px;
   border: 1px solid #d2c4ae;
   border-radius: 12px;
@@ -953,7 +955,7 @@ dialog h2 {
   color: #d4dce8;
   box-shadow: 0 12px 40px #0003;
 }
-.item-popover > .tag {
+.item-popover-content > .tag {
   margin-left: 10px;
 }
 .item-popover h4 {
@@ -962,6 +964,90 @@ dialog h2 {
 .item-popover p {
   font-size: 14px;
   line-height: 1.5;
+}
+
+.item-popover-content {
+  min-height: 0;
+  overflow: auto;
+}
+.item-popover:has(.status-help-footer),
+.item-popover.builder-preview:has(.status-help-footer) {
+  max-height: min(560px, calc(100vh - 24px));
+}
+.status-help-footer {
+  flex: 0 0 176px;
+  overflow: auto;
+  border-top: 1px solid #46505e;
+  padding-top: 10px;
+  margin-top: 10px;
+}
+.status-help-trigger {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 2px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  white-space: inherit;
+  text-decoration: underline dotted #b6bcca;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+.status-help-trigger:hover,
+.status-help-trigger:focus-visible {
+  background: #aebdd41a;
+  color: #f2cb9c;
+}
+.status-help-tooltip {
+  position: fixed;
+  z-index: 300;
+  width: min(340px, calc(100vw - 24px));
+  max-height: min(320px, calc(100vh - 24px));
+  overflow: auto;
+  padding: 14px 16px;
+  background: #171d26;
+  border: 1px solid #827561;
+  border-radius: 10px;
+  box-shadow: 0 8px 28px #0006;
+  color: #e9ecf2;
+}
+.status-help-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 8px;
+}
+.status-help-heading strong {
+  display: block;
+  font-size: 14px;
+}
+.status-help-heading small {
+  display: block;
+  font-size: 11px;
+  color: #b9c3d1;
+}
+.status-help-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+.status-help-tooltip p,
+.item-popover .status-help-footer p {
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 0 0 7px;
+}
+.status-help-note,
+.status-help-removal,
+.status-help-prompt {
+  color: #bdc6d3;
+}
+.status-help-qualification {
+  color: #f2cb9c;
 }
 
 .set-context {

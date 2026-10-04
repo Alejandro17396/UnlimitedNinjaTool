@@ -18,6 +18,163 @@ const executable = process.env.UNLIMITED_NINJA_SMOKE_DEBUG_EXECUTABLE
 await mkdir(join(root, "target"), { recursive: true });
 const suite = await mkdtemp(join(root, "target/desktop-smoke-"));
 
+test(
+  "real desktop: M10 status help preserves parent cards, source text and viewport bounds",
+  { timeout: 180_000 },
+  async () => {
+    const data = join(suite, "status-help");
+    const app = await start(data, "M10-status-help");
+    try {
+      const page = app.page;
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      const before = await readFile(join(data, "catalogue.sqlite"));
+      await page
+        .getByRole("navigation")
+        .getByRole("button", { name: /Accessories$/ })
+        .click();
+      for (const set of ["Izanami", "Guren"]) {
+        await page
+          .locator(".list-pane")
+          .getByRole("button", { name: new RegExp(set) })
+          .click();
+        await expect(
+          page
+            .locator(".bonus-card")
+            .filter({ hasText: "CC Resistance +30%" })
+            .first(),
+        ).toBeVisible();
+        await expect(
+          page
+            .locator(".bonus-card .status-help-trigger")
+            .filter({ hasText: "CC Resistance" }),
+        ).toHaveCount(0);
+        await page.getByRole("tab", { name: "Structured Effects" }).click();
+        await expect(
+          page
+            .getByRole("cell", { name: "CC Resistance", exact: true })
+            .first(),
+        ).toBeVisible();
+        await expect(
+          page
+            .locator(".status-help-trigger")
+            .filter({ hasText: "CC Resistance" }),
+        ).toHaveCount(0);
+        await page.getByRole("tab", { name: "Overview" }).click();
+        await page.locator(".piece-trigger").first().hover();
+        const preview = page.locator(".item-popover");
+        await expect(preview).toContainText("CC Resistance +30%");
+        await expect(
+          preview
+            .locator(".status-help-trigger")
+            .filter({ hasText: "CC Resistance" }),
+        ).toHaveCount(0);
+        const applied = preview
+          .locator(".status-help-trigger")
+          .filter({
+            hasText: set === "Izanami" ? "Bond State" : "CC-free State",
+          })
+          .first();
+        await applied.hover();
+        await expect(
+          preview.getByRole("region", { name: "Status help" }),
+        ).not.toContainText("Point to an underlined status");
+        await page.screenshot({
+          path: join(suite, `M10-${set}-passive-cc.png`),
+        });
+        await preview.focus();
+        await page.keyboard.press("Escape");
+      }
+      await page
+        .getByRole("navigation")
+        .getByRole("button", { name: /Equipment$/ })
+        .click();
+      await page.getByRole("button", { name: /Yin-Yang/ }).click();
+      await page.getByRole("combobox", { name: "Variant" }).selectOption("R2");
+      const bonus = page
+        .locator(".bonus-card")
+        .filter({ hasText: "Wind Release" })
+        .first();
+      await bonus
+        .locator(".status-help-trigger")
+        .filter({ hasText: "Wind Release" })
+        .first()
+        .hover();
+      await expect(page.getByRole("tooltip")).toContainText(
+        "Weakens enemy Attack by 10%",
+      );
+      await page.screenshot({ path: join(suite, "M10-ordinary-tooltip.png") });
+      await page.keyboard.press("Escape");
+      await page.getByRole("button", { name: "Kunai — Item details" }).hover();
+      const panel = page.locator(".item-popover");
+      await expect(panel).toBeVisible();
+      const trigger = panel
+        .locator(".status-help-trigger")
+        .filter({ hasText: "Wind Release" })
+        .first();
+      await trigger.hover();
+      const footer = panel.getByRole("region", { name: "Status help" });
+      await expect(footer).toContainText("Weakens enemy Attack by 10%");
+      await expect(page.getByRole("tooltip")).toHaveCount(0);
+      const box = await footer.boundingBox();
+      await footer.hover();
+      await delay(200);
+      await expect(panel).toBeVisible();
+      assert.deepEqual(await footer.boundingBox(), box);
+      await expect
+        .poll(() => footer.locator("img").evaluate((img) => img.naturalWidth))
+        .toBeGreaterThan(0);
+      const original = panel
+        .getByText("Original source", { exact: true })
+        .first();
+      await original.click();
+      await expect(original.locator("..")).toHaveAttribute("open", "");
+      await page.screenshot({ path: join(suite, "M10-embedded-help.png") });
+      const bounds = await panel.boundingBox();
+      const viewport = await page.evaluate(() => ({
+        width: innerWidth,
+        height: innerHeight,
+      }));
+      assert(
+        bounds.x >= 0 &&
+          bounds.y >= 0 &&
+          bounds.x + bounds.width <= viewport.width &&
+          bounds.y + bounds.height <= viewport.height,
+      );
+      await trigger.focus();
+      await page.keyboard.press("Escape");
+      await expect(panel).toBeVisible();
+      await expect(footer).toContainText("Point to an underlined status");
+      await panel.focus();
+      await page.keyboard.press("Escape");
+      await expect(panel).toHaveCount(0);
+      await page
+        .getByRole("button", { name: "Equipment Builder", exact: true })
+        .click();
+      const library = page.getByRole("region", {
+        name: "Equipment Library",
+        exact: true,
+      });
+      await library.getByRole("searchbox").fill("Yin-Yang");
+      await library.locator(".preview-trigger").first().hover();
+      await expect(page.locator(".item-popover")).toBeVisible();
+      await expect(
+        page.locator(".item-popover .status-help-trigger").first(),
+      ).toBeVisible();
+      await page.locator(".item-popover .status-help-trigger").first().hover();
+      await expect(
+        page.getByRole("region", { name: "Status help" }),
+      ).not.toContainText("Point to an underlined status");
+      await page.screenshot({ path: join(suite, "M10-builder-help.png") });
+      assert.deepEqual(await readFile(join(data, "catalogue.sqlite")), before);
+      assert.deepEqual(app.errors, []);
+    } finally {
+      await app.close().catch(() => undefined);
+    }
+  },
+);
+
 async function start(directory, name) {
   const listener = createServer();
   listener.listen(0, "127.0.0.1");

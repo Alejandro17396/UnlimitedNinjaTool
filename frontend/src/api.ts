@@ -49,6 +49,11 @@ export interface Prose {
   note: string | null;
 }
 export interface EffectRow {
+  status_help?: {
+    status_id: string;
+    magnitude: number | null;
+    removal_policy: string | null;
+  } | null;
   id: string;
   effect: string;
   value: string;

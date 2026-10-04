@@ -1,0 +1,1851 @@
+{
+  "version": 1,
+  "language": "en",
+  "definitions": [
+    {
+      "id": "guide:stun",
+      "name": "Stun",
+      "category": "Crowd control",
+      "description": "The affected ninja loses its turn.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Stun"],
+      "recognition": "named",
+      "icon": "stun-documented-1074299066638417930.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "stun-documented-1074299066638417930.png"
+        }
+      ],
+      "evidence": ["statuses/entries/stun/manifest.json"]
+    },
+    {
+      "id": "guide:charm",
+      "name": "Charm",
+      "category": "Crowd control",
+      "description": "Causes the affected ninja to attack itself. Additional offensive changes, if any, depend on the applying source.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Charm"],
+      "recognition": "named",
+      "icon": "charm-documented-1074299129653629000.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "charm-documented-1074299129653629000.png"
+        }
+      ],
+      "evidence": ["statuses/entries/charm/manifest.json"]
+    },
+    {
+      "id": "status:seal",
+      "name": "Seal",
+      "category": "Crowd control",
+      "description": "Prevents the affected ninja from using its Special Skill and forces normal attack behavior.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Seal"],
+      "recognition": "named",
+      "icon": "seal-documented-1074299186251563100.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "seal-documented-1074299186251563100.png"
+        }
+      ],
+      "evidence": ["statuses/entries/seal/manifest.json"]
+    },
+    {
+      "id": "status:wind_bound",
+      "name": "Wind Bound",
+      "category": "Crowd control",
+      "description": "Prevents the affected ninja from acting or moving on its turn.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Wind Bound"],
+      "recognition": "named",
+      "icon": "wind-bound-documented-1074299221445980190.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "wind-bound-documented-1074299221445980190.png"
+        }
+      ],
+      "evidence": ["statuses/entries/wind-bound/manifest.json"]
+    },
+    {
+      "id": "status:freeze",
+      "name": "Freeze",
+      "category": "Crowd control",
+      "description": "Prevents the affected ninja from acting or moving on its turn.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Freeze"],
+      "recognition": "named",
+      "icon": "freeze-documented-1074299285820166144.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "freeze-documented-1074299285820166144.png"
+        }
+      ],
+      "evidence": ["statuses/entries/freeze/manifest.json"]
+    },
+    {
+      "id": "guide:collapse",
+      "name": "Collapse",
+      "category": "Crowd control",
+      "description": "The affected ninja loses its turn.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Collapse"],
+      "recognition": "named",
+      "icon": "collapse-documented-1074299618013233192.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "collapse-documented-1074299618013233192.png"
+        }
+      ],
+      "evidence": ["statuses/entries/collapse/manifest.json"]
+    },
+    {
+      "id": "status:imprison",
+      "name": "Imprison",
+      "category": "Crowd control",
+      "description": "Prevents the affected ninja from acting or moving.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Imprison"],
+      "recognition": "named",
+      "icon": "imprison-documented-1074299714092138668.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "imprison-documented-1074299714092138668.png"
+        }
+      ],
+      "evidence": ["statuses/entries/imprison/manifest.json"]
+    },
+    {
+      "id": "guide:curse",
+      "name": "Curse",
+      "category": "Crowd control",
+      "description": "The affected ninja loses its turn. This is a different state from Curse Fixation.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Curse"],
+      "recognition": "named",
+      "icon": "curse-documented-1074300040287371394.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "curse-documented-1074300040287371394.png"
+        }
+      ],
+      "evidence": ["statuses/entries/curse/manifest.json"]
+    },
+    {
+      "id": "status:blind",
+      "name": "Blind",
+      "category": "Crowd control",
+      "description": "Prevents the affected ninja from acting or moving on its turn.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Blind"],
+      "recognition": "named",
+      "icon": "blind-documented-1074300112488108112.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "blind-documented-1074300112488108112.png"
+        }
+      ],
+      "evidence": ["statuses/entries/blind/manifest.json"]
+    },
+    {
+      "id": "guide:tsukuyomi",
+      "name": "Tsukuyomi",
+      "category": "Crowd control",
+      "description": "Prevents the affected ninja from acting or moving.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Tsukuyomi"],
+      "recognition": "named",
+      "icon": "tsukuyomi-documented-1074300214573281330.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "tsukuyomi-documented-1074300214573281330.png"
+        }
+      ],
+      "evidence": ["statuses/entries/tsukuyomi/manifest.json"]
+    },
+    {
+      "id": "guide:paralysis",
+      "name": "Paralysis",
+      "category": "Crowd control",
+      "description": "The affected ninja loses its turn.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Paralysis", "paralyze", "Paralyze"],
+      "recognition": "named",
+      "icon": "paralysis-documented-1074300492118765648.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "paralysis-documented-1074300492118765648.png"
+        }
+      ],
+      "evidence": ["statuses/entries/paralysis/manifest.json"]
+    },
+    {
+      "id": "guide:expel-dispel",
+      "name": "Expel / Dispel CC",
+      "category": "Crowd control",
+      "description": "The affected ninja loses its turn. This crowd-control state is different from the action that removes buffs.",
+      "removal": "Can be cleansed.",
+      "aliases": [
+        "Expel/Dispel",
+        "Expel / Dispel CC",
+        "Expel",
+        "Expel State",
+        "Dispel State"
+      ],
+      "recognition": "named",
+      "icon": "expel-dispel-documented-1074300565372272691.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "expel-dispel-documented-1074300565372272691.png"
+        }
+      ],
+      "evidence": ["statuses/entries/expel-dispel/manifest.json"]
+    },
+    {
+      "id": "guide:acupoint",
+      "name": "Acupoint",
+      "category": "Crowd control",
+      "description": "The affected ninja loses its turn.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Acupoint", "Acupuncture"],
+      "recognition": "named",
+      "icon": "acupoint-documented-1074300698885361664.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "acupoint-documented-1074300698885361664.png"
+        }
+      ],
+      "evidence": ["statuses/entries/acupoint/manifest.json"]
+    },
+    {
+      "id": "guide:chaos",
+      "name": "Chaos",
+      "category": "Crowd control",
+      "description": "Causes the affected ninja to attack itself.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Chaos"],
+      "recognition": "named",
+      "icon": "chaos-documented-1074300746943709194.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "chaos-documented-1074300746943709194.png"
+        }
+      ],
+      "evidence": ["statuses/entries/chaos/manifest.json"]
+    },
+    {
+      "id": "guide:disable-petrification",
+      "name": "Petrification",
+      "category": "Crowd control",
+      "description": "The affected ninja loses its turn. Disable and Petrification name the same state; Petrochemical is a different state.",
+      "removal": "Can be cleansed.",
+      "aliases": [
+        "Disable/Petrification",
+        "Petrification",
+        "Disable",
+        "Petrify"
+      ],
+      "recognition": "named",
+      "icon": "disable-petrification-documented-1074301098048884856.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "disable-petrification-documented-1074301098048884856.png"
+        }
+      ],
+      "evidence": ["statuses/entries/disable-petrification/manifest.json"]
+    },
+    {
+      "id": "guide:silence",
+      "name": "Silence",
+      "category": "Crowd control",
+      "description": "Prevents the affected ninja from using its Special Skill and forces normal attack behavior.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Silence"],
+      "recognition": "named",
+      "icon": "silence-documented-1074301301145485323.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "silence-documented-1074301301145485323.png"
+        }
+      ],
+      "evidence": ["statuses/entries/silence/manifest.json"]
+    },
+    {
+      "id": "guide:shock",
+      "name": "Shock",
+      "category": "Crowd control",
+      "description": "Prevents the affected ninja from acting or moving.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Shock"],
+      "recognition": "named",
+      "icon": "shock-documented-1074308008789680218.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "shock-documented-1074308008789680218.png"
+        }
+      ],
+      "evidence": ["statuses/entries/shock/manifest.json"]
+    },
+    {
+      "id": "status:burst",
+      "name": "Burst",
+      "category": "Damage over time",
+      "description": "Deals damage over time based on the original applier's Attack at the start of the affected ninja's turn. The coefficient and duration come from the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Burst"],
+      "recognition": "named",
+      "icon": "burst-documented-1074308351942463639.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "burst-documented-1074308351942463639.png"
+        }
+      ],
+      "evidence": ["statuses/entries/burst/manifest.json"]
+    },
+    {
+      "id": "status:ignite",
+      "name": "Ignite",
+      "category": "Damage over time",
+      "description": "Deals damage over time based on the original applier's Attack at the start of the affected ninja's turn. The coefficient and duration come from the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Ignite"],
+      "recognition": "named",
+      "icon": "ignite-documented-1074308429994262568.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "ignite-documented-1074308429994262568.png"
+        }
+      ],
+      "evidence": ["statuses/entries/ignite/manifest.json"]
+    },
+    {
+      "id": "status:orochi_poison",
+      "name": "Orochi Poison",
+      "category": "Damage over time",
+      "description": "Deals damage over time based on the original applier's Attack at the start of the affected ninja's turn. The coefficient and duration come from the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Orochi Poison"],
+      "recognition": "named",
+      "icon": "orochi-poison-documented-1074308543534088362.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "orochi-poison-documented-1074308543534088362.png"
+        }
+      ],
+      "evidence": ["statuses/entries/orochi-poison/manifest.json"]
+    },
+    {
+      "id": "guide:cause-bleed",
+      "name": "Cause Bleed",
+      "category": "Damage over time",
+      "description": "Causes periodic HP loss using the amount specified by the applying source. Its timing is not documented here. This is a different state from Bleed.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Cause Bleed"],
+      "recognition": "named",
+      "icon": "cause-bleed-documented-1074309256007909376.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "cause-bleed-documented-1074309256007909376.png"
+        }
+      ],
+      "evidence": ["statuses/entries/cause-bleed/manifest.json"]
+    },
+    {
+      "id": "status:bleed",
+      "name": "Bleed",
+      "category": "Damage over time",
+      "description": "Deals damage over time based on the original applier's Attack at the start of the affected ninja's turn. The coefficient and duration come from the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Bleed"],
+      "recognition": "named",
+      "icon": "bleed-documented-1074309318108790804.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "bleed-documented-1074309318108790804.png"
+        }
+      ],
+      "evidence": ["statuses/entries/bleed/manifest.json"]
+    },
+    {
+      "id": "status:unification",
+      "name": "Unification",
+      "category": "Damage over time",
+      "description": "Deals damage over time based on the original applier's Attack at the start of the affected ninja's turn. The coefficient and duration come from the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Unification"],
+      "recognition": "named",
+      "icon": "unification-documented-1074309481187516466.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "unification-documented-1074309481187516466.png"
+        }
+      ],
+      "evidence": ["statuses/entries/unification/manifest.json"]
+    },
+    {
+      "id": "status:poison",
+      "name": "Poison",
+      "category": "Damage over time",
+      "description": "Deals damage over time based on the original applier's Attack at the start of the affected ninja's turn. The coefficient and duration come from the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Poison", "Poisons"],
+      "recognition": "named",
+      "icon": "poison-documented-1074309530239897713.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "poison-documented-1074309530239897713.png"
+        }
+      ],
+      "evidence": ["statuses/entries/poison/manifest.json"]
+    },
+    {
+      "id": "status:scorching_flame",
+      "name": "Scorching Flame",
+      "category": "Damage over time",
+      "description": "Deals damage over time based on the original applier's Attack at the start of the affected ninja's turn. The coefficient and duration come from the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Scorching Flame"],
+      "recognition": "named",
+      "icon": "scorching-flame-documented-1074309620090282104.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "scorching-flame-documented-1074309620090282104.png"
+        }
+      ],
+      "evidence": ["statuses/entries/scorching-flame/manifest.json"]
+    },
+    {
+      "id": "status:power_loss",
+      "name": "Power Loss",
+      "category": "Damage over time",
+      "description": "Deals damage over time based on the original applier's Attack at the start of the affected ninja's turn. The coefficient and duration come from the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Power Loss"],
+      "recognition": "named",
+      "icon": "power-loss-documented-1074309755083956334.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "power-loss-documented-1074309755083956334.png"
+        }
+      ],
+      "evidence": ["statuses/entries/power-loss/manifest.json"]
+    },
+    {
+      "id": "status:safeguard",
+      "name": "Safeguard",
+      "category": "Damage over time",
+      "description": "Deals damage over time based on the original applier's Attack at the start of the affected ninja's turn. The coefficient and duration come from the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Safeguard"],
+      "recognition": "named",
+      "icon": "safeguard-documented-1074309893953175552.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "safeguard-documented-1074309893953175552.png"
+        }
+      ],
+      "evidence": ["statuses/entries/safeguard/manifest.json"]
+    },
+    {
+      "id": "status:vein_damage",
+      "name": "Vein Damage",
+      "category": "Damage over time",
+      "description": "Deals damage over time based on the original applier's Attack at the start of the affected ninja's turn. The coefficient and duration come from the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Vein Damage"],
+      "recognition": "named",
+      "icon": "vein-damage-documented-1074310120013574265.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "vein-damage-documented-1074310120013574265.png"
+        }
+      ],
+      "evidence": ["statuses/entries/vein-damage/manifest.json"]
+    },
+    {
+      "id": "status:split",
+      "name": "Split",
+      "category": "Damage over time",
+      "description": "Deals damage over time based on the original applier's Attack at the start of the affected ninja's turn. The coefficient and duration come from the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Split"],
+      "recognition": "named",
+      "icon": "split-documented-1074310259184775168.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "split-documented-1074310259184775168.png"
+        }
+      ],
+      "evidence": ["statuses/entries/split/manifest.json"]
+    },
+    {
+      "id": "status:incinerate",
+      "name": "Incinerate",
+      "category": "Damage over time",
+      "description": "Deals damage over time based on the original applier's Attack at the start of the affected ninja's turn. The coefficient and duration come from the applying source.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Incinerate", "Burn", "Incinerates"],
+      "recognition": "named",
+      "icon": "incinerate-documented-1074310386297352222.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "incinerate-documented-1074310386297352222.png"
+        }
+      ],
+      "evidence": ["statuses/entries/incinerate/manifest.json"]
+    },
+    {
+      "id": "guide:stun-immunity",
+      "name": "Stun Immunity",
+      "category": "Buff",
+      "description": "Grants absolute immunity to Stun while active. It does not grant immunity to every crowd-control state.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Stun immunity", "Stun Immunity"],
+      "recognition": "named",
+      "icon": "stun-immunity-documented-1074311465340768346.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "stun-immunity-documented-1074311465340768346.png"
+        }
+      ],
+      "evidence": ["statuses/entries/stun-immunity/manifest.json"]
+    },
+    {
+      "id": "status:death_seed_immunity",
+      "name": "Death Seed immunity",
+      "category": "Buff",
+      "description": "Protects against Death Seed being applied.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Death Seed immunity"],
+      "recognition": "named",
+      "icon": "death-seed-immunity-documented-1074311602683248711.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "death-seed-immunity-documented-1074311602683248711.png"
+        }
+      ],
+      "evidence": ["statuses/entries/death-seed-immunity/manifest.json"]
+    },
+    {
+      "id": "status:cc_free",
+      "name": "CC-free State",
+      "category": "Buff",
+      "description": "Grants immunity to all crowd-control effects.",
+      "removal": "Can be cleansed.",
+      "aliases": [
+        "Control immunity (CC-free state)",
+        "CC-free State",
+        "Immune Control State",
+        "Control-Free State",
+        "Control Immune State",
+        "CC-immune State",
+        "CC Free State"
+      ],
+      "recognition": "named",
+      "icon": "control-immunity-cc-free-state-documented-1074311735613329499.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "control-immunity-cc-free-state-documented-1074311735613329499.png"
+        }
+      ],
+      "evidence": [
+        "statuses/entries/control-immunity-cc-free-state/manifest.json"
+      ]
+    },
+    {
+      "id": "guide:reduce-the-chance-of-being-controlled",
+      "name": "CC Resistance",
+      "category": "Buff",
+      "description": "Reduces CC Resistance by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Reduce the chance of being controlled", "CC Resistance"],
+      "recognition": "modifier",
+      "icon": "reduce-the-chance-of-being-controlled-documented-1074312142150447134.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "reduce-the-chance-of-being-controlled-documented-1074312142150447134.png"
+        }
+      ],
+      "evidence": [
+        "statuses/entries/reduce-the-chance-of-being-controlled/manifest.json"
+      ]
+    },
+    {
+      "id": "guide:continuous-recovery",
+      "name": "Continuous Recovery",
+      "category": "Buff",
+      "description": "Restores HP on the affected ninja's turn, using the original applier's Attack and the coefficient specified by the source. Its resolution order relative to damage over time is not confirmed.",
+      "removal": "Can be cleansed unless the applying source explicitly states otherwise.",
+      "aliases": ["Continuous Recovery", "Healing State", "Heal State"],
+      "recognition": "named",
+      "icon": "continuous-recovery-documented-1074312267186843700.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "continuous-recovery-documented-1074312267186843700.png"
+        }
+      ],
+      "evidence": ["statuses/entries/continuous-recovery/manifest.json"]
+    },
+    {
+      "id": "status:painful_will",
+      "name": "Painful Will",
+      "category": "Debuff",
+      "description": "Prevents the affected ninja from receiving new buffs.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Painful Will"],
+      "recognition": "named",
+      "icon": "painful-will-documented-1074312662277689454.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "painful-will-documented-1074312662277689454.png"
+        }
+      ],
+      "evidence": ["statuses/entries/painful-will/manifest.json"]
+    },
+    {
+      "id": "status:fury_forbid",
+      "name": "Forbid Fury",
+      "category": "Debuff",
+      "description": "Blocks all Fury gains and restoration while active, including gains from normal attacks. Fury already held is not removed.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Fury Recovery Prohibition", "Forbid Fury", "Fury Forbid"],
+      "recognition": "named",
+      "icon": "fury-recovery-prohibition-documented-1074314248722858034.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "fury-recovery-prohibition-documented-1074314248722858034.png"
+        }
+      ],
+      "evidence": ["statuses/entries/fury-recovery-prohibition/manifest.json"]
+    },
+    {
+      "id": "guide:normal-attack-prohibition",
+      "name": "Normal Attack Prohibition",
+      "category": "Debuff",
+      "description": "Prevents normal/basic attacks. Special Skills remain available if their other requirements are met.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Normal Attack Prohibition"],
+      "recognition": "named",
+      "icon": "normal-attack-prohibition-documented-1074314371041329202.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "normal-attack-prohibition-documented-1074314371041329202.png"
+        }
+      ],
+      "evidence": ["statuses/entries/normal-attack-prohibition/manifest.json"]
+    },
+    {
+      "id": "status:heal_forbid",
+      "name": "Untreatment State",
+      "category": "Debuff",
+      "description": "Prevents receiving healing. If the applying source specifies a partial strength, received healing is reduced by that percentage.",
+      "removal": "Cannot be cleansed.",
+      "aliases": [
+        "Healing Prohibition",
+        "Untreatment State",
+        "Heal Forbid",
+        "Forbidden Heal",
+        "Heal Forbidden",
+        "Heal Forbidden State",
+        "Heal Reduction State",
+        "Heal Forbid State",
+        "Untreatment"
+      ],
+      "recognition": "named",
+      "icon": "healing-prohibition-new-1074314710800932876.png",
+      "iconVariants": [
+        {
+          "variant": "old",
+          "file": "healing-prohibition-old-1074314531976777769.png"
+        },
+        {
+          "variant": "new",
+          "file": "healing-prohibition-new-1074314710800932876.png"
+        }
+      ],
+      "evidence": [
+        "statuses/entries/healing-prohibition/manifest.json",
+        "statuses/entries/untreatment-state/manifest.json"
+      ],
+      "partialDescription": "Reduces received healing by {value}%.",
+      "defaultMagnitude": 100
+    },
+    {
+      "id": "status:death_seed",
+      "name": "Death Seed",
+      "category": "Debuff",
+      "description": "Causes death at the start of the affected ninja's turn unless that ninja is immune to Death Seed.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Death Seed"],
+      "recognition": "named",
+      "icon": "death-seed-documented-1074314979462877265.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "death-seed-documented-1074314979462877265.png"
+        }
+      ],
+      "evidence": ["statuses/entries/death-seed/manifest.json"]
+    },
+    {
+      "id": "guide:attack-increase",
+      "name": "Attack increase",
+      "category": "Buff",
+      "description": "Increases Attack by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Attack increase"],
+      "recognition": "modifier",
+      "icon": "attack-increase-new-1074315351245991936.png",
+      "iconVariants": [
+        {
+          "variant": "new",
+          "file": "attack-increase-new-1074315351245991936.png"
+        },
+        {
+          "variant": "old",
+          "file": "attack-increase-old-1074315508997959721.png"
+        },
+        {
+          "variant": "old",
+          "file": "attack-increase-old-1074315657262415923.png"
+        }
+      ],
+      "evidence": ["statuses/entries/attack-increase/manifest.json"]
+    },
+    {
+      "id": "guide:attack-reduction",
+      "name": "Attack reduction",
+      "category": "Debuff",
+      "description": "Reduces Attack by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Attack reduction"],
+      "recognition": "modifier",
+      "icon": "attack-reduction-new-1074315932089974855.png",
+      "iconVariants": [
+        {
+          "variant": "new",
+          "file": "attack-reduction-new-1074315932089974855.png"
+        },
+        {
+          "variant": "old",
+          "file": "attack-reduction-old-1074316079087763466.png"
+        },
+        {
+          "variant": "old",
+          "file": "attack-reduction-old-1074316228958638110.png"
+        }
+      ],
+      "evidence": ["statuses/entries/attack-reduction/manifest.json"]
+    },
+    {
+      "id": "guide:speed-increase",
+      "name": "Speed increase",
+      "category": "Buff",
+      "description": "Increases Speed by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Speed increase"],
+      "recognition": "modifier",
+      "icon": "speed-increase-documented-1074316382554038362.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "speed-increase-documented-1074316382554038362.png"
+        }
+      ],
+      "evidence": ["statuses/entries/speed-increase/manifest.json"]
+    },
+    {
+      "id": "guide:speed-decrease",
+      "name": "Speed decrease",
+      "category": "Debuff",
+      "description": "Reduces Speed by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Speed decrease"],
+      "recognition": "modifier",
+      "icon": "speed-decrease-documented-1074316560501588049.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "speed-decrease-documented-1074316560501588049.png"
+        }
+      ],
+      "evidence": ["statuses/entries/speed-decrease/manifest.json"]
+    },
+    {
+      "id": "guide:increase-defense",
+      "name": "Increase defense",
+      "category": "Buff",
+      "description": "Increases Physical Defense by the amount specified by the applying source. Increases Strategy Defense by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Increase defense"],
+      "recognition": "modifier",
+      "icon": "increase-defense-new-1074316920905535488.png",
+      "iconVariants": [
+        {
+          "variant": "new",
+          "file": "increase-defense-new-1074316920905535488.png"
+        },
+        {
+          "variant": "old",
+          "file": "increase-defense-old-1074317071502020699.png"
+        }
+      ],
+      "evidence": ["statuses/entries/increase-defense/manifest.json"]
+    },
+    {
+      "id": "guide:defense-reduction",
+      "name": "Defense reduction",
+      "category": "Debuff",
+      "description": "Reduces Physical Defense by the amount specified by the applying source. Reduces Strategy Defense by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Defense reduction"],
+      "recognition": "modifier",
+      "icon": "defense-reduction-new-1074318082153132102.png",
+      "iconVariants": [
+        {
+          "variant": "new",
+          "file": "defense-reduction-new-1074318082153132102.png"
+        },
+        {
+          "variant": "old",
+          "file": "defense-reduction-old-1074318176160059512.png"
+        }
+      ],
+      "evidence": ["statuses/entries/defense-reduction/manifest.json"]
+    },
+    {
+      "id": "guide:damage-rate-increase",
+      "name": "Damage Rate Increase",
+      "category": "Buff",
+      "description": "Increases Damage Rate by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Damage Rate Increase"],
+      "recognition": "modifier",
+      "icon": "damage-rate-increase-documented-1074318409778610257.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "damage-rate-increase-documented-1074318409778610257.png"
+        }
+      ],
+      "evidence": ["statuses/entries/damage-rate-increase/manifest.json"]
+    },
+    {
+      "id": "guide:damage-rate-reduction",
+      "name": "Damage Rate reduction",
+      "category": "Debuff",
+      "description": "Reduces Damage Rate by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Damage Rate reduction"],
+      "recognition": "modifier",
+      "icon": "damage-rate-reduction-documented-1074318685545713704.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "damage-rate-reduction-documented-1074318685545713704.png"
+        }
+      ],
+      "evidence": ["statuses/entries/damage-rate-reduction/manifest.json"]
+    },
+    {
+      "id": "guide:avoid-injury-increase",
+      "name": "Avoid Injury increase",
+      "category": "Buff",
+      "description": "Increases Avoid Injury Rate by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Avoid Injury increase"],
+      "recognition": "modifier",
+      "icon": "avoid-injury-increase-documented-1074319136840220712.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "avoid-injury-increase-documented-1074319136840220712.png"
+        }
+      ],
+      "evidence": ["statuses/entries/avoid-injury-increase/manifest.json"]
+    },
+    {
+      "id": "guide:avoid-injury-reduction",
+      "name": "Avoid Injury reduction",
+      "category": "Debuff",
+      "description": "Reduces Avoid Injury Rate by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Avoid Injury reduction"],
+      "recognition": "modifier",
+      "icon": "avoid-injury-reduction-documented-1074319207606534294.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "avoid-injury-reduction-documented-1074319207606534294.png"
+        }
+      ],
+      "evidence": ["statuses/entries/avoid-injury-reduction/manifest.json"]
+    },
+    {
+      "id": "guide:punch-rate-increase",
+      "name": "Punch Rate increase",
+      "category": "Buff",
+      "description": "Increases Punch Rate by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Punch Rate increase"],
+      "recognition": "modifier",
+      "icon": "punch-rate-increase-documented-1074319408484335616.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "punch-rate-increase-documented-1074319408484335616.png"
+        }
+      ],
+      "evidence": ["statuses/entries/punch-rate-increase/manifest.json"]
+    },
+    {
+      "id": "guide:punch-rate-reduction",
+      "name": "Punch Rate reduction",
+      "category": "Debuff",
+      "description": "Reduces Punch Rate by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Punch Rate reduction"],
+      "recognition": "modifier",
+      "icon": "punch-rate-reduction-documented-1074319502780678245.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "punch-rate-reduction-documented-1074319502780678245.png"
+        }
+      ],
+      "evidence": ["statuses/entries/punch-rate-reduction/manifest.json"]
+    },
+    {
+      "id": "guide:dodge-increase",
+      "name": "Dodge Rate increase",
+      "category": "Buff",
+      "description": "Increases Dodge Rate by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Dodge increase", "Dodge Rate increase"],
+      "recognition": "modifier",
+      "icon": "dodge-increase-documented-1074320087873490995.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "dodge-increase-documented-1074320087873490995.png"
+        }
+      ],
+      "evidence": ["statuses/entries/dodge-increase/manifest.json"]
+    },
+    {
+      "id": "guide:dodge-reduction",
+      "name": "Dodge Rate reduction",
+      "category": "Debuff",
+      "description": "Reduces Dodge Rate by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Dodge reduction", "Dodge Rate reduction"],
+      "recognition": "modifier",
+      "icon": "dodge-reduction-documented-1074320180571820032.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "dodge-reduction-documented-1074320180571820032.png"
+        }
+      ],
+      "evidence": ["statuses/entries/dodge-reduction/manifest.json"]
+    },
+    {
+      "id": "guide:block-increase",
+      "name": "Block increase",
+      "category": "Buff",
+      "description": "Increases Block Rate by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Block increase"],
+      "recognition": "modifier",
+      "icon": "block-increase-documented-1074321194322493550.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "block-increase-documented-1074321194322493550.png"
+        }
+      ],
+      "evidence": ["statuses/entries/block-increase/manifest.json"]
+    },
+    {
+      "id": "guide:block-reduction",
+      "name": "Block reduction",
+      "category": "Debuff",
+      "description": "Reduces Block Rate by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Block reduction"],
+      "recognition": "modifier",
+      "icon": "block-reduction-documented-1074321332734529576.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "block-reduction-documented-1074321332734529576.png"
+        }
+      ],
+      "evidence": ["statuses/entries/block-reduction/manifest.json"]
+    },
+    {
+      "id": "guide:hit-rate-increase",
+      "name": "Hit Rate increase",
+      "category": "Buff",
+      "description": "Increases Hit Rate by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Hit Rate increase"],
+      "recognition": "modifier",
+      "icon": "hit-rate-increase-documented-1074321706539290675.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "hit-rate-increase-documented-1074321706539290675.png"
+        }
+      ],
+      "evidence": ["statuses/entries/hit-rate-increase/manifest.json"]
+    },
+    {
+      "id": "guide:hit-rate-reduction",
+      "name": "Hit Rate reduction",
+      "category": "Debuff",
+      "description": "Reduces Hit Rate by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Hit Rate reduction"],
+      "recognition": "modifier",
+      "icon": "hit-rate-reduction-documented-1074321801359933490.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "hit-rate-reduction-documented-1074321801359933490.png"
+        }
+      ],
+      "evidence": ["statuses/entries/hit-rate-reduction/manifest.json"]
+    },
+    {
+      "id": "guide:s-attack-increase",
+      "name": "S.attack increase",
+      "category": "Buff",
+      "description": "Increases S.Attack by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["S.attack increase"],
+      "recognition": "modifier",
+      "icon": "s-attack-increase-documented-1074322423903703120.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "s-attack-increase-documented-1074322423903703120.png"
+        }
+      ],
+      "evidence": ["statuses/entries/s-attack-increase/manifest.json"]
+    },
+    {
+      "id": "guide:s-attack-reduction",
+      "name": "S.attack reduction",
+      "category": "Debuff",
+      "description": "Reduces S.Attack by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["S.attack reduction"],
+      "recognition": "modifier",
+      "icon": "s-attack-reduction-documented-1074322479763423283.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "s-attack-reduction-documented-1074322479763423283.png"
+        }
+      ],
+      "evidence": ["statuses/entries/s-attack-reduction/manifest.json"]
+    },
+    {
+      "id": "guide:reflect-increase",
+      "name": "Reflect increase",
+      "category": "Buff",
+      "description": "Increases Reflect Rate by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Reflect increase"],
+      "recognition": "modifier",
+      "icon": "reflect-increase-documented-1074323002877034597.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "reflect-increase-documented-1074323002877034597.png"
+        }
+      ],
+      "evidence": ["statuses/entries/reflect-increase/manifest.json"]
+    },
+    {
+      "id": "guide:reflect-reduction",
+      "name": "Reflect reduction",
+      "category": "Debuff",
+      "description": "Reduces Reflect Rate by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Reflect reduction"],
+      "recognition": "modifier",
+      "icon": "reflect-reduction-documented-1074323305416372276.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "reflect-reduction-documented-1074323305416372276.png"
+        }
+      ],
+      "evidence": ["statuses/entries/reflect-reduction/manifest.json"]
+    },
+    {
+      "id": "guide:cc-rate-increase",
+      "name": "CC rate increase",
+      "category": "Buff",
+      "description": "Increases Control Rate by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["CC rate increase"],
+      "recognition": "modifier",
+      "icon": "cc-rate-increase-documented-1074323434512846858.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "cc-rate-increase-documented-1074323434512846858.png"
+        }
+      ],
+      "evidence": ["statuses/entries/cc-rate-increase/manifest.json"]
+    },
+    {
+      "id": "guide:cc-rate-reduction",
+      "name": "CC rate reduction",
+      "category": "Debuff",
+      "description": "Reduces Control Rate by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["CC rate reduction"],
+      "recognition": "modifier",
+      "icon": "cc-rate-reduction-documented-1074323563869372526.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "cc-rate-reduction-documented-1074323563869372526.png"
+        }
+      ],
+      "evidence": ["statuses/entries/cc-rate-reduction/manifest.json"]
+    },
+    {
+      "id": "guide:counter-increase",
+      "name": "Counter Rate increase",
+      "category": "Buff",
+      "description": "Increases Counter Rate by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Counter increase", "Counter Rate increase"],
+      "recognition": "modifier",
+      "icon": "counter-increase-documented-1074323737320640552.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "counter-increase-documented-1074323737320640552.png"
+        }
+      ],
+      "evidence": ["statuses/entries/counter-increase/manifest.json"]
+    },
+    {
+      "id": "guide:counter-reduction",
+      "name": "Counter Rate reduction",
+      "category": "Debuff",
+      "description": "Reduces Counter Rate by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Counter reduction", "Counter Rate reduction"],
+      "recognition": "modifier",
+      "icon": "counter-reduction-documented-1074323877074849902.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "counter-reduction-documented-1074323877074849902.png"
+        }
+      ],
+      "evidence": ["statuses/entries/counter-reduction/manifest.json"]
+    },
+    {
+      "id": "guide:healing-rate-increase",
+      "name": "Healing rate increase",
+      "category": "Buff",
+      "description": "Increases Healing Rate by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Healing rate increase"],
+      "recognition": "modifier",
+      "icon": "healing-rate-increase-new-1074324157300490340.png",
+      "iconVariants": [
+        {
+          "variant": "new",
+          "file": "healing-rate-increase-new-1074324157300490340.png"
+        },
+        {
+          "variant": "old",
+          "file": "healing-rate-increase-old-1074324249529028618.png"
+        }
+      ],
+      "evidence": ["statuses/entries/healing-rate-increase/manifest.json"]
+    },
+    {
+      "id": "guide:healing-rate-reduction",
+      "name": "Healing rate reduction",
+      "category": "Debuff",
+      "description": "Reduces Healing Rate by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Healing rate reduction"],
+      "recognition": "modifier",
+      "icon": "healing-rate-reduction-new-1074324460322177085.png",
+      "iconVariants": [
+        {
+          "variant": "new",
+          "file": "healing-rate-reduction-new-1074324460322177085.png"
+        },
+        {
+          "variant": "old",
+          "file": "healing-rate-reduction-old-1074324651825713213.png"
+        }
+      ],
+      "evidence": ["statuses/entries/healing-rate-reduction/manifest.json"]
+    },
+    {
+      "id": "guide:aid-rate-increase",
+      "name": "Aid rate increase",
+      "category": "Buff",
+      "description": "Increases Aid Rate by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Aid rate increase"],
+      "recognition": "modifier",
+      "icon": "aid-rate-increase-new-1074324878473297930.png",
+      "iconVariants": [
+        {
+          "variant": "new",
+          "file": "aid-rate-increase-new-1074324878473297930.png"
+        },
+        {
+          "variant": "old",
+          "file": "aid-rate-increase-old-1074325127312965665.png"
+        }
+      ],
+      "evidence": ["statuses/entries/aid-rate-increase/manifest.json"]
+    },
+    {
+      "id": "guide:aid-rate-reduction",
+      "name": "Aid rate reduction",
+      "category": "Debuff",
+      "description": "Reduces Aid Rate by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Aid rate reduction"],
+      "recognition": "modifier",
+      "icon": "aid-rate-reduction-new-1074325298885165086.png",
+      "iconVariants": [
+        {
+          "variant": "new",
+          "file": "aid-rate-reduction-new-1074325298885165086.png"
+        },
+        {
+          "variant": "old",
+          "file": "aid-rate-reduction-old-1074325352308015145.png"
+        }
+      ],
+      "evidence": ["statuses/entries/aid-rate-reduction/manifest.json"]
+    },
+    {
+      "id": "guide:final-damage-reduction-increase",
+      "name": "Final Damage Reduction increase",
+      "category": "Buff",
+      "description": "Increases Final Damage Reduction by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Final Damage Reduction increase"],
+      "recognition": "modifier",
+      "icon": "final-damage-reduction-increase-documented-1074325847940542484.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "final-damage-reduction-increase-documented-1074325847940542484.png"
+        }
+      ],
+      "evidence": [
+        "statuses/entries/final-damage-reduction-increase/manifest.json"
+      ]
+    },
+    {
+      "id": "guide:final-damage-reduction-reduction",
+      "name": "Final Damage Reduction reduction",
+      "category": "Debuff",
+      "description": "Reduces Final Damage Reduction by the amount specified by the applying source.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Final Damage Reduction reduction"],
+      "recognition": "modifier",
+      "icon": "final-damage-reduction-reduction-new-1074325929469411449.png",
+      "iconVariants": [
+        {
+          "variant": "new",
+          "file": "final-damage-reduction-reduction-new-1074325929469411449.png"
+        },
+        {
+          "variant": "old",
+          "file": "final-damage-reduction-reduction-old-1074326452809510972.png"
+        }
+      ],
+      "evidence": [
+        "statuses/entries/final-damage-reduction-reduction/manifest.json"
+      ]
+    },
+    {
+      "id": "status:weakened_state",
+      "name": "Weakened State",
+      "category": "Debuff",
+      "description": "Reduces Speed, Physical Defense and Strategy Defense by {value}%, and prevents receiving new buffs.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Weakened state", "Weakened State", "Weakened"],
+      "recognition": "named",
+      "defaultMagnitude": 20,
+      "icon": "weakened-state-documented-1074327192370167968.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "weakened-state-documented-1074327192370167968.png"
+        }
+      ],
+      "evidence": ["statuses/entries/weakened-state/manifest.json"]
+    },
+    {
+      "id": "status:pyroblast",
+      "name": "Pyroblast State",
+      "category": "Buff",
+      "description": "Increases Damage Rate and Final Damage by {value} percentage points.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Pyroblast", "Pyroblast State"],
+      "recognition": "named",
+      "defaultMagnitude": 30,
+      "icon": "pyroblast-documented-1074327217292705792.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "pyroblast-documented-1074327217292705792.png"
+        }
+      ],
+      "evidence": ["statuses/entries/pyroblast/manifest.json"]
+    },
+    {
+      "id": "status:corrosion",
+      "name": "Corrosion State",
+      "category": "Debuff",
+      "description": "Reduces Avoid Injury Rate and Final Damage Reduction by {value} percentage points, increasing final damage received.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Corrosion", "Corrosion State"],
+      "recognition": "named",
+      "defaultMagnitude": 30,
+      "icon": "corrosion-documented-1074327260384985210.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "corrosion-documented-1074327260384985210.png"
+        }
+      ],
+      "evidence": ["statuses/entries/corrosion/manifest.json"]
+    },
+    {
+      "id": "status:position_interchange",
+      "name": "Position Interchange",
+      "category": "Buff",
+      "description": "Protects against direct skill damage. It does not protect against S.Crit, S.Block, Pierce/Penetration damage, damage over time or Poisonous Wind.",
+      "removal": "Cannot be cleansed.",
+      "aliases": [
+        "Shielding state/ Amenotejikara/Position Interchange",
+        "Position Interchange",
+        "Shielding state",
+        "Amenotejikara",
+        "Shielding State"
+      ],
+      "recognition": "named",
+      "icon": "shielding-state-amenotejikara-position-interchange-documented-1074327301833109555.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "shielding-state-amenotejikara-position-interchange-documented-1074327301833109555.png"
+        }
+      ],
+      "evidence": [
+        "statuses/entries/shielding-state-amenotejikara-position-interchange/manifest.json"
+      ]
+    },
+    {
+      "id": "status:wind_release",
+      "name": "Wind Release",
+      "category": "Buff",
+      "description": "Weakens enemy Attack by {value}%.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Wind Escape", "Wind Release"],
+      "recognition": "named",
+      "defaultMagnitude": 10,
+      "icon": "wind-escape-documented-1074327363015426048.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "wind-escape-documented-1074327363015426048.png"
+        }
+      ],
+      "evidence": ["statuses/entries/wind-escape/manifest.json"]
+    },
+    {
+      "id": "status:s_super_dodge",
+      "name": "S-Super Dodge",
+      "category": "Buff",
+      "description": "Protects against incoming damage, debuffs, damage over time, Pierce/Penetration damage and Fury reduction. An attacker immune to S-Super Dodge can bypass it.",
+      "removal": "Normally cannot be cleansed. It can be removed when the enemy is immune to S-Super Dodge.",
+      "aliases": ["S-Super Dodge", "S-Super Flash", "S Super Dodge"],
+      "recognition": "named",
+      "icon": "s-super-dodge-documented-1074327409370857613.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "s-super-dodge-documented-1074327409370857613.png"
+        }
+      ],
+      "evidence": ["statuses/entries/s-super-dodge/manifest.json"]
+    },
+    {
+      "id": "status:super_dodge",
+      "name": "Super Dodge",
+      "category": "Buff",
+      "description": "Protects against incoming damage, debuffs, damage over time, Pierce/Penetration damage and Fury reduction. An attacker immune to Super Dodge can bypass it.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Super Dodge", "Super Flash"],
+      "recognition": "named",
+      "icon": "super-dodge-documented-1074327485912727662.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "super-dodge-documented-1074327485912727662.png"
+        }
+      ],
+      "evidence": ["statuses/entries/super-dodge/manifest.json"]
+    },
+    {
+      "id": "status:poisonous_wind",
+      "name": "Poisonous Wind",
+      "category": "Crowd control",
+      "description": "Prevents the affected ninja from acting or moving and removes 30% of its current HP at the start of its turn. This HP loss is not Attack-based damage.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Poisonous Wind"],
+      "recognition": "named",
+      "icon": "poisonous-wind-documented-1074327569115123713.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "poisonous-wind-documented-1074327569115123713.png"
+        }
+      ],
+      "evidence": ["statuses/entries/poisonous-wind/manifest.json"]
+    },
+    {
+      "id": "status:upwind",
+      "name": "Upwind State",
+      "category": "Debuff",
+      "description": "Reduces Healing Rate and CC Resistance by {value} percentage points.",
+      "removal": "Cannot be cleansed.",
+      "aliases": [
+        "Upwind state",
+        "Upwind State",
+        "Upwind",
+        "Headwind state",
+        "Headwind State"
+      ],
+      "recognition": "named",
+      "defaultMagnitude": 30,
+      "icon": "upwind-state-documented-1074327731766042715.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "upwind-state-documented-1074327731766042715.png"
+        }
+      ],
+      "evidence": ["statuses/entries/upwind-state/manifest.json"]
+    },
+    {
+      "id": "status:shatter_storm",
+      "name": "Shatter Storm",
+      "category": "Buff",
+      "description": "Increases Attack, Physical Defense and Strategy Defense by {value}%.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Shatter Storm", "Breaking Wind"],
+      "recognition": "named",
+      "defaultMagnitude": 15,
+      "icon": "shatter-storm-documented-1074327787760001127.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "shatter-storm-documented-1074327787760001127.png"
+        }
+      ],
+      "evidence": ["statuses/entries/shatter-storm/manifest.json"]
+    },
+    {
+      "id": "status:bond",
+      "name": "Bond State",
+      "category": "Buff",
+      "description": "Increases CC Resistance, Block Rate and Avoid Injury Rate by {value} percentage points. Block Rate can exceed its cap.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Bond state", "Bond State", "Bond"],
+      "recognition": "named",
+      "defaultMagnitude": 35,
+      "icon": "bond-state-documented-1074327842294333541.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "bond-state-documented-1074327842294333541.png"
+        }
+      ],
+      "evidence": ["statuses/entries/bond-state/manifest.json"]
+    },
+    {
+      "id": "status:superarmor",
+      "name": "Superarmor State",
+      "category": "Buff",
+      "description": "Grants immunity to debuffs.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Superarmor", "Superarmor State", "Super Armor"],
+      "recognition": "named",
+      "icon": "superarmor-documented-1104092510759960707.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "superarmor-documented-1104092510759960707.png"
+        }
+      ],
+      "evidence": ["statuses/entries/superarmor/manifest.json"]
+    },
+    {
+      "id": "status:curse_fixation",
+      "name": "Curse Fixation",
+      "category": "Crowd control",
+      "description": "Prevents the affected ninja from acting or moving and reduces Block Rate by {value}%.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Curse Fixation"],
+      "recognition": "named",
+      "defaultMagnitude": 20,
+      "icon": "curse-fixation-documented-1195771961146613820.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "curse-fixation-documented-1195771961146613820.png"
+        }
+      ],
+      "evidence": ["statuses/entries/curse-fixation/manifest.json"]
+    },
+    {
+      "id": "status:chaotic_storm",
+      "name": "Chaotic Storm",
+      "category": "Debuff",
+      "description": "Reduces Attack, Physical Defense and Strategy Defense by {value}%.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Chaotic Storm"],
+      "recognition": "named",
+      "defaultMagnitude": 20,
+      "icon": "chaotic-storm-documented-1266696513095073812.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "chaotic-storm-documented-1266696513095073812.png"
+        }
+      ],
+      "evidence": ["statuses/entries/chaotic-storm/manifest.json"]
+    },
+    {
+      "id": "status:acceleration",
+      "name": "Acceleration",
+      "category": "Buff",
+      "description": "Increases Speed by {value}%.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Acceleration"],
+      "recognition": "named",
+      "defaultMagnitude": 15,
+      "icon": "acceleration-documented-1314184201347792946.jpg",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "acceleration-documented-1314184201347792946.jpg"
+        }
+      ],
+      "evidence": ["statuses/entries/acceleration/manifest.json"]
+    },
+    {
+      "id": "status:dispirited",
+      "name": "Dispirited State",
+      "category": "Debuff",
+      "description": "Reduces Damage Rate and Final Damage by {value} percentage points.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Dispirited state", "Dispirited State", "Dispirited"],
+      "recognition": "named",
+      "defaultMagnitude": 25,
+      "icon": "dispirited-state-documented-1373208726231842866.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "dispirited-state-documented-1373208726231842866.png"
+        }
+      ],
+      "evidence": ["statuses/entries/dispirited-state/manifest.json"]
+    },
+    {
+      "id": "status:crit_resistance_reduction",
+      "name": "Crit Resistance Reduction",
+      "category": "Debuff",
+      "description": "Reduces Crit Resistance by {value} percentage points.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Crit Resist Reduction", "Crit Resistance Reduction"],
+      "recognition": "named",
+      "defaultMagnitude": 20,
+      "icon": "crit-resist-reduction-documented-1440464695868788766.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "crit-resist-reduction-documented-1440464695868788766.png"
+        }
+      ],
+      "evidence": ["statuses/entries/crit-resist-reduction/manifest.json"]
+    },
+    {
+      "id": "status:armor_break",
+      "name": "Armor Break",
+      "category": "Debuff",
+      "description": "Reduces Physical Defense and Strategy Defense by {value}%.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Armor Break"],
+      "recognition": "named",
+      "defaultMagnitude": 30,
+      "icon": "armor-break-documented-1440464782762311770.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "armor-break-documented-1440464782762311770.png"
+        }
+      ],
+      "evidence": ["statuses/entries/armor-break/manifest.json"]
+    },
+    {
+      "id": "guide:punch-rate-reduction-uncleansable",
+      "name": "Punch Rate Reduction(uncleansable)",
+      "category": "Debuff",
+      "description": "Reduces Punch Rate by the amount specified by the applying source.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Punch Rate Reduction(uncleansable)"],
+      "recognition": "modifier",
+      "icon": "punch-rate-reduction-uncleansable-documented-1482348462522761397.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "punch-rate-reduction-uncleansable-documented-1482348462522761397.png"
+        }
+      ],
+      "evidence": [
+        "statuses/entries/punch-rate-reduction-uncleansable/manifest.json"
+      ]
+    },
+    {
+      "id": "guide:control-rate-reduction-uncleansable",
+      "name": "Control Rate Reduction(uncleansable)",
+      "category": "Debuff",
+      "description": "Reduces Control Rate by the amount specified by the applying source.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Control Rate Reduction(uncleansable)"],
+      "recognition": "modifier",
+      "icon": "control-rate-reduction-uncleansable-documented-1482348663240917003.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "control-rate-reduction-uncleansable-documented-1482348663240917003.png"
+        }
+      ],
+      "evidence": [
+        "statuses/entries/control-rate-reduction-uncleansable/manifest.json"
+      ]
+    },
+    {
+      "id": "status:super_defense",
+      "name": "Super Defense",
+      "category": "Buff",
+      "description": "Increases Physical Defense and Strategy Defense by {value}%.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Super Defense"],
+      "recognition": "named",
+      "defaultMagnitude": 20,
+      "icon": "super-defense-documented-1495845233865523230.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "super-defense-documented-1495845233865523230.png"
+        }
+      ],
+      "evidence": ["statuses/entries/super-defense/manifest.json"]
+    },
+    {
+      "id": "status:strong",
+      "name": "Strong State",
+      "category": "Buff",
+      "description": "Increases Avoid Injury Rate and Final Damage Reduction by {value}%.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Strong State", "Strong"],
+      "recognition": "named",
+      "defaultMagnitude": 20,
+      "icon": "strong-state-documented-1507398339195310191.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "strong-state-documented-1507398339195310191.png"
+        }
+      ],
+      "evidence": ["statuses/entries/strong-state/manifest.json"]
+    },
+    {
+      "id": "status:fury_shield",
+      "name": "Fury Shield",
+      "category": "Buff",
+      "description": "Increases Final Damage by {value} percentage points.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Fury Shield"],
+      "recognition": "named",
+      "defaultMagnitude": 30,
+      "icon": "fury-shield-documented-1507398496729432136.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "fury-shield-documented-1507398496729432136.png"
+        }
+      ],
+      "evidence": ["statuses/entries/fury-shield/manifest.json"]
+    },
+    {
+      "id": "status:sticky_acid",
+      "name": "Sticky Acid",
+      "category": "Damage over time",
+      "description": "Deals damage over time based on the original applier's Attack at the start of the affected ninja's turn. Uses the source's coefficient and bypasses the DoT reduction of Jogan/Tenseigan and the documented defense shields.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Sticky Acid"],
+      "recognition": "named",
+      "icon": "sticky-acid-documented-1528155304116879440.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "sticky-acid-documented-1528155304116879440.png"
+        }
+      ],
+      "evidence": ["statuses/entries/sticky-acid/manifest.json"]
+    },
+    {
+      "id": "guide:damage-rate-reduction-uncleansable",
+      "name": "Damage Rate Reduction(uncleansable)",
+      "category": "Debuff",
+      "description": "Reduces Damage Rate by the amount specified by the applying source.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Damage Rate Reduction(uncleansable)"],
+      "recognition": "modifier",
+      "icon": "damage-rate-reduction-uncleansable-documented-1540248767608000522.png",
+      "iconVariants": [
+        {
+          "variant": "documented",
+          "file": "damage-rate-reduction-uncleansable-documented-1540248767608000522.png"
+        }
+      ],
+      "evidence": [
+        "statuses/entries/damage-rate-reduction-uncleansable/manifest.json"
+      ]
+    },
+    {
+      "id": "help:petrochemical",
+      "name": "Petrochemical",
+      "category": "Crowd control",
+      "description": "The affected ninja loses its turn. This is a different state from Petrification.",
+      "removal": "Can be cleansed.",
+      "aliases": ["Petrochemical"],
+      "recognition": "named",
+      "iconVariants": [],
+      "evidence": ["ninjas/VOCABULARY.md K12"]
+    },
+    {
+      "id": "help:void",
+      "name": "Void",
+      "category": "Buff",
+      "description": "Protects against incoming skill damage, but does not protect against normal attack damage.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Void"],
+      "recognition": "named",
+      "iconVariants": [],
+      "evidence": [
+        "M10 direct user clarification 2026-10-04; supersedes outgoing-damage interpretation in ninjas/VOCABULARY.md C2022-R10 for presentation"
+      ]
+    },
+    {
+      "id": "help:soul_imprisonment",
+      "name": "Soul Imprisonment",
+      "category": "Buff",
+      "description": "Increases Control Rate and CC Resistance by 15 percentage points, but blocks all ordinary Fury gains and restoration, including gains from normal and critical normal attacks.",
+      "removal": "Cannot be cleansed.",
+      "aliases": ["Soul Imprisonment"],
+      "recognition": "named",
+      "iconVariants": [],
+      "evidence": [
+        "ninjas/VOCABULARY.md C2022-R11; M10 direct user Buff classification"
+      ]
+    },
+    {
+      "id": "help:shield_of_the_crane",
+      "name": "Shield of the Crane",
+      "category": "Buff",
+      "description": "A triggered buff that increases Physical Defense and Strategy Defense by 100% for 1 round. Subsequent hits can break it and apply Chaos to its owner; activation and break chances come from Gaara's talent.",
+      "removal": "Removal rules depend on the applying source.",
+      "aliases": ["Shield of the Crane"],
+      "recognition": "named",
+      "iconVariants": [],
+      "evidence": ["ninjas/DOMAIN-GAPS.md DG-15"]
+    },
+    {
+      "id": "help:physical_defense_shield",
+      "name": "Physical Defense Shield",
+      "category": "Protection",
+      "description": "Reduces direct and damage-over-time damage using the recipient's Physical Defense and the source's shield coefficient. In the documented cases it lasts while the providing ninja is active and is not consumed by one hit.",
+      "removal": "Removal rules depend on the applying source.",
+      "aliases": ["Physical Defense Shield", "P.DEF Shield"],
+      "recognition": "named",
+      "iconVariants": [],
+      "evidence": ["ninjas/VOCABULARY.md C2022-R08 / C2023-U20-09"]
+    },
+    {
+      "id": "help:strategy_defense_shield",
+      "name": "Strategy Defense Shield",
+      "category": "Protection",
+      "description": "Reduces direct and damage-over-time damage using the recipient's Strategy Defense and the source's shield coefficient. In the documented cases it lasts while the providing ninja is active and is not consumed by one hit.",
+      "removal": "Removal rules depend on the applying source.",
+      "aliases": ["Strategy Defense Shield", "S.DEF Shield"],
+      "recognition": "named",
+      "iconVariants": [],
+      "evidence": ["ninjas/VOCABULARY.md C2023-U20-09"]
+    }
+  ]
+}

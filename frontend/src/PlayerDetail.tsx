@@ -4,6 +4,7 @@ import { DataTable, type Column } from "./DataTable";
 import { Media, Modal } from "./Media";
 import { ItemDetailsPopover, BonusText } from "./ItemDetailsPopover";
 import { t } from "./i18n";
+import { StatusText } from "./StatusHelp";
 export const effectColumns: Column<EffectRow>[] = (
   [
     "effect",
@@ -22,6 +23,16 @@ export const effectColumns: Column<EffectRow>[] = (
   id,
   label: t(id),
   value: (row) => row[id],
+  render:
+    id === "effect"
+      ? (row: EffectRow) => (
+          <StatusText
+            text={row.effect}
+            reference={row.status_help ?? undefined}
+            effectRowId={row.id}
+          />
+        )
+      : undefined,
   visible: ["effect", "value", "target", "trigger", "source"].includes(id),
 }));
 export function EffectTable({ rows }: { rows: EffectRow[] }) {
@@ -100,7 +111,7 @@ export function PlayerDetail({
             {p.original ? (
               <>
                 <p className="original-text" lang={p.original.language}>
-                  {p.original.text}
+                  <StatusText text={p.original.text} heading={p.name} />
                 </p>
                 <small>
                   {t("provenance")}: {p.original.provenance}

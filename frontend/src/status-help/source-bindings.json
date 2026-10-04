@@ -1,0 +1,727 @@
+[
+  {
+    "text": "Weaken Enemy Attack +20%\nAfter be attacked there has 40% chance to make a random enemy enter Weak State for 2 rounds",
+    "bindings": [
+      {
+        "alias": "Weak State",
+        "id": "status:weakened_state"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "accessory_set:amegakure",
+        "manifest": "accessories/sets/Amegakure/manifest.json",
+        "path": "full_set_bonus"
+      }
+    ]
+  },
+  {
+    "text": "Weaken enemies ATK +20%\nAfter be attacked there has 40% chance to make a random enemy enter Weak State for 2 rounds",
+    "bindings": [
+      {
+        "alias": "Weak State",
+        "id": "status:weakened_state"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "accessory_set:amegakure",
+        "manifest": "accessories/sets/Amegakure/manifest.json",
+        "path": "full_set_bonus"
+      }
+    ]
+  },
+  {
+    "text": "Damage Rate +35%\nAfter released a skill, makes 1 random ally enter Super Armor state for 2 rounds",
+    "bindings": [
+      {
+        "alias": "Super Armor State",
+        "id": "status:superarmor"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "accessory_set:branded",
+        "manifest": "accessories/sets/Branded/manifest.json",
+        "path": "pair_bonuses/2"
+      }
+    ]
+  },
+  {
+    "text": "Damage Rate +35%\nAfter released a skill, makes 1\nrandom ally enter Super Armor\nstate for 2 rounds",
+    "bindings": [
+      {
+        "alias": "Super Armor State",
+        "id": "status:superarmor"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "accessory_set:branded",
+        "manifest": "accessories/sets/Branded/manifest.json",
+        "path": "pair_bonuses/2"
+      }
+    ]
+  },
+  {
+    "text": "CC Resistance +30%\nAfter being attacked, increase all allies Success Rate of Immune Control +25% for 2 rounds",
+    "bindings": [
+      {
+        "alias": "Immune Control",
+        "id": "status:cc_free"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "accessory_set:guard",
+        "manifest": "accessories/sets/Guard/manifest.json",
+        "path": "pair_bonuses/2"
+      }
+    ]
+  },
+  {
+    "text": "Decrease enemy CC Rate +30%\nAfter being attacked, increase all allies Success Rate of Immune Control +25% for 2 rounds",
+    "bindings": [
+      {
+        "alias": "Immune Control",
+        "id": "status:cc_free"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "accessory_set:guard",
+        "manifest": "accessories/sets/Guard/manifest.json",
+        "path": "pair_bonuses/2"
+      }
+    ]
+  },
+  {
+    "text": "Weaken Enemy Attack +25%\nAttack +15%\nAfter released the skill, make random 1 enemy enter weakend state for 2 rounds",
+    "bindings": [
+      {
+        "alias": "weakend",
+        "id": "status:weakened_state"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "accessory_set:mekansm",
+        "manifest": "accessories/sets/Mekansm/manifest.json",
+        "path": "full_set_bonus"
+      }
+    ]
+  },
+  {
+    "text": "Weaken enemy's ATK +25%\nAttack +15%\nAfter released the skill, make\nrandom 1 enemy enter weakend\nstate for 2 rounds",
+    "bindings": [
+      {
+        "alias": "weakend",
+        "id": "status:weakened_state"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "accessory_set:mekansm",
+        "manifest": "accessories/sets/Mekansm/manifest.json",
+        "path": "full_set_bonus"
+      }
+    ]
+  },
+  {
+    "text": "Control Rate +20%\nAfter release skill, decrease enemies Immune Control Rate by 25% for 2 rounds",
+    "bindings": [
+      {
+        "alias": "Immune Control",
+        "id": "status:cc_free"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "accessory_set:reanimated",
+        "manifest": "accessories/sets/Reanimated/manifest.json",
+        "path": "pair_bonuses/0"
+      }
+    ]
+  },
+  {
+    "text": "Increase the success rate of CC +20%\nAfter release skill, decrease enemies Immune Control Rate by 25% for 2 rounds",
+    "bindings": [
+      {
+        "alias": "Immune Control",
+        "id": "status:cc_free"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "accessory_set:reanimated",
+        "manifest": "accessories/sets/Reanimated/manifest.json",
+        "path": "pair_bonuses/0"
+      }
+    ]
+  },
+  {
+    "text": "Damage Rate +20%, Control Rate +40%, After release skill, has 80% chance to make 2 random enemies enter Frozen for 2 rounds",
+    "bindings": [
+      {
+        "alias": "Frozen",
+        "id": "status:freeze"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "equipment_set:amegakure",
+        "manifest": "equipment/sets/amegakure/manifest.json",
+        "path": "set_bonuses/1"
+      }
+    ]
+  },
+  {
+    "text": "Damage Rate +20%, Increase the success rate of control skills +40%, After release skill, has 80% chance to make 2 random enemies enter Frozen for 2 rounds",
+    "bindings": [
+      {
+        "alias": "Frozen",
+        "id": "status:freeze"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "equipment_set:amegakure",
+        "manifest": "equipment/sets/amegakure/manifest.json",
+        "path": "set_bonuses/1"
+      }
+    ]
+  },
+  {
+    "text": "Agility +35000, Force +35000, Final Damage +20%, Weaken Enemy Attack +30%\nAfter released a skill, has 50% chance to make 1 random ally enter super armor state for 2 rounds",
+    "bindings": [
+      {
+        "alias": "Super Armor State",
+        "id": "status:superarmor"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "equipment_set:baryon",
+        "manifest": "equipment/sets/baryon/manifest.json",
+        "path": "set_bonuses/1"
+      }
+    ]
+  },
+  {
+    "text": "Agility +35000, Force +35000, Bonus damage after attack +20%, Weaken enemy’s ATK +30%\nAfter released a skill, has 50% chance to make 1 random ally enter super armor state for 2 rounds",
+    "bindings": [
+      {
+        "alias": "Super Armor State",
+        "id": "status:superarmor"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "equipment_set:baryon",
+        "manifest": "equipment/sets/baryon/manifest.json",
+        "path": "set_bonuses/1"
+      }
+    ]
+  },
+  {
+    "text": "Attack +20%, CC Resistance +25%, Resistance to Ignore Defense +35%\nAfter released a skill, put self into Super Armor state for 2 rounds",
+    "bindings": [
+      {
+        "alias": "Super Armor State",
+        "id": "status:superarmor"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "equipment_set:branded",
+        "manifest": "equipment/sets/branded/manifest.json",
+        "path": "set_bonuses/2"
+      }
+    ]
+  },
+  {
+    "text": "Attack +20%, Decrease CC Rate +25%, Immune Weaken DEF +35%\nAfter released a skill, put self into Super Armor state for 2 rounds",
+    "bindings": [
+      {
+        "alias": "Super Armor State",
+        "id": "status:superarmor"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "equipment_set:branded",
+        "manifest": "equipment/sets/branded/manifest.json",
+        "path": "set_bonuses/2"
+      }
+    ]
+  },
+  {
+    "text": "Agility +12000, Control Rate +30%, After attack stop enemy from adding Buff's for 2 rounds",
+    "bindings": [
+      {
+        "alias": "stop enemy from adding Buff's",
+        "id": "status:painful_will"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "equipment_set:corruptor",
+        "manifest": "equipment/sets/corruptor/manifest.json",
+        "path": "set_bonuses/1"
+      }
+    ]
+  },
+  {
+    "text": "Agility +12000, Increase CC Rate +30%, After attack stop enemy from adding Buff's for 2 rounds",
+    "bindings": [
+      {
+        "alias": "stop enemy from adding Buff's",
+        "id": "status:painful_will"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "equipment_set:corruptor",
+        "manifest": "equipment/sets/corruptor/manifest.json",
+        "path": "set_bonuses/1"
+      }
+    ]
+  },
+  {
+    "text": "Agility +22000, Attack+20%, Damage Rate +20%, Avoid Injury Rate +20%, Immune Weaken State +99% > Only affects skill weakening, not on hit passive weakening",
+    "bindings": [
+      {
+        "alias": "Immune Weaken State",
+        "id": "status:weakened_state"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "equipment_set:guren",
+        "manifest": "equipment/sets/guren/manifest.json",
+        "path": "set_bonuses/1"
+      }
+    ]
+  },
+  {
+    "text": "Agility +22000, Attack+20%, Damage Rate +20%, Avoid-Injury Rate +20%, Immune Weaken State +99% > Only affects skill weakening, not on hit passive weakening",
+    "bindings": [
+      {
+        "alias": "Immune Weaken State",
+        "id": "status:weakened_state"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "equipment_set:guren",
+        "manifest": "equipment/sets/guren/manifest.json",
+        "path": "set_bonuses/1"
+      }
+    ]
+  },
+  {
+    "text": "Agility +25000, Power +70000, Defense +30%, Avoid Injury Rate +30%, Immune Weaken State+100% (Only immune skill weak, not passive weak)",
+    "bindings": [
+      {
+        "alias": "Immune Weaken State",
+        "id": "status:weakened_state"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "equipment_set:mekansm",
+        "manifest": "equipment/sets/mekansm/manifest.json",
+        "path": "set_bonuses/1"
+      },
+      {
+        "entityId": "equipment_set:mekansm",
+        "manifest": "equipment/sets/mekansm/manifest.json",
+        "path": "set_bonuses/1"
+      }
+    ]
+  },
+  {
+    "text": "Agility +35000, Attack +10%, Damage Rate +20%, Weaken Enemy Attack +30%\nAfter released skill, put 1 random ally into Super Armor state for 2 rounds",
+    "bindings": [
+      {
+        "alias": "Super Armor State",
+        "id": "status:superarmor"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "equipment_set:radiance",
+        "manifest": "equipment/sets/radiance/manifest.json",
+        "path": "set_bonuses/2"
+      }
+    ]
+  },
+  {
+    "text": "Agility +35000, Attack +10%, Damage Rate +20%, Weaken ATK +30%\nAfter released skill, put 1 random ally into Super Armor state for 2 rounds",
+    "bindings": [
+      {
+        "alias": "Super Armor State",
+        "id": "status:superarmor"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "equipment_set:radiance",
+        "manifest": "equipment/sets/radiance/manifest.json",
+        "path": "set_bonuses/2"
+      }
+    ]
+  },
+  {
+    "text": "Agility +30000, Ignore Defense +40%, After Skill, remove all debuff from Support and give them immunity to CC for 1 round",
+    "bindings": [
+      {
+        "alias": "immunity to CC",
+        "id": "status:cc_free"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "equipment_set:saint",
+        "manifest": "equipment/sets/saint/manifest.json",
+        "path": "set_bonuses/2"
+      }
+    ]
+  },
+  {
+    "text": "Agility +30000, Reduce enemy DEF +40%, After Skill, remove all debuff from Support and give them immunity to CC for 1 round",
+    "bindings": [
+      {
+        "alias": "immunity to CC",
+        "id": "status:cc_free"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "equipment_set:saint",
+        "manifest": "equipment/sets/saint/manifest.json",
+        "path": "set_bonuses/2"
+      }
+    ]
+  },
+  {
+    "text": "Agility +30000, Weaken Enemy Attack +25%, After releasing skill Make 2 random enemy enter Pain Will (can't add buffs) 2 rounds and have 50% chance to make self enter Shielding State (ignore enemy damage can't be dispelled) 2 rounds",
+    "bindings": [
+      {
+        "alias": "Pain Will",
+        "id": "status:painful_will"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "equipment_set:sakura",
+        "manifest": "equipment/sets/sakura/manifest.json",
+        "path": "set_bonuses/2"
+      }
+    ]
+  },
+  {
+    "text": "Agility +30000, Weaken enemy attack +25%, After releasing skill Make 2 random enemy enter Pain Will (can't add buffs) 2 rounds and have 50% chance to make self enter Shielding State (ignore enemy damage can't be dispelled) 2 rounds",
+    "bindings": [
+      {
+        "alias": "Pain Will",
+        "id": "status:painful_will"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "equipment_set:sakura",
+        "manifest": "equipment/sets/sakura/manifest.json",
+        "path": "set_bonuses/2"
+      }
+    ]
+  },
+  {
+    "text": "Agility +25000, Weaken Enemy Attack +30%, Avoid Injury Rate +30%\nAfter release skill, 70% chance to make ally supports enter Super Armor State",
+    "bindings": [
+      {
+        "alias": "Super Armor State",
+        "id": "status:superarmor"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "equipment_set:vylon",
+        "manifest": "equipment/sets/vylon/manifest.json",
+        "path": "set_bonuses/2"
+      }
+    ]
+  },
+  {
+    "text": "Agility +25000, Weaken Enemy's ATK +30%, Avoid Injury Rate +30%\nAfter release skill, 70% chance to make ally supports enter Super Armor State",
+    "bindings": [
+      {
+        "alias": "Super Armor State",
+        "id": "status:superarmor"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "equipment_set:vylon",
+        "manifest": "equipment/sets/vylon/manifest.json",
+        "path": "set_bonuses/2"
+      }
+    ]
+  },
+  {
+    "text": "Attacks enemy assaulters with a 390% growth rate.\n90% rate to seal and freeze enemies for 2 rounds.\nMakes 1 random enemy enter poisonous wind state for 2 rounds.\nHas a 35% chance to make the highest speed ally enter position interchange state for 2 rounds.\nHas a 35% chance to make the lowest speed ally enter superarmor state for 2 rounds.\nMakes ally vanguard and assaulters enter pyroblast state for 2 rounds.\nIncreases all allies' attack by 30% for 2 rounds.\nDecreases enemies' attack by 30% for 2 rounds.\nDispels enemies' buffs.\nRestores 68 self fury, 30 for allies.",
+    "bindings": [
+      {
+        "alias": "poisonous wind state",
+        "id": "status:poisonous_wind"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "ninja:kamado_nezuko",
+        "manifest": "ninjas/Supporter/Kamado Nezuko/manifest.json",
+        "path": "skills/0"
+      }
+    ]
+  },
+  {
+    "text": "Talent Awakening 1: Awaken Religious Leader\nIncreases allies' healing rate by 30%.",
+    "bindings": [
+      {
+        "alias": "Healing",
+        "id": "guide:continuous-recovery"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "ninja:source_1351924134757535806",
+        "manifest": "ninjas/Supporter/Naraka Path Pain/manifest.json",
+        "path": "talent_awakenings/0"
+      }
+    ]
+  },
+  {
+    "text": "Mountain of Flower\nNormal Skill\nAttacks enemy supporters with 450% growth rate.\nApplies Petrochemical state with 100% rate to enemy supporters for 2 rounds.\nApplies painful will to enemy supporters for 2 rounds.\nDecreases enemy supporters' crit rate by 50%, block rate by 30%, control rate by 30%, and avoid injury by 30% for 2 rounds.\nIncreases self dodge rate by 300%.\nIncreases ally vanguards' and assaulters' damage rate by 60%.\nSpecial Skill\nAttacks enemies with 320% growth rate.\nApplies 100% rate burst to enemies for 2 rounds.\nApplies 130% rate incinerate to the highest hp enemy for 2 rounds.\nDispels enemies' buffs.\nSelf and ally vanguard gain control immunity for 2 rounds.\nIncreases ally vanguard's attack by 60% for 2 rounds.\nDecreases enemy supporters' and assaulters' defenses by 30% for 2 rounds.\nRestores 50 self fury, 30 for allies.",
+    "bindings": [
+      {
+        "alias": "control immunity",
+        "id": "status:cc_free"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "ninja:source_1351930912606261249",
+        "manifest": "ninjas/Assaulter/4-Tail Roshi/manifest.json",
+        "path": "skills/0"
+      }
+    ]
+  },
+  {
+    "text": "Talent Awakening 2\nDecreases enemies' healing rate by 40%.",
+    "bindings": [
+      {
+        "alias": "Healing",
+        "id": "guide:continuous-recovery"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "ninja:source_1351931160669720666",
+        "manifest": "ninjas/Supporter/Sage Dragon Kabuto/manifest.json",
+        "path": "talent_awakenings/1"
+      }
+    ]
+  },
+  {
+    "text": "Magic Death of the Phoenix\nIncreases self agility, hp, and force (60%), 86% speed, 70% damage rate, and 60% avoid injury.\nIncreases all allies' speed by 112%, and hp and attack by 30%.\nIncreases ally supporters' control rate by 20%.\nDecreases enemy vanguard and assaulters' physical defense by 50%, and enemy supporters' strategy defense by 50%.\nUpon death, applies avoid control to 2 random allies for 2 rounds.\nImmune to 50% control rate and defenses, 150% reflect rate, fury reduction, charm, and blind.",
+    "bindings": [
+      {
+        "alias": "avoid control",
+        "id": "status:cc_free"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "ninja:source_1351934881961082971",
+        "manifest": "ninjas/Assaulter/Uchiha Mikoto/manifest.json",
+        "path": "talent"
+      }
+    ]
+  },
+  {
+    "text": "Talent Awakening 1\n\nDecreases enemies' healing rate by 40%, and gains immunity to petrification.",
+    "bindings": [
+      {
+        "alias": "Healing",
+        "id": "guide:continuous-recovery"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "ninja:source_1351935266020917358",
+        "manifest": "ninjas/Assaulter/Gekko Hayate/manifest.json",
+        "path": "talent_awakenings/0"
+      }
+    ]
+  },
+  {
+    "text": "Sennen Hyoro\nAttacks enemies with 350% growth rate.\nDeals 60% penetration damage to male enemies.\n95% rate to charm all enemies for 2 rounds.\nDecreases enemies' healing rate by 60%.\nMakes self and ally vanguard immune to control for 2 rounds.\nIncreases ally vanguard's defenses by 500% for 2 rounds.\nRestores 68 self fury, 30 for allies.\n\nCharm\nUncleansable chaos effect, and increases final damage and damage rate by 220%.",
+    "bindings": [
+      {
+        "alias": "Healing",
+        "id": "guide:continuous-recovery"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "ninja:source_1351936227234025584",
+        "manifest": "ninjas/Assaulter/Daiguren Toshiro/manifest.json",
+        "path": "skills/0"
+      }
+    ]
+  },
+  {
+    "text": "Talent Awakening 1\n\nAfter being attacked, 30% chance to make ally supporters enter super dodge for 2 rounds.\nIncreases all allies' healing rate by 40%.",
+    "bindings": [
+      {
+        "alias": "Healing",
+        "id": "guide:continuous-recovery"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "ninja:source_1351936885945012224",
+        "manifest": "ninjas/Assaulter/Hotaru/manifest.json",
+        "path": "talent_awakenings/0"
+      }
+    ]
+  },
+  {
+    "text": "Normal Skill\nAttacks enemies with 150% growth rate.\nHeals all allies with 120% rate.\nTriggers the following effects:\nEarth chakra enemies enter seal and upwind state for 2 rounds, and dispels their buffs.\nFire chakra enemies are dealt 100% rate physical penetration damage, and enter 120% rate incinerate, wind bound, and decreased control resistance by 30% for 2 rounds.\nWind chakra enemies are dealt 100% rate strategy penetration damage, and enter freeze, weakened state, and decreased control rate by 30% for 2 rounds.\nThunder, water, and inactivated chakra enemies enter blind and decreased attack and defenses by 30% for 2 rounds.\nThunder chakra allies enter upwind state and increased crit rate by 30% (can exceed cap) for 2 rounds, and dispels their debuffs.\nWater chakra allies enter bond state, wind shield state (10% rate), and increased defenses by 200% for 2 rounds.",
+    "bindings": [
+      {
+        "alias": "wind shield state",
+        "id": "status:wind_release"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "ninja:source_1351939089397710938",
+        "manifest": "ninjas/Vanguard/Pain Animal Path/manifest.json",
+        "path": "skills/0"
+      }
+    ]
+  },
+  {
+    "text": "Ultra-Big Ball Rasengan\nAttacks 2 random enemies with 480% growth rate.\nHighest hp enemy enters wind bound for 2 rounds.\nEnemy supporters enter weakened state for 2 rounds.\nDecreases enemies' attack by 35%, and healing rate by 50%.\nAll allies enter super dodge for 2 rounds, and ally supporters enter control immune state for 2 rounds.\nRestores 68 self fury, 30 for allies.",
+    "bindings": [
+      {
+        "alias": "Healing",
+        "id": "guide:continuous-recovery"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "ninja:source_1351939668798734396",
+        "manifest": "ninjas/Vanguard/Uzumaki Boruto/manifest.json",
+        "path": "skills/0"
+      }
+    ]
+  },
+  {
+    "text": "Love Pan\nAttacks all enemies with 300% growth rate.\nSeals 1 random enemy for 2 rounds.\n2 random enemies enter weakened state for 2 rounds.\n2 random enemies enter upwind state for 2 rounds.\n50% chance to put 1 random enemy into fury forbid for 2 rounds.\nDispels all enemies' buffs.\nHeals all allies with 50% rate.\nRestores 68 self fury, 30 for allies.",
+    "bindings": [
+      {
+        "alias": "Seals",
+        "id": "status:seal"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "ninja:source_1351943094152597567",
+        "manifest": "ninjas/Assaulter/Uzumaki Kushina (Summer)/manifest.json",
+        "path": "skills/0"
+      }
+    ]
+  },
+  {
+    "text": "Immortal Technique: Susanoo Senju Fall\nAttacks enemies with 350% growth rate.\nDeals 40% penetration damage.\n80% rate to imprison enemies.\n90% rate to freeze 1 random enemy.\nHeals all allies with 100% rate.\n2 random enemies enter 90% rate healing reduction for 2 rounds.\n30% chance to put self and ally Hashiramas into shielding state for 2 rounds.\n40% chance to put ally supporters and Madaras into super dodge for 2 rounds.\nIncreases ally supporters' defenses by 60% for 2 rounds.\nAlly assaulters enter pyroblast for 2 rounds.\nRestores 68 self fury, 30 for allies.",
+    "bindings": [
+      {
+        "alias": "Healing",
+        "id": "guide:continuous-recovery"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "ninja:source_1351943486869344297",
+        "manifest": "ninjas/Assaulter/Hashirama-Madara/manifest.json",
+        "path": "skills/0"
+      }
+    ]
+  },
+  {
+    "text": "Special Skill\nAttacks enemies with 300% growth rate.\n90% rate to imprison enemies for 2 rounds.\nPoisons enemies with 120% rate for 3 rounds.\nDispels all allies' debuffs.\nGives ally vanguard/assaulters fury shield for 3 rounds.\nDecreases enemies' counter rate by 40% and healing rate by 50% for 3 rounds.",
+    "bindings": [
+      {
+        "alias": "Healing",
+        "id": "guide:continuous-recovery"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "ninja:source_1351946562183364729",
+        "manifest": "ninjas/Supporter/Hyakki Sasori/manifest.json",
+        "path": "skills/1"
+      }
+    ]
+  },
+  {
+    "text": "Bubbles Technique\nIncreases self agility, chakra, and hp (60%), 92% speed, 65% damage rate, and 65% avoid injury.\nIncreases all allies' speed by 116%, attack by 30%, and hp (vanguard/assaulter/support) by 30%/30%/50%.\nIncreases water chakra allies' defenses by 50% and immune control rate by 30%.\nDecreases fire and thunder chakra enemies' damage rate by 40%.\nAfter being attacked, makes the attacker enter weakened state for 1 round, and has a 35% chance to freeze them for 2 rounds.\nImmune to super dodge, freeze, wind bound, and death seed.",
+    "bindings": [
+      {
+        "alias": "Immune Control",
+        "id": "status:cc_free"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "ninja:source_1351946999146217552",
+        "manifest": "ninjas/Supporter/Utakata/manifest.json",
+        "path": "talent"
+      }
+    ]
+  },
+  {
+    "text": "Boil Release - Fog\nIncreases self agility, hp, and chakra by percentage, 92% speed, 65% damage rate, and 65% avoid injury.\nIncreases all allies' speed by 116% and hp by 30%.\nIncreases water chakra allies' damage rate by 40%, final damage by 30%, and defenses by 40%.\nDecreases enemies' healing rate by 40%, and attack by 30%.\nAfter being attacked, increases her own speed by 10% for 2 rounds.\nImmune to 150% reflect rate, 30% control rate, super dodge, charm, chaos, and death seed.",
+    "bindings": [
+      {
+        "alias": "Healing",
+        "id": "guide:continuous-recovery"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "ninja:source_1351947244949078026",
+        "manifest": "ninjas/Supporter/Terumi Mei/manifest.json",
+        "path": "talent"
+      }
+    ]
+  },
+  {
+    "text": "Railgun\nAttacks enemies with 300% growth rate.\nDeals an additional 150% physical damage strike to the lowest hp enemy.\nHeals all allies with 50% rate.\n1 random ally enters superarmor state for 2 rounds.\n2 random enemies enter dispirited state for 2 rounds.\n2 random enemies enter upwind state for 2 rounds.\nSelf enters (15%) acceleration state for 2 rounds.\nDispels all allies' debuffs.\nRestores 68 self fury, 30 for allies.",
+    "bindings": [
+      {
+        "alias": "acceleration state",
+        "id": "status:acceleration"
+      }
+    ],
+    "evidence": [
+      {
+        "entityId": "ninja:source_1416489052500136048",
+        "manifest": "ninjas/Vanguard/Karin (Guyver)/manifest.json",
+        "path": "skills/0"
+      }
+    ]
+  }
+]

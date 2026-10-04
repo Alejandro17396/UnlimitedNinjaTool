@@ -1,8 +1,16 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { createPortal } from "react-dom";
 import type { Bonus, Piece } from "./api";
 import { t } from "./i18n";
 import { usePopoverController } from "./PopoverProvider";
+import { EmbeddedStatusHelp, StatusText } from "./StatusHelp";
 
 export function DetailsPopover({
   label,
@@ -27,6 +35,9 @@ export function DetailsPopover({
   const panel = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const dismissed = useRef(false);
+  const settling = useRef(false);
+  const openingFrame = useRef(0);
+  const placement = useRef<() => void>(() => {});
   const open = controller.active?.id === id;
   const pinned = open && controller.active?.pinned === true;
   const [position, setPosition] = useState({ left: 0, top: 0 });
@@ -37,18 +48,15 @@ export function DetailsPopover({
     if (dismissed.current && !force) return;
     dismissed.current = false;
     cancelClose();
-    const rect = trigger.current?.getBoundingClientRect();
-    if (rect)
-      setPosition({
-        left: Math.max(
-          12,
-          Math.min(rect.left, window.innerWidth - panelSize.width),
-        ),
-        top: Math.max(
-          12,
-          Math.min(rect.bottom + 6, window.innerHeight - panelSize.height),
-        ),
+    settling.current = true;
+    cancelAnimationFrame(openingFrame.current);
+    openingFrame.current = requestAnimationFrame(() => {
+      placement.current();
+      openingFrame.current = requestAnimationFrame(() => {
+        placement.current();
+        settling.current = false;
       });
+    });
     controller.show(id);
   }
   function close() {
@@ -70,10 +78,56 @@ export function DetailsPopover({
   useEffect(
     () => () => {
       clearTimeout(timer.current);
+      cancelAnimationFrame(openingFrame.current);
       controller.close(id);
     },
     [id, controller.close],
   );
+  useLayoutEffect(() => {
+    if (!open || !panel.current) return;
+    const update = () => {
+      const anchor = trigger.current?.getBoundingClientRect();
+      const size = panel.current?.getBoundingClientRect();
+      if (!anchor || !size) return;
+      const width = size.width || panelSize.width;
+      const height = size.height || panelSize.height;
+      const below = window.innerHeight - anchor.bottom - 12;
+      const above = anchor.top - 12;
+      // A tall card must not cover the trigger during the hover-to-click transition.
+      const side = below < height && above < height;
+      const sideLeft =
+        side && anchor.right + width + 20 <= window.innerWidth
+          ? anchor.right + 8
+          : side && anchor.left - width - 20 >= 0
+            ? anchor.left - width - 8
+            : undefined;
+      setPosition({
+        left: Math.max(
+          12,
+          Math.min(sideLeft ?? anchor.left, window.innerWidth - width - 12),
+        ),
+        top: Math.max(
+          12,
+          Math.min(
+            sideLeft !== undefined
+              ? anchor.top
+              : below >= height
+                ? anchor.bottom + 6
+                : anchor.top - height - 6,
+            window.innerHeight - height - 12,
+          ),
+        ),
+      });
+    };
+    placement.current = update;
+    update();
+    const observer =
+      typeof ResizeObserver === "undefined"
+        ? undefined
+        : new ResizeObserver(update);
+    observer?.observe(panel.current);
+    return () => observer?.disconnect();
+  }, [open, panelSize.width, panelSize.height]);
   useEffect(() => {
     if (!open) return;
     const key = (e: KeyboardEvent) => {
@@ -88,7 +142,11 @@ export function DetailsPopover({
     };
     const resize = () => close();
     const scroll = (e: Event) => {
-      if (!panel.current?.contains(e.target as Node)) close();
+      if (!panel.current?.contains(e.target as Node)) {
+        // Browser focus/scroll anchoring can settle after switching pinned cards.
+        if (settling.current) placement.current();
+        else close();
+      }
     };
     document.addEventListener("keydown", key);
     document.addEventListener("pointerdown", outside);
@@ -150,7 +208,7 @@ export function DetailsPopover({
               if (!e.currentTarget.contains(e.relatedTarget)) close();
             }}
           >
-            {content}
+            <EmbeddedStatusHelp>{content}</EmbeddedStatusHelp>
           </div>,
           document.body,
         )}
@@ -239,14 +297,16 @@ export function BonusText({ bonus }: { bonus: Bonus }) {
   return (
     <>
       <p className="original-text">
-        {bonus.display_text ?? bonus.source_text ?? t("sourceMissing")}
+        <StatusText
+          text={bonus.display_text ?? bonus.source_text ?? t("sourceMissing")}
+        />
       </p>
       {(Boolean(bonus.display_text) ||
         (bonus.editorial_notes?.length ?? 0) > 0) && (
         <details>
           <summary>Original source</summary>
           <p className="original-text">
-            {bonus.source_text ?? t("sourceMissing")}
+            <StatusText text={bonus.source_text ?? t("sourceMissing")} />
           </p>
           {bonus.editorial_notes?.map((note, index) => (
             <p key={index}>

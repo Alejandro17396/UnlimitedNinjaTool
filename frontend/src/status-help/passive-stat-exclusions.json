@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "helpId": "guide:reduce-the-chance-of-being-controlled",
+  "reason": "User-approved M10 closure correction: passive CC Resistance in Izanami/Guren is not an applied battle state. Guard and Reanimated remain deferred.",
+  "records": [
+    {
+      "entityId": "accessory_set:izanami",
+      "texts": [
+        "CC Resistance +30%. HP +25%.\nAfter using a skill, each eligible ally (including the wearer) has an independent 40% chance to gain Bond State (20%) for 2 rounds.",
+        "Decrease the success rate of enemy's control skills+30%\nHP+25%\nAfter a skill, has a 40% chance to makes all allies enter Bond state(20%) for 2 rounds",
+        "CC Resistance +30%. Strategy Defense +25%. Physical Defense +25%.\nAfter using a skill, each eligible ally (including the wearer) has an independent 40% chance to gain Strong State (20%) for 2 rounds.",
+        "Decrease the success rate of enemy's control skills+30%\nStrategy Defense+25%\nPhysical Defense+25%\nAfter a skill, has a 40% chance to makes all allies enter Strong state(20%) for 2 rounds",
+        "CC Resistance +30%. Avoid Injury Rate +20%.\nAfter using a skill, the wearer gains Position Interchange State for 2 rounds.",
+        "Decrease the success rate of enemy's control skills+30%\nAvoid injury rate+20%\nAfter a skill, self enter Position Interchange state for 2 rounds",
+        "CC Resistance +30%. Final Damage Reduction +20%. Weaken Enemy Attack +20%.",
+        "Decrease the success rate of enemy's control skills+30%\nDamage taken reduction+20%\nWeaken enemy’s ATK +20%",
+        "CC Resistance +5%. Weaken Enemy Attack +5%.\nAfter using a skill, inflicts Chaotic Storm State (20%) on all enemy Assaulters for 2 rounds.",
+        "Decrease the success rate of enemy's control skills+5%\nWeaken enemy's ATK+5%\nAfter a skill, makes enemies Assaulters enter Chaotic Storm state(20%) for 2 rounds",
+        "CC Resistance +30%. HP +30%.\nAfter using a skill, each eligible ally (including the wearer) has an independent 40% chance to gain Bond State (20%) for 2 rounds.",
+        "Decrease the success rate of enemy's control skills+30%\nHP+30%\nAfter a skill, has a 40% chance to makes all allies enter Bond state(20%) for 2 rounds",
+        "CC Resistance +30%. Strategy Defense +30%. Physical Defense +30%.\nAfter using a skill, each eligible ally (including the wearer) has an independent 40% chance to gain Strong State (20%) for 2 rounds.",
+        "Decrease the success rate of enemy's control skills+30%\nStrategy Defense+30%\nPhysical Defense+30%\nAfter a skill, has a 40% chance to makes all allies enter Strong state(20%) for 2 rounds",
+        "CC Resistance +30%. Avoid Injury Rate +25%.\nAfter using a skill, the wearer gains Position Interchange State for 2 rounds.",
+        "Decrease the success rate of enemy's control skills+30%\nAvoid injury rate+25%\nAfter a skill, self enter Position Interchange state for 2 rounds",
+        "CC Resistance +30%. Final Damage Reduction +25%. Weaken Enemy Attack +20%.",
+        "Decrease the success rate of enemy's control skills+30%\nDamage taken reduction+25%\nWeaken enemy’s ATK +20%"
+      ],
+      "actions": [
+        {
+          "effectId": "effect:seed:40",
+          "index": 0
+        },
+        {
+          "effectId": "effect:seed:42",
+          "index": 0
+        },
+        {
+          "effectId": "effect:seed:44",
+          "index": 0
+        },
+        {
+          "effectId": "effect:seed:46",
+          "index": 0
+        },
+        {
+          "effectId": "effect:seed:47",
+          "index": 0
+        },
+        {
+          "effectId": "effect:seed:49",
+          "index": 0
+        },
+        {
+          "effectId": "effect:seed:51",
+          "index": 0
+        },
+        {
+          "effectId": "effect:seed:53",
+          "index": 0
+        },
+        {
+          "effectId": "effect:seed:55",
+          "index": 0
+        },
+        {
+          "effectId": "effect:seed:56",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "entityId": "accessory_set:guren",
+      "texts": [
+        "CC Resistance +30%.\nAfter using a skill, has a 40% chance to grant CC-free State to all allied Water ninjas for 2 rounds.\nAfter being attacked, has a 30% chance to grant Bond State to all allied Water ninjas for 2 rounds.",
+        "Decrease enemy CC Rate +30%\nAfter release skill, 40% chance to make all water ninjas enter immune Control State 2 rounds\nAfter been attacked, 30% chance to make ally water ninjas enter Bond State 2 rounds.",
+        "CC Resistance +30%.\nAfter using a skill, has a 50% chance to dispel all removable buffs from all enemies.\nAfter being attacked, increases all allied Water ninjas’ Physical Defense and Strategy Defense by 40% for 2 rounds.",
+        "Decrease enemy CC Rate +30%\nAfter release skill, 50% chance to dispel all enemy buffs.\nAfter be attacked, increase ally water ninjas Defence +40% 2 rounds."
+      ],
+      "actions": [
+        {
+          "effectId": "effect:seed:29",
+          "index": 0
+        },
+        {
+          "effectId": "effect:seed:35",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "entityId": "equipment_set:izanami",
+      "texts": [
+        "Agility +35000, Force +35000, Avoid Injury Rate +15%, Ignore Defense +30%, Weaken Enemy Attack +30%, CC Resistance +15%.",
+        "Agility +35000, Force +35000, Avoid injury rate +15%, Weaken enemy’s DEF +30%,\nWeaken enemy’s ATK +30%, Decrease CC rate +15%",
+        "Power +60000, Resistance to Ignore Defense +35%, Attack +21%, Damage Rate +35%, CC Resistance +17%.\nAfter using a skill, deals Pierce damage equal to 50% of Physical Attack to all enemies.",
+        "Power +60000, Immune Weaken DEF +35%, Attack +22%, Damage rate 35%, Decrease CC rate +17%\nDeals 50%(Phys.ATK) Pierce dmg to all enemies after released a skill",
+        "Agility +35000, Force +35000, Avoid Injury Rate +15%, Ignore Defense +30%, Weaken Enemy Attack +31%, CC Resistance +15%.",
+        "Agility +35000, Force +35000, Avoid injury rate +15%, Weaken enemy’s DEF +30%,\nWeaken enemy’s ATK +31%, Decrease CC rate +15%",
+        "Power +60000, Resistance to Ignore Defense +35%, Attack +22%, Damage Rate +35%, CC Resistance +20%.\nAfter using a skill, deals Pierce damage equal to 50% of Physical Attack to all enemies.",
+        "Power +60000, Immune Weaken DEF +35%, Attack +21%, Damage rate 35%, Decrease CC rate +20%\nDeals 50%(Phys.ATK) Pierce dmg to all enemies after released a skill",
+        "Agility +35000, Force +35000, Avoid Injury Rate +15%, Ignore Defense +30%, Weaken Enemy Attack +33%, CC Resistance +15%.",
+        "Agility +35000, Force +35000, Avoid injury rate +15%, Weaken enemy’s DEF +30%,\nWeaken enemy’s ATK +33%, Decrease CC rate +15%",
+        "Power +60000, Immune Weaken DEF +35%, Attack +22%, Damage rate 35%, Decrease CC rate+20%\nDeals 50%(Phys.ATK) Pierce dmg to all enemies after released a skill"
+      ],
+      "actions": [
+        {
+          "effectId": "effect:seed:2",
+          "index": 5
+        },
+        {
+          "effectId": "effect:seed:4",
+          "index": 4
+        },
+        {
+          "effectId": "effect:seed:6",
+          "index": 5
+        },
+        {
+          "effectId": "effect:seed:8",
+          "index": 4
+        },
+        {
+          "effectId": "effect:seed:10",
+          "index": 5
+        },
+        {
+          "effectId": "effect:seed:12",
+          "index": 4
+        }
+      ]
+    },
+    {
+      "entityId": "equipment_set:guren",
+      "texts": [
+        "Agility +10000, CC Resistance +20%, Damage Rate +20%",
+        "Agility +10000, Decrease enemy CC success rate +20%, Damage Rate +20%"
+      ],
+      "actions": [
+        {
+          "effectId": "effect:intake:equipment_set_guren:61d6ff716a1a5968:1",
+          "index": 1
+        }
+      ]
+    }
+  ]
+}

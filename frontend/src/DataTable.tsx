@@ -4,6 +4,8 @@ export interface Column<T> {
   id: string;
   label: string;
   value: (row: T) => string | number;
+  /** Rich presentation does not alter the string/number used for sorting. */
+  render?: (row: T) => ReactNode;
   visible?: boolean;
 }
 export function DataTable<T>({
@@ -134,7 +136,9 @@ export function DataTable<T>({
                     </td>
                   )}
                   {selected.map((c) => (
-                    <td key={c.id}>{c.value(row)}</td>
+                    <td key={c.id}>
+                      {c.render ? c.render(row) : c.value(row)}
+                    </td>
                   ))}
                 </tr>
                 {expand && expanded === rowId(row) && (
