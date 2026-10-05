@@ -3,8 +3,10 @@ use super::{
     domain::{DistributionEntry, DomainData, distribution, prepare_accessories, prepare_equipment},
     index::CombinedIndex,
     projection::matches,
+    rank::{FamilyKeys, SortDims, SortRun},
 };
 use crate::semantic_filter::{ContributionKind, Kinds};
+use crate::sort_order::SortKey;
 use ::domain::*;
 use std::{
     collections::{BTreeMap, BTreeSet},
@@ -37,6 +39,9 @@ pub struct NinjaResult {
     pub concrete_builds: CertifiedCount,
     pub eligible_contexts: usize,
     pub baseline_satisfied_contexts: usize,
+    /// The value the identity is ordered by (Order Results only; the application presents it).
+    #[serde(skip)]
+    pub rank: Option<Rank>,
 }
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct BuildFamily {
@@ -47,6 +52,9 @@ pub struct BuildFamily {
     pub concrete_builds: CertifiedCount,
     pub combined_profiles: CertifiedCount,
     pub universal: bool,
+    /// The value the Family is ordered by (Order Results only).
+    #[serde(skip)]
+    pub rank: Option<Rank>,
 }
 struct Family {
     dto: BuildFamily,
@@ -59,7 +67,11 @@ pub struct NinjaSearch {
     pub ninjas: Vec<NinjaResult>,
     pub preflight: Vec<PreflightContext>,
     pub work: Work,
+    /// How the requested order (if any) was applied. Never changes what is valid.
+    pub order: OrderOutcome,
     families: Vec<Family>,
+    /// With an applied order: the Families of each identity, best first. Their ids are unchanged.
+    family_order: Option<BTreeMap<ContentId, Vec<usize>>>,
 }
 
 /// Registered static types include absent contexts, so absence remains a search outcome.
@@ -289,6 +301,7 @@ fn coverage_count(data: &DomainData, budget: &mut Budget) -> Result<BigCount> {
                     vector: zero(data.width),
                     mechanical: atoms[0].mechanical.clone(),
                     members: vec![],
+                    sort: vec![],
                 };
                 let Some(s) = data.after(&state, &atom)? else {
                     continue;
@@ -360,13 +373,35 @@ fn impossible_bounds(
         })
 }
 impl NinjaSearch {
+    /// Generate with the default order: exactly the search without any sort key.
     pub fn build(
         c: &SearchCatalogue<'_>,
         query: NinjaGeneratorQuery,
         limits: SearchLimits,
     ) -> Result<Self> {
-        let dimensions =
-            super::projection::resolve(&query.criteria, &contribution_kinds(c), c.stats)?;
+        Self::build_sorted(c, query, &[], limits, SortLimits::default())
+    }
+    /// Generate, and rank its identities and Families by `sort` (Order Results). The keys never
+    /// take part in what is valid, how many builds there are or how it is certified: the ranking
+    /// has its own work budget and its own failures, and when it cannot be certified the listing
+    /// simply keeps the default order (`order.applied == false`).
+    pub fn build_sorted(
+        c: &SearchCatalogue<'_>,
+        query: NinjaGeneratorQuery,
+        sort: &[SortKey],
+        limits: SearchLimits,
+        sort_limits: SortLimits,
+    ) -> Result<Self> {
+        let kinds = contribution_kinds(c);
+        let dimensions = super::projection::resolve(&query.criteria, &kinds, c.stats)?;
+        let mut run = if sort.is_empty() {
+            None
+        } else {
+            Some(SortRun::new(
+                SortDims::resolve(sort, &kinds, c.stats)?,
+                sort_limits,
+            ))
+        };
         crate::stat_maximum::normalize_compositions(&query.compositions)
             .map_err(|e| error("INVALID_SCOPE", e.to_string()))?;
         if query.compositions.is_empty() {
@@ -381,7 +416,16 @@ impl NinjaSearch {
             ninjas: vec![],
             preflight: vec![],
             work: Work::default(),
+            order: OrderOutcome {
+                keys: vec![],
+                kinds: vec![],
+                applied: true,
+                code: None,
+                message: None,
+                work: SortWork::default(),
+            },
             families: vec![],
+            family_order: None,
         };
         let mut budget = Budget::new(limits);
         let mut cached = BTreeMap::<String, Prepared>::new();
@@ -415,6 +459,11 @@ impl NinjaSearch {
                         &search.dimensions,
                         evaluation.ledger.iter().map(|b| &b.entry),
                     )?;
+                    // `None`: this baseline cannot be projected exactly for the order, which only
+                    // costs this context its ranking.
+                    let base_sort = run
+                        .as_ref()
+                        .and_then(|r| r.baseline(evaluation.ledger.iter().map(|b| &b.entry)));
                     let baseline_satisfies =
                         matches(&search.dimensions, search.query.match_mode, &baseline);
                     satisfied += usize::from(baseline_satisfies);
@@ -465,6 +514,7 @@ impl NinjaSearch {
                                 &owner,
                                 &search.dimensions,
                                 &mut budget,
+                                run.as_ref().map(|r| &r.dims),
                             )?;
                             let a = prepare_accessories(
                                 &search.query.accessories,
@@ -479,6 +529,7 @@ impl NinjaSearch {
                                 &owner,
                                 &search.dimensions,
                                 &mut budget,
+                                run.as_ref().map(|r| &r.dims),
                             )?;
                             let ec = coverage_count(&e, &mut budget)?;
                             let ac = coverage_count(&a, &mut budget)?;
@@ -519,6 +570,15 @@ impl NinjaSearch {
                             &p.e,
                             &p.a,
                         ) {
+                            let rank = run.as_mut().map(|r| {
+                                r.family(
+                                    &key,
+                                    &p.e,
+                                    &p.a,
+                                    base_sort.as_ref(),
+                                    FamilyKeys::Universal,
+                                )
+                            });
                             let dto = BuildFamily {
                                 id: search.families.len(),
                                 context: context.clone(),
@@ -527,6 +587,7 @@ impl NinjaSearch {
                                 concrete_builds: CertifiedCount::exact(p.ec.product(&p.ac)),
                                 combined_profiles: CertifiedCount::pending(),
                                 universal: true,
+                                rank,
                             };
                             search.families.push(Family {
                                 dto,
@@ -586,6 +647,15 @@ impl NinjaSearch {
                             for v in &av {
                                 an.add(&ad[v].count)
                             }
+                            let rank = run.as_mut().map(|r| {
+                                r.family(
+                                    &key,
+                                    &p.e,
+                                    &p.a,
+                                    base_sort.as_ref(),
+                                    FamilyKeys::Sets(&ev, &av),
+                                )
+                            });
                             let dto = BuildFamily {
                                 id: search.families.len(),
                                 context: context.clone(),
@@ -604,6 +674,7 @@ impl NinjaSearch {
                                 concrete_builds: CertifiedCount::exact(en.product(&an)),
                                 combined_profiles: CertifiedCount::pending(),
                                 universal: false,
+                                rank,
                             };
                             search.families.push(Family {
                                 dto,
@@ -637,6 +708,28 @@ impl NinjaSearch {
             for f in &search.families[first..] {
                 concrete.add(f.dto.concrete_builds.value.as_ref().unwrap())
             }
+            // The identity's value is the best of its Families (their union is every valid build
+            // of every context). One context Generate could not certify, or one Family the order
+            // could not rank, leaves the identity without an exact ranking.
+            let rank = run.as_ref().and_then(|_| {
+                let mut best: Option<Rank> = None;
+                let mut exact = certified;
+                for family in &search.families[first..] {
+                    match &family.dto.rank {
+                        Some(r) if r.exact => {
+                            if best.as_ref().is_none_or(|b| r.order < b.order) {
+                                best = Some(r.clone())
+                            }
+                        }
+                        _ => exact = false,
+                    }
+                }
+                if exact {
+                    best
+                } else {
+                    Some(Rank::uncertified())
+                }
+            });
             search.ninjas.push(NinjaResult {
                 ninja_id: id,
                 role: ninja.role,
@@ -653,10 +746,60 @@ impl NinjaSearch {
                 },
                 eligible_contexts: eligible,
                 baseline_satisfied_contexts: satisfied,
+                rank,
             });
         }
         search.work = budget.work;
+        if let Some(run) = run {
+            search.apply_order(sort, run);
+        }
         Ok(search)
+    }
+    /// Orders the identities and the Families of each identity by their rank, or leaves every
+    /// listing in the default order when the ranking failed. Exact ranks first (best first, ties
+    /// in the default order), then identities without builds, then those with no exact rank.
+    fn apply_order(&mut self, sort: &[SortKey], run: SortRun) {
+        self.order = OrderOutcome {
+            keys: sort.to_vec(),
+            kinds: run.dims.plan.kinds(),
+            applied: run.failed.is_none(),
+            code: run.failed.as_ref().map(|(code, _)| *code),
+            message: run.failed.as_ref().map(|(_, message)| message.clone()),
+            work: run.budget.work.clone(),
+        };
+        if run.failed.is_some() {
+            for n in &mut self.ninjas {
+                n.rank = None
+            }
+            for f in &mut self.families {
+                f.dto.rank = None
+            }
+            return;
+        }
+        fn class(rank: &Option<Rank>) -> u8 {
+            match rank {
+                Some(r) if r.exact => 0,
+                None => 1,
+                Some(_) => 2,
+            }
+        }
+        fn compare(a: &Option<Rank>, b: &Option<Rank>) -> std::cmp::Ordering {
+            class(a).cmp(&class(b)).then_with(|| match (a, b) {
+                (Some(a), Some(b)) if a.exact && b.exact => a.order.cmp(&b.order),
+                _ => std::cmp::Ordering::Equal,
+            })
+        }
+        // `sort_by` is stable: ties keep the default (canonical) order.
+        self.ninjas.sort_by(|a, b| compare(&a.rank, &b.rank));
+        let mut order = BTreeMap::new();
+        for n in &self.ninjas {
+            let mut ids: Vec<usize> = (0..self.families.len())
+                .filter(|i| self.families[*i].dto.context.character_id == n.ninja_id)
+                .collect();
+            ids.sort_by(|a, b| compare(&self.families[*a].dto.rank, &self.families[*b].dto.rank));
+            order.insert(n.ninja_id.clone(), ids);
+        }
+        self.family_order = Some(order);
     }
     pub fn families(
         &self,
@@ -666,6 +809,16 @@ impl NinjaSearch {
     ) -> Result<Vec<BuildFamily>> {
         if limit == 0 || limit > 25 {
             return Err(error("INVALID_PAGE", "Family pages support 1..25 items"));
+        }
+        if let Some(order) = &self.family_order {
+            return Ok(order
+                .get(id)
+                .into_iter()
+                .flatten()
+                .skip(offset)
+                .take(limit)
+                .map(|i| self.families[*i].dto.clone())
+                .collect());
         }
         Ok(self
             .families

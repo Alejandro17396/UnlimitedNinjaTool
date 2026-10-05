@@ -7,11 +7,15 @@ use crate::{
     },
     catalogue::{CatalogueEntry, CatalogueRepository, CatalogueSnapshot},
     search_session::{SearchEntry, SearchSlot},
-    semantic_filter::{SemanticStatDto, stat_rows},
+    semantic_filter::{SemanticStatDto, amount, stat_rows},
+    sort_options::{
+        ORDER_TOO_LARGE, OrderDto, SortOptionsDto, SortValueDto, sort_labels, sort_options,
+    },
     user_data::CollectionRepository,
 };
 use domain::*;
 pub use engine::ninja_generator::*;
+use engine::sort_order::SortKey;
 use serde::{Deserialize, Serialize};
 use std::{
     collections::BTreeMap,
@@ -56,6 +60,9 @@ pub struct Options {
     pub natures: Vec<Nature>,
     pub equipment_sets: BTreeMap<ContentId, String>,
     pub accessory_sets: BTreeMap<ContentId, String>,
+    /// What an order may name (Order Results): the stats on offer and the Highest/Lowest of the
+    /// catalogue's display groups.
+    pub sort: SortOptionsDto,
 }
 pub fn options(s: &CatalogueSnapshot) -> AppResult<Options> {
     let (n, e, a) = catalogue(s);
@@ -66,6 +73,8 @@ pub fn options(s: &CatalogueSnapshot) -> AppResult<Options> {
         stats: &s.stats,
     };
     let kinds = contribution_kinds(&c);
+    let rows = stat_rows(kinds, &s.stats);
+    let sort = sort_options(&rows, &s.stats);
     let mut ninjas = vec![];
     for d in n {
         ninjas.push(NinjaOption {
@@ -80,7 +89,7 @@ pub fn options(s: &CatalogueSnapshot) -> AppResult<Options> {
     ninjas.sort_by(|a, b| a.id.cmp(&b.id));
     Ok(Options {
         ninjas,
-        stats: stat_rows(kinds, &s.stats),
+        stats: rows,
         equipment: engine::equipment_pool::EquipmentPool {
             candidates: engine::equipment_pool::catalogue_pool(&e)?,
         },
@@ -91,6 +100,7 @@ pub fn options(s: &CatalogueSnapshot) -> AppResult<Options> {
         natures: Nature::ALL.to_vec(),
         equipment_sets: e.iter().map(|d| (d.id.clone(), d.name.clone())).collect(),
         accessory_sets: a.iter().map(|d| (d.id.clone(), d.name.clone())).collect(),
+        sort,
     })
 }
 /// Which Ninjas may take part: a Candidate Source, narrowed by Role and by a manual selection.
@@ -135,6 +145,10 @@ pub struct SourcedQuery {
 #[serde(deny_unknown_fields)]
 pub struct SourcedStartRequest {
     pub query: SourcedQuery,
+    /// The order of the results (Order Results). Empty is the default order. It never changes which
+    /// builds are valid, only how identities and Families are listed.
+    #[serde(default)]
+    pub sort: Vec<SortKey>,
 }
 /// What each side of a search resolved to.
 #[derive(Debug, Clone, Serialize)]
@@ -230,6 +244,8 @@ pub fn resolve_query(
 }
 pub struct Session {
     snapshot: Arc<CatalogueSnapshot>,
+    sources: Option<SourcesDto>,
+    labels: Vec<String>,
     search: Mutex<NinjaSearch>,
     profiles: Mutex<BTreeMap<(usize, usize, usize), ProfilePage>>,
     concrete: Mutex<BTreeMap<(usize, usize, String, usize), ConcretePageDto>>,
@@ -246,6 +262,40 @@ pub struct SearchDto {
     pub preflight: Vec<PreflightContext>,
     pub dimensions: Vec<Dimension>,
     pub work: Work,
+    /// How the requested order was applied (Order Results).
+    pub order: NinjaOrderDto,
+    /// What each identity is ordered by, with an applied order; an identity without an entry is
+    /// listed in the default order.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub ranks: BTreeMap<ContentId, RankDto>,
+}
+/// The order a Ninja search was asked to apply and what happened to it.
+#[derive(Debug, Clone, Serialize)]
+pub struct NinjaOrderDto {
+    #[serde(flatten)]
+    pub state: OrderDto,
+    /// The keys the results are ordered by (empty: the default order).
+    pub applied_sort: Vec<SortKey>,
+    /// What each key reads, in the order of the keys.
+    pub labels: Vec<String>,
+    /// Identities with no exact ranking (listed after every ranked one).
+    pub uncertified_ninjas: usize,
+    /// Work of the ranking, separate from the work that decides validity.
+    pub work: SortWork,
+}
+/// The value an identity or a Family is ordered by: the best vector one valid build reaches.
+#[derive(Debug, Clone, Serialize)]
+pub struct RankDto {
+    /// `false`: there is no exact ranking for it (`values` is then empty).
+    pub exact: bool,
+    pub values: Vec<SortValueDto>,
+}
+#[derive(Debug, Clone, Serialize)]
+pub struct BuildFamilyDto {
+    #[serde(flatten)]
+    pub family: BuildFamily,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rank: Option<RankDto>,
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -360,7 +410,16 @@ pub fn start(
     s: Arc<CatalogueSnapshot>,
     request: StartRequest,
 ) -> AppResult<SearchDto> {
-    start_with(slot, s, request.query, None)
+    start_with(slot, s, request.query, None, vec![])
+}
+/// The same, with the results listed in the order of `sort` (Order Results).
+pub fn start_sorted(
+    slot: &NinjaSearches,
+    s: Arc<CatalogueSnapshot>,
+    query: NinjaGeneratorQuery,
+    sort: Vec<SortKey>,
+) -> AppResult<SearchDto> {
+    start_with(slot, s, query, None, sort)
 }
 /// Starts a search from a query whose sides were resolved from Candidate Sources
 /// (`resolve_query`). The explicit query is what the search freezes.
@@ -369,16 +428,38 @@ pub fn start_resolved(
     s: Arc<CatalogueSnapshot>,
     resolved: ResolvedQuery,
 ) -> AppResult<SearchDto> {
-    start_with(slot, s, resolved.query, Some(resolved.sources))
+    start_with(slot, s, resolved.query, Some(resolved.sources), vec![])
 }
+/// The same, with the results listed in the order of `sort` (Order Results).
+pub fn start_resolved_sorted(
+    slot: &NinjaSearches,
+    s: Arc<CatalogueSnapshot>,
+    resolved: ResolvedQuery,
+    sort: Vec<SortKey>,
+) -> AppResult<SearchDto> {
+    start_with(slot, s, resolved.query, Some(resolved.sources), sort)
+}
+/// Identifies what a session answers: the explicit query and, when an order is applied, the order.
+/// Without keys it is exactly the key a search always had, so another order is another session and
+/// the pages of one order are never served for another.
+pub fn session_key(query: &NinjaGeneratorQuery, sort: &[SortKey]) -> AppResult<String> {
+    let mut key = serde_json::to_string(query)?;
+    if !sort.is_empty() {
+        key.push_str(&format!("|sort:{}", serde_json::to_string(sort)?));
+    }
+    Ok(key)
+}
+const PRECISION_NOT_EXACT: &str = "A value this order reads is not exact in the Ninja engine's numeric contract (binary fractions of 1/64), so the results keep the default order.";
 fn start_with(
     slot: &NinjaSearches,
     s: Arc<CatalogueSnapshot>,
     query: NinjaGeneratorQuery,
     sources: Option<SourcesDto>,
+    sort: Vec<SortKey>,
 ) -> AppResult<SearchDto> {
-    let key = serde_json::to_string(&query)?;
-    let entry = slot.start(key, move || {
+    // The session answers the order the results REALLY have: an order that could not be applied
+    // leaves the default one, which is what the first answer reports.
+    let entry = slot.start_keyed(move || {
         let (n, e, a) = catalogue(&s);
         let c = SearchCatalogue {
             ninjas: &n,
@@ -386,23 +467,113 @@ fn start_with(
             accessories: &a,
             stats: &s.stats,
         };
-        let search = NinjaSearch::build(&c, query, SearchLimits::default())?;
-        Ok(Session {
-            snapshot: s,
-            search: Mutex::new(search),
-            profiles: Mutex::new(BTreeMap::new()),
-            concrete: Mutex::new(BTreeMap::new()),
-        })
+        let search = NinjaSearch::build_sorted(
+            &c,
+            query.clone(),
+            &sort,
+            SearchLimits::default(),
+            SortLimits::default(),
+        )?;
+        let applied: &[SortKey] = if search.order.applied { &sort } else { &[] };
+        let key = session_key(&query, applied)?;
+        let labels = sort_labels(&search.order.keys, &s.stats);
+        Ok((
+            key,
+            Session {
+                snapshot: s,
+                sources,
+                labels,
+                search: Mutex::new(search),
+                profiles: Mutex::new(BTreeMap::new()),
+                concrete: Mutex::new(BTreeMap::new()),
+            },
+        ))
     })?;
     let search = entry.value.search.lock().unwrap();
-    Ok(SearchDto {
-        sources,
-        session_id: entry.id.clone(),
+    Ok(search_dto(&entry.id, &entry.value, &search))
+}
+fn rank_dto(rank: &Rank, order: &OrderOutcome, labels: &[String]) -> RankDto {
+    RankDto {
+        exact: rank.exact,
+        values: rank
+            .values
+            .iter()
+            .zip(order.kinds.iter().zip(labels))
+            .map(|(units, (kind, label))| SortValueDto {
+                label: label.clone(),
+                text: units.map(|u| amount(kind.as_ref(), u as f64 / 1_000_000.0, true)),
+            })
+            .collect(),
+    }
+}
+fn order_dto(search: &NinjaSearch, labels: &[String]) -> NinjaOrderDto {
+    let order = &search.order;
+    let state = if !order.requested() {
+        OrderDto::default_order()
+    } else if order.applied {
+        OrderDto::applied()
+    } else if order.code == Some("SORT_WORK_LIMIT") {
+        OrderDto::not_applied(ORDER_TOO_LARGE)
+    } else {
+        OrderDto::not_applied(PRECISION_NOT_EXACT)
+    };
+    NinjaOrderDto {
+        state,
+        applied_sort: if order.applied {
+            order.keys.clone()
+        } else {
+            vec![]
+        },
+        labels: labels.to_vec(),
+        uncertified_ninjas: search
+            .ninjas
+            .iter()
+            .filter(|n| n.rank.as_ref().is_some_and(|r| !r.exact))
+            .count(),
+        work: order.work.clone(),
+    }
+}
+fn search_dto(id: &str, session: &Session, search: &NinjaSearch) -> SearchDto {
+    SearchDto {
+        sources: session.sources.clone(),
+        session_id: id.to_string(),
         ninjas: search.ninjas.clone(),
         preflight: search.preflight.clone(),
         dimensions: search.dimensions.clone(),
         work: search.work.clone(),
-    })
+        order: order_dto(search, &session.labels),
+        ranks: search
+            .ninjas
+            .iter()
+            .filter_map(|n| {
+                Some((
+                    n.ninja_id.clone(),
+                    rank_dto(n.rank.as_ref()?, &search.order, &session.labels),
+                ))
+            })
+            .collect(),
+    }
+}
+/// Apply order: the results of the CURRENT Generate, in another order. Searches again over the
+/// explicit query and the frozen pools the session holds (no Collection is read again and nothing
+/// the form says now is used), over the catalogue snapshot the session was built from.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ApplyOrderRequest {
+    pub session_id: String,
+    #[serde(default)]
+    pub sort: Vec<SortKey>,
+}
+pub fn apply_order(slot: &NinjaSearches, r: ApplyOrderRequest) -> AppResult<SearchDto> {
+    let current = session(slot, &r.session_id)?;
+    let query = current.value.search.lock().unwrap().query.clone();
+    start_with(
+        slot,
+        current.value.snapshot.clone(),
+        query,
+        current.value.sources.clone(),
+        r.sort,
+    )
 }
 fn session(slot: &NinjaSearches, id: &str) -> AppResult<Arc<SearchEntry<Session>>> {
     slot.current().filter(|s| s.id == id).ok_or_else(|| {
@@ -417,6 +588,23 @@ pub fn families(slot: &NinjaSearches, r: PageRequest) -> AppResult<Vec<BuildFami
     let s = session(slot, &r.session_id)?;
     let search = s.value.search.lock().unwrap();
     Ok(search.families(&r.ninja_id, r.offset, r.limit)?)
+}
+/// The Families of an identity as the screen lists them: in the order of the search, each with the
+/// value it is ordered by when an order is applied.
+pub fn families_ranked(slot: &NinjaSearches, r: PageRequest) -> AppResult<Vec<BuildFamilyDto>> {
+    let s = session(slot, &r.session_id)?;
+    let search = s.value.search.lock().unwrap();
+    Ok(search
+        .families(&r.ninja_id, r.offset, r.limit)?
+        .into_iter()
+        .map(|family| BuildFamilyDto {
+            rank: family
+                .rank
+                .as_ref()
+                .map(|rank| rank_dto(rank, &search.order, &s.value.labels)),
+            family,
+        })
+        .collect())
 }
 pub fn profiles(slot: &NinjaSearches, r: ProfileRequest) -> AppResult<ProfilePage> {
     let s = session(slot, &r.session_id)?;

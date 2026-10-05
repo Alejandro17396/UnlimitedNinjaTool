@@ -46,6 +46,8 @@ export const en = {
   soOrderTag: "order",
   soProfilesNote:
     "An order can split stage profiles, so the profile counts may differ from the default order. The combinations and loadouts found are the same.",
+  soNinjaNote:
+    "Ninja Results and Build Families are ranked. Combined Profiles and Concrete Builds keep their canonical order, and the order never changes which builds are valid.",
   soOrderCombinations:
     "Combinations are ordered by your chosen order ({order}), highest priority first; ties are listed by your criteria, in the order you defined them, and then by a fixed key. Ordering never adds or removes combinations.",
   soProfilesOrder:

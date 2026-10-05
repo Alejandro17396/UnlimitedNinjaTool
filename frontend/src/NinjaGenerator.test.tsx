@@ -47,6 +47,7 @@ vi.mock("./ninjaGeneratorApi", async (original) => ({
   ninjaGeneratorApi: {
     options: vi.fn(),
     start: vi.fn(),
+    applyOrder: vi.fn(),
     families: vi.fn(),
     profiles: vi.fn(),
     concrete: vi.fn(),
@@ -1285,3 +1286,373 @@ function GeneratorWithDraft({
     />
   );
 }
+
+// -- Order Results ---------------------------------------------------------------------------
+const PERCENT = "ADD_PERCENT_POINTS|ADDITIVE";
+const FLAT = "ADD_FLAT|ADDITIVE";
+const orderOptions: NinjaGeneratorOptions = {
+  ...o,
+  stats: [
+    ...o.stats,
+    {
+      stat_id: "stat:physical_defense",
+      label: "Physical Defense",
+      kinds: [
+        { id: FLAT, label: "Flat", unit: "" },
+        { id: PERCENT, label: "Percentage points", unit: "%" },
+      ],
+    },
+    {
+      stat_id: "stat:strategy_defense",
+      label: "Strategy Defense",
+      kinds: [
+        { id: FLAT, label: "Flat", unit: "" },
+        { id: PERCENT, label: "Percentage points", unit: "%" },
+      ],
+    },
+  ],
+  sort: {
+    max_keys: 4,
+    groups: [
+      {
+        group_id: "group:defense",
+        label: "Defense",
+        stat_ids: ["stat:physical_defense", "stat:strategy_defense"],
+        kinds: [
+          { id: FLAT, label: "Flat", unit: "" },
+          { id: PERCENT, label: "Percentage points", unit: "%" },
+        ],
+      },
+    ],
+  },
+};
+const damageDesc = {
+  target: { type: "STAT" as const, stat_id: "stat:damage_rate", kind: null },
+  direction: "DESC" as const,
+};
+const lowestAsc = {
+  target: {
+    type: "AGGREGATE" as const,
+    group_id: "group:defense",
+    function: "LOWEST" as const,
+    kind: FLAT,
+  },
+  direction: "ASC" as const,
+};
+const twoNinjas = [
+  { ...response.ninjas[0], ninja_id: "n2", role: "SUPPORT" },
+  { ...response.ninjas[0], ninja_id: "n1" },
+];
+const ranked = (
+  order: { applied_sort: (typeof damageDesc)[]; labels: string[] },
+  extra: Partial<NinjaSearch> = {},
+): NinjaSearch => ({
+  ...response,
+  session_id: "s2",
+  ninjas: twoNinjas,
+  order: {
+    requested: true,
+    applied: true,
+    reason: null,
+    uncertified_ninjas: 0,
+    ...order,
+  },
+  ranks: {
+    n2: { exact: true, values: [{ label: "Damage Rate", text: "+440%" }] },
+    n1: { exact: true, values: [{ label: "Damage Rate", text: "+271%" }] },
+  },
+  ...extra,
+});
+async function openOrder(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(screen.getByRole("button", { name: /Order results/ }));
+  return within(screen.getByRole("region", { name: "Order results" }));
+}
+async function compose(
+  user: ReturnType<typeof userEvent.setup>,
+  panel: ReturnType<typeof within>,
+  n: number,
+  target: string,
+  direction: "ASC" | "DESC",
+) {
+  await user.click(panel.getByRole("button", { name: "Add sort" }));
+  await user.selectOptions(
+    panel.getByLabelText(`Value to order by ${n}`),
+    target,
+  );
+  await user.selectOptions(panel.getByLabelText(`Direction ${n}`), direction);
+}
+it("keeps the default order exactly as before when no sort key exists", async () => {
+  vi.mocked(ninjaGeneratorApi.options).mockResolvedValue(orderOptions);
+  const user = userEvent.setup();
+  render(<Harness />);
+  await user.click(
+    await screen.findByRole("button", { name: "Generate complete builds" }),
+  );
+  await screen.findByRole("button", { name: "View families" });
+  // The request is exactly the one a search always had (no second argument).
+  expect(ninjaGeneratorApi.start).toHaveBeenCalledTimes(1);
+  expect(vi.mocked(ninjaGeneratorApi.start).mock.calls[0]).toHaveLength(1);
+  expect(screen.queryByTestId("ng-rank")).toBeNull();
+  expect(screen.queryByTestId("ng-order-note")).toBeNull();
+  expect(screen.getByText(/canonical order$/)).toBeVisible();
+  const panel = await openOrder(user);
+  expect(panel.getByTestId("sort-status")).toHaveTextContent("Default order");
+});
+it("composes an order without searching, sends it with the next Generate and ranks only on Apply", async () => {
+  vi.mocked(ninjaGeneratorApi.options).mockResolvedValue(orderOptions);
+  const user = userEvent.setup();
+  render(<Harness />);
+  await screen.findByRole("button", { name: "Generate complete builds" });
+  const panel = await openOrder(user);
+  expect(panel.getByTestId("sort-status")).toHaveTextContent("No results yet");
+  await compose(user, panel, 1, "S:stat:damage_rate", "DESC");
+  await compose(user, panel, 2, "L:group:defense", "ASC");
+  // Editing selectors never searches.
+  expect(ninjaGeneratorApi.start).not.toHaveBeenCalled();
+  expect(ninjaGeneratorApi.applyOrder).not.toHaveBeenCalled();
+  expect(panel.getByRole("button", { name: "Apply order" })).toBeDisabled();
+  await user.click(
+    screen.getByRole("button", { name: "Generate complete builds" }),
+  );
+  await screen.findByRole("button", { name: "View families" });
+  expect(ninjaGeneratorApi.start).toHaveBeenCalledExactlyOnceWith(
+    expect.anything(),
+    [damageDesc, lowestAsc],
+  );
+  expect(ninjaGeneratorApi.applyOrder).not.toHaveBeenCalled();
+});
+it("ranks Ninja Results in Rust: the order and values it answers are shown, React never sorts", async () => {
+  vi.mocked(ninjaGeneratorApi.options).mockResolvedValue({
+    ...orderOptions,
+    ninjas: [
+      { ...o.ninjas[0], id: "n1", name: "Ninja One" },
+      { ...o.ninjas[1], id: "n2", name: "Ninja Two" },
+    ],
+  });
+  vi.mocked(ninjaGeneratorApi.start).mockResolvedValue({
+    ...response,
+    ninjas: [
+      { ...response.ninjas[0], ninja_id: "n1" },
+      { ...response.ninjas[0], ninja_id: "n2", role: "SUPPORT" },
+    ],
+  });
+  vi.mocked(ninjaGeneratorApi.applyOrder).mockResolvedValue(
+    ranked({ applied_sort: [damageDesc], labels: ["Damage Rate"] }),
+  );
+  const user = userEvent.setup();
+  render(<Harness />);
+  await user.click(
+    await screen.findByRole("button", { name: "Generate complete builds" }),
+  );
+  await screen.findAllByRole("button", { name: /View families/ });
+  expect(visibleNinjas()).toEqual(["Ninja One", "Ninja Two"]);
+  // Edit the form AFTER Generate: Apply order must not use it.
+  await user.click(screen.getByText("Query and scopes"));
+  await user.click(screen.getByLabelText("AW1"));
+  const panel = await openOrder(user);
+  await compose(user, panel, 1, "S:stat:damage_rate", "DESC");
+  expect(ninjaGeneratorApi.applyOrder).not.toHaveBeenCalled();
+  await user.click(panel.getByRole("button", { name: "Apply order" }));
+  expect(ninjaGeneratorApi.applyOrder).toHaveBeenCalledExactlyOnceWith("s1", [
+    damageDesc,
+  ]);
+  await waitFor(() =>
+    expect(visibleNinjas()).toEqual(["Ninja Two", "Ninja One"]),
+  );
+  // The panel recognises the order Rust echoed (its own field order) as the one just composed.
+  expect(screen.getByTestId("sort-status")).toHaveTextContent(
+    "Applied order: Damage Rate ↓",
+  );
+  const values = screen.getAllByTestId("ng-rank").map((e) => e.textContent);
+  expect(values[0]).toContain("#1");
+  expect(values[0]).toContain("Damage Rate: +440%");
+  expect(values[0]).toContain("Exact");
+  expect(values[1]).toContain("#2");
+  expect(screen.getByTestId("ng-order-note")).toHaveTextContent(
+    "Combined Profiles and Concrete Builds keep their canonical order",
+  );
+  expect(screen.getByText(/ranked Ninjas and Build Families$/)).toBeVisible();
+  // The changed form is still announced: these results use the previous query.
+  expect(screen.getByText(/Form changed/)).toBeVisible();
+  expect(ninjaGeneratorApi.start).toHaveBeenCalledTimes(1);
+});
+it("resets to the default order with one request and no ranking text", async () => {
+  vi.mocked(ninjaGeneratorApi.options).mockResolvedValue(orderOptions);
+  vi.mocked(ninjaGeneratorApi.start).mockResolvedValue(
+    ranked({ applied_sort: [damageDesc], labels: ["Damage Rate"] }),
+  );
+  vi.mocked(ninjaGeneratorApi.applyOrder).mockResolvedValue({
+    ...response,
+    session_id: "s3",
+    order: {
+      requested: false,
+      applied: true,
+      reason: null,
+      applied_sort: [],
+      labels: [],
+      uncertified_ninjas: 0,
+    },
+  });
+  const user = userEvent.setup();
+  render(<Harness />);
+  await user.click(
+    await screen.findByRole("button", { name: "Generate complete builds" }),
+  );
+  await screen.findAllByTestId("ng-rank");
+  const panel = await openOrder(user);
+  await user.click(panel.getByRole("button", { name: "Reset to default" }));
+  expect(ninjaGeneratorApi.applyOrder).toHaveBeenCalledExactlyOnceWith(
+    "s2",
+    [],
+  );
+  await waitFor(() => expect(screen.queryByTestId("ng-rank")).toBeNull());
+  expect(screen.queryByTestId("ng-order-note")).toBeNull();
+  expect(screen.getByText(/canonical order$/)).toBeVisible();
+});
+it("never presents an identity without a certified ranking as exact", async () => {
+  vi.mocked(ninjaGeneratorApi.options).mockResolvedValue(orderOptions);
+  vi.mocked(ninjaGeneratorApi.start).mockResolvedValue(
+    ranked(
+      { applied_sort: [damageDesc], labels: ["Damage Rate"] },
+      {
+        order: {
+          requested: true,
+          applied: true,
+          reason: null,
+          applied_sort: [damageDesc],
+          labels: ["Damage Rate"],
+          uncertified_ninjas: 1,
+        },
+        ranks: {
+          n2: {
+            exact: true,
+            values: [{ label: "Damage Rate", text: "+440%" }],
+          },
+          n1: { exact: false, values: [] },
+        },
+      },
+    ),
+  );
+  const user = userEvent.setup();
+  render(<Harness />);
+  await user.click(
+    await screen.findByRole("button", { name: "Generate complete builds" }),
+  );
+  const lines = (await screen.findAllByTestId("ng-rank")).map(
+    (e) => e.textContent,
+  );
+  expect(lines[0]).toContain("Exact");
+  expect(lines[1]).toContain("No exact ranking (not certified)");
+  expect(lines[1]).not.toContain("Exact ·");
+  expect(lines[1]).not.toMatch(/#\d/);
+  expect(screen.getByTestId("ng-order-uncertified")).toHaveTextContent(
+    "1 Ninja has no exact ranking",
+  );
+});
+it("says so, and lists the default order, when the order could not be applied", async () => {
+  vi.mocked(ninjaGeneratorApi.options).mockResolvedValue(orderOptions);
+  vi.mocked(ninjaGeneratorApi.start).mockResolvedValue({
+    ...response,
+    order: {
+      requested: true,
+      applied: false,
+      reason: "This order needs more work than a search may do.",
+      applied_sort: [],
+      labels: ["Damage Rate"],
+      uncertified_ninjas: 0,
+    },
+  });
+  const user = userEvent.setup();
+  render(<Harness />);
+  await user.click(
+    await screen.findByRole("button", { name: "Generate complete builds" }),
+  );
+  expect(await screen.findByTestId("ng-order-not-applied")).toHaveTextContent(
+    "This order needs more work than a search may do.",
+  );
+  expect(screen.queryByTestId("ng-rank")).toBeNull();
+  expect(screen.getByText(/canonical order$/)).toBeVisible();
+});
+it("ranks Families too, inherits the order, and keeps Profiles and Builds canonical", async () => {
+  vi.mocked(ninjaGeneratorApi.options).mockResolvedValue(orderOptions);
+  vi.mocked(ninjaGeneratorApi.start).mockResolvedValue(
+    ranked({ applied_sort: [damageDesc], labels: ["Damage Rate"] }),
+  );
+  vi.mocked(ninjaGeneratorApi.families).mockResolvedValue([
+    {
+      ...family,
+      id: 7,
+      rank: { exact: true, values: [{ label: "Damage Rate", text: "+440%" }] },
+    },
+    {
+      ...family,
+      id: 3,
+      rank: { exact: true, values: [{ label: "Damage Rate", text: "+271%" }] },
+    },
+  ]);
+  const user = userEvent.setup();
+  render(<Harness />);
+  await user.click(
+    await screen.findByRole("button", { name: "Generate complete builds" }),
+  );
+  await user.click(
+    (await screen.findAllByRole("button", { name: "View families" }))[0],
+  );
+  await screen.findByText("Build Family #1");
+  // Ranked positions, not session ids; the value each Family is ordered by.
+  expect(screen.getByText("Build Family #2")).toBeVisible();
+  expect(screen.queryByText("Build Family 8")).toBeNull();
+  expect(screen.getByTestId("ng-families-ranked")).toHaveTextContent(
+    "Damage Rate ↓",
+  );
+  const lines = screen.getAllByTestId("ng-rank").map((e) => e.textContent);
+  expect(lines[0]).toContain("Damage Rate: +440%");
+  expect(lines[1]).toContain("Damage Rate: +271%");
+  // The order is composed at Ninja Results, not inside a Family.
+  expect(screen.queryByRole("button", { name: /Order results/ })).toBeNull();
+  await user.click(
+    screen.getAllByRole("button", { name: "Explore Combined Profiles" })[1],
+  );
+  expect(ninjaGeneratorApi.profiles).toHaveBeenCalledWith("s2", 3, 0);
+  await screen.findByTestId("ng-profiles-canonical");
+  expect(screen.getByRole("button", { name: /Family #2/ })).toBeVisible();
+  await user.click(
+    screen.getByRole("button", { name: "Request Concrete Builds" }),
+  );
+  await screen.findByTestId("ng-concrete-canonical");
+  // Back at Ninja Results the panel is there again.
+  await user.click(screen.getByRole("button", { name: "Ninja Results" }));
+  expect(screen.getByRole("button", { name: /Order results/ })).toBeVisible();
+});
+it("keeps the canonical Family numbers when no order is applied", async () => {
+  vi.mocked(ninjaGeneratorApi.options).mockResolvedValue(orderOptions);
+  vi.mocked(ninjaGeneratorApi.families).mockResolvedValue([
+    { ...family, id: 7 },
+  ]);
+  const user = userEvent.setup();
+  render(<Harness />);
+  await user.click(
+    await screen.findByRole("button", { name: "Generate complete builds" }),
+  );
+  await user.click(
+    await screen.findByRole("button", { name: "View families" }),
+  );
+  await screen.findByText("Build Family 8");
+  expect(screen.queryByTestId("ng-rank")).toBeNull();
+  expect(screen.queryByTestId("ng-families-ranked")).toBeNull();
+  await user.click(
+    screen.getByRole("button", { name: "Explore Combined Profiles" }),
+  );
+  await screen.findByText(/Combined Profiles ·/);
+  expect(screen.queryByTestId("ng-profiles-canonical")).toBeNull();
+});
+it("limits an order to four keys", async () => {
+  vi.mocked(ninjaGeneratorApi.options).mockResolvedValue(orderOptions);
+  const user = userEvent.setup();
+  render(<Harness />);
+  await screen.findByRole("button", { name: "Generate complete builds" });
+  const panel = await openOrder(user);
+  for (let i = 0; i < 4; i++)
+    await user.click(panel.getByRole("button", { name: "Add sort" }));
+  expect(panel.getByRole("button", { name: "Add sort" })).toBeDisabled();
+});

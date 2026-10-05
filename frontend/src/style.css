@@ -3125,6 +3125,15 @@ button.primary:hover:not(:disabled) {
 .ng-ninja-pager button:disabled {
   cursor: default;
 }
+/* Order Results: the value an identity or a Family is ordered by, compact and quiet. */
+.ng-rank {
+  margin: 0.25rem 0;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+.ng-rank strong {
+  font-variant-numeric: tabular-nums;
+}
 .ng-ninja .portrait {
   width: 72px;
   height: 90px;

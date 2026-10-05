@@ -794,6 +794,7 @@ pub fn run() {
             collections::describe_candidate_source,
             generators::get_ninja_generator_options,
             generators::start_ninja_search,
+            generators::apply_ninja_order,
             generators::get_ninja_families,
             generators::get_ninja_profiles,
             generators::get_ninja_concrete_builds,

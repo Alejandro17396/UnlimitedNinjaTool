@@ -6,6 +6,7 @@ mod index;
 mod maximum;
 mod projection;
 mod query;
+mod rank;
 mod search;
 pub use self::domain::{DomainProfile, EffectiveBonus, LocalMechanical, ProfileSignature};
 pub use count::*;
@@ -13,6 +14,7 @@ pub use index::{CombinedProfile, ConcretePage, ProfilePage};
 pub use maximum::*;
 pub use projection::Dimension;
 pub use query::*;
+pub use rank::{OrderOutcome, Rank, SortLimits, SortWork};
 pub use search::*;
 
 use std::fmt;

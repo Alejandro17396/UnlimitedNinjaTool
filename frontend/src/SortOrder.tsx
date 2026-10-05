@@ -173,6 +173,7 @@ export function SortOrder({
   busy,
   onApply,
   onReset,
+  note,
 }: {
   stats: SemanticStat[];
   options: SortOptions;
@@ -187,6 +188,8 @@ export function SortOrder({
   onApply: () => void;
   /** Back to the default order. */
   onReset: () => void;
+  /** What an applied order does not do, when it differs from the Equipment/Accessory one. */
+  note?: string;
 }) {
   const targets = sortTargets(stats, options.groups);
   const change = (key: number, patch: Partial<DraftSort>) =>
@@ -328,7 +331,7 @@ export function SortOrder({
       </p>
       {applied.length > 0 && hasResults && (
         <p className="muted" data-testid="sort-profiles-note">
-          {t("soProfilesNote")}
+          {note ?? t("soProfilesNote")}
         </p>
       )}
     </CollapsibleSection>

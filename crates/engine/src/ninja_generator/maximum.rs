@@ -484,6 +484,7 @@ fn search(
                         &owner,
                         dims,
                         budget,
+                        None,
                     )?;
                     let a = prepare_accessories(
                         &scope.accessories,
@@ -498,6 +499,7 @@ fn search(
                         &owner,
                         dims,
                         budget,
+                        None,
                     )?;
                     let equipment_states = distribution(&e, budget)?
                         .into_iter()

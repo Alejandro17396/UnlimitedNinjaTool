@@ -14,6 +14,7 @@ import {
   type Relevance,
   type NinjaBuildDraft,
   type NinjaBuild,
+  type SortKey,
 } from "./api";
 import {
   ninjaGeneratorApi,
@@ -28,7 +29,15 @@ import {
   type ConcretePage,
   type DomainProfile,
   type NinjaMaximumScope,
+  type NinjaRank,
 } from "./ninjaGeneratorApi";
+import {
+  SortOrder,
+  draftFromKeys,
+  toSortKeys,
+  type DraftSort,
+} from "./SortOrder";
+import { t } from "./i18n";
 import {
   CriteriaEditor,
   validNumber,
@@ -72,6 +81,8 @@ export interface NinjaGeneratorSession {
   relevance: Relevance;
   mode: MatchMode;
   criteria: DraftCriterion[];
+  /** The order being composed (Order Results). Nothing searches until it is applied. */
+  sort: DraftSort[];
   applied?: NinjaQuery;
   result?: NinjaSearch;
   pending: boolean;
@@ -80,6 +91,8 @@ export interface NinjaGeneratorSession {
   ninjaPage: number;
   ninja?: string;
   family?: BuildFamily;
+  /** The position of `family` in the listing when the Families are ranked (counted from 1). */
+  familyPosition?: number;
   profile?: number;
   familyOffset: number;
   families: BuildFamily[];
@@ -103,6 +116,7 @@ export const emptyNinjaGeneratorSession = (): NinjaGeneratorSession => ({
   relevance: "ANY_VALID",
   mode: "ALL",
   criteria: [],
+  sort: [],
   pending: false,
   error: "",
   level: "ninjas",
@@ -132,7 +146,7 @@ export function useNinjaGenerator(update: Update) {
   return {
     options: () =>
       run(ninjaGeneratorApi.options, (s, options) => ({ ...s, options })),
-    start: (query: NinjaQuery) => {
+    start: (query: NinjaQuery, sort: SortKey[] = []) => {
       update((s) => ({
         ...s,
         applied: query,
@@ -141,6 +155,7 @@ export function useNinjaGenerator(update: Update) {
         ninjaPage: 0,
         ninja: undefined,
         family: undefined,
+        familyPosition: undefined,
         profile: undefined,
         families: [],
         profiles: undefined,
@@ -149,7 +164,37 @@ export function useNinjaGenerator(update: Update) {
         concreteScrollTop: undefined,
       }));
       return run(
-        () => ninjaGeneratorApi.start(query),
+        // Without keys the request is exactly the one a search always had.
+        () =>
+          sort.length
+            ? ninjaGeneratorApi.start(query, sort)
+            : ninjaGeneratorApi.start(query),
+        (s, result) => ({ ...s, result }),
+      );
+    },
+    /**
+     * The results of the current search in another order. Rust searches again over the query and the
+     * pools the search froze, so nothing the form says now is used; the listing starts again from
+     * the first page of Ninja Results.
+     */
+    applyOrder: (id: string, sort: SortKey[]) => {
+      update((s) => ({
+        ...s,
+        result: undefined,
+        level: "ninjas",
+        ninjaPage: 0,
+        ninja: undefined,
+        family: undefined,
+        familyPosition: undefined,
+        profile: undefined,
+        families: [],
+        profiles: undefined,
+        concrete: undefined,
+        inspected: undefined,
+        concreteScrollTop: undefined,
+      }));
+      return run(
+        () => ninjaGeneratorApi.applyOrder(id, sort),
         (s, result) => ({ ...s, result }),
       );
     },
@@ -171,11 +216,17 @@ export function useNinjaGenerator(update: Update) {
         (s, families) => ({ ...s, families }),
       );
     },
-    profiles: (id: string, family: BuildFamily, offset: number) => {
+    profiles: (
+      id: string,
+      family: BuildFamily,
+      offset: number,
+      position?: number,
+    ) => {
       update((s) => ({
         ...s,
         level: "profiles",
         family,
+        familyPosition: position ?? s.familyPosition,
         profile: s.family?.id === family.id ? s.profile : undefined,
         profiles: undefined,
         concrete: s.family?.id === family.id ? s.concrete : undefined,
@@ -300,6 +351,34 @@ function Structure({
         </li>
       ))}
     </ul>
+  );
+}
+/** `Defense Lowest ↓ · CC Resistance ↓`: what the applied order reads, in priority order. */
+function orderText(labels: string[], keys: SortKey[]) {
+  return keys
+    .map((k, i) => `${labels[i] ?? ""} ${k.direction === "DESC" ? "↓" : "↑"}`)
+    .join(" · ");
+}
+/**
+ * The value an identity or a Family is ordered by (Order Results), so the ranking can be checked.
+ * `Exact` only when the ranking is certified; otherwise there is no ranking, never a bound.
+ */
+function RankLine({ rank, position }: { rank?: NinjaRank; position?: number }) {
+  if (!rank) return null;
+  if (!rank.exact)
+    return (
+      <p className="ng-rank muted" data-testid="ng-rank">
+        No exact ranking (not certified) · listed after the ranked ones
+      </p>
+    );
+  return (
+    <p className="ng-rank" data-testid="ng-rank">
+      {position !== undefined && <strong>#{position} · </strong>}
+      {rank.values
+        .map((v) => `${v.label}: ${v.text ?? "no contribution"}`)
+        .join(" · ")}{" "}
+      <span className="muted">· Exact</span>
+    </p>
   );
 }
 export function NinjaGenerator({
@@ -463,7 +542,7 @@ export function NinjaGenerator({
     };
     return query;
   };
-  const generate = () => void c.start(makeQuery());
+  const generate = () => void c.start(makeQuery(), toSortKeys(s.sort));
   // The universe of Find maximum: the query's candidates and scopes, never its requirements.
   const maximumScope = (): NinjaMaximumScope => {
     const { match_mode: _mode, criteria: _criteria, ...universe } = makeQuery();
@@ -506,6 +585,12 @@ export function NinjaGenerator({
     s.ninjaPage * 10,
     (s.ninjaPage + 1) * 10,
   );
+  // Order Results: the order the results on screen really have (empty: the default one).
+  const order = s.result?.order;
+  // Rust echoes the keys in its own field order; the panel compares them with the draft as the
+  // frontend writes them, so they are normalized through the draft rows.
+  const orderApplied = toSortKeys(draftFromKeys(order?.applied_sort ?? []));
+  const ranked = orderApplied.length > 0;
   const requirements =
     s.applied?.criteria
       .map(
@@ -531,7 +616,8 @@ export function NinjaGenerator({
     <section className="ninja-generator" ref={pane}>
       <h2>Ninja Generator</h2>
       <p className="muted">
-        Complete builds · certified static contributions · canonical order
+        Complete builds · certified static contributions ·{" "}
+        {ranked ? "ranked Ninjas and Build Families" : "canonical order"}
       </p>
       <details className="ng-query" open={!s.result}>
         <summary>Query and scopes</summary>
@@ -775,6 +861,23 @@ export function NinjaGenerator({
           </button>
         </section>
       </details>
+      {(s.level === "ninjas" || !s.result) && (
+        <SortOrder
+          stats={o.stats}
+          options={o.sort ?? { max_keys: 4, groups: [] }}
+          rows={s.sort}
+          onChange={(sort) => patch({ sort })}
+          applied={orderApplied}
+          hasResults={!!s.result}
+          busy={s.pending}
+          onApply={() => void c.applyOrder(id!, toSortKeys(s.sort))}
+          onReset={() => {
+            patch({ sort: [] });
+            if (s.result && ranked) void c.applyOrder(id!, []);
+          }}
+          note={t("soNinjaNote")}
+        />
+      )}
       {s.pending && <p role="status">Computing the requested page…</p>}
       {s.error && (
         <p role="alert" className="error">
@@ -819,6 +922,32 @@ export function NinjaGenerator({
               families remain available.
             </p>
           )}
+          {order?.requested && !order.applied && (
+            <p
+              role="status"
+              className="muted"
+              data-testid="ng-order-not-applied"
+            >
+              The requested order could not be applied: {order.reason} The
+              results are listed in the default order.
+            </p>
+          )}
+          {ranked && (
+            <p className="muted" data-testid="ng-order-note">
+              Ordered by {orderText(order!.labels, orderApplied)}. Ninja Results
+              and Build Families are ranked; Combined Profiles and Concrete
+              Builds keep their canonical order.
+            </p>
+          )}
+          {ranked && order!.uncertified_ninjas > 0 && (
+            <p className="muted" data-testid="ng-order-uncertified">
+              {order!.uncertified_ninjas}{" "}
+              {order!.uncertified_ninjas === 1 ? "Ninja has" : "Ninjas have"} no
+              exact ranking (a context could not be certified) and{" "}
+              {order!.uncertified_ninjas === 1 ? "is" : "are"} listed after the
+              ranked ones.
+            </p>
+          )}
           <nav className="ng-path" aria-label="Result navigation">
             <button
               disabled={s.level === "ninjas"}
@@ -839,7 +968,10 @@ export function NinjaGenerator({
                 disabled={s.level === "profiles"}
                 onClick={() => c.navigate("profiles")}
               >
-                Family {s.family.id + 1} · Combined Profiles
+                {ranked && s.familyPosition
+                  ? `Family #${s.familyPosition}`
+                  : `Family ${s.family.id + 1}`}{" "}
+                · Combined Profiles
               </button>
             )}
             {s.profile !== undefined && s.concrete && (
@@ -889,7 +1021,7 @@ export function NinjaGenerator({
                 </p>
               )}
               <div className="ng-ninjas">
-                {pageNinjas.map((r) => {
+                {pageNinjas.map((r, index) => {
                   const n = o.ninjas.find((n) => n.id === r.ninja_id)!;
                   return (
                     <article className="ng-ninja" key={n.id}>
@@ -911,6 +1043,12 @@ export function NinjaGenerator({
                           {r.baseline_satisfied_contexts}/{r.eligible_contexts}{" "}
                           eligible baselines satisfy
                         </p>
+                        {ranked && (
+                          <RankLine
+                            rank={s.result!.ranks?.[r.ninja_id]}
+                            position={s.ninjaPage * 10 + index + 1}
+                          />
+                        )}
                         <button
                           disabled={s.pending || r.families.value === "0"}
                           onClick={() => void c.families(id!, n.id, 0)}
@@ -941,9 +1079,21 @@ export function NinjaGenerator({
                     : "No certified families are available. This does not establish impossibility."}
                 </p>
               )}
-              {s.families.map((f) => (
+              {ranked && (
+                <p className="muted" data-testid="ng-families-ranked">
+                  Build Families are ranked by{" "}
+                  {orderText(order!.labels, orderApplied)}. Combined Profiles
+                  and Concrete Builds keep their canonical order.
+                </p>
+              )}
+              {s.families.map((f, index) => (
                 <article className="ng-family" key={f.id}>
-                  <h4>Build Family {f.id + 1}</h4>
+                  <h4>
+                    {ranked
+                      ? `Build Family #${s.familyOffset + index + 1}`
+                      : `Build Family ${f.id + 1}`}
+                  </h4>
+                  {ranked && <RankLine rank={f.rank} />}
                   <p>
                     Awakening: {f.context.awakening_stage} · Nature:{" "}
                     {f.context.nature}
@@ -960,7 +1110,9 @@ export function NinjaGenerator({
                   </p>
                   <button
                     disabled={s.pending}
-                    onClick={() => void c.profiles(id!, f, 0)}
+                    onClick={() =>
+                      void c.profiles(id!, f, 0, s.familyOffset + index + 1)
+                    }
                   >
                     Explore Combined Profiles
                   </button>
@@ -1004,6 +1156,12 @@ export function NinjaGenerator({
                 {s.family?.context.nature}
               </h3>
               <p>Count: {countText(s.profiles.count)}</p>
+              {ranked && (
+                <p className="muted" data-testid="ng-profiles-canonical">
+                  Combined Profiles keep their canonical order: the order ranks
+                  Ninjas and Build Families only.
+                </p>
+              )}
               {s.profiles.issue && <p role="alert">{s.profiles.issue}</p>}
               {s.profiles.items.map((p) => (
                 <article className="ng-profile" key={p.id}>
@@ -1111,6 +1269,12 @@ export function NinjaGenerator({
                 Concrete Builds · {s.family?.context.awakening_stage} /{" "}
                 {s.family?.context.nature}
               </h3>
+              {ranked && (
+                <p className="muted" data-testid="ng-concrete-canonical">
+                  Concrete Builds keep their canonical order: the order ranks
+                  Ninjas and Build Families only.
+                </p>
+              )}
               {s.concrete.items.map((b, i) => {
                 const rank = (
                   BigInt(s.concrete!.offset) + BigInt(i)

@@ -117,7 +117,27 @@ pub async fn start_ninja_search(
         let resolved = with_collections_if(&u, needs_collections, |repository| {
             application::ninja_generator::resolve_query(&snapshot, repository, q)
         })?;
-        application::ninja_generator::start_resolved(&g.0.ninja, snapshot, resolved)
+        application::ninja_generator::start_resolved_sorted(
+            &g.0.ninja,
+            snapshot,
+            resolved,
+            request.sort.clone(),
+        )
+        .map_err(ApiError::from_generator)
+    })
+    .await
+}
+/// Apply order: the results of the current Ninja search, in another order. It searches again over
+/// the explicit query and the frozen pools the session holds, so no Collection is read again and
+/// nothing the form says now is used. It does the work of a Generate, so it takes the same gate.
+#[tauri::command]
+pub async fn apply_ninja_order(
+    generators: tauri::State<'_, GeneratorState>,
+    request: application::ninja_generator::ApplyOrderRequest,
+) -> Result<application::ninja_generator::SearchDto, ApiError> {
+    let g = generators.inner().clone();
+    heavy(move || {
+        application::ninja_generator::apply_order(&g.0.ninja, request)
             .map_err(ApiError::from_generator)
     })
     .await
@@ -161,10 +181,10 @@ pub async fn maximize_ninja_stat(
 pub async fn get_ninja_families(
     generators: tauri::State<'_, GeneratorState>,
     request: application::ninja_generator::PageRequest,
-) -> Result<Vec<application::ninja_generator::BuildFamily>, ApiError> {
+) -> Result<Vec<application::ninja_generator::BuildFamilyDto>, ApiError> {
     let g = generators.inner().clone();
     heavy(move || {
-        application::ninja_generator::families(&g.0.ninja, request)
+        application::ninja_generator::families_ranked(&g.0.ninja, request)
             .map_err(ApiError::from_generator)
     })
     .await

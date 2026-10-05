@@ -89,16 +89,16 @@ pub struct SortKey {
     pub direction: SortDirection,
 }
 
-enum Source {
+pub(crate) enum Source {
     Dim(usize),
     Highest(Vec<usize>),
     Lowest(Vec<usize>),
 }
-struct PlanKey {
-    source: Source,
-    descending: bool,
+pub(crate) struct PlanKey {
+    pub(crate) source: Source,
+    pub(crate) descending: bool,
     /// The contribution type the key reads (the first member's for an aggregate), to present it.
-    kind: Option<ContributionKind>,
+    pub(crate) kind: Option<ContributionKind>,
 }
 /// The value a sort key reads from one loadout, with the contribution type to present it with.
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -117,6 +117,35 @@ fn bad_sort(why: impl Into<String>) -> GeneratorError {
 impl SortPlan {
     pub(crate) fn len(&self) -> usize {
         self.keys.len()
+    }
+    pub(crate) fn keys(&self) -> &[PlanKey] {
+        &self.keys
+    }
+    /// The raw value each key reads (`None`: nothing contributes to it), before direction and
+    /// the absent-last convention are applied. `total(d)` is the fixed-point total of dimension
+    /// `d`. The Ninja ranking reads its values through this one function.
+    pub(crate) fn key_values(
+        &self,
+        out: &mut [Option<i64>],
+        total: &impl Fn(usize) -> Option<i64>,
+    ) {
+        for (slot, key) in out.iter_mut().zip(&self.keys) {
+            *slot = match &key.source {
+                Source::Dim(d) => total(*d),
+                Source::Highest(members) | Source::Lowest(members) => {
+                    if members.iter().all(|d| total(*d).is_none()) {
+                        None
+                    } else {
+                        let values = members.iter().map(|d| total(*d).unwrap_or(0));
+                        if matches!(key.source, Source::Highest(_)) {
+                            values.max()
+                        } else {
+                            values.min()
+                        }
+                    }
+                }
+            };
+        }
     }
     /// Resolves `sort`, appending to `dims` the dimensions the keys need that the criteria (the
     /// first `filters` dimensions) or an earlier key did not already provide.

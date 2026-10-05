@@ -1,5 +1,26 @@
 # Start Here — Next Implementation Session
 
+## Ninja Order Results — ACCEPTED AND CLOSED (2026-10-06)
+
+**2026-10-06 — Ninja Order Results ACCEPTED AND CLOSED (identities and Build Families)** after the user's manual test; closure commit `feat(ninja): add result ordering` (resolve the hash with Git). No next work is started.
+Read [docs/37](37-ninja-order-results.md) and [ADR-039](adr/ADR-039-ninja-order-results.md). Based on HEAD
+`c125361` (after `3db73ff`). Generate decides which builds are valid; the order only decides how Ninja
+Results (identities) and Build Families are listed, never what is valid or how many (tests compare the
+whole Generate output with and without an order). The value of an identity/Family is the
+lexicographically best sort vector ONE valid build reaches, over all its contexts; absent goes last in
+both directions; `Defense Highest/Lowest` keep the Equipment meaning; `MAX_SORT_KEYS = 4`. Rust-only:
+`engine::ninja_generator::rank` carries the values as a payload beside the validity vectors (exact
+dynamic program over an ordered group, presence flags, Pareto frontiers for aggregates) with its own
+budget (`SortLimits`, including dominance comparisons). A ranking that exceeds the budget or reads a
+value off the 1/64 grid is NOT applied (default order + reason); a context Generate could not certify
+leaves its identity `NOT_CERTIFIED` for the order (listed last, never `Exact`). Apply order searches
+again over the session's frozen query and pools (no Collection read, edited form ignored); the order is
+part of the session key only when keys exist. Combined Profiles and Concrete Builds stay canonical (the
+UI says so); no Top-K, no cancellation, no "Open best". Measured cost: about one Generate (1.05x-1.5x;
+81 Ninjas 6.6 s -> 7.6 s), independent of the number of keys; memory roughly doubles Generate's.
+Validation: Rust 772 passed / 20 ignored, frontend 467 passed, Clippy/fmt/TypeScript/Prettier clean,
+DEBUG build, new real-IPC smoke `tools/ninja-sort-ui-smoke.mjs` passed.
+
 ## Sort Results and Ninja Maximum — IMPLEMENTED and committed, awaiting visual acceptance (2026-10-05)
 
 Implemented on top of HEAD `7ae397f` in the same working tree; committed as an implementation commit

@@ -73,6 +73,9 @@ pub(crate) struct Atom {
     pub magnitude: Vec<i64>,
     pub mechanical: LocalMechanical,
     pub members: Vec<Vec<(usize, Selection)>>,
+    /// Order Results payload: the Pareto frontier of the sort values of the members (empty
+    /// without sort keys). Never read by anything that decides validity.
+    pub sort: Vec<super::rank::Cand>,
 }
 pub(crate) struct DomainData {
     pub sets: Vec<Vec<Atom>>,
@@ -84,6 +87,8 @@ pub(crate) struct DomainData {
     pub suffix_min: Vec<Vec<i64>>,
     pub suffix_max: Vec<Vec<i64>>,
     pub magnitude: Vec<i64>,
+    /// The first sort projection that was not exact (it only costs the order its certification).
+    pub sort_error: Option<String>,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub(crate) struct State {
@@ -100,12 +105,20 @@ impl DomainData {
         }
     }
     pub fn after(&self, s: &State, a: &Atom) -> Result<Option<State>> {
-        if s.mask & a.mask != 0 {
+        self.after_parts(s, a.mask, &a.vector)
+    }
+    pub fn after_parts(
+        &self,
+        s: &State,
+        mask: u8,
+        vector: &ContributionVector,
+    ) -> Result<Option<State>> {
+        if s.mask & mask != 0 {
             return Ok(None);
         }
         let mut signature = s.signature.clone();
         if self.equipment && !self.compositions.is_empty() {
-            signature.push(a.mask.count_ones() as usize);
+            signature.push(mask.count_ones() as usize);
             signature.sort_unstable_by(|a, b| b.cmp(a));
             if !self
                 .compositions
@@ -116,9 +129,9 @@ impl DomainData {
             }
         }
         Ok(Some(State {
-            mask: s.mask | a.mask,
+            mask: s.mask | mask,
             signature,
-            vector: add(&s.vector, &a.vector)?,
+            vector: add(&s.vector, vector)?,
         }))
     }
     pub fn final_state(&self, s: &State) -> bool {
@@ -338,7 +351,7 @@ fn accessory_local(
         mechanical,
     ))
 }
-fn fold(atoms: Vec<Atom>) -> Vec<Atom> {
+fn fold(atoms: Vec<Atom>, rank: Option<&super::rank::RankPlan>) -> Vec<Atom> {
     let mut groups: BTreeMap<(u8, ContributionVector, LocalMechanical), Atom> = BTreeMap::new();
     for mut a in atoms {
         let key = (a.mask, a.vector.clone(), a.mechanical.clone());
@@ -346,7 +359,10 @@ fn fold(atoms: Vec<Atom>) -> Vec<Atom> {
             for (old, n) in old.magnitude.iter_mut().zip(&a.magnitude) {
                 *old = (*old).max(*n)
             }
-            old.members.append(&mut a.members)
+            old.members.append(&mut a.members);
+            if let Some(rank) = rank {
+                rank.merge(&mut old.sort, &a.sort)
+            }
         } else {
             groups.insert(key, a);
         }
@@ -404,6 +420,7 @@ fn suffix(data: &mut DomainData) -> Result<()> {
     }
     Ok(())
 }
+#[allow(clippy::too_many_arguments)]
 pub(crate) fn prepare_equipment(
     pool: &crate::equipment_pool::EquipmentPool,
     compositions: &[Vec<usize>],
@@ -412,6 +429,7 @@ pub(crate) fn prepare_equipment(
     owner: &Actor,
     dims: &[Dimension],
     budget: &mut Budget,
+    sort: Option<&super::rank::SortDims>,
 ) -> Result<Arc<DomainData>> {
     let mut compositions = crate::stat_maximum::normalize_compositions(compositions)
         .map_err(|e| error("INVALID_SCOPE", e.to_string()))?;
@@ -460,6 +478,7 @@ pub(crate) fn prepare_equipment(
         suffix_min: vec![],
         suffix_max: vec![],
         magnitude: vec![],
+        sort_error: None,
     };
     for d in defs {
         let options: Vec<Vec<_>> = E_SLOTS
@@ -484,6 +503,8 @@ pub(crate) fn prepare_equipment(
             budget: &'a mut Budget,
             atoms: Vec<Atom>,
             compositions: &'a [Vec<usize>],
+            sort: Option<&'a super::rank::SortDims>,
+            sort_error: Option<String>,
         }
         impl Local<'_> {
             fn walk(
@@ -521,6 +542,16 @@ pub(crate) fn prepare_equipment(
                             .filter_map(|(i, s)| s.clone().map(|s| (i, Selection::Equipment(s))))
                             .collect(),
                     ];
+                    let sort = match self.sort {
+                        None => vec![],
+                        Some(sort) => vec![match sort.project(ledger.iter().map(|b| &b.entry)) {
+                            Ok(c) => c,
+                            Err(e) => {
+                                self.sort_error.get_or_insert(e.message);
+                                super::rank::Cand::ZERO
+                            }
+                        }],
+                    };
                     self.budget.step(1)?;
                     self.atoms.push(Atom {
                         mask,
@@ -528,6 +559,7 @@ pub(crate) fn prepare_equipment(
                         magnitude,
                         mechanical,
                         members,
+                        sort,
                     });
                     return Ok(());
                 }
@@ -550,10 +582,15 @@ pub(crate) fn prepare_equipment(
             budget,
             atoms: vec![],
             compositions: &data.compositions,
+            sort,
+            sort_error: None,
         };
         local.walk(0, &mut vec![None; 6])?;
+        if data.sort_error.is_none() {
+            data.sort_error = local.sort_error.take();
+        }
         data.set_ids.push(d.id.clone());
-        data.sets.push(fold(local.atoms));
+        data.sets.push(fold(local.atoms, sort.map(|s| &s.plan)));
     }
     suffix(&mut data)?;
     Ok(Arc::new(data))
@@ -566,6 +603,7 @@ pub(crate) struct AccessoryDomainScope {
     /// dimensions themselves (Find Maximum projects its objective and reads the form's criteria).
     pub relevance_dims: Option<Vec<Dimension>>,
 }
+#[allow(clippy::too_many_arguments)]
 pub(crate) fn prepare_accessories(
     pool: &crate::accessory_pool::AccessoryPool,
     scope: AccessoryDomainScope,
@@ -574,6 +612,7 @@ pub(crate) fn prepare_accessories(
     owner: &Actor,
     dims: &[Dimension],
     budget: &mut Budget,
+    sort: Option<&super::rank::SortDims>,
 ) -> Result<Arc<DomainData>> {
     let AccessoryDomainScope {
         scope,
@@ -622,6 +661,7 @@ pub(crate) fn prepare_accessories(
         suffix_min: vec![],
         suffix_max: vec![],
         magnitude: vec![],
+        sort_error: None,
     };
     for d in defs {
         ab::check_canonical_pair_bonuses(d)?;
@@ -650,6 +690,8 @@ pub(crate) fn prepare_accessories(
             source: ContributionSource,
             rule: Relevance,
             relevance_dims: &'a [Dimension],
+            sort: Option<&'a super::rank::SortDims>,
+            sort_error: Option<String>,
         }
         impl Local<'_> {
             fn walk(
@@ -715,6 +757,24 @@ pub(crate) fn prepare_accessories(
                             .filter_map(|(i, s)| s.clone().map(|s| (i, Selection::Accessory(s))))
                             .collect(),
                     ];
+                    let sort = match self.sort {
+                        None => vec![],
+                        Some(sort) => vec![match sort.project(
+                            ledger
+                                .iter()
+                                .filter(|b| {
+                                    self.source == ContributionSource::TotalAccessory
+                                        || b.source.piece_id.is_none()
+                                })
+                                .map(|b| &b.entry),
+                        ) {
+                            Ok(c) => c,
+                            Err(e) => {
+                                self.sort_error.get_or_insert(e.message);
+                                super::rank::Cand::ZERO
+                            }
+                        }],
+                    };
                     self.budget.step(1)?;
                     self.atoms.push(Atom {
                         mask,
@@ -722,6 +782,7 @@ pub(crate) fn prepare_accessories(
                         magnitude,
                         mechanical,
                         members,
+                        sort,
                     });
                     return Ok(());
                 }
@@ -747,10 +808,15 @@ pub(crate) fn prepare_accessories(
             source,
             rule,
             relevance_dims,
+            sort,
+            sort_error: None,
         };
         local.walk(0, &mut vec![None; 8])?;
+        if data.sort_error.is_none() {
+            data.sort_error = local.sort_error.take();
+        }
         data.set_ids.push(d.id.clone());
-        data.sets.push(fold(local.atoms));
+        data.sets.push(fold(local.atoms, sort.map(|s| &s.plan)));
     }
     suffix(&mut data)?;
     Ok(Arc::new(data))

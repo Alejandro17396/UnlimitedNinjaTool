@@ -19,6 +19,9 @@ import type {
   Comparator,
   MaximumStatus,
   SingleStatObjective,
+  SortKey,
+  SortOptions,
+  SortValue,
 } from "./api";
 export interface CertifiedCount {
   status: "EXACT" | "PENDING" | "NOT_CERTIFIED" | "INCOMPLETE";
@@ -45,6 +48,8 @@ export interface NinjaGeneratorOptions {
   natures: NatureCode[];
   equipment_sets: Record<string, string>;
   accessory_sets: Record<string, string>;
+  /** What an order may name (Order Results). */
+  sort?: SortOptions;
 }
 /**
  * The query of a Ninja search with each pool given as a Candidate Source. Rust resolves the three
@@ -122,6 +127,23 @@ export interface NinjaMaximumResult {
   reason: string | null;
   elapsed_ms: number;
 }
+/** The value an identity or a Family is ordered by: the best vector one valid build reaches. */
+export interface NinjaRank {
+  /** false: there is no exact ranking for it (it is listed after every ranked one). */
+  exact: boolean;
+  values: SortValue[];
+}
+/** How the requested order was applied to a Ninja search. */
+export interface NinjaOrder {
+  requested: boolean;
+  /** The results follow the keys (always true when none was requested). */
+  applied: boolean;
+  /** Why an order that was asked for was not applied; the results then keep the default order. */
+  reason: string | null;
+  applied_sort: SortKey[];
+  labels: string[];
+  uncertified_ninjas: number;
+}
 export interface NinjaResult {
   ninja_id: string;
   role: string;
@@ -169,6 +191,9 @@ export interface NinjaSearch {
   preflight: PreflightContext[];
   dimensions: Dimension[];
   work: Work;
+  order?: NinjaOrder;
+  /** With an applied order: what each identity is ordered by. */
+  ranks?: Record<string, NinjaRank>;
 }
 export interface BuildFamily {
   id: number;
@@ -178,6 +203,8 @@ export interface BuildFamily {
   concrete_builds: CertifiedCount;
   combined_profiles: CertifiedCount;
   universal: boolean;
+  /** With an applied order: what this Family is ordered by. */
+  rank?: NinjaRank;
 }
 export interface DomainProfile {
   signature: {
@@ -230,8 +257,13 @@ export interface ConcreteBuildPresentation {
 }
 export const ninjaGeneratorApi = {
   options: () => invoke<NinjaGeneratorOptions>("get_ninja_generator_options"),
-  start: (query: NinjaQuery) =>
-    invoke<NinjaSearch>("start_ninja_search", { request: { query } }),
+  start: (query: NinjaQuery, sort: SortKey[] = []) =>
+    invoke<NinjaSearch>("start_ninja_search", { request: { query, sort } }),
+  /** The results of the current search in another order: it searches again over its frozen query. */
+  applyOrder: (session_id: string, sort: SortKey[]) =>
+    invoke<NinjaSearch>("apply_ninja_order", {
+      request: { session_id, sort },
+    }),
   families: (session_id: string, ninja_id: string, offset: number) =>
     invoke<BuildFamily[]>("get_ninja_families", {
       request: { session_id, ninja_id, offset, limit: 10 },

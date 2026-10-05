@@ -256,6 +256,6 @@ narrow the selection; the budget was not raised to hide it (the Generator has th
 
 ## What was left for later
 
-Ninja Sort. The per-context exact distributions and `ExactAmount` machinery of Ninja Maximum are the
+Ninja Sort (identities and Build Families were implemented afterwards: see [docs/37](37-ninja-order-results.md); concrete builds still need top-k). The per-context exact distributions and `ExactAmount` machinery of Ninja Maximum are the
 natural base for ordering Ninja identities/families by a certified best value, but a stat order over
 concrete builds needs ranked unranking (top-k) and was not designed here.

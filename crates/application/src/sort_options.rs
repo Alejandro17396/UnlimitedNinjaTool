@@ -86,7 +86,7 @@ pub fn sort_labels(keys: &[SortKey], stats: &StatCatalogue) -> Vec<String> {
         .collect()
 }
 /// The value one key read from one loadout.
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Serialize)]
 pub struct SortValueDto {
     pub label: String,
     /// `None`: nothing contributes to it.
