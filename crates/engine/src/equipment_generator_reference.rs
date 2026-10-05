@@ -24,6 +24,7 @@ use super::semantic_filter::{
     Comparator, ContributionKind, ContributionPart, Criterion, CriterionOutcome, MatchMode,
     aggregable, counts_toward, resolve_kind, validate,
 };
+use super::sort_order::ORDER_WIDTH;
 use super::*;
 use std::collections::HashMap;
 
@@ -828,10 +829,9 @@ impl<'a> ReferenceSolver<'a> {
             *stage = u8::MAX - slot[*index].rank;
         }
         stages.sort_unstable();
-        VariantOrder {
-            criteria: self.eval_vector(eval),
-            stages,
-        }
+        let mut criteria = [0i64; ORDER_WIDTH];
+        criteria[..MAX_CRITERIA].copy_from_slice(&self.eval_vector(eval));
+        VariantOrder { criteria, stages }
     }
     /// The listing order of a Stage Profile inside its combination (`ProfileOrder`).
     fn profile_order(&self, key: &PKey) -> ProfileOrder {
@@ -1300,6 +1300,7 @@ impl<'a> ReferenceSolver<'a> {
             loadout,
             result,
             outcomes,
+            sort_values: vec![],
         }))
     }
     /// Criterion outcomes from the canonical ledger, in ledger order.

@@ -269,6 +269,7 @@ export function errorMessage(error: unknown): string {
       INVALID_BUILD: t("savedInvalidBuild"),
       NEEDS_ATTENTION: t("savedNeedsAttentionError"),
       INVALID_CRITERIA: t("egErrCriteria"),
+      INVALID_SORT: t("egErrSort"),
       INVALID_LIMIT: t("egErrLimit"),
       INVALID_CURSOR: t("egErrCursor"),
       SUPERSEDED: t("egErrSuperseded"),
@@ -369,6 +370,52 @@ export const equipmentBuilderApi = {
 };
 
 /**
+ * Sort Results. Generate decides WHICH loadouts are valid; an order only decides how the valid ones
+ * are listed. Rust owns the order (it needs the whole ranking), so these are only shapes: the keys
+ * of an order travel with the query, and a different order is another search over the same pool.
+ */
+export type SortDirection = "ASC" | "DESC";
+export type SortAggregate = "HIGHEST" | "LOWEST";
+export type SortTarget =
+  | { type: "STAT"; stat_id: string; kind: string | null }
+  | {
+      type: "AGGREGATE";
+      group_id: string;
+      function: SortAggregate;
+      kind: string | null;
+    };
+export interface SortKey {
+  target: SortTarget;
+  direction: SortDirection;
+}
+/** A display group of the catalogue (`Defense`) that can be ordered by its highest or lowest member. */
+export interface SortGroup {
+  group_id: string;
+  label: string;
+  stat_ids: string[];
+  /** The contribution types every member has. */
+  kinds: SemanticKind[];
+}
+export interface SortOptions {
+  /** Most keys one order may have. */
+  max_keys: number;
+  groups: SortGroup[];
+}
+/** Whether a listing has the order its request asked for (see `SearchPage.order`). */
+export interface SortOrderStatus {
+  requested: boolean;
+  applied: boolean;
+  /** Why an order that was asked for was not applied; the results then keep the default order. */
+  reason: string | null;
+}
+/** What one sort key reads from a loadout, presented; null when nothing contributes to it. */
+export interface SortValue {
+  /** `Defense Lowest`, `CC Resistance`: what the key reads. */
+  label: string;
+  text: string | null;
+}
+
+/**
  * Equipment Generator (M8). Rust decides which complete loadouts satisfy the criteria, their
  * order, totals, composition and the cursor; these are only shapes.
  */
@@ -385,6 +432,8 @@ export interface GeneratorOptions {
   pool_size: number;
   search_space: number;
   max_criteria: number;
+  /** The sort keys an order may have and the groups it can aggregate. */
+  sort: SortOptions;
   page_size: number;
   max_page_size: number;
   /** Backend default for variants per page; the frontend may request a smaller window. */
@@ -399,14 +448,19 @@ export interface GeneratorQuery {
 /** A new search: Rust ranks the query once and answers with its first page. */
 export interface GeneratorSearchRequest {
   query: GeneratorQuery;
+  /** The order of the listing; absent or empty is the default order. Never a filter. */
+  sort?: SortKey[];
   /** Where the candidates come from; `All` when absent. Rust freezes the pool it resolves. */
   source?: CandidateSource;
+  /** A pool a search froze: the same results in another order search exactly these candidates. */
+  pool?: FrozenPool;
   /** Structural Combinations per page. */
   limit?: number;
 }
 /** Any page of a search already started; the query lets Rust rebuild a session that is gone. */
 export interface GeneratorPageRequest {
   query: GeneratorQuery;
+  sort?: SortKey[];
   /** The pool the search froze (`pool.frozen` of its first answer). */
   pool: FrozenPool;
   /** Opaque: the `session` of an earlier answer, unchanged. */
@@ -425,6 +479,8 @@ export interface GeneratedLoadout {
   composition_label: string;
   bonuses: EquipmentBuild["active_bonuses"];
   criteria: SemanticCriterionResult[];
+  /** What each sort key of the order reads from this loadout, in the order of the keys. */
+  sort_values: SortValue[];
   /**
    * The Equipment Builder's contextual preview of each of the six pieces for THIS loadout (same
    * engine result, same presentation). Variant pages and confirmed single-variant representatives
@@ -515,6 +571,8 @@ export interface GeneratorPage {
    * reached its work limit: the combinations were ordered among themselves and others may exist.
    */
   order_complete: boolean;
+  /** The order of the listing: applied, or kept at the default with the reason. */
+  order: SortOrderStatus;
   combinations: GeneratedCombination[];
   counts: PageCounts;
   stats: SearchStatsDto;
@@ -523,6 +581,7 @@ export interface GeneratorPage {
 }
 export interface VariantsRequest {
   query: GeneratorQuery;
+  sort?: SortKey[];
   /** The pool the search froze: variants never leave it. */
   pool: FrozenPool;
   profile: StageProfileKey;
@@ -655,6 +714,9 @@ export interface AccessoryGeneratorOptions {
   bonus_stats: SemanticStat[];
   /** Stats a criterion can name when they measure the total accessory contribution. */
   total_stats: SemanticStat[];
+  /** The order on offer when the criteria measure the set bonuses / the total. */
+  sort_bonus: SortOptions;
+  sort_total: SortOptions;
   /** Which candidates the search covers; `CATALOGUE` is the whole catalogue. */
   pool_scope: string;
   pool_size: number;
@@ -675,14 +737,19 @@ export interface AccessoryGeneratorQuery {
 /** A new search: Rust ranks the query once and answers with its first page. */
 export interface AccessoryGeneratorRequest {
   query: AccessoryGeneratorQuery;
+  /** The order of the listing; absent or empty is the default order. Never a filter. */
+  sort?: SortKey[];
   /** Where the candidates come from; `All` when absent. Rust freezes the pool it resolves. */
   source?: CandidateSource;
+  /** A pool a search froze: the same results in another order search exactly these candidates. */
+  pool?: FrozenPool;
   /** Structural Combinations per page. */
   limit?: number;
 }
 /** Any page of a search already started; the query lets Rust rebuild a session that is gone. */
 export interface AccessoryPageRequest {
   query: AccessoryGeneratorQuery;
+  sort?: SortKey[];
   /** The pool the search froze (`pool.frozen` of its first answer). */
   pool: FrozenPool;
   /** Opaque: the `session` of an earlier answer, unchanged. */
@@ -733,6 +800,8 @@ export interface AccessoryGeneratedLoadout {
   full_set: BonusStatus;
   bonuses: AccessoryBuild["active_bonuses"];
   criteria: SemanticCriterionResult[];
+  /** What each sort key of the order reads from this loadout, in the order of the keys. */
+  sort_values: SortValue[];
   /** Contextual previews on variant pages and confirmed single-variant representatives. */
   previews: PiecePreview[];
 }
@@ -784,6 +853,8 @@ export interface AccessoryGeneratorPage {
   total_combinations: number;
   /** False: the search reached its work limit; combinations may be missing, the order is partial. */
   order_complete: boolean;
+  /** The order of the listing: applied, or kept at the default with the reason. */
+  order: SortOrderStatus;
   combinations: AccessoryGeneratedCombination[];
   counts: PageCounts;
   stats: AccessorySearchStats;
@@ -792,6 +863,7 @@ export interface AccessoryGeneratorPage {
 }
 export interface AccessoryVariantsRequest {
   query: AccessoryGeneratorQuery;
+  sort?: SortKey[];
   /** The pool the search froze: variants never leave it. */
   pool: FrozenPool;
   profile: AccessoryProfileKey;

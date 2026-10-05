@@ -1799,6 +1799,27 @@ dialog h2 {
   margin-left: auto;
   padding: 5px 10px;
 }
+/* Order results: the rows share the criteria rows' look; the three buttons sit together. */
+.sort-list {
+  list-style: none;
+  margin: 0 0 0.8rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.sort-row > select:first-child {
+  flex: 1 1 14rem;
+}
+.sort-row > button {
+  margin-left: 0;
+}
+.sort-row > button:nth-last-of-type(3) {
+  margin-left: auto;
+}
+.sort-values {
+  margin-top: 0.4rem;
+}
 button.primary {
   color: #101319;
   background: #e9a269;

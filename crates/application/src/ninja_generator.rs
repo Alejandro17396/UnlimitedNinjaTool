@@ -18,7 +18,7 @@ use std::{
     sync::{Arc, Mutex},
 };
 
-fn catalogue(
+pub(crate) fn catalogue(
     s: &CatalogueSnapshot,
 ) -> (
     Vec<&NinjaDefinition>,
@@ -493,7 +493,7 @@ pub fn concrete(slot: &NinjaSearches, r: ConcreteRequest) -> AppResult<ConcreteP
     cache.insert(key, p.clone());
     Ok(p)
 }
-struct SnapshotRepository(Arc<CatalogueSnapshot>);
+pub(crate) struct SnapshotRepository(pub(crate) Arc<CatalogueSnapshot>);
 impl CatalogueRepository for SnapshotRepository {
     fn list(&self) -> AppResult<Vec<CatalogueEntry>> {
         Ok(self

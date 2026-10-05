@@ -4,6 +4,52 @@ import { formation } from "./formation";
 export const en = {
   ...formation,
   ...collections,
+  nmNoBuild:
+    "No complete build exists in this universe: some Equipment or Accessory side cannot be filled, or no Ninja context is eligible.",
+  nmHint:
+    "Exact maximum over the candidates selected on this form (Ninjas, Awakenings, Natures, opponent, Equipment and Accessory pools and scopes). The requirements are not applied or changed: this is the range to choose them from.",
+  nmValue: "Maximum in this universe: {value}",
+  nmUniverse: "{ninjas} Ninjas · {contexts} contexts examined.",
+  nmBreakdown:
+    "Ninja {ninja} · Equipment {equipment} · Accessories {accessories}",
+  nmWitness: "Reached by {ninja} · {awakening} · {nature}",
+  nmRelevanceObjective:
+    "Every set contributes read this stat itself, because no criterion named another direction.",
+  nmOpenBuilder: "Open maximum in Ninja Builder",
+  nmPrecision:
+    "Calculated with the Ninja engine's exact precision (binary grid of 1/64): a contribution off that grid is reported as unsupported, never rounded.",
+  soTitle: "Order results",
+  soHint:
+    "Generate decides which loadouts are valid; the order only decides how those same loadouts are listed, highest priority first. Applying an order ranks the current results again over the same criteria and candidates: it never changes the criteria or finds other loadouts. The same order is used by the next Generate.",
+  soDefault: "Default order",
+  soDefaultApplied:
+    "Default order: your criteria, in the order you defined them.",
+  soApplied: "Applied order: {order}. Ties are listed in the default order.",
+  soPending:
+    "This order is not applied yet. Apply order to list the current results with it.",
+  soNoResults: "No results yet. The order is used by the next Generate.",
+  soKey: "Sort key {n}",
+  soValue: "Value to order by",
+  soDirection: "Direction",
+  soDesc: "Descending (highest first)",
+  soAsc: "Ascending (lowest first)",
+  soHighest: "{group} Highest",
+  soLowest: "{group} Lowest",
+  soAdd: "Add sort",
+  soApply: "Apply order",
+  soReset: "Reset to default",
+  soUp: "Move sort key {n} up",
+  soDown: "Move sort key {n} down",
+  soRemove: "Remove sort key {n}",
+  soTooMany: "An order takes at most {max} sort keys.",
+  soValues: "Values used by the order",
+  soOrderTag: "order",
+  soProfilesNote:
+    "An order can split stage profiles, so the profile counts may differ from the default order. The combinations and loadouts found are the same.",
+  soOrderCombinations:
+    "Combinations are ordered by your chosen order ({order}), highest priority first; ties are listed by your criteria, in the order you defined them, and then by a fixed key. Ordering never adds or removes combinations.",
+  soProfilesOrder:
+    "Ordered by your chosen order, then your criteria; ties use progression: profiles whose effective bonuses sit at higher stages first, then a fixed key.",
   maximumFind: "Find maximum",
   maximumFindFor: "Find maximum for {stat} · {kind}",
   maximumPanel: "Single-stat maximum",
@@ -639,6 +685,7 @@ export const en = {
   egReplace: "Replace and open",
   egLoading: "Loading generator options...",
   egErrCriteria: "Invalid criteria",
+  egErrSort: "Invalid order",
   egErrLimit: "Invalid page size",
   egErrCursor: "The search can no longer be continued",
   egErrSuperseded: "A newer search replaced this one",

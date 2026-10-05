@@ -363,6 +363,7 @@ fn concrete_variants_work_from_the_shared_snapshot_exactly_as_before() {
     .unwrap();
     let profile = &first.combinations[0].profiles[0];
     let request = eq::VariantsRequest {
+        sort: vec![],
         pool: Default::default(),
         query: serde_json::from_value(query).unwrap(),
         profile: profile.key.clone(),
@@ -487,6 +488,7 @@ fn accessory_variants_work_from_the_shared_snapshot_exactly_as_before() {
     .unwrap();
     let profile = &first.combinations[0].profiles[0];
     let request = acc::VariantsRequest {
+        sort: vec![],
         pool: Default::default(),
         query: serde_json::from_value(query).unwrap(),
         profile: profile.key.clone(),

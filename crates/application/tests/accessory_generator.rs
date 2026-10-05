@@ -43,6 +43,7 @@ fn variants_of(
     variants(
         repo,
         &VariantsRequest {
+            sort: vec![],
             pool: Default::default(),
             query: asked.query.clone(),
             profile: profile.key.clone(),
@@ -313,6 +314,7 @@ fn failures_the_user_can_act_on_have_codes() {
     assert_eq!(code(generate(&repo, &stale).unwrap_err()), "INVALID_CURSOR");
     let profile = &page.combinations[0].profiles[0];
     let other = VariantsRequest {
+        sort: vec![],
         pool: Default::default(),
         query: cc_at_least(120.0, 3).query,
         profile: {
@@ -328,6 +330,7 @@ fn failures_the_user_can_act_on_have_codes() {
         "INVALID_PROFILE"
     );
     let zero = VariantsRequest {
+        sort: vec![],
         pool: Default::default(),
         query: cc_at_least(120.0, 3).query,
         profile: profile.key.clone(),

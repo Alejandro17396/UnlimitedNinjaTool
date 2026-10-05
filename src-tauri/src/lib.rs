@@ -807,6 +807,7 @@ pub fn run() {
             filter_equipment_sets,
             filter_accessory_sets,
             generators::get_equipment_generator_options,
+            generators::maximize_ninja_stat,
             generators::start_equipment_search,
             generators::get_equipment_search_page,
             generators::list_equipment_profile_variants,

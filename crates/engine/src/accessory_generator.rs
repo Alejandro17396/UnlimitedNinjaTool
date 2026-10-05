@@ -81,6 +81,7 @@ use super::semantic_filter::{
     accessory_contribution_kinds, aggregable, collect_entry_kinds, counts_toward, resolve_kind,
     validate,
 };
+use super::sort_order::{MAX_DIMS, ORDER_WIDTH, SortKey, SortPlan, SortValue};
 use super::*;
 use serde::Deserialize;
 use std::collections::HashMap;
@@ -178,6 +179,9 @@ pub struct GeneratedLoadout {
     pub result: AccessoryBuildResult,
     /// One per criterion, in query order, computed from `result.ledger` and the contribution source.
     pub outcomes: Vec<CriterionOutcome>,
+    /// The value each sort key reads from this loadout, in the order of the keys (`None`: nothing
+    /// contributes to it under the chosen source). Empty without sort keys. Display only.
+    pub sort_values: Vec<SortValue>,
 }
 
 /// What a call did, in the units of the pair-unit aggregation.
@@ -328,7 +332,7 @@ pub struct AccessoryVariantsWindow {
 /// A third, final tie-break is the canonical key of the eight selections.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct AccessoryVariantOrder {
-    pub criteria: [i64; MAX_CRITERIA],
+    pub criteria: [i64; ORDER_WIDTH],
     pub stages: [u8; DEPTH],
 }
 /// The listing order of the Stage Profiles of ONE Structural Combination (ascending).
@@ -339,17 +343,17 @@ pub struct AccessoryVariantOrder {
 /// 3. `canonical`: the levels in family order, then the raw totals: a fixed key.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 struct ProfileOrder {
-    criteria: [i64; MAX_CRITERIA],
+    criteria: [i64; ORDER_WIDTH],
     progression: [u16; UNITS + 1],
     canonical: [u16; UNITS + 1],
-    totals: [i64; MAX_CRITERIA],
+    totals: [i64; MAX_DIMS],
 }
 /// The listing order of the Structural Combinations of a query (ascending): the best query vector
 /// any of its loadouts reaches, then the canonical structural key (the set ids of Force, Chakra,
 /// Agility and Power). Stages never order combinations.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 struct CombinationOrder {
-    criteria: [i64; MAX_CRITERIA],
+    criteria: [i64; ORDER_WIDTH],
     structure: [u16; UNITS],
 }
 
@@ -423,7 +427,11 @@ pub struct AccessorySolver<'a> {
     definitions: &'a [&'a AccessorySetDefinition],
     stats: &'a StatCatalogue,
     query: AccessoryGeneratorQuery,
+    /// The dimensions of the solver: the query's criteria (the first `filters`) and then the extra
+    /// ones the sort keys read. Only the criteria take part in satisfaction, relevance and pruning.
     criteria: Vec<Resolved>,
+    filters: usize,
+    sort: SortPlan,
     sets: Vec<SetData<'a>>,
     /// Candidates per slot in canonical order.
     slots: [Vec<Candidate>; DEPTH],
@@ -541,7 +549,7 @@ impl Sums {
 
 /// What the solver knows about a complete loadout of active pairs.
 struct Final {
-    totals: [f64; MAX_CRITERIA],
+    totals: [f64; MAX_DIMS],
     mask: u32,
     /// Global id of the full-set bonus, `NONE` when it is not active.
     full: u32,
@@ -551,7 +559,7 @@ struct Final {
 struct PKey {
     outs: [u32; UNITS],
     full: u32,
-    totals: [i64; MAX_CRITERIA],
+    totals: [i64; MAX_DIMS],
 }
 
 /// Which part of the space a walk covers.
@@ -659,6 +667,18 @@ impl<'a> AccessorySolver<'a> {
         definitions: &'a [&'a AccessorySetDefinition],
         stats: &'a StatCatalogue,
     ) -> Solved<Self> {
+        Self::new_sorted(query, &[], pool, definitions, stats)
+    }
+    /// The same, listing the results in the order of `sort` (see `sort_order`). The sort never
+    /// changes which loadouts satisfy the query, only how they are listed; with no keys it is
+    /// exactly `new`.
+    pub fn new_sorted(
+        query: &AccessoryGeneratorQuery,
+        sort: &[SortKey],
+        pool: &[AccessorySelection],
+        definitions: &'a [&'a AccessorySetDefinition],
+        stats: &'a StatCatalogue,
+    ) -> Solved<Self> {
         validate(&query.criteria).map_err(|e| GeneratorError::InvalidCriteria(e.0))?;
         if query.criteria.len() > MAX_CRITERIA {
             return Err(GeneratorError::InvalidCriteria(format!(
@@ -677,7 +697,7 @@ impl<'a> AccessorySolver<'a> {
                 full_index.insert((stat.clone(), kind.clone()), next);
             }
         }
-        let criteria = query
+        let mut criteria = query
             .criteria
             .iter()
             .map(|c| {
@@ -689,9 +709,12 @@ impl<'a> AccessorySolver<'a> {
                 })
             })
             .collect::<Solved<Vec<_>>>()?;
+        let filters = criteria.len();
+        let sort_plan = SortPlan::resolve(sort, &mut criteria, &kinds_query, stats)?;
         let n = criteria.len();
+        // Relevance reads the query's criteria only: a sort dimension never makes a set relevant.
         let favorable_of = |t: &Tally| {
-            criteria.iter().enumerate().any(|(i, c)| {
+            criteria[..filters].iter().enumerate().any(|(i, c)| {
                 t.mask & (1 << i) != 0 && moves_favorably(c.criterion.comparator, t.values[i])
             })
         };
@@ -1086,6 +1109,8 @@ impl<'a> AccessorySolver<'a> {
             stats,
             query: query.clone(),
             criteria,
+            filters,
+            sort: sort_plan,
             sets,
             pool_size: unique.len(),
             slots,
@@ -1147,7 +1172,7 @@ impl<'a> AccessorySolver<'a> {
     }
     /// How each criterion's total is formed in this pool and source, in query order.
     pub fn criterion_classes(&self) -> &[CriterionClass] {
-        &self.criterion_class
+        &self.criterion_class[..self.filters]
     }
     /// Physical active pairs of each unit (Force, Chakra, Agility, Power) and the classes they fold
     /// into. For tests and statistics.
@@ -1255,8 +1280,22 @@ impl<'a> AccessorySolver<'a> {
     /// of finding and ordering the Structural Combinations: pages are then expanded from it by
     /// `combinations_slice` without walking again. The walk, its work cap and its order are the
     /// ones `combinations_page` always used.
+    /// The same ranking, but only when the whole query fit in the work cap: `None` when it did not,
+    /// instead of the partial one `rank` would keep. A sorted listing uses it so that an order that
+    /// needs more work than the cap allows is reported rather than silently dropping combinations
+    /// (an order must never change which results are listed).
+    pub fn rank_exact(&self) -> Solved<Option<StructuralRanking>> {
+        let raw = self.rank_structures(true)?;
+        if !raw.complete {
+            return Ok(None);
+        }
+        Ok(Some(self.compact(raw)))
+    }
     pub fn rank(&self) -> Solved<StructuralRanking> {
-        let raw = self.rank_structures()?;
+        let raw = self.rank_structures(false)?;
+        Ok(self.compact(raw))
+    }
+    fn compact(&self, raw: Ranking) -> StructuralRanking {
         let mut entries: Vec<RankedStructure> = raw
             .order
             .iter()
@@ -1266,12 +1305,12 @@ impl<'a> AccessorySolver<'a> {
             })
             .collect();
         entries.shrink_to_fit();
-        Ok(StructuralRanking {
+        StructuralRanking {
             entries,
             complete: raw.complete,
             stats: raw.stats,
             shape: self.shape(),
-        })
+        }
     }
 
     /// The Structural Combinations at positions `start..end` of a ranking made by `rank`, each with
@@ -1451,7 +1490,7 @@ impl<'a> AccessorySolver<'a> {
         let mut dp = Dp::new(self, self.profile_cap, AccessorySearchStats::default());
         let state = dp.state_of_path(&path)?;
         let eval = dp.finish(&state)?;
-        Ok((0..self.criteria.len())
+        Ok((0..self.filters)
             .map(|i| (eval.mask & (1 << i) != 0).then_some(eval.totals[i]))
             .collect())
     }
@@ -1523,7 +1562,7 @@ impl<'a> AccessorySolver<'a> {
         Ok(structure)
     }
     fn pkey(&self, state: &DpKey, eval: &Final) -> PKey {
-        let mut totals = [NO_TOTAL; MAX_CRITERIA];
+        let mut totals = [NO_TOTAL; MAX_DIMS];
         for (i, v) in eval.totals[..self.criteria.len()].iter().enumerate() {
             if eval.mask & (1 << i) != 0 {
                 totals[i] = fixed(*v);
@@ -1638,7 +1677,7 @@ impl<'a> AccessorySolver<'a> {
                 self.sets[set].full_base + bonus as u32
             }
         };
-        let mut totals = [NO_TOTAL; MAX_CRITERIA];
+        let mut totals = [NO_TOTAL; MAX_DIMS];
         for (slot, total) in totals.iter_mut().zip(&key.totals) {
             *slot = total.unwrap_or(NO_TOTAL);
         }
@@ -1652,10 +1691,14 @@ impl<'a> AccessorySolver<'a> {
     /// total (negated), `<=`/`<` the smaller, `=` states no preference (0) and a criterion nothing
     /// contributed to comes last. Match ALL and ANY decide which loadouts exist at all; they never
     /// weight a criterion.
-    fn query_vector(&self, total: impl Fn(usize) -> Option<i64>) -> [i64; MAX_CRITERIA] {
-        let mut vector = [0i64; MAX_CRITERIA];
-        for (i, resolved) in self.criteria.iter().enumerate() {
-            vector[i] = match total(i) {
+    fn query_vector(&self, total: impl Fn(usize) -> Option<i64>) -> [i64; ORDER_WIDTH] {
+        let mut vector = [0i64; ORDER_WIDTH];
+        // The sort keys first, then the criteria exactly as they always ordered the listing.
+        let keys = self.sort.len();
+        self.sort.fill(&mut vector[..keys], &total);
+        for (i, resolved) in self.criteria[..self.filters].iter().enumerate() {
+            let at = keys + i;
+            vector[at] = match total(i) {
                 None => i64::MAX,
                 Some(value) => match resolved.criterion.comparator {
                     Comparator::Gte | Comparator::Gt => -value,
@@ -1666,7 +1709,7 @@ impl<'a> AccessorySolver<'a> {
         }
         vector
     }
-    fn eval_vector(&self, eval: &Final) -> [i64; MAX_CRITERIA] {
+    fn eval_vector(&self, eval: &Final) -> [i64; ORDER_WIDTH] {
         self.query_vector(|i| (eval.mask & (1 << i) != 0).then(|| fixed(eval.totals[i])))
     }
     fn profile_order(&self, key: &PKey) -> ProfileOrder {
@@ -1700,8 +1743,8 @@ impl<'a> AccessorySolver<'a> {
             mask & (1 << i) != 0 && c.comparator.holds(totals[i], c.value)
         };
         match self.query.match_mode {
-            MatchMode::All => (0..self.criteria.len()).all(holds),
-            MatchMode::Any => (0..self.criteria.len()).any(holds),
+            MatchMode::All => (0..self.filters).all(holds),
+            MatchMode::Any => (0..self.filters).any(holds),
         }
     }
     /// Whether every distinct set of a loadout of active pairs contributes, through an active
@@ -1734,10 +1777,10 @@ impl<'a> AccessorySolver<'a> {
     /// bonus can only be added while every pair placed so far belongs to one set that records one
     /// (`full_of` names that set): once two sets are mixed it is out of reach. Anything uncertain
     /// answers "yes".
-    fn feasible(&self, done: usize, acc: &[f64; MAX_CRITERIA], full_of: Option<usize>) -> bool {
+    fn feasible(&self, done: usize, acc: &[f64; MAX_DIMS], full_of: Option<usize>) -> bool {
         let n = self.criteria.len();
         let mut any = false;
-        for (c, resolved) in self.criteria.iter().enumerate() {
+        for (c, resolved) in self.criteria[..self.filters].iter().enumerate() {
             let Criterion {
                 comparator, value, ..
             } = resolved.criterion;
@@ -1772,7 +1815,7 @@ impl<'a> AccessorySolver<'a> {
     /// with its canonical first loadout and the best query vector any of its loadouts reaches, in
     /// listing order. When the work cap is reached the walk continues first-candidate by
     /// first-candidate (canonical order) and keeps only what it completed: `complete` is false.
-    fn rank_structures(&self) -> Solved<Ranking> {
+    fn rank_structures(&self, exact_only: bool) -> Solved<Ranking> {
         #[cfg(feature = "reference")]
         self.rank_calls
             .fetch_add(1, std::sync::atomic::Ordering::Relaxed);
@@ -1785,11 +1828,13 @@ impl<'a> AccessorySolver<'a> {
             });
         }
         let mut dp = Dp::new(self, self.rank_cap, stats);
-        let mut ranked: FxMap<[u16; UNITS], ([u16; DEPTH], [i64; MAX_CRITERIA])> = FxMap::default();
+        let mut ranked: FxMap<[u16; UNITS], ([u16; DEPTH], [i64; ORDER_WIDTH])> = FxMap::default();
         let whole = dp.forward(Restrict::Nothing, None, false, false)?;
         let complete = if whole.complete {
             dp.collect_ranked(&whole.finals, &mut ranked)?;
             true
+        } else if exact_only {
+            false
         } else {
             dp.restart_budget();
             for candidate in 0..self.slots[0].len() {
@@ -1911,10 +1956,14 @@ impl<'a> AccessorySolver<'a> {
         if !matched || !self.canonical_relevance(&result.ledger) {
             return Ok(None);
         }
+        let sort_values = self
+            .sort
+            .values(&self.criteria, &result.ledger, &|b| self.counts(b));
         Ok(Some(GeneratedLoadout {
             loadout,
             result,
             outcomes,
+            sort_values,
         }))
     }
     /// Whether a ledger entry takes part in the criteria under the chosen source.
@@ -1923,7 +1972,7 @@ impl<'a> AccessorySolver<'a> {
     }
     /// Criterion outcomes from the canonical ledger, in ledger order.
     pub fn outcomes(&self, ledger: &[BuildContribution]) -> Vec<CriterionOutcome> {
-        self.criteria
+        self.criteria[..self.filters]
             .iter()
             .map(|c| {
                 let parts: Vec<ContributionPart> = ledger
@@ -1981,7 +2030,7 @@ impl<'a> AccessorySolver<'a> {
                 pair,
                 b.source.piece_id.is_none() && pair.is_none(),
             );
-            for (i, c) in self.criteria.iter().enumerate() {
+            for (i, c) in self.criteria[..self.filters].iter().enumerate() {
                 if counts_toward(
                     &b.entry.stat_id,
                     &ContributionKind::of(&b.entry),
@@ -1989,15 +2038,14 @@ impl<'a> AccessorySolver<'a> {
                     c.kind.as_ref(),
                 ) {
                     nets.entry(element.clone())
-                        .or_insert_with(|| vec![0.0; self.criteria.len()])[i] += b.entry.value;
+                        .or_insert_with(|| vec![0.0; self.filters])[i] += b.entry.value;
                 }
             }
         }
         used.iter().all(|set| {
             nets.iter().any(|((owner, ..), values)| {
                 owner == set
-                    && self
-                        .criteria
+                    && self.criteria[..self.filters]
                         .iter()
                         .zip(values)
                         .any(|(c, v)| moves_favorably(c.criterion.comparator, *v))
@@ -2165,9 +2213,9 @@ impl<'s, 'a> Dp<'s, 'a> {
         }
     }
     /// Piece sums and the bonuses chosen so far, per criterion (for the safe bound).
-    fn partial(&self, key: &DpKey, done: usize) -> [f64; MAX_CRITERIA] {
+    fn partial(&self, key: &DpKey, done: usize) -> [f64; MAX_DIMS] {
         let s = self.s;
-        let mut acc = [0.0f64; MAX_CRITERIA];
+        let mut acc = [0.0f64; MAX_DIMS];
         let (values, _) = &self.sums.entries[key.sums as usize];
         for (j, c) in s.piece_criteria.iter().enumerate() {
             acc[*c] = values[j];
@@ -2301,7 +2349,7 @@ impl<'s, 'a> Dp<'s, 'a> {
         let s = self.s;
         let n = s.criteria.len();
         let mut done = Final {
-            totals: [0.0; MAX_CRITERIA],
+            totals: [0.0; MAX_DIMS],
             mask: 0,
             full: NONE,
         };
@@ -2349,7 +2397,7 @@ impl<'s, 'a> Dp<'s, 'a> {
     fn collect_ranked(
         &mut self,
         finals: &Layer,
-        ranked: &mut FxMap<[u16; UNITS], ([u16; DEPTH], [i64; MAX_CRITERIA])>,
+        ranked: &mut FxMap<[u16; UNITS], ([u16; DEPTH], [i64; ORDER_WIDTH])>,
     ) -> Solved<()> {
         for (key, payload) in finals {
             let Some(eval) = self.evaluate(key)? else {

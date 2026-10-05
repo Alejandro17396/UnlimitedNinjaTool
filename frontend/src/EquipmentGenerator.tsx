@@ -18,6 +18,7 @@ import {
   type GeneratorQuery,
   type MatchMode,
   type SemanticOptions,
+  type SortKey,
   type StageProfile,
   type VariantsPage,
 } from "./api";
@@ -38,6 +39,7 @@ import {
   CombinationPager,
   SearchNotices,
   SearchPoolContext,
+  SearchSortContext,
   SearchSummary,
   busy,
   count,
@@ -45,6 +47,7 @@ import {
   profilesText,
   upper,
   useSearchPool,
+  useSearchSort,
   variantsText,
   type GeneratorSearch,
   type GeneratorSearchController,
@@ -66,6 +69,14 @@ import {
   type DraftCriterion,
 } from "./SemanticFilters";
 import { useBuilderOptions } from "./useBuilderOptions";
+import {
+  SortOrder,
+  SortValues,
+  describeSort,
+  sortTargets,
+  toSortKeys,
+  type DraftSort,
+} from "./SortOrder";
 import { StatMaximum } from "./StatMaximum";
 import { statMaximumApi } from "./api";
 
@@ -111,6 +122,8 @@ export interface GeneratorSession {
   source: CandidateSource;
   /** The first criterion row is offered once, when the options first arrive. */
   seeded: boolean;
+  /** The order being composed (Order results); empty is the default order. */
+  sort: DraftSort[];
   search?: SearchState;
   /** What is open and which page of variants each profile shows; kept while navigating. */
   ui: GeneratorUi;
@@ -133,6 +146,7 @@ export const emptyGeneratorSession = (): GeneratorSession => ({
   compositions: [...STANDARD_COMPOSITIONS],
   source: ALL_SOURCE,
   seeded: false,
+  sort: [],
   ui: emptyGeneratorUi(),
 });
 
@@ -236,6 +250,20 @@ export function EquipmentGenerator({
   });
   const setUi = (change: (ui: GeneratorUi) => GeneratorUi) =>
     update((s) => ({ ...s, ui: change(s.ui) }));
+  // The same query over the same frozen pool, ranked in another order. It never reads the form:
+  // the criteria edited since Generate are not applied by changing the order.
+  const search = session.search;
+  const resort = (keys: SortKey[]) => {
+    if (!search?.pool) return;
+    void controller.start(
+      search.query,
+      search.pageSize,
+      freshUi,
+      search.source,
+      keys,
+      search.pool.frozen,
+    );
+  };
 
   return (
     <PopoverProvider scope="equipment-generator">
@@ -379,6 +407,7 @@ export function EquipmentGenerator({
                       data.page_size,
                       freshUi,
                       session.source,
+                      toSortKeys(session.sort),
                     )
                   }
                 >
@@ -386,6 +415,20 @@ export function EquipmentGenerator({
                 </button>
               </div>
             </CollapsibleSection>
+            <SortOrder
+              stats={data.stats}
+              options={data.sort}
+              rows={session.sort}
+              onChange={(sort) => update((s) => ({ ...s, sort }))}
+              applied={search?.sort ?? []}
+              hasResults={!!search?.pool}
+              busy={!!search && busy(search)}
+              onApply={() => resort(toSortKeys(session.sort))}
+              onReset={() => {
+                update((s) => ({ ...s, sort: [] }));
+                if (search?.pool && search.sort.length) resort([]);
+              }}
+            />
             <Results
               options={data}
               search={session.search}
@@ -449,7 +492,14 @@ function Results({
       <FrozenPoolNote pool={search.pool} />
       <p className="muted generator-levels">{t("egLevels")}</p>
       <p className="muted generator-order" data-testid="combinations-order">
-        {t("egOrderCombinations")}
+        {search.sort.length
+          ? tf("soOrderCombinations", {
+              order: describeSort(
+                search.sort,
+                sortTargets(options.stats, options.sort.groups),
+              ),
+            })
+          : t("egOrderCombinations")}
       </p>
       <SearchSummary search={search} />
       <SearchNotices
@@ -470,27 +520,32 @@ function Results({
                   ui: emptyGeneratorUi(),
                 }),
                 search.source,
+                search.sort,
+                search.intendedPool,
               )
         }
       />
       {pager}
       <SearchPoolContext.Provider value={search.pool?.frozen}>
-        <ol className="generated-list" start={first}>
-          {visible.map((combination, index) => (
-            <CombinationCard
-              key={combination.id}
-              combination={combination}
-              query={search.query}
-              number={first + index}
-              pageSize={VARIANTS_PAGE_SIZE}
-              options={semantic}
-              builderDraft={builderDraft}
-              onOpenInBuilder={onOpenInBuilder}
-              ui={ui}
-              setUi={setUi}
-            />
-          ))}
-        </ol>
+        <SearchSortContext.Provider value={search.sort}>
+          <ol className="generated-list" start={first}>
+            {visible.map((combination, index) => (
+              <CombinationCard
+                key={combination.id}
+                combination={combination}
+                query={search.query}
+                number={first + index}
+                pageSize={VARIANTS_PAGE_SIZE}
+                options={semantic}
+                builderDraft={builderDraft}
+                onOpenInBuilder={onOpenInBuilder}
+                ordered={search.sort.length > 0}
+                ui={ui}
+                setUi={setUi}
+              />
+            ))}
+          </ol>
+        </SearchSortContext.Provider>
       </SearchPoolContext.Provider>
       {pager}
     </section>
@@ -532,14 +587,15 @@ function useVariantsPage(
     error?: string;
   }>({ status: "idle" });
   const [attempt, setAttempt] = useState(0);
-  // The pool the search froze: variants never leave it.
+  // The pool the search froze and the order it was ranked by: variants never leave either.
   const pool = useSearchPool();
+  const sort = useSearchSort();
   useEffect(() => {
     if (!enabled || !pool) return;
     let current = true;
     setState((s) => ({ ...s, status: "loading", error: undefined }));
     equipmentGeneratorApi
-      .variants({ query, pool, profile: profile.key, page, limit: size })
+      .variants({ query, sort, pool, profile: profile.key, page, limit: size })
       .then((data) => {
         if (current) setState({ data, status: "idle" });
       })
@@ -554,7 +610,7 @@ function useVariantsPage(
     return () => {
       current = false;
     };
-  }, [profile.key, query, pool, page, size, enabled, attempt]);
+  }, [profile.key, query, sort, pool, page, size, enabled, attempt]);
   return { ...state, retry: () => setAttempt((n) => n + 1) };
 }
 
@@ -579,6 +635,7 @@ function CombinationCard({
   options,
   builderDraft,
   onOpenInBuilder,
+  ordered,
   ui,
   setUi,
 }: {
@@ -589,6 +646,8 @@ function CombinationCard({
   options: SemanticOptions;
   builderDraft: EquipmentLoadout;
   onOpenInBuilder: (loadout: EquipmentLoadout) => void;
+  /** The results were ranked by an order of the user's, not the default one. */
+  ordered: boolean;
 } & UiProps) {
   const state = ui.combinations[combination.id] ?? {
     open: false,
@@ -679,6 +738,7 @@ function CombinationCard({
                 </li>
               ))}
             </ul>
+            <SortValues values={profiles[0].representative.sort_values} />
           </div>
         )}
         <p
@@ -701,7 +761,7 @@ function CombinationCard({
         <section className="stage-profiles" aria-label={t("egProfilesTitle")}>
           <p className="muted">{t("egProfilesHint")}</p>
           <p className="muted" data-testid="profiles-order">
-            {t("egProfilesOrder")}
+            {t(ordered ? "soProfilesOrder" : "egProfilesOrder")}
           </p>
           {selected && (
             <>
@@ -886,6 +946,7 @@ function ProfileRow({
             </li>
           ))}
         </ul>
+        <SortValues values={representative.sort_values} />
         {summary.has_tradeoffs && <p className="muted">{t("egTradeoffs")}</p>}
       </div>
       <button

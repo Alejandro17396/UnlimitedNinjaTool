@@ -29,6 +29,7 @@ const answer = (page: number): SearchPage => ({
   page_count: PAGES,
   total_combinations: PAGES * 10 - 4,
   order_complete: false,
+  order: { requested: false, applied: true, reason: null },
   combinations: [],
   counts: { combinations: 0, profiles: 0, variants: 0, complete: true },
   stats: { states_processed: 1, empty_slots: [] },
@@ -78,6 +79,7 @@ it("renders a pager of two buttons and a counter, never a control per page", () 
   const search = {
     generation: 1,
     query: { n: 1 },
+    sort: [],
     source: { type: "ALL" },
     pool: allPool(),
     session: "s-1",

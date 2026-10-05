@@ -72,6 +72,7 @@ use super::semantic_filter::{
     aggregable, collect_entry_kinds, counts_toward, equipment_contribution_kinds, resolve_kind,
     validate,
 };
+use super::sort_order::{MAX_DIMS, ORDER_WIDTH, SortKey, SortPlan, SortValue};
 use super::*;
 use serde::Deserialize;
 use std::collections::HashMap;
@@ -108,6 +109,8 @@ pub struct GeneratorQuery {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum GeneratorError {
     InvalidCriteria(String),
+    /// A sort key the definitions cannot resolve, or too many of them.
+    InvalidSort(String),
     /// A pool entry the shared selection check refuses (`index` is its position in the input).
     InvalidPool {
         index: usize,
@@ -126,6 +129,7 @@ impl GeneratorError {
     pub fn code(&self) -> &'static str {
         match self {
             Self::InvalidCriteria(_) => "INVALID_CRITERIA",
+            Self::InvalidSort(_) => "INVALID_SORT",
             Self::InvalidPool { .. } => "INVALID_POOL",
             Self::InvalidCursor(_) => "INVALID_CURSOR",
             Self::InvalidLimit(_) => "INVALID_LIMIT",
@@ -139,6 +143,7 @@ impl std::fmt::Display for GeneratorError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::InvalidCriteria(m)
+            | Self::InvalidSort(m)
             | Self::InvalidCursor(m)
             | Self::InvalidLimit(m)
             | Self::InvalidPage(m)
@@ -167,6 +172,10 @@ pub struct GeneratedLoadout {
     pub result: EquipmentBuildResult,
     /// One per criterion, in query order, computed from `result.ledger`.
     pub outcomes: Vec<CriterionOutcome>,
+    /// The value each sort key reads from this loadout, in the order of the keys (`None`: nothing
+    /// contributes to it). Empty without sort keys. Display only: the order uses the search's own
+    /// fixed-point totals.
+    pub sort_values: Vec<SortValue>,
 }
 
 /// What a call did, in the units of the state-aggregation solver (M8 counted placements).
@@ -216,7 +225,7 @@ impl SearchStats {
 /// stage ranks), which every listing adds so the same query always lists the same sequence.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct VariantOrder {
-    pub criteria: [i64; MAX_CRITERIA],
+    pub criteria: [i64; ORDER_WIDTH],
     pub stages: [u8; DEPTH],
 }
 /// Where a stage sits in the progression, for ordering only: the domain's rank
@@ -243,17 +252,17 @@ pub fn progression_level(stage: &Stage) -> u8 {
 ///    totals: a fixed key so the same query always lists the same sequence.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 struct ProfileOrder {
-    criteria: [i64; MAX_CRITERIA],
+    criteria: [i64; ORDER_WIDTH],
     progression: [u8; MAX_ACTIVE],
     canonical: [(u16, u8, u8); MAX_ACTIVE],
-    totals: [i64; MAX_CRITERIA],
+    totals: [i64; MAX_DIMS],
 }
 /// The listing order of the Structural Combinations of a query (ascending): the best query vector
 /// any of its loadouts reaches, then the canonical structural key. Nothing else takes part: not
 /// stages, not reincarnated pieces, not the number of profiles or variants.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 struct CombinationOrder {
-    criteria: [i64; MAX_CRITERIA],
+    criteria: [i64; ORDER_WIDTH],
     structure: SKey,
 }
 /// A window of the Concrete Variants of one Stage Profile in their listing order.
@@ -531,7 +540,11 @@ pub struct EquipmentSolver<'a> {
     definitions: &'a [&'a EquipmentSetDefinition],
     stats: &'a StatCatalogue,
     mode: MatchMode,
+    /// The dimensions of the solver: the query's criteria (the first `filters`) and then the extra
+    /// ones the sort keys read. Only the criteria take part in satisfaction and pruning.
     criteria: Vec<Resolved>,
+    filters: usize,
+    sort: SortPlan,
     /// Normalized composition signatures to keep; empty means all.
     compositions: Vec<Vec<usize>>,
     sets: Vec<SetData<'a>>,
@@ -788,7 +801,7 @@ impl SetMemo {
 
 /// What the solver knows about a complete loadout: exact totals and the bonuses it activates.
 struct Final {
-    totals: [f64; MAX_CRITERIA],
+    totals: [f64; MAX_DIMS],
     mask: u32,
     /// Active bonuses as (set index, bonus index).
     active: [(u16, u16); MAX_EVAL_ACTIVE],
@@ -811,8 +824,9 @@ struct PKey {
     structure: SKey,
     /// (set index, bonus index), by set then threshold, padded with `(u16::MAX, u16::MAX)`.
     active: [(u16, u16); MAX_ACTIVE],
-    /// One per criterion (fixed point, six decimals); `NO_TOTAL` when nothing contributed.
-    totals: [i64; MAX_CRITERIA],
+    /// One per dimension: the criteria, then the extra ones the sort keys read (fixed point, six
+    /// decimals); `NO_TOTAL` when nothing contributed.
+    totals: [i64; MAX_DIMS],
 }
 /// Pieces per set a structural combination asks for, indexed by set.
 fn target_of(structure: &SKey, sets: usize) -> Vec<u8> {
@@ -898,6 +912,18 @@ impl<'a> EquipmentSolver<'a> {
         definitions: &'a [&'a EquipmentSetDefinition],
         stats: &'a StatCatalogue,
     ) -> Solved<Self> {
+        Self::new_sorted(query, &[], pool, definitions, stats)
+    }
+    /// The same, listing the results in the order of `sort` (see `sort_order`). The sort never
+    /// changes which loadouts satisfy the query, only how they are listed; with no keys it is
+    /// exactly `new`.
+    pub fn new_sorted(
+        query: &GeneratorQuery,
+        sort: &[SortKey],
+        pool: &[EquipmentSelection],
+        definitions: &'a [&'a EquipmentSetDefinition],
+        stats: &'a StatCatalogue,
+    ) -> Solved<Self> {
         validate(&query.criteria).map_err(|e| GeneratorError::InvalidCriteria(e.0))?;
         if query.criteria.len() > MAX_CRITERIA {
             return Err(GeneratorError::InvalidCriteria(format!(
@@ -928,7 +954,7 @@ impl<'a> EquipmentSolver<'a> {
                 full_index.insert((stat.clone(), kind.clone()), next);
             }
         }
-        let criteria = query
+        let mut criteria = query
             .criteria
             .iter()
             .map(|c| {
@@ -940,6 +966,8 @@ impl<'a> EquipmentSolver<'a> {
                 })
             })
             .collect::<Solved<Vec<_>>>()?;
+        let filters = criteria.len();
+        let sort_plan = SortPlan::resolve(sort, &mut criteria, &kinds, stats)?;
 
         // Validity is the shared check's; sorting and de-duplicating give the canonical order.
         let mut unique: BTreeMap<(ContentId, PieceId, u32), (EquipmentSlot, EquipmentSelection)> =
@@ -1090,7 +1118,8 @@ impl<'a> EquipmentSolver<'a> {
         let mut bound_at: Vec<Vec<u32>> = vec![];
         let mut fresh_hi = vec![];
         let mut fresh_lo = vec![];
-        for c in 0..n {
+        // The sort dimensions are exempt from the pruning bounds: they never decide validity.
+        for c in 0..filters {
             let mut bounds = vec![];
             for (set, data) in sets.iter().enumerate() {
                 let (mut up, mut down) = ([0.0f64; 3], [0.0f64; 3]);
@@ -1214,6 +1243,8 @@ impl<'a> EquipmentSolver<'a> {
             stats,
             mode: query.match_mode,
             criteria,
+            filters,
+            sort: sort_plan,
             compositions,
             sets,
             pool_size: unique.len(),
@@ -1275,7 +1306,7 @@ impl<'a> EquipmentSolver<'a> {
     }
     /// How each criterion's total is formed in this pool, in query order.
     pub fn criterion_classes(&self) -> &[CriterionClass] {
-        &self.criterion_class
+        &self.criterion_class[..self.filters]
     }
     /// The sets (by id, in solver order) whose classes the DP would try for slot `depth` (0 the
     /// weapon, 5 the belt) from a state that holds `present` pieces per set: only the sets the
@@ -1404,8 +1435,22 @@ impl<'a> EquipmentSolver<'a> {
     /// of finding and ordering the Structural Combinations: pages are then expanded from it by
     /// `combinations_slice` without walking again. The walk, its work cap and its order are the
     /// ones `combinations_page` always used.
+    /// The same ranking, but only when the whole query fit in the work cap: `None` when it did not,
+    /// instead of the partial one `rank` would keep. A sorted listing uses it so that an order that
+    /// needs more work than the cap allows is reported rather than silently dropping combinations
+    /// (an order must never change which results are listed).
+    pub fn rank_exact(&self) -> Solved<Option<StructuralRanking>> {
+        let raw = self.rank_structures(true)?;
+        if !raw.complete {
+            return Ok(None);
+        }
+        Ok(Some(self.compact(raw)))
+    }
     pub fn rank(&self) -> Solved<StructuralRanking> {
-        let raw = self.rank_structures()?;
+        let raw = self.rank_structures(false)?;
+        Ok(self.compact(raw))
+    }
+    fn compact(&self, raw: Ranking) -> StructuralRanking {
         let mut entries: Vec<RankedStructure> = raw
             .order
             .iter()
@@ -1415,12 +1460,12 @@ impl<'a> EquipmentSolver<'a> {
             })
             .collect();
         entries.shrink_to_fit();
-        Ok(StructuralRanking {
+        StructuralRanking {
             entries,
             complete: raw.complete,
             stats: raw.stats,
             shape: self.shape(),
-        })
+        }
     }
 
     /// The Structural Combinations at positions `start..end` of a ranking made by `rank`, each with
@@ -1466,7 +1511,7 @@ impl<'a> EquipmentSolver<'a> {
     /// with its canonical first loadout and the best query vector any of its loadouts reaches, in
     /// listing order. When the work cap is reached the walk continues slot-candidate by
     /// slot-candidate (canonical order) and keeps only what it completed: `complete` is false.
-    fn rank_structures(&self) -> Solved<Ranking> {
+    fn rank_structures(&self, exact_only: bool) -> Solved<Ranking> {
         #[cfg(feature = "reference")]
         self.rank_calls
             .fetch_add(1, std::sync::atomic::Ordering::Relaxed);
@@ -1479,11 +1524,13 @@ impl<'a> EquipmentSolver<'a> {
             });
         }
         let mut dp = Dp::new(self, self.rank_cap, stats);
-        let mut ranked: FxMap<SKey, ([u16; DEPTH], [i64; MAX_CRITERIA])> = FxMap::default();
+        let mut ranked: FxMap<SKey, ([u16; DEPTH], [i64; ORDER_WIDTH])> = FxMap::default();
         let whole = dp.forward(None, None, false)?;
         let complete = if whole.complete {
             dp.collect_ranked(&whole.finals, &mut ranked)?;
             true
+        } else if exact_only {
+            false
         } else {
             dp.restart_budget();
             for candidate in 0..self.slots[0].len() {
@@ -1658,10 +1705,14 @@ impl<'a> EquipmentSolver<'a> {
     /// total (negated), `<=`/`<` the smaller, `=` states no preference (0) and a criterion nothing
     /// contributed to comes last. Match ALL and ANY decide which loadouts exist at all; they never
     /// weight a criterion.
-    fn query_vector(&self, total: impl Fn(usize) -> Option<i64>) -> [i64; MAX_CRITERIA] {
-        let mut vector = [0i64; MAX_CRITERIA];
-        for (i, resolved) in self.criteria.iter().enumerate() {
-            vector[i] = match total(i) {
+    fn query_vector(&self, total: impl Fn(usize) -> Option<i64>) -> [i64; ORDER_WIDTH] {
+        let mut vector = [0i64; ORDER_WIDTH];
+        // The sort keys first, then the criteria exactly as they always ordered the listing.
+        let keys = self.sort.len();
+        self.sort.fill(&mut vector[..keys], &total);
+        for (i, resolved) in self.criteria[..self.filters].iter().enumerate() {
+            let i_at = keys + i;
+            vector[i_at] = match total(i) {
                 None => i64::MAX,
                 Some(value) => match resolved.criterion.comparator {
                     Comparator::Gte | Comparator::Gt => -value,
@@ -1673,7 +1724,7 @@ impl<'a> EquipmentSolver<'a> {
         vector
     }
     /// The query vector of a complete loadout, from the very totals the search compares.
-    fn eval_vector(&self, eval: &Final) -> [i64; MAX_CRITERIA] {
+    fn eval_vector(&self, eval: &Final) -> [i64; ORDER_WIDTH] {
         self.query_vector(|i| (eval.mask & (1 << i) != 0).then(|| fixed(eval.totals[i])))
     }
     /// The `VariantOrder` of a complete loadout.
@@ -1728,7 +1779,7 @@ impl<'a> EquipmentSolver<'a> {
             .map_err(GeneratorError::InvalidCursor)?;
         let mut memo = SetMemo::new(self.sets.len());
         let eval = self.path_eval(&mut memo, &path)?;
-        Ok((0..self.criteria.len())
+        Ok((0..self.filters)
             .map(|i| (eval.mask & (1 << i) != 0).then_some(eval.totals[i]))
             .collect())
     }
@@ -1787,7 +1838,7 @@ impl<'a> EquipmentSolver<'a> {
     /// the bonuses `select_set_bonuses` grants for the stage histogram of each set.
     fn path_eval(&self, memo: &mut SetMemo, path: &[usize; DEPTH]) -> Solved<Final> {
         let n = self.criteria.len();
-        let mut piece = [0.0f64; MAX_CRITERIA];
+        let mut piece = [0.0f64; MAX_DIMS];
         let mut mask = 0;
         for (slot, index) in self.slots.iter().zip(path) {
             let cand = &slot[*index];
@@ -1804,7 +1855,7 @@ impl<'a> EquipmentSolver<'a> {
         &self,
         memo: &mut SetMemo,
         cells: &[u16; DEPTH],
-        piece: &[f64; MAX_CRITERIA],
+        piece: &[f64; MAX_DIMS],
         pmask: u32,
     ) -> Solved<Final> {
         let n = self.criteria.len();
@@ -1885,7 +1936,7 @@ impl<'a> EquipmentSolver<'a> {
                     .required_pieces,
             )
         });
-        let mut totals = [NO_TOTAL; MAX_CRITERIA];
+        let mut totals = [NO_TOTAL; MAX_DIMS];
         for (i, v) in eval.totals[..self.criteria.len()].iter().enumerate() {
             if eval.mask & (1 << i) != 0 {
                 totals[i] = fixed(*v);
@@ -1979,7 +2030,7 @@ impl<'a> EquipmentSolver<'a> {
                     .required_pieces,
             )
         });
-        let mut totals = [NO_TOTAL; MAX_CRITERIA];
+        let mut totals = [NO_TOTAL; MAX_DIMS];
         for (slot, total) in totals.iter_mut().zip(&key.totals) {
             *slot = total.unwrap_or(NO_TOTAL);
         }
@@ -2061,8 +2112,8 @@ impl<'a> EquipmentSolver<'a> {
             mask & (1 << i) != 0 && c.comparator.holds(totals[i], c.value)
         };
         match self.mode {
-            MatchMode::All => (0..self.criteria.len()).all(holds),
-            MatchMode::Any => (0..self.criteria.len()).any(holds),
+            MatchMode::All => (0..self.filters).all(holds),
+            MatchMode::Any => (0..self.filters).any(holds),
         }
     }
     /// Pieces per set, largest first.
@@ -2163,11 +2214,11 @@ impl<'a> EquipmentSolver<'a> {
     /// slot and the bonuses the remaining pieces could still reach at their best stage (a threshold
     /// may also stay inactive, contributing nothing), and below by the mirror image. Anything
     /// uncertain answers "yes".
-    fn feasible(&self, filled: usize, acc: &[f64; MAX_CRITERIA], present: &[(u16, u8)]) -> bool {
+    fn feasible(&self, filled: usize, acc: &[f64; MAX_DIMS], present: &[(u16, u8)]) -> bool {
         let n = self.criteria.len();
         let remaining = DEPTH - filled;
         let mut any = false;
-        for (c, resolved) in self.criteria.iter().enumerate() {
+        for (c, resolved) in self.criteria[..self.filters].iter().enumerate() {
             let Criterion {
                 comparator, value, ..
             } = resolved.criterion;
@@ -2204,15 +2255,17 @@ impl<'a> EquipmentSolver<'a> {
             MatchMode::All => outcomes.iter().all(|o| o.matched),
             MatchMode::Any => outcomes.iter().any(|o| o.matched),
         };
+        let sort_values = self.sort.values(&self.criteria, &result.ledger, &|_| true);
         Ok(matched.then_some(GeneratedLoadout {
             loadout,
             result,
             outcomes,
+            sort_values,
         }))
     }
     /// Criterion outcomes from the canonical ledger, in ledger order.
     pub fn outcomes(&self, ledger: &[BuildContribution]) -> Vec<CriterionOutcome> {
-        self.criteria
+        self.criteria[..self.filters]
             .iter()
             .map(|c| {
                 let parts: Vec<ContributionPart> = ledger
@@ -2417,7 +2470,7 @@ impl<'s, 'a> Dp<'s, 'a> {
                         self.stats.states_pruned += 1;
                         continue;
                     }
-                    let mut acc = [0.0f64; MAX_CRITERIA];
+                    let mut acc = [0.0f64; MAX_DIMS];
                     for (j, c) in s.piece_criteria.iter().enumerate() {
                         acc[*c] = self.sums.entries[sums as usize].0[j];
                     }
@@ -2492,7 +2545,7 @@ impl<'s, 'a> Dp<'s, 'a> {
     /// The totals of a final state.
     fn finish(&mut self, key: &DpKey) -> Solved<Final> {
         let s = self.s;
-        let mut piece = [0.0f64; MAX_CRITERIA];
+        let mut piece = [0.0f64; MAX_DIMS];
         let (values, mask) = &self.sums.entries[key.sums as usize];
         for (j, c) in s.piece_criteria.iter().enumerate() {
             piece[*c] = values[j];
@@ -2519,7 +2572,7 @@ impl<'s, 'a> Dp<'s, 'a> {
     fn collect_ranked(
         &mut self,
         finals: &Layer,
-        ranked: &mut FxMap<SKey, ([u16; DEPTH], [i64; MAX_CRITERIA])>,
+        ranked: &mut FxMap<SKey, ([u16; DEPTH], [i64; ORDER_WIDTH])>,
     ) -> Solved<()> {
         for (key, payload) in finals {
             let eval = self.finish(key)?;

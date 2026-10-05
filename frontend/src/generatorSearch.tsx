@@ -6,7 +6,7 @@ import {
   type Dispatch,
   type SetStateAction,
 } from "react";
-import { errorMessage, type PageCounts } from "./api";
+import { errorMessage, type PageCounts, type SortKey } from "./api";
 import {
   ALL_SOURCE,
   type CandidateSource,
@@ -30,6 +30,10 @@ import { t, tf } from "./i18n";
  * controller below is created by the application too, so a view that is left while its first answer
  * is still being computed does not lose it. This file never ranks, orders or counts anything: it
  * asks for pages, keeps the ones received and shows what Rust answered.
+ *
+ * A search also has an ORDER (`sort`): the keys Rust ranked its results by. The order is part of
+ * the search's identity, never a filter: changing it is another search over the same query and the
+ * same frozen pool, so a page of one order can never be shown for another.
  */
 
 /** What both Generators' search commands answer with, whatever the combination looks like. */
@@ -45,6 +49,11 @@ export interface SearchPage<C = unknown> {
   combinations: C[];
   counts: PageCounts;
   stats: { states_processed: number; empty_slots: string[] };
+  /**
+   * Whether the listing has the order the request asked for. An order that needs more work than a
+   * search may do is not applied (the results keep the default order, never a partial set).
+   */
+  order: { requested: boolean; applied: boolean; reason: string | null };
   /** The pool the search froze when it started; send `pool.frozen` back with later requests. */
   pool: ResolvedPool;
 }
@@ -57,6 +66,12 @@ export interface GeneratorSearch<Q, P extends SearchPage> {
   /** Tells a response of an older search from the current one. */
   generation: number;
   query: Q;
+  /** The order Rust ranked this search by; empty is the default order. */
+  sort: SortKey[];
+  /** Why the order asked for was not applied (the listing then has the default order). */
+  orderNote?: string;
+  /** The pool a re-sort asked for: a retry before the first answer searches exactly this. */
+  intendedPool?: FrozenPool;
   /** The Candidate Source this search was started from (provenance; the pool is `pool`). */
   source: CandidateSource;
   /** The pool the search froze, known from its first answer. Never re-resolved. */
@@ -84,11 +99,15 @@ export interface GeneratorSearch<Q, P extends SearchPage> {
 export interface SearchApi<Q, P extends SearchPage> {
   start: (request: {
     query: Q;
+    sort: SortKey[];
     source: CandidateSource;
+    /** Search exactly this pool (a new order over the same results) instead of resolving `source`. */
+    pool?: FrozenPool;
     limit: number;
   }) => Promise<P>;
   page: (request: {
     query: Q;
+    sort: SortKey[];
     /** The frozen pool of the search, so a rebuilt session keeps its original pool. */
     pool: FrozenPool;
     session: string;
@@ -102,6 +121,9 @@ export const SearchPoolContext = createContext<FrozenPool | undefined>(
   undefined,
 );
 export const useSearchPool = () => useContext(SearchPoolContext);
+/** The order the search a subtree belongs to was ranked by (variants are listed under it too). */
+export const SearchSortContext = createContext<SortKey[]>([]);
+export const useSearchSort = () => useContext(SearchSortContext);
 
 /**
  * Starts searches and moves between their pages. Create it where the session lives (the
@@ -125,13 +147,18 @@ export function useGeneratorSearch<
       ),
     [update],
   );
-  /** Generate: the latest search wins, whatever the previous one was doing. */
+  /**
+   * Generate: the latest search wins, whatever the previous one was doing. `sort` is the order of
+   * the listing; with `pool` the same results are searched in another order over exactly that pool.
+   */
   const start = useCallback(
     async (
       query: Q,
       pageSize: number,
       fresh?: (session: S) => S,
       source: CandidateSource = ALL_SOURCE,
+      sort: SortKey[] = [],
+      pool?: FrozenPool,
     ) => {
       const gen = ++generation.current;
       update((session) => ({
@@ -139,6 +166,8 @@ export function useGeneratorSearch<
         search: {
           generation: gen,
           query,
+          sort,
+          intendedPool: pool,
           source,
           session: "",
           pageSize,
@@ -152,9 +181,18 @@ export function useGeneratorSearch<
         },
       }));
       try {
-        const page = await api.start({ query, source, limit: pageSize });
+        const page = await api.start({
+          query,
+          sort,
+          source,
+          pool,
+          limit: pageSize,
+        });
         patch(gen, (search) => ({
           ...search,
+          // The order the listing really has: an order that could not be applied leaves none.
+          sort: page.order.applied ? search.sort : [],
+          orderNote: page.order.reason ?? undefined,
           pool: page.pool,
           session: page.session,
           pages: { 1: page },
@@ -202,6 +240,7 @@ export function useGeneratorSearch<
       api
         .page({
           query: search.query,
+          sort: search.sort,
           pool: search.pool!.frozen,
           session: search.session,
           page,
@@ -245,6 +284,8 @@ export interface GeneratorSearchController<
     pageSize: number,
     fresh?: (session: S) => S,
     source?: CandidateSource,
+    sort?: SortKey[],
+    pool?: FrozenPool,
   ) => Promise<void>;
   go: (search: GeneratorSearch<Q, P>, page: number) => void;
 }
@@ -401,6 +442,11 @@ export function SearchNotices<Q, P extends SearchPage>({
       <p role="status" className="generator-status">
         {status}
       </p>
+      {search.orderNote && (
+        <p role="note" className="notice" data-testid="order-not-applied">
+          {search.orderNote}
+        </p>
+      )}
       {answered && !search.orderComplete && (
         <p role="note" className="notice" data-testid="order-partial">
           {t("egOrderPartial")}

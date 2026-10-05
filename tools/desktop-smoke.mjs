@@ -368,6 +368,110 @@ test(
 );
 
 test(
+  "real desktop: Sort Results re-rank the same results and Ninja Maximum opens its witness",
+  { timeout: 180_000 },
+  async () => {
+    const data = join(suite, "sort-and-ninja-maximum");
+    const app = await start(data, "sort-and-ninja-maximum");
+    try {
+      const page = app.page;
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      const before = await readFile(join(data, "catalogue.sqlite"));
+
+      // Equipment Generator: Generate, then order the same results.
+      await page
+        .getByRole("button", { name: "Equipment Generator", exact: true })
+        .click();
+      await page
+        .getByLabel("Stat 1", { exact: true })
+        .selectOption("stat:damage_rate");
+      await page.getByLabel("Value 1", { exact: true }).fill("0");
+      await page
+        .getByRole("button", { name: "Generate combinations", exact: true })
+        .click();
+      const results = page.getByRole("region", {
+        name: "Generated combinations",
+      });
+      await expect(results.getByTestId("result-counts")).toContainText(
+        "Structural Combination",
+      );
+      const total = await results.getByTestId("result-counts").innerText();
+      const order = page.getByRole("region", { name: "Order results" });
+      await order.getByRole("button", { name: /Order results/ }).click();
+      await order
+        .getByRole("button", { name: "Add sort", exact: true })
+        .click();
+      await order.getByLabel("Direction 1").selectOption("ASC");
+      // Composing the order does not search: the results are still the default order.
+      await expect(order.getByTestId("sort-status")).toContainText(
+        "not applied yet",
+      );
+      await order
+        .getByRole("button", { name: "Apply order", exact: true })
+        .click();
+      await expect(order.getByTestId("sort-status")).toContainText(
+        "Applied order:",
+      );
+      // Rust re-ranked the same query over the same pool: the same results, in another order.
+      await expect(results.getByTestId("result-counts")).toContainText(
+        total.split("\n")[0].split(" · ")[0],
+      );
+      await expect(results.getByTestId("combinations-order")).toContainText(
+        "chosen order",
+      );
+      await order
+        .getByRole("button", { name: "Reset to default", exact: true })
+        .click();
+      await expect(order.getByTestId("sort-status")).toContainText(
+        "Default order",
+      );
+      await page.screenshot({ path: join(suite, "sort-results.png") });
+
+      // Ninja Generator: the exact maximum without any threshold, then its witness in the Builder.
+      await page
+        .getByRole("button", { name: "Ninja Generator", exact: true })
+        .click();
+      await page
+        .getByRole("button", { name: "Add criterion", exact: true })
+        .click();
+      await page
+        .getByLabel("Stat 1", { exact: true })
+        .selectOption("stat:damage_rate");
+      await page
+        .getByRole("button", { name: /Find maximum for Damage Rate/ })
+        .click();
+      const maximum = page.getByRole("region", { name: "Single-stat maximum" });
+      await expect(maximum).toContainText("Maximum in this universe:", {
+        timeout: 120_000,
+      });
+      await expect(
+        maximum.getByTestId("ninja-maximum-breakdown"),
+      ).toContainText("Ninja");
+      await expect(maximum.getByTestId("ninja-maximum-witness")).toContainText(
+        "Reached by",
+      );
+      await maximum.scrollIntoViewIfNeeded();
+      await page.screenshot({ path: join(suite, "ninja-maximum.png") });
+      // Nothing was generated or written: the threshold field is still empty.
+      await expect(page.getByLabel("Value 1", { exact: true })).toHaveValue("");
+      await maximum
+        .getByRole("button", { name: "Open maximum in Ninja Builder" })
+        .click();
+      await expect(
+        page.getByRole("heading", { name: "Ninja Builder", exact: true }),
+      ).toBeVisible();
+      assert.deepEqual(await readFile(join(data, "catalogue.sqlite")), before);
+      assert.deepEqual(app.errors, []);
+      console.log(`Sort and Ninja Maximum screenshots: ${suite}`);
+    } finally {
+      await app.close().catch(() => undefined);
+    }
+  },
+);
+
+test(
   "real desktop: M10 status help preserves parent cards, source text and viewport bounds",
   { timeout: 180_000 },
   async () => {

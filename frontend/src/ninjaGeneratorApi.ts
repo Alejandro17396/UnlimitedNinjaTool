@@ -16,6 +16,9 @@ import type {
   PiecePreview,
   BonusStatus,
   OpponentScope,
+  Comparator,
+  MaximumStatus,
+  SingleStatObjective,
 } from "./api";
 export interface CertifiedCount {
   status: "EXACT" | "PENDING" | "NOT_CERTIFIED" | "INCOMPLETE";
@@ -67,6 +70,57 @@ export interface NinjaQuery {
   accessory_relevance: Relevance;
   match_mode: MatchMode;
   criteria: SemanticCriterion[];
+}
+/**
+ * Ninja Maximum: the exact maximum of one stat over the universe a Ninja Generator query selects,
+ * WITHOUT its requirements (thresholds, ALL/ANY and other criteria are not part of it). The scope is
+ * the query's candidates and nothing else; Rust resolves the Candidate Sources into explicit pools.
+ */
+export interface NinjaMaximumScope {
+  opponent?: OpponentScope | null;
+  ninjas: NinjaQuery["ninjas"];
+  equipment_candidates: CandidateSource;
+  accessory_candidates: CandidateSource;
+  compositions: number[][];
+  accessory_scope: "ACTIVE_PAIRS" | "ALL_COMPLETE";
+  accessory_source: ContributionSource;
+  accessory_relevance: Relevance;
+  /** Direction and type only (never a threshold). Read for Every set contributes; empty: the objective itself. */
+  relevance_criteria: {
+    stat_id: string;
+    kind: string | null;
+    comparator: Comparator;
+  }[];
+}
+export interface NinjaMaximumRequest {
+  objective: SingleStatObjective;
+  scope: NinjaMaximumScope;
+}
+export interface NinjaMaximumResult {
+  status: MaximumStatus;
+  objective: SingleStatObjective;
+  stat_label: string;
+  kind_label: string | null;
+  /** Exact integer units at `scale`, as a decimal string; only with EXACT. */
+  maximum: { units: string } | null;
+  scale: number;
+  maximum_text: string | null;
+  witness: { build: NinjaBuildDraft; evaluation: NinjaBuild } | null;
+  breakdown: { ninja: string; equipment: string; accessories: string } | null;
+  contributions: {
+    origin: "NINJA" | "EQUIPMENT" | "ACCESSORY";
+    label: string;
+    stat: string;
+    value: string;
+    amount: { units: string };
+  }[];
+  scope_label: string;
+  universe: { ninjas: number; contexts: number; examined: number };
+  relevance_basis: "NOT_APPLICABLE" | "CRITERIA" | "OBJECTIVE";
+  /** The numeric contract this engine certifies under (the Ninja engine's binary grid). */
+  precision: string;
+  reason: string | null;
+  elapsed_ms: number;
 }
 export interface NinjaResult {
   ninja_id: string;
@@ -204,6 +258,10 @@ export const ninjaGeneratorApi = {
     invoke<NinjaBuild>("inspect_generated_ninja_build", {
       request: { session_id, family_id, profile_id, offset },
     }),
+};
+export const ninjaMaximumApi = {
+  find: (request: NinjaMaximumRequest) =>
+    invoke<NinjaMaximumResult>("maximize_ninja_stat", { request }),
 };
 export function countText(count: CertifiedCount) {
   return count.status === "EXACT" && count.value !== null

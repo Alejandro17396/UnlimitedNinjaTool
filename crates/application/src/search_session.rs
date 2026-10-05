@@ -10,7 +10,10 @@
 //! session identifiers and the page DTO both Generators answer with. Nothing here is persisted,
 //! cached between runs or kept as history. A session is an optimization, never a dependency: a
 //! page request that names a session that no longer exists is answered by ranking again.
-use crate::{AppResult, candidate_source::ResolvedPoolDto, equipment_generator::PageCountsDto};
+use crate::{
+    AppResult, candidate_source::ResolvedPoolDto, equipment_generator::PageCountsDto,
+    sort_options::OrderDto,
+};
 use serde::Serialize;
 use std::sync::{
     Arc, Mutex, MutexGuard,
@@ -124,6 +127,15 @@ impl<S> SearchSlot<S> {
         key: String,
         build: impl FnOnce() -> AppResult<S>,
     ) -> AppResult<Arc<SearchEntry<S>>> {
+        self.start_keyed(|| Ok((key, build()?)))
+    }
+    /// The same, for a search whose key is only known once it is built: an order that could not be
+    /// applied leaves a session of the DEFAULT order, which later page requests (that name the order
+    /// the first answer reported) must find under that order's key.
+    pub fn start_keyed(
+        &self,
+        build: impl FnOnce() -> AppResult<(String, S)>,
+    ) -> AppResult<Arc<SearchEntry<S>>> {
         let ticket = {
             let mut state = locked(&self.state);
             state.latest += 1;
@@ -134,7 +146,7 @@ impl<S> SearchSlot<S> {
             return Err(SearchSuperseded.into());
         }
         self.builds.fetch_add(1, Ordering::Relaxed);
-        let value = build()?;
+        let (key, value) = build()?;
         let mut state = locked(&self.state);
         if state.latest != ticket {
             return Err(SearchSuperseded.into());
@@ -205,6 +217,8 @@ pub struct SearchPageDto<C, S> {
     /// false the search reached its work limit: combinations may be MISSING and the order shown is
     /// partial, not proven.
     pub order_complete: bool,
+    /// Whether the listing has the order the request asked for (see `OrderDto`).
+    pub order: OrderDto,
     pub combinations: Vec<C>,
     pub counts: PageCountsDto,
     pub stats: S,
@@ -366,6 +380,17 @@ mod tests {
         let rebuilt = slot.find_or_rebuild("x", "q", || Ok(7)).unwrap();
         assert_eq!(slot.current().unwrap().id, rebuilt.id);
         assert_eq!(slot.builds(), 3);
+    }
+
+    #[test]
+    fn a_session_can_take_its_key_from_what_was_built() {
+        let slot = SearchSlot::<u32>::new("t", Arc::new(ComputeGate::default()));
+        // Asked for key "asked", the build decided the session answers key "effective".
+        let entry = slot
+            .start_keyed(|| Ok(("effective".to_string(), 5)))
+            .unwrap();
+        assert!(slot.find(&entry.id, "effective").is_some());
+        assert!(slot.find(&entry.id, "asked").is_none());
     }
 
     #[test]

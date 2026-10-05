@@ -1000,3 +1000,288 @@ it("does not present uncertified candidates as valid results or certified imposs
     screen.queryByText("No Ninjas with valid builds found for this query."),
   ).not.toBeInTheDocument();
 });
+
+// -- Ninja Maximum ---------------------------------------------------------------------------------
+
+const maximumResult = (over: Record<string, unknown> = {}) => ({
+  status: "EXACT",
+  objective: {
+    stat_id: "stat:damage_rate",
+    kind_id: "ADD_PERCENT_POINTS|ADDITIVE",
+  },
+  stat_label: "Damage Rate",
+  kind_label: "Percent",
+  maximum: { units: "230000000" },
+  scale: 1000000,
+  maximum_text: "230%",
+  witness: { build, evaluation: concreteEvaluation() },
+  breakdown: { ninja: "+85%", equipment: "+45%", accessories: "+100%" },
+  contributions: [
+    {
+      origin: "NINJA",
+      label: "Ninja One · Talent",
+      stat: "Damage Rate",
+      value: "+85%",
+      amount: { units: "85000000" },
+    },
+  ],
+  scope_label: "Ninjas All · Equipment All · Accessories All",
+  universe: { ninjas: 2, contexts: 3, examined: 3 },
+  relevance_basis: "NOT_APPLICABLE",
+  precision: "NINJA_BINARY_GRID_1_64",
+  reason: null,
+  elapsed_ms: 12,
+  ...over,
+});
+function concreteEvaluation(): NinjaBuild {
+  const slot = (label: string, piece: string) => ({
+    slot: label.toUpperCase(),
+    slot_label: label,
+    selection: {
+      set_id: "e",
+      set_name: "Equipment",
+      piece_id: piece,
+      piece_name: `${label} piece`,
+      stage: "R1",
+      stage_label: "R1",
+    },
+    issue: null,
+  });
+  return {
+    status: "VALID",
+    equipment: { slots: [slot("Weapon", "weapon")] },
+    accessories: { slots: [slot("Ring", "ring")] },
+  } as unknown as NinjaBuild;
+}
+const maximumCalls = () =>
+  vi.mocked(invoke).mock.calls.filter((c) => c[0] === "maximize_ninja_stat");
+function mockMaximum(result: unknown = maximumResult()) {
+  vi.mocked(invoke).mockImplementation(async (command) =>
+    command === "maximize_ninja_stat" ? result : [],
+  );
+}
+async function addCriterion(user: ReturnType<typeof userEvent.setup>) {
+  await screen.findByRole("button", { name: "Generate complete builds" });
+  await user.click(screen.getByRole("button", { name: "Add criterion" }));
+}
+const findMaximum = () =>
+  screen.getByRole("button", {
+    name: "Find maximum for Damage Rate · Percent",
+  });
+
+it("finds the exact maximum of a stat over the form's universe WITHOUT its requirements, and changes nothing", async () => {
+  mockMaximum();
+  const user = userEvent.setup();
+  render(<Harness />);
+  await addCriterion(user);
+  // A threshold is typed, but the maximum is asked for the range before choosing one.
+  await user.type(screen.getByLabelText("Value 1"), "130");
+  await user.click(findMaximum());
+  const panel = await screen.findByRole("region", {
+    name: "Single-stat maximum",
+  });
+  expect(
+    await within(panel).findByText("Maximum in this universe: 230%"),
+  ).toBeInTheDocument();
+  expect(
+    within(panel).getByTestId("ninja-maximum-breakdown"),
+  ).toHaveTextContent("Ninja +85% · Equipment +45% · Accessories +100%");
+  expect(within(panel).getByTestId("ninja-maximum-witness")).toHaveTextContent(
+    "Reached by Ninja One · AW1 · FIRE",
+  );
+  expect(within(panel).getByTestId("ninja-maximum-universe")).toHaveTextContent(
+    "2 Ninjas · 3 contexts examined",
+  );
+  expect(within(panel).getByText(/binary grid of 1\/64/)).toBeInTheDocument();
+  // The request is the universe and the objective: no threshold, no ALL/ANY, no criteria.
+  const { request } = maximumCalls()[0][1] as {
+    request: { objective: unknown; scope: Record<string, unknown> };
+  };
+  expect(request.objective).toEqual({
+    stat_id: "stat:damage_rate",
+    kind_id: "ADD_PERCENT_POINTS|ADDITIVE",
+  });
+  expect(request.scope).toEqual({
+    ninjas: {
+      source: { type: "ALL" },
+      roles: [],
+      manual: null,
+      awakenings: ["BASE"],
+      natures: ["NONE"],
+    },
+    equipment_candidates: { type: "ALL" },
+    accessory_candidates: { type: "ALL" },
+    compositions: [[6], [4, 2], [2, 2, 2]],
+    accessory_scope: "ACTIVE_PAIRS",
+    accessory_source: "TOTAL_ACCESSORY",
+    accessory_relevance: "ANY_VALID",
+    relevance_criteria: [],
+  });
+  expect(request.scope).not.toHaveProperty("criteria");
+  expect(request.scope).not.toHaveProperty("match_mode");
+  // It never generates, never writes the threshold and never replaces results.
+  expect(ninjaGeneratorApi.start).not.toHaveBeenCalled();
+  expect(screen.getByLabelText("Value 1")).toHaveValue(130);
+});
+
+it("works before any threshold is typed, and a threshold change keeps the answer while a universe change drops it", async () => {
+  mockMaximum();
+  const user = userEvent.setup();
+  render(<Harness />);
+  await addCriterion(user);
+  await user.click(findMaximum());
+  await screen.findByText("Maximum in this universe: 230%");
+  // A threshold, the comparator or ALL/ANY are not part of the universe.
+  await user.type(screen.getByLabelText("Value 1"), "9");
+  await user.selectOptions(screen.getByLabelText("Comparator 1"), "LTE");
+  await user.selectOptions(screen.getByLabelText("Match requirements"), "ANY");
+  expect(screen.getByText("Maximum in this universe: 230%")).toBeVisible();
+  // Everything that defines the candidates invalidates it.
+  for (const change of [
+    () => user.click(screen.getByLabelText("AW1")),
+    () => user.click(screen.getByLabelText("FIRE")),
+    () =>
+      user.selectOptions(
+        screen.getByRole("combobox", { name: "Accessory scope" }),
+        "ALL_COMPLETE",
+      ),
+    () =>
+      user.selectOptions(
+        screen.getByRole("combobox", { name: "Accessory source" }),
+        "SET_BONUSES",
+      ),
+    () => user.selectOptions(screen.getByLabelText("Ninja role"), "SUPPORT"),
+  ]) {
+    await user.click(findMaximum());
+    await screen.findByText("Maximum in this universe: 230%");
+    await change();
+    expect(
+      screen.queryByText("Maximum in this universe: 230%"),
+    ).not.toBeInTheDocument();
+  }
+});
+
+it("sends the directions of the criteria only for Every set contributes, and an in-flight answer cannot outlive its universe", async () => {
+  let release: (value: unknown) => void = () => {};
+  vi.mocked(invoke).mockImplementation(async (command) =>
+    command === "maximize_ninja_stat"
+      ? new Promise((resolve) => (release = resolve))
+      : [],
+  );
+  const user = userEvent.setup();
+  render(<Harness />);
+  await addCriterion(user);
+  await user.selectOptions(screen.getByLabelText("Comparator 1"), "LTE");
+  await user.selectOptions(
+    screen.getByLabelText("Accessory relevance"),
+    "EVERY_SET_CONTRIBUTES",
+  );
+  await user.click(findMaximum());
+  const request = (
+    maximumCalls()[0][1] as {
+      request: { scope: { relevance_criteria: unknown } };
+    }
+  ).request;
+  expect(request.scope.relevance_criteria).toEqual([
+    { stat_id: "stat:damage_rate", kind: null, comparator: "LTE" },
+  ]);
+  expect(screen.getByRole("status")).toHaveTextContent(
+    "Finding the exact maximum",
+  );
+  // The universe changes while it is being calculated: the late answer is dropped.
+  await user.click(screen.getByLabelText("AW1"));
+  release(maximumResult());
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  expect(
+    screen.queryByText("Maximum in this universe: 230%"),
+  ).not.toBeInTheDocument();
+});
+
+it("says why a maximum cannot be certified instead of showing a value", async () => {
+  const user = userEvent.setup();
+  for (const [status, text] of [
+    [
+      "WORK_LIMIT_EXCEEDED",
+      "The work limit was reached. No exact maximum was certified.",
+    ],
+    ["UNSUPPORTED_OBJECTIVE", /cannot be calculated exactly/],
+    ["NO_COMPATIBLE_CONTRIBUTION", /none has a compatible contribution/],
+    ["NO_VALID_LOADOUT", /No complete build exists in this universe/],
+  ] as const) {
+    mockMaximum(
+      maximumResult({
+        status,
+        maximum: null,
+        maximum_text: null,
+        witness: null,
+        breakdown: null,
+        contributions: [],
+        reason: "Because of the reason of the day.",
+      }),
+    );
+    const { unmount } = render(<Harness />);
+    await addCriterion(user);
+    await user.click(findMaximum());
+    expect(await screen.findByText(text)).toBeInTheDocument();
+    expect(screen.getByText("Because of the reason of the day.")).toBeVisible();
+    expect(screen.queryByText(/Maximum in this universe/)).toBeNull();
+    expect(screen.queryByRole("button", { name: /Open maximum/ })).toBeNull();
+    unmount();
+  }
+});
+
+it("opens the witness in the Ninja Builder, asking first when a different draft is there", async () => {
+  mockMaximum();
+  const user = userEvent.setup();
+  const view = render(<Harness />);
+  await addCriterion(user);
+  await user.click(findMaximum());
+  await user.click(
+    await screen.findByRole("button", {
+      name: "Open maximum in Ninja Builder",
+    }),
+  );
+  expect(opened).toHaveBeenCalledTimes(1);
+  expect(opened.mock.calls[0][0]).toEqual(build);
+  view.unmount();
+  // With a Builder draft in place the existing confirmation protects it.
+  opened.mockClear();
+  const draft = vi.fn();
+  render(
+    <GeneratorWithDraft
+      onOpen={(b) => {
+        draft(b);
+      }}
+    />,
+  );
+  await addCriterion(user);
+  await user.click(findMaximum());
+  await user.click(
+    await screen.findByRole("button", {
+      name: "Open maximum in Ninja Builder",
+    }),
+  );
+  expect(draft).not.toHaveBeenCalled();
+  expect(screen.getByText("Replace Ninja Builder draft?")).toBeInTheDocument();
+  await user.click(
+    screen.getByRole("button", { name: "Open in Ninja Builder" }),
+  );
+  expect(draft).toHaveBeenCalledWith(build);
+});
+function GeneratorWithDraft({
+  onOpen,
+}: {
+  onOpen: (b: NinjaBuildDraft) => void;
+}) {
+  const [s, update] = useState(emptyNinjaGeneratorSession);
+  const c = useNinjaGenerator(update);
+  return (
+    <NinjaGenerator
+      session={s}
+      update={update}
+      controller={c}
+      hasBuilderDraft
+      onOpenInBuilder={onOpen}
+    />
+  );
+}

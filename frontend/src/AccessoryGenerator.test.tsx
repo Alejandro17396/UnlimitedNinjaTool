@@ -261,6 +261,8 @@ const options: AccessoryGeneratorOptions = {
   set_count: 4,
   search_space: 390625,
   max_criteria: 3,
+  sort_bonus: { max_keys: 4, groups: [] },
+  sort_total: { max_keys: 4, groups: [] },
   page_size: 2,
   max_page_size: 50,
   variants_page_size: 6,
@@ -392,6 +394,7 @@ const resultOf = (
 ): AccessoryGeneratedLoadout => ({
   loadout: loadoutOf(n),
   key: `result-${n}`,
+  sort_values: [],
   slots: slotKeys.map((slot, i) => ({
     set_id: setId("Izanami"),
     set_name: "Izanami",
@@ -537,6 +540,7 @@ const pageOf = (
     complete: combinations.every((c) => c.complete),
   },
   order_complete: true,
+  order: { requested: false, applied: true, reason: null },
   stats: stats(),
   pool: allPool("All Accessories"),
   ...over,
@@ -791,6 +795,8 @@ it("asks for the contribution source and the relevance, with their defaults, and
       source: "SET_BONUSES",
       relevance: "ANY_VALID",
     },
+    // The default order: no sort keys.
+    sort: [],
     source: { type: "ALL" },
     limit: 10,
   });
@@ -1546,6 +1552,7 @@ it("shows one variant in canonical order, crosses backend windows and reuses the
         source: "SET_BONUSES",
         relevance: "ANY_VALID",
       }),
+      sort: [],
       profile: keyOf(2, 2),
       page: 1,
       limit: 6,
@@ -1953,6 +1960,7 @@ it("knows the page count from the first answer and pages from one ranking withou
   // The request names the session Rust opened, the same query and the page; no cursor.
   expect(lastRequest()).toEqual({
     query: expect.objectContaining({ source: "SET_BONUSES" }),
+    sort: [],
     session: "session-1",
     page: 2,
     limit: 10,
@@ -2140,4 +2148,111 @@ it("never says the whole pool was searched when the ranking is partial, on any p
   expect(screen.getByTestId("result-counts")).toHaveTextContent(
     "37 Structural Combinations found before the work limit",
   );
+});
+
+// -- Order results (Sort Results) -----------------------------------------------------------------
+
+const orderPanel = () => screen.getByRole("region", { name: "Order results" });
+async function openOrder(user: ReturnType<typeof userEvent.setup>) {
+  const heading = within(orderPanel()).getByRole("button", {
+    name: /Order results/,
+  });
+  if (heading.getAttribute("aria-expanded") === "false")
+    await user.click(heading);
+  return within(orderPanel());
+}
+
+it("applies an order to the results on screen over the same query, source and frozen pool", async () => {
+  const user = userEvent.setup();
+  await openGenerator(user);
+  await generateWith(user);
+  await waitFor(() => expect(cards()).toHaveLength(2));
+  expect(calls("start_accessory_search")).toHaveLength(1);
+  const order = await openOrder(user);
+  await user.click(order.getByRole("button", { name: "Add sort" }));
+  // The first stat on offer under the default source (Set bonuses).
+  expect(
+    (order.getByLabelText("Value to order by 1") as HTMLSelectElement).value,
+  ).toBe("S:stat:attack");
+  await user.selectOptions(order.getByLabelText("Direction 1"), "ASC");
+  expect(calls("start_accessory_search")).toHaveLength(1);
+  // Criteria and relevance edited after Generate are not applied by changing the order.
+  await user.type(screen.getByLabelText("Value 1"), "9");
+  await user.click(order.getByRole("button", { name: "Apply order" }));
+  await waitFor(() => expect(calls("start_accessory_search")).toHaveLength(2));
+  const request = lastRequest() as unknown as {
+    query: { criteria: { value: number }[]; source: string };
+    sort: unknown[];
+    pool: unknown;
+  };
+  expect(request.query.criteria[0].value).toBe(50);
+  expect(request.query.source).toBe("SET_BONUSES");
+  expect(request.pool).toEqual({ type: "ALL" });
+  expect(request.sort).toEqual([
+    {
+      target: { type: "STAT", stat_id: "stat:attack", kind: null },
+      direction: "ASC",
+    },
+  ]);
+  await waitFor(() =>
+    expect(order.getByTestId("sort-status")).toHaveTextContent(
+      "Applied order: Attack ↑",
+    ),
+  );
+  expect(screen.getByTestId("combinations-order")).toHaveTextContent(
+    "Attack ↑",
+  );
+  // Reset goes back to the default order over the same pool.
+  await user.click(order.getByRole("button", { name: "Reset to default" }));
+  await waitFor(() => expect(calls("start_accessory_search")).toHaveLength(3));
+  const reset = lastRequest() as unknown as { sort: unknown[]; pool: unknown };
+  expect(reset.sort).toEqual([]);
+  expect(reset.pool).toEqual({ type: "ALL" });
+});
+
+it("drops the sort rows a contribution source cannot supply, like it does for criteria", async () => {
+  const user = userEvent.setup();
+  await openGenerator(user);
+  const source = screen.getByRole("group", { name: "Contribution source" });
+  await user.click(
+    within(source).getByRole("radio", { name: /Total accessory contribution/ }),
+  );
+  const order = await openOrder(user);
+  await user.click(order.getByRole("button", { name: "Add sort" }));
+  await user.selectOptions(
+    order.getByLabelText("Value to order by 1"),
+    "S:stat:force",
+  );
+  // Force is only on offer when the pieces take part: back to Set bonuses it disappears.
+  await user.click(within(source).getByRole("radio", { name: /Set bonuses/ }));
+  expect(order.queryByLabelText("Value to order by 1")).toBeNull();
+  // The next Generate sends no order for it.
+  await generateWith(user);
+  await waitFor(() => expect(cards()).toHaveLength(2));
+  expect((lastRequest() as unknown as { sort: unknown[] }).sort).toEqual([]);
+});
+
+it("keeps the order a search was ranked by for its pages and its variants", async () => {
+  const user = userEvent.setup();
+  generate = serve(37);
+  await openGenerator(user);
+  await generateWith(user);
+  await waitFor(() => expect(cards()).toHaveLength(10));
+  const order = await openOrder(user);
+  await user.click(order.getByRole("button", { name: "Add sort" }));
+  await user.click(order.getByRole("button", { name: "Apply order" }));
+  await waitFor(() => expect(calls("start_accessory_search")).toHaveLength(2));
+  await user.click(screen.getAllByRole("button", { name: "Next" })[0]);
+  await waitFor(() =>
+    expect(calls("get_accessory_search_page")).toHaveLength(1),
+  );
+  expect((lastRequest() as unknown as { sort: unknown[] }).sort).toHaveLength(
+    1,
+  );
+  const row = await openProfile(user, 0, 0);
+  await waitFor(() => expect(variantRequests().length).toBeGreaterThan(0));
+  expect(
+    (variantRequests()[0] as unknown as { sort: unknown[] }).sort,
+  ).toHaveLength(1);
+  expect(row).toBeTruthy();
 });

@@ -18,6 +18,7 @@ pub mod ninja_build;
 pub mod ninja_filter;
 pub mod ninja_generator;
 pub mod semantic_filter;
+pub mod sort_order;
 pub mod stat_maximum;
 use domain::*;
 use serde::Serialize;

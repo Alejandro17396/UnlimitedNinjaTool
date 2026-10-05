@@ -255,6 +255,17 @@ const options: GeneratorOptions = {
   pool_size: 56,
   search_space: 352947,
   max_criteria: 3,
+  sort: {
+    max_keys: 3,
+    groups: [
+      {
+        group_id: "group:defense",
+        label: "Defense",
+        stat_ids: ["stat:physical_defense", "stat:strategy_defense"],
+        kinds: [{ id: PERCENT, label: "Percentage points", unit: "%" }],
+      },
+    ],
+  },
   page_size: 2,
   max_page_size: 50,
   variants_page_size: 6,
@@ -327,6 +338,7 @@ const resultOf = (
 ): GeneratedLoadout => ({
   loadout: loadoutOf(n),
   key: `result-${n}`,
+  sort_values: [],
   slots: slotNames.map((slot) => ({
     set_id: "equipment_set:izanami",
     set_name: "Izanami",
@@ -473,6 +485,7 @@ const pageOf = (
     complete: combinations.every((c) => c.complete),
   },
   order_complete: true,
+  order: { requested: false, applied: true, reason: null },
   stats: stats(),
   pool: allPool("All Equipment"),
   ...over,
@@ -704,6 +717,8 @@ it("adds and removes criteria, switches ALL/ANY and sends numbers to Rust", asyn
         { stat_id: "stat:hp", kind: FLAT, comparator: "LTE", value: 1200.5 },
       ],
     },
+    // The default order: no sort keys.
+    sort: [],
     source: { type: "ALL" },
     limit: 2,
   });
@@ -970,6 +985,7 @@ it("knows the page count from the first answer and pages from one ranking withou
   // The request names the session Rust opened, the same query and the page; no cursor.
   expect(lastRequest()).toEqual({
     query: expect.objectContaining({ match_mode: "ALL" }),
+    sort: [],
     session: "session-1",
     page: 2,
     limit: 2,
@@ -1619,6 +1635,7 @@ it("goes from a combination to a profile to its concrete variants, one level at 
         match_mode: "ALL",
         compositions: [[6], [4, 2], [2, 2, 2]],
       }),
+      sort: [],
       profile: keyOf(2, 2),
       page: 1,
       limit: 4,
@@ -2350,4 +2367,194 @@ it("falls back to the last page when the page asked for no longer exists", async
     expect(within(pageNav(row)).getByText("Page 5 of 5")).toBeInTheDocument(),
   );
   expect(variantRows(row)).toHaveLength(4);
+});
+
+// -- Order results (Sort Results) -----------------------------------------------------------------
+
+const orderPanel = () => screen.getByRole("region", { name: "Order results" });
+async function openOrder(user: ReturnType<typeof userEvent.setup>) {
+  const heading = within(orderPanel()).getByRole("button", {
+    name: /Order results/,
+  });
+  if (heading.getAttribute("aria-expanded") === "false")
+    await user.click(heading);
+  return within(orderPanel());
+}
+const defenseLowestDesc = {
+  target: {
+    type: "AGGREGATE",
+    group_id: "group:defense",
+    function: "LOWEST",
+    kind: PERCENT,
+  },
+  direction: "DESC",
+};
+
+it("composes an order without searching and applies it explicitly over the same query and the same pool", async () => {
+  const user = userEvent.setup();
+  await openGenerator(user);
+  await generateWith(user);
+  await waitFor(() => expect(cards()).toHaveLength(2));
+  expect(calls("start_equipment_search")).toHaveLength(1);
+  const order = await openOrder(user);
+  // Nothing is asked for until the order is applied: composing it is free.
+  await user.click(order.getByRole("button", { name: "Add sort" }));
+  await user.selectOptions(
+    order.getByLabelText("Value to order by 1"),
+    "L:group:defense",
+  );
+  await user.selectOptions(order.getByLabelText("Direction 1"), "DESC");
+  expect(calls("start_equipment_search")).toHaveLength(1);
+  expect(calls("get_equipment_search_page")).toHaveLength(0);
+  expect(order.getByTestId("sort-status")).toHaveTextContent(
+    "This order is not applied yet",
+  );
+  // The criteria are edited after Generate: applying the order does NOT apply that edit.
+  await user.type(screen.getByLabelText("Value 1"), "9");
+  await user.click(order.getByRole("button", { name: "Apply order" }));
+  await waitFor(() => expect(calls("start_equipment_search")).toHaveLength(2));
+  const request = lastRequest();
+  expect(request.query.criteria[0].value).toBe(50);
+  expect(request.sort).toEqual([defenseLowestDesc]);
+  // Exactly the pool the first answer froze, never a Collection read again.
+  expect(request.pool).toEqual({ type: "ALL" });
+  await waitFor(() =>
+    expect(order.getByTestId("sort-status")).toHaveTextContent(
+      "Applied order: Defense Lowest ↓",
+    ),
+  );
+  expect(screen.getByTestId("combinations-order")).toHaveTextContent(
+    "Defense Lowest ↓",
+  );
+  expect(screen.getByTestId("sort-profiles-note")).toBeInTheDocument();
+  // Pages and variants of this search carry the order they were ranked by.
+  await user.click(screen.getAllByRole("button", { name: "Next" })[0]);
+  await waitFor(() =>
+    expect(calls("get_equipment_search_page")).toHaveLength(1),
+  );
+  expect(lastRequest().sort).toEqual([defenseLowestDesc]);
+  const row = await openProfile(user, 0, 0);
+  await waitFor(() => expect(variantRows(row).length).toBeGreaterThan(0));
+  expect(variantRequests()[0].sort).toEqual([defenseLowestDesc]);
+});
+
+it("resets to the default order with one explicit action and never before", async () => {
+  const user = userEvent.setup();
+  await openGenerator(user);
+  await generateWith(user);
+  await waitFor(() => expect(cards()).toHaveLength(2));
+  const order = await openOrder(user);
+  await user.click(order.getByRole("button", { name: "Add sort" }));
+  await user.click(order.getByRole("button", { name: "Apply order" }));
+  await waitFor(() => expect(calls("start_equipment_search")).toHaveLength(2));
+  expect(lastRequest().sort).toHaveLength(1);
+  await user.click(order.getByRole("button", { name: "Reset to default" }));
+  await waitFor(() => expect(calls("start_equipment_search")).toHaveLength(3));
+  expect(lastRequest().sort).toEqual([]);
+  expect(lastRequest().pool).toEqual({ type: "ALL" });
+  expect(order.queryByLabelText("Value to order by 1")).toBeNull();
+  await waitFor(() =>
+    expect(order.getByTestId("sort-status")).toHaveTextContent(
+      "Default order: your criteria",
+    ),
+  );
+  expect(screen.queryByTestId("sort-profiles-note")).toBeNull();
+  // With nothing to reset the button is off, and nothing was searched again.
+  expect(
+    order.getByRole("button", { name: "Reset to default" }),
+  ).toBeDisabled();
+});
+
+it("sends the composed order with the next Generate and limits its keys to what Rust offers", async () => {
+  const user = userEvent.setup();
+  await openGenerator(user);
+  const order = await openOrder(user);
+  for (let i = 0; i < 3; i++)
+    await user.click(order.getByRole("button", { name: "Add sort" }));
+  // The options say three keys at most.
+  expect(order.getByRole("button", { name: "Add sort" })).toBeDisabled();
+  await user.click(order.getByRole("button", { name: "Remove sort key 3" }));
+  await user.click(order.getByRole("button", { name: "Remove sort key 2" }));
+  // No results yet: Apply is off and the order waits for Generate.
+  expect(order.getByRole("button", { name: "Apply order" })).toBeDisabled();
+  expect(order.getByTestId("sort-status")).toHaveTextContent("No results yet");
+  await user.selectOptions(order.getByLabelText("Direction 1"), "ASC");
+  await generateWith(user);
+  await waitFor(() => expect(cards()).toHaveLength(2));
+  expect(lastRequest().sort).toEqual([
+    {
+      target: { type: "STAT", stat_id: "stat:attack", kind: null },
+      direction: "ASC",
+    },
+  ]);
+  // Priorities move with the arrows.
+  await user.click(order.getByRole("button", { name: "Add sort" }));
+  await user.selectOptions(
+    order.getByLabelText("Value to order by 2"),
+    "H:group:defense",
+  );
+  await user.click(order.getByRole("button", { name: "Move sort key 2 up" }));
+  expect(
+    (order.getByLabelText("Value to order by 1") as HTMLSelectElement).value,
+  ).toBe("H:group:defense");
+});
+
+it("keeps the default order and says so when Rust could not apply the order asked for", async () => {
+  const user = userEvent.setup();
+  const original = vi.mocked(invoke).getMockImplementation()!;
+  vi.mocked(invoke).mockImplementation(async (command, args) => {
+    const result = await original(command, args);
+    const request = (args as { request?: GeneratorSearchRequest }).request;
+    return command === "start_equipment_search" && request?.sort?.length
+      ? {
+          ...(result as GeneratorPage),
+          order: {
+            requested: true,
+            applied: false,
+            reason: "This order needs more work than a search may do.",
+          },
+        }
+      : result;
+  });
+  await openGenerator(user);
+  await generateWith(user);
+  await waitFor(() => expect(cards()).toHaveLength(2));
+  const order = await openOrder(user);
+  await user.click(order.getByRole("button", { name: "Add sort" }));
+  await user.click(order.getByRole("button", { name: "Apply order" }));
+  expect(await screen.findByTestId("order-not-applied")).toHaveTextContent(
+    "needs more work",
+  );
+  // Pages and variants are then asked for in the order the listing really has: the default one.
+  await user.click(screen.getAllByRole("button", { name: "Next" })[0]);
+  await waitFor(() =>
+    expect(calls("get_equipment_search_page")).toHaveLength(1),
+  );
+  expect(lastRequest().sort).toEqual([]);
+  expect(screen.queryByTestId("sort-profiles-note")).toBeNull();
+});
+
+it("shows what the order reads next to the totals of a combination and its profiles", async () => {
+  const user = userEvent.setup();
+  generate = async (request) => {
+    const page = await serve(5)(request);
+    for (const c of page.combinations)
+      for (const p of c.profiles)
+        p.representative.sort_values = [
+          { label: "Defense Lowest", text: "+35%" },
+        ];
+    return page;
+  };
+  await openGenerator(user);
+  await generateWith(user);
+  await waitFor(() => expect(cards()).toHaveLength(2));
+  const first = within(
+    within(cards()[0]).getByTestId("first-profile-criteria"),
+  );
+  expect(first.getByText("Defense Lowest")).toBeInTheDocument();
+  expect(first.getByText("+35%")).toBeInTheDocument();
+  const row = await openProfile(user, 0, 0);
+  expect(
+    row.getByRole("list", { name: "Values used by the order" }),
+  ).toBeInTheDocument();
 });

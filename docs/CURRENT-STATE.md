@@ -1,5 +1,26 @@
 # Current state — start here
 
+**2026-10-05 — Sort Results (Equipment, Accessories) and Ninja Maximum IMPLEMENTED and committed as an
+implementation commit; awaiting the user's visual acceptance.** Read [docs/36](36-sort-results-and-ninja-maximum.md) and
+[ADR-038](adr/ADR-038-sort-results-and-ninja-maximum.md). Sort is a Rust-owned order that travels with
+the query (session key, rebuild, pages, variants, frozen pools); it adds extra dimensions that are
+exempt from satisfaction, pruning and relevance, so valid results and counts never change (stage
+profiles may split). Zero keys is the previous behavior exactly; absent values go last. `Defense
+Highest/Lowest` are max/min over the catalogue's `group:defense` (no `Defense = Physical + Strategy`
+stat exists). Limits: `MAX_SORT_KEYS = 4`, `MAX_SORT_DIMS = 6`; a sort whose ranking exceeds the work
+cap is never applied partially (default order + reason). Ninja Maximum is its own exact engine on the
+Ninja 1/64 grid: candidate restrictions limit it, thresholds/ALL-ANY/other criteria never do, a
+witness is re-evaluated by the canonical evaluator, and it opens in the Ninja Builder (draft
+protected). Equipment/Accessory Maximum, default Generate and the search-session contract are
+unchanged. No Ninja Sort.
+Validation: Rust 749 passed / 19 ignored (workspace), frontend 458 passed, Clippy/fmt/TypeScript/
+Prettier clean, `git diff --check` clean, DEBUG build, Ninja Generator UI smoke passed, desktop smoke
+18 of 20 passed (including the new Sort/Ninja Maximum smoke). The 2 failures were already failing at
+HEAD and are unrelated to this work: the Save Ninja smoke expects migration history `[1,2,3,4]` but
+Collections added migration 005, and the Formation Builder smoke uses an ambiguous `getByLabel("Nature")`
+that now also matches "Enemy nature". They were left untouched (foreign to this milestone).
+
+
 **2026-10-05 — Second Ninja semantics pass ACCEPTED AND CLOSED for now.**
 The [second audit](reports/2026-10-05-segunda-tanda-ninjas.md) checks each of the original 50
 fragments: 44 resolved (39 automatically, 5 with curated lists), 5 pending ID/membership decisions

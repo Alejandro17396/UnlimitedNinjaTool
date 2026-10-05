@@ -562,6 +562,9 @@ pub(crate) struct AccessoryDomainScope {
     pub scope: AccessorySearchScope,
     pub source: ContributionSource,
     pub relevance: Relevance,
+    /// The directions `Relevance::EverySetContributes` reads, when they are not the projected
+    /// dimensions themselves (Find Maximum projects its objective and reads the form's criteria).
+    pub relevance_dims: Option<Vec<Dimension>>,
 }
 pub(crate) fn prepare_accessories(
     pool: &crate::accessory_pool::AccessoryPool,
@@ -576,7 +579,9 @@ pub(crate) fn prepare_accessories(
         scope,
         source,
         relevance: rule,
+        relevance_dims,
     } = scope;
+    let relevance_dims: &[Dimension] = relevance_dims.as_deref().unwrap_or(dims);
     let mut normalized = BTreeMap::new();
     for s in &pool.candidates {
         budget.step(0)?;
@@ -601,7 +606,7 @@ pub(crate) fn prepare_accessories(
             (p.slot, s.clone()),
         );
     }
-    if dims.is_empty() && rule == Relevance::EverySetContributes {
+    if relevance_dims.is_empty() && rule == Relevance::EverySetContributes {
         return Err(error(
             "INVALID_SCOPE",
             "Every set contributes needs criteria",
@@ -644,6 +649,7 @@ pub(crate) fn prepare_accessories(
             scope: AccessorySearchScope,
             source: ContributionSource,
             rule: Relevance,
+            relevance_dims: &'a [Dimension],
         }
         impl Local<'_> {
             fn walk(
@@ -683,7 +689,7 @@ pub(crate) fn prepare_accessories(
                     }
                     let (ledger, bonuses) = accessory_local(self.d, x, self.owner, self.stats)?;
                     if self.rule == Relevance::EverySetContributes
-                        && !relevance(self.dims, &ledger, self.source)?
+                        && !relevance(self.relevance_dims, &ledger, self.source)?
                     {
                         return Ok(());
                     }
@@ -740,6 +746,7 @@ pub(crate) fn prepare_accessories(
             scope,
             source,
             rule,
+            relevance_dims,
         };
         local.walk(0, &mut vec![None; 8])?;
         data.set_ids.push(d.id.clone());

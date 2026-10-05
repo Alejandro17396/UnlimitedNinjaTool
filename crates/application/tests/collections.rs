@@ -608,6 +608,7 @@ fn an_equipment_search_from_a_collection_is_the_search_over_its_explicit_pool() 
             let mut page_number = 1;
             loop {
                 let request = eq::VariantsRequest {
+                    sort: vec![],
                     query: eq_query(),
                     profile: profile_dto.key.clone(),
                     pool: first.pool.frozen.clone(),
@@ -1001,6 +1002,7 @@ fn an_accessory_search_from_a_collection_is_the_search_over_its_explicit_pool() 
         for (combination, dto) in direct.combinations.iter().zip(&first.combinations) {
             for (profile, profile_dto) in combination.profiles.iter().zip(&dto.profiles) {
                 let request = acc::VariantsRequest {
+                    sort: vec![],
                     query: query.clone(),
                     profile: profile_dto.key.clone(),
                     pool: first.pool.frozen.clone(),

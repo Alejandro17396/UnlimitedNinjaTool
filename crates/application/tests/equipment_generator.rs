@@ -55,6 +55,7 @@ fn variants_of(
     variants(
         repo,
         &VariantsRequest {
+            sort: vec![],
             pool: Default::default(),
             query: asked.query.clone(),
             profile: profile.key.clone(),
@@ -476,6 +477,7 @@ fn invalid_requests_fail_with_structured_errors() {
     let bad = variants(
         &repo,
         &VariantsRequest {
+            sort: vec![],
             pool: Default::default(),
             query: asked.query,
             profile,
@@ -674,6 +676,7 @@ fn concrete_variants_come_in_pages_of_six_with_their_totals() {
     let first = variants(
         &repo,
         &VariantsRequest {
+            sort: vec![],
             pool: Default::default(),
             query: asked.query.clone(),
             profile: profile.key.clone(),
@@ -725,6 +728,7 @@ fn concrete_variants_come_in_pages_of_six_with_their_totals() {
         let error = variants(
             &repo,
             &VariantsRequest {
+                sort: vec![],
                 pool: Default::default(),
                 query: asked.query.clone(),
                 profile: profile.key.clone(),

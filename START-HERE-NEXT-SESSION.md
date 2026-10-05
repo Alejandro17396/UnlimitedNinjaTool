@@ -1,5 +1,20 @@
 # Start Here — Next Implementation Session
 
+## Sort Results and Ninja Maximum — IMPLEMENTED and committed, awaiting visual acceptance (2026-10-05)
+
+Implemented on top of HEAD `7ae397f` in the same working tree; committed as an implementation commit
+(resolve the hash with Git); acceptance and the closure commit are separate steps after the user's
+visual review. Read [docs/36-sort-results-and-ninja-maximum.md](docs/36-sort-results-and-ninja-maximum.md)
+and [ADR-038](docs/adr/ADR-038-sort-results-and-ninja-maximum.md): Rust-owned order that travels with
+the Equipment/Accessory query (never a filter; zero keys = previous behavior; `MAX_SORT_KEYS = 4`),
+Defense Highest/Lowest from `group:defense`, and an exact Ninja Maximum on the 1/64 grid with a
+canonically re-evaluated witness. Do not start Ninja Sort or any next feature; wait for the user.
+Validation: Rust 749 passed / 19 ignored, frontend 458 passed, Clippy/fmt/TypeScript/Prettier,
+DEBUG build, Ninja UI smoke and 18 of 20 desktop smokes. The 2 failing desktop smokes (Save Ninja
+migration history `[1,2,3,4]` vs Collections migration 005; Formation Builder ambiguous
+`getByLabel("Nature")` vs "Enemy nature") fail identically at HEAD and are a separate fix.
+
+
 ## Collections / Generation Pools — ACCEPTED AND CLOSED (2026-10-05)
 
 This feature continues Sonnet's work from HEAD `5a54add` in the same working tree on

@@ -25,6 +25,10 @@ use crate::{
     semantic_filter::{
         ContributionPartDto, CriterionResultDto, SemanticStatDto, amount, kind_label, stat_rows,
     },
+    sort_options::{
+        ORDER_TOO_LARGE, OrderDto, SortOptionsDto, SortValueDto, sort_labels, sort_options,
+        sort_value_dtos,
+    },
 };
 use domain::*;
 pub use engine::accessory_generator::{
@@ -38,6 +42,7 @@ use engine::{
     },
     accessory_pool::catalogue_pool,
     equipment_generator::MAX_CRITERIA,
+    sort_order::SortKey,
 };
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
@@ -56,6 +61,9 @@ pub struct GeneratorOptionsDto {
     /// Stats a criterion can name when the criteria measure the total accessory contribution (the
     /// pieces' own stats as well).
     pub total_stats: Vec<SemanticStatDto>,
+    /// What an order may name when the criteria measure the set bonuses / the total contribution.
+    pub sort_bonus: SortOptionsDto,
+    pub sort_total: SortOptionsDto,
     /// Which candidates the search covers: `CATALOGUE` (the whole catalogue) or `COLLECTION`.
     pub pool_scope: &'static str,
     /// The Candidate Source the options describe: its label, how many saved members the current
@@ -91,6 +99,9 @@ pub struct GenerateRequest {
 #[serde(deny_unknown_fields)]
 pub struct VariantsRequest {
     pub query: AccessoryGeneratorQuery,
+    /// The order the search was ranked by (the profile key carries the totals of its keys).
+    #[serde(default)]
+    pub sort: Vec<SortKey>,
     /// The `key` of a Stage Profile of that query, unchanged.
     pub profile: AccessoryProfileKey,
     /// The pool the search froze (`pool.frozen` of its pages). Variants never leave it: absent
@@ -148,6 +159,8 @@ pub struct GeneratedLoadoutDto {
     pub bonuses: Vec<ActiveAccessoryBonusDto>,
     /// One per criterion, in the order asked, with the calculated total and its contributions.
     pub criteria: Vec<CriterionResultDto>,
+    /// What each sort key of the order reads from this loadout, in the order of the keys.
+    pub sort_values: Vec<SortValueDto>,
     /// The Accessory Builder's contextual preview of each of the eight pieces for THIS loadout (the
     /// same engine result and the same presentation), one per slot. Only the Concrete Variants of a
     /// variants page and representatives of confirmed single-variant profiles carry it.
@@ -272,15 +285,19 @@ pub fn generator_options_for(
         .iter()
         .filter(|d| pool.iter().any(|s| s.set_id == d.id))
         .count();
+    let bonus_stats = stat_rows(
+        accessory_generator_kinds(&definitions, ContributionSource::SetBonuses)?,
+        &snapshot.stats,
+    );
+    let total_stats = stat_rows(
+        accessory_generator_kinds(&definitions, ContributionSource::TotalAccessory)?,
+        &snapshot.stats,
+    );
     Ok(GeneratorOptionsDto {
-        bonus_stats: stat_rows(
-            accessory_generator_kinds(&definitions, ContributionSource::SetBonuses)?,
-            &snapshot.stats,
-        ),
-        total_stats: stat_rows(
-            accessory_generator_kinds(&definitions, ContributionSource::TotalAccessory)?,
-            &snapshot.stats,
-        ),
+        sort_bonus: sort_options(&bonus_stats, &snapshot.stats),
+        sort_total: sort_options(&total_stats, &snapshot.stats),
+        bonus_stats,
+        total_stats,
         pool_scope: if resolved.info.kind == "ALL" {
             "CATALOGUE"
         } else {
@@ -381,7 +398,7 @@ pub(crate) fn generate_from_pool(
     let combinations = page
         .combinations
         .iter()
-        .map(|c| present_combination(c, snapshot, &set_name))
+        .map(|c| present_combination(c, snapshot, &set_name, &[]))
         .collect::<AppResult<Vec<_>>>()?;
     let counts = PageCountsDto {
         combinations: combinations.len(),
@@ -406,6 +423,14 @@ pub(crate) fn generate_from_pool(
 #[serde(deny_unknown_fields)]
 pub struct SearchRequest {
     pub query: AccessoryGeneratorQuery,
+    /// The order of the listing (Sort Results). Empty is the default order. It is never a filter:
+    /// it changes how the same valid loadouts are listed, never which ones are.
+    #[serde(default)]
+    pub sort: Vec<SortKey>,
+    /// Search exactly this pool (the one a search froze) instead of resolving `source`: the same
+    /// results in another order.
+    #[serde(default)]
+    pub pool: Option<FrozenPool>,
     /// Where the candidates come from. The transport layer resolves it (`resolve_source`) and hands
     /// the result to `start_search`; the search then freezes that pool.
     #[serde(default)]
@@ -420,6 +445,9 @@ pub struct SearchRequest {
 #[serde(deny_unknown_fields)]
 pub struct SearchPageRequest {
     pub query: AccessoryGeneratorQuery,
+    /// The order the search was ranked by (the one its first answer reported as applied).
+    #[serde(default)]
+    pub sort: Vec<SortKey>,
     /// The pool the search froze (`pool.frozen` of its first answer), so that a session that no
     /// longer exists is rebuilt from the ORIGINAL pool and never from a Collection as it is now.
     /// Absent means the whole catalogue.
@@ -441,6 +469,9 @@ pub type AccessorySearches = SearchSlot<AccessorySearch>;
 pub struct AccessorySearch {
     snapshot: Arc<CatalogueSnapshot>,
     query: AccessoryGeneratorQuery,
+    /// The order the listing really has: the requested one, or none when it could not be applied.
+    sort: Vec<SortKey>,
+    order: OrderDto,
     /// The explicit candidates the search was ranked over, frozen when it started.
     pool: Vec<AccessorySelection>,
     resolved: ResolvedPoolDto,
@@ -461,7 +492,17 @@ impl AccessorySearch {
         query: AccessoryGeneratorQuery,
         resolved: ResolvedPoolDto,
     ) -> AppResult<Self> {
-        Self::build_with(snapshot, query, resolved, |solver| solver)
+        Self::build_sorted(snapshot, query, vec![], resolved)
+    }
+    /// The same, listed in the order of `sort`. An order the ranking's work cap cannot finish is
+    /// not applied: the listing keeps the default order and says so (`order`).
+    pub fn build_sorted(
+        snapshot: Arc<CatalogueSnapshot>,
+        query: AccessoryGeneratorQuery,
+        sort: Vec<SortKey>,
+        resolved: ResolvedPoolDto,
+    ) -> AppResult<Self> {
+        Self::build_with(snapshot, query, sort, resolved, |solver| solver)
     }
     /// The same under a lowered work cap of the ranking walk, so that a partial ranking can be
     /// provoked on a small catalogue. For tests.
@@ -472,35 +513,82 @@ impl AccessorySearch {
         transitions: u64,
     ) -> AppResult<Self> {
         let all = all_accessory_pool(&snapshot)?;
-        Self::build_with(snapshot, query, all, |solver| {
+        Self::build_with(snapshot, query, vec![], all, |solver| {
+            solver.with_rank_caps(states, transitions)
+        })
+    }
+    /// The same under a lowered work cap, in the order of `sort`. For tests.
+    pub fn build_sorted_capped(
+        snapshot: Arc<CatalogueSnapshot>,
+        query: AccessoryGeneratorQuery,
+        sort: Vec<SortKey>,
+        states: u64,
+        transitions: u64,
+    ) -> AppResult<Self> {
+        let all = all_accessory_pool(&snapshot)?;
+        Self::build_with(snapshot, query, sort, all, |solver| {
             solver.with_rank_caps(states, transitions)
         })
     }
     fn build_with(
         snapshot: Arc<CatalogueSnapshot>,
         query: AccessoryGeneratorQuery,
+        sort: Vec<SortKey>,
         resolved: ResolvedPoolDto,
-        configure: impl for<'a> FnOnce(AccessorySolver<'a>) -> AccessorySolver<'a>,
+        configure: impl for<'a> Fn(AccessorySolver<'a>) -> AccessorySolver<'a>,
     ) -> AppResult<Self> {
-        let (ranking, pool) = {
+        let (ranking, pool, sort, order) = {
             let definitions = sets(&snapshot);
             // The explicit pool the engine receives; the full definitions stay available to it.
             let pool = expand_accessory(&snapshot, &resolved.frozen)?;
-            let solver = configure(AccessorySolver::new(
-                &query,
-                &pool,
-                &definitions,
-                &snapshot.stats,
-            )?);
-            (solver.rank()?, pool)
+            let default = || -> AppResult<StructuralRanking> {
+                Ok(configure(AccessorySolver::new(
+                    &query,
+                    &pool,
+                    &definitions,
+                    &snapshot.stats,
+                )?)
+                .rank()?)
+            };
+            if sort.is_empty() {
+                (default()?, pool.clone(), sort, OrderDto::default_order())
+            } else {
+                let solver = configure(AccessorySolver::new_sorted(
+                    &query,
+                    &sort,
+                    &pool,
+                    &definitions,
+                    &snapshot.stats,
+                )?);
+                match solver.rank_exact()? {
+                    Some(ranking) => (ranking, pool.clone(), sort, OrderDto::applied()),
+                    // The order needs more work than the cap allows: never list a partial set
+                    // because of an order, so the results keep the default one.
+                    None => (
+                        default()?,
+                        pool.clone(),
+                        vec![],
+                        OrderDto::not_applied(ORDER_TOO_LARGE),
+                    ),
+                }
+            }
         };
         Ok(Self {
             snapshot,
             query,
+            sort,
+            order,
             pool,
             resolved,
             ranking,
         })
+    }
+    /// The order the listing has (empty: the default one).
+    pub fn sort(&self) -> &[SortKey] {
+        &self.sort
+    }
+    pub fn order(&self) -> &OrderDto {
+        &self.order
     }
     /// The pool this search froze.
     pub fn pool(&self) -> &ResolvedPoolDto {
@@ -537,14 +625,20 @@ impl AccessorySearch {
         }
         let start = (page - 1) * limit;
         let definitions = sets(&self.snapshot);
-        let solver =
-            AccessorySolver::new(&self.query, &self.pool, &definitions, &self.snapshot.stats)?;
+        let solver = AccessorySolver::new_sorted(
+            &self.query,
+            &self.sort,
+            &self.pool,
+            &definitions,
+            &self.snapshot.stats,
+        )?;
         let slice = solver.combinations_slice(&self.ranking, start, start + limit)?;
         let set_name = set_namer(&definitions);
+        let labels = sort_labels(&self.sort, &self.snapshot.stats);
         let combinations = slice
             .combinations
             .iter()
-            .map(|c| present_combination(c, &self.snapshot, &set_name))
+            .map(|c| present_combination(c, &self.snapshot, &set_name, &labels))
             .collect::<AppResult<Vec<_>>>()?;
         let counts = PageCountsDto {
             combinations: combinations.len(),
@@ -570,6 +664,7 @@ impl AccessorySearch {
             page_count: pages,
             total_combinations: total,
             order_complete: self.ranking.is_complete(),
+            order: self.order.clone(),
             combinations,
             counts,
             stats,
@@ -582,16 +677,23 @@ impl AccessorySearch {
 fn search_key(
     snapshot: &CatalogueSnapshot,
     query: &AccessoryGeneratorQuery,
+    sort: &[SortKey],
     pool: &FrozenPool,
 ) -> AppResult<String> {
-    Ok(format!(
+    let mut key = format!(
         "{}@{}#{}|{}|{}",
         snapshot.info.id,
         snapshot.info.version,
         snapshot.contents.len(),
         serde_json::to_string(query)?,
         serde_json::to_string(&pool.canonical())?
-    ))
+    );
+    // The order is part of what a session answers: a page of one order is never served for
+    // another. Without keys the key is exactly the one searches always had.
+    if !sort.is_empty() {
+        key.push_str(&format!("|sort:{}", serde_json::to_string(sort)?));
+    }
+    Ok(key)
 }
 /// Generate: ranks the query once over the pool the Candidate Source resolved to (`pool`, see
 /// `resolve_source`), keeps the ranking as the Generator's session (replacing the previous one) and
@@ -604,9 +706,18 @@ pub fn start_search(
 ) -> AppResult<SearchPageDto> {
     let started = std::time::Instant::now();
     let limit = checked_limit(request.limit)?;
-    let key = search_key(snapshot, &request.query, &pool.frozen)?;
-    let entry = slot.start(key, || {
-        AccessorySearch::build_in(snapshot.clone(), request.query.clone(), pool)
+    let frozen = pool.frozen.clone();
+    // The session answers the order the listing REALLY has: an order that could not be applied leaves
+    // the default one, which is what the first answer reports and later pages ask for.
+    let entry = slot.start_keyed(|| {
+        let search = AccessorySearch::build_sorted(
+            snapshot.clone(),
+            request.query.clone(),
+            request.sort.clone(),
+            pool,
+        )?;
+        let key = search_key(snapshot, &request.query, search.sort(), &frozen)?;
+        Ok((key, search))
     })?;
     entry.value.page(&entry.id, 1, limit, true, started)
 }
@@ -619,13 +730,18 @@ pub fn search_page(
 ) -> AppResult<SearchPageDto> {
     let started = std::time::Instant::now();
     let limit = checked_limit(request.limit)?;
-    let key = search_key(snapshot, &request.query, &request.pool)?;
+    let key = search_key(snapshot, &request.query, &request.sort, &request.pool)?;
     let entry: Arc<SearchEntry<AccessorySearch>> =
         slot.find_or_rebuild(&request.session, &key, || {
             // Rebuilt from the pool the request carries (the one the search froze), never from a
             // Collection as it is now.
             let pool = describe_frozen(snapshot, &request.pool, CollectionDomain::Accessory)?;
-            AccessorySearch::build_in(snapshot.clone(), request.query.clone(), pool)
+            AccessorySearch::build_sorted(
+                snapshot.clone(),
+                request.query.clone(),
+                request.sort.clone(),
+                pool,
+            )
         })?;
     entry
         .value
@@ -648,13 +764,20 @@ pub(crate) fn variants_from_pool(
         .checked_sub(1)
         .and_then(|before| before.checked_mul(limit))
         .ok_or_else(|| GeneratorError::InvalidPage("Pages are counted from 1".into()))?;
-    let solver = AccessorySolver::new(&request.query, pool, definitions, &snapshot.stats)?;
+    let solver = AccessorySolver::new_sorted(
+        &request.query,
+        &request.sort,
+        pool,
+        definitions,
+        &snapshot.stats,
+    )?;
     let window = solver.variants_window(&request.profile, offset, limit)?;
     let set_name = set_namer(definitions);
+    let labels = sort_labels(&request.sort, &snapshot.stats);
     let variants = window
         .solutions
         .iter()
-        .map(|g| present(g, snapshot, &set_name, true))
+        .map(|g| present(g, snapshot, &set_name, &labels, true))
         .collect::<AppResult<Vec<_>>>()?;
     let shown = variants.len() as u64;
     Ok(VariantsPageDto {
@@ -698,6 +821,7 @@ fn present_combination(
     combination: &AccessoryCombination,
     snapshot: &CatalogueSnapshot,
     name: &dyn Fn(&ContentId) -> String,
+    sort_labels: &[String],
 ) -> AppResult<CombinationDto> {
     let sets: Vec<PairSetDto> = combination
         .sets
@@ -707,7 +831,7 @@ fn present_combination(
     let profiles = combination
         .profiles
         .iter()
-        .map(|p| present_profile(p, snapshot, name))
+        .map(|p| present_profile(p, snapshot, name, sort_labels))
         .collect::<AppResult<Vec<_>>>()?;
     Ok(CombinationDto {
         id: serde_json::to_string(&combination.sets)?,
@@ -727,6 +851,7 @@ fn present_profile(
     profile: &AccessoryProfile,
     snapshot: &CatalogueSnapshot,
     name: &dyn Fn(&ContentId) -> String,
+    sort_labels: &[String],
 ) -> AppResult<StageProfileDto> {
     Ok(StageProfileDto {
         id: serde_json::to_string(&profile.key)?,
@@ -760,6 +885,7 @@ fn present_profile(
             &profile.representative,
             snapshot,
             name,
+            sort_labels,
             profile.variants.complete && profile.variants.count == 1,
         )?,
     })
@@ -769,6 +895,7 @@ fn present(
     generated: &GeneratedLoadout,
     snapshot: &CatalogueSnapshot,
     set_name: &dyn Fn(&ContentId) -> String,
+    sort_labels: &[String],
     with_previews: bool,
 ) -> AppResult<GeneratedLoadoutDto> {
     // The Accessory Builder's own presentation of this exact loadout.
@@ -839,6 +966,7 @@ fn present(
         full_set: build.full_set,
         bonuses: build.active_bonuses,
         criteria,
+        sort_values: sort_value_dtos(&generated.sort_values, sort_labels),
         previews: if with_previews {
             build.previews
         } else {

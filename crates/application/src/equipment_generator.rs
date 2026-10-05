@@ -22,6 +22,10 @@ use crate::{
     semantic_filter::{
         ContributionPartDto, CriterionResultDto, SemanticStatDto, amount, kind_label, stat_rows,
     },
+    sort_options::{
+        ORDER_TOO_LARGE, OrderDto, SortOptionsDto, SortValueDto, sort_labels, sort_options,
+        sort_value_dtos,
+    },
 };
 use domain::*;
 pub use engine::equipment_generator::{GeneratorError, GeneratorQuery, StageProfileKey};
@@ -31,6 +35,7 @@ use engine::{
         StructuralRanking, generator_contribution_kinds, possible_compositions,
     },
     equipment_pool::catalogue_pool,
+    sort_order::SortKey,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -67,6 +72,8 @@ pub struct GeneratorOptionsDto {
     /// Complete loadouts the pool can form, before any pruning.
     pub search_space: f64,
     pub max_criteria: usize,
+    /// What an order may name: the stats above and the aggregates of the catalogue's groups.
+    pub sort: SortOptionsDto,
     pub page_size: usize,
     pub max_page_size: usize,
     /// Concrete Variants shown per page.
@@ -90,6 +97,9 @@ pub struct GenerateRequest {
 #[serde(deny_unknown_fields)]
 pub struct VariantsRequest {
     pub query: GeneratorQuery,
+    /// The order the search was ranked by (the profile key carries the totals of its keys).
+    #[serde(default)]
+    pub sort: Vec<SortKey>,
     /// The `key` of a Stage Profile of that query, unchanged.
     pub profile: StageProfileKey,
     /// The pool the search froze (`pool.frozen` of its pages). Variants never leave it: absent
@@ -126,6 +136,8 @@ pub struct GeneratedLoadoutDto {
     pub bonuses: Vec<ActiveBonusDto>,
     /// One per criterion, in the order asked, with the calculated total and its contributions.
     pub criteria: Vec<CriterionResultDto>,
+    /// What each sort key of the order reads from this loadout, in the order of the keys.
+    pub sort_values: Vec<SortValueDto>,
     /// The Equipment Builder's contextual preview of each of the six pieces for THIS loadout
     /// (the same engine result and the same presentation), one per slot. Only the Concrete
     /// Variants of a variants page carry it, as do confirmed single-variant representatives.
@@ -248,6 +260,7 @@ pub fn generator_options_for(
     resolved: &ResolvedPoolDto,
 ) -> AppResult<GeneratorOptionsDto> {
     let sets = equipment_sets(snapshot);
+    let stats = stat_rows(generator_contribution_kinds(&sets)?, &snapshot.stats);
     let pool = expand_equipment(snapshot, &resolved.frozen)?;
     let mut space = 1.0;
     for slot in EquipmentSlot::ALL {
@@ -267,7 +280,8 @@ pub fn generator_options_for(
         .filter(|d| pool.iter().any(|s| s.set_id == d.id))
         .count();
     Ok(GeneratorOptionsDto {
-        stats: stat_rows(generator_contribution_kinds(&sets)?, &snapshot.stats),
+        stats: stats.clone(),
+        sort: sort_options(&stats, &snapshot.stats),
         compositions: possible_compositions(set_count)
             .into_iter()
             .map(|parts| CompositionOptionDto {
@@ -379,7 +393,7 @@ pub(crate) fn generate_from_pool(
     let combinations = page
         .combinations
         .iter()
-        .map(|c| present_combination(c, &available, &set_name, &snapshot.stats))
+        .map(|c| present_combination(c, &available, &set_name, &snapshot.stats, &[]))
         .collect::<AppResult<Vec<_>>>()?;
     let counts = PageCountsDto {
         combinations: combinations.len(),
@@ -403,6 +417,14 @@ pub(crate) fn generate_from_pool(
 #[serde(deny_unknown_fields)]
 pub struct SearchRequest {
     pub query: GeneratorQuery,
+    /// The order of the listing (Sort Results). Empty is the default order. It is never a filter:
+    /// it changes how the same valid loadouts are listed, never which ones are.
+    #[serde(default)]
+    pub sort: Vec<SortKey>,
+    /// Search exactly this pool (the one a search froze) instead of resolving `source`: the same
+    /// results in another order.
+    #[serde(default)]
+    pub pool: Option<FrozenPool>,
     /// Where the candidates come from. The transport layer resolves it (`resolve_source`) and hands
     /// the result to `start_search`; the search then freezes that pool.
     #[serde(default)]
@@ -417,6 +439,9 @@ pub struct SearchRequest {
 #[serde(deny_unknown_fields)]
 pub struct SearchPageRequest {
     pub query: GeneratorQuery,
+    /// The order the search was ranked by (the one its first answer reported as applied).
+    #[serde(default)]
+    pub sort: Vec<SortKey>,
     /// The pool the search froze (`pool.frozen` of its first answer), so that a session that no
     /// longer exists is rebuilt from the ORIGINAL pool and never from a Collection as it is now.
     /// Absent means the whole catalogue.
@@ -438,6 +463,9 @@ pub type EquipmentSearches = SearchSlot<EquipmentSearch>;
 pub struct EquipmentSearch {
     snapshot: Arc<CatalogueSnapshot>,
     query: GeneratorQuery,
+    /// The order the listing really has: the requested one, or none when it could not be applied.
+    sort: Vec<SortKey>,
+    order: OrderDto,
     /// The explicit candidates the search was ranked over, frozen when it started.
     pool: Vec<EquipmentSelection>,
     resolved: ResolvedPoolDto,
@@ -455,7 +483,17 @@ impl EquipmentSearch {
         query: GeneratorQuery,
         resolved: ResolvedPoolDto,
     ) -> AppResult<Self> {
-        Self::build_with(snapshot, query, resolved, |solver| solver)
+        Self::build_sorted(snapshot, query, vec![], resolved)
+    }
+    /// The same, listed in the order of `sort`. An order the ranking's work cap cannot finish is
+    /// not applied: the listing keeps the default order and says so (`order`).
+    pub fn build_sorted(
+        snapshot: Arc<CatalogueSnapshot>,
+        query: GeneratorQuery,
+        sort: Vec<SortKey>,
+        resolved: ResolvedPoolDto,
+    ) -> AppResult<Self> {
+        Self::build_with(snapshot, query, sort, resolved, |solver| solver)
     }
     /// The same under a lowered work cap of the ranking walk, so that a partial ranking can be
     /// provoked on a small catalogue. For tests.
@@ -466,30 +504,79 @@ impl EquipmentSearch {
         transitions: u64,
     ) -> AppResult<Self> {
         let all = all_equipment_pool(&snapshot)?;
-        Self::build_with(snapshot, query, all, |solver| {
+        Self::build_with(snapshot, query, vec![], all, |solver| {
+            solver.with_rank_caps(states, transitions)
+        })
+    }
+    /// The same under a lowered work cap, in the order of `sort`. For tests.
+    pub fn build_sorted_capped(
+        snapshot: Arc<CatalogueSnapshot>,
+        query: GeneratorQuery,
+        sort: Vec<SortKey>,
+        states: u64,
+        transitions: u64,
+    ) -> AppResult<Self> {
+        let all = all_equipment_pool(&snapshot)?;
+        Self::build_with(snapshot, query, sort, all, |solver| {
             solver.with_rank_caps(states, transitions)
         })
     }
     fn build_with(
         snapshot: Arc<CatalogueSnapshot>,
         query: GeneratorQuery,
+        sort: Vec<SortKey>,
         resolved: ResolvedPoolDto,
-        configure: impl for<'a> FnOnce(EquipmentSolver<'a>) -> EquipmentSolver<'a>,
+        configure: impl for<'a> Fn(EquipmentSolver<'a>) -> EquipmentSolver<'a>,
     ) -> AppResult<Self> {
-        let (ranking, pool) = {
+        let (ranking, pool, sort, order) = {
             let sets = equipment_sets(&snapshot);
             // The explicit pool the engine receives; the full definitions stay available to it.
             let pool = expand_equipment(&snapshot, &resolved.frozen)?;
-            let solver = configure(EquipmentSolver::new(&query, &pool, &sets, &snapshot.stats)?);
-            (solver.rank()?, pool)
+            let default = || -> AppResult<StructuralRanking> {
+                Ok(
+                    configure(EquipmentSolver::new(&query, &pool, &sets, &snapshot.stats)?)
+                        .rank()?,
+                )
+            };
+            if sort.is_empty() {
+                (default()?, pool.clone(), sort, OrderDto::default_order())
+            } else {
+                let solver = configure(EquipmentSolver::new_sorted(
+                    &query,
+                    &sort,
+                    &pool,
+                    &sets,
+                    &snapshot.stats,
+                )?);
+                match solver.rank_exact()? {
+                    Some(ranking) => (ranking, pool.clone(), sort, OrderDto::applied()),
+                    // The order needs more work than the cap allows: never list a partial set
+                    // because of an order, so the results keep the default one.
+                    None => (
+                        default()?,
+                        pool.clone(),
+                        vec![],
+                        OrderDto::not_applied(ORDER_TOO_LARGE),
+                    ),
+                }
+            }
         };
         Ok(Self {
             snapshot,
             query,
+            sort,
+            order,
             pool,
             resolved,
             ranking,
         })
+    }
+    /// The order the listing has (empty: the default one).
+    pub fn sort(&self) -> &[SortKey] {
+        &self.sort
+    }
+    pub fn order(&self) -> &OrderDto {
+        &self.order
     }
     /// The pool this search froze.
     pub fn pool(&self) -> &ResolvedPoolDto {
@@ -526,14 +613,21 @@ impl EquipmentSearch {
         }
         let start = (page - 1) * limit;
         let sets = equipment_sets(&self.snapshot);
-        let solver = EquipmentSolver::new(&self.query, &self.pool, &sets, &self.snapshot.stats)?;
+        let solver = EquipmentSolver::new_sorted(
+            &self.query,
+            &self.sort,
+            &self.pool,
+            &sets,
+            &self.snapshot.stats,
+        )?;
         let slice = solver.combinations_slice(&self.ranking, start, start + limit)?;
         let available = options(&self.snapshot)?;
         let set_name = set_namer(&sets);
+        let labels = sort_labels(&self.sort, &self.snapshot.stats);
         let combinations = slice
             .combinations
             .iter()
-            .map(|c| present_combination(c, &available, &set_name, &self.snapshot.stats))
+            .map(|c| present_combination(c, &available, &set_name, &self.snapshot.stats, &labels))
             .collect::<AppResult<Vec<_>>>()?;
         let counts = PageCountsDto {
             combinations: combinations.len(),
@@ -562,6 +656,7 @@ impl EquipmentSearch {
             page_count: pages,
             total_combinations: total,
             order_complete: self.ranking.is_complete(),
+            order: self.order.clone(),
             combinations,
             counts,
             stats,
@@ -574,16 +669,23 @@ impl EquipmentSearch {
 fn search_key(
     snapshot: &CatalogueSnapshot,
     query: &GeneratorQuery,
+    sort: &[SortKey],
     pool: &FrozenPool,
 ) -> AppResult<String> {
-    Ok(format!(
+    let mut key = format!(
         "{}@{}#{}|{}|{}",
         snapshot.info.id,
         snapshot.info.version,
         snapshot.contents.len(),
         serde_json::to_string(query)?,
         serde_json::to_string(&pool.canonical())?
-    ))
+    );
+    // The order is part of what a session answers: a page of one order is never served for
+    // another. Without keys the key is exactly the one searches always had.
+    if !sort.is_empty() {
+        key.push_str(&format!("|sort:{}", serde_json::to_string(sort)?));
+    }
+    Ok(key)
 }
 /// Generate: ranks the query once over the pool the Candidate Source resolved to (`pool`, see
 /// `resolve_source`), keeps the ranking as the Generator's session (replacing the previous one) and
@@ -596,9 +698,18 @@ pub fn start_search(
 ) -> AppResult<SearchPageDto> {
     let started = std::time::Instant::now();
     let limit = checked_limit(request.limit)?;
-    let key = search_key(snapshot, &request.query, &pool.frozen)?;
-    let entry = slot.start(key, || {
-        EquipmentSearch::build_in(snapshot.clone(), request.query.clone(), pool)
+    let frozen = pool.frozen.clone();
+    // The session answers the order the listing REALLY has: an order that could not be applied leaves
+    // the default one, which is what the first answer reports and later pages ask for.
+    let entry = slot.start_keyed(|| {
+        let search = EquipmentSearch::build_sorted(
+            snapshot.clone(),
+            request.query.clone(),
+            request.sort.clone(),
+            pool,
+        )?;
+        let key = search_key(snapshot, &request.query, search.sort(), &frozen)?;
+        Ok((key, search))
     })?;
     entry.value.page(&entry.id, 1, limit, true, started)
 }
@@ -611,13 +722,18 @@ pub fn search_page(
 ) -> AppResult<SearchPageDto> {
     let started = std::time::Instant::now();
     let limit = checked_limit(request.limit)?;
-    let key = search_key(snapshot, &request.query, &request.pool)?;
+    let key = search_key(snapshot, &request.query, &request.sort, &request.pool)?;
     let entry: Arc<SearchEntry<EquipmentSearch>> =
         slot.find_or_rebuild(&request.session, &key, || {
             // Rebuilt from the pool the request carries (the one the search froze), never from a
             // Collection as it is now.
             let pool = describe_frozen(snapshot, &request.pool, CollectionDomain::Equipment)?;
-            EquipmentSearch::build_in(snapshot.clone(), request.query.clone(), pool)
+            EquipmentSearch::build_sorted(
+                snapshot.clone(),
+                request.query.clone(),
+                request.sort.clone(),
+                pool,
+            )
         })?;
     entry
         .value
@@ -640,14 +756,16 @@ pub(crate) fn variants_from_pool(
         .checked_sub(1)
         .and_then(|before| before.checked_mul(limit))
         .ok_or_else(|| GeneratorError::InvalidPage("Pages are counted from 1".into()))?;
-    let solver = EquipmentSolver::new(&request.query, pool, sets, &snapshot.stats)?;
+    let solver =
+        EquipmentSolver::new_sorted(&request.query, &request.sort, pool, sets, &snapshot.stats)?;
     let window = solver.variants_window(&request.profile, offset, limit)?;
     let available = options(snapshot)?;
     let set_name = set_namer(sets);
+    let labels = sort_labels(&request.sort, &snapshot.stats);
     let variants = window
         .solutions
         .iter()
-        .map(|g| present(g, &available, &set_name, &snapshot.stats, true))
+        .map(|g| present(g, &available, &set_name, &snapshot.stats, &labels, true))
         .collect::<AppResult<Vec<_>>>()?;
     let shown = variants.len() as u64;
     Ok(VariantsPageDto {
@@ -675,6 +793,7 @@ fn present_combination(
     available: &[EquipmentOptionDto],
     set_name: &dyn Fn(&ContentId) -> String,
     stats: &StatCatalogue,
+    sort_labels: &[String],
 ) -> AppResult<CombinationDto> {
     let mut sets: Vec<SetCountDto> = combination
         .sets
@@ -694,7 +813,7 @@ fn present_combination(
     let profiles = combination
         .profiles
         .iter()
-        .map(|p| present_profile(p, available, set_name, stats))
+        .map(|p| present_profile(p, available, set_name, stats, sort_labels))
         .collect::<AppResult<Vec<_>>>()?;
     Ok(CombinationDto {
         id: serde_json::to_string(&combination.sets)?,
@@ -711,6 +830,7 @@ fn present_profile(
     available: &[EquipmentOptionDto],
     set_name: &dyn Fn(&ContentId) -> String,
     stats: &StatCatalogue,
+    sort_labels: &[String],
 ) -> AppResult<StageProfileDto> {
     Ok(StageProfileDto {
         id: serde_json::to_string(&profile.key)?,
@@ -726,6 +846,7 @@ fn present_profile(
             available,
             set_name,
             stats,
+            sort_labels,
             profile.variants.complete && profile.variants.count == 1,
         )?,
     })
@@ -736,6 +857,7 @@ fn present(
     available: &[EquipmentOptionDto],
     set_name: &dyn Fn(&ContentId) -> String,
     stats: &StatCatalogue,
+    sort_labels: &[String],
     with_previews: bool,
 ) -> AppResult<GeneratedLoadoutDto> {
     let piece = |set: &ContentId, id: &PieceId, stage: &Stage| {
@@ -828,6 +950,7 @@ fn present(
         composition_label,
         bonuses,
         criteria,
+        sort_values: sort_value_dtos(&generated.sort_values, sort_labels),
         previews,
     })
 }
@@ -870,6 +993,7 @@ mod ux_tests {
             &sets,
             &pool,
             &VariantsRequest {
+                sort: vec![],
                 pool: Default::default(),
                 query: request.query,
                 profile: profile.key.clone(),

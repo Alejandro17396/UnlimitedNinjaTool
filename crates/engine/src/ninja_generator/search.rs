@@ -171,7 +171,7 @@ pub fn contribution_kinds(c: &SearchCatalogue<'_>) -> Kinds {
     }
     kinds
 }
-fn fingerprint(c: &SearchCatalogue<'_>, owner: &Actor) -> String {
+pub(super) fn fingerprint(c: &SearchCatalogue<'_>, owner: &Actor) -> String {
     // Reuse across identities only when every wearer-dependent selector agrees.
     let effects = c
         .equipment
@@ -472,6 +472,7 @@ impl NinjaSearch {
                                     scope: search.query.accessory_scope,
                                     source: search.query.accessory_source,
                                     relevance: search.query.accessory_relevance,
+                                    relevance_dims: None,
                                 },
                                 &accessories,
                                 c.stats,

@@ -8,12 +8,13 @@
 use crate::{ApiError, DesktopState, UserDataState, snapshot::SharedSnapshot};
 use application::{
     AppResult, accessory_generator as accessory,
-    candidate_source::CandidateSource,
+    candidate_source::{CandidateSource, describe_frozen},
     catalogue::CatalogueSnapshot,
     equipment_generator as equipment,
     search_session::ComputeGate,
     user_data::{CollectionRepository, InMemoryUserData},
 };
+use domain::CollectionDomain;
 use std::sync::Arc;
 
 /// The Generators' shared state: the catalogue snapshot and at most one search session each.
@@ -121,6 +122,41 @@ pub async fn start_ninja_search(
     })
     .await
 }
+/// The exact maximum of one stat over the universe a Ninja Generator query selects, without its
+/// requirements (Ninja Maximum). A Collection named by a source is read once, here; the calculation
+/// then runs over explicit pools. It can prepare as much as a Ninja search does, so it takes the
+/// same compute gate (never two heavy calculations at once) and never touches a search session.
+#[tauri::command]
+pub async fn maximize_ninja_stat(
+    catalogue: tauri::State<'_, DesktopState>,
+    generators: tauri::State<'_, GeneratorState>,
+    user: tauri::State<'_, UserDataState>,
+    request: application::ninja_maximum::NinjaMaximumRequest,
+) -> Result<application::ninja_maximum::NinjaMaximumDto, ApiError> {
+    let (c, g, u) = (
+        catalogue.inner().clone(),
+        generators.inner().clone(),
+        user.inner().clone(),
+    );
+    heavy(move || {
+        let snapshot = g.snapshot(&c)?;
+        let scope = &request.scope;
+        let needs_collections = [
+            &scope.ninjas.source,
+            &scope.equipment_candidates,
+            &scope.accessory_candidates,
+        ]
+        .iter()
+        .any(|s| !matches!(s, CandidateSource::All));
+        let resolved = with_collections_if(&u, needs_collections, |repository| {
+            application::ninja_maximum::resolve_scope(&snapshot, repository, scope)
+        })?;
+        let _gate = g.0.gate.acquire();
+        application::ninja_maximum::maximize(&snapshot, &request.objective, &resolved)
+            .map_err(ApiError::from_generator)
+    })
+    .await
+}
 #[tauri::command]
 pub async fn get_ninja_families(
     generators: tauri::State<'_, GeneratorState>,
@@ -209,10 +245,15 @@ pub async fn start_equipment_search(
     );
     heavy(move || {
         let snapshot = generators.snapshot(&catalogue)?;
-        // The Collection is read here, once; the search then freezes the explicit pool.
-        let pool = with_collections(&user, &request.source, |repository| {
-            equipment::resolve_source(&snapshot, repository, &request.source)
-        })?;
+        // The Collection is read here, once; the search then freezes the explicit pool. A request
+        // that names a frozen pool (the same results in another order) never reads a Collection.
+        let pool = match &request.pool {
+            Some(frozen) => describe_frozen(&snapshot, frozen, CollectionDomain::Equipment)
+                .map_err(ApiError::from_generator)?,
+            None => with_collections(&user, &request.source, |repository| {
+                equipment::resolve_source(&snapshot, repository, &request.source)
+            })?,
+        };
         equipment::start_search(&generators.0.equipment, &snapshot, pool, &request)
             .map_err(ApiError::from_generator)
     })
@@ -283,9 +324,13 @@ pub async fn start_accessory_search(
     );
     heavy(move || {
         let snapshot = generators.snapshot(&catalogue)?;
-        let pool = with_collections(&user, &request.source, |repository| {
-            accessory::resolve_source(&snapshot, repository, &request.source)
-        })?;
+        let pool = match &request.pool {
+            Some(frozen) => describe_frozen(&snapshot, frozen, CollectionDomain::Accessory)
+                .map_err(ApiError::from_generator)?,
+            None => with_collections(&user, &request.source, |repository| {
+                accessory::resolve_source(&snapshot, repository, &request.source)
+            })?,
+        };
         accessory::start_search(&generators.0.accessory, &snapshot, pool, &request)
             .map_err(ApiError::from_generator)
     })

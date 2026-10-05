@@ -17,6 +17,7 @@ import {
 } from "./api";
 import {
   ninjaGeneratorApi,
+  ninjaMaximumApi,
   countText,
   projectionText,
   type NinjaGeneratorOptions,
@@ -26,6 +27,7 @@ import {
   type ProfilePage,
   type ConcretePage,
   type DomainProfile,
+  type NinjaMaximumScope,
 } from "./ninjaGeneratorApi";
 import {
   CriteriaEditor,
@@ -46,6 +48,7 @@ import { Media } from "./Media";
 import { ConfirmDialog } from "./SavedDialogs";
 import { NinjaConcretePieces } from "./NinjaConcretePieces";
 import { OpponentContext } from "./OpponentContext";
+import { NinjaMaximum } from "./NinjaMaximum";
 import type { OpponentScope } from "./api";
 
 type Level = "ninjas" | "families" | "profiles" | "concrete";
@@ -461,6 +464,24 @@ export function NinjaGenerator({
     return query;
   };
   const generate = () => void c.start(makeQuery());
+  // The universe of Find maximum: the query's candidates and scopes, never its requirements.
+  const maximumScope = (): NinjaMaximumScope => {
+    const { match_mode: _mode, criteria: _criteria, ...universe } = makeQuery();
+    void _mode;
+    void _criteria;
+    return {
+      ...universe,
+      // Only the DIRECTION of the criteria is read (and only by Every set contributes).
+      relevance_criteria:
+        s.relevance === "EVERY_SET_CONTRIBUTES"
+          ? s.criteria.map(({ stat_id, kind, comparator }) => ({
+              stat_id,
+              kind,
+              comparator,
+            }))
+          : [],
+    };
+  };
   const changed =
     s.applied &&
     (!valid || JSON.stringify(makeQuery()) !== JSON.stringify(s.applied));
@@ -497,6 +518,15 @@ export function NinjaGenerator({
     if (hasBuilderDraft) setReplace(b);
     else onOpenInBuilder(b);
   };
+  // A Maximum needs a candidate universe, not valid thresholds: the requirement values are free.
+  const maximumReady =
+    s.compositions.length > 0 &&
+    s.awakenings.length > 0 &&
+    s.natures.length > 0 &&
+    candidates.length > 0 &&
+    ninjaOk &&
+    equipmentOk &&
+    accessoryOk;
   return (
     <section className="ninja-generator" ref={pane}>
       <h2>Ninja Generator</h2>
@@ -709,6 +739,32 @@ export function NinjaGenerator({
             options={options}
             criteria={s.criteria}
             onChange={(criteria) => patch({ criteria })}
+            maximumAction={(row) => {
+              const stat = o.stats.find((x) => x.stat_id === row.stat_id);
+              const kind =
+                stat?.kinds.find((k) => k.id === row.kind) ?? stat?.kinds[0];
+              if (!stat || !kind) return null;
+              const scope = maximumScope();
+              return (
+                <NinjaMaximum
+                  // Anything the answer depends on remounts it: no stale or in-flight answer survives.
+                  key={JSON.stringify([stat.stat_id, kind.id, scope])}
+                  label={stat.label}
+                  kindLabel={kind.label}
+                  disabled={!maximumReady}
+                  ninjaName={(id) =>
+                    o.ninjas.find((n) => n.id === id)?.name ?? id
+                  }
+                  calculate={() =>
+                    ninjaMaximumApi.find({
+                      objective: { stat_id: stat.stat_id, kind_id: kind.id },
+                      scope,
+                    })
+                  }
+                  onOpenInBuilder={open}
+                />
+              );
+            }}
           />
           <p className="muted">
             Requirements constrain static contributions. They do not maximize or
