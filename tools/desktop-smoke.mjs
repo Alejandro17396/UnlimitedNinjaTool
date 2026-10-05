@@ -3065,7 +3065,8 @@ test(
       assert.equal(stored.equipmentSlots, 4, "two pieces per saved build");
       assert.equal(stored.accessorySlots, 4);
       assert.equal(stored.loadouts, 0, "no Saved Loadout was created");
-      assert.deepEqual(stored.history, [1, 2, 3, 4]);
+      // The user-data migrations applied so far: 001 Saved Loadouts ... 005 Collections.
+      assert.deepEqual(stored.history, [1, 2, 3, 4, 5]);
       // The catalogue is exactly as it was: a saved Ninja is user data, not a definition.
       assert.deepEqual(
         await readFile(join(data, "catalogue.sqlite")),
@@ -4365,7 +4366,10 @@ test(
       await strip
         .getByRole("button", { name: "Member 1: Natsu Dragneel" })
         .click();
-      const nature = page.getByLabel("Nature");
+      const nature = page.getByRole("combobox", {
+        name: "Nature",
+        exact: true,
+      });
       await expect(nature).toHaveValue("NONE");
       await expect(page.getByLabel("Awakening")).toHaveValue("BASE");
       await expect(
