@@ -1,5 +1,18 @@
-import { useCallback, useRef, type Dispatch, type SetStateAction } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useRef,
+  type Dispatch,
+  type SetStateAction,
+} from "react";
 import { errorMessage, type PageCounts } from "./api";
+import {
+  ALL_SOURCE,
+  type CandidateSource,
+  type FrozenPool,
+  type ResolvedPool,
+} from "./collectionsApi";
 import { t, tf } from "./i18n";
 
 /**
@@ -7,6 +20,11 @@ import { t, tf } from "./i18n";
  * once, keeps the ranking as a temporary session and expands one page at a time from it. A search
  * therefore has a known total and page count from its first answer, never a search "still running
  * in the background", and a later page is only the expansion of structures that are already known.
+ *
+ * A search starts from a Candidate Source (`All` or a Collection). Rust resolves it once and the
+ * search FREEZES the pool it used: the first answer carries it (`pool`) and every later request of
+ * the search (pages, concrete variants) sends the frozen pool back, so editing, renaming or
+ * deleting the Collection afterwards never changes a search that already started.
  *
  * The state of a search lives in the session the application keeps above the views, and the
  * controller below is created by the application too, so a view that is left while its first answer
@@ -27,6 +45,8 @@ export interface SearchPage<C = unknown> {
   combinations: C[];
   counts: PageCounts;
   stats: { states_processed: number; empty_slots: string[] };
+  /** The pool the search froze when it started; send `pool.frozen` back with later requests. */
+  pool: ResolvedPool;
 }
 
 /** `running`: the first answer is being computed; `loading`: a page is being expanded. */
@@ -37,6 +57,10 @@ export interface GeneratorSearch<Q, P extends SearchPage> {
   /** Tells a response of an older search from the current one. */
   generation: number;
   query: Q;
+  /** The Candidate Source this search was started from (provenance; the pool is `pool`). */
+  source: CandidateSource;
+  /** The pool the search froze, known from its first answer. Never re-resolved. */
+  pool?: ResolvedPool;
   /** Opaque; sent back with every page request. */
   session: string;
   pageSize: number;
@@ -58,14 +82,26 @@ export interface GeneratorSearch<Q, P extends SearchPage> {
 }
 
 export interface SearchApi<Q, P extends SearchPage> {
-  start: (request: { query: Q; limit: number }) => Promise<P>;
+  start: (request: {
+    query: Q;
+    source: CandidateSource;
+    limit: number;
+  }) => Promise<P>;
   page: (request: {
     query: Q;
+    /** The frozen pool of the search, so a rebuilt session keeps its original pool. */
+    pool: FrozenPool;
     session: string;
     page: number;
     limit: number;
   }) => Promise<P>;
 }
+
+/** The frozen pool of the search a subtree belongs to (concrete variants are asked for it). */
+export const SearchPoolContext = createContext<FrozenPool | undefined>(
+  undefined,
+);
+export const useSearchPool = () => useContext(SearchPoolContext);
 
 /**
  * Starts searches and moves between their pages. Create it where the session lives (the
@@ -91,13 +127,19 @@ export function useGeneratorSearch<
   );
   /** Generate: the latest search wins, whatever the previous one was doing. */
   const start = useCallback(
-    async (query: Q, pageSize: number, fresh?: (session: S) => S) => {
+    async (
+      query: Q,
+      pageSize: number,
+      fresh?: (session: S) => S,
+      source: CandidateSource = ALL_SOURCE,
+    ) => {
       const gen = ++generation.current;
       update((session) => ({
         ...(fresh ? fresh(session) : session),
         search: {
           generation: gen,
           query,
+          source,
           session: "",
           pageSize,
           pages: {},
@@ -110,9 +152,10 @@ export function useGeneratorSearch<
         },
       }));
       try {
-        const page = await api.start({ query, limit: pageSize });
+        const page = await api.start({ query, source, limit: pageSize });
         patch(gen, (search) => ({
           ...search,
+          pool: page.pool,
           session: page.session,
           pages: { 1: page },
           page: 1,
@@ -138,6 +181,8 @@ export function useGeneratorSearch<
   const go = useCallback(
     (search: GeneratorSearch<Q, P>, page: number) => {
       const gen = search.generation;
+      // A page is only asked for after the first answer, which is what carries the frozen pool.
+      if (!search.pages[page] && !search.pool) return;
       if (search.pages[page]) {
         patch(gen, (current) => ({
           ...current,
@@ -157,6 +202,7 @@ export function useGeneratorSearch<
       api
         .page({
           query: search.query,
+          pool: search.pool!.frozen,
           session: search.session,
           page,
           limit: search.pageSize,
@@ -198,6 +244,7 @@ export interface GeneratorSearchController<
     query: Q,
     pageSize: number,
     fresh?: (session: S) => S,
+    source?: CandidateSource,
   ) => Promise<void>;
   go: (search: GeneratorSearch<Q, P>, page: number) => void;
 }

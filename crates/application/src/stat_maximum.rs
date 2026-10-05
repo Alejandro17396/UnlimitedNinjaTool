@@ -1,6 +1,17 @@
 //! Maximum presentation is a read-only use case over a snapshot and an explicit candidate pool.
-//! All is the initial UI producer; there is no inventory or search-session dependency.
-use crate::{AppResult, accessory_build, catalogue::CatalogueSnapshot, equipment_build};
+//! The pool comes from a Candidate Source (`All`, a Collection) or from the pool a set of results
+//! froze; the value and the witness never come from a candidate outside it. There is no inventory
+//! or search-session dependency.
+use crate::{
+    AppResult, accessory_build,
+    candidate_source::{
+        FrozenPool, ResolvedPoolDto, SourceInfoDto, describe_frozen, expand_accessory,
+        expand_equipment, resolve_accessory_pool, resolve_equipment_pool,
+    },
+    catalogue::CatalogueSnapshot,
+    equipment_build,
+    user_data::CollectionRepository,
+};
 use domain::*;
 use engine::{
     accessory_maximum::*, accessory_pool::AccessoryPool, equipment_maximum::*,
@@ -9,10 +20,16 @@ use engine::{
 use serde::{Deserialize, Serialize};
 use std::time::Instant;
 
+/// The pool a Maximum is calculated over. `All` is the whole catalogue; `Collection` is resolved
+/// when the Maximum runs (a Maximum started from the form uses the form's source at that moment);
+/// `Frozen` is the pool a set of results froze (`pool.frozen` of their pages), so a Maximum tied to
+/// applied results never reads a Collection as it is now.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
 pub enum MaximumPoolRequest {
     All,
+    Collection { id: CollectionId },
+    Frozen { pool: FrozenPool },
 }
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -46,6 +63,10 @@ pub struct PoolDto {
     pub identity: String,
     pub candidate_count: usize,
     pub catalogue_revision: String,
+    /// What the pool was resolved from, when it came from a Candidate Source.
+    pub source: Option<SourceInfoDto>,
+    /// The pool itself, to freeze it with the answer.
+    pub frozen: Option<FrozenPool>,
 }
 #[derive(Debug, Serialize)]
 pub struct MaximumDto<L, B, S> {
@@ -71,43 +92,91 @@ pub type EquipmentMaximumDto =
 pub type AccessoryMaximumDto =
     MaximumDto<ManualAccessoryLoadout, accessory_build::AccessoryBuildDto, AccessoryMaximumScope>;
 
+/// The pool a Maximum request names, resolved against the current catalogue. Only a `Collection`
+/// reads user data.
+pub fn resolve_equipment_request(
+    snapshot: &CatalogueSnapshot,
+    collections: &(impl CollectionRepository + ?Sized),
+    pool: &MaximumPoolRequest,
+) -> AppResult<ResolvedPoolDto> {
+    match pool {
+        MaximumPoolRequest::All => crate::candidate_source::all_equipment_pool(snapshot),
+        MaximumPoolRequest::Collection { id } => resolve_equipment_pool(
+            snapshot,
+            collections,
+            &crate::candidate_source::CandidateSource::Collection { id: *id },
+        ),
+        MaximumPoolRequest::Frozen { pool } => {
+            describe_frozen(snapshot, pool, CollectionDomain::Equipment)
+        }
+    }
+}
+pub fn resolve_accessory_request(
+    snapshot: &CatalogueSnapshot,
+    collections: &(impl CollectionRepository + ?Sized),
+    pool: &MaximumPoolRequest,
+) -> AppResult<ResolvedPoolDto> {
+    match pool {
+        MaximumPoolRequest::All => crate::candidate_source::all_accessory_pool(snapshot),
+        MaximumPoolRequest::Collection { id } => resolve_accessory_pool(
+            snapshot,
+            collections,
+            &crate::candidate_source::CandidateSource::Collection { id: *id },
+        ),
+        MaximumPoolRequest::Frozen { pool } => {
+            describe_frozen(snapshot, pool, CollectionDomain::Accessory)
+        }
+    }
+}
+/// Maximum over the pool a request names. A `Collection` is read once, here; the calculation then
+/// runs over the explicit pool only.
 pub fn equipment_maximum(
     snapshot: &CatalogueSnapshot,
+    collections: &(impl CollectionRepository + ?Sized),
     request: &EquipmentMaximumRequest,
 ) -> AppResult<EquipmentMaximumDto> {
-    match request.pool {
-        MaximumPoolRequest::All => {}
-    }
-    let definitions = equipment_build::equipment_sets(snapshot);
-    let pool = EquipmentPool {
-        candidates: engine::equipment_pool::catalogue_pool(&definitions)?,
-    };
-    equipment_maximum_from_pool(
-        snapshot,
-        &request.objective,
-        &request.scope,
-        &pool,
-        "All Equipment",
-    )
+    let resolved = resolve_equipment_request(snapshot, collections, &request.pool)?;
+    equipment_maximum_resolved(snapshot, &request.objective, &request.scope, &resolved)
 }
 pub fn accessory_maximum(
     snapshot: &CatalogueSnapshot,
+    collections: &(impl CollectionRepository + ?Sized),
     request: &AccessoryMaximumRequest,
 ) -> AppResult<AccessoryMaximumDto> {
-    match request.pool {
-        MaximumPoolRequest::All => {}
-    }
-    let definitions = accessory_build::sets(snapshot);
-    let pool = AccessoryPool {
-        candidates: engine::accessory_pool::catalogue_pool(&definitions)?,
+    let resolved = resolve_accessory_request(snapshot, collections, &request.pool)?;
+    accessory_maximum_resolved(snapshot, &request.objective, &request.scope, &resolved)
+}
+/// Maximum over an already resolved pool (what the transport layer calls after reading the
+/// Collection, so that user data is not held while the calculation runs).
+pub fn equipment_maximum_resolved(
+    snapshot: &CatalogueSnapshot,
+    objective: &SingleStatObjective,
+    scope: &EquipmentMaximumScope,
+    resolved: &ResolvedPoolDto,
+) -> AppResult<EquipmentMaximumDto> {
+    let pool = EquipmentPool {
+        candidates: expand_equipment(snapshot, &resolved.frozen)?,
     };
-    accessory_maximum_from_pool(
-        snapshot,
-        &request.objective,
-        &request.scope,
-        &pool,
-        "All Accessories",
-    )
+    let mut dto =
+        equipment_maximum_from_pool(snapshot, objective, scope, &pool, &resolved.info.label)?;
+    dto.pool.source = Some(resolved.info.clone());
+    dto.pool.frozen = Some(resolved.frozen.clone());
+    Ok(dto)
+}
+pub fn accessory_maximum_resolved(
+    snapshot: &CatalogueSnapshot,
+    objective: &SingleStatObjective,
+    scope: &AccessoryMaximumScope,
+    resolved: &ResolvedPoolDto,
+) -> AppResult<AccessoryMaximumDto> {
+    let pool = AccessoryPool {
+        candidates: expand_accessory(snapshot, &resolved.frozen)?,
+    };
+    let mut dto =
+        accessory_maximum_from_pool(snapshot, objective, scope, &pool, &resolved.info.label)?;
+    dto.pool.source = Some(resolved.info.clone());
+    dto.pool.frozen = Some(resolved.frozen.clone());
+    Ok(dto)
 }
 pub fn equipment_maximum_from_pool(
     snapshot: &CatalogueSnapshot,
@@ -344,6 +413,8 @@ fn present<L, B, S, W>(
             identity: raw.pool.identity,
             candidate_count: raw.pool.candidate_count,
             catalogue_revision: format!("{}@{}", snapshot.info.id, snapshot.info.version),
+            source: None,
+            frozen: None,
         },
         scope,
         scope_label,

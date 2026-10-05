@@ -24,16 +24,29 @@ import {
   type Relevance,
   type SemanticOptions,
 } from "./api";
+import {
+  CandidateSourceSelect,
+  sourceReady,
+  type ResolvedSource,
+} from "./CandidateSourceSelect";
 import { CollapsibleSection } from "./CollapsibleSection";
+import {
+  ALL_SOURCE,
+  maximumPoolOf,
+  type CandidateSource,
+  type ResolvedPool,
+} from "./collectionsApi";
 import {
   CombinationPager,
   SearchNotices,
+  SearchPoolContext,
   SearchSummary,
   busy,
   count,
   firstNumber,
   profilesText,
   upper,
+  useSearchPool,
   variantsText,
   type GeneratorSearch,
   type GeneratorSearchController,
@@ -110,10 +123,14 @@ const emptyAccessoryGeneratorUi = (): AccessoryGeneratorUi => ({
 
 /** The generator's session draft: it survives navigation, not an application restart. */
 export interface AccessoryGeneratorSession {
+  /** Last known options also present an existing search when its Collection is deleted. */
+  options?: AccessoryGeneratorOptions;
   match_mode: MatchMode;
   criteria: DraftCriterion[];
   source: ContributionSource;
   relevance: Relevance;
+  /** Where the next search takes its candidates from: All (default) or a Collection. */
+  candidates: CandidateSource;
   /** The first criterion row is offered once, when the options first arrive. */
   seeded: boolean;
   /** Said once after the contribution source changed the criteria on offer. */
@@ -128,6 +145,7 @@ export const emptyAccessoryGeneratorSession =
     criteria: [],
     source: "SET_BONUSES",
     relevance: "ANY_VALID",
+    candidates: ALL_SOURCE,
     seeded: false,
     ui: emptyAccessoryGeneratorUi(),
   });
@@ -224,8 +242,19 @@ export function AccessoryGenerator({
   /** Receives a COPY of a loadout; the builder then owns it (no live link). */
   onOpenInBuilder: (loadout: AccessoryLoadout) => void;
 }) {
-  const options = useBuilderOptions(accessoryGeneratorApi.options);
-  const data = options.data;
+  // The options describe the Candidate Source of the form: another source asks for them again.
+  const options = useBuilderOptions(
+    () => accessoryGeneratorApi.options(session.candidates),
+    JSON.stringify(session.candidates),
+  );
+  const data = options.data ?? session.options;
+  useEffect(() => {
+    if (options.data) update((s) => ({ ...s, options: options.data }));
+  }, [options.data, update]);
+  const [resolved, setResolved] = useState<ResolvedSource>();
+  // Options that belong to the source on screen (not the previous one still being replaced).
+  const current = !options.loading && !options.error;
+  const sourceOk = current && sourceReady(resolved, session.candidates);
   const semantic = data && semanticOptionsOf(data, session.source);
   useEffect(() => {
     if (data && !session.seeded)
@@ -293,6 +322,13 @@ export function AccessoryGenerator({
           </div>
         </header>
         <p className="notice">{t("agNotice")}</p>
+        <CandidateSourceSelect
+          domain="ACCESSORY"
+          noun={t("coNounAccessories")}
+          value={session.candidates}
+          onChange={(candidates) => update((s) => ({ ...s, candidates }))}
+          onResolved={setResolved}
+        />
         {options.error && (
           <div role="alert" className="error">
             {options.error}{" "}
@@ -302,13 +338,19 @@ export function AccessoryGenerator({
         {!data && !options.error && <p role="status">{t("agLoading")}</p>}
         {data && semantic && (
           <>
-            <p className="muted" data-testid="pool-scope">
-              {tf("agPool", {
-                count: count(data.pool_size),
-                sets: count(data.set_count),
-                space: count(data.search_space),
-              })}
-            </p>
+            {current && (
+              <p className="muted" data-testid="pool-scope">
+                {tf("agPool", {
+                  source:
+                    session.candidates.type === "ALL"
+                      ? t("coWholeCatalogue")
+                      : data.source.label,
+                  count: count(data.pool_size),
+                  sets: count(data.set_count),
+                  space: count(data.search_space),
+                })}
+              </p>
+            )}
             <CollapsibleSection
               label={t("egCriteria")}
               className="generator-criteria"
@@ -419,13 +461,20 @@ export function AccessoryGenerator({
                         objective,
                         scope,
                         data.pool_identity ?? data.pool_scope,
+                        session.candidates,
                       ])}
                       objective={objective}
                       label={stat.label}
                       kindLabel={kind.label}
-                      scopeLabel={`All Accessories · Active Pairs · ${session.source === "SET_BONUSES" ? "Set bonuses" : "Total Accessories"} · ${session.relevance === "ANY_VALID" ? "Any valid combination" : "Every set contributes to the selected criteria"}`}
+                      scopeLabel={`${data.source?.label ?? "All Accessories"} · Active Pairs · ${session.source === "SET_BONUSES" ? "Set bonuses" : "Total Accessories"} · ${session.relevance === "ANY_VALID" ? "Any valid combination" : "Every set contributes to the selected criteria"}`}
+                      disabled={!sourceOk}
                       calculate={() =>
-                        statMaximumApi.accessory(objective, scope)
+                        // The pool of the form at this moment, resolved by Rust.
+                        statMaximumApi.accessory(
+                          objective,
+                          scope,
+                          maximumPoolOf(session.candidates),
+                        )
                       }
                       builderDraft={builderDraft}
                       onOpenInBuilder={onOpenInBuilder}
@@ -447,12 +496,13 @@ export function AccessoryGenerator({
                 <button
                   type="button"
                   className="primary"
-                  disabled={!valid || tooMany}
+                  disabled={!valid || tooMany || !sourceOk}
                   onClick={() =>
                     controller.start(
                       toQuery(session),
                       COMBINATIONS_PAGE_SIZE,
                       (s) => ({ ...s, ui: emptyAccessoryGeneratorUi() }),
+                      session.candidates,
                     )
                   }
                 >
@@ -528,6 +578,7 @@ function Results({
           relevance: relevanceText(search.query.relevance),
         })}
       </p>
+      <FrozenPoolNote pool={search.pool} />
       <p className="muted generator-levels">{t("agLevels")}</p>
       <p className="muted generator-order" data-testid="combinations-order">
         {t("agOrderCombinations")}
@@ -545,31 +596,55 @@ function Results({
         onRetry={() =>
           search.pages[1]
             ? controller.go(search, search.requested)
-            : controller.start(search.query, search.pageSize, (s) => ({
-                ...s,
-                ui: emptyAccessoryGeneratorUi(),
-              }))
+            : controller.start(
+                search.query,
+                search.pageSize,
+                (s) => ({
+                  ...s,
+                  ui: emptyAccessoryGeneratorUi(),
+                }),
+                search.source,
+              )
         }
       />
       {pager}
-      <ol className="generated-list" start={first}>
-        {visible.map((combination, index) => (
-          <CombinationCard
-            key={combination.id}
-            combination={combination}
-            query={search.query}
-            number={first + index}
-            pageSize={options.variants_page_size}
-            options={semantic}
-            builderDraft={builderDraft}
-            onOpenInBuilder={onOpenInBuilder}
-            ui={ui}
-            setUi={setUi}
-          />
-        ))}
-      </ol>
+      <SearchPoolContext.Provider value={search.pool?.frozen}>
+        <ol className="generated-list" start={first}>
+          {visible.map((combination, index) => (
+            <CombinationCard
+              key={combination.id}
+              combination={combination}
+              query={search.query}
+              number={first + index}
+              pageSize={options.variants_page_size}
+              options={semantic}
+              builderDraft={builderDraft}
+              onOpenInBuilder={onOpenInBuilder}
+              ui={ui}
+              setUi={setUi}
+            />
+          ))}
+        </ol>
+      </SearchPoolContext.Provider>
       {pager}
     </section>
+  );
+}
+
+/** Where the candidates of the search came from, as Rust froze them when it started. */
+function FrozenPoolNote({ pool }: { pool?: ResolvedPool }) {
+  if (!pool) return null;
+  const info = pool.info;
+  return (
+    <p className="muted frozen-pool" data-testid="frozen-pool">
+      {tf("coFrozenPool", { label: info.label })}
+      {info.kind === "COLLECTION" &&
+        ` · ${tf("coFrozenPoolUsable", {
+          usable: info.members_usable,
+          total: info.members_total,
+        })}`}
+      {info.kind === "COLLECTION" && ` · ${t("coFrozenNote")}`}
+    </p>
   );
 }
 
@@ -590,12 +665,14 @@ function useVariantsPage(
     error?: string;
   }>({ page, status: "idle" });
   const [attempt, setAttempt] = useState(0);
+  // The pool the search froze: variants never leave it.
+  const pool = useSearchPool();
   useEffect(() => {
-    if (!enabled || cached) return;
+    if (!enabled || cached || !pool) return;
     let current = true;
     setState({ page, status: "loading" });
     accessoryGeneratorApi
-      .variants({ query, profile: profile.key, page, limit: size })
+      .variants({ query, pool, profile: profile.key, page, limit: size })
       .then((data) => {
         if (!current) return;
         setUi((u) => {
@@ -628,6 +705,7 @@ function useVariantsPage(
     profile.key,
     profile.id,
     query,
+    pool,
     page,
     size,
     enabled,

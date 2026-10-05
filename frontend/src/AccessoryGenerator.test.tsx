@@ -3,6 +3,131 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, it, vi } from "vitest";
 import { invoke } from "@tauri-apps/api/core";
 import App from "./App";
+import { allInfo, allPool, collectionPool } from "./collectionsFixtures";
+
+it("blocks Generate and Maximum when its Collection cannot resolve candidates", async () => {
+  const original = vi.mocked(invoke).getMockImplementation()!;
+  vi.mocked(invoke).mockImplementation(async (command, args) => {
+    if (command === "list_collections")
+      return [{ id: 7, name: "Empty", usable_count: 0, member_count: 2 }];
+    if (command === "describe_candidate_source")
+      return {
+        ...collectionPool().info,
+        candidate_count: 0,
+        members_usable: 0,
+      };
+    if (
+      command === "get_accessory_generator_options" &&
+      (args as { source: { type: string } }).source.type === "COLLECTION"
+    )
+      throw { code: "POOL_EMPTY", message: "No usable candidates" };
+    return original(command, args);
+  });
+  const user = userEvent.setup();
+  await openGenerator(user);
+  await user.type(screen.getByLabelText("Value 1"), "50");
+  await user.selectOptions(
+    screen.getByRole("combobox", { name: "Accessories Candidate source" }),
+    "C:7",
+  );
+  await screen.findByText(/Nothing can be searched from this source/);
+  expect(
+    screen.getByRole("button", { name: "Generate combinations" }),
+  ).toBeDisabled();
+  expect(
+    screen.getByRole("button", { name: /Find maximum for/ }),
+  ).toBeDisabled();
+  expect(calls("start_accessory_search")).toHaveLength(0);
+});
+
+it("keeps Candidate Source separate from contribution source and freezes Collection pages and variants", async () => {
+  const original = vi.mocked(invoke).getMockImplementation()!;
+  const pool = collectionPool();
+  let deleted = false;
+  vi.mocked(invoke).mockImplementation(async (command, args) => {
+    if (command === "list_collections")
+      return [{ id: 7, name: "Owned", usable_count: 1, member_count: 2 }];
+    if (command === "describe_candidate_source") {
+      if (deleted) throw { code: "NOT_FOUND", message: "Deleted Collection" };
+      return pool.info;
+    }
+    if (command === "get_accessory_generator_options") {
+      if (
+        deleted &&
+        (args as { source: { type: string } }).source.type === "COLLECTION"
+      )
+        throw { code: "NOT_FOUND", message: "Deleted Collection" };
+      return { ...options, source: pool.info };
+    }
+    if (command === "maximize_accessory_stat")
+      return {
+        status: "EXACT",
+        maximum_text: "60%",
+        witness: null,
+        contributions: [],
+        pool: { label: pool.info.label },
+        scope_label: "Active Pairs",
+      };
+    const result = await original(command, args);
+    return command === "start_accessory_search"
+      ? { ...(result as AccessoryGeneratorPage), pool }
+      : result;
+  });
+  const user = userEvent.setup();
+  await openGenerator(user);
+  await user.selectOptions(
+    screen.getByRole("combobox", { name: "Accessories Candidate source" }),
+    "C:7",
+  );
+  await screen.findByText(/1\/2 members usable/);
+  await waitFor(() =>
+    expect(screen.getByTestId("pool-scope")).toHaveTextContent(
+      "Candidates: Collection: Owned",
+    ),
+  );
+  await waitFor(() =>
+    expect(
+      screen.getByRole("button", { name: /Find maximum for/ }),
+    ).toBeEnabled(),
+  );
+  await user.click(screen.getByRole("button", { name: /Find maximum for/ }));
+  expect(calls("maximize_accessory_stat")[0][1]).toMatchObject({
+    request: {
+      pool: { COLLECTION: { id: 7 } },
+      scope: { source: "SET_BONUSES" },
+    },
+  });
+  generate = serve(37);
+  await generateWith(user);
+  await waitFor(() => expect(cards().length).toBeGreaterThan(0));
+  expect(lastRequest()).toMatchObject({
+    source: { type: "COLLECTION", id: 7 },
+    query: { source: "SET_BONUSES" },
+  });
+  deleted = true;
+  await user.click(screen.getByRole("button", { name: "Accessory Builder" }));
+  await user.click(screen.getByRole("button", { name: "Accessory Generator" }));
+  await waitFor(() =>
+    expect(screen.getAllByText(/Deleted Collection/).length).toBeGreaterThan(0),
+  );
+  expect(cards().length).toBeGreaterThan(0);
+  expect(
+    screen.getByRole("button", { name: "Generate combinations" }),
+  ).toBeDisabled();
+  expect(screen.queryByTestId("pool-scope")).toBeNull();
+  await user.selectOptions(
+    screen.getByRole("combobox", { name: "Accessories Candidate source" }),
+    "ALL",
+  );
+  const row = await openProfile(user, 0, 0);
+  await waitFor(() => expect(variantRows(row).length).toBeGreaterThan(0));
+  expect(variantRequests()[0].pool).toEqual(pool.frozen);
+  await user.click(screen.getAllByRole("button", { name: "Next" })[0]);
+  await waitFor(() =>
+    expect(calls("get_accessory_search_page")).toHaveLength(1),
+  );
+  expect(lastRequest().pool).toEqual(pool.frozen);
+});
 
 it("Maximum respects ActivePairs, source and relevance direction but never thresholds", async () => {
   const original = vi.mocked(invoke).getMockImplementation()!;
@@ -114,6 +239,7 @@ const attack = {
   kinds: [{ id: PERCENT, label: "Percentage points", unit: "%" }],
 };
 const options: AccessoryGeneratorOptions = {
+  source: allInfo("All Accessories"),
   bonus_stats: [
     attack,
     {
@@ -412,6 +538,7 @@ const pageOf = (
   },
   order_complete: true,
   stats: stats(),
+  pool: allPool("All Accessories"),
   ...over,
 });
 const STAGES = ["R1", "BASE", "R1"];
@@ -511,6 +638,7 @@ beforeEach(() => {
     if (command === "create_saved_accessory_loadout")
       return { id: 1, name: (args as { name: string }).name };
     if (command === "list_saved_accessory_loadouts") return [];
+    if (command === "list_collections") return [];
     throw new Error(String(command));
   });
 });
@@ -663,6 +791,7 @@ it("asks for the contribution source and the relevance, with their defaults, and
       source: "SET_BONUSES",
       relevance: "ANY_VALID",
     },
+    source: { type: "ALL" },
     limit: 10,
   });
   await user.click(
@@ -1420,6 +1549,7 @@ it("shows one variant in canonical order, crosses backend windows and reuses the
       profile: keyOf(2, 2),
       page: 1,
       limit: 6,
+      pool: { type: "ALL" },
     },
   ]);
   expect(
@@ -1826,6 +1956,7 @@ it("knows the page count from the first answer and pages from one ranking withou
     session: "session-1",
     page: 2,
     limit: 10,
+    pool: { type: "ALL" },
   });
   expect(calls("start_accessory_search")).toHaveLength(1);
 });

@@ -7,6 +7,8 @@ import {
   renderHook,
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { invoke } from "@tauri-apps/api/core";
+import { collectionPool } from "./collectionsFixtures";
 import { useState } from "react";
 import { beforeEach, expect, it, vi } from "vitest";
 import {
@@ -207,12 +209,74 @@ function Harness() {
 }
 beforeEach(() => {
   vi.clearAllMocks();
+  vi.mocked(invoke).mockReset().mockResolvedValue([]);
   vi.mocked(ninjaGeneratorApi.options).mockResolvedValue(o);
   vi.mocked(ninjaGeneratorApi.start).mockResolvedValue(response);
   vi.mocked(ninjaGeneratorApi.families).mockResolvedValue([family]);
   vi.mocked(ninjaGeneratorApi.profiles).mockResolvedValue(profiles);
   vi.mocked(ninjaGeneratorApi.concrete).mockResolvedValue(concrete);
   vi.mocked(ninjaGeneratorApi.inspect).mockResolvedValue({} as NinjaBuild);
+});
+
+it("combines Source, Role and Manual, sends three independent sources, and keeps the original Ninja session", async () => {
+  vi.mocked(invoke).mockImplementation(async (command, args) => {
+    if (command === "list_collections")
+      return [{ id: 7, name: "Owned", usable_count: 2, member_count: 2 }];
+    const domain = (args as { domain: string }).domain;
+    return {
+      ...collectionPool().info,
+      entities: domain === "NINJA" ? ["n1", "n2"] : ["set:owned"],
+    };
+  });
+  const user = userEvent.setup();
+  render(<Harness />);
+  const generate = await screen.findByRole("button", {
+    name: "Generate complete builds",
+  });
+  for (const noun of ["Ninjas", "Equipment", "Accessories"]) {
+    const select = screen.getByRole("combobox", {
+      name: `${noun} Candidate source`,
+    });
+    await waitFor(() =>
+      expect(
+        within(select).getByRole("option", { name: /Collection: Owned/ }),
+      ).toBeInTheDocument(),
+    );
+    await user.selectOptions(select, "C:7");
+  }
+  await user.selectOptions(screen.getByLabelText("Ninja role"), "SUPPORT");
+  await user.click(screen.getByLabelText("Restrict to a manual selection"));
+  expect(generate).toBeDisabled();
+  expect(screen.queryByLabelText("Ninja One")).toBeNull();
+  await user.click(screen.getByLabelText("Ninja Two"));
+  await waitFor(() => expect(generate).toBeEnabled());
+  await user.click(generate);
+  expect(ninjaGeneratorApi.start).toHaveBeenCalledExactlyOnceWith(
+    expect.objectContaining({
+      ninjas: {
+        source: { type: "COLLECTION", id: 7 },
+        roles: ["SUPPORT"],
+        manual: ["n2"],
+        awakenings: ["BASE"],
+        natures: ["NONE"],
+      },
+      equipment_candidates: { type: "COLLECTION", id: 7 },
+      accessory_candidates: { type: "COLLECTION", id: 7 },
+      compositions: [[6]],
+    }),
+  );
+  await screen.findByRole("button", { name: "View families" });
+  await user.selectOptions(
+    screen.getByRole("combobox", { name: "Ninjas Candidate source" }),
+    "ALL",
+  );
+  await user.click(screen.getByRole("button", { name: "View families" }));
+  expect(ninjaGeneratorApi.families).toHaveBeenCalledExactlyOnceWith(
+    "s1",
+    "n1",
+    0,
+  );
+  expect(ninjaGeneratorApi.start).toHaveBeenCalledTimes(1);
 });
 function serveNinjas(count: number) {
   const ninjas = Array.from({ length: Math.max(1, count) }, (_, i) => ({
@@ -336,7 +400,11 @@ it("groups scopes independently and places Static requirements after all three",
   await screen.findByRole("region", { name: "Ninja scope" });
   const equipment = screen.getByRole("region", { name: "Equipment scope" });
   const accessories = screen.getByRole("region", { name: "Accessory scope" });
-  expect(within(equipment).getByText(/All Equipment/)).toBeVisible();
+  expect(
+    within(equipment).getByRole("combobox", {
+      name: "Equipment Candidate source",
+    }),
+  ).toHaveValue("ALL");
   expect(within(equipment).getByLabelText("6")).toBeChecked();
   expect(within(equipment).getByLabelText("4+2")).toBeChecked();
   expect(within(equipment).getByLabelText("2+2+2")).toBeChecked();
@@ -358,7 +426,7 @@ it("groups scopes independently and places Static requirements after all three",
       Node.DOCUMENT_POSITION_FOLLOWING,
   ).toBeTruthy();
 });
-it("sends explicit pools/scopes, multiselect context and roles with no maximization", async () => {
+it("sends sources, role, scopes and multiselect context with no maximization", async () => {
   const user = userEvent.setup();
   render(<Harness />);
   await screen.findByRole("button", { name: "Generate complete builds" });
@@ -366,7 +434,7 @@ it("sends explicit pools/scopes, multiselect context and roles with no maximizat
   await user.click(screen.getByLabelText("FIRE"));
   await user.click(screen.getByLabelText("WATER"));
   await user.click(screen.getByLabelText("NONE"));
-  await user.selectOptions(screen.getByLabelText("Ninja pool"), "SUPPORT");
+  await user.selectOptions(screen.getByLabelText("Ninja role"), "SUPPORT");
   await user.selectOptions(
     screen.getByRole("combobox", { name: "Accessory scope" }),
     "ALL_COMPLETE",
@@ -376,13 +444,17 @@ it("sends explicit pools/scopes, multiselect context and roles with no maximizat
   );
   await screen.findByRole("button", { name: "View families" });
   const q = vi.mocked(ninjaGeneratorApi.start).mock.calls[0][0];
+  // Source, role and manual selection are separate restrictions; Rust intersects them.
   expect(q.ninjas).toEqual({
-    ninja_ids: ["n2"],
+    source: { type: "ALL" },
+    roles: ["SUPPORT"],
+    manual: null,
     awakenings: ["BASE", "AW1"],
     natures: ["FIRE", "WATER"],
   });
-  expect(q.equipment).toEqual(o.equipment);
-  expect(q.accessories).toEqual(o.accessories);
+  // Each side names its Candidate Source; the pools are resolved (and frozen) by Rust.
+  expect(q.equipment_candidates).toEqual({ type: "ALL" });
+  expect(q.accessory_candidates).toEqual({ type: "ALL" });
   expect(q.compositions).toEqual([[6], [4, 2], [2, 2, 2]]);
   expect(q.accessory_scope).toBe("ALL_COMPLETE");
   expect(q.criteria).toEqual([]);
@@ -557,9 +629,15 @@ it("ignores late query and page answers after replacement/navigation", async () 
     return { s, c: useNinjaGenerator(update) };
   });
   const q = {
-    ninjas: { ninja_ids: ["n1"], awakenings: ["BASE"], natures: ["FIRE"] },
-  } as NinjaQuery;
-  const supportQuery = { ...q, ninjas: { ...q.ninjas, ninja_ids: ["n2"] } };
+    ninjas: {
+      source: { type: "ALL" },
+      roles: [],
+      manual: ["n1"],
+      awakenings: ["BASE"],
+      natures: ["FIRE"],
+    },
+  } as unknown as NinjaQuery;
+  const supportQuery = { ...q, ninjas: { ...q.ninjas, manual: ["n2"] } };
   let old!: Promise<void>;
   await act(async () => {
     old = result.current.c.start(q);
@@ -680,8 +758,14 @@ it("ignores an old inspector response after a query replaces the Ninja pool", as
     return { s, c: useNinjaGenerator(update) };
   });
   const q = {
-    ninjas: { ninja_ids: ["n1"], awakenings: ["BASE"], natures: ["FIRE"] },
-  } as NinjaQuery;
+    ninjas: {
+      source: { type: "ALL" },
+      roles: [],
+      manual: ["n1"],
+      awakenings: ["BASE"],
+      natures: ["FIRE"],
+    },
+  } as unknown as NinjaQuery;
   await act(async () => {
     await result.current.c.start(q);
   });
@@ -702,7 +786,7 @@ it("ignores an old inspector response after a query replaces the Ninja pool", as
   await act(async () => {
     await result.current.c.start({
       ...q,
-      ninjas: { ...q.ninjas, ninja_ids: ["n2"] },
+      ninjas: { ...q.ninjas, manual: ["n2"] },
     });
   });
   await act(async () => {

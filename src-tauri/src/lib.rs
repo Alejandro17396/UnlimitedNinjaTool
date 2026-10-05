@@ -17,6 +17,7 @@ use std::{
 };
 use tauri::Manager;
 mod catalogue_install;
+mod collections;
 mod formation;
 mod generators;
 #[cfg(test)]
@@ -79,12 +80,19 @@ impl ApiError {
                 message: e.to_string(),
             };
         }
+        if let Some(e) = error.downcast_ref::<application::candidate_source::PoolError>() {
+            return Self {
+                code: e.code,
+                message: e.message.clone(),
+            };
+        }
         match error.downcast_ref::<application::equipment_generator::GeneratorError>() {
             Some(e) => Self {
                 code: e.code(),
                 message: e.to_string(),
             },
-            None => Self::from_read(error),
+            // A Collection that no longer exists, or a name clash, keeps its own code.
+            None => Self::from_saved(error),
         }
     }
     /// Saved Loadout failures the user can act on keep their own code; anything else is a
@@ -102,6 +110,10 @@ impl ApiError {
             Some(UserDataError::FormationNotFound(_)) => "NOT_FOUND",
             Some(UserDataError::InvalidFormation(_)) => "INVALID_FORMATION",
             Some(UserDataError::FormationNeedsAttention(_)) => "NEEDS_ATTENTION",
+            Some(UserDataError::CollectionNotFound(_)) => "NOT_FOUND",
+            Some(UserDataError::CollectionMemberNotFound(..)) => "NOT_FOUND",
+            Some(UserDataError::DuplicateCollectionName(_)) => "DUPLICATE_NAME",
+            Some(UserDataError::InvalidCollection(_)) => "INVALID_COLLECTION",
             None => return Self::from_read(error),
         };
         Self {
@@ -352,31 +364,7 @@ async fn filter_accessory_sets(
     .await
 }
 
-/// Equipment Generator (M8): read-only. The candidate pool is the whole catalogue; searches and
-/// their pages are in `generators` (M9.2) and nothing is stored (Saved Loadouts are the only way to
-/// keep a result).
-#[tauri::command]
-async fn get_equipment_generator_options(
-    state: tauri::State<'_, DesktopState>,
-) -> Result<application::equipment_generator::GeneratorOptionsDto, ApiError> {
-    blocking(state.inner().clone(), |r| {
-        application::equipment_generator::generator_options(r).map_err(ApiError::from_generator)
-    })
-    .await
-}
-
-/// Accessory Generator (M9): read-only, like the Equipment Generator. The candidate pool is the
-/// whole catalogue; searches and their pages are in `generators` (M9.2) and nothing is stored
-/// (Saved Loadouts are the only way to keep a result).
-#[tauri::command]
-async fn get_accessory_generator_options(
-    state: tauri::State<'_, DesktopState>,
-) -> Result<application::accessory_generator::GeneratorOptionsDto, ApiError> {
-    blocking(state.inner().clone(), |r| {
-        application::accessory_generator::generator_options(r).map_err(ApiError::from_generator)
-    })
-    .await
-}
+// The Equipment and Accessory Generator options, with their searches, live in `generators`.
 
 /// Advanced Filters of the Ninja selector (M7): read-only, static information only.
 #[tauri::command]
@@ -794,6 +782,16 @@ pub fn run() {
             formation::duplicate_saved_formation,
             formation::delete_saved_formation,
             formation::load_saved_formation,
+            collections::list_collections,
+            collections::get_collection,
+            collections::create_collection,
+            collections::rename_collection,
+            collections::delete_collection,
+            collections::add_collection_member,
+            collections::set_collection_member_policy,
+            collections::remove_collection_member,
+            collections::list_collection_candidates,
+            collections::describe_candidate_source,
             generators::get_ninja_generator_options,
             generators::start_ninja_search,
             generators::get_ninja_families,
@@ -808,11 +806,11 @@ pub fn run() {
             evaluate_accessory_build,
             filter_equipment_sets,
             filter_accessory_sets,
-            get_equipment_generator_options,
+            generators::get_equipment_generator_options,
             generators::start_equipment_search,
             generators::get_equipment_search_page,
             generators::list_equipment_profile_variants,
-            get_accessory_generator_options,
+            generators::get_accessory_generator_options,
             generators::start_accessory_search,
             generators::get_accessory_search_page,
             generators::list_accessory_profile_variants,

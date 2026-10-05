@@ -1,4 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
+import type { CandidateSource, SourceInfo } from "./collectionsApi";
 import type {
   SemanticStat,
   SemanticCriterion,
@@ -41,10 +42,23 @@ export interface NinjaGeneratorOptions {
   equipment_sets: Record<string, string>;
   accessory_sets: Record<string, string>;
 }
+/**
+ * The query of a Ninja search with each pool given as a Candidate Source. Rust resolves the three
+ * sources (and narrows the Ninjas by role and by the manual selection: `Source ∩ Role ∩ Manual`)
+ * into explicit pools before anything combinatorial is prepared, and the search keeps them.
+ */
 export interface NinjaQuery {
-  ninjas: { ninja_ids: string[]; awakenings: string[]; natures: NatureCode[] };
-  equipment: NinjaGeneratorOptions["equipment"];
-  accessories: NinjaGeneratorOptions["accessories"];
+  ninjas: {
+    source: CandidateSource;
+    /** Empty: any role. */
+    roles: string[];
+    /** null: the manual selection is off. An empty list selects nobody and cannot be searched. */
+    manual: string[] | null;
+    awakenings: string[];
+    natures: NatureCode[];
+  };
+  equipment_candidates: CandidateSource;
+  accessory_candidates: CandidateSource;
   compositions: number[][];
   accessory_scope: "ACTIVE_PAIRS" | "ALL_COMPLETE";
   accessory_source: ContributionSource;
@@ -84,8 +98,17 @@ export interface Dimension {
     cap_policy: string | null;
   };
 }
+/** Where each side of a search came from (presentation; the search keeps its explicit pools). */
+export interface NinjaSources {
+  ninja_source: SourceInfo;
+  ninja_ids: string[];
+  manual_outside: string[];
+  equipment: SourceInfo;
+  accessories: SourceInfo;
+}
 export interface NinjaSearch {
   session_id: string;
+  sources?: NinjaSources | null;
   ninjas: NinjaResult[];
   preflight: PreflightContext[];
   dimensions: Dimension[];

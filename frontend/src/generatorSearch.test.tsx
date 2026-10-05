@@ -14,6 +14,7 @@ import {
   type SearchApi,
   type SearchPage,
 } from "./generatorSearch";
+import { allPool } from "./collectionsFixtures";
 
 /** A search whose ranking makes hundreds of thousands of pages (a wide Accessory query). */
 const PAGES = 262_256;
@@ -31,6 +32,7 @@ const answer = (page: number): SearchPage => ({
   combinations: [],
   counts: { combinations: 0, profiles: 0, variants: 0, complete: true },
   stats: { states_processed: 1, empty_slots: [] },
+  pool: allPool(),
 });
 
 function setup() {
@@ -76,6 +78,8 @@ it("renders a pager of two buttons and a counter, never a control per page", () 
   const search = {
     generation: 1,
     query: { n: 1 },
+    source: { type: "ALL" },
+    pool: allPool(),
     session: "s-1",
     pageSize: 10,
     pages: { 1: answer(1) },

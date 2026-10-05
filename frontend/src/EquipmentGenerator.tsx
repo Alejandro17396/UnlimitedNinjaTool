@@ -21,17 +21,30 @@ import {
   type StageProfile,
   type VariantsPage,
 } from "./api";
+import {
+  CandidateSourceSelect,
+  sourceReady,
+  type ResolvedSource,
+} from "./CandidateSourceSelect";
 import { CollapsibleSection } from "./CollapsibleSection";
+import {
+  ALL_SOURCE,
+  maximumPoolOf,
+  type CandidateSource,
+  type ResolvedPool,
+} from "./collectionsApi";
 import { CompositionFilter, STANDARD_COMPOSITIONS } from "./CompositionFilter";
 import {
   CombinationPager,
   SearchNotices,
+  SearchPoolContext,
   SearchSummary,
   busy,
   count,
   firstNumber,
   profilesText,
   upper,
+  useSearchPool,
   variantsText,
   type GeneratorSearch,
   type GeneratorSearchController,
@@ -85,6 +98,8 @@ export type EquipmentSearchController = GeneratorSearchController<
 >;
 /** The generator's session draft: it survives navigation, not an application restart. */
 export interface GeneratorSession {
+  /** Last known options also present an existing search when its Collection is deleted. */
+  options?: GeneratorOptions;
   match_mode: MatchMode;
   criteria: DraftCriterion[];
   /**
@@ -92,6 +107,8 @@ export interface GeneratorSession {
    * query always carries the concrete selection and an empty one cannot be searched.
    */
   compositions: string[];
+  /** Where the next search takes its candidates from: All (default) or a Collection. */
+  source: CandidateSource;
   /** The first criterion row is offered once, when the options first arrive. */
   seeded: boolean;
   search?: SearchState;
@@ -114,6 +131,7 @@ export const emptyGeneratorSession = (): GeneratorSession => ({
   match_mode: "ALL",
   criteria: [],
   compositions: [...STANDARD_COMPOSITIONS],
+  source: ALL_SOURCE,
   seeded: false,
   ui: emptyGeneratorUi(),
 });
@@ -152,8 +170,40 @@ export function EquipmentGenerator({
   /** Receives a COPY of a loadout; the builder then owns it (no live link). */
   onOpenInBuilder: (loadout: EquipmentLoadout) => void;
 }) {
-  const options = useBuilderOptions(equipmentGeneratorApi.options);
-  const data = options.data;
+  // The options describe the Candidate Source of the form: another source asks for them again.
+  const options = useBuilderOptions(
+    () => equipmentGeneratorApi.options(session.source),
+    JSON.stringify(session.source),
+  );
+  const data = options.data ?? session.options;
+  useEffect(() => {
+    if (options.data) update((s) => ({ ...s, options: options.data }));
+  }, [options.data, update]);
+  const [resolved, setResolved] = useState<ResolvedSource>();
+  // Options that belong to the source on screen (not the previous one still being replaced).
+  const current = !options.loading && !options.error;
+  const sourceOk = current && sourceReady(resolved, session.source);
+  // What a source cannot produce is never searched: compositions follow the pool's own number
+  // of sets, so a smaller pool drops the ones it cannot form.
+  useEffect(() => {
+    if (!data || !current) return;
+    const offered = data.compositions.map((c) => c.parts.join("+"));
+    update((s) => {
+      const kept = s.compositions.filter((key) => offered.includes(key));
+      if (kept.length === s.compositions.length) return s;
+      const standard = STANDARD_COMPOSITIONS.filter((key) =>
+        offered.includes(key),
+      );
+      return {
+        ...s,
+        compositions: kept.length
+          ? kept
+          : standard.length
+            ? standard
+            : offered.slice(0, 1),
+      };
+    });
+  }, [data, current, update]);
   useEffect(() => {
     if (data && !session.seeded)
       update((s) =>
@@ -201,6 +251,13 @@ export function EquipmentGenerator({
           </div>
         </header>
         <p className="notice">{t("egNotice")}</p>
+        <CandidateSourceSelect
+          domain="EQUIPMENT"
+          noun={t("coNounEquipment")}
+          value={session.source}
+          onChange={(source) => update((s) => ({ ...s, source }))}
+          onResolved={setResolved}
+        />
         {options.error && (
           <div role="alert" className="error">
             {options.error}{" "}
@@ -210,12 +267,18 @@ export function EquipmentGenerator({
         {!data && !options.error && <p role="status">{t("egLoading")}</p>}
         {data && (
           <>
-            <p className="muted" data-testid="pool-scope">
-              {tf("egPool", {
-                count: count(data.pool_size),
-                space: count(data.search_space),
-              })}
-            </p>
+            {current && (
+              <p className="muted" data-testid="pool-scope">
+                {tf("egPool", {
+                  source:
+                    session.source.type === "ALL"
+                      ? t("coWholeCatalogue")
+                      : data.source.label,
+                  count: count(data.pool_size),
+                  space: count(data.search_space),
+                })}
+              </p>
+            )}
             <CollapsibleSection
               label={t("egCriteria")}
               className="generator-criteria"
@@ -262,14 +325,20 @@ export function EquipmentGenerator({
                         objective,
                         scope,
                         data.pool_identity ?? data.pool_scope,
+                        session.source,
                       ])}
                       objective={objective}
                       label={stat.label}
                       kindLabel={kind.label}
-                      scopeLabel={`All Equipment · ${session.compositions.every((s) => STANDARD_COMPOSITIONS.includes(s)) && session.compositions.length === 3 ? "Standard compositions" : `Selected compositions: ${session.compositions.join(" / ")}`}`}
-                      disabled={!scope.compositions.length}
+                      scopeLabel={`${data.source?.label ?? "All Equipment"} · ${session.compositions.every((s) => STANDARD_COMPOSITIONS.includes(s)) && session.compositions.length === 3 ? "Standard compositions" : `Selected compositions: ${session.compositions.join(" / ")}`}`}
+                      disabled={!sourceOk || !scope.compositions.length}
                       calculate={() =>
-                        statMaximumApi.equipment(objective, scope)
+                        // The pool of the form at this moment, resolved by Rust.
+                        statMaximumApi.equipment(
+                          objective,
+                          scope,
+                          maximumPoolOf(session.source),
+                        )
                       }
                       builderDraft={builderDraft}
                       onOpenInBuilder={onOpenInBuilder}
@@ -299,10 +368,18 @@ export function EquipmentGenerator({
                   type="button"
                   className="primary"
                   disabled={
-                    !valid || tooMany || session.compositions.length === 0
+                    !valid ||
+                    tooMany ||
+                    session.compositions.length === 0 ||
+                    !sourceOk
                   }
                   onClick={() =>
-                    controller.start(toQuery(session), data.page_size, freshUi)
+                    controller.start(
+                      toQuery(session),
+                      data.page_size,
+                      freshUi,
+                      session.source,
+                    )
                   }
                 >
                   {t("egGenerate")}
@@ -369,6 +446,7 @@ function Results({
         {tf("egShowingFor", { query: headline })}
         {compositions}
       </p>
+      <FrozenPoolNote pool={search.pool} />
       <p className="muted generator-levels">{t("egLevels")}</p>
       <p className="muted generator-order" data-testid="combinations-order">
         {t("egOrderCombinations")}
@@ -384,31 +462,55 @@ function Results({
         onRetry={() =>
           search.pages[1]
             ? controller.go(search, search.requested)
-            : controller.start(search.query, search.pageSize, (s) => ({
-                ...s,
-                ui: emptyGeneratorUi(),
-              }))
+            : controller.start(
+                search.query,
+                search.pageSize,
+                (s) => ({
+                  ...s,
+                  ui: emptyGeneratorUi(),
+                }),
+                search.source,
+              )
         }
       />
       {pager}
-      <ol className="generated-list" start={first}>
-        {visible.map((combination, index) => (
-          <CombinationCard
-            key={combination.id}
-            combination={combination}
-            query={search.query}
-            number={first + index}
-            pageSize={VARIANTS_PAGE_SIZE}
-            options={semantic}
-            builderDraft={builderDraft}
-            onOpenInBuilder={onOpenInBuilder}
-            ui={ui}
-            setUi={setUi}
-          />
-        ))}
-      </ol>
+      <SearchPoolContext.Provider value={search.pool?.frozen}>
+        <ol className="generated-list" start={first}>
+          {visible.map((combination, index) => (
+            <CombinationCard
+              key={combination.id}
+              combination={combination}
+              query={search.query}
+              number={first + index}
+              pageSize={VARIANTS_PAGE_SIZE}
+              options={semantic}
+              builderDraft={builderDraft}
+              onOpenInBuilder={onOpenInBuilder}
+              ui={ui}
+              setUi={setUi}
+            />
+          ))}
+        </ol>
+      </SearchPoolContext.Provider>
       {pager}
     </section>
+  );
+}
+
+/** Where the candidates of the search came from, as Rust froze them when it started. */
+function FrozenPoolNote({ pool }: { pool?: ResolvedPool }) {
+  if (!pool) return null;
+  const info = pool.info;
+  return (
+    <p className="muted frozen-pool" data-testid="frozen-pool">
+      {tf("coFrozenPool", { label: info.label })}
+      {info.kind === "COLLECTION" &&
+        ` · ${tf("coFrozenPoolUsable", {
+          usable: info.members_usable,
+          total: info.members_total,
+        })}`}
+      {info.kind === "COLLECTION" && ` · ${t("coFrozenNote")}`}
+    </p>
   );
 }
 
@@ -430,12 +532,14 @@ function useVariantsPage(
     error?: string;
   }>({ status: "idle" });
   const [attempt, setAttempt] = useState(0);
+  // The pool the search froze: variants never leave it.
+  const pool = useSearchPool();
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || !pool) return;
     let current = true;
     setState((s) => ({ ...s, status: "loading", error: undefined }));
     equipmentGeneratorApi
-      .variants({ query, profile: profile.key, page, limit: size })
+      .variants({ query, pool, profile: profile.key, page, limit: size })
       .then((data) => {
         if (current) setState({ data, status: "idle" });
       })
@@ -450,7 +554,7 @@ function useVariantsPage(
     return () => {
       current = false;
     };
-  }, [profile.key, query, page, size, enabled, attempt]);
+  }, [profile.key, query, pool, page, size, enabled, attempt]);
   return { ...state, retry: () => setAttempt((n) => n + 1) };
 }
 

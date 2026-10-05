@@ -12,6 +12,7 @@ const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/user/002_saved_ninja_builds.sql"),
     include_str!("../migrations/user/003_saved_formations.sql"),
     include_str!("../migrations/user/004_formation_member_counter.sql"),
+    include_str!("../migrations/user/005_collections.sql"),
 ];
 
 pub struct SqliteUserData {
@@ -824,5 +825,241 @@ impl SavedFormationRepository for SqliteUserData {
         }
         tx.commit()?;
         Ok(())
+    }
+}
+
+// ---- Collections / Generation Pools: a head row and one row per member. A member keeps only the
+// identity of its Ninja or set and its stage policy; nothing of the catalogue is stored.
+fn policy_columns(member: &CollectionMember) -> (&'static str, Option<String>) {
+    match &member.stage_policy {
+        None => ("NONE", None),
+        Some(StagePolicy::AllRegisteredStages) => ("ALL_REGISTERED_STAGES", None),
+        Some(StagePolicy::ExactStage { stage }) => ("EXACT_STAGE", Some(stage.0.clone())),
+    }
+}
+fn member_from_columns(
+    content_id: String,
+    policy: &str,
+    stage: Option<String>,
+) -> AppResult<CollectionMember> {
+    let stage_policy = match (policy, stage) {
+        ("NONE", None) => None,
+        ("ALL_REGISTERED_STAGES", None) => Some(StagePolicy::AllRegisteredStages),
+        ("EXACT_STAGE", Some(stage)) => Some(StagePolicy::ExactStage {
+            stage: Stage(stage),
+        }),
+        _ => return Err("A stored Collection member has an inconsistent stage policy".into()),
+    };
+    Ok(CollectionMember {
+        content_id: ContentId(content_id),
+        stage_policy,
+    })
+}
+fn read_collection(connection: &Connection, id: CollectionId) -> AppResult<Option<Collection>> {
+    let head: Option<(String, String, String, String)> = connection
+        .query_row(
+            "SELECT domain, name, created_at, updated_at FROM collections WHERE id = ?1",
+            [id.0],
+            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)),
+        )
+        .optional()?;
+    let Some((domain, name, created_at, updated_at)) = head else {
+        return Ok(None);
+    };
+    let domain =
+        CollectionDomain::from_code(&domain).ok_or("A stored Collection has an unknown domain")?;
+    let mut stmt = connection.prepare(
+        "SELECT content_id, stage_policy, stage FROM collection_members
+         WHERE collection_id = ?1 ORDER BY position",
+    )?;
+    let rows = stmt
+        .query_map([id.0], |r| {
+            Ok((
+                r.get::<_, String>(0)?,
+                r.get::<_, String>(1)?,
+                r.get::<_, Option<String>>(2)?,
+            ))
+        })?
+        .collect::<rusqlite::Result<Vec<_>>>()?;
+    let members = rows
+        .into_iter()
+        .map(|(content, policy, stage)| member_from_columns(content, &policy, stage))
+        .collect::<AppResult<Vec<_>>>()?;
+    Ok(Some(Collection {
+        id,
+        domain,
+        name,
+        created_at,
+        updated_at,
+        members,
+    }))
+}
+fn required_collection(connection: &Connection, id: CollectionId) -> AppResult<Collection> {
+    Ok(read_collection(connection, id)?.ok_or(UserDataError::CollectionNotFound(id))?)
+}
+/// Another Collection of the same domain with the same name key (ignoring `except`).
+fn name_taken(
+    connection: &Connection,
+    domain: CollectionDomain,
+    key: &str,
+    except: Option<CollectionId>,
+) -> AppResult<bool> {
+    Ok(connection
+        .query_row(
+            "SELECT 1 FROM collections WHERE domain = ?1 AND name_key = ?2 AND id != ?3",
+            params![domain.code(), key, except.map_or(-1, |id| id.0)],
+            |_| Ok(()),
+        )
+        .optional()?
+        .is_some())
+}
+
+impl CollectionRepository for SqliteUserData {
+    fn create_collection(
+        &mut self,
+        domain: CollectionDomain,
+        name: &str,
+        at: &str,
+    ) -> AppResult<Collection> {
+        let name = normalize_name(name)?;
+        let key = collection_name_key(&name);
+        let tx = self
+            .connection
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        if name_taken(&tx, domain, &key, None)? {
+            return Err(UserDataError::DuplicateCollectionName(name).into());
+        }
+        tx.execute(
+            "INSERT INTO collections(domain, name, name_key, created_at, updated_at)
+             VALUES (?1,?2,?3,?4,?4)",
+            params![domain.code(), name, key, at],
+        )?;
+        let saved = required_collection(&tx, CollectionId(tx.last_insert_rowid()))?;
+        tx.commit()?;
+        Ok(saved)
+    }
+    fn list_collections(&self, domain: Option<CollectionDomain>) -> AppResult<Vec<Collection>> {
+        // One read transaction: every Collection comes from the same state.
+        let tx = self.connection.unchecked_transaction()?;
+        let ids = {
+            let mut stmt = tx.prepare(
+                "SELECT id FROM collections WHERE (?1 IS NULL OR domain = ?1)
+                 ORDER BY updated_at DESC, id DESC",
+            )?;
+            stmt.query_map([domain.map(|d| d.code())], |r| r.get::<_, i64>(0))?
+                .collect::<rusqlite::Result<Vec<_>>>()?
+        };
+        let all = ids
+            .into_iter()
+            .map(|id| required_collection(&tx, CollectionId(id)))
+            .collect::<AppResult<Vec<_>>>()?;
+        tx.commit()?;
+        Ok(all)
+    }
+    fn get_collection(&self, id: CollectionId) -> AppResult<Option<Collection>> {
+        read_collection(&self.connection, id)
+    }
+    fn rename_collection(
+        &mut self,
+        id: CollectionId,
+        name: &str,
+        at: &str,
+    ) -> AppResult<Collection> {
+        let name = normalize_name(name)?;
+        let key = collection_name_key(&name);
+        let tx = self
+            .connection
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let current = required_collection(&tx, id)?;
+        if name_taken(&tx, current.domain, &key, Some(id))? {
+            return Err(UserDataError::DuplicateCollectionName(name).into());
+        }
+        tx.execute(
+            "UPDATE collections SET name = ?2, name_key = ?3, updated_at = ?4 WHERE id = ?1",
+            params![id.0, name, key, at],
+        )?;
+        let saved = required_collection(&tx, id)?;
+        tx.commit()?;
+        Ok(saved)
+    }
+    fn delete_collection(&mut self, id: CollectionId) -> AppResult<()> {
+        let tx = self
+            .connection
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        // The members go with it (ON DELETE CASCADE); nothing else refers to a Collection.
+        if tx.execute("DELETE FROM collections WHERE id = ?1", [id.0])? == 0 {
+            return Err(UserDataError::CollectionNotFound(id).into());
+        }
+        tx.commit()?;
+        Ok(())
+    }
+    fn put_member(
+        &mut self,
+        id: CollectionId,
+        member: &CollectionMember,
+        at: &str,
+    ) -> AppResult<Collection> {
+        let tx = self
+            .connection
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let current = required_collection(&tx, id)?;
+        ensure_member_shape(current.domain, member)?;
+        let (policy, stage) = policy_columns(member);
+        match current
+            .members
+            .iter()
+            .find(|m| m.content_id == member.content_id)
+        {
+            // Writing exactly what is stored changes nothing.
+            Some(existing) if existing == member => return Ok(current),
+            Some(_) => {
+                tx.execute(
+                    "UPDATE collection_members SET stage_policy = ?3, stage = ?4
+                     WHERE collection_id = ?1 AND content_id = ?2",
+                    params![id.0, member.content_id.0, policy, stage],
+                )?;
+            }
+            None => {
+                tx.execute(
+                    "INSERT INTO collection_members(collection_id, content_id, stage_policy, stage, position)
+                     VALUES (?1, ?2, ?3, ?4,
+                             (SELECT COALESCE(MAX(position) + 1, 0) FROM collection_members
+                              WHERE collection_id = ?1))",
+                    params![id.0, member.content_id.0, policy, stage],
+                )?;
+            }
+        }
+        tx.execute(
+            "UPDATE collections SET updated_at = ?2 WHERE id = ?1",
+            params![id.0, at],
+        )?;
+        let saved = required_collection(&tx, id)?;
+        tx.commit()?;
+        Ok(saved)
+    }
+    fn remove_member(
+        &mut self,
+        id: CollectionId,
+        content_id: &ContentId,
+        at: &str,
+    ) -> AppResult<Collection> {
+        let tx = self
+            .connection
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        required_collection(&tx, id)?;
+        let removed = tx.execute(
+            "DELETE FROM collection_members WHERE collection_id = ?1 AND content_id = ?2",
+            params![id.0, content_id.0],
+        )?;
+        if removed == 0 {
+            return Err(UserDataError::CollectionMemberNotFound(id, content_id.clone()).into());
+        }
+        tx.execute(
+            "UPDATE collections SET updated_at = ?2 WHERE id = ?1",
+            params![id.0, at],
+        )?;
+        let saved = required_collection(&tx, id)?;
+        tx.commit()?;
+        Ok(saved)
     }
 }

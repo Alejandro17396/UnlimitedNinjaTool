@@ -5,10 +5,14 @@
 //! immutable while the application runs, so one snapshot of it is read once and shared, and the
 //! rankings run behind their own gate, one at a time, so that Builders, details and images keep
 //! answering and two rankings never add their memory peaks.
-use crate::{ApiError, DesktopState, snapshot::SharedSnapshot};
+use crate::{ApiError, DesktopState, UserDataState, snapshot::SharedSnapshot};
 use application::{
-    accessory_generator as accessory, catalogue::CatalogueSnapshot,
-    equipment_generator as equipment, search_session::ComputeGate,
+    AppResult, accessory_generator as accessory,
+    candidate_source::CandidateSource,
+    catalogue::CatalogueSnapshot,
+    equipment_generator as equipment,
+    search_session::ComputeGate,
+    user_data::{CollectionRepository, InMemoryUserData},
 };
 use std::sync::Arc;
 
@@ -43,6 +47,27 @@ impl GeneratorState {
     }
 }
 
+/// Runs `work` with the user's Collections only when `needed` (some source names one). `All` never
+/// touches user data, so a user-data failure cannot stop a search from the whole catalogue. The
+/// user-data connection is held only while `work` resolves sources, never while a search runs.
+pub(crate) fn with_collections_if<T>(
+    user: &UserDataState,
+    needed: bool,
+    work: impl FnOnce(&dyn CollectionRepository) -> AppResult<T>,
+) -> Result<T, ApiError> {
+    if !needed {
+        return work(&InMemoryUserData::default()).map_err(ApiError::from_generator);
+    }
+    user.with(|u| work(&*u).map_err(ApiError::from_generator))
+}
+pub(crate) fn with_collections<T>(
+    user: &UserDataState,
+    source: &CandidateSource,
+    work: impl FnOnce(&dyn CollectionRepository) -> AppResult<T>,
+) -> Result<T, ApiError> {
+    with_collections_if(user, !matches!(source, CandidateSource::All), work)
+}
+
 /// Runs a Generator job on a blocking thread without taking the catalogue's lock for its duration.
 async fn heavy<T: Send + 'static>(
     work: impl FnOnce() -> Result<T, ApiError> + Send + 'static,
@@ -64,15 +89,34 @@ pub async fn get_ninja_generator_options(
     })
     .await
 }
+/// Starts a Ninja search from Candidate Sources. The Collections are read once, here, to build the
+/// explicit pools; the search then freezes them and depends on no Collection.
 #[tauri::command]
 pub async fn start_ninja_search(
     catalogue: tauri::State<'_, DesktopState>,
     generators: tauri::State<'_, GeneratorState>,
-    request: application::ninja_generator::StartRequest,
+    user: tauri::State<'_, UserDataState>,
+    request: application::ninja_generator::SourcedStartRequest,
 ) -> Result<application::ninja_generator::SearchDto, ApiError> {
-    let (c, g) = (catalogue.inner().clone(), generators.inner().clone());
+    let (c, g, u) = (
+        catalogue.inner().clone(),
+        generators.inner().clone(),
+        user.inner().clone(),
+    );
     heavy(move || {
-        application::ninja_generator::start(&g.0.ninja, g.snapshot(&c)?, request)
+        let snapshot = g.snapshot(&c)?;
+        let q = &request.query;
+        let needs_collections = [
+            &q.ninjas.source,
+            &q.equipment_candidates,
+            &q.accessory_candidates,
+        ]
+        .iter()
+        .any(|s| !matches!(s, CandidateSource::All));
+        let resolved = with_collections_if(&u, needs_collections, |repository| {
+            application::ninja_generator::resolve_query(&snapshot, repository, q)
+        })?;
+        application::ninja_generator::start_resolved(&g.0.ninja, snapshot, resolved)
             .map_err(ApiError::from_generator)
     })
     .await
@@ -128,16 +172,48 @@ pub async fn inspect_generated_ninja_build(
     .await
 }
 
+/// Equipment Generator options for a Candidate Source (`All` when absent).
+#[tauri::command]
+pub async fn get_equipment_generator_options(
+    catalogue: tauri::State<'_, DesktopState>,
+    generators: tauri::State<'_, GeneratorState>,
+    user: tauri::State<'_, UserDataState>,
+    source: Option<CandidateSource>,
+) -> Result<equipment::GeneratorOptionsDto, ApiError> {
+    let (catalogue, generators, user) = (
+        catalogue.inner().clone(),
+        generators.inner().clone(),
+        user.inner().clone(),
+    );
+    let source = source.unwrap_or_default();
+    heavy(move || {
+        let snapshot = generators.snapshot(&catalogue)?;
+        let pool = with_collections(&user, &source, |repository| {
+            equipment::resolve_source(&snapshot, repository, &source)
+        })?;
+        equipment::generator_options_for(&snapshot, &pool).map_err(ApiError::from_generator)
+    })
+    .await
+}
 #[tauri::command]
 pub async fn start_equipment_search(
     catalogue: tauri::State<'_, DesktopState>,
     generators: tauri::State<'_, GeneratorState>,
+    user: tauri::State<'_, UserDataState>,
     request: equipment::SearchRequest,
 ) -> Result<equipment::SearchPageDto, ApiError> {
-    let (catalogue, generators) = (catalogue.inner().clone(), generators.inner().clone());
+    let (catalogue, generators, user) = (
+        catalogue.inner().clone(),
+        generators.inner().clone(),
+        user.inner().clone(),
+    );
     heavy(move || {
         let snapshot = generators.snapshot(&catalogue)?;
-        equipment::start_search(&generators.0.equipment, &snapshot, &request)
+        // The Collection is read here, once; the search then freezes the explicit pool.
+        let pool = with_collections(&user, &request.source, |repository| {
+            equipment::resolve_source(&snapshot, repository, &request.source)
+        })?;
+        equipment::start_search(&generators.0.equipment, &snapshot, pool, &request)
             .map_err(ApiError::from_generator)
     })
     .await
@@ -170,16 +246,47 @@ pub async fn list_equipment_profile_variants(
     .await
 }
 
+/// Accessory Generator options for a Candidate Source (`All` when absent).
+#[tauri::command]
+pub async fn get_accessory_generator_options(
+    catalogue: tauri::State<'_, DesktopState>,
+    generators: tauri::State<'_, GeneratorState>,
+    user: tauri::State<'_, UserDataState>,
+    source: Option<CandidateSource>,
+) -> Result<accessory::GeneratorOptionsDto, ApiError> {
+    let (catalogue, generators, user) = (
+        catalogue.inner().clone(),
+        generators.inner().clone(),
+        user.inner().clone(),
+    );
+    let source = source.unwrap_or_default();
+    heavy(move || {
+        let snapshot = generators.snapshot(&catalogue)?;
+        let pool = with_collections(&user, &source, |repository| {
+            accessory::resolve_source(&snapshot, repository, &source)
+        })?;
+        accessory::generator_options_for(&snapshot, &pool).map_err(ApiError::from_generator)
+    })
+    .await
+}
 #[tauri::command]
 pub async fn start_accessory_search(
     catalogue: tauri::State<'_, DesktopState>,
     generators: tauri::State<'_, GeneratorState>,
+    user: tauri::State<'_, UserDataState>,
     request: accessory::SearchRequest,
 ) -> Result<accessory::SearchPageDto, ApiError> {
-    let (catalogue, generators) = (catalogue.inner().clone(), generators.inner().clone());
+    let (catalogue, generators, user) = (
+        catalogue.inner().clone(),
+        generators.inner().clone(),
+        user.inner().clone(),
+    );
     heavy(move || {
         let snapshot = generators.snapshot(&catalogue)?;
-        accessory::start_search(&generators.0.accessory, &snapshot, &request)
+        let pool = with_collections(&user, &request.source, |repository| {
+            accessory::resolve_source(&snapshot, repository, &request.source)
+        })?;
+        accessory::start_search(&generators.0.accessory, &snapshot, pool, &request)
             .map_err(ApiError::from_generator)
     })
     .await

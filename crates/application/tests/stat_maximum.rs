@@ -1,4 +1,6 @@
-use application::{catalogue::*, desktop::reference_catalogue, stat_maximum::*};
+use application::{
+    catalogue::*, desktop::reference_catalogue, stat_maximum::*, user_data::InMemoryUserData,
+};
 use domain::*;
 use engine::{
     accessory_generator::ContributionSource, accessory_maximum::AccessoryMaximumScope,
@@ -34,7 +36,7 @@ fn api_exact_units_scope_witness_and_pool_are_explicit_and_read_only() {
         pool: MaximumPoolRequest::All,
         scope: standard(),
     };
-    let result = equipment_maximum(&snapshot, &request).unwrap();
+    let result = equipment_maximum(&snapshot, &InMemoryUserData::default(), &request).unwrap();
     assert_eq!(result.status, MaximumStatus::Exact);
     assert_eq!(result.scope_label, "Standard compositions");
     let json = serde_json::to_value(&result).unwrap();
@@ -117,6 +119,7 @@ fn explicit_partial_pool_keeps_identity_scope_and_no_contribution_state() {
     assert!(r.maximum_text.is_none() && r.witness.is_none());
     let r = accessory_maximum(
         &snapshot,
+        &InMemoryUserData::default(),
         &AccessoryMaximumRequest {
             objective: objective("stat:speed", FLAT),
             pool: MaximumPoolRequest::All,
@@ -145,6 +148,7 @@ fn production_maxima_and_work_regression_without_machine_time_limits() {
         let start = Instant::now();
         let r = equipment_maximum(
             &snapshot,
+            &InMemoryUserData::default(),
             &EquipmentMaximumRequest {
                 objective: objective(stat, kind),
                 pool: MaximumPoolRequest::All,
@@ -181,6 +185,7 @@ fn production_maxima_and_work_regression_without_machine_time_limits() {
             let start = Instant::now();
             let r = accessory_maximum(
                 &snapshot,
+                &InMemoryUserData::default(),
                 &AccessoryMaximumRequest {
                     objective: objective(stat, kind),
                     pool: MaximumPoolRequest::All,
@@ -207,6 +212,7 @@ fn production_maxima_and_work_regression_without_machine_time_limits() {
     }
     let r = accessory_maximum(
         &snapshot,
+        &InMemoryUserData::default(),
         &AccessoryMaximumRequest {
             objective: objective("stat:agility", FLAT),
             pool: MaximumPoolRequest::All,

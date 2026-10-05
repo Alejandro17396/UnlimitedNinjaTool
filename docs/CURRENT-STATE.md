@@ -1,5 +1,20 @@
 # Current state — start here
 
+**2026-10-05 — Collections / Generation Pools ACCEPTED AND CLOSED.**
+Continued Sonnet's work from `5a54add` on `feat/milestone-1-rust-core`.
+Closure commit: `feat(collections): add generation pools` (resolve the full hash with Git).
+Read [the report](35-collections-generation-pools.md) and [ADR-037](adr/ADR-037-collections-generation-pools.md).
+Collections are independent user data (migration 005), with set-level all/exact stage policies,
+preserved missing references and no silent fallback. Application resolves sources before generation;
+Equipment/Accessories freeze pools for pages, variants and reconstruction; Ninja intersects Source,
+Role and Manual and keeps its existing session-expiry behavior. All retains the catalogue pool.
+The user accepted creation, domain separation, Library additions, membership management, Generator
+sources and general UI behavior. Further Library filters and member-to-detail navigation are separate
+future UX work. No next feature is started; wait for the user.
+Automated validation: Rust **681 passed / 15 ignored**, frontend **435 passed**, Clippy/fmt,
+TypeScript, Prettier and DEBUG build passed; **3 real desktop smokes passed** with isolated profiles.
+Historical milestone closure notes below remain historical.
+
 **2026-10-05 - M11 Formation Builder ACCEPTED AND CLOSED** by `feat(formation): add Formation Builder` (resolve the full hash with Git; base `68fb297`).
 Read the
 [M11 report](34-formation-builder.md) and [ADR-036](adr/ADR-036-formation-builder.md). A manual workspace

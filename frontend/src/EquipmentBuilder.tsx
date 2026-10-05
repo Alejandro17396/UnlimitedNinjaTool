@@ -11,6 +11,7 @@ import {
   type SlotKey,
   type WeaponRule,
 } from "./api";
+import { AddToCollectionButton } from "./AddToCollection";
 import { BuilderActions } from "./BuilderActions";
 import { BuildResultTabs } from "./BuildResults";
 import { CatalogueLibrary, StagePicker } from "./CatalogueLibrary";
@@ -240,6 +241,11 @@ export function EquipmentEditor({
                 {match && (
                   <MatchBadge filter={semantic} match={match} title={p.title} />
                 )}
+                <AddToCollectionButton
+                  domain="EQUIPMENT"
+                  contentId={p.variants[0].set_id}
+                  name={p.set_name}
+                />
               </div>
               <button
                 aria-label={tf("libAction", { action, title: p.title })}

@@ -214,7 +214,9 @@ const lastLoadout = () =>
   (evaluateCalls().at(-1)?.[1] as { loadout: AccessoryLoadout }).loadout;
 const search = () => within(library()).getByRole("searchbox");
 const entries = () =>
-  within(library()).queryAllByRole("button", { name: /^(Add|Replace) / });
+  within(library()).queryAllByRole("button", {
+    name: /^(Add(?! set to Collection:)|Replace) /,
+  });
 async function add(user: ReturnType<typeof userEvent.setup>, title: string) {
   await user.clear(search());
   await user.type(search(), title);

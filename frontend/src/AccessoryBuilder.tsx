@@ -10,6 +10,7 @@ import {
   type BonusStatus,
   type PiecePreview,
 } from "./api";
+import { AddToCollectionButton } from "./AddToCollection";
 import { BuilderActions } from "./BuilderActions";
 import { BuildResultTabs } from "./BuildResults";
 import { CatalogueLibrary, StagePicker } from "./CatalogueLibrary";
@@ -244,6 +245,11 @@ export function AccessoryEditor({
                   setId={p.variants[0].set_id}
                   pieceId={p.variants[0].piece_id}
                   title={p.title}
+                />
+                <AddToCollectionButton
+                  domain="ACCESSORY"
+                  contentId={p.variants[0].set_id}
+                  name={p.set_name}
                 />
               </div>
               <button

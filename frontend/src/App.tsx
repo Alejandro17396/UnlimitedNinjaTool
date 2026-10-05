@@ -12,6 +12,8 @@ import {
 } from "./api";
 
 import { AccessoryBuilder, emptyAccessoryLoadout } from "./AccessoryBuilder";
+import { AddToCollectionButton } from "./AddToCollection";
+import { Collections } from "./Collections";
 import {
   AccessoryGenerator,
   emptyAccessoryGeneratorSession,
@@ -139,6 +141,17 @@ function EntityDetail({ category, id }: { category: Category; id: string }) {
           <h2>{detail.name}</h2>
           <p className="muted">{t("readOnly")}</p>
         </div>
+        <AddToCollectionButton
+          domain={
+            category === "Ninjas"
+              ? "NINJA"
+              : category === "Equipment"
+                ? "EQUIPMENT"
+                : "ACCESSORY"
+          }
+          contentId={detail.id}
+          name={detail.name}
+        />
       </header>
       <div className="set-context">
         {detail.player.variants.length > 0 && (
@@ -472,6 +485,7 @@ function Evaluator() {
 export default function App() {
   const [view, setView] = useState<
     | Category
+    | "Collections"
     | "Evaluator"
     | "EquipmentBuilder"
     | "AccessoryBuilder"
@@ -554,6 +568,13 @@ export default function App() {
               {t(category)}
             </button>
           ))}
+          <button
+            aria-current={view === "Collections" ? "page" : undefined}
+            onClick={() => setView("Collections")}
+          >
+            <span className="nav-number">0{categories.length + 1}</span>
+            {t("Collections")}
+          </button>
         </nav>
         <div className="nav-divider" />
         <span className="nav-label">{t("builders")}</span>
@@ -681,6 +702,8 @@ export default function App() {
             loadout={accessoryLoadout}
             onChange={setAccessoryLoadout}
           />
+        ) : view === "Collections" ? (
+          <Collections />
         ) : view === "Evaluator" ? (
           <Evaluator />
         ) : (

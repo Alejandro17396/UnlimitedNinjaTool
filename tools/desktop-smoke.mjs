@@ -19,6 +19,263 @@ await mkdir(join(root, "target"), { recursive: true });
 const suite = await mkdtemp(join(root, "target/desktop-smoke-"));
 
 test(
+  "real desktop: Collections freeze pools across edits, deletion and session rebuild",
+  { timeout: 120_000 },
+  async () => {
+    const data = join(suite, "collections");
+    const app = await start(data, "collections");
+    try {
+      const page = app.page;
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      const before = await readFile(join(data, "catalogue.sqlite"));
+      const ipc = async (command, args) => {
+        const reply = await page.evaluate(
+          async ({ command, args }) => {
+            try {
+              return {
+                ok: true,
+                value: await window.__TAURI_INTERNALS__.invoke(command, args),
+              };
+            } catch (error) {
+              return { ok: false, error };
+            }
+          },
+          { command, args },
+        );
+        if (!reply.ok)
+          throw Object.assign(new Error(reply.error.message), reply.error);
+        return reply.value;
+      };
+
+      await page.getByRole("button", { name: /Collections$/ }).click();
+      await page.getByRole("tab", { name: "Equipment" }).click();
+      await page.getByRole("button", { name: "New Collection" }).click();
+      await page.getByLabel("Name", { exact: true }).fill("Smoke owned");
+      await page.getByRole("button", { name: "Create", exact: true }).click();
+      await expect(
+        page.getByRole("heading", { name: "Smoke owned" }),
+      ).toBeVisible();
+      await page
+        .getByLabel("Stages for Izanami", { exact: true })
+        .selectOption("E:R1");
+      await page
+        .getByRole("button", { name: "Add Izanami", exact: true })
+        .click();
+      await expect(
+        page.getByLabel("Stages of Izanami", { exact: true }),
+      ).toHaveValue("E:R1");
+      const [equipment] = await ipc("list_collections", {
+        domain: "EQUIPMENT",
+      });
+      assert.equal(equipment.members.length, 1);
+      assert.deepEqual(equipment.members[0].usable_stages, ["R1"]);
+      const source = { type: "COLLECTION", id: equipment.id };
+
+      await page
+        .getByRole("button", { name: "Equipment Generator", exact: true })
+        .click();
+      await page
+        .getByRole("combobox", { name: "Equipment Candidate source" })
+        .selectOption(`C:${equipment.id}`);
+      await expect(page.getByTestId("source-summary")).toContainText(
+        "1/1 members usable",
+      );
+      await expect(page.getByTestId("pool-scope")).toContainText(
+        "Candidates: Collection: Smoke owned",
+      );
+      await page.getByLabel("Value 1", { exact: true }).fill("0");
+      await page
+        .getByRole("button", { name: "Generate combinations", exact: true })
+        .click();
+      await expect(page.getByTestId("frozen-pool")).toContainText(
+        "Collection: Smoke owned",
+      );
+      await page.getByRole("button", { name: /Find maximum for/ }).click();
+      await expect(
+        page.getByRole("region", { name: "Single-stat maximum" }),
+      ).toContainText("Collection: Smoke owned");
+
+      const eqQuery = {
+        match_mode: "ALL",
+        criteria: [
+          {
+            stat_id: "stat:damage_rate",
+            kind: null,
+            comparator: "GTE",
+            value: 0,
+          },
+        ],
+        compositions: [[6]],
+      };
+      const eq = await ipc("start_equipment_search", {
+        request: { query: eqQuery, source, limit: 10 },
+      });
+      assert.ok(eq.combinations.length > 0);
+      const accessories = await ipc("create_collection", {
+        domain: "ACCESSORY",
+        name: "Smoke owned",
+      });
+      await ipc("add_collection_member", {
+        id: accessories.id,
+        member: {
+          content_id: "accessory_set:izanami",
+          stage_policy: { type: "EXACT_STAGE", stage: "R1" },
+        },
+      });
+      const accQuery = {
+        match_mode: "ALL",
+        criteria: [
+          {
+            stat_id: "stat:control_resistance",
+            kind: null,
+            comparator: "GTE",
+            value: 0,
+          },
+        ],
+        source: "SET_BONUSES",
+        relevance: "ANY_VALID",
+      };
+      const acc = await ipc("start_accessory_search", {
+        request: {
+          query: accQuery,
+          source: { type: "COLLECTION", id: accessories.id },
+          limit: 10,
+        },
+      });
+      assert.ok(acc.combinations.length > 0);
+      const ninjas = await ipc("create_collection", {
+        domain: "NINJA",
+        name: "Smoke owned",
+      });
+      await ipc("add_collection_member", {
+        id: ninjas.id,
+        member: { content_id: "ninja:natsu_dragneel" },
+      });
+      const ng = await ipc("start_ninja_search", {
+        request: {
+          query: {
+            ninjas: {
+              source: { type: "COLLECTION", id: ninjas.id },
+              roles: [],
+              manual: ["ninja:natsu_dragneel"],
+              awakenings: ["BASE"],
+              natures: ["NONE"],
+            },
+            equipment_candidates: { type: "ALL" },
+            accessory_candidates: { type: "ALL" },
+            compositions: [[6]],
+            accessory_scope: "ACTIVE_PAIRS",
+            accessory_source: "TOTAL_ACCESSORY",
+            accessory_relevance: "ANY_VALID",
+            match_mode: "ALL",
+            criteria: [],
+          },
+        },
+      });
+      assert.deepEqual(ng.sources.ninja_ids, ["ninja:natsu_dragneel"]);
+
+      await ipc("rename_collection", { id: equipment.id, name: "Renamed" });
+      await ipc("remove_collection_member", {
+        id: equipment.id,
+        contentId: "equipment_set:izanami",
+      });
+      await assert.rejects(
+        ipc("start_equipment_search", {
+          request: { query: eqQuery, source, limit: 10 },
+        }),
+        (error) => error.code === "POOL_EMPTY",
+      );
+      for (const id of [equipment.id, accessories.id, ninjas.id])
+        await ipc("delete_collection", { id });
+      // Live pages and deliberately expired sessions both retain the original candidate universe.
+      for (const [domain, first, query] of [
+        ["equipment", eq, eqQuery],
+        ["accessory", acc, accQuery],
+      ]) {
+        for (const session of [first.session, "expired-smoke"]) {
+          const rebuilt = await ipc(`get_${domain}_search_page`, {
+            request: {
+              query,
+              pool: first.pool.frozen,
+              session,
+              page: 1,
+              limit: 10,
+            },
+          });
+          assert.deepEqual(rebuilt.combinations, first.combinations);
+        }
+        const variants = await ipc(`list_${domain}_profile_variants`, {
+          request: {
+            query,
+            pool: first.pool.frozen,
+            profile: first.combinations[0].profiles[0].key,
+            page: 1,
+            limit: 6,
+          },
+        });
+        assert.ok(variants.variants.length > 0);
+        for (const variant of variants.variants) {
+          assert.ok(
+            Object.values(variant.loadout)
+              .filter(Boolean)
+              .every((piece) => piece.stage === "R1"),
+          );
+        }
+      }
+      const max = await ipc("maximize_equipment_stat", {
+        request: {
+          objective: {
+            stat_id: "stat:damage_rate",
+            kind_id: "ADD_PERCENT_POINTS|ADDITIVE",
+          },
+          pool: { FROZEN: { pool: eq.pool.frozen } },
+          scope: { compositions: [[6]] },
+        },
+      });
+      assert.deepEqual(max.pool.frozen, eq.pool.frozen);
+      await assert.rejects(
+        ipc("start_equipment_search", {
+          request: { query: eqQuery, source, limit: 10 },
+        }),
+        (error) => error.code === "NOT_FOUND",
+      );
+      if (ng.ninjas.length) {
+        const families = await ipc("get_ninja_families", {
+          request: {
+            session_id: ng.session_id,
+            ninja_id: ng.ninjas[0].ninja_id,
+            offset: 0,
+            limit: 10,
+          },
+        });
+        assert.ok(families.length > 0);
+      }
+      // Return to a deleted source: new Generate is blocked, old results remain accessible.
+      await page.getByRole("button", { name: /Collections$/ }).click();
+      await page
+        .getByRole("button", { name: "Equipment Generator", exact: true })
+        .click();
+      await expect(
+        page.getByRole("button", {
+          name: "Generate combinations",
+          exact: true,
+        }),
+      ).toBeDisabled();
+      await expect(page.getByTestId("frozen-pool")).toContainText(
+        "Collection: Smoke owned",
+      );
+      assert.deepEqual(await readFile(join(data, "catalogue.sqlite")), before);
+      assert.deepEqual(app.errors, []);
+      console.log(`Collections smoke evidence: ${suite}`);
+    } finally {
+      await app.close().catch(() => undefined);
+    }
+  },
+);
+
+test(
   "real desktop: Single-Stat Maximum uses current scope and opens canonical witnesses",
   { timeout: 120_000 },
   async () => {

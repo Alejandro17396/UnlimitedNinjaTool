@@ -2,10 +2,15 @@
 //! satisfy a query, how they group into Structural Combinations, Stage Profiles and Concrete
 //! Variants, in which order and with which totals and counts is decided by
 //! `engine::equipment_generator`; this module reads the catalogue, builds the candidate pool,
-//! calls the solver and formats the answer. The pool here is the whole catalogue: the solver
-//! itself takes any pool.
+//! calls the solver and formats the answer. Candidate sources resolve in application before the
+//! solver receives the explicit pool; the solver knows nothing about Collections.
+pub use crate::candidate_source::resolve_equipment_pool as resolve_source;
 use crate::{
     AppResult,
+    candidate_source::{
+        CandidateSource, FrozenPool, ResolvedPoolDto, SourceInfoDto, all_equipment_pool,
+        describe_frozen, expand_equipment,
+    },
     catalogue::*,
     equipment_build::{
         ActiveBonusDto, EquipmentOptionDto, active_bonus_dtos, enum_text, equipment_sets, options,
@@ -52,8 +57,11 @@ pub struct GeneratorOptionsDto {
     pub stats: Vec<SemanticStatDto>,
     /// The compositions the pool allows (derived from its number of sets, never a fixed list).
     pub compositions: Vec<CompositionOptionDto>,
-    /// Which candidates the search covers. Today always the whole catalogue.
+    /// Which candidates the search covers: `CATALOGUE` (the whole catalogue) or `COLLECTION`.
     pub pool_scope: &'static str,
+    /// The Candidate Source the options describe: its label, how many saved members the current
+    /// catalogue can use, which cannot and why, and the sets that take part.
+    pub source: SourceInfoDto,
     pub pool_identity: String,
     pub pool_size: usize,
     /// Complete loadouts the pool can form, before any pruning.
@@ -84,6 +92,10 @@ pub struct VariantsRequest {
     pub query: GeneratorQuery,
     /// The `key` of a Stage Profile of that query, unchanged.
     pub profile: StageProfileKey,
+    /// The pool the search froze (`pool.frozen` of its pages). Variants never leave it: absent
+    /// means the whole catalogue, which is only right for a search that started from `All`.
+    #[serde(default)]
+    pub pool: FrozenPool,
     /// Page of the profile's Concrete Variants, counted from 1 (the first when absent).
     #[serde(default)]
     pub page: Option<usize>,
@@ -225,8 +237,18 @@ pub fn generator_options(repository: &impl CatalogueRepository) -> AppResult<Gen
     let snapshot = repository
         .snapshot()?
         .ok_or("Catalogue has not been imported")?;
-    let sets = equipment_sets(&snapshot);
-    let pool = catalogue_pool(&sets)?;
+    generator_options_for(&snapshot, &all_equipment_pool(&snapshot)?)
+}
+/// The options of the form for a resolved Candidate Source. Statistics and criteria keep the
+/// meaning the whole catalogue gives them (the definitions are never restricted); only what
+/// depends on the candidates (compositions, pool size, search space, identity) is derived from the
+/// pool.
+pub fn generator_options_for(
+    snapshot: &CatalogueSnapshot,
+    resolved: &ResolvedPoolDto,
+) -> AppResult<GeneratorOptionsDto> {
+    let sets = equipment_sets(snapshot);
+    let pool = expand_equipment(snapshot, &resolved.frozen)?;
     let mut space = 1.0;
     for slot in EquipmentSlot::ALL {
         let candidates = pool
@@ -253,7 +275,12 @@ pub fn generator_options(repository: &impl CatalogueRepository) -> AppResult<Gen
                 parts,
             })
             .collect(),
-        pool_scope: "CATALOGUE",
+        pool_scope: if resolved.info.kind == "ALL" {
+            "CATALOGUE"
+        } else {
+            "COLLECTION"
+        },
+        source: resolved.info.clone(),
         pool_identity: engine::stat_maximum::describe_pool(&pool).identity,
         pool_size: pool.len(),
         search_space: space,
@@ -301,7 +328,8 @@ pub fn variants_for_snapshot(
     request: &VariantsRequest,
 ) -> AppResult<VariantsPageDto> {
     let sets = equipment_sets(snapshot);
-    let pool = catalogue_pool(&sets)?;
+    // The pool of the search the variants belong to, never the whole catalogue by default.
+    let pool = expand_equipment(snapshot, &request.pool)?;
     variants_from_pool(snapshot, &sets, &pool, request)
 }
 
@@ -375,6 +403,10 @@ pub(crate) fn generate_from_pool(
 #[serde(deny_unknown_fields)]
 pub struct SearchRequest {
     pub query: GeneratorQuery,
+    /// Where the candidates come from. The transport layer resolves it (`resolve_source`) and hands
+    /// the result to `start_search`; the search then freezes that pool.
+    #[serde(default)]
+    pub source: CandidateSource,
     /// Structural Combinations per page (1 to `MAX_PAGE_SIZE`, `PAGE_SIZE` when absent).
     #[serde(default)]
     pub limit: Option<usize>,
@@ -385,6 +417,11 @@ pub struct SearchRequest {
 #[serde(deny_unknown_fields)]
 pub struct SearchPageRequest {
     pub query: GeneratorQuery,
+    /// The pool the search froze (`pool.frozen` of its first answer), so that a session that no
+    /// longer exists is rebuilt from the ORIGINAL pool and never from a Collection as it is now.
+    /// Absent means the whole catalogue.
+    #[serde(default)]
+    pub pool: FrozenPool,
     pub session: String,
     /// Counted from 1.
     pub page: usize,
@@ -401,13 +438,24 @@ pub type EquipmentSearches = SearchSlot<EquipmentSearch>;
 pub struct EquipmentSearch {
     snapshot: Arc<CatalogueSnapshot>,
     query: GeneratorQuery,
+    /// The explicit candidates the search was ranked over, frozen when it started.
     pool: Vec<EquipmentSelection>,
+    resolved: ResolvedPoolDto,
     ranking: StructuralRanking,
 }
 impl EquipmentSearch {
     /// Ranks the query over the whole catalogue: the one expensive step of a search.
     pub fn build(snapshot: Arc<CatalogueSnapshot>, query: GeneratorQuery) -> AppResult<Self> {
-        Self::build_with(snapshot, query, |solver| solver)
+        let all = all_equipment_pool(&snapshot)?;
+        Self::build_in(snapshot, query, all)
+    }
+    /// Ranks the query over the frozen pool of a resolved Candidate Source.
+    pub fn build_in(
+        snapshot: Arc<CatalogueSnapshot>,
+        query: GeneratorQuery,
+        resolved: ResolvedPoolDto,
+    ) -> AppResult<Self> {
+        Self::build_with(snapshot, query, resolved, |solver| solver)
     }
     /// The same under a lowered work cap of the ranking walk, so that a partial ranking can be
     /// provoked on a small catalogue. For tests.
@@ -417,18 +465,21 @@ impl EquipmentSearch {
         states: u64,
         transitions: u64,
     ) -> AppResult<Self> {
-        Self::build_with(snapshot, query, |solver| {
+        let all = all_equipment_pool(&snapshot)?;
+        Self::build_with(snapshot, query, all, |solver| {
             solver.with_rank_caps(states, transitions)
         })
     }
     fn build_with(
         snapshot: Arc<CatalogueSnapshot>,
         query: GeneratorQuery,
+        resolved: ResolvedPoolDto,
         configure: impl for<'a> FnOnce(EquipmentSolver<'a>) -> EquipmentSolver<'a>,
     ) -> AppResult<Self> {
         let (ranking, pool) = {
             let sets = equipment_sets(&snapshot);
-            let pool = catalogue_pool(&sets)?;
+            // The explicit pool the engine receives; the full definitions stay available to it.
+            let pool = expand_equipment(&snapshot, &resolved.frozen)?;
             let solver = configure(EquipmentSolver::new(&query, &pool, &sets, &snapshot.stats)?);
             (solver.rank()?, pool)
         };
@@ -436,8 +487,13 @@ impl EquipmentSearch {
             snapshot,
             query,
             pool,
+            resolved,
             ranking,
         })
+    }
+    /// The pool this search froze.
+    pub fn pool(&self) -> &ResolvedPoolDto {
+        &self.resolved
     }
     /// Structural Combinations in the ranking.
     pub fn total_combinations(&self) -> usize {
@@ -509,31 +565,40 @@ impl EquipmentSearch {
             combinations,
             counts,
             stats,
+            pool: self.resolved.clone(),
         })
     }
 }
-/// Identifies the query and the catalogue a session answers.
-fn search_key(snapshot: &CatalogueSnapshot, query: &GeneratorQuery) -> AppResult<String> {
+/// Identifies the query, the frozen pool and the catalogue a session answers: another pool is
+/// another search.
+fn search_key(
+    snapshot: &CatalogueSnapshot,
+    query: &GeneratorQuery,
+    pool: &FrozenPool,
+) -> AppResult<String> {
     Ok(format!(
-        "{}@{}#{}|{}",
+        "{}@{}#{}|{}|{}",
         snapshot.info.id,
         snapshot.info.version,
         snapshot.contents.len(),
-        serde_json::to_string(query)?
+        serde_json::to_string(query)?,
+        serde_json::to_string(&pool.canonical())?
     ))
 }
-/// Generate: ranks the query once, keeps the ranking as the Generator's session (replacing the
-/// previous one) and answers with its first page.
+/// Generate: ranks the query once over the pool the Candidate Source resolved to (`pool`, see
+/// `resolve_source`), keeps the ranking as the Generator's session (replacing the previous one) and
+/// answers with its first page. The pool is frozen with the session.
 pub fn start_search(
     slot: &EquipmentSearches,
     snapshot: &Arc<CatalogueSnapshot>,
+    pool: ResolvedPoolDto,
     request: &SearchRequest,
 ) -> AppResult<SearchPageDto> {
     let started = std::time::Instant::now();
     let limit = checked_limit(request.limit)?;
-    let key = search_key(snapshot, &request.query)?;
+    let key = search_key(snapshot, &request.query, &pool.frozen)?;
     let entry = slot.start(key, || {
-        EquipmentSearch::build(snapshot.clone(), request.query.clone())
+        EquipmentSearch::build_in(snapshot.clone(), request.query.clone(), pool)
     })?;
     entry.value.page(&entry.id, 1, limit, true, started)
 }
@@ -546,10 +611,13 @@ pub fn search_page(
 ) -> AppResult<SearchPageDto> {
     let started = std::time::Instant::now();
     let limit = checked_limit(request.limit)?;
-    let key = search_key(snapshot, &request.query)?;
+    let key = search_key(snapshot, &request.query, &request.pool)?;
     let entry: Arc<SearchEntry<EquipmentSearch>> =
         slot.find_or_rebuild(&request.session, &key, || {
-            EquipmentSearch::build(snapshot.clone(), request.query.clone())
+            // Rebuilt from the pool the request carries (the one the search froze), never from a
+            // Collection as it is now.
+            let pool = describe_frozen(snapshot, &request.pool, CollectionDomain::Equipment)?;
+            EquipmentSearch::build_in(snapshot.clone(), request.query.clone(), pool)
         })?;
     entry
         .value
@@ -802,6 +870,7 @@ mod ux_tests {
             &sets,
             &pool,
             &VariantsRequest {
+                pool: Default::default(),
                 query: request.query,
                 profile: profile.key.clone(),
                 page: Some(1),

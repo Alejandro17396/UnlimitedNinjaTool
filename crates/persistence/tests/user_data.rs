@@ -464,6 +464,8 @@ fn user_database_is_independent_of_the_catalogue() -> AppResult<()> {
     assert_eq!(
         tables(&raw),
         [
+            "collection_members",
+            "collections",
             "saved_accessory_loadout_slots",
             "saved_accessory_loadouts",
             "saved_equipment_loadout_slots",
@@ -506,7 +508,7 @@ fn user_database_is_independent_of_the_catalogue() -> AppResult<()> {
     let version: i64 =
         raw.query_row("SELECT max(version) FROM user_migrations", [], |r| r.get(0))?;
     assert_eq!(
-        version, 4,
+        version, 5,
         "user data has its own schema version, unrelated to the pack version"
     );
     Ok(())
@@ -522,7 +524,7 @@ fn modified_or_newer_migration_history_is_rejected_without_writing() -> AppResul
         }
         let raw = Connection::open(&path)?;
         if newer {
-            raw.execute("INSERT INTO user_migrations VALUES (5,'future')", [])?;
+            raw.execute("INSERT INTO user_migrations VALUES (6,'future')", [])?;
         } else {
             raw.execute(
                 "UPDATE user_migrations SET sql='modified' WHERE version=1",
@@ -892,11 +894,11 @@ fn migration_002_upgrades_an_existing_m5e_database_without_touching_its_loadouts
         .prepare("SELECT version FROM user_migrations ORDER BY version")?
         .query_map([], |r| r.get(0))?
         .collect::<rusqlite::Result<_>>()?;
-    assert_eq!(history, [1, 2, 3, 4]);
+    assert_eq!(history, [1, 2, 3, 4, 5]);
     assert_eq!(count(&raw, "saved_equipment_loadouts"), 1);
     // Reopening applies nothing twice.
     drop(SqliteUserData::open(&path)?);
-    assert_eq!(count(&raw, "user_migrations"), 4);
+    assert_eq!(count(&raw, "user_migrations"), 5);
     Ok(())
 }
 #[test]
@@ -1284,11 +1286,11 @@ fn migration_003_upgrades_an_existing_m6_database_without_touching_what_is_saved
         .prepare("SELECT version FROM user_migrations ORDER BY version")?
         .query_map([], |r| r.get(0))?
         .collect::<rusqlite::Result<_>>()?;
-    assert_eq!(history, [1, 2, 3, 4]);
+    assert_eq!(history, [1, 2, 3, 4, 5]);
     assert_eq!(count(&raw, "saved_ninja_builds"), 1);
     assert_eq!(count(&raw, "saved_equipment_loadouts"), 1);
     drop(SqliteUserData::open(&path)?);
-    assert_eq!(count(&raw, "user_migrations"), 4);
+    assert_eq!(count(&raw, "user_migrations"), 5);
     Ok(())
 }
 #[test]

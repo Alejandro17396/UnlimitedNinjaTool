@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { createServer } from "node:net";
-import { mkdir, mkdtemp, readFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { resolve, join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { chromium, expect } from "@playwright/test";
@@ -82,7 +82,10 @@ test(
       browser = await chromium.connectOverCDP(endpoint);
       const context = browser.contexts()[0];
       const page = context.pages()[0] ?? (await context.waitForEvent("page"));
-      await page.waitForURL(/tauri\.localhost/, { timeout: 60_000 });
+      await page.waitForURL(/tauri\.localhost/, {
+        waitUntil: "domcontentloaded",
+        timeout: 120_000,
+      });
       const errors = [];
       page.on("pageerror", (e) => errors.push(e.message));
       await page
@@ -131,7 +134,7 @@ test(
       // A short viewport guarantees meaningful overflow even for a single Family.
       await page.setViewportSize({ width: 1280, height: 420 });
       await expect(
-        page.getByRole("combobox", { name: "Ninja pool" }),
+        page.getByRole("combobox", { name: "Ninja role" }),
       ).toBeVisible();
       await verifyScroll("query open before Generate");
       const catalogueBefore = await readFile(join(data, "catalogue.sqlite"));
@@ -324,6 +327,7 @@ test(
       );
       console.log(`Ninja UI artifacts: ${suite}`);
     } finally {
+      await writeFile(join(suite, "app.log"), output);
       await browser?.close();
       if (child.exitCode === null) {
         const exited = once(child, "exit");

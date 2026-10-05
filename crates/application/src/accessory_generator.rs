@@ -2,14 +2,19 @@
 //! eight-piece loadouts satisfy a query, how they group into Structural Combinations, Stage Profiles
 //! and Concrete Variants, in which order and with which totals and counts is decided by
 //! `engine::accessory_generator`; this module reads the catalogue, builds the candidate pool, calls
-//! the solver and formats the answer. The pool here is the whole catalogue: the solver itself takes
-//! any pool. A variant is presented with the Accessory Builder's own presentation of the same
+//! the solver and formats the answer. Candidate sources resolve to explicit pools in application;
+//! the solver knows nothing about Collections. A variant uses the Builder's presentation of the same
 //! loadout (pair and full-set status, active bonuses, contextual previews), so the two views read
 //! the same engine result the same way.
+pub use crate::candidate_source::resolve_accessory_pool as resolve_source;
 use crate::{
     AppResult,
     accessory_build::{
         AccessoryOptionDto, ActiveAccessoryBonusDto, BonusStatusDto, build_dto, sets,
+    },
+    candidate_source::{
+        CandidateSource, FrozenPool, ResolvedPoolDto, SourceInfoDto, all_accessory_pool,
+        describe_frozen, expand_accessory,
     },
     catalogue::*,
     equipment_build::{enum_text, stat_name},
@@ -51,8 +56,11 @@ pub struct GeneratorOptionsDto {
     /// Stats a criterion can name when the criteria measure the total accessory contribution (the
     /// pieces' own stats as well).
     pub total_stats: Vec<SemanticStatDto>,
-    /// Which candidates the search covers. Today always the whole catalogue.
+    /// Which candidates the search covers: `CATALOGUE` (the whole catalogue) or `COLLECTION`.
     pub pool_scope: &'static str,
+    /// The Candidate Source the options describe: its label, how many saved members the current
+    /// catalogue can use, which cannot and why, and the sets that take part.
+    pub source: SourceInfoDto,
     pub pool_identity: String,
     pub pool_size: usize,
     /// Distinct Accessory Sets with candidates.
@@ -85,6 +93,10 @@ pub struct VariantsRequest {
     pub query: AccessoryGeneratorQuery,
     /// The `key` of a Stage Profile of that query, unchanged.
     pub profile: AccessoryProfileKey,
+    /// The pool the search froze (`pool.frozen` of its pages). Variants never leave it: absent
+    /// means the whole catalogue, which is only right for a search that started from `All`.
+    #[serde(default)]
+    pub pool: FrozenPool,
     /// Page of the profile's Concrete Variants, counted from 1 (the first when absent).
     #[serde(default)]
     pub page: Option<usize>,
@@ -231,8 +243,17 @@ pub fn generator_options(repository: &impl CatalogueRepository) -> AppResult<Gen
     let snapshot = repository
         .snapshot()?
         .ok_or("Catalogue has not been imported")?;
-    let definitions = sets(&snapshot);
-    let pool = catalogue_pool(&definitions)?;
+    generator_options_for(&snapshot, &all_accessory_pool(&snapshot)?)
+}
+/// The options of the form for a resolved Candidate Source. Statistics and criteria keep the
+/// meaning the whole catalogue gives them (the definitions are never restricted); only what
+/// depends on the candidates (pool size, set count, search space, identity) is derived from it.
+pub fn generator_options_for(
+    snapshot: &CatalogueSnapshot,
+    resolved: &ResolvedPoolDto,
+) -> AppResult<GeneratorOptionsDto> {
+    let definitions = sets(snapshot);
+    let pool = expand_accessory(snapshot, &resolved.frozen)?;
     let mut space = 1.0;
     for slot in ACCESSORY_PAIRS.iter().flat_map(|(_, slots)| slots.iter()) {
         let candidates = pool
@@ -260,7 +281,12 @@ pub fn generator_options(repository: &impl CatalogueRepository) -> AppResult<Gen
             accessory_generator_kinds(&definitions, ContributionSource::TotalAccessory)?,
             &snapshot.stats,
         ),
-        pool_scope: "CATALOGUE",
+        pool_scope: if resolved.info.kind == "ALL" {
+            "CATALOGUE"
+        } else {
+            "COLLECTION"
+        },
+        source: resolved.info.clone(),
         pool_identity: engine::stat_maximum::describe_pool(&pool).identity,
         pool_size: pool.len(),
         set_count,
@@ -302,7 +328,8 @@ pub fn variants_for_snapshot(
     request: &VariantsRequest,
 ) -> AppResult<VariantsPageDto> {
     let definitions = sets(snapshot);
-    let pool = catalogue_pool(&definitions)?;
+    // The pool of the search the variants belong to, never the whole catalogue by default.
+    let pool = expand_accessory(snapshot, &request.pool)?;
     variants_from_pool(snapshot, &definitions, &pool, request)
 }
 
@@ -379,6 +406,10 @@ pub(crate) fn generate_from_pool(
 #[serde(deny_unknown_fields)]
 pub struct SearchRequest {
     pub query: AccessoryGeneratorQuery,
+    /// Where the candidates come from. The transport layer resolves it (`resolve_source`) and hands
+    /// the result to `start_search`; the search then freezes that pool.
+    #[serde(default)]
+    pub source: CandidateSource,
     /// Structural Combinations per page (1 to `MAX_PAGE_SIZE`, `PAGE_SIZE` when absent).
     #[serde(default)]
     pub limit: Option<usize>,
@@ -389,6 +420,11 @@ pub struct SearchRequest {
 #[serde(deny_unknown_fields)]
 pub struct SearchPageRequest {
     pub query: AccessoryGeneratorQuery,
+    /// The pool the search froze (`pool.frozen` of its first answer), so that a session that no
+    /// longer exists is rebuilt from the ORIGINAL pool and never from a Collection as it is now.
+    /// Absent means the whole catalogue.
+    #[serde(default)]
+    pub pool: FrozenPool,
     pub session: String,
     /// Counted from 1.
     pub page: usize,
@@ -405,7 +441,9 @@ pub type AccessorySearches = SearchSlot<AccessorySearch>;
 pub struct AccessorySearch {
     snapshot: Arc<CatalogueSnapshot>,
     query: AccessoryGeneratorQuery,
+    /// The explicit candidates the search was ranked over, frozen when it started.
     pool: Vec<AccessorySelection>,
+    resolved: ResolvedPoolDto,
     ranking: StructuralRanking,
 }
 impl AccessorySearch {
@@ -414,7 +452,16 @@ impl AccessorySearch {
         snapshot: Arc<CatalogueSnapshot>,
         query: AccessoryGeneratorQuery,
     ) -> AppResult<Self> {
-        Self::build_with(snapshot, query, |solver| solver)
+        let all = all_accessory_pool(&snapshot)?;
+        Self::build_in(snapshot, query, all)
+    }
+    /// Ranks the query over the frozen pool of a resolved Candidate Source.
+    pub fn build_in(
+        snapshot: Arc<CatalogueSnapshot>,
+        query: AccessoryGeneratorQuery,
+        resolved: ResolvedPoolDto,
+    ) -> AppResult<Self> {
+        Self::build_with(snapshot, query, resolved, |solver| solver)
     }
     /// The same under a lowered work cap of the ranking walk, so that a partial ranking can be
     /// provoked on a small catalogue. For tests.
@@ -424,18 +471,21 @@ impl AccessorySearch {
         states: u64,
         transitions: u64,
     ) -> AppResult<Self> {
-        Self::build_with(snapshot, query, |solver| {
+        let all = all_accessory_pool(&snapshot)?;
+        Self::build_with(snapshot, query, all, |solver| {
             solver.with_rank_caps(states, transitions)
         })
     }
     fn build_with(
         snapshot: Arc<CatalogueSnapshot>,
         query: AccessoryGeneratorQuery,
+        resolved: ResolvedPoolDto,
         configure: impl for<'a> FnOnce(AccessorySolver<'a>) -> AccessorySolver<'a>,
     ) -> AppResult<Self> {
         let (ranking, pool) = {
             let definitions = sets(&snapshot);
-            let pool = catalogue_pool(&definitions)?;
+            // The explicit pool the engine receives; the full definitions stay available to it.
+            let pool = expand_accessory(&snapshot, &resolved.frozen)?;
             let solver = configure(AccessorySolver::new(
                 &query,
                 &pool,
@@ -448,8 +498,13 @@ impl AccessorySearch {
             snapshot,
             query,
             pool,
+            resolved,
             ranking,
         })
+    }
+    /// The pool this search froze.
+    pub fn pool(&self) -> &ResolvedPoolDto {
+        &self.resolved
     }
     /// Structural Combinations in the ranking.
     pub fn total_combinations(&self) -> usize {
@@ -518,31 +573,40 @@ impl AccessorySearch {
             combinations,
             counts,
             stats,
+            pool: self.resolved.clone(),
         })
     }
 }
-/// Identifies the query and the catalogue a session answers.
-fn search_key(snapshot: &CatalogueSnapshot, query: &AccessoryGeneratorQuery) -> AppResult<String> {
+/// Identifies the query, the frozen pool and the catalogue a session answers: another pool is
+/// another search.
+fn search_key(
+    snapshot: &CatalogueSnapshot,
+    query: &AccessoryGeneratorQuery,
+    pool: &FrozenPool,
+) -> AppResult<String> {
     Ok(format!(
-        "{}@{}#{}|{}",
+        "{}@{}#{}|{}|{}",
         snapshot.info.id,
         snapshot.info.version,
         snapshot.contents.len(),
-        serde_json::to_string(query)?
+        serde_json::to_string(query)?,
+        serde_json::to_string(&pool.canonical())?
     ))
 }
-/// Generate: ranks the query once, keeps the ranking as the Generator's session (replacing the
-/// previous one) and answers with its first page.
+/// Generate: ranks the query once over the pool the Candidate Source resolved to (`pool`, see
+/// `resolve_source`), keeps the ranking as the Generator's session (replacing the previous one) and
+/// answers with its first page. The pool is frozen with the session.
 pub fn start_search(
     slot: &AccessorySearches,
     snapshot: &Arc<CatalogueSnapshot>,
+    pool: ResolvedPoolDto,
     request: &SearchRequest,
 ) -> AppResult<SearchPageDto> {
     let started = std::time::Instant::now();
     let limit = checked_limit(request.limit)?;
-    let key = search_key(snapshot, &request.query)?;
+    let key = search_key(snapshot, &request.query, &pool.frozen)?;
     let entry = slot.start(key, || {
-        AccessorySearch::build(snapshot.clone(), request.query.clone())
+        AccessorySearch::build_in(snapshot.clone(), request.query.clone(), pool)
     })?;
     entry.value.page(&entry.id, 1, limit, true, started)
 }
@@ -555,10 +619,13 @@ pub fn search_page(
 ) -> AppResult<SearchPageDto> {
     let started = std::time::Instant::now();
     let limit = checked_limit(request.limit)?;
-    let key = search_key(snapshot, &request.query)?;
+    let key = search_key(snapshot, &request.query, &request.pool)?;
     let entry: Arc<SearchEntry<AccessorySearch>> =
         slot.find_or_rebuild(&request.session, &key, || {
-            AccessorySearch::build(snapshot.clone(), request.query.clone())
+            // Rebuilt from the pool the request carries (the one the search froze), never from a
+            // Collection as it is now.
+            let pool = describe_frozen(snapshot, &request.pool, CollectionDomain::Accessory)?;
+            AccessorySearch::build_in(snapshot.clone(), request.query.clone(), pool)
         })?;
     entry
         .value

@@ -2,6 +2,7 @@
 //! page is expanded from it. These tests pin the contract of both Generators: the pages are those
 //! the stateless cursor walk lists, a page never ranks again, a new search replaces the session, a
 //! session that no longer exists is rebuilt, and a partial ranking is told apart from an empty one.
+use application::candidate_source::ResolvedPoolDto;
 use application::{
     accessory_generator as acc, catalogue::*, desktop::reference_catalogue,
     equipment_generator as eq, search_session::*,
@@ -13,6 +14,12 @@ fn snapshot() -> Arc<CatalogueSnapshot> {
     let mut r = InMemoryCatalogue::default();
     import_catalogue(&mut r, &reference_catalogue().unwrap()).unwrap();
     Arc::new(r.snapshot().unwrap().unwrap())
+}
+fn eq_all(snapshot: &CatalogueSnapshot) -> ResolvedPoolDto {
+    application::candidate_source::all_equipment_pool(snapshot).unwrap()
+}
+fn acc_all(snapshot: &CatalogueSnapshot) -> ResolvedPoolDto {
+    application::candidate_source::all_accessory_pool(snapshot).unwrap()
 }
 fn gate() -> Arc<ComputeGate> {
     Arc::new(ComputeGate::default())
@@ -93,7 +100,13 @@ fn equipment_generate_ranks_once_keeps_the_session_and_answers_page_one_with_the
     let snapshot = snapshot();
     let slot = eq::EquipmentSearches::new("equipment", gate());
     assert!(slot.current().is_none());
-    let first = eq::start_search(&slot, &snapshot, &eq_start(eq_query(0.0), 2)).unwrap();
+    let first = eq::start_search(
+        &slot,
+        &snapshot,
+        eq_all(&snapshot),
+        &eq_start(eq_query(0.0), 2),
+    )
+    .unwrap();
     assert_eq!(slot.builds(), 1);
     assert!(!first.session.is_empty() && first.session.starts_with("equipment-"));
     assert_eq!(first.page, 1);
@@ -124,7 +137,13 @@ fn equipment_pages_from_the_session_are_the_stateless_listing_and_never_rank_aga
     let snapshot = snapshot();
     for (query, size) in [(eq_query(0.0), 2), (eq_query(40.0), 1), (eq_query(0.0), 7)] {
         let slot = eq::EquipmentSearches::new("equipment", gate());
-        let first = eq::start_search(&slot, &snapshot, &eq_start(query.clone(), size)).unwrap();
+        let first = eq::start_search(
+            &slot,
+            &snapshot,
+            eq_all(&snapshot),
+            &eq_start(query.clone(), size),
+        )
+        .unwrap();
         let mut listing: Vec<Value> = first.combinations.iter().map(combos).collect();
         for page in 2..=first.page_count {
             let next = eq::search_page(
@@ -153,7 +172,13 @@ fn equipment_previous_and_next_are_stable_and_a_page_is_the_same_whenever_it_is_
     let snapshot = snapshot();
     let slot = eq::EquipmentSearches::new("equipment", gate());
     let query = eq_query(0.0);
-    let first = eq::start_search(&slot, &snapshot, &eq_start(query.clone(), 2)).unwrap();
+    let first = eq::start_search(
+        &slot,
+        &snapshot,
+        eq_all(&snapshot),
+        &eq_start(query.clone(), 2),
+    )
+    .unwrap();
     let ask = |page: usize| {
         let page = eq::search_page(
             &slot,
@@ -176,7 +201,13 @@ fn a_page_past_the_end_is_refused_and_an_empty_ranking_has_a_first_page() {
     let snapshot = snapshot();
     let slot = eq::EquipmentSearches::new("equipment", gate());
     let query = eq_query(0.0);
-    let first = eq::start_search(&slot, &snapshot, &eq_start(query.clone(), 5)).unwrap();
+    let first = eq::start_search(
+        &slot,
+        &snapshot,
+        eq_all(&snapshot),
+        &eq_start(query.clone(), 5),
+    )
+    .unwrap();
     let past = eq::search_page(
         &slot,
         &snapshot,
@@ -196,7 +227,13 @@ fn a_page_past_the_end_is_refused_and_an_empty_ranking_has_a_first_page() {
         "INVALID_PAGE"
     );
     // A query nobody satisfies: complete, zero structures, page 1 exists and is empty.
-    let none = eq::start_search(&slot, &snapshot, &eq_start(eq_query(1.0e6), 5)).unwrap();
+    let none = eq::start_search(
+        &slot,
+        &snapshot,
+        eq_all(&snapshot),
+        &eq_start(eq_query(1.0e6), 5),
+    )
+    .unwrap();
     assert!(none.order_complete);
     assert_eq!(none.total_combinations, 0);
     assert_eq!(none.page_count, 0);
@@ -209,8 +246,10 @@ fn a_new_generate_replaces_the_session_and_a_stale_page_request_cannot_displace_
     let slot = eq::EquipmentSearches::new("equipment", gate());
     let a = eq_query(0.0);
     let b = eq_query(40.0);
-    let first_a = eq::start_search(&slot, &snapshot, &eq_start(a.clone(), 2)).unwrap();
-    let first_b = eq::start_search(&slot, &snapshot, &eq_start(b.clone(), 2)).unwrap();
+    let first_a =
+        eq::start_search(&slot, &snapshot, eq_all(&snapshot), &eq_start(a.clone(), 2)).unwrap();
+    let first_b =
+        eq::start_search(&slot, &snapshot, eq_all(&snapshot), &eq_start(b.clone(), 2)).unwrap();
     assert_ne!(first_a.session, first_b.session);
     assert_eq!(slot.current().unwrap().id, first_b.session);
     assert_eq!(slot.builds(), 2);
@@ -235,7 +274,13 @@ fn a_session_that_no_longer_exists_is_rebuilt_transparently_with_identical_resul
     let snapshot = snapshot();
     let slot = eq::EquipmentSearches::new("equipment", gate());
     let query = eq_query(0.0);
-    let first = eq::start_search(&slot, &snapshot, &eq_start(query.clone(), 2)).unwrap();
+    let first = eq::start_search(
+        &slot,
+        &snapshot,
+        eq_all(&snapshot),
+        &eq_start(query.clone(), 2),
+    )
+    .unwrap();
     let before = eq::search_page(
         &slot,
         &snapshot,
@@ -293,7 +338,7 @@ fn a_partial_ranking_says_so_and_an_empty_partial_ranking_is_not_a_proof_of_noth
         .value
         .page(&some.id, 1, 2, true, std::time::Instant::now())
         .unwrap();
-    let full = eq::start_search(&slot, &snapshot, &eq_start(query, 2)).unwrap();
+    let full = eq::start_search(&slot, &snapshot, eq_all(&snapshot), &eq_start(query, 2)).unwrap();
     assert!(page.total_combinations <= full.total_combinations);
     assert_eq!(page.page_count, page.total_combinations.div_ceil(2));
     assert_eq!(
@@ -309,9 +354,16 @@ fn concrete_variants_work_from_the_shared_snapshot_exactly_as_before() {
     import_catalogue(&mut repo, &reference_catalogue().unwrap()).unwrap();
     let slot = eq::EquipmentSearches::new("equipment", gate());
     let query = eq_query(40.0);
-    let first = eq::start_search(&slot, &snapshot, &eq_start(query.clone(), 5)).unwrap();
+    let first = eq::start_search(
+        &slot,
+        &snapshot,
+        eq_all(&snapshot),
+        &eq_start(query.clone(), 5),
+    )
+    .unwrap();
     let profile = &first.combinations[0].profiles[0];
     let request = eq::VariantsRequest {
+        pool: Default::default(),
         query: serde_json::from_value(query).unwrap(),
         profile: profile.key.clone(),
         page: Some(1),
@@ -331,7 +383,13 @@ fn accessory_generate_ranks_once_and_its_pages_are_the_stateless_listing() {
     let snapshot = snapshot();
     for (query, size) in [(acc_query(0.0), 3), (acc_query(30.0), 4)] {
         let slot = acc::AccessorySearches::new("accessory", gate());
-        let first = acc::start_search(&slot, &snapshot, &acc_start(query.clone(), size)).unwrap();
+        let first = acc::start_search(
+            &slot,
+            &snapshot,
+            acc_all(&snapshot),
+            &acc_start(query.clone(), size),
+        )
+        .unwrap();
         assert_eq!(slot.builds(), 1);
         assert!(first.session.starts_with("accessory-"));
         assert!(first.order_complete);
@@ -365,8 +423,20 @@ fn accessory_sessions_replace_rebuild_and_report_partial_rankings_like_equipment
     let slot = acc::AccessorySearches::new("accessory", gate());
     let a = acc_query(0.0);
     let b = acc_query(30.0);
-    let first_a = acc::start_search(&slot, &snapshot, &acc_start(a.clone(), 3)).unwrap();
-    let first_b = acc::start_search(&slot, &snapshot, &acc_start(b.clone(), 3)).unwrap();
+    let first_a = acc::start_search(
+        &slot,
+        &snapshot,
+        acc_all(&snapshot),
+        &acc_start(a.clone(), 3),
+    )
+    .unwrap();
+    let first_b = acc::start_search(
+        &slot,
+        &snapshot,
+        acc_all(&snapshot),
+        &acc_start(b.clone(), 3),
+    )
+    .unwrap();
     assert_eq!(slot.current().unwrap().id, first_b.session);
     let late = acc::search_page(
         &slot,
@@ -408,9 +478,16 @@ fn accessory_variants_work_from_the_shared_snapshot_exactly_as_before() {
     import_catalogue(&mut repo, &reference_catalogue().unwrap()).unwrap();
     let slot = acc::AccessorySearches::new("accessory", gate());
     let query = acc_query(30.0);
-    let first = acc::start_search(&slot, &snapshot, &acc_start(query.clone(), 5)).unwrap();
+    let first = acc::start_search(
+        &slot,
+        &snapshot,
+        acc_all(&snapshot),
+        &acc_start(query.clone(), 5),
+    )
+    .unwrap();
     let profile = &first.combinations[0].profiles[0];
     let request = acc::VariantsRequest {
+        pool: Default::default(),
         query: serde_json::from_value(query).unwrap(),
         profile: profile.key.clone(),
         page: Some(1),
@@ -442,7 +519,9 @@ fn latest_wins_with_real_generators_and_one_ranking_runs_at_a_time() {
     let held = gate.acquire();
     let spawn_acc = |query: Value| {
         let (slot, snapshot) = (accessories.clone(), snapshot.clone());
-        thread::spawn(move || acc::start_search(&slot, &snapshot, &acc_start(query, 3)))
+        thread::spawn(move || {
+            acc::start_search(&slot, &snapshot, acc_all(&snapshot), &acc_start(query, 3))
+        })
     };
     let a = spawn_acc(acc_query(0.0));
     thread::sleep(Duration::from_millis(80));
@@ -450,7 +529,14 @@ fn latest_wins_with_real_generators_and_one_ranking_runs_at_a_time() {
     thread::sleep(Duration::from_millis(80));
     let other = {
         let (slot, snapshot) = (equipment.clone(), snapshot.clone());
-        thread::spawn(move || eq::start_search(&slot, &snapshot, &eq_start(eq_query(0.0), 2)))
+        thread::spawn(move || {
+            eq::start_search(
+                &slot,
+                &snapshot,
+                eq_all(&snapshot),
+                &eq_start(eq_query(0.0), 2),
+            )
+        })
     };
     thread::sleep(Duration::from_millis(150));
     assert_eq!(

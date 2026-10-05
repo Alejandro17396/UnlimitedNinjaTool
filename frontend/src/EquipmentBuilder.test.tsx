@@ -97,7 +97,9 @@ const lastLoadout = () => {
   return (calls.at(-1)?.[1] as { loadout: EquipmentLoadout }).loadout;
 };
 const entries = () =>
-  within(library()).queryAllByRole("button", { name: /^(Add|Replace) / });
+  within(library()).queryAllByRole("button", {
+    name: /^(Add(?! set to Collection:)|Replace) /,
+  });
 // Pieces are paged, so tests reach them the way a user does: by searching for the name.
 async function add(user: ReturnType<typeof userEvent.setup>, title: string) {
   await user.clear(search());

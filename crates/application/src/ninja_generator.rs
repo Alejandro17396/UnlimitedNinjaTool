@@ -1,9 +1,14 @@
 //! Own static search session; the immutable snapshot also retains all effect provenance.
 use crate::{
     AppResult,
+    candidate_source::{
+        CandidateSource, PoolError, SourceInfoDto, expand_accessory, expand_equipment, ninja_in,
+        resolve_accessory_pool, resolve_equipment_pool, resolve_ninjas,
+    },
     catalogue::{CatalogueEntry, CatalogueRepository, CatalogueSnapshot},
     search_session::{SearchEntry, SearchSlot},
     semantic_filter::{SemanticStatDto, stat_rows},
+    user_data::CollectionRepository,
 };
 use domain::*;
 pub use engine::ninja_generator::*;
@@ -88,6 +93,138 @@ pub fn options(s: &CatalogueSnapshot) -> AppResult<Options> {
         accessory_sets: a.iter().map(|d| (d.id.clone(), d.name.clone())).collect(),
     })
 }
+/// Which Ninjas may take part: a Candidate Source, narrowed by Role and by a manual selection.
+/// The three restrictions are INTERSECTED (`Source ∩ Role ∩ Manual`): none of them widens another,
+/// and a manual identity outside the source or the role never gets in. Awakenings and Natures are
+/// search context, not part of any Collection.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct NinjaSelection {
+    #[serde(default)]
+    pub source: CandidateSource,
+    /// Empty: every role. Otherwise only Ninjas of one of these roles.
+    #[serde(default)]
+    pub roles: Vec<NinjaRole>,
+    /// `None`: the manual selection is off and restricts nothing. `Some`: only these identities,
+    /// among those the source and the roles allow; `Some([])` selects nobody and cannot be searched.
+    #[serde(default)]
+    pub manual: Option<Vec<ContentId>>,
+    pub awakenings: Vec<Stage>,
+    pub natures: Vec<Nature>,
+}
+/// The query of a Ninja search with each pool given as a Candidate Source. `resolve_query` turns
+/// it into the engine's explicit query before anything combinatorial is prepared.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SourcedQuery {
+    pub ninjas: NinjaSelection,
+    #[serde(default)]
+    pub equipment_candidates: CandidateSource,
+    #[serde(default)]
+    pub accessory_candidates: CandidateSource,
+    pub compositions: Vec<Vec<usize>>,
+    pub accessory_scope: AccessorySearchScope,
+    pub accessory_source: engine::accessory_generator::ContributionSource,
+    pub accessory_relevance: engine::accessory_generator::Relevance,
+    pub match_mode: engine::semantic_filter::MatchMode,
+    pub criteria: Vec<engine::semantic_filter::Criterion>,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SourcedStartRequest {
+    pub query: SourcedQuery,
+}
+/// What each side of a search resolved to.
+#[derive(Debug, Clone, Serialize)]
+pub struct SourcesDto {
+    /// The Ninja source before Role and Manual narrow it.
+    pub ninja_source: SourceInfoDto,
+    /// The Ninjas that remain: `Source ∩ Role ∩ Manual`.
+    pub ninja_ids: Vec<ContentId>,
+    /// Manual identities that the source or the roles do not allow (ignored, never added).
+    pub manual_outside: Vec<ContentId>,
+    pub equipment: SourceInfoDto,
+    pub accessories: SourceInfoDto,
+}
+/// The explicit query the engine receives, with where it came from.
+#[derive(Debug, Clone)]
+pub struct ResolvedQuery {
+    pub query: NinjaGeneratorQuery,
+    pub sources: SourcesDto,
+}
+/// Resolves every Candidate Source and restriction into explicit pools: the Collections are read
+/// here and nowhere else, before the engine prepares anything combinatorial. A side with no
+/// candidate fails with `POOL_EMPTY`; a source is never replaced by `All`.
+pub fn resolve_query(
+    snapshot: &CatalogueSnapshot,
+    collections: &(impl CollectionRepository + ?Sized),
+    query: &SourcedQuery,
+) -> AppResult<ResolvedQuery> {
+    let selection = &query.ninjas;
+    let allowed = resolve_ninjas(snapshot, collections, &selection.source)?;
+    let mut ids: Vec<ContentId> = allowed
+        .ids
+        .iter()
+        .filter(|id| {
+            selection.roles.is_empty()
+                || ninja_in(snapshot, id).is_some_and(|n| selection.roles.contains(&n.role))
+        })
+        .cloned()
+        .collect();
+    let mut manual_outside = vec![];
+    if let Some(manual) = &selection.manual {
+        if manual.is_empty() {
+            return Err(PoolError::empty(
+                "The manual Ninja selection is on but nothing is selected, so there is nothing to search",
+            )
+            .into());
+        }
+        let wanted: std::collections::BTreeSet<&ContentId> = manual.iter().collect();
+        manual_outside = wanted
+            .iter()
+            .filter(|id| !ids.contains(id))
+            .map(|id| (*id).clone())
+            .collect();
+        ids.retain(|id| wanted.contains(id));
+    }
+    if ids.is_empty() {
+        return Err(PoolError::empty(
+            "No Ninja satisfies the source, the role and the manual selection together",
+        )
+        .into());
+    }
+    let equipment = resolve_equipment_pool(snapshot, collections, &query.equipment_candidates)?;
+    let accessories = resolve_accessory_pool(snapshot, collections, &query.accessory_candidates)?;
+    let explicit = NinjaGeneratorQuery {
+        ninjas: NinjaPool {
+            ninja_ids: ids.clone(),
+            awakenings: selection.awakenings.clone(),
+            natures: selection.natures.clone(),
+        },
+        equipment: engine::equipment_pool::EquipmentPool {
+            candidates: expand_equipment(snapshot, &equipment.frozen)?,
+        },
+        accessories: engine::accessory_pool::AccessoryPool {
+            candidates: expand_accessory(snapshot, &accessories.frozen)?,
+        },
+        compositions: query.compositions.clone(),
+        accessory_scope: query.accessory_scope,
+        accessory_source: query.accessory_source,
+        accessory_relevance: query.accessory_relevance,
+        match_mode: query.match_mode,
+        criteria: query.criteria.clone(),
+    };
+    Ok(ResolvedQuery {
+        query: explicit,
+        sources: SourcesDto {
+            ninja_source: allowed.info,
+            ninja_ids: ids,
+            manual_outside,
+            equipment: equipment.info,
+            accessories: accessories.info,
+        },
+    })
+}
 pub struct Session {
     snapshot: Arc<CatalogueSnapshot>,
     search: Mutex<NinjaSearch>,
@@ -98,6 +235,10 @@ pub type NinjaSearches = SearchSlot<Session>;
 #[derive(Debug, Clone, Serialize)]
 pub struct SearchDto {
     pub session_id: String,
+    /// Where each side's candidates came from, when the search started from Candidate Sources
+    /// (`start_resolved`). Provenance for presentation: the search runs over the explicit pools it
+    /// froze and depends on no Collection.
+    pub sources: Option<SourcesDto>,
     pub ninjas: Vec<NinjaResult>,
     pub preflight: Vec<PreflightContext>,
     pub dimensions: Vec<Dimension>,
@@ -210,12 +351,30 @@ fn concrete_slots(
         })
         .collect()
 }
+/// Starts a search from an explicit query: the contract of the engine, with the three pools given.
 pub fn start(
     slot: &NinjaSearches,
     s: Arc<CatalogueSnapshot>,
     request: StartRequest,
 ) -> AppResult<SearchDto> {
-    let key = serde_json::to_string(&request.query)?;
+    start_with(slot, s, request.query, None)
+}
+/// Starts a search from a query whose sides were resolved from Candidate Sources
+/// (`resolve_query`). The explicit query is what the search freezes.
+pub fn start_resolved(
+    slot: &NinjaSearches,
+    s: Arc<CatalogueSnapshot>,
+    resolved: ResolvedQuery,
+) -> AppResult<SearchDto> {
+    start_with(slot, s, resolved.query, Some(resolved.sources))
+}
+fn start_with(
+    slot: &NinjaSearches,
+    s: Arc<CatalogueSnapshot>,
+    query: NinjaGeneratorQuery,
+    sources: Option<SourcesDto>,
+) -> AppResult<SearchDto> {
+    let key = serde_json::to_string(&query)?;
     let entry = slot.start(key, move || {
         let (n, e, a) = catalogue(&s);
         let c = SearchCatalogue {
@@ -224,7 +383,7 @@ pub fn start(
             accessories: &a,
             stats: &s.stats,
         };
-        let search = NinjaSearch::build(&c, request.query, SearchLimits::default())?;
+        let search = NinjaSearch::build(&c, query, SearchLimits::default())?;
         Ok(Session {
             snapshot: s,
             search: Mutex::new(search),
@@ -234,6 +393,7 @@ pub fn start(
     })?;
     let search = entry.value.search.lock().unwrap();
     Ok(SearchDto {
+        sources,
         session_id: entry.id.clone(),
         ninjas: search.ninjas.clone(),
         preflight: search.preflight.clone(),

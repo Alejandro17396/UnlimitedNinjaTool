@@ -10,7 +10,7 @@
 //! session identifiers and the page DTO both Generators answer with. Nothing here is persisted,
 //! cached between runs or kept as history. A session is an optimization, never a dependency: a
 //! page request that names a session that no longer exists is answered by ranking again.
-use crate::{AppResult, equipment_generator::PageCountsDto};
+use crate::{AppResult, candidate_source::ResolvedPoolDto, equipment_generator::PageCountsDto};
 use serde::Serialize;
 use std::sync::{
     Arc, Mutex, MutexGuard,
@@ -208,6 +208,10 @@ pub struct SearchPageDto<C, S> {
     pub combinations: Vec<C>,
     pub counts: PageCountsDto,
     pub stats: S,
+    /// The pool this search froze when it started (Candidate Source resolved to explicit sets and
+    /// stages). Every later request of the search sends `pool.frozen` back, so pages, variants and a
+    /// rebuilt session never resolve a Collection again.
+    pub pool: ResolvedPoolDto,
 }
 
 /// Pages of `page_size` that `total` entries make.

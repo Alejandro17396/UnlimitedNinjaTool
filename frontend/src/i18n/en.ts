@@ -1,7 +1,9 @@
+import { collections } from "./collections";
 import { formation } from "./formation";
 
 export const en = {
   ...formation,
+  ...collections,
   maximumFind: "Find maximum",
   maximumFindFor: "Find maximum for {stat} · {kind}",
   maximumPanel: "Single-stat maximum",
@@ -572,7 +574,7 @@ export const en = {
   egNotice:
     "Exact search, not a recommendation: every legal combination is checked and the ones that satisfy the criteria are listed in a fixed order, with no ranking or best build. Standalone: only contributions that need no Ninja are counted; triggered effects and effects that depend on a Ninja, Role or Nature are not.",
   egPool:
-    "Candidates: the whole catalogue — {count} pieces at their recorded stages, {space} possible loadouts.",
+    "Candidates: {source} — {count} pieces at their recorded stages, {space} possible loadouts.",
   egCriteria: "Criteria",
   egCriterionCount: "{count} criterion",
   egCriteriaCount: "{count} criteria",
@@ -681,7 +683,7 @@ export const en = {
   agNotice:
     "Exact search, not a recommendation: every legal combination is checked and the ones that satisfy the criteria are listed in a fixed order, with no ranking or best build. Active pairs only: both pieces of each pair belong to the same set and activate a recorded pair bonus. Standalone: only contributions that need no Ninja are counted; triggered effects and effects that depend on a Ninja, Role or Nature are not.",
   agPool:
-    "Candidates: the whole catalogue — {count} pieces of {sets} sets at their recorded stages, {space} possible loadouts.",
+    "Candidates: {source} — {count} pieces of {sets} sets at their recorded stages, {space} possible loadouts.",
   agLoading: "Loading generator options...",
   agCriteriaHint:
     "Each criterion is checked against the whole loadout, measuring the contribution source chosen below. Flat values and percentages stay separate.",

@@ -36,6 +36,16 @@ pub enum UserDataError {
     /// The saved Formation refers to something the catalogue no longer has, or breaks the
     /// composition rules with the current roles; it is kept.
     FormationNeedsAttention(Vec<String>),
+    /// Collections: no Collection has this identity.
+    CollectionNotFound(CollectionId),
+    /// Another Collection of the same domain already has this name (ignoring case and Unicode
+    /// form). Carries the name as the user typed it.
+    DuplicateCollectionName(String),
+    /// A Collection or member the application refuses (wrong domain, unknown content, unknown
+    /// stage, a policy where none belongs).
+    InvalidCollection(Vec<String>),
+    /// The Collection has no such member.
+    CollectionMemberNotFound(CollectionId, ContentId),
 }
 impl std::fmt::Display for UserDataError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -64,6 +74,17 @@ impl std::fmt::Display for UserDataError {
             Self::InvalidFormation(issues) => {
                 write!(f, "The Formation cannot be saved: {}", issues.join("; "))
             }
+            Self::CollectionNotFound(id) => write!(f, "Collection {id} does not exist"),
+            Self::DuplicateCollectionName(name) => write!(
+                f,
+                "A Collection named \u{201c}{name}\u{201d} already exists in this domain"
+            ),
+            Self::InvalidCollection(issues) => {
+                write!(f, "The Collection cannot be changed: {}", issues.join("; "))
+            }
+            Self::CollectionMemberNotFound(id, member) => {
+                write!(f, "Collection {id} has no member {member}")
+            }
             Self::FormationNeedsAttention(issues) => write!(
                 f,
                 "This saved Formation needs attention and cannot be loaded: {}",
@@ -86,6 +107,15 @@ pub fn normalize_name(raw: &str) -> Result<String, UserDataError> {
         )));
     }
     Ok(name.to_owned())
+}
+/// The identity of a name inside one Collection domain: Unicode-normalized (NFC), lowercased and
+/// normalized again, so `Owned`, `owned` and `OWNED` are one name and a precomposed `\u{e1}` equals
+/// `a` + combining acute, while accents stay significant (`Da\u{f1}o` is not `Dano`). Only identity
+/// uses it: the user's own capitalization is kept for presentation.
+pub fn collection_name_key(name: &str) -> String {
+    use unicode_normalization::UnicodeNormalization;
+    let composed: String = name.trim().nfc().collect();
+    composed.to_lowercase().nfc().collect()
 }
 pub fn ensure_not_empty<L: SavedLoadoutKind>(loadout: &L) -> Result<(), UserDataError> {
     if loadout.occupied() == 0 {
@@ -260,6 +290,68 @@ pub fn ensure_storable(formation: &ManualFormation) -> Result<(), UserDataError>
     }
 }
 
+/// Storage of Collections (Generation Pools). A different concept from Saved Loadouts, with the
+/// same technical rules: its own identities, timestamps supplied by the caller, atomic writes and
+/// no reference to the catalogue. Adapters enforce what needs no catalogue: the name rules, the
+/// uniqueness of the name key inside a domain, and that a member has the shape its domain asks
+/// for (no stage policy for a Ninja, one for a set). Whether a member EXISTS in the catalogue is
+/// the use case's concern: storage keeps whatever it is given and never drops a member.
+pub trait CollectionRepository {
+    fn create_collection(
+        &mut self,
+        domain: CollectionDomain,
+        name: &str,
+        at: &str,
+    ) -> AppResult<Collection>;
+    /// One domain, or all of them; most recently updated first, then newest identity first.
+    fn list_collections(&self, domain: Option<CollectionDomain>) -> AppResult<Vec<Collection>>;
+    fn get_collection(&self, id: CollectionId) -> AppResult<Option<Collection>>;
+    fn rename_collection(
+        &mut self,
+        id: CollectionId,
+        name: &str,
+        at: &str,
+    ) -> AppResult<Collection>;
+    fn delete_collection(&mut self, id: CollectionId) -> AppResult<()>;
+    /// Adds the member or replaces its stage policy when it is already there. Writing exactly what
+    /// is stored changes nothing (not even `updated_at`): adding is idempotent.
+    fn put_member(
+        &mut self,
+        id: CollectionId,
+        member: &CollectionMember,
+        at: &str,
+    ) -> AppResult<Collection>;
+    fn remove_member(
+        &mut self,
+        id: CollectionId,
+        content_id: &ContentId,
+        at: &str,
+    ) -> AppResult<Collection>;
+}
+/// The shape a member must have in its domain, independent of any catalogue.
+pub fn ensure_member_shape(
+    domain: CollectionDomain,
+    member: &CollectionMember,
+) -> Result<(), UserDataError> {
+    let mut problems = vec![];
+    if member.content_id.0.trim().is_empty() {
+        problems.push("A member needs a content identity".to_owned());
+    }
+    match (&member.stage_policy, domain.has_stages()) {
+        (None, true) => problems.push("A set member needs a stage policy".to_owned()),
+        (Some(_), false) => problems.push("A Ninja member has no stage policy".to_owned()),
+        (Some(StagePolicy::ExactStage { stage }), true) if stage.0.trim().is_empty() => {
+            problems.push("An exact stage policy needs a stage".to_owned())
+        }
+        _ => {}
+    }
+    if problems.is_empty() {
+        Ok(())
+    } else {
+        Err(UserDataError::InvalidCollection(problems))
+    }
+}
+
 #[derive(Debug, Clone)]
 struct Row {
     name: String,
@@ -277,6 +369,8 @@ pub struct InMemoryUserData {
     last_build_id: i64,
     formations: BTreeMap<i64, SavedFormation>,
     last_formation_id: i64,
+    collections: BTreeMap<i64, Collection>,
+    last_collection_id: i64,
 }
 impl InMemoryUserData {
     fn saved<L: SavedLoadoutKind>(id: i64, row: &Row) -> AppResult<SavedLoadout<L>> {
@@ -554,9 +648,146 @@ impl SavedFormationRepository for InMemoryUserData {
     }
 }
 
+impl InMemoryUserData {
+    fn collection_mut(&mut self, id: CollectionId) -> AppResult<&mut Collection> {
+        Ok(self
+            .collections
+            .get_mut(&id.0)
+            .ok_or(UserDataError::CollectionNotFound(id))?)
+    }
+    fn ensure_name_free(
+        &self,
+        domain: CollectionDomain,
+        name: &str,
+        except: Option<CollectionId>,
+    ) -> Result<(), UserDataError> {
+        let key = collection_name_key(name);
+        if self.collections.values().any(|c| {
+            c.domain == domain && Some(c.id) != except && collection_name_key(&c.name) == key
+        }) {
+            return Err(UserDataError::DuplicateCollectionName(name.to_owned()));
+        }
+        Ok(())
+    }
+}
+impl CollectionRepository for InMemoryUserData {
+    fn create_collection(
+        &mut self,
+        domain: CollectionDomain,
+        name: &str,
+        at: &str,
+    ) -> AppResult<Collection> {
+        let name = normalize_name(name)?;
+        self.ensure_name_free(domain, &name, None)?;
+        self.last_collection_id += 1;
+        let collection = Collection {
+            id: CollectionId(self.last_collection_id),
+            domain,
+            name,
+            created_at: at.into(),
+            updated_at: at.into(),
+            members: vec![],
+        };
+        self.collections
+            .insert(self.last_collection_id, collection.clone());
+        Ok(collection)
+    }
+    fn list_collections(&self, domain: Option<CollectionDomain>) -> AppResult<Vec<Collection>> {
+        let mut all: Vec<_> = self
+            .collections
+            .values()
+            .filter(|c| domain.is_none_or(|d| c.domain == d))
+            .cloned()
+            .collect();
+        all.sort_by(|a, b| (&b.updated_at, b.id).cmp(&(&a.updated_at, a.id)));
+        Ok(all)
+    }
+    fn get_collection(&self, id: CollectionId) -> AppResult<Option<Collection>> {
+        Ok(self.collections.get(&id.0).cloned())
+    }
+    fn rename_collection(
+        &mut self,
+        id: CollectionId,
+        name: &str,
+        at: &str,
+    ) -> AppResult<Collection> {
+        let name = normalize_name(name)?;
+        let domain = self.collection_mut(id)?.domain;
+        self.ensure_name_free(domain, &name, Some(id))?;
+        let collection = self.collection_mut(id)?;
+        collection.name = name;
+        collection.updated_at = at.into();
+        Ok(collection.clone())
+    }
+    fn delete_collection(&mut self, id: CollectionId) -> AppResult<()> {
+        self.collections
+            .remove(&id.0)
+            .map(|_| ())
+            .ok_or_else(|| UserDataError::CollectionNotFound(id).into())
+    }
+    fn put_member(
+        &mut self,
+        id: CollectionId,
+        member: &CollectionMember,
+        at: &str,
+    ) -> AppResult<Collection> {
+        let collection = self.collection_mut(id)?;
+        ensure_member_shape(collection.domain, member)?;
+        match collection
+            .members
+            .iter_mut()
+            .find(|m| m.content_id == member.content_id)
+        {
+            Some(existing) if existing == member => {}
+            Some(existing) => {
+                *existing = member.clone();
+                collection.updated_at = at.into();
+            }
+            None => {
+                collection.members.push(member.clone());
+                collection.updated_at = at.into();
+            }
+        }
+        Ok(collection.clone())
+    }
+    fn remove_member(
+        &mut self,
+        id: CollectionId,
+        content_id: &ContentId,
+        at: &str,
+    ) -> AppResult<Collection> {
+        let collection = self.collection_mut(id)?;
+        let before = collection.members.len();
+        collection.members.retain(|m| m.content_id != *content_id);
+        if collection.members.len() == before {
+            return Err(UserDataError::CollectionMemberNotFound(id, content_id.clone()).into());
+        }
+        collection.updated_at = at.into();
+        Ok(collection.clone())
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn collection_names_compare_case_insensitively_and_keep_accents_significant() {
+        assert_eq!(collection_name_key("Owned"), collection_name_key(" owned "));
+        assert_eq!(collection_name_key("Owned"), collection_name_key("OWNED"));
+        assert_ne!(
+            collection_name_key("Da\u{f1}o"),
+            collection_name_key("Dano")
+        );
+        // Precomposed and decomposed forms are one name.
+        assert_eq!(
+            collection_name_key("Caf\u{e9}"),
+            collection_name_key("Cafe\u{301}")
+        );
+        assert_eq!(
+            collection_name_key("\u{c1}rbol"),
+            collection_name_key("\u{e1}RBOL")
+        );
+    }
     #[test]
     fn timestamps_are_rfc3339_utc() {
         assert_eq!(format_rfc3339(0), "1970-01-01T00:00:00Z");

@@ -1,4 +1,11 @@
 import { invoke, convertFileSrc } from "@tauri-apps/api/core";
+import type {
+  CandidateSource,
+  FrozenPool,
+  MaximumPool,
+  ResolvedPool,
+  SourceInfo,
+} from "./collectionsApi";
 import { t } from "./i18n";
 
 export interface SingleStatObjective {
@@ -60,6 +67,9 @@ export interface MaximumResult<L, B, S> {
     identity: string;
     candidate_count: number;
     catalogue_revision: string;
+    /** What the pool was resolved from (a Collection or the whole catalogue) and its pool. */
+    source?: SourceInfo | null;
+    frozen?: FrozenPool | null;
   };
   scope: S;
   scope_label: string;
@@ -82,13 +92,25 @@ export type AccessoryMaximum = MaximumResult<
   AccessoryMaximumScope
 >;
 export const statMaximumApi = {
-  equipment: (objective: SingleStatObjective, scope: EquipmentMaximumScope) =>
+  /**
+   * `pool` is the Candidate Source of the form at the moment of the request, or the pool a set of
+   * applied results froze. The value and the witness never come from outside it.
+   */
+  equipment: (
+    objective: SingleStatObjective,
+    scope: EquipmentMaximumScope,
+    pool: MaximumPool = "ALL",
+  ) =>
     invoke<EquipmentMaximum>("maximize_equipment_stat", {
-      request: { objective, scope, pool: "ALL" },
+      request: { objective, scope, pool },
     }),
-  accessory: (objective: SingleStatObjective, scope: AccessoryMaximumScope) =>
+  accessory: (
+    objective: SingleStatObjective,
+    scope: AccessoryMaximumScope,
+    pool: MaximumPool = "ALL",
+  ) =>
     invoke<AccessoryMaximum>("maximize_accessory_stat", {
-      request: { objective, scope, pool: "ALL" },
+      request: { objective, scope, pool },
     }),
 };
 export const assetUrl = (id: string) => convertFileSrc(id, "catalogue-asset");
@@ -256,6 +278,9 @@ export function errorMessage(error: unknown): string {
       EVALUATION_FAILED: t("egErrEvaluation"),
       INVALID_FORMATION: t("fbErrInvalid"),
       MEMBER_NOT_FOUND: t("fbErrMember"),
+      POOL_EMPTY: t("coErrPoolEmpty"),
+      DUPLICATE_NAME: t("coErrDuplicate"),
+      INVALID_COLLECTION: t("coErrInvalid"),
     };
     return `${labels[String(error.code)] ?? t("error")}: ${String(error.message)}`;
   }
@@ -349,6 +374,8 @@ export const equipmentBuilderApi = {
  */
 export interface GeneratorOptions {
   pool_identity?: string;
+  /** The Candidate Source these options describe (the whole catalogue or a Collection). */
+  source: SourceInfo;
   /** Stats a criterion can name (piece stats and set bonuses) with their contribution types. */
   stats: SemanticStat[];
   /** The compositions the pool allows, derived by Rust from its number of sets. */
@@ -372,12 +399,16 @@ export interface GeneratorQuery {
 /** A new search: Rust ranks the query once and answers with its first page. */
 export interface GeneratorSearchRequest {
   query: GeneratorQuery;
+  /** Where the candidates come from; `All` when absent. Rust freezes the pool it resolves. */
+  source?: CandidateSource;
   /** Structural Combinations per page. */
   limit?: number;
 }
 /** Any page of a search already started; the query lets Rust rebuild a session that is gone. */
 export interface GeneratorPageRequest {
   query: GeneratorQuery;
+  /** The pool the search froze (`pool.frozen` of its first answer). */
+  pool: FrozenPool;
   /** Opaque: the `session` of an earlier answer, unchanged. */
   session: string;
   /** Counted from 1. */
@@ -487,9 +518,13 @@ export interface GeneratorPage {
   combinations: GeneratedCombination[];
   counts: PageCounts;
   stats: SearchStatsDto;
+  /** The pool this search froze when it started. */
+  pool: ResolvedPool;
 }
 export interface VariantsRequest {
   query: GeneratorQuery;
+  /** The pool the search froze: variants never leave it. */
+  pool: FrozenPool;
   profile: StageProfileKey;
   /** Counted from 1 (the first when absent). */
   page?: number;
@@ -511,7 +546,10 @@ export interface VariantsPage {
   stats: SearchStatsDto;
 }
 export const equipmentGeneratorApi = {
-  options: () => invoke<GeneratorOptions>("get_equipment_generator_options"),
+  options: (source?: CandidateSource) =>
+    invoke<GeneratorOptions>("get_equipment_generator_options", {
+      source: source ?? null,
+    }),
   start: (request: GeneratorSearchRequest) =>
     invoke<GeneratorPage>("start_equipment_search", { request }),
   page: (request: GeneratorPageRequest) =>
@@ -611,6 +649,8 @@ export type ContributionSource = "SET_BONUSES" | "TOTAL_ACCESSORY";
 export type Relevance = "ANY_VALID" | "EVERY_SET_CONTRIBUTES";
 export interface AccessoryGeneratorOptions {
   pool_identity?: string;
+  /** The Candidate Source these options describe (the whole catalogue or a Collection). */
+  source: SourceInfo;
   /** Stats a criterion can name when the criteria measure the set bonuses. */
   bonus_stats: SemanticStat[];
   /** Stats a criterion can name when they measure the total accessory contribution. */
@@ -635,12 +675,16 @@ export interface AccessoryGeneratorQuery {
 /** A new search: Rust ranks the query once and answers with its first page. */
 export interface AccessoryGeneratorRequest {
   query: AccessoryGeneratorQuery;
+  /** Where the candidates come from; `All` when absent. Rust freezes the pool it resolves. */
+  source?: CandidateSource;
   /** Structural Combinations per page. */
   limit?: number;
 }
 /** Any page of a search already started; the query lets Rust rebuild a session that is gone. */
 export interface AccessoryPageRequest {
   query: AccessoryGeneratorQuery;
+  /** The pool the search froze (`pool.frozen` of its first answer). */
+  pool: FrozenPool;
   /** Opaque: the `session` of an earlier answer, unchanged. */
   session: string;
   /** Counted from 1. */
@@ -743,9 +787,13 @@ export interface AccessoryGeneratorPage {
   combinations: AccessoryGeneratedCombination[];
   counts: PageCounts;
   stats: AccessorySearchStats;
+  /** The pool this search froze when it started. */
+  pool: ResolvedPool;
 }
 export interface AccessoryVariantsRequest {
   query: AccessoryGeneratorQuery;
+  /** The pool the search froze: variants never leave it. */
+  pool: FrozenPool;
   profile: AccessoryProfileKey;
   /** Counted from 1 (the first when absent). */
   page?: number;
@@ -763,8 +811,10 @@ export interface AccessoryVariantsPage {
   stats: AccessorySearchStats;
 }
 export const accessoryGeneratorApi = {
-  options: () =>
-    invoke<AccessoryGeneratorOptions>("get_accessory_generator_options"),
+  options: (source?: CandidateSource) =>
+    invoke<AccessoryGeneratorOptions>("get_accessory_generator_options", {
+      source: source ?? null,
+    }),
   start: (request: AccessoryGeneratorRequest) =>
     invoke<AccessoryGeneratorPage>("start_accessory_search", { request }),
   page: (request: AccessoryPageRequest) =>

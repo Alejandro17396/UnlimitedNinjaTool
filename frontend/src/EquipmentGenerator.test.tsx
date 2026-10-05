@@ -3,6 +3,137 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, it, vi } from "vitest";
 import { invoke } from "@tauri-apps/api/core";
 import App from "./App";
+import { allInfo, allPool, collectionPool } from "./collectionsFixtures";
+
+it("uses a Collection for Generate and Maximum and keeps its frozen pool for pages and variants after changing source", async () => {
+  const original = vi.mocked(invoke).getMockImplementation()!;
+  const pool = collectionPool();
+  let deleted = false;
+  vi.mocked(invoke).mockImplementation(async (command, args) => {
+    if (command === "list_collections")
+      return [{ id: 7, name: "Owned", usable_count: 1, member_count: 2 }];
+    if (command === "describe_candidate_source") {
+      if (deleted) throw { code: "NOT_FOUND", message: "Deleted Collection" };
+      return pool.info;
+    }
+    if (command === "get_equipment_generator_options") {
+      if (
+        deleted &&
+        (args as { source: { type: string } }).source.type === "COLLECTION"
+      )
+        throw { code: "NOT_FOUND", message: "Deleted Collection" };
+      return (args as { source: { type: string } }).source.type === "COLLECTION"
+        ? {
+            ...options,
+            source: pool.info,
+            compositions: [{ parts: [6], label: "6" }],
+          }
+        : options;
+    }
+    if (command === "maximize_equipment_stat")
+      return {
+        status: "EXACT",
+        maximum_text: "60%",
+        witness: null,
+        contributions: [],
+        pool: { label: pool.info.label },
+        scope_label: "6",
+      };
+    const result = await original(command, args);
+    return command === "start_equipment_search"
+      ? { ...(result as GeneratorPage), pool }
+      : result;
+  });
+  const user = userEvent.setup();
+  await openGenerator(user);
+  await user.selectOptions(
+    screen.getByRole("combobox", { name: "Equipment Candidate source" }),
+    "C:7",
+  );
+  await screen.findByText(/1\/2 members usable/);
+  await waitFor(() =>
+    expect(screen.getByTestId("pool-scope")).toHaveTextContent(
+      "Candidates: Collection: Owned",
+    ),
+  );
+  await waitFor(() =>
+    expect(
+      screen.getByRole("button", { name: /Find maximum for/ }),
+    ).toBeEnabled(),
+  );
+  await user.click(screen.getByRole("button", { name: /Find maximum for/ }));
+  expect(calls("maximize_equipment_stat")[0][1]).toMatchObject({
+    request: {
+      pool: { COLLECTION: { id: 7 } },
+      scope: { compositions: [[6]] },
+    },
+  });
+  await generateWith(user);
+  await waitFor(() => expect(cards()).toHaveLength(2));
+  expect(lastRequest()).toMatchObject({
+    source: { type: "COLLECTION", id: 7 },
+    query: { compositions: [[6]] },
+  });
+  deleted = true;
+  await user.click(screen.getByRole("button", { name: "Equipment Builder" }));
+  await user.click(screen.getByRole("button", { name: "Equipment Generator" }));
+  await waitFor(() =>
+    expect(screen.getAllByText(/Deleted Collection/).length).toBeGreaterThan(0),
+  );
+  expect(cards()).toHaveLength(2);
+  expect(
+    screen.getByRole("button", { name: "Generate combinations" }),
+  ).toBeDisabled();
+  expect(screen.queryByTestId("pool-scope")).toBeNull();
+  // Form changes are for the next search; this result still belongs to its initial pool.
+  await user.selectOptions(
+    screen.getByRole("combobox", { name: "Equipment Candidate source" }),
+    "ALL",
+  );
+  const row = await openProfile(user, 0, 0);
+  await waitFor(() => expect(variantRows(row).length).toBeGreaterThan(0));
+  expect(variantRequests()[0].pool).toEqual(pool.frozen);
+  await user.click(screen.getAllByRole("button", { name: "Next" })[0]);
+  await waitFor(() =>
+    expect(calls("get_equipment_search_page")).toHaveLength(1),
+  );
+  expect(lastRequest().pool).toEqual(pool.frozen);
+});
+
+it("blocks Generate and Maximum for a Collection with zero usable candidates", async () => {
+  const original = vi.mocked(invoke).getMockImplementation()!;
+  vi.mocked(invoke).mockImplementation(async (command, args) => {
+    if (command === "list_collections")
+      return [{ id: 7, name: "Empty", usable_count: 0, member_count: 2 }];
+    if (command === "describe_candidate_source")
+      return {
+        ...collectionPool().info,
+        candidate_count: 0,
+        members_usable: 0,
+      };
+    if (
+      command === "get_equipment_generator_options" &&
+      (args as { source: { type: string } }).source.type === "COLLECTION"
+    )
+      throw { code: "POOL_EMPTY", message: "No usable candidates" };
+    return original(command, args);
+  });
+  const user = userEvent.setup();
+  await openGenerator(user);
+  await user.type(screen.getByLabelText("Value 1"), "50");
+  await user.selectOptions(
+    screen.getByRole("combobox", { name: "Equipment Candidate source" }),
+    "C:7",
+  );
+  await screen.findByText(/Nothing can be searched from this source/);
+  expect(
+    screen.getByRole("button", { name: "Generate combinations" }),
+  ).toBeDisabled();
+  expect(
+    screen.getByRole("button", { name: /Find maximum for/ }),
+  ).toBeDisabled();
+  expect(calls("start_equipment_search")).toHaveLength(0);
+});
 
 it("Maximum ignores threshold, preserves Generate results and invalidates on compositions/stat/kind", async () => {
   const original = vi.mocked(invoke).getMockImplementation()!;
@@ -99,6 +230,7 @@ vi.mock("@tauri-apps/api/core", () => ({
 const PERCENT = "ADD_PERCENT_POINTS|ADDITIVE";
 const FLAT = "ADD_FLAT|ADDITIVE";
 const options: GeneratorOptions = {
+  source: allInfo("All Equipment"),
   stats: [
     {
       stat_id: "stat:attack",
@@ -342,6 +474,7 @@ const pageOf = (
   },
   order_complete: true,
   stats: stats(),
+  pool: allPool("All Equipment"),
   ...over,
 });
 /**
@@ -441,6 +574,7 @@ beforeEach(() => {
       return { id: 1, name: (args as { name: string }).name };
     if (command === "list_saved_equipment_loadouts") return [];
     if (command === "list_ninjas") return [];
+    if (command === "list_collections") return [];
     throw new Error(String(command));
   });
 });
@@ -570,6 +704,7 @@ it("adds and removes criteria, switches ALL/ANY and sends numbers to Rust", asyn
         { stat_id: "stat:hp", kind: FLAT, comparator: "LTE", value: 1200.5 },
       ],
     },
+    source: { type: "ALL" },
     limit: 2,
   });
   // At most the number of criteria Rust allows.
@@ -838,6 +973,7 @@ it("knows the page count from the first answer and pages from one ranking withou
     session: "session-1",
     page: 2,
     limit: 2,
+    pool: { type: "ALL" },
   });
   expect(screen.getAllByText("Page 2 of 3")).toHaveLength(2);
   expect(screen.getByTestId("combinations-range")).toHaveTextContent(
@@ -1368,6 +1504,7 @@ it("remembers expansion and variant pages per profile and combination without mi
   release(
     await serveVariants(40)({
       query: lastRequest().query,
+      pool: allPool().frozen,
       profile: keyOf(1, 1),
       page: 2,
       limit: 4,
@@ -1485,6 +1622,7 @@ it("goes from a combination to a profile to its concrete variants, one level at 
       profile: keyOf(2, 2),
       page: 1,
       limit: 4,
+      pool: { type: "ALL" },
     },
   ]);
   expect(row.getByTestId("variants-range")).toHaveTextContent(

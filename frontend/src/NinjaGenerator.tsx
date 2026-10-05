@@ -33,6 +33,12 @@ import {
   SYMBOL,
   type DraftCriterion,
 } from "./SemanticFilters";
+import {
+  CandidateSourceSelect,
+  sourceReady,
+  type ResolvedSource,
+} from "./CandidateSourceSelect";
+import { ALL_SOURCE, sameSource, type CandidateSource } from "./collectionsApi";
 import { CompositionFilter, STANDARD_COMPOSITIONS } from "./CompositionFilter";
 import { NinjaResults } from "./NinjaResults";
 import { PopoverProvider } from "./PopoverProvider";
@@ -43,8 +49,15 @@ import { NinjaConcretePieces } from "./NinjaConcretePieces";
 type Level = "ninjas" | "families" | "profiles" | "concrete";
 export interface NinjaGeneratorSession {
   options?: NinjaGeneratorOptions;
-  poolMode: string;
+  /** Where the Ninjas come from: All or a Collection. Role and Manual narrow it (intersection). */
+  ninjaSource: CandidateSource;
+  /** Empty: any role. */
+  role: string;
+  /** Off restricts nothing; on restricts to `manual` (nobody selected cannot be searched). */
+  manualOn: boolean;
   manual: string[];
+  equipmentSource: CandidateSource;
+  accessorySource: CandidateSource;
   awakenings: string[];
   natures: NatureCode[];
   compositions: string[];
@@ -70,8 +83,12 @@ export interface NinjaGeneratorSession {
   concreteScrollTop?: number;
 }
 export const emptyNinjaGeneratorSession = (): NinjaGeneratorSession => ({
-  poolMode: "ALL",
+  ninjaSource: ALL_SOURCE,
+  role: "",
+  manualOn: false,
   manual: [],
+  equipmentSource: ALL_SOURCE,
+  accessorySource: ALL_SOURCE,
   awakenings: ["BASE"],
   natures: ["NONE"],
   compositions: [...STANDARD_COMPOSITIONS],
@@ -311,7 +328,43 @@ export function NinjaGenerator({
   }, [s.options, s.pending, s.error]);
   const patch = (change: Partial<NinjaGeneratorSession>) =>
     update((current) => ({ ...current, ...change }));
+  // What each side's source resolves to today (read by Rust; `All` needs no reading).
+  const [ninjaResolved, setNinjaResolved] = useState<ResolvedSource>();
+  const [equipmentResolved, setEquipmentResolved] = useState<ResolvedSource>();
+  const [accessoryResolved, setAccessoryResolved] = useState<ResolvedSource>();
   const o = s.options;
+  useEffect(() => {
+    if (!o) return;
+    const info =
+      s.equipmentSource.type === "COLLECTION"
+        ? equipmentResolved?.info
+        : undefined;
+    // Only while the description belongs to the source on screen.
+    if (
+      !info ||
+      !equipmentResolved ||
+      !sameSource(equipmentResolved.source, s.equipmentSource)
+    )
+      return;
+    const offered = (
+      info.compositions.length ? info.compositions : o.compositions
+    ).map((parts) => parts.join("+"));
+    update((current) => {
+      const kept = current.compositions.filter((key) => offered.includes(key));
+      if (kept.length === current.compositions.length) return current;
+      const standard = STANDARD_COMPOSITIONS.filter((key) =>
+        offered.includes(key),
+      );
+      return {
+        ...current,
+        compositions: kept.length
+          ? kept
+          : standard.length
+            ? standard
+            : offered.slice(0, 1),
+      };
+    });
+  }, [o, s.equipmentSource, equipmentResolved, update]);
   if (!o)
     return (
       <section className="ninja-generator">
@@ -327,11 +380,35 @@ export function NinjaGenerator({
       </section>
     );
   const options = { stats: o.stats, scopes: [], stages: [] };
-  const candidates = o.ninjas.filter((n) =>
-    s.poolMode === "ALL" || s.poolMode === "MANUAL"
-      ? s.poolMode !== "MANUAL" || s.manual.includes(n.id)
-      : n.role === s.poolMode,
+  // Candidates are Source ∩ Role ∩ Manual. "Select all" and the manual list only offer the
+  // Ninjas the source and the role allow; the application enforces the same intersection.
+  const ninjaOk = sourceReady(ninjaResolved, s.ninjaSource);
+  const sourceIds =
+    s.ninjaSource.type === "ALL"
+      ? o.ninjas.map((n) => n.id)
+      : (ninjaResolved?.info?.entities ?? []);
+  const allowed = ninjaOk
+    ? o.ninjas.filter(
+        (n) => sourceIds.includes(n.id) && (!s.role || n.role === s.role),
+      )
+    : [];
+  const candidates = allowed.filter(
+    (n) => !s.manualOn || s.manual.includes(n.id),
   );
+  const equipmentOk = sourceReady(equipmentResolved, s.equipmentSource);
+  const accessoryOk = sourceReady(accessoryResolved, s.accessorySource);
+  const equipmentInfo =
+    s.equipmentSource.type === "COLLECTION" && equipmentOk
+      ? equipmentResolved?.info
+      : undefined;
+  const accessoryInfo =
+    s.accessorySource.type === "COLLECTION" && accessoryOk
+      ? accessoryResolved?.info
+      : undefined;
+  // The compositions a Collection of sets can form follow its own number of sets.
+  const offeredCompositions = equipmentInfo?.compositions.length
+    ? equipmentInfo.compositions
+    : o.compositions;
   const stages = [...new Set(o.ninjas.flatMap((n) => n.awakenings))].sort(
     (a, b) =>
       a === b
@@ -347,17 +424,24 @@ export function NinjaGenerator({
     s.awakenings.length > 0 &&
     s.natures.length > 0 &&
     candidates.length > 0 &&
+    ninjaOk &&
+    equipmentOk &&
+    accessoryOk &&
     s.criteria.every((row) => validNumber(row.value)) &&
     (s.relevance !== "EVERY_SET_CONTRIBUTES" || s.criteria.length > 0);
   const makeQuery = () => {
     const query: NinjaQuery = {
       ninjas: {
-        ninja_ids: candidates.map((n) => n.id),
+        source: s.ninjaSource,
+        roles: s.role ? [s.role] : [],
+        manual: s.manualOn
+          ? s.manual.filter((id) => allowed.some((n) => n.id === id))
+          : null,
         awakenings: s.awakenings,
         natures: s.natures,
       },
-      equipment: o.equipment,
-      accessories: o.accessories,
+      equipment_candidates: s.equipmentSource,
+      accessory_candidates: s.accessorySource,
       compositions: s.compositions.map((k) => k.split("+").map(Number)),
       accessory_scope: s.scope,
       accessory_source: s.source,
@@ -423,34 +507,59 @@ export function NinjaGenerator({
             aria-labelledby="ng-ninja-scope"
           >
             <h3 id="ng-ninja-scope">Ninja scope</h3>
+            <CandidateSourceSelect
+              domain="NINJA"
+              noun="Ninjas"
+              value={s.ninjaSource}
+              onChange={(ninjaSource) => patch({ ninjaSource })}
+              onResolved={setNinjaResolved}
+            />
             <label className="ng-field">
-              <span>Pool</span>
+              <span>Role</span>
               <select
-                aria-label="Ninja pool"
-                value={s.poolMode}
-                onChange={(e) => patch({ poolMode: e.target.value })}
+                aria-label="Ninja role"
+                value={s.role}
+                onChange={(e) => patch({ role: e.target.value })}
               >
-                {["ALL", "VANGUARD", "ASSAULTER", "SUPPORT", "MANUAL"].map(
-                  (v) => (
-                    <option key={v}>{v}</option>
-                  ),
-                )}
+                <option value="">Any role</option>
+                {["VANGUARD", "ASSAULTER", "SUPPORT"].map((v) => (
+                  <option key={v}>{v}</option>
+                ))}
               </select>
+            </label>
+            <label className="ng-field ng-manual-toggle">
+              <input
+                type="checkbox"
+                aria-label="Restrict to a manual selection"
+                checked={s.manualOn}
+                onChange={(e) => patch({ manualOn: e.target.checked })}
+              />
+              <span>Restrict to a manual selection</span>
             </label>
             <p className="ng-pool-summary">
               {candidates.length} candidate Ninjas
             </p>
-            {s.poolMode === "MANUAL" && (
+            <p className="muted ng-scope-note">
+              Candidates are the Ninjas that satisfy the source, the role and
+              the manual selection together.
+            </p>
+            {s.manualOn && candidates.length === 0 && (
+              <p role="alert" className="error">
+                Nothing can be searched: no Ninja satisfies the source, the role
+                and the manual selection together.
+              </p>
+            )}
+            {s.manualOn && (
               <fieldset>
                 <legend>Manual Ninja selection</legend>
                 <button
-                  onClick={() => patch({ manual: o.ninjas.map((n) => n.id) })}
+                  onClick={() => patch({ manual: allowed.map((n) => n.id) })}
                 >
                   Select all
                 </button>
                 <button onClick={() => patch({ manual: [] })}>Clear all</button>
                 <div className="ng-manual">
-                  {o.ninjas.map((n) => (
+                  {allowed.map((n) => (
                     <label key={n.id}>
                       <input
                         type="checkbox"
@@ -492,11 +601,20 @@ export function NinjaGenerator({
           </section>
           <section className="ng-scope" aria-labelledby="ng-equipment-scope">
             <h3 id="ng-equipment-scope">Equipment scope</h3>
+            <CandidateSourceSelect
+              domain="EQUIPMENT"
+              noun="Equipment"
+              value={s.equipmentSource}
+              onChange={(equipmentSource) => patch({ equipmentSource })}
+              onResolved={setEquipmentResolved}
+            />
             <p className="ng-pool-summary">
-              Pool: All Equipment · {o.equipment.candidates.length} candidates
+              Pool: {equipmentInfo?.label ?? "All Equipment"} ·{" "}
+              {equipmentInfo?.candidate_count ?? o.equipment.candidates.length}{" "}
+              candidates
             </p>
             <CompositionFilter
-              offered={o.compositions.map((parts) => ({
+              offered={offeredCompositions.map((parts) => ({
                 parts,
                 label: parts.join("+"),
               }))}
@@ -507,8 +625,17 @@ export function NinjaGenerator({
           </section>
           <section className="ng-scope" aria-labelledby="ng-accessory-scope">
             <h3 id="ng-accessory-scope">Accessory scope</h3>
+            <CandidateSourceSelect
+              domain="ACCESSORY"
+              noun="Accessories"
+              value={s.accessorySource}
+              onChange={(accessorySource) => patch({ accessorySource })}
+              onResolved={setAccessoryResolved}
+            />
             <p className="ng-pool-summary">
-              Pool: All Accessories · {o.accessories.candidates.length}{" "}
+              Pool: {accessoryInfo?.label ?? "All Accessories"} ·{" "}
+              {accessoryInfo?.candidate_count ??
+                o.accessories.candidates.length}{" "}
               candidates
             </p>
             <label className="ng-field">
@@ -598,6 +725,15 @@ export function NinjaGenerator({
             </p>
           )}
           <p className="ng-requirements">{requirements}</p>
+          {s.result.sources && (
+            <p className="muted" data-testid="frozen-sources">
+              Searched in: Ninjas {s.result.sources.ninja_source.label} ·
+              Equipment {s.result.sources.equipment.label} · Accessories{" "}
+              {s.result.sources.accessories.label}. The candidates were fixed
+              when this search started; changing a Collection does not change
+              it.
+            </p>
+          )}
           <p className="muted">
             Applied scope: Equipment{" "}
             {s.applied?.compositions.map((c) => c.join("+")).join(" / ")} ·

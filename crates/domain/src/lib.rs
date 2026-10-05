@@ -45,6 +45,8 @@ macro_rules! enumeration {
         }
     };
 }
+mod collection;
+pub use collection::*;
 enumeration!(NinjaRole {
     Vanguard,
     Assaulter,

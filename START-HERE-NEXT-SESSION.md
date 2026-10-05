@@ -1,5 +1,25 @@
 # Start Here — Next Implementation Session
 
+## Collections / Generation Pools — ACCEPTED AND CLOSED (2026-10-05)
+
+This feature continues Sonnet's work from HEAD `5a54add` in the same working tree on
+`feat/milestone-1-rust-core`. Closure commit: `feat(collections): add generation pools`
+(resolve the full hash with Git).
+Read [docs/35-collections-generation-pools.md](docs/35-collections-generation-pools.md) and
+[ADR-037](docs/adr/ADR-037-collections-generation-pools.md). User data migration 005 stores references
+and all/exact set stages. Application resolves sources; engine keeps explicit pools. Missing references
+are preserved; empty/deleted sources never fall back to All. Equipment/Accessories searches freeze
+pools through pagination, variants and rebuild. Ninja uses Source ∩ Role ∩ Manual and retains
+SESSION_EXPIRED. Do not add membership revision, boolean Collection operations or piece inventory.
+Validation is green: Rust 681 passed / 15 ignored, frontend 435 passed, Clippy/fmt/TypeScript/Prettier,
+DEBUG build and three real desktop smokes. See the report for details and the local evidence location.
+
+The user completed manual testing without blockers and authorized closure. Further Library filters
+and member-to-detail navigation are separate future UX work. No next feature is started; wait for the
+user. Do not reset, stash, clean, discard the implementation or open the real user profile during
+validation. Desktop smokes must use a freshly built debug binary with isolated test data. Earlier closed milestone notes below
+are historical and their statements about no next feature predate Collections.
+
 **2026-10-05 - M11 Formation Builder ACCEPTED AND CLOSED** by `feat(formation): add Formation Builder` (resolve the hash with Git; base `68fb297`). Read [docs/34-formation-builder.md](docs/34-formation-builder.md) and
 [ADR-036](docs/adr/ADR-036-formation-builder.md) first. Rust owns the Formation rules (capacities,
 identity, evaluation, provenance, drift); React presents. The Main is informative and locked and is not an
