@@ -73,6 +73,7 @@ pub enum MemberSource {
 fn starting_build(character_id: &ContentId) -> ManualNinjaBuild {
     ManualNinjaBuild {
         profile: ProfileNinja {
+            opponent: None,
             character_id: character_id.clone(),
             nature: Nature::None,
             awakening_stage: Stage::default(),
@@ -524,6 +525,7 @@ pub struct FormationImmunityDto {
 }
 #[derive(Debug, Serialize)]
 pub struct FormationMemberDto {
+    pub defensive_equivalences: Vec<crate::ninja_build::DefensiveEquivalenceDto>,
     pub member_id: u64,
     pub position: usize,
     /// `VALID` or `NEEDS_ATTENTION`.
@@ -970,7 +972,7 @@ fn evaluate_with(
                 };
                 FormationImmunityDto {
                     mechanic_id: im.mechanic_id.clone(),
-                    mechanic: label(&im.mechanic_id),
+                    mechanic: crate::presentation::immunity_label(&im.mechanic_id),
                     value: im.value,
                     source,
                     origin: origin_text(origin_code_of(&im.source)),
@@ -1042,6 +1044,12 @@ fn evaluate_with(
             .filter(|c| c.scope == "OWN" && c.origin == "NINJA")
             .count();
         members.push(FormationMemberDto {
+            defensive_equivalences: crate::ninja_build::defensive_equivalences(
+                &raw.defensive_equivalences,
+                &m.actor.actor_id,
+                build.profile.opponent,
+                snapshot,
+            ),
             member_id: member_id.0,
             position: p.position,
             status: if member_issues.is_empty() {

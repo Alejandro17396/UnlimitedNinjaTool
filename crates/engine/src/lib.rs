@@ -5,6 +5,8 @@ pub mod accessory_generator;
 pub mod accessory_generator_reference;
 pub mod accessory_maximum;
 pub mod accessory_pool;
+pub mod combat_mechanics;
+pub mod defensive;
 pub mod equipment_build;
 pub mod equipment_generator;
 #[cfg(feature = "reference")]
@@ -82,6 +84,8 @@ pub struct EvaluationResult {
     pub totals: Vec<Total>,
     pub ledger: Vec<LedgerEntry>,
     pub immunities: Vec<Immunity>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub defensive_equivalences: Vec<defensive::DefensiveEquivalence>,
     /// Effects present after content resolution, including event effects.
     pub active_effect_ids: BTreeSet<EffectId>,
     pub applied_effects: Vec<EffectRecord>,
@@ -364,6 +368,8 @@ pub fn target_candidates<'a>(
         .filter(|a| {
             (target.roles.is_empty() || target.roles.contains(&a.role))
                 && (target.natures.is_empty() || target.natures.contains(&a.nature))
+                && (target.genders.is_empty()
+                    || a.gender.is_some_and(|g| target.genders.contains(&g)))
                 && (target.combat_types.is_empty()
                     || a.combat_type
                         .is_some_and(|t| target.combat_types.contains(&t)))
@@ -439,6 +445,7 @@ fn apply_effect_with(
             .push(record(id, source, effect, reason));
         return;
     }
+    defensive::derive(id, source, actors, effect, out);
     let candidates = target_candidates(&effect.target, source, actors);
     if policy.quantity_is_partial(&effect.target, candidates.len()) {
         out.unresolved_effects
@@ -465,7 +472,7 @@ fn apply_effect_with(
                     s == "ADDITIVE"
                         || (s == "MULTIPLY_CURRENT" && *operation == Operation::MultiplyCurrent)
                 });
-                if !supported_stacking || !extra.is_empty() {
+                if !supported_stacking || !defensive::supported_stat_metadata(stat_id, extra) {
                     out.unresolved_effects.push(record(
                         id,
                         source,

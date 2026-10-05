@@ -52,6 +52,7 @@ fn stats() -> StatCatalogue {
 }
 fn profile(ninja: &NinjaDefinition, nature: Nature, stage: &str) -> ProfileNinja {
     ProfileNinja {
+        opponent: None,
         character_id: ninja.id.clone(),
         nature,
         awakening_stage: Stage(stage.into()),

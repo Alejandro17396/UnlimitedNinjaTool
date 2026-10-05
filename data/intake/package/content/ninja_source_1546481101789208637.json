@@ -32,7 +32,7 @@
     },
     "effects": [
       {
-        "id": "effect:intake:ninja_source_1546481101789208637:65565b0fe8105cc6:1",
+        "id": "effect:intake:ninja_source_1546481101789208637:ac5635cb22b954e4:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -64,21 +64,72 @@
             "operation": "ADD_PERCENT_POINTS",
             "value": 60.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1546481101789208637:5e469ce93796f8a1:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:speed",
             "operation": "ADD_PERCENT_POINTS",
             "value": 87.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1546481101789208637:1f094bc96f49a347:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:damage_rate",
             "operation": "ADD_PERCENT_POINTS",
             "value": 75.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1546481101789208637:48a6a667eca7ded3:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:avoid_injury",
@@ -91,7 +142,7 @@
         "source_text": "Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury."
       },
       {
-        "id": "effect:intake:ninja_source_1546481101789208637:61368feaaec43251:1",
+        "id": "effect:intake:ninja_source_1546481101789208637:9b315777320273b1:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -116,7 +167,7 @@
         "source_text": "Increases all allies' speed by 118%, hp by 40%, attack by 30%, final damage by 25%, control resistance by 25%, defenses by 30%, and resistance to ignore defense by 20%."
       },
       {
-        "id": "effect:intake:ninja_source_1546481101789208637:134d5c09f33dee10:1",
+        "id": "effect:intake:ninja_source_1546481101789208637:2cdf6ac2884b6f21:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -141,7 +192,7 @@
         "source_text": "Increases all allies' speed by 118%, hp by 40%, attack by 30%, final damage by 25%, control resistance by 25%, defenses by 30%, and resistance to ignore defense by 20%."
       },
       {
-        "id": "effect:intake:ninja_source_1546481101789208637:0c03bebe77437d95:1",
+        "id": "effect:intake:ninja_source_1546481101789208637:d527de4e0c0c0447:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -166,7 +217,7 @@
         "source_text": "Increases all allies' speed by 118%, hp by 40%, attack by 30%, final damage by 25%, control resistance by 25%, defenses by 30%, and resistance to ignore defense by 20%."
       },
       {
-        "id": "effect:intake:ninja_source_1546481101789208637:7a56163f55e5ca16:1",
+        "id": "effect:intake:ninja_source_1546481101789208637:8307de99f5622a95:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -191,7 +242,7 @@
         "source_text": "Increases all allies' speed by 118%, hp by 40%, attack by 30%, final damage by 25%, control resistance by 25%, defenses by 30%, and resistance to ignore defense by 20%."
       },
       {
-        "id": "effect:intake:ninja_source_1546481101789208637:a620555050bc2783:1",
+        "id": "effect:intake:ninja_source_1546481101789208637:8aa917271bb9f753:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -216,7 +267,7 @@
         "source_text": "Increases all allies' speed by 118%, hp by 40%, attack by 30%, final damage by 25%, control resistance by 25%, defenses by 30%, and resistance to ignore defense by 20%."
       },
       {
-        "id": "effect:intake:ninja_source_1546481101789208637:0d622452c585f192:1",
+        "id": "effect:intake:ninja_source_1546481101789208637:b212edaed881b05b:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -248,7 +299,32 @@
         "source_text": "Increases all allies' speed by 118%, hp by 40%, attack by 30%, final damage by 25%, control resistance by 25%, defenses by 30%, and resistance to ignore defense by 20%."
       },
       {
-        "id": "effect:intake:ninja_source_1546481101789208637:4845aa50b97e165d:1",
+        "id": "effect:intake:ninja_source_1546481101789208637:67f52755fa73a66f:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:resistance_to_ignore_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 20.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 118%, hp by 40%, attack by 30%, final damage by 25%, control resistance by 25%, defenses by 30%, and resistance to ignore defense by 20%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1546481101789208637:91f95acf227bbd24:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -272,7 +348,7 @@
         "source_text": "Decreases all enemies' crit rate by 20%, avoid injury by 30%, attack by 30%, damage rate by 30%, and punch rate by 45%."
       },
       {
-        "id": "effect:intake:ninja_source_1546481101789208637:170ecf5417305566:1",
+        "id": "effect:intake:ninja_source_1546481101789208637:469b7d485070326a:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -296,7 +372,7 @@
         "source_text": "Decreases all enemies' crit rate by 20%, avoid injury by 30%, attack by 30%, damage rate by 30%, and punch rate by 45%."
       },
       {
-        "id": "effect:intake:ninja_source_1546481101789208637:cd9bd19a4ad8ec51:1",
+        "id": "effect:intake:ninja_source_1546481101789208637:3ca7695be993b33b:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -320,7 +396,7 @@
         "source_text": "Decreases all enemies' crit rate by 20%, avoid injury by 30%, attack by 30%, damage rate by 30%, and punch rate by 45%."
       },
       {
-        "id": "effect:intake:ninja_source_1546481101789208637:a26a2c25ec085b52:1",
+        "id": "effect:intake:ninja_source_1546481101789208637:38f7634f951eebf6:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -344,7 +420,7 @@
         "source_text": "Decreases all enemies' crit rate by 20%, avoid injury by 30%, attack by 30%, damage rate by 30%, and punch rate by 45%."
       },
       {
-        "id": "effect:intake:ninja_source_1546481101789208637:79601a369b190da2:1",
+        "id": "effect:intake:ninja_source_1546481101789208637:923218383adb239c:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -368,7 +444,7 @@
         "source_text": "Decreases all enemies' crit rate by 20%, avoid injury by 30%, attack by 30%, damage rate by 30%, and punch rate by 45%."
       },
       {
-        "id": "effect:intake:ninja_source_1546481101789208637:88d87675f18f05b3:1",
+        "id": "effect:intake:ninja_source_1546481101789208637:f46612f887501e17:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -382,6 +458,13 @@
         "actions": [
           {
             "type": "MODIFY_STAT",
+            "stat_id": "stat:attack_reduction_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 10.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
             "stat_id": "stat:control_resistance",
             "operation": "ADD_PERCENT_POINTS",
             "value": 55.0,
@@ -393,6 +476,30 @@
             "operation": "ADD_PERCENT_POINTS",
             "value": 150.0,
             "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:super_dodge"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:s_super_dodge"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:death_seed"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:fury_reduction"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:imprison"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:weakened_state"
           }
         ],
         "calculation_support": "FULL",
@@ -410,7 +517,31 @@
         "language": "en",
         "provenance": "https://discord.com/channels/606786856411201566/1546481101789208637/1546481106143019079"
       },
-      "effects": [],
+      "effects": [
+        {
+          "id": "effect:intake:ninja_source_1546481101789208637:eb028d404b113165:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "INSTANT"
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "DEAL_DAMAGE",
+              "basis": "PRIMARY_ATTACK",
+              "coefficient": 50.0,
+              "damage_type": "PIERCE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Deals 50% penetration damage to all enemies."
+        }
+      ],
       "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
       "documented_mechanics_json": "[{\"ninja\": \"Sasuke (Taka)\", \"release_year\": 2026, \"release_month\": 9, \"role\": \"Assaulter\", \"line\": 11, \"raw_English\": \"Attacks all enemies with 300% growth rate.\", \"message_id\": \"1546481106143019079\", \"message_link\": \"https://discord.com/channels/606786856411201566/1546481101789208637/1546481106143019079\", \"raw_English_file\": \"Assaulter\\\\Sasuke (Taka)\\\\sources\\\\1546481106143019079-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Susanoo Arrow\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2025/reconciliation/confirmed-rules.json\", \"pilot_reference\": \"discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\", \"edited_at_observed_local\": \"2026-09-28 12:52 Europe/Madrid\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Attacks all enemies with 300% growth rate.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [300.0], \"growth_coefficients\": [300.0]}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"DIRECT_DAMAGE\", \"coefficient_percent\": 300.0, \"basis\": \"PHYSICAL_ATTACK\", \"targets\": {\"raw_wording\": \"Attacks all enemies with 300% growth rate.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"coefficient_not_stat\": \"Skill Growth Rate\", \"basis_evidence\": \"Main card offensive type; Hinata Physical basis confirmed in pilot\", \"target\": \"ALL_ENEMIES\"}]}, {\"ninja\": \"Sasuke (Taka)\", \"release_year\": 2026, \"release_month\": 9, \"role\": \"Assaulter\", \"line\": 12, \"raw_English\": \"Deals 50% penetration damage to all enemies.\", \"message_id\": \"1546481106143019079\", \"message_link\": \"https://discord.com/channels/606786856411201566/1546481101789208637/1546481106143019079\", \"raw_English_file\": \"Assaulter\\\\Sasuke (Taka)\\\\sources\\\\1546481106143019079-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Susanoo Arrow\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2025/reconciliation/confirmed-rules.json\", \"pilot_reference\": \"discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\", \"edited_at_observed_local\": \"2026-09-28 12:52 Europe/Madrid\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"penetration damage\", \"canonical_concept\": \"Pierce Damage\", \"category\": \"DAMAGE_COMPONENT\", \"classification\": \"KNOWN_ALIAS\", \"evidence\": \"Guide Penetration/Pierce lexical pair\"}], \"targets\": {\"raw_wording\": \"Deals 50% penetration damage to all enemies.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [50.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"PIERCE_DAMAGE\", \"coefficient_percent\": 50, \"basis\": \"PHYSICAL_ATTACK\", \"timing\": \"IMMEDIATE_WHEN_ATTACKING\", \"target\": \"ALL_ENEMIES\", \"basis_evidence\": \"User-confirmed Physical Penetration DMG in pilot promotional source\"}]}, {\"ninja\": \"Sasuke (Taka)\", \"release_year\": 2026, \"release_month\": 9, \"role\": \"Assaulter\", \"line\": 13, \"raw_English\": \"Heals all allies with 50% rate.\", \"message_id\": \"1546481106143019079\", \"message_link\": \"https://discord.com/channels/606786856411201566/1546481101789208637/1546481106143019079\", \"raw_English_file\": \"Assaulter\\\\Sasuke (Taka)\\\\sources\\\\1546481106143019079-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Susanoo Arrow\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2025/reconciliation/confirmed-rules.json\", \"pilot_reference\": \"discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\", \"edited_at_observed_local\": \"2026-09-28 12:52 Europe/Madrid\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Heals all allies with 50% rate.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [50.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"DIRECT_HEAL\", \"coefficient_percent\": 50.0, \"basis\": \"APPLIER_ATTACK\", \"target\": \"ALL_ALLIES\", \"not_stat_healing_rate\": true, \"evidence\": \"2020 USER_CONFIRMED\"}]}, {\"ninja\": \"Sasuke (Taka)\", \"release_year\": 2026, \"release_month\": 9, \"role\": \"Assaulter\", \"line\": 14, \"raw_English\": \"Enemy vanguard enters seal for 2 rounds.\", \"message_id\": \"1546481106143019079\", \"message_link\": \"https://discord.com/channels/606786856411201566/1546481101789208637/1546481106143019079\", \"raw_English_file\": \"Assaulter\\\\Sasuke (Taka)\\\\sources\\\\1546481106143019079-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Susanoo Arrow\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2025/reconciliation/confirmed-rules.json\", \"pilot_reference\": \"discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\", \"edited_at_observed_local\": \"2026-09-28 12:52 Europe/Madrid\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"seal\", \"source_span\": [22, 26], \"canonical_concept\": \"Seal\", \"category\": \"STATUS\", \"current_application_identity\": \"status:seal\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": true}], \"targets\": {\"raw_wording\": \"Enemy vanguard enters seal for 2 rounds.\", \"roles\": [\"Vanguard\"], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Seal\", \"application_identity\": \"status:seal\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"Enemy vanguard enters seal for 2 rounds.\", \"roles\": [\"Vanguard\"], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"duration_rounds\": 2, \"target_selector\": \"ENEMY_VANGUARD\"}]}, {\"ninja\": \"Sasuke (Taka)\", \"release_year\": 2026, \"release_month\": 9, \"role\": \"Assaulter\", \"line\": 15, \"raw_English\": \"3 random enemies enter (70%) heal reduction state for 2 rounds.\", \"message_id\": \"1546481106143019079\", \"message_link\": \"https://discord.com/channels/606786856411201566/1546481101789208637/1546481106143019079\", \"raw_English_file\": \"Assaulter\\\\Sasuke (Taka)\\\\sources\\\\1546481106143019079-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Susanoo Arrow\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2025/reconciliation/confirmed-rules.json\", \"pilot_reference\": \"discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\", \"edited_at_observed_local\": \"2026-09-28 12:52 Europe/Madrid\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"heal reduction state\", \"source_span\": [29, 49], \"canonical_concept\": \"Untreatment State\", \"category\": \"STATUS\", \"current_application_identity\": \"status:heal_forbid\", \"classification\": \"KNOWN_ALIAS\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}], \"targets\": {\"raw_wording\": \"3 random enemies enter (70%) heal reduction state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 3, \"side\": \"ENEMY\", \"raw\": \"3 random enemies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [70.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Untreatment State\", \"application_identity\": \"status:heal_forbid\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"3 random enemies enter (70%) heal reduction state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 3, \"side\": \"ENEMY\", \"raw\": \"3 random enemies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"duration_rounds\": 2, \"configured_magnitude_percent\": 70, \"parameter_not_probability\": true, \"magnitude_origin\": \"SOURCE_EXPLICIT\", \"effect\": \"REDUCE_RECEIVED_HEALING_BY_70_PERCENT\", \"not_application_chance\": true, \"not_plain_Healing_Rate_stat\": true, \"not_total_heal_forbid\": true, \"evidence\": \"USER_CONFIRMED pilot family and partial strength,2rounds\"}]}, {\"ninja\": \"Sasuke (Taka)\", \"release_year\": 2026, \"release_month\": 9, \"role\": \"Assaulter\", \"line\": 16, \"raw_English\": \"3 random enemies enter (30%) armor break state for 2 rounds.\", \"message_id\": \"1546481106143019079\", \"message_link\": \"https://discord.com/channels/606786856411201566/1546481101789208637/1546481106143019079\", \"raw_English_file\": \"Assaulter\\\\Sasuke (Taka)\\\\sources\\\\1546481106143019079-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Susanoo Arrow\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2025/reconciliation/confirmed-rules.json\", \"pilot_reference\": \"discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\", \"edited_at_observed_local\": \"2026-09-28 12:52 Europe/Madrid\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [{\"raw_term\": \"armor break\", \"source_span\": [29, 40], \"canonical_concept\": \"Armor Break\", \"category\": \"STATUS\", \"current_application_identity\": \"status:armor_break\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}], \"targets\": {\"raw_wording\": \"3 random enemies enter (30%) armor break state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 3, \"side\": \"ENEMY\", \"raw\": \"3 random enemies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [30.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Armor Break\", \"application_identity\": \"status:armor_break\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"3 random enemies enter (30%) armor break state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 3, \"side\": \"ENEMY\", \"raw\": \"3 random enemies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"duration_rounds\": 2, \"configured_magnitude_percent\": 30, \"parameter_not_probability\": true, \"magnitude_origin\": \"SOURCE_EXPLICIT\"}]}, {\"ninja\": \"Sasuke (Taka)\", \"release_year\": 2026, \"release_month\": 9, \"role\": \"Assaulter\", \"line\": 17, \"raw_English\": \"Dispels all allies' debuffs.\", \"message_id\": \"1546481106143019079\", \"message_link\": \"https://discord.com/channels/606786856411201566/1546481101789208637/1546481106143019079\", \"raw_English_file\": \"Assaulter\\\\Sasuke (Taka)\\\\sources\\\\1546481106143019079-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Susanoo Arrow\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2025/reconciliation/confirmed-rules.json\", \"pilot_reference\": \"discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\", \"edited_at_observed_local\": \"2026-09-28 12:52 Europe/Madrid\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Dispels all allies' debuffs.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"CLEANSE_DEBUFFS\", \"targets\": {\"raw_wording\": \"Dispels all allies' debuffs.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"chance_scope\": \"DETERMINISTIC\", \"not_Expel_CC\": true}]}, {\"ninja\": \"Sasuke (Taka)\", \"release_year\": 2026, \"release_month\": 9, \"role\": \"Assaulter\", \"line\": 18, \"raw_English\": \"Restores 68 self fury, 30 for allies.\", \"message_id\": \"1546481106143019079\", \"message_link\": \"https://discord.com/channels/606786856411201566/1546481101789208637/1546481106143019079\", \"raw_English_file\": \"Assaulter\\\\Sasuke (Taka)\\\\sources\\\\1546481106143019079-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Susanoo Arrow\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2025/reconciliation/confirmed-rules.json\", \"pilot_reference\": \"discord-pilot-ninjas/research/FINAL-PILOT-REPORT.md\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified_live\": \"2026-10-03\", \"edited_at_observed_local\": \"2026-09-28 12:52 Europe/Madrid\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified_live\": \"2026-10-03\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Restores 68 self fury, 30 for allies.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SELF_AND_ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"FURY_RESTORATION\", \"raw_targets_and_amounts\": \"Restores 68 self fury, 30 for allies.\", \"amounts\": [68, 30], \"avoid_double_counting_self\": \"Separate self and allies portions retained; no new reset/consumption rule.\"}]}]",
       "id": "skill:ninja_source_1546481101789208637:1"
@@ -435,14 +566,7 @@
       ]
     }
   ],
-  "editorial_notes": [
-    {
-      "field": "effects",
-      "source": "Intake + user import policy, 2026-10-03",
-      "validation": "Source retained; pending mechanics excluded from static totals",
-      "note": "These source clauses require additional representation. Their supported contributions are structured; remaining target/stat semantics stay documented and are excluded from static totals: Increases all allies' speed by 118%, hp by 40%, attack by 30%, final damage by 25%, control resistance by 25%, defenses by 30%, and resistance to ignore defense by 20%."
-    }
-  ],
+  "gender": "MALE",
   "catalogue_identity": {
     "namespace": "discord-role-thread",
     "key": "1546481101789208637"

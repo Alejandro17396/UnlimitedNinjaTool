@@ -32,7 +32,7 @@
     },
     "effects": [
       {
-        "id": "effect:intake:ninja_source_1351930912606261249:0494550bc14b4ec1:1",
+        "id": "effect:intake:ninja_source_1351930912606261249:b989e87447f79561:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -64,21 +64,72 @@
             "operation": "ADD_PERCENT_POINTS",
             "value": 60.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, hp, and force (60%), 84% speed, 55% damage rate, and 70% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351930912606261249:db3c22b0af12690b:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:speed",
             "operation": "ADD_PERCENT_POINTS",
             "value": 84.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, hp, and force (60%), 84% speed, 55% damage rate, and 70% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351930912606261249:df7138cbba58ceff:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:damage_rate",
             "operation": "ADD_PERCENT_POINTS",
             "value": 55.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, hp, and force (60%), 84% speed, 55% damage rate, and 70% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351930912606261249:b14554ced72cdc78:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:avoid_injury",
@@ -91,7 +142,7 @@
         "source_text": "Increases self agility, hp, and force (60%), 84% speed, 55% damage rate, and 70% avoid injury."
       },
       {
-        "id": "effect:intake:ninja_source_1351930912606261249:083ffe7f44d4f8df:1",
+        "id": "effect:intake:ninja_source_1351930912606261249:94033b3c5abede00:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -116,7 +167,7 @@
         "source_text": "Increases all allies' speed by 111%, hp by 30%, and damage rate by 40%."
       },
       {
-        "id": "effect:intake:ninja_source_1351930912606261249:b9f80abf5c28937a:1",
+        "id": "effect:intake:ninja_source_1351930912606261249:790e6a44a0d2547b:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -141,7 +192,7 @@
         "source_text": "Increases all allies' speed by 111%, hp by 30%, and damage rate by 40%."
       },
       {
-        "id": "effect:intake:ninja_source_1351930912606261249:1c2e3e61d179c2bd:1",
+        "id": "effect:intake:ninja_source_1351930912606261249:459447e1fd332f04:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -215,7 +266,7 @@
         "source_text": "Increases all allies' final damage reduction by 30%."
       },
       {
-        "id": "effect:intake:ninja_source_1351930912606261249:cb35a7638e7ed311:1",
+        "id": "effect:intake:ninja_source_1351930912606261249:eef2d37e8c101707:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -240,6 +291,14 @@
             "operation": "ADD_PERCENT_POINTS",
             "value": 150.0,
             "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:imprison"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:freeze"
           }
         ],
         "calculation_support": "FULL",
@@ -324,11 +383,40 @@
         {
           "type": "ADD_EFFECT_GROUP",
           "group_id": "group:ninja_source_1351930912606261249:aw2",
-          "effects": []
+          "effects": [
+            {
+              "id": "effect:intake:ninja_source_1351930912606261249:864b2ab1a4904c06:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:penetration_damage_resistance",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30.0,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Immune to 30% rate penetration damage."
+            }
+          ]
         }
       ]
     }
   ],
+  "character_group_ids": [
+    "group:ninja:jinchuriki_legacy"
+  ],
+  "gender": "MALE",
   "biography": "He was originally the ninja of the rock hidden village of the\nkingdom of the earth, and the earth shadow is a stubborn\nold man, so and the earth shadow discord.He was dressed\nin purple and had a breastplate, his hair was tied up like a\nponytail, and he had a big beard.After leaving the village, he\nbecame a wandering monk. He practiced hard every day to",
   "catalogue_identity": {
     "namespace": "discord-role-thread",

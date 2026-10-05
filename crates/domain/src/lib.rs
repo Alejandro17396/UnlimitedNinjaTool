@@ -65,6 +65,19 @@ enumeration!(Nature {
     Wind,
     Thunder
 });
+enumeration!(Gender { Male, Female });
+/// Optional static opponent qualification. Unknown fields are not filled with
+/// invented defaults: a restricted reduction needs its corresponding qualification.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct OpponentScope {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gender: Option<Gender>,
+    #[serde(default)]
+    pub role: Option<NinjaRole>,
+    #[serde(default)]
+    pub nature: Option<Nature>,
+}
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Side {
     #[serde(rename = "SELF")]
@@ -137,6 +150,8 @@ impl Default for Stage {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TargetSelector {
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub genders: Vec<Gender>,
     pub side: Side,
     pub selection: Selection,
     #[serde(default)]
@@ -162,8 +177,13 @@ pub struct TargetSelector {
 #[serde(tag = "type", rename_all = "SCREAMING_SNAKE_CASE")]
 pub enum Lifetime {
     WhileSourceActive,
-    Timed { duration_rounds: u32 },
+    Timed {
+        duration_rounds: u32,
+    },
     Instant,
+    /// The action/recipient is known, but the source gives no duration. Never
+    /// promote this to a permanent contribution or invent a turn count.
+    Unspecified,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -303,6 +323,10 @@ pub enum AwakeningOperation {
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct NinjaDefinition {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gender: Option<Gender>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub character_group_ids: Vec<GroupId>,
     pub schema_version: String,
     pub id: ContentId,
     pub name: String,
@@ -509,12 +533,16 @@ pub struct ProfileNinja {
     pub character_id: ContentId,
     pub nature: Nature,
     pub awakening_stage: Stage,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub opponent: Option<OpponentScope>,
 }
 fn yes() -> bool {
     true
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Actor {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gender: Option<Gender>,
     pub actor_id: ActorId,
     pub team: String,
     pub character_id: ContentId,
@@ -565,6 +593,8 @@ pub struct StatDisplayGroup {
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct StatCatalogue {
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub combat_rules: Vec<CombatMechanicDefinition>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub statuses: Vec<StatusDefinition>,
     pub stats: Vec<StatDefinition>,

@@ -23,27 +23,39 @@ use serde::Deserialize;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct TargetScope {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gender: Option<Gender>,
     pub side: Side,
     #[serde(default)]
     pub nature: Option<Nature>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub opponent: Option<OpponentScope>,
 }
 impl TargetScope {
     pub const SELF: Self = Self {
+        gender: None,
         side: Side::Self_,
         nature: None,
+        opponent: None,
     };
     pub const ALLIES: Self = Self {
+        gender: None,
         side: Side::Ally,
         nature: None,
+        opponent: None,
     };
     pub const ENEMIES: Self = Self {
+        gender: None,
         side: Side::Enemy,
         nature: None,
+        opponent: None,
     };
     pub fn allies_of(nature: Nature) -> Self {
         Self {
+            gender: None,
             side: Side::Ally,
             nature: Some(nature),
+            opponent: None,
         }
     }
     /// Stable identifier (`SELF`, `ALLY`, `ALLY:FIRE`, `ENEMY`), also the sort key.
@@ -53,13 +65,31 @@ impl TargetScope {
             Side::Ally => "ALLY",
             Side::Enemy => "ENEMY",
         };
-        match self.nature {
+        let id = match self.nature {
             Some(nature) => format!("{side}:{}", nature_text(nature)),
             None => side.to_string(),
+        };
+        let id = match self.gender {
+            Some(gender) => format!("{id}:{gender:?}").to_uppercase(),
+            None => id,
+        };
+        match self.opponent {
+            Some(o) => format!(
+                "{id}:VS:{}:{}{}",
+                o.role
+                    .map(|r| format!("{r:?}").to_uppercase())
+                    .unwrap_or("ANY".into()),
+                o.nature.map(nature_text).unwrap_or("ANY".into()),
+                o.gender
+                    .map(|g| format!(":{g:?}").to_uppercase())
+                    .unwrap_or_default()
+            ),
+            None => id,
         }
     }
     fn valid(&self) -> bool {
-        self.nature.is_none() || self.side == Side::Ally
+        (self.nature.is_none() || self.side == Side::Ally)
+            && (self.opponent.is_none() || self.side != Side::Enemy)
     }
 }
 fn nature_text(nature: Nature) -> String {
@@ -83,7 +113,7 @@ pub fn static_target_scopes(target: &TargetSelector) -> Option<Vec<TargetScope>>
     if !plain {
         return None;
     }
-    match target.side {
+    let scopes = match target.side {
         Side::Self_ if target.natures.is_empty() => Some(vec![TargetScope::SELF]),
         Side::Enemy if target.natures.is_empty() => Some(vec![TargetScope::ENEMIES]),
         Side::Ally if target.include_self => {
@@ -97,7 +127,26 @@ pub fn static_target_scopes(target: &TargetSelector) -> Option<Vec<TargetScope>>
             }
         }
         _ => None,
-    }
+    }?;
+    Some(
+        scopes
+            .into_iter()
+            .flat_map(|scope| {
+                if target.genders.is_empty() {
+                    vec![scope]
+                } else {
+                    target
+                        .genders
+                        .iter()
+                        .map(|g| TargetScope {
+                            gender: Some(*g),
+                            ..scope
+                        })
+                        .collect()
+                }
+            })
+            .collect(),
+    )
 }
 
 /// Whether the effect is one of the plain static effects of a Ninja: it always applies while its
@@ -138,6 +187,70 @@ fn static_profile(definition: &NinjaDefinition, stage: &Stage) -> Result<StaticP
         if !is_static(effect) {
             continue;
         }
+        // A literal enemy reduction is also a defensive capability. Its opponent
+        // qualification belongs to the coverage, never to the allied recipient.
+        for action in &effect.actions {
+            let Some(value) = crate::defensive::control_rate_reduction(effect, action) else {
+                continue;
+            };
+            let t = &effect.target;
+            let roles: Vec<_> = if t.roles.is_empty() {
+                vec![None]
+            } else {
+                t.roles.iter().copied().map(Some).collect()
+            };
+            let natures: Vec<_> = if t.natures.is_empty() {
+                vec![None]
+            } else {
+                t.natures.iter().copied().map(Some).collect()
+            };
+            for role in &roles {
+                for nature in &natures {
+                    let genders: Vec<_> = if t.genders.is_empty() {
+                        vec![None]
+                    } else {
+                        t.genders.iter().copied().map(Some).collect()
+                    };
+                    for gender in genders {
+                        let opponent = OpponentScope {
+                            gender,
+                            role: *role,
+                            nature: *nature,
+                        };
+                        if !crate::defensive::opponent_is_covered(t, Some(opponent)) {
+                            continue;
+                        }
+                        for mut scope in [TargetScope::SELF, TargetScope::ALLIES] {
+                            if role.is_some() || nature.is_some() || gender.is_some() {
+                                scope.opponent = Some(opponent);
+                            }
+                            let slot = by_scope
+                                .entry(scope.id())
+                                .or_insert_with(|| (scope, vec![], vec![]));
+                            slot.1.push(LedgerEntry {
+                                source_id: definition.id.clone(),
+                                source_actor_id: format!("ninja-filter:{}", definition.id)
+                                    .as_str()
+                                    .into(),
+                                source_effect_id: Some(effect.id.clone()),
+                                source_piece_id: None,
+                                actor_id: scope.id().as_str().into(),
+                                stat_id: "stat:control_resistance".into(),
+                                operation: Operation::AddPercentPoints,
+                                value,
+                                stacking_rule: Some("ADDITIVE".into()),
+                                cap_policy: None,
+                            });
+                            slot.2.push(EffectPart {
+                                effect_id: effect.id.clone(),
+                                ability: ability.clone(),
+                                value,
+                            });
+                        }
+                    }
+                }
+            }
+        }
         let stat_actions: Vec<_> = effect
             .actions
             .iter()
@@ -149,7 +262,7 @@ fn static_profile(definition: &NinjaDefinition, stage: &Stage) -> Result<StaticP
                     stacking_rule,
                     cap_policy,
                     extra,
-                } if extra.is_empty() => {
+                } if crate::defensive::supported_stat_metadata(stat_id, extra) => {
                     Some((stat_id, *operation, *value, stacking_rule, *cap_policy))
                 }
                 _ => None,
@@ -302,6 +415,9 @@ pub struct EffectCriterion {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct NinjaSemanticQuery {
+    /// Categorical own immunities; never converted to a numeric CC requirement.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub immunities: Vec<String>,
     /// Exact awakening stage the effects are resolved at; absent means every stage of each Ninja,
     /// each evaluated on its own. Only effect criteria depend on it.
     #[serde(default)]
@@ -375,8 +491,17 @@ fn recorded(definition: &NinjaDefinition, criterion: &AttributeCriterion) -> Opt
     })
 }
 fn validate(query: &NinjaSemanticQuery) -> Result<()> {
-    if query.attributes.is_empty() && query.effects.is_empty() {
+    if query.attributes.is_empty() && query.effects.is_empty() && query.immunities.is_empty() {
         return Err(invalid("A Ninja query needs at least one criterion"));
+    }
+    if query
+        .immunities
+        .iter()
+        .any(|id| !id.starts_with("mechanic:") || id.len() <= "mechanic:".len())
+    {
+        return Err(invalid(
+            "Categorical immunities require a mechanic identity",
+        ));
     }
     if query.attributes.iter().any(|c| !c.value.is_finite())
         || query.effects.iter().any(|c| !c.value.is_finite())
@@ -430,7 +555,7 @@ pub fn semantic_filter_ninjas(
                 }
             })
             .collect();
-        if criteria.is_empty() {
+        if criteria.is_empty() && query.immunities.is_empty() {
             let matched = combine(query.match_mode, attributes.iter().map(|a| a.matched));
             result.push(NinjaOutcome {
                 ninja_id: definition.id.clone(),
@@ -467,7 +592,18 @@ pub fn semantic_filter_ninjas(
                     let mut parts: Vec<EffectPart> = vec![];
                     let mut any = false;
                     for g in profile.groups.iter().filter(|g| {
-                        g.scope == criterion.target
+                        g.scope.side == criterion.target.side
+                            && g.scope.nature == criterion.target.nature
+                            && g.scope.gender == criterion.target.gender
+                            && match (g.scope.opponent, criterion.target.opponent) {
+                                (None, _) => true,
+                                (Some(g), Some(w)) => {
+                                    g.role.is_none_or(|r| Some(r) == w.role)
+                                        && g.nature.is_none_or(|n| Some(n) == w.nature)
+                                        && g.gender.is_none_or(|gender| Some(gender) == w.gender)
+                                }
+                                _ => false,
+                            }
                             && counts_toward(
                                 &g.stat,
                                 &g.kind,
@@ -488,12 +624,18 @@ pub fn semantic_filter_ninjas(
                     }
                 })
                 .collect();
+            let immunities = categorical_immunities(definition, &stage)?;
+            let immunity_matches = query
+                .immunities
+                .iter()
+                .map(|wanted| immunities.contains(wanted));
             let matched = combine(
                 query.match_mode,
                 attributes
                     .iter()
                     .map(|a| a.matched)
-                    .chain(effects.iter().map(|e| e.matched)),
+                    .chain(effects.iter().map(|e| e.matched))
+                    .chain(immunity_matches),
             );
             stages.push(StageOutcome {
                 stage,
@@ -512,4 +654,39 @@ pub fn semantic_filter_ninjas(
         });
     }
     Ok(result)
+}
+
+/// Recorded categorical own immunities at one awakening, with no invented numeric CC value.
+pub fn categorical_immunities(
+    definition: &NinjaDefinition,
+    stage: &Stage,
+) -> Result<BTreeSet<String>> {
+    let resolved = resolve_ninja(definition, stage)?;
+    Ok(resolved
+        .effects
+        .iter()
+        .filter(|e| {
+            is_static(e)
+                && e.target.side == Side::Self_
+                && e.target.selection == Selection::All
+                && e.target.roles.is_empty()
+                && e.target.natures.is_empty()
+                && e.target.genders.is_empty()
+                && e.target.character_ids.is_empty()
+                && e.target.character_group_ids.is_empty()
+                && e.target.combat_types.is_empty()
+                && e.target.is_main_character.is_none()
+                && e.target.extra.is_empty()
+        })
+        .flat_map(|e| {
+            e.actions.iter().filter_map(|a| match a {
+                EffectAction::AddImmunity {
+                    mechanic_id,
+                    value: None,
+                    extra,
+                } if extra.is_empty() => Some(mechanic_id.clone()),
+                _ => None,
+            })
+        })
+        .collect())
 }

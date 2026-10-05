@@ -32,7 +32,7 @@
     },
     "effects": [
       {
-        "id": "effect:intake:ninja_source_1351945358875557960:7b94b5d27fb3a0a9:1",
+        "id": "effect:intake:ninja_source_1351945358875557960:f20ad126e517cace:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -64,21 +64,72 @@
             "operation": "ADD_PERCENT_POINTS",
             "value": 60.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351945358875557960:427bee5d323b78db:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:speed",
             "operation": "ADD_PERCENT_POINTS",
             "value": 87.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351945358875557960:e062a4b26af3055a:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:damage_rate",
             "operation": "ADD_PERCENT_POINTS",
             "value": 75.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351945358875557960:eb4195f7b1831167:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:avoid_injury",
@@ -91,7 +142,7 @@
         "source_text": "Increases self agility, force, and hp (60%), 87% speed, 75% damage rate, and 75% avoid injury."
       },
       {
-        "id": "effect:intake:ninja_source_1351945358875557960:4956d87dc6de2e01:1",
+        "id": "effect:intake:ninja_source_1351945358875557960:212bcefc4a3ed5aa:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -116,7 +167,7 @@
         "source_text": "Increases all allies' speed by 118%, final damage by 30%, attack by 30%, hp by 40%, and damage rate by 30%."
       },
       {
-        "id": "effect:intake:ninja_source_1351945358875557960:b4bde21d69e92dc5:1",
+        "id": "effect:intake:ninja_source_1351945358875557960:6a875aa69283b8b0:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -141,7 +192,7 @@
         "source_text": "Increases all allies' speed by 118%, final damage by 30%, attack by 30%, hp by 40%, and damage rate by 30%."
       },
       {
-        "id": "effect:intake:ninja_source_1351945358875557960:1fcf02e35ad7005e:1",
+        "id": "effect:intake:ninja_source_1351945358875557960:c57141b8a4667c1b:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -166,7 +217,7 @@
         "source_text": "Increases all allies' speed by 118%, final damage by 30%, attack by 30%, hp by 40%, and damage rate by 30%."
       },
       {
-        "id": "effect:intake:ninja_source_1351945358875557960:0c3f407214b91905:1",
+        "id": "effect:intake:ninja_source_1351945358875557960:17142018259b6b8b:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -191,7 +242,7 @@
         "source_text": "Increases all allies' speed by 118%, final damage by 30%, attack by 30%, hp by 40%, and damage rate by 30%."
       },
       {
-        "id": "effect:intake:ninja_source_1351945358875557960:5b9fc8ce211053a7:1",
+        "id": "effect:intake:ninja_source_1351945358875557960:d18747c0a40fe260:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -240,7 +291,7 @@
         "source_text": "Increases self attack by 10%."
       },
       {
-        "id": "effect:intake:ninja_source_1351945358875557960:858c04ae963c616e:1",
+        "id": "effect:intake:ninja_source_1351945358875557960:28136df56c263cc7:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -272,6 +323,30 @@
             "operation": "ADD_PERCENT_POINTS",
             "value": 150.0,
             "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:super_dodge"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:s_super_dodge"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:death_seed"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:fury_reduction"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:poisonous_wind"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:weakened_state"
           }
         ],
         "calculation_support": "FULL",
@@ -311,7 +386,7 @@
           "group_id": "group:ninja_source_1351945358875557960:aw1",
           "effects": [
             {
-              "id": "effect:intake:ninja_source_1351945358875557960:eb18020767b0b9ed:1",
+              "id": "effect:intake:ninja_source_1351945358875557960:49022de76a958912:1",
               "trigger": "ALWAYS",
               "resolution_timing": "IMMEDIATE",
               "lifetime": {
@@ -341,7 +416,37 @@
               "source_text": "Increases water, earth, and fire allies' control resistance by 25%, and resistance to ignore defense by 40%."
             },
             {
-              "id": "effect:intake:ninja_source_1351945358875557960:0f042ee039057f54:1",
+              "id": "effect:intake:ninja_source_1351945358875557960:258542d9a1115cd3:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "ALLY",
+                "selection": "ALL",
+                "include_self": true,
+                "natures": [
+                  "FIRE",
+                  "WATER",
+                  "EARTH"
+                ]
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:resistance_to_ignore_defense",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 40.0,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Increases water, earth, and fire allies' control resistance by 25%, and resistance to ignore defense by 40%."
+            },
+            {
+              "id": "effect:intake:ninja_source_1351945358875557960:14f46774018982e0:1",
               "trigger": "ALWAYS",
               "resolution_timing": "IMMEDIATE",
               "lifetime": {
@@ -365,7 +470,7 @@
               "source_text": "Decreases enemies' attack by 30%, and punch rate by 40%."
             },
             {
-              "id": "effect:intake:ninja_source_1351945358875557960:64c370a1d04f11e0:1",
+              "id": "effect:intake:ninja_source_1351945358875557960:065914c92336b68d:1",
               "trigger": "ALWAYS",
               "resolution_timing": "IMMEDIATE",
               "lifetime": {
@@ -407,7 +512,7 @@
           "group_id": "group:ninja_source_1351945358875557960:aw1",
           "effects": [
             {
-              "id": "effect:intake:ninja_source_1351945358875557960:2e18d854bbb70b0a:1",
+              "id": "effect:intake:ninja_source_1351945358875557960:f8909ae44252a185:1",
               "trigger": "ALWAYS",
               "resolution_timing": "IMMEDIATE",
               "lifetime": {
@@ -437,7 +542,7 @@
               "source_text": "Increases water, earth, and fire allies' control rate by 30%, and ignore defense by 40%."
             },
             {
-              "id": "effect:intake:ninja_source_1351945358875557960:fda7b75dbad3df87:1",
+              "id": "effect:intake:ninja_source_1351945358875557960:ba5599e463b0311d:1",
               "trigger": "ALWAYS",
               "resolution_timing": "IMMEDIATE",
               "lifetime": {
@@ -495,14 +600,7 @@
       ]
     }
   ],
-  "editorial_notes": [
-    {
-      "field": "effects",
-      "source": "Intake + user import policy, 2026-10-03",
-      "validation": "Source retained; pending mechanics excluded from static totals",
-      "note": "These source clauses require additional representation. Their supported contributions are structured; remaining target/stat semantics stay documented and are excluded from static totals: Increases water, earth, and fire allies' control resistance by 25%, and resistance to ignore defense by 40%."
-    }
-  ],
+  "gender": "MALE",
   "biography": "Kyo is the inheritor of the Kusanagi-style ancient martial arts that protects one of the three sacred weapons, the \"Kusanagi Sword\", and possesses the ability of red flames.",
   "catalogue_identity": {
     "namespace": "discord-role-thread",

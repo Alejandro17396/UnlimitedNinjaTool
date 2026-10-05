@@ -32,7 +32,7 @@
     },
     "effects": [
       {
-        "id": "effect:intake:ninja_source_1351938243528232992:85efc33657bdce52:1",
+        "id": "effect:intake:ninja_source_1351938243528232992:e41a800d707de4d0:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -64,21 +64,72 @@
             "operation": "ADD_PERCENT_POINTS",
             "value": 60.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and force (60%), 86% speed, 70% damage rate, and 60% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351938243528232992:8c9ddd5f8ec32ace:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:speed",
             "operation": "ADD_PERCENT_POINTS",
             "value": 86.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and force (60%), 86% speed, 70% damage rate, and 60% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351938243528232992:abd2909d2746f8b2:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:damage_rate",
             "operation": "ADD_PERCENT_POINTS",
             "value": 70.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and force (60%), 86% speed, 70% damage rate, and 60% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351938243528232992:3c7f6c477eb38261:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:avoid_injury",
@@ -91,7 +142,7 @@
         "source_text": "Increases self agility, chakra, and force (60%), 86% speed, 70% damage rate, and 60% avoid injury."
       },
       {
-        "id": "effect:intake:ninja_source_1351938243528232992:3f2349535adb6c53:1",
+        "id": "effect:intake:ninja_source_1351938243528232992:06c91fa49067d78e:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -102,9 +153,63 @@
           "selection": "ALL",
           "include_self": true,
           "roles": [
-            "SUPPORT",
-            "ASSAULTER",
             "VANGUARD"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases ally vanguard/assaulters/supporters hp by 30/30/20% ."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351938243528232992:724e25c6fb113fca:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "roles": [
+            "ASSAULTER"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases ally vanguard/assaulters/supporters hp by 30/30/20% ."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351938243528232992:1a9488cf8e768ae4:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "roles": [
+            "SUPPORT"
           ]
         },
         "conditions": [],
@@ -121,7 +226,7 @@
         "source_text": "Increases ally vanguard/assaulters/supporters hp by 30/30/20% ."
       },
       {
-        "id": "effect:intake:ninja_source_1351938243528232992:58e108bd26b21d8d:1",
+        "id": "effect:intake:ninja_source_1351938243528232992:013de9d2d5c45558:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -131,9 +236,75 @@
           "side": "ENEMY",
           "selection": "ALL",
           "roles": [
-            "SUPPORT",
-            "ASSAULTER",
             "VANGUARD"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:physical_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -50.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:strategy_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -50.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemy vanguard/assaulters/supporters defenses by 50/40/30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351938243528232992:d9ae9e3d4d0f39c7:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL",
+          "roles": [
+            "ASSAULTER"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:physical_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -40.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:strategy_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -40.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemy vanguard/assaulters/supporters defenses by 50/40/30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351938243528232992:9917692dd8fb033a:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL",
+          "roles": [
+            "SUPPORT"
           ]
         },
         "conditions": [],
@@ -181,7 +352,7 @@
         "source_text": "Decreases enemies' avoid injury by 30%."
       },
       {
-        "id": "effect:intake:ninja_source_1351938243528232992:cd6cd773579fdfde:1",
+        "id": "effect:intake:ninja_source_1351938243528232992:3500573be2a1e3bd:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -191,18 +362,12 @@
           "side": "ENEMY",
           "selection": "ALL",
           "natures": [
-            "EARTH"
+            "EARTH",
+            "NONE"
           ]
         },
         "conditions": [],
         "actions": [
-          {
-            "type": "MODIFY_STAT",
-            "stat_id": "stat:chakra",
-            "operation": "ADD_PERCENT_POINTS",
-            "value": -5.0,
-            "stacking_rule": "ADDITIVE"
-          },
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:speed",
@@ -215,7 +380,7 @@
         "source_text": "Decreases unactivated and earth chakra enemies' speed by 5%."
       },
       {
-        "id": "effect:intake:ninja_source_1351938243528232992:978145479c7a7dce:1",
+        "id": "effect:intake:ninja_source_1351938243528232992:ecb67385b964eceb:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -229,6 +394,13 @@
         "actions": [
           {
             "type": "MODIFY_STAT",
+            "stat_id": "stat:weaken_enemy_attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 10.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
             "stat_id": "stat:control_resistance",
             "operation": "ADD_PERCENT_POINTS",
             "value": 55.0,
@@ -240,6 +412,18 @@
             "operation": "ADD_PERCENT_POINTS",
             "value": 150.0,
             "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:chaos"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:charm"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:poisonous_wind"
           }
         ],
         "calculation_support": "FULL",
@@ -286,11 +470,59 @@
         {
           "type": "ADD_EFFECT_GROUP",
           "group_id": "group:ninja_source_1351938243528232992:aw1",
-          "effects": []
+          "effects": [
+            {
+              "id": "effect:intake:ninja_source_1351938243528232992:4fdb0ecb501deff3:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:block_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 30.0,
+                  "stacking_rule": "ADDITIVE",
+                  "cap_policy": "CAN_EXCEED_CAP"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Temporal Rewind: Gains 30% block rate (can exceed cap), and immunity to disable."
+            },
+            {
+              "id": "effect:intake:ninja_source_1351938243528232992:d2a2c17cd7b19258:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "ADD_IMMUNITY",
+                  "mechanic_id": "mechanic:disable"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Temporal Rewind: Gains 30% block rate (can exceed cap), and immunity to disable."
+            }
+          ]
         }
       ]
     }
   ],
+  "gender": "MALE",
   "biography": "Being known as scheming and having a jovial personality, Urashiki can use his fishing rod to instantly extract all his enemies chakra, store it into his gourd and replicate any of the techniques that the chakra's owner can perform. Came to Earth to find Kaguya Ōtsutsuki and the God Tree.",
   "catalogue_identity": {
     "namespace": "discord-role-thread",

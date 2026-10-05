@@ -1,0 +1,234 @@
+{
+  "schema_version": "1",
+  "gender_note": "Curated per ID, conventional character classification; mixed Hayate&Yugao remains unclassified pending game rule. Runtime never guesses from names.",
+  "genders": {
+    "ninja:kamado_nezuko": "FEMALE",
+    "ninja:natsu_dragneel": "MALE",
+    "ninja:otsutsuki_jigen": "MALE",
+    "ninja:shodai_hokage": "MALE",
+    "ninja:source_1351924134757535806": "MALE",
+    "ninja:source_1351924604968501370": "MALE",
+    "ninja:source_1351925123506241647": "FEMALE",
+    "ninja:source_1351930912606261249": "MALE",
+    "ninja:source_1351931160669720666": "MALE",
+    "ninja:source_1351931641114656798": "MALE",
+    "ninja:source_1351931845633245286": "FEMALE",
+    "ninja:source_1351932159199547463": "FEMALE",
+    "ninja:source_1351932391379439738": "MALE",
+    "ninja:source_1351932709391437925": "FEMALE",
+    "ninja:source_1351932901050159244": "MALE",
+    "ninja:source_1351933290550136873": "FEMALE",
+    "ninja:source_1351933791827922944": "MALE",
+    "ninja:source_1351933968085418096": "FEMALE",
+    "ninja:source_1351934881961082971": "FEMALE",
+    "ninja:source_1351935068695826466": "FEMALE",
+    "ninja:source_1351935266020917358": "MALE",
+    "ninja:source_1351935529788379219": "MALE",
+    "ninja:source_1351935954864046214": "MALE",
+    "ninja:source_1351936227234025584": "MALE",
+    "ninja:source_1351936885945012224": "FEMALE",
+    "ninja:source_1351937620304728124": "FEMALE",
+    "ninja:source_1351937905966448660": "MALE",
+    "ninja:source_1351938243528232992": "MALE",
+    "ninja:source_1351939089397710938": "MALE",
+    "ninja:source_1351939429043798128": "MALE",
+    "ninja:source_1351939668798734396": "MALE",
+    "ninja:source_1351940010458218598": "MALE",
+    "ninja:source_1351940289958383636": "FEMALE",
+    "ninja:source_1351940546137948191": "MALE",
+    "ninja:source_1351940933733715979": "FEMALE",
+    "ninja:source_1351941695708594207": "MALE",
+    "ninja:source_1351941918854090752": "MALE",
+    "ninja:source_1351942057715044382": "MALE",
+    "ninja:source_1351942793500819516": "MALE",
+    "ninja:source_1351943094152597567": "FEMALE",
+    "ninja:source_1351943486869344297": "MALE",
+    "ninja:source_1351944401437462682": "MALE",
+    "ninja:source_1351944766249500713": "MALE",
+    "ninja:source_1351945358875557960": "MALE",
+    "ninja:source_1351945614606205018": null,
+    "ninja:source_1351945792109412412": "FEMALE",
+    "ninja:source_1351946562183364729": "MALE",
+    "ninja:source_1351946726608736328": "FEMALE",
+    "ninja:source_1351946999146217552": "MALE",
+    "ninja:source_1351947244949078026": "FEMALE",
+    "ninja:source_1351947392764743731": "MALE",
+    "ninja:source_1351947548633333840": "FEMALE",
+    "ninja:source_1351947773494296671": "MALE",
+    "ninja:source_1351948016864722954": "MALE",
+    "ninja:source_1351948300554735719": "MALE",
+    "ninja:source_1351949231635693700": "MALE",
+    "ninja:source_1351950523980316724": "MALE",
+    "ninja:source_1351950795557568573": "FEMALE",
+    "ninja:source_1351951647026319371": "MALE",
+    "ninja:source_1351952318282731550": "MALE",
+    "ninja:source_1351952803161047125": "FEMALE",
+    "ninja:source_1351953128878112869": "MALE",
+    "ninja:source_1351953362115100805": "FEMALE",
+    "ninja:source_1351953526049472674": "FEMALE",
+    "ninja:source_1363867265832980490": "MALE",
+    "ninja:source_1373338905251938404": "MALE",
+    "ninja:source_1383018124906860677": "MALE",
+    "ninja:source_1394654274012840076": "MALE",
+    "ninja:source_1407337625219764324": "MALE",
+    "ninja:source_1416489052500136048": "FEMALE",
+    "ninja:source_1428447856230006797": "MALE",
+    "ninja:source_1450502498853851228": "FEMALE",
+    "ninja:source_1459202198096580812": "MALE",
+    "ninja:source_1469306520519970848": "MALE",
+    "ninja:source_1481677300767658074": "MALE",
+    "ninja:source_1494300025134518292": "MALE",
+    "ninja:source_1503359563213050017": "MALE",
+    "ninja:source_1514521991972126761": "FEMALE",
+    "ninja:source_1526990927174832210": "FEMALE",
+    "ninja:source_1535242673688944792": "MALE",
+    "ninja:source_1546481101789208637": "MALE"
+  },
+  "groups": [
+    {
+      "id": "group:ninja:jinchuriki_legacy",
+      "source_labels": [
+        "Jinchuriki"
+      ],
+      "members": [
+        "ninja:source_1351924604968501370",
+        "ninja:source_1351930912606261249",
+        "ninja:source_1351940010458218598",
+        "ninja:source_1351946999146217552",
+        "ninja:source_1351949231635693700"
+      ],
+      "membership_status": "CONFIRMED",
+      "pending_references": []
+    },
+    {
+      "id": "group:ninja:awakened_mitsuki",
+      "source_labels": [
+        "Awakened Mitsuki"
+      ],
+      "members": [
+        "ninja:source_1373338905251938404"
+      ],
+      "membership_status": "CONFIRMED",
+      "pending_references": []
+    },
+    {
+      "id": "group:ninja:hashirama_madara",
+      "source_labels": [
+        "Hashirama & Madara",
+        "Hashirama-Madara"
+      ],
+      "members": [
+        "ninja:source_1351943486869344297"
+      ],
+      "membership_status": "CONFIRMED",
+      "pending_references": []
+    },
+    {
+      "id": "group:ninja:naruto",
+      "source_labels": [
+        "Naruto"
+      ],
+      "members": [],
+      "membership_status": "PENDING_REVIEW",
+      "pending_references": [
+        "Which Naruto versions?"
+      ]
+    },
+    {
+      "id": "group:ninja:kushina",
+      "source_labels": [
+        "Kushina"
+      ],
+      "members": [],
+      "membership_status": "PENDING_REVIEW",
+      "pending_references": [
+        "Which Kushina versions?"
+      ]
+    },
+    {
+      "id": "group:ninja:seventh_hokage_final_sasuke",
+      "source_labels": [
+        "7th Hokage & Final Sasuke"
+      ],
+      "members": [],
+      "membership_status": "PENDING_REVIEW",
+      "pending_references": [
+        "Confirm whether 7th hokage & shadow is the referenced double ninja"
+      ]
+    },
+    {
+      "id": "group:ninja:kawaki_named_allies",
+      "source_labels": [
+        "Baryon Naruto, Naruko, Daiguren Tōshirō, Yasaka Itachi, Snow Sakura, and Yugao Uzuki"
+      ],
+      "members": [
+        "ninja:source_1351947392764743731",
+        "ninja:source_1351933968085418096",
+        "ninja:source_1351936227234025584",
+        "ninja:source_1351947548633333840",
+        "ninja:source_1351935068695826466"
+      ],
+      "membership_status": "PARTIAL",
+      "pending_references": [
+        "Yasaka Itachi is absent from the 81-ninja catalogue"
+      ]
+    },
+    {
+      "id": "group:ninja:named_source_1351947392764743731",
+      "source_labels": [
+        "Baryon Naruto"
+      ],
+      "members": [
+        "ninja:source_1351947392764743731"
+      ],
+      "membership_status": "CONFIRMED",
+      "pending_references": []
+    },
+    {
+      "id": "group:ninja:named_source_1351933968085418096",
+      "source_labels": [
+        "Uzumaki Naruko",
+        "Naruko"
+      ],
+      "members": [
+        "ninja:source_1351933968085418096"
+      ],
+      "membership_status": "CONFIRMED",
+      "pending_references": []
+    },
+    {
+      "id": "group:ninja:named_source_1351936227234025584",
+      "source_labels": [
+        "Daiguren Toshiro",
+        "Daiguren Tōshirō"
+      ],
+      "members": [
+        "ninja:source_1351936227234025584"
+      ],
+      "membership_status": "CONFIRMED",
+      "pending_references": []
+    },
+    {
+      "id": "group:ninja:named_source_1351947548633333840",
+      "source_labels": [
+        "Snow Sakura"
+      ],
+      "members": [
+        "ninja:source_1351947548633333840"
+      ],
+      "membership_status": "CONFIRMED",
+      "pending_references": []
+    },
+    {
+      "id": "group:ninja:named_source_1351935068695826466",
+      "source_labels": [
+        "Yugao Uzuki"
+      ],
+      "members": [
+        "ninja:source_1351935068695826466"
+      ],
+      "membership_status": "CONFIRMED",
+      "pending_references": []
+    }
+  ]
+}

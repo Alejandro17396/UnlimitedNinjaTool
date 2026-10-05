@@ -32,7 +32,7 @@
     },
     "effects": [
       {
-        "id": "effect:intake:ninja_source_1351931641114656798:b9e73a391d5663cb:1",
+        "id": "effect:intake:ninja_source_1351931641114656798:e60a55d3929c3826:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -50,21 +50,72 @@
             "operation": "ADD_PERCENT_POINTS",
             "value": 83.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self force, agility, and hp, 83% speed, 10% attack, 70% damage rate, and 60% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351931641114656798:d49388881a75ce1f:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:attack",
             "operation": "ADD_PERCENT_POINTS",
             "value": 10.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self force, agility, and hp, 83% speed, 10% attack, 70% damage rate, and 60% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351931641114656798:cb4d6931a875d39c:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:damage_rate",
             "operation": "ADD_PERCENT_POINTS",
             "value": 70.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self force, agility, and hp, 83% speed, 10% attack, 70% damage rate, and 60% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351931641114656798:2fba90fe8213fa4d:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:avoid_injury",
@@ -77,7 +128,7 @@
         "source_text": "Increases self force, agility, and hp, 83% speed, 10% attack, 70% damage rate, and 60% avoid injury."
       },
       {
-        "id": "effect:intake:ninja_source_1351931641114656798:5fc8660151119e8a:1",
+        "id": "effect:intake:ninja_source_1351931641114656798:e4498d94de2bcd1c:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -102,7 +153,7 @@
         "source_text": "Increases all allies' speed by 110%, hp by 40%, and avoid injury by 30%."
       },
       {
-        "id": "effect:intake:ninja_source_1351931641114656798:4c52f2c4e811a7b1:1",
+        "id": "effect:intake:ninja_source_1351931641114656798:ffc053eaf3f7f5e7:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -127,7 +178,7 @@
         "source_text": "Increases all allies' speed by 110%, hp by 40%, and avoid injury by 30%."
       },
       {
-        "id": "effect:intake:ninja_source_1351931641114656798:8e540ae65b645626:1",
+        "id": "effect:intake:ninja_source_1351931641114656798:f273af82646ee2b1:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -205,7 +256,7 @@
         "source_text": "Increases final damage reduction for ally assaulters and supporters by 30%."
       },
       {
-        "id": "effect:intake:ninja_source_1351931641114656798:d771dccda92ccea9:1",
+        "id": "effect:intake:ninja_source_1351931641114656798:58c6a85fc2d1a948:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -230,6 +281,18 @@
             "operation": "ADD_PERCENT_POINTS",
             "value": 150.0,
             "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:seal"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:fury_reduction"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:death_seed"
           }
         ],
         "calculation_support": "FULL",
@@ -282,7 +345,33 @@
         {
           "type": "ADD_EFFECT_GROUP",
           "group_id": "group:ninja_source_1351931641114656798:aw1",
-          "effects": []
+          "effects": [
+            {
+              "id": "effect:intake:ninja_source_1351931641114656798:1f05f4820c9d322e:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "ADD_IMMUNITY",
+                  "mechanic_id": "mechanic:super_dodge"
+                },
+                {
+                  "type": "ADD_IMMUNITY",
+                  "mechanic_id": "mechanic:s_super_dodge"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Talent Awakening 1: Immune to super dodge and s-super dodge."
+            }
+          ]
         }
       ]
     },
@@ -299,7 +388,32 @@
         {
           "type": "ADD_EFFECT_GROUP",
           "group_id": "group:ninja_source_1351931641114656798:aw2",
-          "effects": []
+          "effects": [
+            {
+              "id": "effect:intake:ninja_source_1351931641114656798:801637848d5c81da:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "ENEMY",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": -30.0,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Talent Awakening 2: Decreases enemies' attack by 30%. After being attacked, increases self speed by 20%."
+            }
+          ]
         }
       ]
     },
@@ -389,12 +503,38 @@
               ],
               "calculation_support": "FULL",
               "source_text": "Increases self damage rate by 40%."
+            },
+            {
+              "id": "effect:intake:ninja_source_1351931641114656798:2b140a705b5d14e9:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "ADD_IMMUNITY",
+                  "mechanic_id": "mechanic:weakened_state"
+                },
+                {
+                  "type": "ADD_IMMUNITY",
+                  "mechanic_id": "mechanic:charm"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Gains immunity to weakened state and charm."
             }
           ]
         }
       ]
     }
   ],
+  "gender": "MALE",
   "biography": "Kill everyone who gets in my way!",
   "catalogue_identity": {
     "namespace": "discord-role-thread",

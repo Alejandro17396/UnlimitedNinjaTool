@@ -1684,9 +1684,10 @@
       "id": "ninja:source_1351924134757535806",
       "section": "TALENT",
       "title": "Talent / Passive",
-      "static_effects": 4,
+      "static_effects": 7,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351924134757535806",
@@ -1694,7 +1695,8 @@
       "title": "Talent Awakening 1: Awaken Religious Leader",
       "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351924134757535806",
@@ -1702,7 +1704,8 @@
       "title": "Talent Awakening 2: Awaken Sentence of King of Hell",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351924134757535806",
@@ -1710,15 +1713,17 @@
       "title": "Skill",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351924604968501370",
       "section": "TALENT",
       "title": "Talent / Passive",
-      "static_effects": 8,
+      "static_effects": 11,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351924604968501370",
@@ -1726,31 +1731,35 @@
       "title": "Talent Awakening 1",
       "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351924604968501370",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 2",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351924604968501370",
       "section": "SPECIAL_SKILL",
       "title": "Skill",
-      "static_effects": 0,
+      "static_effects": 2,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351925123506241647",
       "section": "TALENT",
       "title": "Talent / Passive",
-      "static_effects": 8,
+      "static_effects": 11,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351925123506241647",
@@ -1758,7 +1767,8 @@
       "title": "Talent Awakening 1",
       "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351925123506241647",
@@ -1766,15 +1776,17 @@
       "title": "Talent Awakening 2",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351925123506241647",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 3 (Special Tayuya Card Awakening)",
-      "static_effects": 3,
+      "static_effects": 4,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351925123506241647",
@@ -1782,15 +1794,17 @@
       "title": "Skill",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351930912606261249",
       "section": "TALENT",
       "title": "Talent / Passive",
-      "static_effects": 7,
+      "static_effects": 10,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351930912606261249",
@@ -1798,15 +1812,17 @@
       "title": "Talent Awakening 1",
       "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351930912606261249",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 2",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351930912606261249",
@@ -1814,15 +1830,17 @@
       "title": "Skill",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351931160669720666",
       "section": "TALENT",
       "title": "Talent / Passive",
-      "static_effects": 6,
+      "static_effects": 10,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351931160669720666",
@@ -1830,7 +1848,8 @@
       "title": "Talent Awakening 1",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351931160669720666",
@@ -1838,7 +1857,8 @@
       "title": "Talent Awakening 2",
       "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351931160669720666",
@@ -1846,39 +1866,44 @@
       "title": "Skill",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351931641114656798",
       "section": "TALENT",
       "title": "Talent / Passive",
-      "static_effects": 7,
+      "static_effects": 10,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351931641114656798",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1: Immune to super dodge and s-super dodge.",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351931641114656798",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 2: Decreases enemies' attack by 30%. After being attacked, increases self speed by 20%.",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351931641114656798",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 3 (Special Jugo Card Awakening):",
-      "static_effects": 3,
+      "static_effects": 4,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351931641114656798",
@@ -1886,7 +1911,8 @@
       "title": "Skill",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351931641114656798",
@@ -1894,15 +1920,17 @@
       "title": "Skill Awakening 1 (Special Jugo Card Awakening):",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351931845633245286",
       "section": "TALENT",
       "title": "Talent / Passive",
-      "static_effects": 6,
+      "static_effects": 10,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351931845633245286",
@@ -1910,23 +1938,26 @@
       "title": "Talent Awakening 1:",
       "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351931845633245286",
       "section": "SPECIAL_SKILL",
       "title": "Skill",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351932159199547463",
       "section": "TALENT",
       "title": "Talent / Passive",
-      "static_effects": 4,
+      "static_effects": 7,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351932159199547463",
@@ -1934,7 +1965,8 @@
       "title": "Talent Awakening 1",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351932159199547463",
@@ -1942,7 +1974,8 @@
       "title": "Talent Awakening 2",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351932159199547463",
@@ -1950,53 +1983,53 @@
       "title": "Skill",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351932391379439738",
       "section": "TALENT",
       "title": "Talent / Passive",
-      "static_effects": 7,
+      "static_effects": 11,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351932391379439738",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1",
-      "static_effects": 0,
+      "static_effects": 2,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Decreases female enemies' defenses and control resistance by 30%.",
-        "Increases male allies' attack by 25%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351932391379439738",
       "section": "SPECIAL_SKILL",
       "title": "Skill",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351932709391437925",
       "section": "TALENT",
       "title": "Talent / Passive",
-      "static_effects": 5,
+      "static_effects": 12,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases ally female ninjas' attack by 30%.",
-        "Decreases enemy male ninjas' avoid injury and defenses by 40%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351932709391437925",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351932709391437925",
@@ -2004,7 +2037,8 @@
       "title": "Talent Awakening 2",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351932709391437925",
@@ -2012,41 +2046,44 @@
       "title": "Skill",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351932901050159244",
       "section": "TALENT",
       "title": "Talent / Passive",
-      "static_effects": 7,
+      "static_effects": 9,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351932901050159244",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351932901050159244",
       "section": "SPECIAL_SKILL",
       "title": "Skill",
-      "static_effects": 0,
+      "static_effects": 2,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351933290550136873",
       "section": "TALENT",
       "title": "Talent / Passive",
-      "static_effects": 4,
+      "static_effects": 9,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases all allies' immunity to CC by 25%, and decreases enemy assaulters' and supporters' punch rate by 30%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351933290550136873",
@@ -2054,7 +2091,8 @@
       "title": "Talent Awakening 1",
       "static_effects": 2,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351933290550136873",
@@ -2062,15 +2100,17 @@
       "title": "Skill",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351933791827922944",
       "section": "TALENT",
       "title": "Ying-Yang Power",
-      "static_effects": 6,
+      "static_effects": 8,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351933791827922944",
@@ -2078,15 +2118,17 @@
       "title": "Talent Awakening 1:",
       "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351933791827922944",
       "section": "SPECIAL_SKILL",
       "title": "Majestic Attire: Susano",
-      "static_effects": 0,
+      "static_effects": 2,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351933791827922944",
@@ -2094,19 +2136,17 @@
       "title": "Scorch Release: Halo Hurricane Jet Black Arrow Style Zero",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351933968085418096",
       "section": "TALENT",
       "title": "Sexy Technique",
-      "static_effects": 4,
+      "static_effects": 13,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases male allies' final damage by 40%, control rate by 30%, and attack by 30%.",
-        "Decreases male enemies' defenses by 30%, and final damage reduction by 30%.",
-        "Decreases female enemies' speed by 5%, but increases their defenses by 20%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351933968085418096",
@@ -2114,23 +2154,26 @@
       "title": "Talent Awakening 1",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351933968085418096",
       "section": "SKILL",
       "title": "Harem Technique",
-      "static_effects": 0,
+      "static_effects": 4,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351934881961082971",
       "section": "TALENT",
       "title": "Magic Death of the Phoenix",
-      "static_effects": 7,
+      "static_effects": 10,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351934881961082971",
@@ -2138,31 +2181,35 @@
       "title": "Talent Awakening 1",
       "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351934881961082971",
       "section": "SKILL",
       "title": "Magic Mirror",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351935068695826466",
       "section": "TALENT",
       "title": "Talent",
-      "static_effects": 6,
+      "static_effects": 11,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351935068695826466",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351935068695826466",
@@ -2170,23 +2217,26 @@
       "title": "Skill",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351935266020917358",
       "section": "TALENT",
       "title": "Shadow Clone",
-      "static_effects": 7,
+      "static_effects": 10,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351935266020917358",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1",
-      "static_effects": 1,
+      "static_effects": 2,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351935266020917358",
@@ -2194,15 +2244,17 @@
       "title": "Secret Sword: Moonlight",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351935529788379219",
       "section": "TALENT",
       "title": "Parasitism Ghost",
-      "static_effects": 10,
+      "static_effects": 14,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351935529788379219",
@@ -2210,7 +2262,8 @@
       "title": "Attack of the Twin Demons",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351935529788379219",
@@ -2218,15 +2271,17 @@
       "title": "Skill Awakening 1: Multiple Rakshasa",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351935954864046214",
       "section": "TALENT",
       "title": "Five Natures",
-      "static_effects": 7,
+      "static_effects": 13,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351935954864046214",
@@ -2234,7 +2289,8 @@
       "title": "Talent Awakening 1:",
       "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351935954864046214",
@@ -2242,31 +2298,35 @@
       "title": "Jiongu Kimen no Baku",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351936227234025584",
       "section": "TALENT",
       "title": "Daiguren",
-      "static_effects": 6,
+      "static_effects": 9,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351936227234025584",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351936227234025584",
       "section": "SKILL",
       "title": "Sennen Hyoro",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351936227234025584",
@@ -2274,15 +2334,17 @@
       "title": "Charm",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351936885945012224",
       "section": "TALENT",
       "title": "Wild Water Wave",
-      "static_effects": 7,
+      "static_effects": 14,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351936885945012224",
@@ -2290,7 +2352,8 @@
       "title": "Talent Awakening 1",
       "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351936885945012224",
@@ -2298,7 +2361,8 @@
       "title": "Normal Skill",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351936885945012224",
@@ -2306,7 +2370,8 @@
       "title": "Charm",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351936885945012224",
@@ -2314,15 +2379,17 @@
       "title": "Special Skill",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351937620304728124",
       "section": "TALENT",
       "title": "Fuinjutsu",
-      "static_effects": 8,
+      "static_effects": 11,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351937620304728124",
@@ -2330,7 +2397,8 @@
       "title": "Talent Awakening 1",
       "static_effects": 3,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351937620304728124",
@@ -2338,7 +2406,8 @@
       "title": "Normal Skill",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351937620304728124",
@@ -2346,15 +2415,17 @@
       "title": "Special Skill",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351937905966448660",
       "section": "TALENT",
       "title": "Immortality",
-      "static_effects": 8,
+      "static_effects": 14,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351937905966448660",
@@ -2362,7 +2433,8 @@
       "title": "Talent Awakening 1",
       "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351937905966448660",
@@ -2370,23 +2442,26 @@
       "title": "Jujutsu: Shiji Hyketsu",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351938243528232992",
       "section": "TALENT",
       "title": "Yomotsu Hirasaka",
-      "static_effects": 6,
+      "static_effects": 13,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351938243528232992",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1",
-      "static_effects": 0,
+      "static_effects": 2,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351938243528232992",
@@ -2394,7 +2469,8 @@
       "title": "Normal Skill",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351938243528232992",
@@ -2402,31 +2478,41 @@
       "title": "Special Skill",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351939089397710938",
       "section": "TALENT",
       "title": "Summoning Rinnegan",
-      "static_effects": 8,
+      "static_effects": 15,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": [
+        {
+          "id": "ninja:source_1351939089397710938",
+          "source_text": "Immune to 10% enemy attack, 55% control rate, 150% rate, chaos, charm, and death seed.",
+          "fragment": "150% rate"
+        }
+      ]
     },
     {
       "id": "ninja:source_1351939089397710938",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1:",
-      "static_effects": 1,
+      "static_effects": 2,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351939089397710938",
       "section": "NORMAL_SKILL",
       "title": "Normal Skill",
-      "static_effects": 0,
+      "static_effects": 2,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351939089397710938",
@@ -2434,25 +2520,26 @@
       "title": "Special Skill",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351946562183364729",
       "section": "TALENT",
       "title": "Red Secret Technique",
-      "static_effects": 7,
+      "static_effects": 11,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351946562183364729",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1:",
-      "static_effects": 0,
+      "static_effects": 2,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases block rate by 30% (can exceed cap). Immune to charm."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351946562183364729",
@@ -2460,33 +2547,35 @@
       "title": "Normal Skill",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351946562183364729",
       "section": "SPECIAL_SKILL",
       "title": "Special Skill",
-      "static_effects": 0,
+      "static_effects": 2,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351946726608736328",
       "section": "TALENT",
       "title": "Lava Release",
-      "static_effects": 2,
+      "static_effects": 7,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases assaulters' and supporters' resistance to penetration damage with 30% rate."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351946726608736328",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1",
-      "static_effects": 0,
+      "static_effects": 2,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351946726608736328",
@@ -2494,17 +2583,17 @@
       "title": "Skill",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351940933733715979",
       "section": "TALENT",
       "title": "Sakura Illusion-Burst",
-      "static_effects": 6,
+      "static_effects": 12,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases ally vanguard/assaulters/supporters hp by 30%/50%/50%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351940933733715979",
@@ -2512,7 +2601,8 @@
       "title": "Talent Awakening 1",
       "static_effects": 2,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351940933733715979",
@@ -2520,7 +2610,8 @@
       "title": "Sakura Illusion-Slash",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351940933733715979",
@@ -2528,43 +2619,44 @@
       "title": "Charm",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351946999146217552",
       "section": "TALENT",
       "title": "Bubbles Technique",
-      "static_effects": 5,
+      "static_effects": 13,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351946999146217552",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1: Wisdom Wolf Decay",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases self defenses and resistance to ignore defense by 40%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351946999146217552",
       "section": "SKILL",
       "title": "Shabondama",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351941695708594207",
       "section": "TALENT",
       "title": "Bloody Mist Sword Art",
-      "static_effects": 10,
+      "static_effects": 16,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases all allies' P.DEF shield by 70%, and self defenses by 30%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351941695708594207",
@@ -2572,57 +2664,62 @@
       "title": "Talent Awakening 1",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351941695708594207",
       "section": "SKILL",
       "title": "Hiramekarei Twinsword",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351947244949078026",
       "section": "TALENT",
       "title": "Boil Release - Fog",
-      "static_effects": 7,
+      "static_effects": 11,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351947244949078026",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1: Boil Release - Fog",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351947244949078026",
       "section": "SKILL",
       "title": "Water Release: Water Dragon",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351939429043798128",
       "section": "TALENT",
       "title": "Blade Dance",
-      "static_effects": 7,
+      "static_effects": 14,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351939429043798128",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1:",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases self resistance to ignore defense by 50%. After being attacked, 80% chance to add 30 fury to water chakra allies, and dispels 2 random allies' debuffs."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351939429043798128",
@@ -2630,23 +2727,26 @@
       "title": "Sanshoyu Bifu",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351947392764743731",
       "section": "TALENT",
       "title": "Kurama Chakra",
-      "static_effects": 8,
+      "static_effects": 12,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351947392764743731",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening: Heavy Particle Mode",
-      "static_effects": 1,
+      "static_effects": 2,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351947392764743731",
@@ -2654,31 +2754,35 @@
       "title": "Ultra-Big Ball Rasengan",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351941918854090752",
       "section": "TALENT",
       "title": "Hades Sanctions",
-      "static_effects": 9,
+      "static_effects": 11,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351941918854090752",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1",
-      "static_effects": 1,
+      "static_effects": 2,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351941918854090752",
       "section": "NORMAL_SKILL",
       "title": "Sword of Hell",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351941918854090752",
@@ -2686,25 +2790,26 @@
       "title": "Great Eclipse of the Sun",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351947548633333840",
       "section": "TALENT",
       "title": "Cherry Blossoms Blowing Snow",
-      "static_effects": 8,
+      "static_effects": 12,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases male allies' damage rate by 30%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351947548633333840",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1: Yin Seal. Release",
-      "static_effects": 1,
+      "static_effects": 2,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351947548633333840",
@@ -2712,17 +2817,17 @@
       "title": "Cherry Blossom Array",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351942057715044382",
       "section": "TALENT",
       "title": "[Talent]",
-      "static_effects": 8,
+      "static_effects": 13,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases avoid injury by 30% and defenses by 40% for Baryon Naruto, Naruko, Daiguren Tōshirō, Yasaka Itachi, Snow Sakura, and Yugao Uzuki."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351942057715044382",
@@ -2730,7 +2835,8 @@
       "title": "Talent Awakening 1",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351942057715044382",
@@ -2738,15 +2844,17 @@
       "title": "[Skill]",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351939668798734396",
       "section": "TALENT",
       "title": "TALENT",
-      "static_effects": 12,
+      "static_effects": 14,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351939668798734396",
@@ -2754,15 +2862,17 @@
       "title": "Talent Awakening 1:",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351939668798734396",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 2:",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351939668798734396",
@@ -2770,23 +2880,26 @@
       "title": "SPECIAL_SKILL",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351947773494296671",
       "section": "TALENT",
       "title": "TALENT",
-      "static_effects": 6,
+      "static_effects": 10,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351947773494296671",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1: Light of a Firefly",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351947773494296671",
@@ -2794,23 +2907,26 @@
       "title": "SPECIAL_SKILL",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351948016864722954",
       "section": "TALENT",
       "title": "TALENT",
-      "static_effects": 7,
+      "static_effects": 11,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351948016864722954",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1: Kumen Sowaka",
-      "static_effects": 0,
+      "static_effects": 2,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351948016864722954",
@@ -2818,23 +2934,26 @@
       "title": "SPECIAL_SKILL",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351942793500819516",
       "section": "TALENT",
       "title": "TALENT",
-      "static_effects": 12,
+      "static_effects": 15,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351942793500819516",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1: Antiparticle Model",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351942793500819516",
@@ -2842,26 +2961,26 @@
       "title": "SPECIAL_SKILL",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351948300554735719",
       "section": "TALENT",
       "title": "TALENT",
-      "static_effects": 6,
+      "static_effects": 13,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases all allies' speed by 116%, hp by 30%, avoid injury by 30%, and strategy defense shield by 50%.",
-        "Increases assaulters' attack and damage rate by 35%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351948300554735719",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1: The Art of Turning Images",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351948300554735719",
@@ -2869,25 +2988,26 @@
       "title": "SPECIAL_SKILL",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351943094152597567",
       "section": "TALENT",
       "title": "TALENT",
-      "static_effects": 10,
+      "static_effects": 15,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351943094152597567",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1: Uzumaki Clan",
-      "static_effects": 0,
+      "static_effects": 2,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases Naruto allies' control resistance by 20%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351943094152597567",
@@ -2895,7 +3015,8 @@
       "title": "NORMAL_SKILL",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351943094152597567",
@@ -2903,25 +3024,26 @@
       "title": "SPECIAL_SKILL",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351949231635693700",
       "section": "TALENT",
       "title": "TALENT",
-      "static_effects": 8,
+      "static_effects": 12,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351949231635693700",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1: Complete Family",
-      "static_effects": 0,
+      "static_effects": 2,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases ally Kushina's damage rate by 30%, and ally Naruto's defenses by 40%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351949231635693700",
@@ -2929,41 +3051,44 @@
       "title": "SPECIAL_SKILL",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351940010458218598",
       "section": "TALENT",
       "title": "TALENT",
-      "static_effects": 10,
+      "static_effects": 17,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351940010458218598",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1:",
-      "static_effects": 0,
+      "static_effects": 2,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases Jinchuriki allies' control resistance by 20% and defenses by 40%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351940010458218598",
       "section": "SPECIAL_SKILL",
       "title": "SPECIAL_SKILL",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351950523980316724",
       "section": "TALENT",
       "title": "TALENT",
-      "static_effects": 8,
+      "static_effects": 12,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351950523980316724",
@@ -2971,7 +3096,8 @@
       "title": "Talent Awakening 1: Four Black Snakes Formation",
       "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351950523980316724",
@@ -2979,17 +3105,17 @@
       "title": "SPECIAL_SKILL",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351943486869344297",
       "section": "TALENT",
       "title": "TALENT",
-      "static_effects": 9,
+      "static_effects": 17,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases ally vanguard and assaulters' physical defense shield by 60%, and supporters' strategy defense shield by 60%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351943486869344297",
@@ -2997,25 +3123,26 @@
       "title": "Talent Awakening 1: Seal of Reconciliation",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351943486869344297",
       "section": "SPECIAL_SKILL",
       "title": "SPECIAL_SKILL",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351950795557568573",
       "section": "TALENT",
       "title": "Eight Thousand Spear",
-      "static_effects": 9,
+      "static_effects": 14,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases thunder, water, and earth allies' control resistance by 25%, defenses by 50%, and resistance to ignore defense by 45%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351950795557568573",
@@ -3023,7 +3150,8 @@
       "title": "Talent Awakening 1: Pupil Technique",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351950795557568573",
@@ -3031,17 +3159,19 @@
       "title": "Unlimited Engraving Tsukuyomi",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351951647026319371",
       "section": "TALENT",
       "title": "Kunguna",
-      "static_effects": 7,
+      "static_effects": 10,
       "source_retained": true,
       "permanent_stat_clauses_pending": [
         "Decreases the highest damage enemy's control resistance by 10%, and increases the highest damage rate ally's speed by 5%."
-      ]
+      ],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351951647026319371",
@@ -3049,7 +3179,8 @@
       "title": "Talent Awakening 1: Parasite",
       "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351951647026319371",
@@ -3057,15 +3188,17 @@
       "title": "Big Box Sky",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351940289958383636",
       "section": "TALENT",
       "title": "Sakura·Yin Seal",
-      "static_effects": 12,
+      "static_effects": 15,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351940289958383636",
@@ -3073,7 +3206,8 @@
       "title": "Talent Awakening 1:",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351940289958383636",
@@ -3081,7 +3215,8 @@
       "title": "Sakura Regeneration",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351940289958383636",
@@ -3089,15 +3224,17 @@
       "title": "Sakura·Storm",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351952318282731550",
       "section": "TALENT",
       "title": "Predestination",
-      "static_effects": 10,
+      "static_effects": 13,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351952318282731550",
@@ -3105,7 +3242,8 @@
       "title": "Talent Awakening 1: Ōtsutsuki Power",
       "static_effects": 2,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351952318282731550",
@@ -3113,15 +3251,17 @@
       "title": "Sage Art: Susanoo Dashing Wind Slash",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351944401437462682",
       "section": "TALENT",
       "title": "Memory Absorption",
-      "static_effects": 8,
+      "static_effects": 11,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351944401437462682",
@@ -3129,7 +3269,8 @@
       "title": "Talent Awakening 1: Chakra Transfer",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351944401437462682",
@@ -3137,15 +3278,17 @@
       "title": "Absorption Soul·Impale",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351952803161047125",
       "section": "TALENT",
       "title": "The Gentle Fist",
-      "static_effects": 9,
+      "static_effects": 12,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351952803161047125",
@@ -3155,7 +3298,8 @@
       "source_retained": true,
       "permanent_stat_clauses_pending": [
         "Increases speed by 5% for the highest damage rate ally."
-      ]
+      ],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351952803161047125",
@@ -3163,15 +3307,17 @@
       "title": "Eight Trigrams Twin Lion Surging Shot",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351944766249500713",
       "section": "TALENT",
       "title": "Kibaku Nendo",
-      "static_effects": 10,
+      "static_effects": 14,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351944766249500713",
@@ -3179,26 +3325,28 @@
       "title": "Talent Awakening 1: Ningyo Kibaku Nendo",
       "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351944766249500713",
       "section": "SPECIAL_SKILL",
       "title": "C2 Dragon",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351953128878112869",
       "section": "TALENT",
       "title": "Amaterasu: Futae",
-      "static_effects": 8,
+      "static_effects": 13,
       "source_retained": true,
       "permanent_stat_clauses_pending": [
-        "Increases water, earth, and thunder allies' avoid injury by 40%, and resistance to ignore defense by 20%.",
         "Increases the highest avoid injury ally’s hp by 30%."
-      ]
+      ],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351953128878112869",
@@ -3206,7 +3354,8 @@
       "title": "Talent Awakening 1: Susanoo",
       "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351953128878112869",
@@ -3214,25 +3363,26 @@
       "title": "Susanoo: Sojin Rairin",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351940546137948191",
       "section": "TALENT",
       "title": "Magic",
-      "static_effects": 10,
+      "static_effects": 14,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases all allies' speed by 116%, attack by 30%, final damage reduction by 30%, and resistance to ignore defense by 20%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351940546137948191",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1: Sage Mode",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351940546137948191",
@@ -3240,25 +3390,26 @@
       "title": "Spiritual Communication: Fire of Flame Mountain",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351945358875557960",
       "section": "TALENT",
       "title": "Red Flame",
-      "static_effects": 8,
+      "static_effects": 11,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351945358875557960",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1: Poisonous Bite",
-      "static_effects": 3,
+      "static_effects": 4,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases water, earth, and fire allies' control resistance by 25%, and resistance to ignore defense by 40%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351945358875557960",
@@ -3266,7 +3417,8 @@
       "title": "Talent Awakening 2: Sin Chant",
       "static_effects": 3,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351945358875557960",
@@ -3274,15 +3426,17 @@
       "title": "Orochanagi",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351953362115100805",
       "section": "TALENT",
       "title": "Shadow Snake Hand",
-      "static_effects": 10,
+      "static_effects": 14,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351953362115100805",
@@ -3290,7 +3444,8 @@
       "title": "Talent Awakening 1: Double Snake Killing",
       "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351953362115100805",
@@ -3298,27 +3453,26 @@
       "title": "Fierce Snake Ravage",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351953526049472674",
       "section": "TALENT",
       "title": "Lightning&Super Strength",
-      "static_effects": 10,
+      "static_effects": 15,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases all allies' speed by 118%, hp by 40%, attack by 30%, final damage reduction by 30%, and resistance to ignore defense by 40%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351953526049472674",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1: Sharingan",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases main character's resistance to ignore defense by 40%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351953526049472674",
@@ -3326,15 +3480,17 @@
       "title": "Thuderbolt",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351945614606205018",
       "section": "TALENT",
       "title": "Talent",
-      "static_effects": 11,
+      "static_effects": 14,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351945614606205018",
@@ -3342,7 +3498,8 @@
       "title": "Talent Awakening 1",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351945614606205018",
@@ -3350,17 +3507,17 @@
       "title": "Skill",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351945792109412412",
       "section": "TALENT",
       "title": "Scales",
-      "static_effects": 10,
+      "static_effects": 14,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases all allies' speed by 118%, final damage by 25%, attack by 30%, and resistance to ignore defense by 35%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351945792109412412",
@@ -3368,7 +3525,8 @@
       "title": "Talent Awakening 1: Insect Bite",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1351945792109412412",
@@ -3376,17 +3534,17 @@
       "title": "Scale Powder Burst",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1363867265832980490",
       "section": "TALENT",
       "title": "Yasaka Jade",
-      "static_effects": 10,
+      "static_effects": 14,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases all allies' speed by 118%, hp by 30%, attack by 30%, damage rate by 35%, ignore defense by 35%, and resistance to penetration by 20%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1363867265832980490",
@@ -3394,7 +3552,8 @@
       "title": "Talent Awakening 1:",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1363867265832980490",
@@ -3404,7 +3563,8 @@
       "source_retained": true,
       "permanent_stat_clauses_pending": [
         "Increases the highest damage rate ally's speed by 5%."
-      ]
+      ],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1363867265832980490",
@@ -3412,17 +3572,17 @@
       "title": "Susano Divine Dharma Realm",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1373338905251938404",
       "section": "TALENT",
       "title": "Sage Mode",
-      "static_effects": 10,
+      "static_effects": 15,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases all allies' speed by 118%, hp by 40%, attack by 25%, final damage reduction by 35%, and resistance to ignore defense by 30%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1373338905251938404",
@@ -3430,7 +3590,8 @@
       "title": "Talent Awakening 1: Ray Escape: After being attacked, recover all allies hp by 30% rate, and 60% chance to dispels 1 random enemy's buffs.",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1373338905251938404",
@@ -3438,23 +3599,26 @@
       "title": "Great Serpent Biting Explosion",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1383018124906860677",
       "section": "TALENT",
       "title": "Eight Waves of Needles",
-      "static_effects": 10,
+      "static_effects": 15,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1383018124906860677",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1: Sand Clone",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1383018124906860677",
@@ -3462,25 +3626,26 @@
       "title": "Prosthetic Arm Senbon",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1394654274012840076",
       "section": "TALENT",
       "title": "Four Symbols Sea: Reverse Four Symbols Sealing",
-      "static_effects": 11,
+      "static_effects": 16,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases all allies' speed by 118%, hp by 30%, resistance to ignore defense by 30%, and attack by 30%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1394654274012840076",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1: Raging Eye",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1394654274012840076",
@@ -3488,7 +3653,8 @@
       "title": "Izanagi",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1394654274012840076",
@@ -3496,25 +3662,26 @@
       "title": "Izanagi",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1407337625219764324",
       "section": "TALENT",
       "title": "Talent: Ink Flush",
-      "static_effects": 10,
+      "static_effects": 14,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases earth, fire, and thunder chakra allies' control resistance by 25%, and resistance to ignore defense by 30%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1407337625219764324",
       "section": "TALENT_AWAKENING",
       "title": "Awakening 1: Ink Clone  ",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1407337625219764324",
@@ -3522,15 +3689,17 @@
       "title": "Skill: Choshin Giga",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1416489052500136048",
       "section": "TALENT",
       "title": "Mind Disturbance",
-      "static_effects": 13,
+      "static_effects": 16,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1416489052500136048",
@@ -3538,7 +3707,8 @@
       "title": "Talent awakening 1: Energy Disruption Shield",
       "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1416489052500136048",
@@ -3546,25 +3716,26 @@
       "title": "Railgun",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1428447856230006797",
       "section": "TALENT",
       "title": "Black Eye - Mahakala",
-      "static_effects": 9,
+      "static_effects": 15,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases all allies' speed by 118%, hp by 35%, attack by 30%, and resistance to ignore defense by 35%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1428447856230006797",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1:",
-      "static_effects": 1,
+      "static_effects": 2,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1428447856230006797",
@@ -3572,17 +3743,17 @@
       "title": "Chakra Stick",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1450502498853851228",
       "section": "TALENT",
       "title": "Wind Slash",
-      "static_effects": 10,
+      "static_effects": 16,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases all allies' speed by 118%, hp by 40%, final damage reduction by 40%, resistance to ignore defense by 30%, and attack by 35%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1450502498853851228",
@@ -3590,7 +3761,8 @@
       "title": "Talent Awakening 1:",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1450502498853851228",
@@ -3598,15 +3770,17 @@
       "title": "Ice Dragon Tornado",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1459202198096580812",
       "section": "TALENT",
       "title": "Shadow Tendrils",
-      "static_effects": 10,
+      "static_effects": 14,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1459202198096580812",
@@ -3614,7 +3788,8 @@
       "title": "Talent Awakening 1: Shadow Stitching",
       "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1459202198096580812",
@@ -3622,15 +3797,17 @@
       "title": "Shadow Fang",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1469306520519970848",
       "section": "TALENT",
       "title": "Gate of Death",
-      "static_effects": 10,
+      "static_effects": 15,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1469306520519970848",
@@ -3638,7 +3815,8 @@
       "title": "Talent Awakening 1: Morning Peacock",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1469306520519970848",
@@ -3646,17 +3824,17 @@
       "title": "Evening Elephant",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1481677300767658074",
       "section": "TALENT",
       "title": "Infinite Tsukuyomi",
-      "static_effects": 10,
+      "static_effects": 15,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases all allies' speed by 118%, hp by 40%, attack by 25%, final damage reduction by 40%, and resistance to ignore defense by 30%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1481677300767658074",
@@ -3664,7 +3842,8 @@
       "title": "Talent Awakening 1: Limbo · Border Jail",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1481677300767658074",
@@ -3672,17 +3851,17 @@
       "title": "Truth-Seeking Pierce",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1494300025134518292",
       "section": "TALENT",
       "title": "Raikiri",
-      "static_effects": 12,
+      "static_effects": 17,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases all allies' speed by 118%, hp by 35%, attack by 30%, final damage reduction by 30%, and resistance to ignore defense by 30%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1494300025134518292",
@@ -3690,7 +3869,8 @@
       "title": "Talent Awakening 1: Shiden",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1494300025134518292",
@@ -3698,15 +3878,17 @@
       "title": "Susanoo: Kamui Strike",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1503359563213050017",
       "section": "TALENT",
       "title": "Tailed Beast Mode",
-      "static_effects": 10,
+      "static_effects": 14,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1503359563213050017",
@@ -3714,7 +3896,8 @@
       "title": "Talent Awakening 1: Violent Nature",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1503359563213050017",
@@ -3722,18 +3905,19 @@
       "title": "Tailed Beast Bomb",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1514521991972126761",
       "section": "TALENT",
       "title": "Mystical Palm",
-      "static_effects": 9,
+      "static_effects": 15,
       "source_retained": true,
       "permanent_stat_clauses_pending": [
-        "Increases self total damage received by 50%.",
         "Decreases the highest control resistance enemy's control resistance by 5%, and increases the highest control resistance ally's control resistance by 5%."
-      ]
+      ],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1514521991972126761",
@@ -3741,17 +3925,17 @@
       "title": "Talent awakening 1: Twin Lion Fists",
       "static_effects": 6,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1514521991972126761",
       "section": "TALENT_AWAKENING",
       "title": "Talent awakening 2: Twin Lion Strike",
-      "static_effects": 5,
+      "static_effects": 6,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases all allies' control resistance by 25%, defenses by 30%, and resistance to ignore defense by 30%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1514521991972126761",
@@ -3759,15 +3943,17 @@
       "title": "Skill: Eight Trigrams: Rift",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1526990927174832210",
       "section": "TALENT",
       "title": "Summoning: Katsuyu",
-      "static_effects": 10,
+      "static_effects": 14,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1526990927174832210",
@@ -3775,7 +3961,8 @@
       "title": "Talent Awakening 1: Yin Seal",
       "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1526990927174832210",
@@ -3783,18 +3970,19 @@
       "title": "Byakugo: Beach Spike",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1535242673688944792",
       "section": "TALENT",
       "title": "Yamata no Jutsu",
-      "static_effects": 10,
+      "static_effects": 15,
       "source_retained": true,
       "permanent_stat_clauses_pending": [
-        "Increases all allies' speed by 118%, hp by 40%, final damage reduction by 40%, resistance to ignore defense by 20%, attack by 35%, and defenses by 50%.",
         "Increases the avoid injury of the lowest hp ally by 50%."
-      ]
+      ],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1535242673688944792",
@@ -3802,7 +3990,8 @@
       "title": "Talent Awakening 1: Clone Technique",
       "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1535242673688944792",
@@ -3810,17 +3999,17 @@
       "title": "Summoning: Manda",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1546481101789208637",
       "section": "TALENT",
       "title": "Amaterasu",
-      "static_effects": 13,
+      "static_effects": 17,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases all allies' speed by 118%, hp by 40%, attack by 30%, final damage by 25%, control resistance by 25%, defenses by 30%, and resistance to ignore defense by 20%."
-      ]
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1546481101789208637",
@@ -3828,15 +4017,17 @@
       "title": "Talent Awakening 1: Rinnegan",
       "static_effects": 0,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     },
     {
       "id": "ninja:source_1546481101789208637",
       "section": "SPECIAL_SKILL",
       "title": "Susanoo Arrow",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
-      "permanent_stat_clauses_pending": []
+      "permanent_stat_clauses_pending": [],
+      "permanent_fragments_pending": []
     }
   ],
   "sources": {
@@ -4025,5 +4216,12 @@
     "ninjas/Supporter/Orochimaru (Akatsuki)/manifest.json": "ab708aa4937f17e8bbb6ae666057f407cf3187bf61b58f731590516701ec6a43",
     "ninjas/Assaulter/Sasuke (Taka)/manifest.json": "261dbdf5a9d4276464a8d4c993d33203af1e318429c4569a6781e383c0ce4889"
   },
+  "semantic_issues": [
+    {
+      "id": "ninja:source_1351939089397710938",
+      "source_text": "Immune to 10% enemy attack, 55% control rate, 150% rate, chaos, charm, and death seed.",
+      "fragment": "150% rate"
+    }
+  ],
   "policy": "Preserve original sources; static-first; unknown combat explicitly pending; immutable Intake."
 }

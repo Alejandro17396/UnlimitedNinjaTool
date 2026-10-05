@@ -22,6 +22,8 @@ pub enum AccessorySearchScope {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct NinjaGeneratorQuery {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub opponent: Option<OpponentScope>,
     pub ninjas: NinjaPool,
     pub equipment: EquipmentPool,
     pub accessories: AccessoryPool,

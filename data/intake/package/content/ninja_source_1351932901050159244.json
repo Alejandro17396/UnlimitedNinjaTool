@@ -32,7 +32,7 @@
     },
     "effects": [
       {
-        "id": "effect:intake:ninja_source_1351932901050159244:671ec98af1b4ac61:1",
+        "id": "effect:intake:ninja_source_1351932901050159244:42be8389834925c4:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -50,14 +50,48 @@
             "operation": "ADD_PERCENT_POINTS",
             "value": 92.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp, 92% speed, 65% damage rate, and 60% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351932901050159244:311f44023e1569f8:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:damage_rate",
             "operation": "ADD_PERCENT_POINTS",
             "value": 65.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp, 92% speed, 65% damage rate, and 60% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351932901050159244:2d8d405bd2fea46f:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:avoid_injury",
@@ -70,7 +104,7 @@
         "source_text": "Increases self agility, chakra, and hp, 92% speed, 65% damage rate, and 60% avoid injury."
       },
       {
-        "id": "effect:intake:ninja_source_1351932901050159244:48c0cfde996271f1:1",
+        "id": "effect:intake:ninja_source_1351932901050159244:3ed52349696d6211:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -95,7 +129,7 @@
         "source_text": "Increases all allies' speed by 116%, and damage rate and avoid injury by 30%."
       },
       {
-        "id": "effect:intake:ninja_source_1351932901050159244:c14a9943fb89fb41:1",
+        "id": "effect:intake:ninja_source_1351932901050159244:8f316a47583536c6:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -221,7 +255,7 @@
         "source_text": "Decreases enemy assaulters' and supporters' attack by 25%."
       },
       {
-        "id": "effect:intake:ninja_source_1351932901050159244:0104dfa82fa2e6de:1",
+        "id": "effect:intake:ninja_source_1351932901050159244:60e29a3670e33a18:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -239,6 +273,18 @@
             "operation": "ADD_PERCENT_POINTS",
             "value": 150.0,
             "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:wind_bound"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:imprison"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:fury_reduction"
           }
         ],
         "calculation_support": "FULL",
@@ -255,7 +301,58 @@
         "language": "en",
         "provenance": "Intake 1351932901050159244"
       },
-      "effects": [],
+      "effects": [
+        {
+          "id": "effect:intake:ninja_source_1351932901050159244:dccf95facfb6fe33:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "UNSPECIFIED"
+          },
+          "target": {
+            "side": "ALLY",
+            "selection": "ALL",
+            "include_self": true
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30.0,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Increases all allies' attack by 30%, and aid rate by 40%."
+        },
+        {
+          "id": "effect:intake:ninja_source_1351932901050159244:e7c99a4a0d8f1fc2:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "UNSPECIFIED"
+          },
+          "target": {
+            "side": "ALLY",
+            "selection": "ALL",
+            "include_self": true
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:aid_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 40.0,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Increases all allies' attack by 30%, and aid rate by 40%."
+        }
+      ],
       "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
       "id": "skill:ninja_source_1351932901050159244:1"
     }
@@ -274,11 +371,37 @@
         {
           "type": "ADD_EFFECT_GROUP",
           "group_id": "group:ninja_source_1351932901050159244:aw1",
-          "effects": []
+          "effects": [
+            {
+              "id": "effect:intake:ninja_source_1351932901050159244:1858e7038d34dbc3:1",
+              "trigger": "ON_DEATH",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "INSTANT"
+              },
+              "target": {
+                "side": "ENEMY",
+                "selection": "RANDOM",
+                "quantity": 1
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "DEAL_DAMAGE",
+                  "basis": "PRIMARY_ATTACK",
+                  "coefficient": 100.0,
+                  "damage_type": "PIERCE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Upon death, deals 100% penetration damage to 1 random enemy."
+            }
+          ]
         }
       ]
     }
   ],
+  "gender": "MALE",
   "catalogue_identity": {
     "namespace": "discord-role-thread",
     "key": "1351932901050159244"

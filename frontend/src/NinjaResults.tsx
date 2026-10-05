@@ -509,6 +509,22 @@ function ViewResults({
             content: (
               <>
                 <p className="muted">{t("ebSummaryHint")}</p>
+                {!!result.defensive_equivalences?.length && (
+                  <section>
+                    <h3>{t("nbDefensiveEquivalences")}</h3>
+                    <ul>
+                      {result.defensive_equivalences.map((e, i) => (
+                        <li key={i}>
+                          {e.source}: CC Resistance +{e.value}% ·{" "}
+                          {e.enemy_scope} ·{" "}
+                          {t(
+                            e.counted ? "nbDefenseCounted" : "nbDefenseScoped",
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
                 <DataTable
                   rows={result.summary}
                   columns={contributionColumns}

@@ -32,7 +32,7 @@
     },
     "effects": [
       {
-        "id": "effect:intake:ninja_source_1351941695708594207:db2bdb0cd8cc085b:1",
+        "id": "effect:intake:ninja_source_1351941695708594207:a98bf59c19aea5f6:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -64,21 +64,72 @@
             "operation": "ADD_PERCENT_POINTS",
             "value": 60.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, force, and hp (60%), 86% speed, 65% damage rate, and 65% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351941695708594207:4a2b624fe296995b:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:speed",
             "operation": "ADD_PERCENT_POINTS",
             "value": 86.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, force, and hp (60%), 86% speed, 65% damage rate, and 65% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351941695708594207:5a2da07252a32370:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:damage_rate",
             "operation": "ADD_PERCENT_POINTS",
             "value": 65.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, force, and hp (60%), 86% speed, 65% damage rate, and 65% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351941695708594207:9de6cb776f7f9877:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:avoid_injury",
@@ -91,7 +142,7 @@
         "source_text": "Increases self agility, force, and hp (60%), 86% speed, 65% damage rate, and 65% avoid injury."
       },
       {
-        "id": "effect:intake:ninja_source_1351941695708594207:aeae9bdfa38318b7:1",
+        "id": "effect:intake:ninja_source_1351941695708594207:6f4e597a51bb9061:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -116,7 +167,7 @@
         "source_text": "Increases all allies' speed by 112%, and hp by 40%."
       },
       {
-        "id": "effect:intake:ninja_source_1351941695708594207:6ad46e8996e208f0:1",
+        "id": "effect:intake:ninja_source_1351941695708594207:d09e2d1f46c1e152:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -141,7 +192,7 @@
         "source_text": "Increases all allies' speed by 112%, and hp by 40%."
       },
       {
-        "id": "effect:intake:ninja_source_1351941695708594207:ee1fe0abc4bb4973:1",
+        "id": "effect:intake:ninja_source_1351941695708594207:b60c1f4e3746ce68:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -159,7 +210,7 @@
         "actions": [
           {
             "type": "MODIFY_STAT",
-            "stat_id": "stat:chakra",
+            "stat_id": "stat:healing_rate",
             "operation": "ADD_PERCENT_POINTS",
             "value": 40.0,
             "stacking_rule": "ADDITIVE"
@@ -169,7 +220,7 @@
         "source_text": "Increases ally water chakra allies' heal rate by 40%, avoid injury rate by 40%, and attack by 30%."
       },
       {
-        "id": "effect:intake:ninja_source_1351941695708594207:f9d76d696ff7823c:1",
+        "id": "effect:intake:ninja_source_1351941695708594207:8c2b71ff7abdd02a:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -197,7 +248,7 @@
         "source_text": "Increases ally water chakra allies' heal rate by 40%, avoid injury rate by 40%, and attack by 30%."
       },
       {
-        "id": "effect:intake:ninja_source_1351941695708594207:a9409531e00fc842:1",
+        "id": "effect:intake:ninja_source_1351941695708594207:cdfedccae2d35b5e:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -225,7 +276,7 @@
         "source_text": "Increases ally water chakra allies' heal rate by 40%, avoid injury rate by 40%, and attack by 30%."
       },
       {
-        "id": "effect:intake:ninja_source_1351941695708594207:a28f041fcec0a4cc:1",
+        "id": "effect:intake:ninja_source_1351941695708594207:c46e774e8598e216:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -243,17 +294,28 @@
         "actions": [
           {
             "type": "MODIFY_STAT",
-            "stat_id": "stat:power",
+            "stat_id": "stat:dot_damage",
             "operation": "ADD_PERCENT_POINTS",
             "value": 30.0,
-            "stacking_rule": "ADDITIVE"
+            "stacking_rule": "ADDITIVE",
+            "dot_types": [
+              "status:poison",
+              "status:ignite",
+              "status:power_loss",
+              "status:orochi_poison",
+              "status:vein_damage",
+              "status:bleed",
+              "status:split",
+              "status:unification",
+              "status:safeguard"
+            ]
           }
         ],
         "calculation_support": "FULL",
         "source_text": "Increases ally vanguard's DoT damage by 30% (Poison/ Ignite/ Power Loss/ Orochi Poison/ Vein Damage/ Bleed/ Split/ Unification/ Safeguard)."
       },
       {
-        "id": "effect:intake:ninja_source_1351941695708594207:59fd32a3bdab0d25:1",
+        "id": "effect:intake:ninja_source_1351941695708594207:44e75e5b8071f06a:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -270,16 +332,36 @@
         "actions": [
           {
             "type": "MODIFY_STAT",
-            "stat_id": "stat:chakra",
-            "operation": "ADD_PERCENT_POINTS",
-            "value": -40.0,
-            "stacking_rule": "ADDITIVE"
-          },
-          {
-            "type": "MODIFY_STAT",
             "stat_id": "stat:avoid_injury",
             "operation": "ADD_PERCENT_POINTS",
             "value": -40.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases fire chakra enemies' avoid injury rate by 40%, and control resistance by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351941695708594207:707a59813717d541:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL",
+          "natures": [
+            "FIRE"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
             "stacking_rule": "ADDITIVE"
           }
         ],
@@ -318,7 +400,63 @@
         "source_text": "Decreases enemies' attack and damage rate by 30%."
       },
       {
-        "id": "effect:intake:ninja_source_1351941695708594207:5986c07deb9dac78:1",
+        "id": "effect:intake:ninja_source_1351941695708594207:2fb7897a30ecb3cb:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:physical_defense_shield",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 70.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' P.DEF shield by 70%, and self defenses by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351941695708594207:c247e9437b4677e5:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:physical_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:strategy_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' P.DEF shield by 70%, and self defenses by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351941695708594207:403d3b89173b0ce5:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -343,6 +481,18 @@
             "operation": "ADD_PERCENT_POINTS",
             "value": 150.0,
             "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:freeze"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:death_seed"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:weakened_state"
           }
         ],
         "calculation_support": "FULL",
@@ -359,7 +509,31 @@
         "language": "en",
         "provenance": "https://discord.com/channels/606786856411201566/1351941695708594207/1354149241810845698"
       },
-      "effects": [],
+      "effects": [
+        {
+          "id": "effect:intake:ninja_source_1351941695708594207:e34e8fca370d81f3:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "INSTANT"
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "DEAL_DAMAGE",
+              "basis": "PHYSICAL_ATTACK",
+              "coefficient": 50.0,
+              "damage_type": "PIERCE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Deals 50% physical penetration damage."
+        }
+      ],
       "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
       "id": "skill:ninja_source_1351941695708594207:1"
     }
@@ -383,14 +557,7 @@
       ]
     }
   ],
-  "editorial_notes": [
-    {
-      "field": "effects",
-      "source": "Intake + user import policy, 2026-10-03",
-      "validation": "Source retained; pending mechanics excluded from static totals",
-      "note": "These source clauses require additional representation. Their supported contributions are structured; remaining target/stat semantics stay documented and are excluded from static totals: Increases all allies' P.DEF shield by 70%, and self defenses by 30%."
-    }
-  ],
+  "gender": "MALE",
   "biography": "Chojuro once served as the Fifth Mizukage, Mei Terumi's bodyguard. He is Kirigakure's kenjutsu genius, shy personality, clear minded, and great battle tactics, he is one of the last Seven Ninja Swordsmen of the Mist.",
   "catalogue_identity": {
     "namespace": "discord-role-thread",

@@ -4,6 +4,7 @@ use serde_json::json;
 
 fn actor(id: &str, team: &str, nature: Nature) -> Actor {
     Actor {
+        gender: None,
         actor_id: id.into(),
         team: team.into(),
         character_id: "ninja:test".into(),
@@ -130,6 +131,8 @@ fn equipment_stage_stats_and_bonuses_are_resolved_without_inventing_r1() {
 }
 fn ninja(effects: Vec<Effect>) -> NinjaDefinition {
     NinjaDefinition {
+        gender: None,
+        character_group_ids: vec![],
         schema_version: "0.3".into(),
         id: "ninja:test".into(),
         name: "Test".into(),

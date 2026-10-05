@@ -113,6 +113,7 @@ pub struct EquipmentBuildResult {
 /// An internal contribution recipient, never a Ninja definition. Filters are gated by `grant_effects`.
 pub(crate) fn unbound_wearer(kind: &str) -> Actor {
     Actor {
+        gender: None,
         actor_id: format!("{kind}:wearer").as_str().into(),
         team: "wearer".into(),
         character_id: format!("{kind}:unbound").as_str().into(),

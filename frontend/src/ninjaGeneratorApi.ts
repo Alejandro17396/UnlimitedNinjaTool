@@ -15,6 +15,7 @@ import type {
   SavedSlot,
   PiecePreview,
   BonusStatus,
+  OpponentScope,
 } from "./api";
 export interface CertifiedCount {
   status: "EXACT" | "PENDING" | "NOT_CERTIFIED" | "INCOMPLETE";
@@ -48,6 +49,7 @@ export interface NinjaGeneratorOptions {
  * into explicit pools before anything combinatorial is prepared, and the search keeps them.
  */
 export interface NinjaQuery {
+  opponent?: OpponentScope | null;
   ninjas: {
     source: CandidateSource;
     /** Empty: any role. */

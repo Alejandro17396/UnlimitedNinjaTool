@@ -968,7 +968,22 @@ export interface SemanticResult {
  * static talent effects with the target they reach. Rust decides every match; these are shapes.
  */
 export type TargetSide = "SELF" | "ALLY" | "ENEMY";
+export interface OpponentScope {
+  gender?: "MALE" | "FEMALE" | null;
+  role: string | null;
+  nature: string | null;
+}
+export interface DefensiveEquivalence {
+  source: string;
+  value: number;
+  enemy_scope: string;
+  enemy_target: Record<string, unknown>;
+  universal: boolean;
+  counted: boolean;
+}
 export interface NinjaTarget {
+  gender?: "MALE" | "FEMALE" | null;
+  opponent?: OpponentScope | null;
   side: TargetSide;
   /** Only for "allies of a Nature". */
   nature: string | null;
@@ -987,6 +1002,7 @@ export interface NinjaEffectCriterion {
   value: number;
 }
 export interface NinjaQuery {
+  immunities?: string[];
   /** Exact awakening stage the effects are resolved at; null means every stage. */
   stage: string | null;
   match_mode: MatchMode;
@@ -994,6 +1010,8 @@ export interface NinjaQuery {
   effects: NinjaEffectCriterion[];
 }
 export interface NinjaFilterTarget {
+  gender?: "MALE" | "FEMALE" | null;
+  opponent?: OpponentScope | null;
   id: string;
   side: TargetSide;
   nature: string | null;
@@ -1002,6 +1020,7 @@ export interface NinjaFilterTarget {
   stat_ids: string[];
 }
 export interface NinjaFilterOptions {
+  immunities?: { code: string; label: string }[];
   attributes: { code: string; label: string }[];
   targets: NinjaFilterTarget[];
   stages: { stage: string; label: string }[];
@@ -1187,6 +1206,7 @@ export const savedAccessoryApi = savedApi<AccessoryLoadout>("accessory");
 export type NatureCode =
   "NONE" | "FIRE" | "WATER" | "EARTH" | "WIND" | "THUNDER";
 export interface NinjaProfile {
+  opponent?: OpponentScope | null;
   character_id: string;
   nature: NatureCode;
   /** `BASE` is the Ninja without any awakening. */
@@ -1322,6 +1342,7 @@ export interface AccessoryPart extends BuildPart {
   active_bonuses: AccessoryBuild["active_bonuses"];
 }
 export interface NinjaBuild {
+  defensive_equivalences?: DefensiveEquivalence[];
   /** `NEEDS_ATTENTION` is about an issue; a partial loadout is still `VALID`. */
   status: "VALID" | "NEEDS_ATTENTION";
   issues: NinjaBuildIssue[];
@@ -1523,6 +1544,7 @@ export interface FormationImmunity {
   scope: "OWN" | "FORMATION";
 }
 export interface FormationMemberResult {
+  defensive_equivalences?: DefensiveEquivalence[];
   member_id: number;
   position: number;
   status: "VALID" | "NEEDS_ATTENTION";

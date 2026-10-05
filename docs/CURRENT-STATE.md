@@ -1,5 +1,66 @@
 # Current state — start here
 
+**2026-10-05 — Second Ninja semantics pass ACCEPTED AND CLOSED for now.**
+The [second audit](reports/2026-10-05-segunda-tanda-ninjas.md) checks each of the original 50
+fragments: 44 resolved (39 automatically, 5 with curated lists), 5 pending ID/membership decisions
+and one insufficient `150% rate`. Gender and group membership are structured per Ninja ID;
+Jinchuriki has precisely the five confirmed members. Enemy Attack immunity is bearer-local,
+Penetration Resistance is multiplicative, Special Crit/Block are separate stats, and Counter/Aid
+use the confirmed rules. Attacked cleanse events retain permanent immunities separately.
+The full 81-Ninja package is regenerated; all original/source evidence and 104 gear definitions
+remain intact, 34 real Chakra actions remain and false Chakra stays at zero. Miko Shion's
+special-damage reductions and Hayate&Yugao's gender classification are separate decision items.
+No real profiles or running application are updated. Final validation is recorded in the audit.
+The user accepted this pass as sufficiently closed. Do not investigate or resolve its pending
+items in this session or automatically in a continuation; they require a separate user request.
+The regenerated package is validated but **NOT INSTALLED on real profiles**. Do not install it,
+modify profiles, restart, or modify the running application without subsequent authorization.
+Validation: Rust 697 passed / 15 existing ignored; Python 81 passed; frontend 439 passed,
+with 23 targeted tests repeated on the final package; Clippy, TypeScript and build passed.
+An isolated import and byte-identical repeated import passed. Original/source text remains intact.
+
+The six pending fragments retain the audit's exact decisions:
+
+- #25 **Pain Animal Path**: 150% rate no identifica la estadística; no se presume Reflect Resistance.
+- #33 **Kawaki**: Yasaka Itachi no figura en los 81 ninjas; la lista conserva sus cinco miembros inequívocos.
+- #35 **Uzumaki Kushina (Summer)**: Falta confirmar qué versiones de Naruto cuenta el juego.
+- #37 **Kyūbi Minato**: Falta confirmar qué versiones de Kushina cuenta el juego.
+- #38 **Kyūbi Minato**: Falta confirmar qué versiones de Naruto cuenta el juego.
+- #42 **Indra&Ashura**: Falta confirmar si 7th Hokage & Final Sasuke corresponde a 7th hokage & shadow.
+
+Separate decision items retain the audit's exact findings:
+
+- **Miko Shion**: Reducción explícita de daño recibido S.Crit/S.Block por rol. Falta confirmar si se unifica con Resistance o si conserva la identidad Damage Resistance ya existente para S.Block. No se fusiona silenciosamente. Fuente: `Reduces s.block damage received by vanguard/assaulters/supporters by 15/20/25%.`
+- **Miko Shion**: Reducción explícita de daño recibido S.Crit/S.Block por rol. Falta confirmar si se unifica con Resistance o si conserva la identidad Damage Resistance ya existente para S.Block. No se fusiona silenciosamente. Fuente: `Reduces s.crit damage received by vanguard/assaulters/supporters by 10/15/20%.`
+- **Hayate&Yugao**: Ninja doble con integrantes de géneros diferentes. Clasificación de juego no confirmada: gender ausente y no satisface MALE/FEMALE hasta decisión.
+
+Closure scope review: the user explicitly authorized one combined closure commit of both
+validated Ninja semantics passes, including first-pass Chakra/CC normalization, defensive CC
+equivalences, second-pass mechanics/selectors, regenerated catalogue, historical audits and
+regressions. Closure commit message: `fix(catalogue): close validated ninja semantics passes`
+(resolve the full hash with Git). The existing validation is accepted; do not rerun the full
+suite for this closure. Pending decisions remain unchanged. The package is still NOT INSTALLED
+on real profiles, and the running application has not been modified or restarted. No further
+development follows this commit; wait for a separate user request.
+
+The first pass below remains a historical validation record.
+
+**2026-10-05 — Ninja catalogue semantics correction.**
+User-approved parser/model corrections and full 81-Ninja regeneration are recorded in
+[the before/after audit](reports/2026-10-05-correccion-semantica-ninjas.md).
+Nature-qualified Chakra is separated from the actual Chakra stat; inactive Nature is NONE.
+Compound modifiers, role ellipses, CC translations, categorical immunities, shield points,
+Crit Damage Resistance, Continuous Recovery and typed DoT Damage are structured at conversion.
+Enemy Control Rate remains literal and the shared engine derives defensive CC once, retaining
+opponent qualifiers. Builders and the Ninja Generator expose optional opponent role/nature;
+Advanced Filters expose scoped CC and categorical immunities. Formation Generator is still future work.
+Ambiguous/new families remain explicit in `report.json.semantic_issues` and the audit for decision.
+Validation: Rust 688 passed / 15 existing ignored measurements, frontend 438 passed, Python 70
+passed; Clippy/fmt, TypeScript, Prettier and production frontend build passed. All 81 Ninjas are
+evaluated across their available awakenings and six Natures. The package validates normally and
+its installation/repeat were tested on an isolated catalogue copy. Live profiles were not updated.
+Historical accepted milestone notes below are unchanged.
+
 **2026-10-05 — Collections / Generation Pools ACCEPTED AND CLOSED.**
 Continued Sonnet's work from `5a54add` on `feat/milestone-1-rust-core`.
 Closure commit: `feat(collections): add generation pools` (resolve the full hash with Git).

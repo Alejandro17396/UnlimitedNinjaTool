@@ -21,6 +21,8 @@ pub use engine::ninja_filter::NinjaSemanticQuery;
 /// A selectable target of an effect criterion, with the stats some Ninja gives it statically.
 #[derive(Debug, Clone, Serialize)]
 pub struct FilterTargetDto {
+    pub gender: Option<Gender>,
+    pub opponent: Option<OpponentScope>,
     /// `SELF`, `ALLY`, `ALLY:FIRE`, `ENEMY`.
     pub id: String,
     pub side: Side,
@@ -33,6 +35,7 @@ pub struct FilterTargetDto {
 /// What the Advanced Filters of the Ninja selector may offer, all of it read from the catalogue.
 #[derive(Debug, Clone, Serialize)]
 pub struct NinjaFilterOptionsDto {
+    pub immunities: Vec<CodeDto>,
     /// The registered attributes a criterion can compare.
     pub attributes: Vec<CodeDto>,
     pub targets: Vec<FilterTargetDto>,
@@ -43,13 +46,29 @@ pub struct NinjaFilterOptionsDto {
 }
 
 fn target_label(scope: &TargetScope) -> String {
-    match (scope.side, scope.nature) {
+    let label: String = match (scope.side, scope.nature) {
         (Side::Self_, _) => "Self".into(),
         (Side::Ally, None) => "All allies".into(),
         (Side::Ally, Some(nature)) => {
             format!("Allies · {}", presentation::label(&enum_text(&nature)))
         }
         (Side::Enemy, _) => "All enemies".into(),
+    };
+    let label = scope
+        .gender
+        .map(|g| format!("{label} · {g:?}"))
+        .unwrap_or(label);
+    if let Some(o) = scope.opponent {
+        let qualifiers: Vec<_> = o
+            .role
+            .map(|r| presentation::label(&enum_text(&r)))
+            .into_iter()
+            .chain(o.nature.map(|n| presentation::label(&enum_text(&n))))
+            .chain(o.gender.map(|g| presentation::label(&enum_text(&g))))
+            .collect();
+        format!("{label} · CC vs enemies · {}", qualifiers.join(" / "))
+    } else {
+        label
     }
 }
 fn ninjas(snapshot: &CatalogueSnapshot) -> Vec<&NinjaDefinition> {
@@ -74,6 +93,8 @@ pub fn ninja_filter_options(
         .targets
         .iter()
         .map(|(scope, stats)| FilterTargetDto {
+            gender: scope.gender,
+            opponent: scope.opponent,
             id: scope.id(),
             side: scope.side,
             nature: scope.nature,
@@ -94,6 +115,23 @@ pub fn ninja_filter_options(
         )
     });
     Ok(NinjaFilterOptionsDto {
+        immunities: ninjas(&snapshot)
+            .iter()
+            .flat_map(|n| {
+                engine::available_awakening_stages(n)
+                    .unwrap_or_default()
+                    .into_iter()
+                    .flat_map(|stage| categorical_immunities(n, &stage).unwrap_or_default())
+            })
+            .collect::<std::collections::BTreeSet<_>>()
+            .into_iter()
+            .map(|id| CodeDto {
+                label: presentation::label(
+                    id.trim_start_matches("mechanic:").to_uppercase().as_str(),
+                ),
+                code: id,
+            })
+            .collect(),
         attributes: AttributeFamily::ALL.iter().map(code_of).collect(),
         targets,
         stages: catalogue

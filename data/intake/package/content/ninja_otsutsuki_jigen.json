@@ -774,5 +774,6 @@
     "The Stats Card biography is not recorded."
   ],
   "rating": "SR",
-  "catalog_source": "Other"
+  "catalog_source": "Other",
+  "gender": "MALE"
 }

@@ -32,7 +32,7 @@
     },
     "effects": [
       {
-        "id": "effect:intake:ninja_source_1373338905251938404:8b87ab49135e5ac4:1",
+        "id": "effect:intake:ninja_source_1373338905251938404:b7eb66451b1a1419:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -64,21 +64,72 @@
             "operation": "ADD_PERCENT_POINTS",
             "value": 60.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1373338905251938404:265e879b7d10d612:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:speed",
             "operation": "ADD_PERCENT_POINTS",
             "value": 93.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1373338905251938404:e10a0cab61951cb1:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:damage_rate",
             "operation": "ADD_PERCENT_POINTS",
             "value": 75.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1373338905251938404:a620cca17e74be86:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:avoid_injury",
@@ -91,7 +142,7 @@
         "source_text": "Increases self agility, chakra, and hp (60%), 93% speed, 75% damage rate, and 75% avoid injury."
       },
       {
-        "id": "effect:intake:ninja_source_1373338905251938404:26f34f1625a0eac7:1",
+        "id": "effect:intake:ninja_source_1373338905251938404:3a6206386d88ae48:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -116,7 +167,7 @@
         "source_text": "Increases all allies' speed by 118%, hp by 40%, attack by 25%, final damage reduction by 35%, and resistance to ignore defense by 30%."
       },
       {
-        "id": "effect:intake:ninja_source_1373338905251938404:4296e8fd11e923d5:1",
+        "id": "effect:intake:ninja_source_1373338905251938404:246a2517fddaa7fe:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -141,7 +192,7 @@
         "source_text": "Increases all allies' speed by 118%, hp by 40%, attack by 25%, final damage reduction by 35%, and resistance to ignore defense by 30%."
       },
       {
-        "id": "effect:intake:ninja_source_1373338905251938404:3e8378d5f57510ea:1",
+        "id": "effect:intake:ninja_source_1373338905251938404:b7d38fd306c5d1d8:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -166,7 +217,7 @@
         "source_text": "Increases all allies' speed by 118%, hp by 40%, attack by 25%, final damage reduction by 35%, and resistance to ignore defense by 30%."
       },
       {
-        "id": "effect:intake:ninja_source_1373338905251938404:1d2394e3fe908b5d:1",
+        "id": "effect:intake:ninja_source_1373338905251938404:8b71fb266242c3d5:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -191,7 +242,32 @@
         "source_text": "Increases all allies' speed by 118%, hp by 40%, attack by 25%, final damage reduction by 35%, and resistance to ignore defense by 30%."
       },
       {
-        "id": "effect:intake:ninja_source_1373338905251938404:80835cd200dc3e68:1",
+        "id": "effect:intake:ninja_source_1373338905251938404:8876134e85f51413:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:resistance_to_ignore_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 118%, hp by 40%, attack by 25%, final damage reduction by 35%, and resistance to ignore defense by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1373338905251938404:0b5251afaff9781e:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -211,13 +287,6 @@
         "actions": [
           {
             "type": "MODIFY_STAT",
-            "stat_id": "stat:chakra",
-            "operation": "ADD_PERCENT_POINTS",
-            "value": 25.0,
-            "stacking_rule": "ADDITIVE"
-          },
-          {
-            "type": "MODIFY_STAT",
             "stat_id": "stat:control_resistance",
             "operation": "ADD_PERCENT_POINTS",
             "value": 25.0,
@@ -228,7 +297,7 @@
         "source_text": "Increases water, fire, and earth chakra allies' control resistance by 25%."
       },
       {
-        "id": "effect:intake:ninja_source_1373338905251938404:fa10724614fa73af:1",
+        "id": "effect:intake:ninja_source_1373338905251938404:4530e6a674f9db7a:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -256,7 +325,34 @@
         "source_text": "Decreases enemy vanguard's and assaulters' attack by 30%, and supporters' by 40%."
       },
       {
-        "id": "effect:intake:ninja_source_1373338905251938404:bcc7a6f5af2a7348:1",
+        "id": "effect:intake:ninja_source_1373338905251938404:e78e9daad2030fd9:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL",
+          "roles": [
+            "SUPPORT"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -40.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemy vanguard's and assaulters' attack by 30%, and supporters' by 40%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1373338905251938404:83b1d72bca65de1a:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -280,7 +376,7 @@
         "source_text": "Decreases all enemies' damage rate by 50%, and punch rate by 40%."
       },
       {
-        "id": "effect:intake:ninja_source_1373338905251938404:92284a6cb6d75228:1",
+        "id": "effect:intake:ninja_source_1373338905251938404:6853a9a923fd58b5:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -304,7 +400,7 @@
         "source_text": "Decreases all enemies' damage rate by 50%, and punch rate by 40%."
       },
       {
-        "id": "effect:intake:ninja_source_1373338905251938404:05f89434ebbf2ab4:1",
+        "id": "effect:intake:ninja_source_1373338905251938404:fe52d5cf48009bfb:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -322,6 +418,29 @@
             "operation": "ADD_PERCENT_POINTS",
             "value": 30.0,
             "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:penetration_damage_resistance",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 20.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:fury_reduction"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:charm"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:weakened_state"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:death_seed"
           }
         ],
         "calculation_support": "FULL",
@@ -364,14 +483,10 @@
       ]
     }
   ],
-  "editorial_notes": [
-    {
-      "field": "effects",
-      "source": "Intake + user import policy, 2026-10-03",
-      "validation": "Source retained; pending mechanics excluded from static totals",
-      "note": "These source clauses require additional representation. Their supported contributions are structured; remaining target/stat semantics stay documented and are excluded from static totals: Increases all allies' speed by 118%, hp by 40%, attack by 25%, final damage reduction by 35%, and resistance to ignore defense by 30%."
-    }
+  "character_group_ids": [
+    "group:ninja:awakened_mitsuki"
   ],
+  "gender": "MALE",
   "biography": "I'll decide my own affairs!",
   "catalogue_identity": {
     "namespace": "discord-role-thread",

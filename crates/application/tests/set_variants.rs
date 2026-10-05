@@ -132,6 +132,10 @@ fn target_labels_preserve_filters_without_inventing_selection() -> AppResult<()>
         ),
         (json!({"side":"ENEMY","selection":"ALL"}), "All enemies"),
         (
+            json!({"side":"ENEMY","selection":"ALL","genders":["FEMALE"]}),
+            "All enemies; Genders: Female",
+        ),
+        (
             json!({"side":"ALLY","selection":"ALL","include_self":false}),
             "All allies except self",
         ),
@@ -147,6 +151,31 @@ fn target_labels_preserve_filters_without_inventing_selection() -> AppResult<()>
         doc["talent"]["effects"][0]["target"] = target;
         let dto = player(&parse_content(&doc.to_string())?, &pack.snapshot().stats)?;
         assert_eq!(dto.effects[0].target, expected);
+    }
+    Ok(())
+}
+
+#[test]
+fn immunity_to_super_dodge_is_presented_as_offensive_bypass_not_granted_protection() -> AppResult<()>
+{
+    let pack = reference_catalogue()?;
+    let mut doc: Value = serde_json::from_str(&pack.documents()[0])?;
+    for (mechanic, expected) in [
+        (
+            "mechanic:super_dodge",
+            "Immunity · Bypass enemy Super Dodge",
+        ),
+        (
+            "mechanic:s_super_dodge",
+            "Immunity · Bypass enemy S-Super Dodge",
+        ),
+        ("mechanic:freeze", "Immunity · Freeze"),
+    ] {
+        doc["talent"]["effects"][0]["actions"] =
+            json!([{"type":"ADD_IMMUNITY","mechanic_id":mechanic}]);
+        let dto = player(&parse_content(&doc.to_string())?, &pack.snapshot().stats)?;
+        assert_eq!(dto.effects[0].effect, expected);
+        assert!(dto.effects[0].status_help.is_none());
     }
     Ok(())
 }

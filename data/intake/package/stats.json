@@ -194,9 +194,12 @@
     },
     {
       "id": "stat:healing_rate",
-      "display_name": "Healing Rate",
+      "display_name": "Continuous Recovery",
       "kind": "RATE_STAT",
-      "aliases": []
+      "aliases": [
+        "Healing Rate",
+        "Heal Rate"
+      ]
     },
     {
       "id": "stat:crit_resistance",
@@ -211,13 +214,89 @@
       "aliases": []
     },
     {
-      "id": "stat:dodge_rate",
-      "display_name": "Dodge Rate",
+      "id": "stat:physical_defense_shield",
+      "display_name": "Physical Defense Shield",
       "kind": "RATE_STAT"
+    },
+    {
+      "id": "stat:strategy_defense_shield",
+      "display_name": "Strategy Defense Shield",
+      "kind": "RATE_STAT"
+    },
+    {
+      "id": "stat:crit_damage_resistance",
+      "display_name": "Crit Damage Resistance",
+      "kind": "RATE_STAT"
+    },
+    {
+      "id": "stat:dot_damage",
+      "display_name": "DoT Damage",
+      "kind": "RATE_STAT"
+    },
+    {
+      "id": "stat:penetration_damage",
+      "display_name": "Penetration Damage",
+      "kind": "RATE_STAT",
+      "aliases": [
+        "Pierce Damage"
+      ]
+    },
+    {
+      "id": "stat:penetration_damage_resistance",
+      "display_name": "Penetration Damage Resistance",
+      "kind": "RATE_STAT",
+      "aliases": [
+        "Resistance to Penetration",
+        "Resistance to Penetration Damage",
+        "Pierce Damage Resistance"
+      ]
+    },
+    {
+      "id": "stat:s_crit",
+      "display_name": "Special Crit",
+      "kind": "RATE_STAT",
+      "aliases": [
+        "S.Crit",
+        "S. Crit"
+      ]
+    },
+    {
+      "id": "stat:s_crit_resistance",
+      "display_name": "Special Crit Resistance",
+      "kind": "RATE_STAT",
+      "aliases": [
+        "S.Crit Resistance",
+        "S. Crit Resistance"
+      ]
     },
     {
       "id": "stat:s_block",
       "display_name": "S.Block",
+      "kind": "RATE_STAT",
+      "aliases": [
+        "Special Block",
+        "S. Block"
+      ]
+    },
+    {
+      "id": "stat:s_block_resistance",
+      "display_name": "Special Block Resistance",
+      "kind": "RATE_STAT",
+      "aliases": [
+        "S.Block Resistance",
+        "S. Block Resistance"
+      ]
+    },
+    {
+      "id": "stat:counter_rate",
+      "display_name": "Counter Rate",
+      "kind": "RATE_STAT",
+      "aliases": [],
+      "normal_cap": 90
+    },
+    {
+      "id": "stat:dodge_rate",
+      "display_name": "Dodge Rate",
       "kind": "RATE_STAT"
     },
     {
@@ -272,6 +351,18 @@
       "to": "stat:hp",
       "type": "CONTRIBUTES_TO",
       "formula_status": "UNKNOWN"
+    },
+    {
+      "from": "stat:physical_defense_shield",
+      "to": "stat:physical_defense",
+      "type": "SHIELD_REFERENCE_DEFENSE",
+      "formula_status": "UNKNOWN"
+    },
+    {
+      "from": "stat:strategy_defense_shield",
+      "to": "stat:strategy_defense",
+      "type": "SHIELD_REFERENCE_DEFENSE",
+      "formula_status": "UNKNOWN"
     }
   ],
   "display_groups": [
@@ -289,7 +380,8 @@
       "id": "status:wind_release",
       "display_name": "Wind Release",
       "aliases": [
-        "Wind Escape"
+        "Wind Escape",
+        "Shield"
       ],
       "removal_policy": "UNCLEANSABLE",
       "default_magnitude": 10,
@@ -903,7 +995,9 @@
       "mechanics": [
         {
           "type": "DAMAGE_OVER_TIME",
-          "bypasses": []
+          "bypasses": [],
+          "basis": "PRIMARY_ATTACK",
+          "timing": "BEFORE_AFFECTED_ACTION"
         }
       ]
     },
@@ -916,7 +1010,9 @@
       "mechanics": [
         {
           "type": "DAMAGE_OVER_TIME",
-          "bypasses": []
+          "bypasses": [],
+          "basis": "PRIMARY_ATTACK",
+          "timing": "BEFORE_AFFECTED_ACTION"
         }
       ]
     },
@@ -929,7 +1025,9 @@
       "mechanics": [
         {
           "type": "DAMAGE_OVER_TIME",
-          "bypasses": []
+          "bypasses": [],
+          "basis": "PRIMARY_ATTACK",
+          "timing": "BEFORE_AFFECTED_ACTION"
         }
       ]
     },
@@ -942,7 +1040,9 @@
       "mechanics": [
         {
           "type": "DAMAGE_OVER_TIME",
-          "bypasses": []
+          "bypasses": [],
+          "basis": "PRIMARY_ATTACK",
+          "timing": "BEFORE_AFFECTED_ACTION"
         }
       ]
     },
@@ -955,7 +1055,9 @@
       "mechanics": [
         {
           "type": "DAMAGE_OVER_TIME",
-          "bypasses": []
+          "bypasses": [],
+          "basis": "PRIMARY_ATTACK",
+          "timing": "BEFORE_AFFECTED_ACTION"
         }
       ]
     },
@@ -968,7 +1070,9 @@
       "mechanics": [
         {
           "type": "DAMAGE_OVER_TIME",
-          "bypasses": []
+          "bypasses": [],
+          "basis": "PRIMARY_ATTACK",
+          "timing": "BEFORE_AFFECTED_ACTION"
         }
       ]
     },
@@ -981,7 +1085,9 @@
       "mechanics": [
         {
           "type": "DAMAGE_OVER_TIME",
-          "bypasses": []
+          "bypasses": [],
+          "basis": "PRIMARY_ATTACK",
+          "timing": "BEFORE_AFFECTED_ACTION"
         }
       ]
     },
@@ -994,7 +1100,9 @@
       "mechanics": [
         {
           "type": "DAMAGE_OVER_TIME",
-          "bypasses": []
+          "bypasses": [],
+          "basis": "PRIMARY_ATTACK",
+          "timing": "BEFORE_AFFECTED_ACTION"
         }
       ]
     },
@@ -1007,7 +1115,9 @@
       "mechanics": [
         {
           "type": "DAMAGE_OVER_TIME",
-          "bypasses": []
+          "bypasses": [],
+          "basis": "PRIMARY_ATTACK",
+          "timing": "BEFORE_AFFECTED_ACTION"
         }
       ]
     },
@@ -1020,7 +1130,9 @@
       "mechanics": [
         {
           "type": "DAMAGE_OVER_TIME",
-          "bypasses": []
+          "bypasses": [],
+          "basis": "PRIMARY_ATTACK",
+          "timing": "BEFORE_AFFECTED_ACTION"
         }
       ]
     },
@@ -1033,7 +1145,9 @@
       "mechanics": [
         {
           "type": "DAMAGE_OVER_TIME",
-          "bypasses": []
+          "bypasses": [],
+          "basis": "PRIMARY_ATTACK",
+          "timing": "BEFORE_AFFECTED_ACTION"
         }
       ]
     },
@@ -1049,8 +1163,184 @@
           "bypasses": [
             "DOT_REDUCTION_BLOODLINES",
             "DEFENSE_SHIELDS"
-          ]
+          ],
+          "basis": "PRIMARY_ATTACK",
+          "timing": "BEFORE_AFFECTED_ACTION"
         }
+      ]
+    },
+    {
+      "id": "status:charm",
+      "display_name": "Charm",
+      "aliases": [],
+      "removal_policy": "UNCLEANSABLE",
+      "default_magnitude": null,
+      "mechanics": [
+        {
+          "type": "CLASSIFICATION",
+          "category": "CC"
+        },
+        {
+          "type": "CLASSIFICATION",
+          "category": "SOURCE_DEPENDENT_CHAOS"
+        }
+      ]
+    }
+  ],
+  "combat_rules": [
+    {
+      "id": "mechanic:enemy_attack_immunity",
+      "stat_ids": [
+        "stat:weaken_enemy_attack"
+      ],
+      "basis": "ENEMY_PRIMARY_ATTACK",
+      "timing": "PER_RECIPIENT",
+      "formula": "enemy_attack * (1 - bearer_immunity / 100)",
+      "rules": [
+        "BEARER_LOCAL",
+        "NOT_ATTACK_REDUCTION_RESISTANCE",
+        "DOES_NOT_DEBUFF_ENEMY"
+      ]
+    },
+    {
+      "id": "mechanic:penetration",
+      "stat_ids": [
+        "stat:penetration_damage",
+        "stat:penetration_damage_resistance"
+      ],
+      "basis": "PRIMARY_ATTACK",
+      "timing": "IMMEDIATE",
+      "formula": "effective_attack * coefficient / 100 * (1 - resistance / 100)",
+      "rules": [
+        "ATTACK_REDUCTION_APPLIES",
+        "NORMAL_DEFENSES_DO_NOT_APPLY",
+        "SUPER_DODGE_CAN_PREVENT",
+        "DISTINCT_FROM_IGNORE_DEFENSE_RESISTANCE"
+      ]
+    },
+    {
+      "id": "mechanic:dot_damage",
+      "stat_ids": [
+        "stat:dot_damage"
+      ],
+      "basis": "PRIMARY_ATTACK",
+      "timing": "BEFORE_AFFECTED_ACTION",
+      "formula": "effective_attack * coefficient / 100",
+      "rules": [
+        "ATTACK_REDUCTION_APPLIES",
+        "DISTINCT_FROM_IMMEDIATE_PENETRATION"
+      ]
+    },
+    {
+      "id": "mechanic:counter_rate",
+      "stat_ids": [
+        "stat:crit_rate",
+        "stat:counter_rate"
+      ],
+      "basis": null,
+      "timing": "ON_CRIT_CHECK",
+      "formula": "max(0, capped_crit - capped_counter)",
+      "rules": [
+        "NORMAL_CAP_90",
+        "EXPLICIT_CAN_EXCEED_CAP_OVERRIDES"
+      ]
+    },
+    {
+      "id": "mechanic:aid",
+      "stat_ids": [
+        "stat:aid_rate"
+      ],
+      "basis": null,
+      "timing": "ON_DAMAGE_RECEIVED",
+      "formula": "remaining_damage = incoming_damage * 0.50; target = remaining_damage * 0.50; helper = remaining_damage * 0.50",
+      "rules": [
+        "ACTIVATION_CHANCE_FROM_AID_RATE",
+        "HELPER_HIGHEST_ABSOLUTE_HP",
+        "HELPER_CAN_BE_TARGET",
+        "HIGHEST_HP_TIE_UNCONFIRMED"
+      ]
+    },
+    {
+      "id": "mechanic:super_dodge_bypass",
+      "stat_ids": [],
+      "basis": null,
+      "timing": "ON_ATTACK",
+      "formula": null,
+      "rules": [
+        "IMMUNE_TO_SUPER_DODGE_IS_OFFENSIVE_BYPASS",
+        "DOES_NOT_GRANT_DEFENSIVE_STATUS",
+        "IMMUNITY_TO_S_SUPER_DODGE_CAN_ENABLE_CONDITIONAL_REMOVAL"
+      ]
+    },
+    {
+      "id": "mechanic:categorical_immunity",
+      "stat_ids": [],
+      "basis": null,
+      "timing": "PERMANENT",
+      "formula": null,
+      "rules": [
+        "ABSOLUTE_FOR_NAMED_STATE",
+        "INDEPENDENT_OF_ATTACKER_CONTROL_RATE",
+        "NOT_CC_RESISTANCE_100"
+      ]
+    },
+    {
+      "id": "mechanic:physical_defense_shield",
+      "stat_ids": [
+        "stat:physical_defense_shield",
+        "stat:physical_defense"
+      ],
+      "basis": "PHYSICAL_DEFENSE",
+      "timing": null,
+      "formula": "shield_percent = base_shield_percent + buff_points",
+      "rules": [
+        "SEPARATE_FROM_NORMAL_DEFENSE",
+        "DIRECT_OR_DOT_PER_SOURCE_MECHANIC",
+        "STICKY_ACID_BYPASSES"
+      ]
+    },
+    {
+      "id": "mechanic:strategy_defense_shield",
+      "stat_ids": [
+        "stat:strategy_defense_shield",
+        "stat:strategy_defense"
+      ],
+      "basis": "STRATEGY_DEFENSE",
+      "timing": null,
+      "formula": "shield_percent = base_shield_percent + buff_points",
+      "rules": [
+        "SEPARATE_FROM_NORMAL_DEFENSE",
+        "DIRECT_OR_DOT_PER_SOURCE_MECHANIC",
+        "STICKY_ACID_BYPASSES"
+      ]
+    },
+    {
+      "id": "mechanic:special_crit",
+      "stat_ids": [
+        "stat:s_crit",
+        "stat:s_crit_resistance"
+      ],
+      "basis": null,
+      "timing": null,
+      "formula": null,
+      "rules": [
+        "SEPARATE_FROM_NORMAL_CRIT_RATE_AND_CRIT_DAMAGE",
+        "RESISTANCE_PERCENTAGE"
+      ]
+    },
+    {
+      "id": "mechanic:special_block",
+      "stat_ids": [
+        "stat:s_block",
+        "stat:s_block_resistance"
+      ],
+      "basis": null,
+      "timing": null,
+      "formula": null,
+      "rules": [
+        "SEPARATE_FROM_NORMAL_BLOCK_RATE_AND_COUNTER_RATE",
+        "RESISTANCE_PERCENTAGE",
+        "DISTINCT_FROM_EXPLICIT_S_BLOCK_DAMAGE_RESISTANCE"
       ]
     }
   ]

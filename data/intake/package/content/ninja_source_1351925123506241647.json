@@ -32,7 +32,7 @@
     },
     "effects": [
       {
-        "id": "effect:intake:ninja_source_1351925123506241647:3855b69f9d2c0f1b:1",
+        "id": "effect:intake:ninja_source_1351925123506241647:70f1e1a19a56d5bc:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -50,14 +50,48 @@
             "operation": "ADD_PERCENT_POINTS",
             "value": 88.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility and chakra, 88% speed, 70% damage rate, and 55% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351925123506241647:695b27b6f922fdce:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:damage_rate",
             "operation": "ADD_PERCENT_POINTS",
             "value": 70.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility and chakra, 88% speed, 70% damage rate, and 55% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351925123506241647:55e1326129f02e11:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:avoid_injury",
@@ -70,7 +104,7 @@
         "source_text": "Increases self agility and chakra, 88% speed, 70% damage rate, and 55% avoid injury."
       },
       {
-        "id": "effect:intake:ninja_source_1351925123506241647:cf4b0323d5b86dfc:1",
+        "id": "effect:intake:ninja_source_1351925123506241647:c2b9843b358f8979:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -94,7 +128,7 @@
         "source_text": "Decreases enemies' speed by 53%, and enemy assaulters' control resistance by 15%."
       },
       {
-        "id": "effect:intake:ninja_source_1351925123506241647:1f2e56615e3b33bf:1",
+        "id": "effect:intake:ninja_source_1351925123506241647:aa64b6ab5183cff2:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -121,7 +155,7 @@
         "source_text": "Decreases enemies' speed by 53%, and enemy assaulters' control resistance by 15%."
       },
       {
-        "id": "effect:intake:ninja_source_1351925123506241647:1f41e243626e832b:1",
+        "id": "effect:intake:ninja_source_1351925123506241647:67eeda59e9cd5432:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -148,7 +182,7 @@
         "source_text": "Decreases enemy supporters' physical defense by 30%, and vanguard/assaulters' strategy defense by 50/30%."
       },
       {
-        "id": "effect:intake:ninja_source_1351925123506241647:12669eb3f2eae8cb:1",
+        "id": "effect:intake:ninja_source_1351925123506241647:c3c00260a8bdd365:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -158,9 +192,34 @@
           "side": "ENEMY",
           "selection": "ALL",
           "roles": [
-            "SUPPORT",
-            "ASSAULTER",
             "VANGUARD"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:strategy_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -50.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases enemy supporters' physical defense by 30%, and vanguard/assaulters' strategy defense by 50/30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351925123506241647:6de14cffbf8bb762:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL",
+          "roles": [
+            "ASSAULTER"
           ]
         },
         "conditions": [],
@@ -177,7 +236,7 @@
         "source_text": "Decreases enemy supporters' physical defense by 30%, and vanguard/assaulters' strategy defense by 50/30%."
       },
       {
-        "id": "effect:intake:ninja_source_1351925123506241647:1aaea2f3a1a56507:1",
+        "id": "effect:intake:ninja_source_1351925123506241647:b063ec79face2de6:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -202,7 +261,7 @@
         "source_text": "Increases all allies' attack by 30%, and hp by 20%."
       },
       {
-        "id": "effect:intake:ninja_source_1351925123506241647:d24526be85f03ab4:1",
+        "id": "effect:intake:ninja_source_1351925123506241647:d62d5e5591633687:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -227,7 +286,7 @@
         "source_text": "Increases all allies' attack by 30%, and hp by 20%."
       },
       {
-        "id": "effect:intake:ninja_source_1351925123506241647:93a73e3b874d1f72:1",
+        "id": "effect:intake:ninja_source_1351925123506241647:569b0935fbb89e73:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -245,6 +304,18 @@
             "operation": "ADD_PERCENT_POINTS",
             "value": 150.0,
             "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:seal"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:wind_bound"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:chaos"
           }
         ],
         "calculation_support": "FULL",
@@ -413,12 +484,34 @@
               ],
               "calculation_support": "FULL",
               "source_text": "Increases allies' avoid injury by 30%."
+            },
+            {
+              "id": "effect:intake:ninja_source_1351925123506241647:e0ad31759a62fa2f:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "ADD_IMMUNITY",
+                  "mechanic_id": "mechanic:charm"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Immune to charm."
             }
           ]
         }
       ]
     }
   ],
+  "gender": "FEMALE",
   "catalogue_identity": {
     "namespace": "discord-role-thread",
     "key": "1351925123506241647"

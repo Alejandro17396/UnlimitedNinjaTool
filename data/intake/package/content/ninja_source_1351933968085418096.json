@@ -32,7 +32,7 @@
     },
     "effects": [
       {
-        "id": "effect:intake:ninja_source_1351933968085418096:bb96b9a91369576f:1",
+        "id": "effect:intake:ninja_source_1351933968085418096:c79358c6dc5313c5:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -50,14 +50,48 @@
             "operation": "ADD_PERCENT_POINTS",
             "value": 92.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp, 92% speed, 60% damage rate, and 60% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351933968085418096:23c0ecb791076a81:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:damage_rate",
             "operation": "ADD_PERCENT_POINTS",
             "value": 60.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, chakra, and hp, 92% speed, 60% damage rate, and 60% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351933968085418096:6b9539fc37a48ef3:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:avoid_injury",
@@ -70,7 +104,7 @@
         "source_text": "Increases self agility, chakra, and hp, 92% speed, 60% damage rate, and 60% avoid injury."
       },
       {
-        "id": "effect:intake:ninja_source_1351933968085418096:0248c52559799539:1",
+        "id": "effect:intake:ninja_source_1351933968085418096:23caa0bdd95e6793:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -95,7 +129,7 @@
         "source_text": "Increases all allies' speed by 116% and hp by 30%."
       },
       {
-        "id": "effect:intake:ninja_source_1351933968085418096:d25d66e88f758e9a:1",
+        "id": "effect:intake:ninja_source_1351933968085418096:276dc4c05336180b:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -120,7 +154,213 @@
         "source_text": "Increases all allies' speed by 116% and hp by 30%."
       },
       {
-        "id": "effect:intake:ninja_source_1351933968085418096:66b6aa61c8d85e26:1",
+        "id": "effect:intake:ninja_source_1351933968085418096:899dc092c7df344d:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "genders": [
+            "MALE"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:final_damage",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 40.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases male allies' final damage by 40%, control rate by 30%, and attack by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351933968085418096:77b1614ad7f03a83:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "genders": [
+            "MALE"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:control_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases male allies' final damage by 40%, control rate by 30%, and attack by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351933968085418096:ba6f8447b011bfeb:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true,
+          "genders": [
+            "MALE"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:attack",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases male allies' final damage by 40%, control rate by 30%, and attack by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351933968085418096:0e4c7cfc292824a0:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL",
+          "genders": [
+            "MALE"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:physical_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:strategy_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases male enemies' defenses by 30%, and final damage reduction by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351933968085418096:693bb4b4675180ab:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL",
+          "genders": [
+            "MALE"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:final_damage_reduction",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases male enemies' defenses by 30%, and final damage reduction by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351933968085418096:10ae93091bfc7829:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL",
+          "genders": [
+            "FEMALE"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": -5.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases female enemies' speed by 5%, but increases their defenses by 20%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351933968085418096:c3d7ea9191ca694f:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ENEMY",
+          "selection": "ALL",
+          "genders": [
+            "FEMALE"
+          ]
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:physical_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 20.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:strategy_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 20.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Decreases female enemies' speed by 5%, but increases their defenses by 20%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351933968085418096:53bb0c2df1c693f7:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -138,6 +378,18 @@
             "operation": "ADD_PERCENT_POINTS",
             "value": 150.0,
             "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:charm"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:chaos"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:death_seed"
           }
         ],
         "calculation_support": "FULL",
@@ -154,7 +406,130 @@
         "language": "en",
         "provenance": "https://discord.com/channels/606786856411201566/1351933968085418096/1356335216091730171"
       },
-      "effects": [],
+      "effects": [
+        {
+          "id": "effect:intake:ninja_source_1351933968085418096:39151446a83aaf5b:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ALLY",
+            "selection": "ALL",
+            "include_self": true,
+            "genders": [
+              "MALE"
+            ]
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30.0,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Increases male allies' damage rate by 30%, and crit rate by 50% (can exceed cap) for 2 rounds."
+        },
+        {
+          "id": "effect:intake:ninja_source_1351933968085418096:94a028fc41ff8cf4:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ALLY",
+            "selection": "ALL",
+            "include_self": true,
+            "genders": [
+              "MALE"
+            ]
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:crit_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 50.0,
+              "stacking_rule": "ADDITIVE",
+              "cap_policy": "CAN_EXCEED_CAP"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Increases male allies' damage rate by 30%, and crit rate by 50% (can exceed cap) for 2 rounds."
+        },
+        {
+          "id": "effect:intake:ninja_source_1351933968085418096:a4a1a4f71195e1c6:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL",
+            "genders": [
+              "MALE"
+            ]
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:physical_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": -30.0,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:strategy_defense",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": -30.0,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decreases male enemies' defenses by 30%, and damage rate by 40% for 2 rounds."
+        },
+        {
+          "id": "effect:intake:ninja_source_1351933968085418096:7da1d2ef7f2b83e7:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL",
+            "genders": [
+              "MALE"
+            ]
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": -40.0,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL",
+          "source_text": "Decreases male enemies' defenses by 30%, and damage rate by 40% for 2 rounds."
+        }
+      ],
       "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
       "id": "skill:ninja_source_1351933968085418096:1"
     }
@@ -178,14 +553,11 @@
       ]
     }
   ],
-  "editorial_notes": [
-    {
-      "field": "effects",
-      "source": "Intake + user import policy, 2026-10-03",
-      "validation": "Source retained; pending mechanics excluded from static totals",
-      "note": "These source clauses require additional representation. Their supported contributions are structured; remaining target/stat semantics stay documented and are excluded from static totals: Increases male allies' final damage by 40%, control rate by 30%, and attack by 30%.\nDecreases male enemies' defenses by 30%, and final damage reduction by 30%.\nDecreases female enemies' speed by 5%, but increases their defenses by 20%."
-    }
+  "character_group_ids": [
+    "group:ninja:kawaki_named_allies",
+    "group:ninja:named_source_1351933968085418096"
   ],
+  "gender": "FEMALE",
   "catalogue_identity": {
     "namespace": "discord-role-thread",
     "key": "1351933968085418096"

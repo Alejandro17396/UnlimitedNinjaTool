@@ -117,6 +117,8 @@ pub struct NinjaSelection {
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct SourcedQuery {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub opponent: Option<OpponentScope>,
     pub ninjas: NinjaSelection,
     #[serde(default)]
     pub equipment_candidates: CandidateSource,
@@ -196,6 +198,7 @@ pub fn resolve_query(
     let equipment = resolve_equipment_pool(snapshot, collections, &query.equipment_candidates)?;
     let accessories = resolve_accessory_pool(snapshot, collections, &query.accessory_candidates)?;
     let explicit = NinjaGeneratorQuery {
+        opponent: query.opponent,
         ninjas: NinjaPool {
             ninja_ids: ids.clone(),
             awakenings: selection.awakenings.clone(),

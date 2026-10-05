@@ -194,6 +194,7 @@ fn catalogue_search_and_lazy_recovery() {
             .map(|n| n.id.clone())
             .collect();
         let q = NinjaGeneratorQuery {
+            opponent: None,
             ninjas: NinjaPool {
                 ninja_ids: ids,
                 awakenings: vec![Stage::default()],

@@ -312,6 +312,7 @@ pub fn evaluate_content_case(
 /// Legacy loadout cases provide no combat type. Preserve that unknown explicitly.
 fn fixture_owner(id: &ActorId) -> Actor {
     Actor {
+        gender: None,
         actor_id: id.clone(),
         team: "A".into(),
         character_id: "test:owner".into(),

@@ -19,6 +19,7 @@ fn own_session_reuses_indices_and_inspection_is_read_only_with_exact_build() {
         })
         .unwrap();
     let query = NinjaGeneratorQuery {
+        opponent: None,
         ninjas: NinjaPool {
             ninja_ids: vec![ninja.id.clone()],
             awakenings: vec![Stage::default()],

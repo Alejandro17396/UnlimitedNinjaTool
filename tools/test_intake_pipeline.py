@@ -14,7 +14,7 @@ class PermanentStats(unittest.TestCase):
     def values(self, text):
         effects = self.pipeline.static_line(text, 'ninja:test')
         return [(e['target'], a['stat_id'], a['value'], a.get('cap_policy'))
-                for e in effects for a in e['actions']]
+                for e in effects for a in e['actions'] if a['type'] == 'MODIFY_STAT']
 
     def test_compound_percentages_have_distinct_values(self):
         rows = self.values("Increases all allies' speed by 115% and hp by 30%.")
@@ -38,17 +38,20 @@ class PermanentStats(unittest.TestCase):
         rows = self.values('Increases self block rate by 30% (can exceed cap). Immune to blind.')
         self.assertEqual([(r[1],r[2],r[3]) for r in rows], [('stat:block_rate',30,'CAN_EXCEED_CAP')])
         self.assertEqual(self.values('Increases self speed by 90%, immune to 100% control rate.'),
-                         [({'side':'SELF','selection':'ALL'},'stat:speed',90,None)])
+                         [({'side':'SELF','selection':'ALL'},'stat:speed',90,None),
+                          ({'side':'SELF','selection':'ALL'},'stat:control_resistance',100,None)])
 
     def test_contextual_and_unrepresented_targets_remain_documented(self):
         for text in ['Increases self attack by 20% after releasing skill.',
-                     "Increases male allies' attack by 25%.",
-                     "Increases Naruto allies' control resistance by 20%."]:
+                     "Increases unknown family allies' control resistance by 20%."]:
             self.assertEqual(self.values(text), [])
+        self.assertEqual(self.values("Increases male allies' attack by 25%.")[0][0]['genders'], ['MALE'])
+        self.assertEqual(self.values("Increases Naruto allies' control resistance by 20%.")[0][0]['character_group_ids'], ['group:ninja:naruto'])
 
     def test_resistance_to_ignore_defense_is_not_ignore_defense(self):
         rows = self.values('Increases self control resistance by 25%, resistance to ignore defense by 40%.')
-        self.assertEqual([(r[1],r[2]) for r in rows], [('stat:control_resistance',25)])
+        self.assertEqual([(r[1],r[2]) for r in rows], [('stat:control_resistance',25),
+                         ('stat:resistance_to_ignore_defense',40)])
 
 
 class ReleaseDate(unittest.TestCase):

@@ -138,6 +138,16 @@ pub fn contribution_kinds(c: &SearchCatalogue<'_>) -> Kinds {
             continue;
         }
         for action in &e.actions {
+            if crate::defensive::control_rate_reduction(e, action).is_some() {
+                kinds
+                    .entry("stat:control_resistance".into())
+                    .or_default()
+                    .insert(ContributionKind {
+                        operation: Operation::AddPercentPoints,
+                        stacking_rule: Some("ADDITIVE".into()),
+                        cap_policy: None,
+                    });
+            }
             if let EffectAction::ModifyStat {
                 stat_id,
                 operation,
@@ -394,6 +404,7 @@ impl NinjaSearch {
             {
                 for nature in &natures {
                     let context = ProfileNinja {
+                        opponent: search.query.opponent,
                         character_id: id.clone(),
                         awakening_stage: stage.clone(),
                         nature: *nature,

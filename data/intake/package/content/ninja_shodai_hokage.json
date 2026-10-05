@@ -697,5 +697,6 @@
     "Control Resistance normalized in pack 0.6.0: \"Immune to 55% control rate\" was recorded as an immunity mechanic with a value and is now stat:control_resistance +55. The separate \"Immune to 10% enemy attack\" (Weaken Enemy Attack) is unchanged."
   ],
   "rating": "SR",
-  "catalog_source": "Other"
+  "catalog_source": "Other",
+  "gender": "MALE"
 }

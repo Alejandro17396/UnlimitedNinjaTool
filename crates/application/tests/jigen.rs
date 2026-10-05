@@ -378,14 +378,16 @@ fn incinerate_is_guaranteed_with_a_coefficient_basis_and_timing() {
     assert_eq!(*timing, Some(DotTiming::BeforeAffectedAction));
     // `bypasses` only records what is known to ignore mitigation; it is not a mitigation model.
     assert!(bypasses.is_empty());
-    // Other DoTs are untouched: nothing is back-filled.
+    // The second catalogue review confirms the same Attack basis and turn-start
+    // timing for the other DoTs; their coefficients still come from each source.
     for other in ["status:poison", "status:bleed", "status:sticky_acid"] {
         let StatusMechanic::DamageOverTime { basis, timing, .. } =
             &registry.status(other).unwrap().mechanics[0]
         else {
             panic!("{other}")
         };
-        assert!(basis.is_none() && timing.is_none(), "{other}");
+        assert_eq!(*basis, Some(DamageBasis::PrimaryAttack), "{other}");
+        assert_eq!(*timing, Some(DotTiming::BeforeAffectedAction), "{other}");
     }
 }
 

@@ -14,8 +14,8 @@ use super::equipment_build::{
 use super::*;
 
 /// The Actor of a Ninja Build: the single authoritative construction from a definition and the
-/// user's profile. There is one actor and no formation: no allies, no enemies, no groups (the
-/// catalogue records no group membership) and no main-character flag are invented.
+/// user's profile. Gender and curated group membership come from the definition;
+/// allies, enemies and a main-character flag are not invented for an individual build.
 pub fn ninja_actor(definition: &NinjaDefinition, profile: &ProfileNinja) -> Actor {
     ninja_actor_with_id(
         definition,
@@ -34,9 +34,10 @@ pub(crate) fn ninja_actor_with_id(
         team: "player".into(),
         character_id: definition.id.clone(),
         role: definition.role,
+        gender: definition.gender,
         combat_type: definition.combat_type,
         nature: profile.nature,
-        character_group_ids: vec![],
+        character_group_ids: definition.character_group_ids.clone(),
         is_main_character: false,
         active: true,
         alive: true,
@@ -138,6 +139,11 @@ pub fn evaluate_ninja(
     stats: &StatCatalogue,
 ) -> Result<NinjaEvaluation> {
     let actor = ninja_actor(definition, profile);
+    let opponents = profile
+        .opponent
+        .map(|o| (actor.actor_id.clone(), o))
+        .into_iter()
+        .collect();
     evaluate_ninja_as(
         definition,
         profile,
@@ -145,6 +151,7 @@ pub fn evaluate_ninja(
         std::slice::from_ref(&actor),
         stats,
         false,
+        &opponents,
     )
 }
 /// The Ninja evaluated as `actor` among `actors`. A single-Ninja build passes itself alone; a
@@ -157,6 +164,7 @@ pub(crate) fn evaluate_ninja_as(
     actors: &[Actor],
     stats: &StatCatalogue,
     formation: bool,
+    opponents: &BTreeMap<ActorId, OpponentScope>,
 ) -> Result<NinjaEvaluation> {
     if definition.id != profile.character_id {
         return Err(invalid("Profile does not refer to this Ninja definition"));
@@ -176,6 +184,7 @@ pub(crate) fn evaluate_ninja_as(
         },
         TargetPolicy { formation },
     )?;
+    crate::defensive::apply_opponent_context(&mut evaluation, opponents);
     for records in [
         &mut evaluation.inactive_effects,
         &mut evaluation.unresolved_effects,
@@ -471,6 +480,10 @@ pub fn evaluate_ninja_build(input: &NinjaBuildInput<'_>) -> Result<NinjaBuildRes
     evaluation.immunities = ninja
         .iter()
         .flat_map(|n| n.evaluation.immunities.iter().cloned())
+        .collect();
+    evaluation.defensive_equivalences = ninja
+        .iter()
+        .flat_map(|n| n.evaluation.defensive_equivalences.iter().cloned())
         .collect();
     evaluation.warnings = merged_warnings;
     finish(&mut evaluation, input.stats)?;

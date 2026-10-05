@@ -64,6 +64,7 @@ fn build(
 ) -> ManualNinjaBuild {
     ManualNinjaBuild {
         profile: ProfileNinja {
+            opponent: None,
             character_id: format!("ninja:{ninja}").as_str().into(),
             nature,
             awakening_stage: Stage(stage.into()),

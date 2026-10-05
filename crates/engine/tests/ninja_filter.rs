@@ -53,6 +53,7 @@ fn attribute(
 }
 fn effects_query(stage: Option<&str>, criteria: Vec<EffectCriterion>) -> NinjaSemanticQuery {
     NinjaSemanticQuery {
+        immunities: vec![],
         stage: stage.map(|s| Stage(s.into())),
         match_mode: MatchMode::All,
         attributes: vec![],
@@ -450,6 +451,7 @@ fn non_additive_contributions_are_not_queryable() {
 fn registered_attributes_and_growth_are_compared_as_recorded() {
     let ninjas = all();
     let power = |comparator, value| NinjaSemanticQuery {
+        immunities: vec![],
         stage: None,
         match_mode: MatchMode::All,
         attributes: vec![attribute(
@@ -469,6 +471,7 @@ fn registered_attributes_and_growth_are_compared_as_recorded() {
         ["natsu"]
     );
     let growth = NinjaSemanticQuery {
+        immunities: vec![],
         stage: None,
         match_mode: MatchMode::All,
         attributes: vec![attribute(
@@ -489,6 +492,7 @@ fn a_ninja_without_registered_attributes_never_matches_an_attribute_criterion() 
     let mut shodai = ninja("shodai");
     shodai.base_attributes = None;
     let q = NinjaSemanticQuery {
+        immunities: vec![],
         stage: None,
         match_mode: MatchMode::All,
         attributes: vec![attribute(
@@ -510,6 +514,7 @@ fn a_ninja_without_registered_attributes_never_matches_an_attribute_criterion() 
 fn all_and_any_combine_attributes_and_effects() {
     let ninjas = all();
     let mut q = NinjaSemanticQuery {
+        immunities: vec![],
         stage: Some(Stage("BASE".into())),
         match_mode: MatchMode::All,
         attributes: vec![attribute(
@@ -573,6 +578,8 @@ fn invalid_queries_are_rejected() {
         .is_err()
     );
     let nature_on_enemies = TargetScope {
+        gender: None,
+        opponent: None,
         side: Side::Enemy,
         nature: Some(Nature::Fire),
     };
@@ -620,6 +627,7 @@ fn a_ninja_with_unknown_awakening_labels_is_reported_and_only_fails_effect_queri
     assert!(!outcomes[0].evaluable && !outcomes[0].matched);
     assert!(outcomes[1].matched);
     let attributes = NinjaSemanticQuery {
+        immunities: vec![],
         stage: None,
         match_mode: MatchMode::All,
         attributes: vec![attribute(

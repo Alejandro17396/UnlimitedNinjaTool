@@ -32,7 +32,7 @@
     },
     "effects": [
       {
-        "id": "effect:intake:ninja_source_1351942793500819516:260403c3840798cc:1",
+        "id": "effect:intake:ninja_source_1351942793500819516:51f3ae70673cc8e5:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -64,21 +64,72 @@
             "operation": "ADD_PERCENT_POINTS",
             "value": 60.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, force, and chakra (60%), 86% speed, 75% damage rate, and 65% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351942793500819516:173eb8b3c7747f3e:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:speed",
             "operation": "ADD_PERCENT_POINTS",
             "value": 86.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, force, and chakra (60%), 86% speed, 75% damage rate, and 65% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351942793500819516:3a9ceeca0d1e79e5:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:damage_rate",
             "operation": "ADD_PERCENT_POINTS",
             "value": 75.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, force, and chakra (60%), 86% speed, 75% damage rate, and 65% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351942793500819516:3023b9564f90937f:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:avoid_injury",
@@ -91,7 +142,7 @@
         "source_text": "Increases self agility, force, and chakra (60%), 86% speed, 75% damage rate, and 65% avoid injury."
       },
       {
-        "id": "effect:intake:ninja_source_1351942793500819516:a646e4b5ab26daf5:1",
+        "id": "effect:intake:ninja_source_1351942793500819516:7d13149d134d724a:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -116,7 +167,7 @@
         "source_text": "Increases all allies' speed by 116%, attack by 30%, hp by 35%, and damage rate by 30%."
       },
       {
-        "id": "effect:intake:ninja_source_1351942793500819516:83d08850291989dc:1",
+        "id": "effect:intake:ninja_source_1351942793500819516:9b672ac5bd6cd18f:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -141,7 +192,7 @@
         "source_text": "Increases all allies' speed by 116%, attack by 30%, hp by 35%, and damage rate by 30%."
       },
       {
-        "id": "effect:intake:ninja_source_1351942793500819516:d51fe2f2393d187d:1",
+        "id": "effect:intake:ninja_source_1351942793500819516:bd9892fb12e80187:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -166,7 +217,7 @@
         "source_text": "Increases all allies' speed by 116%, attack by 30%, hp by 35%, and damage rate by 30%."
       },
       {
-        "id": "effect:intake:ninja_source_1351942793500819516:2e61859240f1f36d:1",
+        "id": "effect:intake:ninja_source_1351942793500819516:1ec9890f007b2cb1:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -191,7 +242,7 @@
         "source_text": "Increases all allies' speed by 116%, attack by 30%, hp by 35%, and damage rate by 30%."
       },
       {
-        "id": "effect:intake:ninja_source_1351942793500819516:1e99135c3c490ed0:1",
+        "id": "effect:intake:ninja_source_1351942793500819516:72faa589407615fd:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -219,7 +270,7 @@
         "source_text": "Increases ally assaulters' final damage by 20%, and ally supporters' control rate by 15%."
       },
       {
-        "id": "effect:intake:ninja_source_1351942793500819516:08f3a9e83552a6cd:1",
+        "id": "effect:intake:ninja_source_1351942793500819516:5ff527686d5e7e94:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -271,7 +322,7 @@
         "source_text": "Decreases enemies' attack by 20%."
       },
       {
-        "id": "effect:intake:ninja_source_1351942793500819516:a0774001fce6ef6d:1",
+        "id": "effect:intake:ninja_source_1351942793500819516:2693254f025c7f63:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -288,13 +339,6 @@
         "actions": [
           {
             "type": "MODIFY_STAT",
-            "stat_id": "stat:chakra",
-            "operation": "ADD_PERCENT_POINTS",
-            "value": -30.0,
-            "stacking_rule": "ADDITIVE"
-          },
-          {
-            "type": "MODIFY_STAT",
             "stat_id": "stat:avoid_injury",
             "operation": "ADD_PERCENT_POINTS",
             "value": -30.0,
@@ -305,7 +349,7 @@
         "source_text": "Decreases thunder chakra enemies' avoid injury by 30%."
       },
       {
-        "id": "effect:intake:ninja_source_1351942793500819516:746207dcd3a11928:1",
+        "id": "effect:intake:ninja_source_1351942793500819516:b9c4655445f0ee08:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -320,13 +364,6 @@
         },
         "conditions": [],
         "actions": [
-          {
-            "type": "MODIFY_STAT",
-            "stat_id": "stat:chakra",
-            "operation": "ADD_PERCENT_POINTS",
-            "value": -40.0,
-            "stacking_rule": "ADDITIVE"
-          },
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:physical_defense",
@@ -346,7 +383,7 @@
         "source_text": "Decreases water chakra enemies' defenses by 40%."
       },
       {
-        "id": "effect:intake:ninja_source_1351942793500819516:005ed6b886821d94:1",
+        "id": "effect:intake:ninja_source_1351942793500819516:968745c424ac6d03:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -363,13 +400,6 @@
         "actions": [
           {
             "type": "MODIFY_STAT",
-            "stat_id": "stat:chakra",
-            "operation": "ADD_PERCENT_POINTS",
-            "value": -20.0,
-            "stacking_rule": "ADDITIVE"
-          },
-          {
-            "type": "MODIFY_STAT",
             "stat_id": "stat:final_damage_reduction",
             "operation": "ADD_PERCENT_POINTS",
             "value": -20.0,
@@ -380,7 +410,7 @@
         "source_text": "Decreases fire chakra enemies' final damage reduction by 20%."
       },
       {
-        "id": "effect:intake:ninja_source_1351942793500819516:326aeb5742c4ef9a:1",
+        "id": "effect:intake:ninja_source_1351942793500819516:aa849102d812465f:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -405,6 +435,22 @@
             "operation": "ADD_PERCENT_POINTS",
             "value": 150.0,
             "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:super_dodge"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:s_super_dodge"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:blind"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:death_seed"
           }
         ],
         "calculation_support": "FULL",
@@ -440,11 +486,38 @@
         {
           "type": "ADD_EFFECT_GROUP",
           "group_id": "group:ninja_source_1351942793500819516:aw1",
-          "effects": []
+          "effects": [
+            {
+              "id": "effect:intake:ninja_source_1351942793500819516:8938513c8f0a3eca:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "ADD_IMMUNITY",
+                  "mechanic_id": "mechanic:weakened_state"
+                },
+                {
+                  "type": "ADD_IMMUNITY",
+                  "mechanic_id": "mechanic:poisonous_wind"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Immune to weakened state and poisonous wind."
+            }
+          ]
         }
       ]
     }
   ],
+  "gender": "MALE",
   "biography": "In the technologically advanced parallel ninja universe, where individual will is seen as the only factor of social instability, people are transformed into genderless cyborg organisms that act on command. Naruto was given sub-security clearance to review the brain computer chip operations.Cyber naruto is a genderless person.",
   "catalogue_identity": {
     "namespace": "discord-role-thread",

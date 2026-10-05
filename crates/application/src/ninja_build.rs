@@ -535,6 +535,7 @@ pub struct UnresolvedStatDto {
 
 #[derive(Debug, Serialize)]
 pub struct NinjaBuildDto {
+    pub defensive_equivalences: Vec<DefensiveEquivalenceDto>,
     /// `VALID` or `NEEDS_ATTENTION`. A partial loadout is valid; an issue is not.
     pub status: &'static str,
     pub issues: Vec<BuildIssueDto>,
@@ -550,6 +551,62 @@ pub struct NinjaBuildDto {
     pub unresolved_stats: Vec<UnresolvedStatDto>,
     pub warnings: Vec<String>,
     pub raw: core::NinjaBuildResult,
+}
+
+#[derive(Debug, Serialize)]
+pub struct DefensiveEquivalenceDto {
+    pub source: String,
+    pub value: f64,
+    pub enemy_scope: String,
+    pub enemy_target: TargetSelector,
+    pub universal: bool,
+    pub counted: bool,
+}
+pub(crate) fn defensive_equivalences(
+    values: &[engine::defensive::DefensiveEquivalence],
+    actor: &ActorId,
+    opponent: Option<OpponentScope>,
+    snapshot: &CatalogueSnapshot,
+) -> Vec<DefensiveEquivalenceDto> {
+    values
+        .iter()
+        .filter(|e| e.recipients.contains(actor))
+        .map(|e| {
+            let t = &e.enemy_target;
+            let mut scope = "All enemies".to_owned();
+            if !t.roles.is_empty() {
+                scope.push_str(&format!(" · Roles: {:?}", t.roles));
+            }
+            if !t.natures.is_empty() {
+                scope.push_str(&format!(" · Natures: {:?}", t.natures));
+            }
+            if !t.genders.is_empty() {
+                scope.push_str(&format!(" · Genders: {:?}", t.genders));
+            }
+            let source = snapshot
+                .contents
+                .iter()
+                .find_map(|c| match c {
+                    Content::NinjaDefinition(n) if n.id == e.source_id => Some(n.name.clone()),
+                    Content::EquipmentSetDefinition(n) if n.id == e.source_id => {
+                        Some(n.name.clone())
+                    }
+                    Content::AccessorySetDefinition(n) if n.id == e.source_id => {
+                        Some(n.name.clone())
+                    }
+                    _ => None,
+                })
+                .unwrap_or_else(|| e.source_id.0.clone());
+            DefensiveEquivalenceDto {
+                source,
+                value: e.value,
+                enemy_scope: scope,
+                enemy_target: t.clone(),
+                universal: e.universal,
+                counted: engine::defensive::opponent_is_covered(t, opponent),
+            }
+        })
+        .collect()
 }
 
 pub(crate) fn origin_of(source: &ContributionSource) -> &'static str {
@@ -770,7 +827,7 @@ pub fn evaluate_build(
         .iter()
         .map(|i| ImmunityDto {
             mechanic_id: i.mechanic_id.clone(),
-            mechanic: label(&i.mechanic_id),
+            mechanic: crate::presentation::immunity_label(&i.mechanic_id),
             value: i.value,
             source: format!(
                 "{} · {}",
@@ -847,6 +904,12 @@ pub fn evaluate_build(
     };
     let warnings = raw.evaluation.warnings.clone();
     Ok(NinjaBuildDto {
+        defensive_equivalences: defensive_equivalences(
+            &raw.evaluation.defensive_equivalences,
+            &raw.actor.actor_id,
+            build.profile.opponent,
+            &snapshot,
+        ),
         status: if issues.is_empty() {
             "VALID"
         } else {

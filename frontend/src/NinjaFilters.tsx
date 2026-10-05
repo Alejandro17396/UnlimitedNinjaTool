@@ -14,6 +14,7 @@ import {
   type NinjaFilterOptions,
   type NinjaMatch,
   type NinjaQuery,
+  type OpponentScope,
 } from "./api";
 import { t, tf } from "./i18n";
 import {
@@ -96,7 +97,7 @@ export function useNinjaFilter() {
       setApplied((q) => {
         if (!q) return q;
         const attributes = q.attributes.filter((_, i) => i !== index);
-        return attributes.length || q.effects.length
+        return attributes.length || q.effects.length || q.immunities?.length
           ? { ...q, attributes }
           : undefined;
       }),
@@ -104,8 +105,16 @@ export function useNinjaFilter() {
       setApplied((q) => {
         if (!q) return q;
         const effects = q.effects.filter((_, i) => i !== index);
-        return effects.length || q.attributes.length
+        return effects.length || q.attributes.length || q.immunities?.length
           ? { ...q, effects }
+          : undefined;
+      }),
+    removeImmunity: (index: number) =>
+      setApplied((q) => {
+        if (!q) return q;
+        const immunities = (q.immunities ?? []).filter((_, i) => i !== index);
+        return immunities.length || q.attributes.length || q.effects.length
+          ? { ...q, immunities }
           : undefined;
       }),
     result,
@@ -139,14 +148,24 @@ interface DraftEffect {
   value: string;
 }
 interface Draft {
+  immunities: string[];
   /** Empty means any awakening. */
   stage: string;
   match_mode: MatchMode;
   attributes: DraftAttribute[];
   effects: DraftEffect[];
 }
-const targetId = (side: string, nature: string | null) =>
-  nature ? `${side}:${nature}` : side;
+const targetId = (
+  side: string,
+  nature: string | null,
+  opponent?: OpponentScope | null,
+  gender?: string | null,
+) =>
+  (nature ? `${side}:${nature}` : side) +
+  (gender ? `:${gender}` : "") +
+  (opponent
+    ? `:VS:${opponent.role ?? "ANY"}:${opponent.nature ?? "ANY"}${opponent.gender ? `:${opponent.gender}` : ""}`
+    : "");
 /** Stats a target really receives, in the options' order. */
 function statsFor(options: NinjaFilterOptions, target: string) {
   const ids = options.targets.find((x) => x.id === target)?.stat_ids ?? [];
@@ -175,8 +194,15 @@ function blankEffect(options: NinjaFilterOptions): DraftEffect {
 }
 function initialDraft(applied: NinjaQuery | undefined): Draft {
   if (!applied)
-    return { stage: "", match_mode: "ALL", attributes: [], effects: [] };
+    return {
+      stage: "",
+      match_mode: "ALL",
+      attributes: [],
+      effects: [],
+      immunities: [],
+    };
   return {
+    immunities: applied.immunities ?? [],
     stage: applied.stage ?? "",
     match_mode: applied.match_mode,
     attributes: applied.attributes.map((c) => ({
@@ -188,7 +214,12 @@ function initialDraft(applied: NinjaQuery | undefined): Draft {
     })),
     effects: applied.effects.map((c) => ({
       key: newKey(),
-      target: targetId(c.target.side, c.target.nature),
+      target: targetId(
+        c.target.side,
+        c.target.nature,
+        c.target.opponent,
+        c.target.gender,
+      ),
       stat_id: c.stat_id,
       kind: c.kind,
       comparator: c.comparator,
@@ -198,6 +229,7 @@ function initialDraft(applied: NinjaQuery | undefined): Draft {
 }
 function toQuery(options: NinjaFilterOptions, draft: Draft): NinjaQuery {
   return {
+    ...(draft.immunities.length ? { immunities: draft.immunities } : {}),
     stage: draft.stage || null,
     match_mode: draft.match_mode,
     attributes: draft.attributes.map((c) => ({
@@ -212,6 +244,8 @@ function toQuery(options: NinjaFilterOptions, draft: Draft): NinjaQuery {
         target: {
           side: target?.side ?? "SELF",
           nature: target?.nature ?? null,
+          ...(target?.opponent ? { opponent: target.opponent } : {}),
+          ...(target?.gender ? { gender: target.gender } : {}),
         },
         stat_id: c.stat_id,
         kind: c.kind,
@@ -235,7 +269,14 @@ export function chipTexts(options: NinjaFilterOptions, query: NinjaQuery) {
     ),
     ...query.effects.map((c) => {
       const target = options.targets.find(
-        (x) => x.id === targetId(c.target.side, c.target.nature),
+        (x) =>
+          x.id ===
+          targetId(
+            c.target.side,
+            c.target.nature,
+            c.target.opponent,
+            c.target.gender,
+          ),
       );
       const stat = statOf(
         { scopes: [], stages: options.stages, stats: options.stats },
@@ -244,6 +285,10 @@ export function chipTexts(options: NinjaFilterOptions, query: NinjaQuery) {
       const unit = kindFor(stat, c.kind)?.unit ?? "";
       return `${target?.label ?? c.target.side} · ${stat?.label ?? c.stat_id} ${SYMBOL[c.comparator]} ${c.value}${unit}`;
     }),
+    ...(query.immunities ?? []).map(
+      (id) =>
+        `${t("nfImmuneTo")} ${options.immunities?.find((i) => i.code === id)?.label ?? id}`,
+    ),
   ];
 }
 
@@ -291,7 +336,11 @@ export function NinjaFilterSummary({ filter }: { filter: NinjaFilter }) {
   const remove = (index: number) =>
     index < applied.attributes.length
       ? filter.removeAttribute(index)
-      : filter.removeEffect(index - applied.attributes.length);
+      : index < applied.attributes.length + applied.effects.length
+        ? filter.removeEffect(index - applied.attributes.length)
+        : filter.removeImmunity(
+            index - applied.attributes.length - applied.effects.length,
+          );
   const shown = chips.slice(0, MAX_CHIPS);
   const hidden = chips.length - shown.length;
   const stage =
@@ -368,7 +417,8 @@ export function NinjaAdvancedFilters({ filter }: { filter: NinjaFilter }) {
   }, [filter.open]);
   const count =
     (filter.applied?.attributes.length ?? 0) +
-    (filter.applied?.effects.length ?? 0);
+    (filter.applied?.effects.length ?? 0) +
+    (filter.applied?.immunities?.length ?? 0);
   return (
     <details
       ref={section}
@@ -419,7 +469,8 @@ function AdvancedForm({
   const id = useId();
   const [draft, setDraft] = useState(() => initialDraft(applied));
   const change = (patch: Partial<Draft>) => setDraft({ ...draft, ...patch });
-  const rows = draft.attributes.length + draft.effects.length;
+  const rows =
+    draft.attributes.length + draft.effects.length + draft.immunities.length;
   const valid =
     draft.attributes.every((c) => validNumber(c.value)) &&
     draft.effects.every((c) => validNumber(c.value));
@@ -648,6 +699,27 @@ function AdvancedForm({
         {t("nfAddEffect")}
       </button>
 
+      {!!options.immunities?.length && (
+        <fieldset>
+          <legend>{t("nfImmunities")}</legend>
+          {options.immunities.map((immunity) => (
+            <label key={immunity.code} className="check">
+              <input
+                type="checkbox"
+                checked={draft.immunities.includes(immunity.code)}
+                onChange={(e) =>
+                  change({
+                    immunities: e.target.checked
+                      ? [...draft.immunities, immunity.code]
+                      : draft.immunities.filter((id) => id !== immunity.code),
+                  })
+                }
+              />
+              {immunity.label}
+            </label>
+          ))}
+        </fieldset>
+      )}
       {rows > 0 && !valid && (
         <p className="muted" role="status">
           {t("nfInvalid")}

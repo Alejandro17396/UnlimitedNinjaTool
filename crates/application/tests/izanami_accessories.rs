@@ -600,6 +600,7 @@ fn static_evaluation_sums_full_set_contributions_and_keeps_events_unexecuted() {
     let pack = pack();
     let d = izanami();
     let owner = Actor {
+        gender: None,
         actor_id: "owner".into(),
         team: "A".into(),
         character_id: "test:owner".into(),

@@ -39,6 +39,7 @@ export interface ViewImmunity {
   source_member_name?: string;
 }
 export interface NinjaBuildView {
+  defensive_equivalences?: NinjaBuild["defensive_equivalences"];
   /** Whether the Ninja is alone (`NINJA`) or one member among others (`FORMATION`). */
   context: "NINJA" | "FORMATION";
   status: NinjaBuild["status"];
@@ -61,6 +62,7 @@ export interface NinjaBuildView {
 export function viewOfNinjaBuild(build: NinjaBuild): NinjaBuildView {
   return {
     context: "NINJA",
+    defensive_equivalences: build.defensive_equivalences,
     status: build.status,
     issues: build.issues,
     ninja: build.ninja,
@@ -110,6 +112,7 @@ export function viewOfFormationMember(
     context: "FORMATION",
     status: member.status,
     issues: member.issues,
+    defensive_equivalences: member.defensive_equivalences,
     ninja: member.ninja,
     equipment: member.equipment,
     accessories: member.accessories,

@@ -32,7 +32,7 @@
     },
     "effects": [
       {
-        "id": "effect:intake:ninja_source_1351924134757535806:fe74fb208b7faa83:1",
+        "id": "effect:intake:ninja_source_1351924134757535806:2a7950443292b7b5:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -50,14 +50,48 @@
             "operation": "ADD_PERCENT_POINTS",
             "value": 87.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility and chakra, 87% speed, 55% damage rate, and 70% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351924134757535806:e8f845c14e89ce70:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:damage_rate",
             "operation": "ADD_PERCENT_POINTS",
             "value": 55.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility and chakra, 87% speed, 55% damage rate, and 70% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351924134757535806:6ead7e28fac44b93:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:avoid_injury",
@@ -70,7 +104,7 @@
         "source_text": "Increases self agility and chakra, 87% speed, 55% damage rate, and 70% avoid injury."
       },
       {
-        "id": "effect:intake:ninja_source_1351924134757535806:6d693bea1cf96903:1",
+        "id": "effect:intake:ninja_source_1351924134757535806:95362f9d82367cf7:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -95,7 +129,7 @@
         "source_text": "Increases all allies' speed by 112%, and hp and avoid injury by 30%."
       },
       {
-        "id": "effect:intake:ninja_source_1351924134757535806:73a0d96f8528b178:1",
+        "id": "effect:intake:ninja_source_1351924134757535806:055fa5aabd4e21cf:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -153,6 +187,35 @@
         ],
         "calculation_support": "FULL",
         "source_text": "Decreases enemy assaulters' and supporters' damage rate by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351924134757535806:aa7b17a2d0cefe4e:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:blind"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:death_seed"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:chaos"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Immune to blind, death seed, and chaos."
       }
     ],
     "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown."
@@ -232,6 +295,7 @@
       ]
     }
   ],
+  "gender": "MALE",
   "biography": "He was an unknown religious leader.Jiraiya had met in his\ntravel, a man who only teaches people to avoid disasters by\npraying in troubled times.He believed in Ah Q spiritual.After\ndeath, Nagato made him to Naraka Path.",
   "catalogue_identity": {
     "namespace": "discord-role-thread",

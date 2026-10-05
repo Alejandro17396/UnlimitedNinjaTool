@@ -247,6 +247,7 @@ pub struct FormationEvaluation {
     pub ledger: Vec<FormationContribution>,
     pub conditional: Vec<FormationConditional>,
     pub immunities: Vec<FormationImmunity>,
+    pub defensive_equivalences: Vec<crate::defensive::DefensiveEquivalence>,
     pub warnings: Vec<String>,
 }
 
@@ -303,6 +304,12 @@ pub fn evaluate_formation(input: &FormationInput<'_>) -> Result<FormationEvaluat
     let mut ledger: Vec<FormationContribution> = vec![];
     let mut conditional: Vec<FormationConditional> = vec![];
     let mut immunities: Vec<FormationImmunity> = vec![];
+    let mut defensive_equivalences = vec![];
+    let opponents: BTreeMap<ActorId, OpponentScope> = actors
+        .iter()
+        .zip(input.members)
+        .filter_map(|(a, m)| m.profile.opponent.map(|o| (a.actor_id.clone(), o)))
+        .collect();
     let mut prepared: Vec<Prepared> = vec![];
     for (member, actor) in input.members.iter().zip(&actors) {
         let source_member_id = member.member_id;
@@ -319,6 +326,7 @@ pub fn evaluate_formation(input: &FormationInput<'_>) -> Result<FormationEvaluat
                 &actors,
                 input.stats,
                 true,
+                &opponents,
             )?),
             false => {
                 issues.push(BuildIssue::AwakeningUnavailable {
@@ -447,6 +455,9 @@ pub fn evaluate_formation(input: &FormationInput<'_>) -> Result<FormationEvaluat
             }
             warnings.extend(a.evaluation.warnings.iter().cloned());
         }
+        if let Some(n) = &ninja {
+            defensive_equivalences.extend(n.evaluation.defensive_equivalences.iter().cloned());
+        }
         prepared.push(Prepared {
             ninja,
             equipment,
@@ -551,6 +562,7 @@ pub fn evaluate_formation(input: &FormationInput<'_>) -> Result<FormationEvaluat
         ledger,
         conditional,
         immunities,
+        defensive_equivalences,
         warnings: all_warnings,
     })
 }

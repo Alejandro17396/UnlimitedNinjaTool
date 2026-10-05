@@ -2,6 +2,19 @@
 use crate::{CapPolicy, StatId};
 use serde::{Deserialize, Serialize};
 
+/// Confirmed mechanics available for inspection and downstream scenario engines.
+/// Formula strings are documentation, never executable code.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CombatMechanicDefinition {
+    pub id: String,
+    pub stat_ids: Vec<StatId>,
+    pub basis: Option<String>,
+    pub timing: Option<String>,
+    pub formula: Option<String>,
+    pub rules: Vec<String>,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct EditorialNote {

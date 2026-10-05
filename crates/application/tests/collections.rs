@@ -1129,6 +1129,7 @@ fn sourced(
     accessories: CandidateSource,
 ) -> ng::SourcedQuery {
     ng::SourcedQuery {
+        opponent: None,
         ninjas,
         equipment_candidates: equipment,
         accessory_candidates: accessories,
@@ -1332,6 +1333,7 @@ fn a_ninja_search_from_three_independent_sources_is_the_search_over_the_explicit
     let from_sources_slot = ng::NinjaSearches::new("ninja", Arc::new(ComputeGate::default()));
     let from_sources = ng::start_resolved(&from_sources_slot, snap.clone(), resolved).unwrap();
     let explicit_query = ng::NinjaGeneratorQuery {
+        opponent: None,
         ninjas: ng::NinjaPool {
             ninja_ids: vec![id(NATSU)],
             awakenings: vec![Stage::default()],

@@ -777,5 +777,6 @@
     "Reflect Resistance normalized in pack 0.6.0: the 150% \"reflect rate\" wording was recorded as an immunity mechanic with a value and is now stat:reflect_resistance."
   ],
   "rating": "SR",
-  "catalog_source": "Other"
+  "catalog_source": "Other",
+  "gender": "FEMALE"
 }

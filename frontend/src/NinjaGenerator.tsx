@@ -45,9 +45,12 @@ import { PopoverProvider } from "./PopoverProvider";
 import { Media } from "./Media";
 import { ConfirmDialog } from "./SavedDialogs";
 import { NinjaConcretePieces } from "./NinjaConcretePieces";
+import { OpponentContext } from "./OpponentContext";
+import type { OpponentScope } from "./api";
 
 type Level = "ninjas" | "families" | "profiles" | "concrete";
 export interface NinjaGeneratorSession {
+  opponent?: OpponentScope | null;
   options?: NinjaGeneratorOptions;
   /** Where the Ninjas come from: All or a Collection. Role and Manual narrow it (intersection). */
   ninjaSource: CandidateSource;
@@ -431,6 +434,7 @@ export function NinjaGenerator({
     (s.relevance !== "EVERY_SET_CONTRIBUTES" || s.criteria.length > 0);
   const makeQuery = () => {
     const query: NinjaQuery = {
+      ...(s.opponent ? { opponent: s.opponent } : {}),
       ninjas: {
         source: s.ninjaSource,
         roles: s.role ? [s.role] : [],
@@ -598,6 +602,10 @@ export function NinjaGenerator({
               Unavailable contexts are excluded for each Ninja without
               substitution.
             </p>
+            <OpponentContext
+              value={s.opponent}
+              onChange={(opponent) => patch({ opponent })}
+            />
           </section>
           <section className="ng-scope" aria-labelledby="ng-equipment-scope">
             <h3 id="ng-equipment-scope">Equipment scope</h3>

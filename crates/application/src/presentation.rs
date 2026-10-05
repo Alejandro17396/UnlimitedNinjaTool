@@ -118,6 +118,18 @@ fn fact(label: impl Into<String>, value: impl ToString) -> FactDto {
         growth: None,
     }
 }
+pub(crate) fn immunity_label(mechanic: &str) -> String {
+    let name = if mechanic == "mechanic:s_super_dodge" {
+        "S-Super Dodge".into()
+    } else {
+        label(mechanic)
+    };
+    if engine::combat_mechanics::bypassed_protection(mechanic).is_some() {
+        format!("Bypass enemy {name}")
+    } else {
+        name
+    }
+}
 pub(crate) fn target(t: &TargetSelector) -> String {
     let noun = match t.side {
         Side::Self_ => "self",
@@ -154,6 +166,7 @@ pub(crate) fn target(t: &TargetSelector) -> String {
     for (name, values) in [
         ("Roles", t.roles.iter().map(enum_label).collect::<Vec<_>>()),
         ("Natures", t.natures.iter().map(enum_label).collect()),
+        ("Genders", t.genders.iter().map(enum_label).collect()),
         (
             "Combat types",
             t.combat_types.iter().map(enum_label).collect(),
@@ -243,7 +256,7 @@ pub(crate) fn rows(
                 EffectAction::AddImmunity {
                     mechanic_id, value, ..
                 } => (
-                    format!("Immunity · {}", label(mechanic_id)),
+                    format!("Immunity · {}", immunity_label(mechanic_id)),
                     value.map(|v| v.to_string()).unwrap_or("Granted".into()),
                     "Grant immunity".into(),
                     "—".into(),
@@ -304,6 +317,7 @@ pub(crate) fn rows(
                 },
                 duration: match e.lifetime {
                     Lifetime::Instant => "Instant".into(),
+                    Lifetime::Unspecified => "Duration unspecified in source".into(),
                     Lifetime::WhileSourceActive => "While source is active".into(),
                     Lifetime::Timed { duration_rounds } => format!("{duration_rounds} rounds"),
                 },

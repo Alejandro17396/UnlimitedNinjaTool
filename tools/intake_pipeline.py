@@ -13,6 +13,8 @@ import shutil
 from pathlib import Path
 
 import display_text
+import ninja_semantics
+import ninja_selectors
 
 REPO = Path(__file__).resolve().parents[1]
 PAIRS = {'FORCE':['HEADBAND','NECKLACE'], 'CHAKRA':['PENDANT','AMULET'],
@@ -71,12 +73,14 @@ class Pipeline:
         self.display_report = []
         self.curated_display = []
         self.assets = read(REPO/'data/assets.json')
+        ninja_selectors.sync_seed_metadata()
         self.docs = {read(REPO/p)['id']:read(REPO/p) for p in read(REPO/'data/catalogue.json')['content_files']}
         self.identities = read(REPO/'data/intake/identity-map.json')
         self.overrides = read(REPO/'data/intake/conversion-overrides.json')
         self.entries, self.coverage, self.sources = [], [], {}
         self.seq = 0
         self.effect_occurrences=collections.Counter()
+        self.semantic_issues = []
         for asset in self.assets['assets']:
             self.copy_media(REPO/'assets'/asset['relative_path'], asset['relative_path'])
 
@@ -477,90 +481,33 @@ class Pipeline:
         return out
 
     def static_line(self,text,owner,split=True):
-        # Deliberately bounded grammar; unsupported clauses are visible, never guessed.
-        if split and re.match(r'^(increases?|decreases?)\b',text,re.I):
-            sentences=re.split(r'(?<=[.!?])\s+(?=[A-Z])',text)
-            if len(sentences)>1:
-                return [e for sentence in sentences for e in self.static_line(sentence,owner)]
-            clauses=re.split(r'(?<=%)\s*,\s*(?:and\s+)?|(?<=%)\s+(?:and|but)\s+',text,flags=re.I)
-            if len(clauses)>1:
-                labels=[s['display_name'] for s in self.stats['stats']]
-                labels.extend(a for s in self.stats['stats'] for a in s.get('aliases',[]))
-                labels.extend(['defenses','defense','avoid injury','s.attack','p.attack'])
-                first=re.search(r'(?<![a-z])('+'|'.join(re.escape(l) for l in sorted(labels,key=len,reverse=True))+r')(?![a-z])',clauses[0],re.I)
-                prefix=clauses[0][:first.start()] if first else ''
-                if prefix:
-                    effects=[]
-                    for clause in clauses:
-                        if re.match(r'^(increases?|decreases?)\b',clause,re.I): scoped=clause
-                        elif re.match(r'^(?:self|(?:all\s+)?all(?:y|ies)|enem(?:y|ies))\b',clause,re.I):
-                            scoped=re.match(r'^(increases?|decreases?)\b',prefix,re.I)[0]+' '+clause
-                        else: scoped=prefix+clause
-                        effects.extend(self.static_line(scoped,owner,False))
-                    return effects
-        if text.lower().startswith('immune to'):
-            actions=[]
-            for coefficient,label in re.findall(r'(\d+(?:\.\d+)?)\s*%\s*(control rate|reflect rate|attack reduction)',text,re.I):
-                ident={'control rate':'stat:control_resistance','reflect rate':'stat:reflect_resistance','attack reduction':'stat:attack_reduction_resistance'}[label.lower()]
-                actions.append({'type':'MODIFY_STAT','stat_id':ident,'operation':'ADD_PERCENT_POINTS','value':float(coefficient),'stacking_rule':'ADDITIVE'})
-            return [self.effect(owner,actions,text)] if actions else []
-        if not re.match(r'^(increases?|decreases?)\b',text,re.I):return []
-        if re.search(r'\b(if|when|after|before|rounds?|turns?|chance|random|lowest|highest|every|per)\b',text,re.I):return []
-        lowered=text.lower()
-        if len(re.findall(r'\b(?:increases?|decreases?)\b',lowered)) > 1:return []
-        if re.search(r'\b(naruto|kushina|jinchuriki|uchiha|male|female|family|konoha)\b',lowered):return []
-        prefix=lowered[:re.search(r'\d',lowered).start()] if re.search(r'\d',lowered) else lowered
-        side='SELF' if re.match(r'^increases?\s+self\b|^decreases?\s+self\b',lowered) else 'ENEMY' if re.search(r'\benem',lowered) else 'ALLY' if re.search(r'\ball(?:ies|y)\b',lowered) else None
-        if side is None:return []
-        if re.search(r'except (?!self)|excluding (?!self)',lowered):return []
-        sides = set()
-        if re.search(r'\bself\b',lowered):sides.add('SELF')
-        if re.search(r'\benem(?:y|ies)\b',lowered):sides.add('ENEMY')
-        if re.search(r'\ball(?:ies|y)\b',lowered):sides.add('ALLY')
-        # "all allies excluding self" is one allied scope, not a second self contribution.
-        if side=='ALLY' and re.search(r'except self|excluding self',lowered):sides.discard('SELF')
-        if sides - {side}:return []
-        target={'side':side,'selection':'ALL'}
-        if side=='ALLY':target['include_self']=not bool(re.search(r'except self|excluding self',lowered))
-        roles=[code for label,code in [('support','SUPPORT'),('assaulter','ASSAULTER'),('vanguard','VANGUARD')] if label in lowered]
-        natures=[n.upper() for n in ('fire','water','earth','wind','thunder') if re.search(r'\b'+n+r'\b',lowered[:100])]
-        if roles:target['roles']=roles
-        if natures:target['natures']=natures
-        if roles and natures and ' or ' in lowered:return []
-        aliases=[]
-        for label,ids in self.aliases.items():
-            if label.startswith('stat') or len(label)<2:continue
-            aliases.append((label,ids))
-        # Use source labels including spaces, not the collapsed matching keys.
-        labels={}
-        for stat in self.stats['stats']:
-            for label in [stat['display_name'],*stat.get('aliases',[])]:labels[label.lower()]=[stat['id']]
-        labels.update({'defenses':['stat:physical_defense','stat:strategy_defense'],'defense':['stat:physical_defense','stat:strategy_defense'],
-                       'avoid injury':['stat:avoid_injury'],'control resistance':['stat:control_resistance'],
-                       's.attack':['stat:s_attack'],'p.attack':['stat:physical_attack']})
-        expression=re.compile(r'(?<![a-z])('+'|'.join(re.escape(l) for l in sorted(labels,key=len,reverse=True))+r')(?![a-z])',re.I)
-        actions=[]; pending_attributes=[]
-        for chunk in re.split(r',|;',text):
-            if re.search(r'\bimmune\b',chunk,re.I):continue
-            if re.search(r'\bresistance\s+to\b|\b(?:p\.def|s\.def|defense)\s+shield\b',chunk,re.I):continue
-            matches=list(expression.finditer(chunk))
-            numbers=re.findall(r'(-?\d+(?:\.\d+)?)\s*%',chunk)
-            if len(numbers)==1:
-                value=float(numbers[0])
-                if matches and all(m.group().lower() in ('force','chakra','agility','hp') for m in matches):
-                    for label in pending_attributes:
-                        actions.append({'type':'MODIFY_STAT','stat_id':labels[label][0],'operation':'ADD_PERCENT_POINTS','value':-value if lowered.startswith('decrease') else value,'stacking_rule':'ADDITIVE'})
-                pending_attributes=[]
-            elif not numbers and matches and all(m.group().lower() in ('force','chakra','agility','hp') for m in matches):
-                pending_attributes.extend(m.group().lower() for m in matches);continue
-            else:pending_attributes=[];continue
-            for m in matches:
-                for ident in labels[m.group().lower()]:
-                    actions.append({'type':'MODIFY_STAT','stat_id':ident,'operation':'ADD_PERCENT_POINTS',
-                                    'value':-value if lowered.startswith('decrease') else value,'stacking_rule':'ADDITIVE',
-                                    **({'cap_policy':'CAN_EXCEED_CAP'} if 'exceed cap' in chunk.lower() else {})})
-        if not actions:return []
-        return [self.effect(owner,actions,text,target)]
+        groups, pending = ninja_semantics.parse(text, self.stats)
+        if hasattr(self, 'semantic_issues'):
+            self.semantic_issues.extend({'id':owner, 'source_text':text, 'fragment':fragment}
+                                        for fragment in pending)
+        effects = [self.effect(owner, actions, text, target) for target, actions in groups]
+        event = ninja_semantics.attacked_event(text)
+        if event:
+            effect = self.effect(owner, event['actions'], text, event['target'], event['trigger'])
+            effect.update(chance=event['chance'], chance_scope='PER_ACTIVATION', lifetime=event['lifetime'])
+            effects.append(effect)
+        for event in ninja_semantics.reactive_modifiers(text, self.stats):
+            effect = self.effect(owner,event['actions'],text,event['target'],event['trigger'])
+            effect.update(lifetime=event['lifetime'],resolution_timing=event['resolution_timing'])
+            effects.append(effect)
+        for event in ninja_semantics.penetration_actions(text):
+            effect = self.effect(owner,event['actions'],text,event['target'],event['trigger'])
+            effect.update(lifetime=event['lifetime'])
+            if 'chance' in event:effect['chance']=event['chance']
+            effects.append(effect)
+        born_context=re.fullmatch(r'Born with (\d+(?:\.\d+)?)%\s+(s\.\s*(?:crit|block))\s+\(not effective in PvE\)\.?',text,re.I)
+        if born_context:
+            converted=ninja_semantics.parse(f'Increases self {born_context[2]} by {born_context[1]}%.',self.stats)[0]
+            for target,actions in converted:
+                effect=self.effect(owner,actions,text,target)
+                effect['conditions']=[{'type':'BATTLE_MODE','mode':'PVP'}]
+                effects.append(effect)
+        return effects
 
     def ninja(self,row,path,d):
         tid=str(d['thread_id']); ident=self.identities.get('source_to_catalogue',{}).get('ninjas',{}).get(tid,self.identities['ninja_threads'].get(tid,'ninja:source_'+tid))
@@ -570,6 +517,7 @@ class Pipeline:
             old=self.docs[ident]
             if old['base_attributes']!=attrs:raise ValueError('Identity attribute conflict '+ident)
             old.update(release)
+            old.update(ninja_selectors.classification(ident))
             self.register(row,path,d,old,'ninjas');return
         image=d.get('image_reading',{}); info=d.get('base_information',image.get('English_visible_fields',image))
         combat=info.get('Type',info.get('type',''))
@@ -592,7 +540,9 @@ class Pipeline:
                     if s['kind']=='TALENT_AWAKENING':
                         converted=re.sub(r'(?:from\s+)?(\d+(?:\.\d+)?)\s*%\s*→\s*(\d+(?:\.\d+)?)\s*%',
                                          lambda m:f'{float(m[2])-float(m[1]):g}%',line,flags=re.I)
+                    issue_start=len(self.semantic_issues)
                     parsed=self.static_line(converted,ident)
+                    for issue in self.semantic_issues[issue_start:]: issue['source_text']=line
                     for effect in parsed:effect['source_text']=line
                     effects.extend(parsed)
             original={'text':s['text'].strip(),'language':'en','provenance':s['provenance']}
@@ -624,6 +574,11 @@ class Pipeline:
                 recipient['original_text']['text']+='\n\n'+s['text'].strip()
             else:
                 ability['id']=f'skill:{slug(ident)}:{len(skills)+1}'
+                for event in [*ninja_semantics.penetration_actions(s['text']),*ninja_semantics.skill_modifiers(s['text'],self.stats)]:
+                    effect=self.effect(ident,event['actions'],event['source_text'],event['target'],event['trigger'])
+                    effect.update(lifetime=event['lifetime'])
+                    if 'chance' in event:effect['chance']=event['chance']
+                    ability['effects'].append(effect)
                 # The source's "Normal Skill" is not evidence of a basic Normal Attack.
                 # Keep that exact source distinction rather than invent ON_NORMAL_ATTACK.
                 skills.append(ability)
@@ -631,8 +586,9 @@ class Pipeline:
                                   'static_effects':len(effects),'source_retained':True,
                                   'permanent_stat_clauses_pending':[line for line in s['text'].splitlines()
                                       if s['kind'] in ('TALENT','TALENT_AWAKENING') and re.match(r'^(increases?|decreases?)\b',line,re.I)
-                                      and (not any(e['source_text']==line for e in effects)
-                                           or re.search(r'\bresistance\s+to\b|\b(?:p\.def|s\.def|defense)\s+shield\b',line,re.I))]})
+                                      and not any(e['source_text']==line for e in effects)],
+                                  'permanent_fragments_pending':[issue for issue in self.semantic_issues
+                                      if issue['id']==ident and issue['source_text'] in s['text'].splitlines()]})
         if not talents:raise ValueError('Missing talent '+ident)
         talent=talents[0]
         for other in talents[1:]:
@@ -642,6 +598,7 @@ class Pipeline:
         doc={'schema_version':'0.3','kind':'ninja_definition','id':ident,'name':d['intake_name'],
              'role':{'Supporter':'SUPPORT','Assaulter':'ASSAULTER','Vanguard':'VANGUARD'}[d['role']],
              'combat_type':combat,'base_attributes':attrs,'talent':talent,'skills':skills,'talent_awakenings':aws}
+        doc.update(ninja_selectors.classification(ident))
         contextual=[line for c in self.coverage if c['id']==ident for line in c['permanent_stat_clauses_pending']]
         if contextual:
             doc['editorial_notes']=[self.note('These source clauses require additional representation. Their supported contributions are structured; remaining target/stat semantics stay documented and are excluded from static totals: '+ '\n'.join(contextual))]
@@ -695,6 +652,19 @@ class Pipeline:
             if self.clause_hits[n] != 1:
                 raise ValueError('Display clause decision matched %d bonuses, expected 1: %s' % (self.clause_hits[n], d['from']))
         self.display_curated()
+        # Curated definitions keep their authored mechanics and IDs. Complete their
+        # categorical immunity inventory from the same parser, without duplicating it.
+        for doc in self.docs.values():
+            if doc.get('kind') != 'ninja_definition': continue
+            present = {a['mechanic_id'] for e in doc['talent']['effects']
+                       for a in e['actions'] if a['type'] == 'ADD_IMMUNITY'}
+            for line in doc['talent'].get('original_text', {}).get('text', '').splitlines():
+                if not re.match(r'^immune\s+to\b', line, re.I): continue
+                actions, _ = ninja_semantics.immunity(line, self.stats)
+                missing = [a for a in actions if a['type'] == 'ADD_IMMUNITY' and a['mechanic_id'] not in present]
+                if missing:
+                    doc['talent']['effects'].append(self.effect(doc['id'], missing, line))
+                    present.update(a['mechanic_id'] for a in missing)
         files=[]
         for ident,doc in sorted(self.docs.items()):
             relative='content/'+slug(ident)+'.json';write(self.output/relative,doc);files.append(relative)
@@ -734,6 +704,7 @@ class Pipeline:
         write(self.output/'report.json',{'definitions':len(self.docs),'intake_definitions':len(self.entries),
                                         'by_kind':dict(collections.Counter(d['kind'] for d in self.docs.values())),
                                         'batches':batches,'coverage':self.coverage,'sources':self.sources,
+                                        'semantic_issues':self.semantic_issues,
                                         'policy':'Preserve original sources; static-first; unknown combat explicitly pending; immutable Intake.'})
         # Fail if a concurrent source writer changed an index or manifest during conversion.
         for file,sha in self.sources.items():

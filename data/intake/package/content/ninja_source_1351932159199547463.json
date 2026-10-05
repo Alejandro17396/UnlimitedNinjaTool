@@ -32,7 +32,7 @@
     },
     "effects": [
       {
-        "id": "effect:intake:ninja_source_1351932159199547463:d74f42f028312f23:1",
+        "id": "effect:intake:ninja_source_1351932159199547463:e28053afe5feb378:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -50,14 +50,48 @@
             "operation": "ADD_PERCENT_POINTS",
             "value": 90.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility and chakra, 90% speed, 50% damage rate, and 70% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351932159199547463:e11d684a8a462d9d:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:damage_rate",
             "operation": "ADD_PERCENT_POINTS",
             "value": 50.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility and chakra, 90% speed, 50% damage rate, and 70% avoid injury."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351932159199547463:d2264face14227d2:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:avoid_injury",
@@ -70,7 +104,7 @@
         "source_text": "Increases self agility and chakra, 90% speed, 50% damage rate, and 70% avoid injury."
       },
       {
-        "id": "effect:intake:ninja_source_1351932159199547463:3fca5732b1779bc7:1",
+        "id": "effect:intake:ninja_source_1351932159199547463:1500ea7b0499e27e:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -95,7 +129,7 @@
         "source_text": "Increases all allies' speed by 115% and hp by 30%."
       },
       {
-        "id": "effect:intake:ninja_source_1351932159199547463:217a75c5738b7164:1",
+        "id": "effect:intake:ninja_source_1351932159199547463:13571a3b946871a8:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -156,6 +190,35 @@
         ],
         "calculation_support": "FULL",
         "source_text": "Decreases enemies' defenses and damage rate by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351932159199547463:ac2052f72ed0171a:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:wind_bound"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:chaos"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:death_seed"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Immune to wind bound, chaos, and death seed."
       }
     ],
     "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown."
@@ -209,6 +272,7 @@
       ]
     }
   ],
+  "gender": "FEMALE",
   "biography": "The Miko of the ghost country, character outside cold inside\nhot, very kind.Hidden inside her body is a powerful\nsorceress, who can foresee death and ward off evil and evil,\nand is the only person in the ninja world who can stamp out\nmonsters.Because she was influenced by Naruto, Shion, who\nwas obsessed with her destiny, broke her destiny and",
   "catalogue_identity": {
     "namespace": "discord-role-thread",

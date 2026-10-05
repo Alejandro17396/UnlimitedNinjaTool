@@ -148,6 +148,7 @@ fn measure_the_formation_endpoint() {
         let (equipment, accessories) = gear(&snapshot, n, i);
         let build = ManualNinjaBuild {
             profile: ProfileNinja {
+                opponent: None,
                 character_id: n.id.clone(),
                 nature: Nature::Fire,
                 awakening_stage: Stage::default(),

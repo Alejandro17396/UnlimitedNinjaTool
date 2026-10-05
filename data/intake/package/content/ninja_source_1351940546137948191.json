@@ -32,7 +32,7 @@
     },
     "effects": [
       {
-        "id": "effect:intake:ninja_source_1351940546137948191:88058ac3b0f2ecf3:1",
+        "id": "effect:intake:ninja_source_1351940546137948191:69aa140fece0421d:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -50,14 +50,48 @@
             "operation": "ADD_PERCENT_POINTS",
             "value": 86.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, force, and hp, 86% speed, 55% damage rate, and 85% avoid injury rate."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351940546137948191:9d99fa5e6aba22a6:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:damage_rate",
             "operation": "ADD_PERCENT_POINTS",
             "value": 55.0,
             "stacking_rule": "ADDITIVE"
-          },
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases self agility, force, and hp, 86% speed, 55% damage rate, and 85% avoid injury rate."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351940546137948191:c1a7feb180467b0d:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
           {
             "type": "MODIFY_STAT",
             "stat_id": "stat:avoid_injury",
@@ -70,7 +104,7 @@
         "source_text": "Increases self agility, force, and hp, 86% speed, 55% damage rate, and 85% avoid injury rate."
       },
       {
-        "id": "effect:intake:ninja_source_1351940546137948191:b613e32960edaa3d:1",
+        "id": "effect:intake:ninja_source_1351940546137948191:86be9352c3bac762:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -95,7 +129,7 @@
         "source_text": "Increases all allies' speed by 116%, attack by 30%, final damage reduction by 30%, and resistance to ignore defense by 20%."
       },
       {
-        "id": "effect:intake:ninja_source_1351940546137948191:930d8941f6c98ac7:1",
+        "id": "effect:intake:ninja_source_1351940546137948191:873f522ec8e4c5b0:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -120,7 +154,7 @@
         "source_text": "Increases all allies' speed by 116%, attack by 30%, final damage reduction by 30%, and resistance to ignore defense by 20%."
       },
       {
-        "id": "effect:intake:ninja_source_1351940546137948191:7e488b3d0f45d3af:1",
+        "id": "effect:intake:ninja_source_1351940546137948191:faa19160cade54e0:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -138,6 +172,31 @@
             "stat_id": "stat:final_damage_reduction",
             "operation": "ADD_PERCENT_POINTS",
             "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases all allies' speed by 116%, attack by 30%, final damage reduction by 30%, and resistance to ignore defense by 20%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351940546137948191:fed6e94f1852515e:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:resistance_to_ignore_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 20.0,
             "stacking_rule": "ADDITIVE"
           }
         ],
@@ -204,7 +263,7 @@
         "source_text": "Increases ally assaulters' and supporters' aid rate by 20%."
       },
       {
-        "id": "effect:intake:ninja_source_1351940546137948191:50af373e9d1516e6:1",
+        "id": "effect:intake:ninja_source_1351940546137948191:b663bbcbf2b385f9:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -228,7 +287,7 @@
         "source_text": "Decreases enemies' attack by 30%, and control rate by 25%."
       },
       {
-        "id": "effect:intake:ninja_source_1351940546137948191:080e32b1e66d1e17:1",
+        "id": "effect:intake:ninja_source_1351940546137948191:1b782d4f5ee592fc:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -252,7 +311,7 @@
         "source_text": "Decreases enemies' attack by 30%, and control rate by 25%."
       },
       {
-        "id": "effect:intake:ninja_source_1351940546137948191:9720b3d7d4714bcc:1",
+        "id": "effect:intake:ninja_source_1351940546137948191:df75fec1e1f21cee:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -276,7 +335,7 @@
         "source_text": "Increases self hp by 150%, and crit damage resistance by 50%."
       },
       {
-        "id": "effect:intake:ninja_source_1351940546137948191:0fdb62cc4b9affc0:1",
+        "id": "effect:intake:ninja_source_1351940546137948191:6e83d42c27ead0b2:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
         "lifetime": {
@@ -290,7 +349,7 @@
         "actions": [
           {
             "type": "MODIFY_STAT",
-            "stat_id": "stat:crit_damage",
+            "stat_id": "stat:crit_damage_resistance",
             "operation": "ADD_PERCENT_POINTS",
             "value": 50.0,
             "stacking_rule": "ADDITIVE"
@@ -298,6 +357,43 @@
         ],
         "calculation_support": "FULL",
         "source_text": "Increases self hp by 150%, and crit damage resistance by 50%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351940546137948191:2220da2325644888:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:death_seed"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:chaos"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:charm"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:weakened_state"
+          },
+          {
+            "type": "ADD_IMMUNITY",
+            "mechanic_id": "mechanic:corrosion"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Immune to death seed, chaos, charm, weakened state, and corrosion."
       }
     ],
     "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated. Normal attack details may be unavailable. Ranked ties and unmodelled combat interactions remain unknown.",
@@ -331,19 +427,37 @@
         {
           "type": "ADD_EFFECT_GROUP",
           "group_id": "group:ninja_source_1351940546137948191:aw1",
-          "effects": []
+          "effects": [
+            {
+              "id": "effect:intake:ninja_source_1351940546137948191:da33151d7d1d9b3b:1",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:weaken_enemy_attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 12.0,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL",
+              "source_text": "Immune to 12% enemy attack."
+            }
+          ]
         }
       ]
     }
   ],
-  "editorial_notes": [
-    {
-      "field": "effects",
-      "source": "Intake + user import policy, 2026-10-03",
-      "validation": "Source retained; pending mechanics excluded from static totals",
-      "note": "These source clauses require additional representation. Their supported contributions are structured; remaining target/stat semantics stay documented and are excluded from static totals: Increases all allies' speed by 116%, attack by 30%, final damage reduction by 30%, and resistance to ignore defense by 20%."
-    }
-  ],
+  "gender": "MALE",
   "biography": "An inner circle member of the Kara organization, he is a clone of Jiraiya created by Sanzu Amado. He has a calm personality, keeps to himself, is cold and decisive, and is also the scavenger of the Kara organization.",
   "catalogue_identity": {
     "namespace": "discord-role-thread",

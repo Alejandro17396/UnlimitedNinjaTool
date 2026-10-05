@@ -1,7 +1,12 @@
 {
   "version": 1,
   "helpId": "guide:cc-resistance-increase",
-  "statLabelAliases": ["CC Resistance"],
+  "statLabelAliases": [
+    "CC Resistance",
+    "Continuous Recovery",
+    "Physical Defense Shield",
+    "Strategy Defense Shield"
+  ],
   "reason": "User-approved M10 closure correction: passive CC Resistance in Izanami/Guren is not an applied battle state. General rule (2026-10-04): a mention whose alias is listed in statLabelAliases and that is, by itself, a segment of the text (\"CC Resistance +30%\", \"CC Resistance by 30%\", or only the label of a Structured Effects row) names a stat, never a state; only a state wording (\"... allies CC Resistance +25% for 2 rounds\", an Apply Status reference) is recognized. The record lists below are kept as explicit evidence.",
   "records": [
     {

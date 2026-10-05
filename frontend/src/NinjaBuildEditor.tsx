@@ -1,4 +1,5 @@
 import { useState, type RefObject } from "react";
+import { OpponentContext } from "./OpponentContext";
 import {
   savedAccessoryApi,
   savedEquipmentApi,
@@ -157,6 +158,10 @@ export function NinjaBuildEditor({
         onAwakening={(awakening_stage) => onProfile({ awakening_stage })}
         onChange={onChange}
         onDetails={onDetails}
+      />
+      <OpponentContext
+        value={profile.opponent}
+        onChange={(opponent) => onProfile({ opponent })}
       />
       {optionsError && (
         <div role="alert" className="error">

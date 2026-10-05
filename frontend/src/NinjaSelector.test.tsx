@@ -191,6 +191,34 @@ const visible = (drawer: HTMLElement) =>
     .map((b) => b.getAttribute("aria-label")!.replace("Select ", ""));
 
 describe("the collapsible section", () => {
+  it("submits categorical immunities as structured criteria and can remove the chip", async () => {
+    vi.mocked(invoke).mockImplementation(async (command, args) => {
+      if (command === "list_ninjas") return ninjas;
+      if (command === "get_ninja_filter_options")
+        return {
+          ...options,
+          immunities: [{ code: "mechanic:charm", label: "Charm" }],
+        };
+      if (command === "filter_ninjas")
+        return respond((args as { query: NinjaQuery }).query);
+      throw new Error(String(command));
+    });
+    const { user, drawer } = await open();
+    await expand(user, drawer);
+    await user.click(within(drawer).getByRole("checkbox", { name: "Charm" }));
+    await user.click(
+      within(drawer).getByRole("button", { name: "Apply filters" }),
+    );
+    await waitFor(() =>
+      expect(lastQuery().immunities).toEqual(["mechanic:charm"]),
+    );
+    expect(lastQuery().effects).toEqual([]);
+    const chip = within(drawer).getByText("Immune to Charm").closest("li")!;
+    await user.click(within(chip).getByRole("button"));
+    expect(
+      within(drawer).queryByText("Immune to Charm"),
+    ).not.toBeInTheDocument();
+  });
   it("is collapsed, costs nothing until opened and keeps the simple filters", async () => {
     const { user, drawer } = await open();
     expect(calls("get_ninja_filter_options")).toHaveLength(0);

@@ -98,6 +98,7 @@ fn query(
     criteria: Vec<Criterion>,
 ) -> NinjaGeneratorQuery {
     NinjaGeneratorQuery {
+        opponent: None,
         ninjas: NinjaPool {
             ninja_ids: vec![n.id.clone()],
             awakenings: vec![Stage("BASE".into())],
@@ -146,6 +147,59 @@ fn run_with_stats(
         SearchLimits::default(),
     )
     .unwrap()
+}
+
+#[test]
+fn defensive_cc_baseline_keeps_enemy_scope_and_is_available_as_a_generator_dimension() {
+    let (mut n, e, a) = fixtures();
+    n.talent_awakenings.clear();
+    n.talent.effects = serde_json::from_value(json!([{
+        "id":"effect:enemy-control", "trigger":"ALWAYS", "resolution_timing":"IMMEDIATE", "lifetime":{"type":"WHILE_SOURCE_ACTIVE"},
+        "target":{"side":"ENEMY","selection":"ALL","roles":["SUPPORT"]}, "conditions":[], "calculation_support":"FULL",
+        "actions":[{"type":"MODIFY_STAT","stat_id":"stat:control_rate","operation":"ADD_PERCENT_POINTS","value":-25,"stacking_rule":"ADDITIVE"}]
+    }])).unwrap();
+    for (opponent, expected) in [
+        (None, false),
+        (
+            Some(OpponentScope {
+                gender: None,
+                role: Some(NinjaRole::Support),
+                nature: None,
+            }),
+            true,
+        ),
+        (
+            Some(OpponentScope {
+                gender: None,
+                role: Some(NinjaRole::Assaulter),
+                nature: None,
+            }),
+            false,
+        ),
+    ] {
+        let mut q = query(
+            &n,
+            &e,
+            &a,
+            vec![criterion(
+                "stat:control_resistance",
+                "ADD_PERCENT_POINTS|ADDITIVE",
+                Comparator::Gte,
+                25.0,
+            )],
+        );
+        q.opponent = opponent;
+        let result = run_with_stats(
+            &[n.clone()],
+            &e,
+            &a,
+            q,
+            &serde_json::from_str(include_str!("../../../data/reference/stats.json")).unwrap(),
+        );
+        assert_eq!(result.preflight.len(), 1);
+        assert_eq!(result.preflight[0].baseline_satisfies, expected);
+        assert_eq!(result.preflight[0].context.opponent, opponent);
+    }
 }
 fn criterion(stat: &str, kind: &str, cmp: Comparator, value: f64) -> Criterion {
     eq::crit(stat, Some(kind), cmp, value)
@@ -248,6 +302,7 @@ fn oracle_with_stats(
     {
         for nature in &q.ninjas.natures {
             let profile = ProfileNinja {
+                opponent: None,
                 character_id: n.id.clone(),
                 awakening_stage: stage.clone(),
                 nature: *nature,
