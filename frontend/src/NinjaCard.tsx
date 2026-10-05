@@ -21,6 +21,8 @@ export function NinjaCard({
   profile,
   options,
   natureSelectors,
+  inFormation = false,
+  changeLabel,
   changeRef,
   detailsRef,
   onNature,
@@ -33,6 +35,13 @@ export function NinjaCard({
   options: NinjaOptions | undefined;
   /** Resolved effects that select by Nature, from the last evaluation (unknown before it). */
   natureSelectors: number | undefined;
+  /**
+   * Inside a Formation the Ninja's own effects are not the only ones that can select it by Nature:
+   * an ally's effect or gear may, so having none of its own never means that Nature changes nothing.
+   */
+  inFormation?: boolean;
+  /** The text of the button that changes the Ninja (a Formation calls it Replace). */
+  changeLabel?: string;
   changeRef: RefObject<HTMLButtonElement | null>;
   detailsRef: RefObject<HTMLButtonElement | null>;
   onNature: (nature: NatureCode) => void;
@@ -62,7 +71,7 @@ export function NinjaCard({
         )}
         <div className="ninja-actions">
           <button ref={changeRef} onClick={onChange}>
-            {t("nbChangeNinja")}
+            {changeLabel ?? t("nbChangeNinja")}
           </button>
           <button ref={detailsRef} disabled={!options} onClick={onDetails}>
             {t("nbDetails")}
@@ -104,7 +113,7 @@ export function NinjaCard({
         {natureSelectors !== undefined && (
           <small className="muted">
             {natureSelectors === 0
-              ? t("nbNatureNoEffect")
+              ? t(inFormation ? "fbNatureNoOwnEffect" : "nbNatureNoEffect")
               : tf(
                   natureSelectors === 1
                     ? "nbNatureEffectsOne"

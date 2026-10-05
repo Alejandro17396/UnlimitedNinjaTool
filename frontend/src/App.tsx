@@ -23,6 +23,8 @@ import {
 } from "./EquipmentGenerator";
 import { useGeneratorSearch } from "./generatorSearch";
 import { t } from "./i18n";
+import { FormationBuilder } from "./FormationBuilder";
+import { emptyFormationSession } from "./formationSession";
 import { NinjaBuilder, emptyNinjaSession } from "./NinjaBuilder";
 import {
   NinjaGenerator,
@@ -474,6 +476,7 @@ export default function App() {
     | "EquipmentBuilder"
     | "AccessoryBuilder"
     | "NinjaBuilder"
+    | "FormationBuilder"
     | "NinjaGenerator"
     | "EquipmentGenerator"
     | "AccessoryGenerator"
@@ -503,6 +506,11 @@ export default function App() {
     emptyAccessoryLoadout,
   );
   const [ninjaSession, setNinjaSession] = useState(emptyNinjaSession);
+  // The Formation workspace is its own session document: the Ninja Builder's draft and the
+  // standalone builders' drafts are never shared with it.
+  const [formationSession, setFormationSession] = useState(
+    emptyFormationSession,
+  );
   const [ninjaGeneratorSession, setNinjaGeneratorSession] = useState(
     emptyNinjaGeneratorSession,
   );
@@ -554,6 +562,12 @@ export default function App() {
           onClick={() => setView("NinjaBuilder")}
         >
           {t("NinjaBuilder")}
+        </button>
+        <button
+          aria-current={view === "FormationBuilder" ? "page" : undefined}
+          onClick={() => setView("FormationBuilder")}
+        >
+          {t("FormationBuilder")}
         </button>
         <button
           aria-current={view === "EquipmentBuilder" ? "page" : undefined}
@@ -608,7 +622,8 @@ export default function App() {
           <span className="tag">
             {view === "EquipmentBuilder" ||
             view === "AccessoryBuilder" ||
-            view === "NinjaBuilder"
+            view === "NinjaBuilder" ||
+            view === "FormationBuilder"
               ? t("temporaryBuild")
               : t("readOnly")}
           </span>
@@ -654,6 +669,11 @@ export default function App() {
           />
         ) : view === "NinjaBuilder" ? (
           <NinjaBuilder session={ninjaSession} update={setNinjaSession} />
+        ) : view === "FormationBuilder" ? (
+          <FormationBuilder
+            session={formationSession}
+            update={setFormationSession}
+          />
         ) : view === "EquipmentBuilder" ? (
           <EquipmentBuilder loadout={loadout} onChange={setLoadout} />
         ) : view === "AccessoryBuilder" ? (

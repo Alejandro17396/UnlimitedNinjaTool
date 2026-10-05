@@ -31,6 +31,7 @@ export function SavedCardActions({
   busy,
   canApply,
   canUpdate,
+  hideUpdate,
   applyText,
   applyAria,
   blockedTitle,
@@ -43,6 +44,8 @@ export function SavedCardActions({
   busy: boolean;
   canApply: boolean;
   canUpdate: boolean;
+  /** Omit Update (a document that is saved from its own toolbar has no "update from current"). */
+  hideUpdate?: boolean;
   applyText: string;
   applyAria: string;
   /** Why the primary action is blocked. */
@@ -97,13 +100,15 @@ export function SavedCardActions({
             <MenuItem onClick={() => choose("rename")}>
               {t("svRename")}
             </MenuItem>
-            <MenuItem
-              disabled={!canUpdate}
-              title={canUpdate ? undefined : updateHint}
-              onClick={() => choose("update")}
-            >
-              {t("svUpdate")}
-            </MenuItem>
+            {!hideUpdate && (
+              <MenuItem
+                disabled={!canUpdate}
+                title={canUpdate ? undefined : updateHint}
+                onClick={() => choose("update")}
+              >
+                {t("svUpdate")}
+              </MenuItem>
+            )}
             <MenuItem onClick={() => choose("duplicate")}>
               {t("svDuplicate")}
             </MenuItem>
@@ -160,6 +165,22 @@ export function Modal({
 }) {
   const panel = useRef<HTMLDivElement>(null);
   const titleId = useId();
+  // A dialog can always be dismissed: when its focused button becomes disabled (a save in flight)
+  // focus falls to the page and the keys no longer reach the panel, so Escape is also heard there.
+  const cancelRef = useRef(onCancel);
+  cancelRef.current = onCancel;
+  useEffect(() => {
+    const lost = (e: globalThis.KeyboardEvent) => {
+      const focused = document.activeElement;
+      const lostFocus =
+        !focused ||
+        focused === document.body ||
+        (focused instanceof HTMLButtonElement && focused.disabled);
+      if (e.key === "Escape" && lostFocus) cancelRef.current();
+    };
+    document.addEventListener("keydown", lost);
+    return () => document.removeEventListener("keydown", lost);
+  }, []);
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
     panel.current

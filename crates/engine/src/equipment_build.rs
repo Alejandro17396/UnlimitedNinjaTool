@@ -29,6 +29,12 @@ pub struct BuildSummary {
     pub cap_policy: Option<CapPolicy>,
     pub ledger_indices: Vec<usize>,
 }
+/// An immunity granted by a bonus, with where it comes from. Its `immunity` names the recipient.
+#[derive(Debug, Clone, Serialize)]
+pub struct BuildImmunity {
+    pub source: BuildSource,
+    pub immunity: Immunity,
+}
 #[derive(Debug, Clone, Serialize)]
 pub struct GrantedEffect {
     pub source: BuildSource,
@@ -96,6 +102,9 @@ pub struct EquipmentBuildResult {
     pub summary: Vec<BuildSummary>,
     pub ledger: Vec<BuildContribution>,
     pub conditional_effects: Vec<GrantedEffect>,
+    /// Immunities granted by the active bonuses. Empty for contexts without recipients that can
+    /// receive them.
+    pub immunities: Vec<BuildImmunity>,
     /// One contextual preview per equipped piece, in slot order.
     pub piece_previews: Vec<EquipmentPiecePreview>,
     pub evaluation: EvaluationResult,
@@ -148,12 +157,54 @@ pub(crate) fn grant_effects(
     ledger: &mut Vec<BuildContribution>,
     conditional_effects: &mut Vec<GrantedEffect>,
 ) {
+    grant_effects_in(
+        set_id,
+        wearer,
+        None,
+        effects,
+        source,
+        out,
+        BonusOutputs {
+            ledger,
+            conditional_effects,
+            immunities: &mut vec![],
+        },
+    );
+}
+/// Where the contributions, the pending effects and the immunities of a bonus are collected.
+pub(crate) struct BonusOutputs<'a> {
+    pub ledger: &'a mut Vec<BuildContribution>,
+    pub conditional_effects: &'a mut Vec<GrantedEffect>,
+    pub immunities: &'a mut Vec<BuildImmunity>,
+}
+/// `grant_effects` for a wearer inside a Formation (M11) when `formation` lists every actor, and
+/// also reporting the immunities the effects grant. Without `formation` the wearer is the only
+/// actor an effect can see.
+pub(crate) fn grant_effects_in(
+    set_id: &ContentId,
+    wearer: Wearer<'_>,
+    formation: Option<&[Actor]>,
+    effects: &[Effect],
+    source: &BuildSource,
+    out: &mut EvaluationResult,
+    sink: BonusOutputs<'_>,
+) {
+    let BonusOutputs {
+        ledger,
+        conditional_effects,
+        immunities,
+    } = sink;
     let Wearer {
         actor: owner,
         bound,
     } = wearer;
+    let actors = formation.unwrap_or(std::slice::from_ref(owner));
+    let policy = TargetPolicy {
+        formation: formation.is_some(),
+    };
     for effect in effects {
         let start = out.ledger.len();
+        let immunity_start = out.immunities.len();
         let unresolved = out.unresolved_effects.len();
         let inactive = out.inactive_effects.len();
         let t = &effect.target;
@@ -174,11 +225,24 @@ pub(crate) fn grant_effects(
                 "NINJA_OR_FORMATION_CONTEXT_REQUIRED",
             ));
         } else {
-            apply_effect(set_id, owner, std::slice::from_ref(owner), effect, out);
+            apply_effect_with(set_id, owner, actors, effect, out, policy);
             if bound {
-                relabel_formation_context(&mut out.inactive_effects[inactive..]);
+                if formation.is_some() {
+                    relabel_enemy_context(&mut out.inactive_effects[inactive..]);
+                } else {
+                    relabel_formation_context(&mut out.inactive_effects[inactive..]);
+                }
             }
         }
+        immunities.extend(
+            out.immunities[immunity_start..]
+                .iter()
+                .cloned()
+                .map(|immunity| BuildImmunity {
+                    source: source.clone(),
+                    immunity,
+                }),
+        );
         ledger.extend(
             out.ledger[start..]
                 .iter()
@@ -371,6 +435,18 @@ pub fn evaluate_equipment_build_for(
     stats: &StatCatalogue,
     wearer: Option<&Actor>,
 ) -> Result<EquipmentBuildResult> {
+    evaluate_equipment_build_in(loadout, definitions, stats, wearer, None)
+}
+/// `formation` is every actor of a Formation, the wearer included (M11): the wearer's bonuses are
+/// then evaluated against all of them, so a static effect aimed at allies reaches them. The
+/// ledger of the result contains the contributions to every recipient, each entry naming its own.
+pub fn evaluate_equipment_build_in(
+    loadout: &ManualEquipmentLoadout,
+    definitions: &[&EquipmentSetDefinition],
+    stats: &StatCatalogue,
+    wearer: Option<&Actor>,
+    formation: Option<&[Actor]>,
+) -> Result<EquipmentBuildResult> {
     let owner = wearer
         .cloned()
         .unwrap_or_else(|| unbound_wearer("equipment"));
@@ -423,6 +499,7 @@ pub fn evaluate_equipment_build_for(
     }
     let mut active_bonuses = vec![];
     let mut conditional_effects = vec![];
+    let mut immunities = vec![];
     for (id, stages) in groups {
         let d = find(&id)?;
         for bonus in select_set_bonuses(d, &stages)? {
@@ -433,17 +510,21 @@ pub fn evaluate_equipment_build_for(
                 threshold: Some(bonus.required_pieces),
                 pair: None,
             };
-            grant_effects(
+            grant_effects_in(
                 &id,
                 Wearer {
                     actor: &owner,
                     bound,
                 },
+                formation,
                 &bonus.effects,
                 &source,
                 &mut out,
-                &mut ledger,
-                &mut conditional_effects,
+                BonusOutputs {
+                    ledger: &mut ledger,
+                    conditional_effects: &mut conditional_effects,
+                    immunities: &mut immunities,
+                },
             );
             active_bonuses.push(ActiveEquipmentBonus {
                 set_id: id.clone(),
@@ -498,6 +579,7 @@ pub fn evaluate_equipment_build_for(
         summary: summarize(&ledger),
         ledger,
         conditional_effects,
+        immunities,
         piece_previews,
         evaluation: out,
     })

@@ -8,7 +8,7 @@
 - `NinjaDefinition`: dato canónico.
 - `ProfileNinja`: estado persistente del ninja en un perfil (naturaleza, awakening, etc.).
 - `NinjaBuild`: ProfileNinja + Equipment + Accessories.
-- `Formation`: Main Character + 4 Special Ninjas.
+- `Formation`: Main Character + 4 Special Ninjas. **Formation Builder v1 (M11, ADR-036) narrows this:** the editable `ManualFormation` holds up to four `FormationMember { member_id, build: ManualNinjaBuild }`; the Main is informative and locked, is not a member, has no build, creates no `Actor` and is neither source nor recipient (it reserves an Assaulter place). `Actor.is_main_character` and the `is_main_character` selector keep existing but no Formation Builder actor sets them. Capacities of the editable positions: total <= 4, Support <= 3, Assaulter <= 2, Vanguard <= 1; a `character_id` at most once.
 
 Los nombres visibles no son IDs.
 

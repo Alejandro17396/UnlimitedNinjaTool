@@ -28,6 +28,14 @@ pub enum UserDataError {
     InvalidBuild(Vec<String>),
     /// The saved Ninja Build refers to something the catalogue no longer has; it is kept.
     BuildNeedsAttention(Vec<String>),
+    /// Saved Formations: no formation has this identity.
+    FormationNotFound(SavedFormationId),
+    /// Saving refuses a Formation that cannot be stored or that the current catalogue cannot
+    /// reproduce.
+    InvalidFormation(Vec<String>),
+    /// The saved Formation refers to something the catalogue no longer has, or breaks the
+    /// composition rules with the current roles; it is kept.
+    FormationNeedsAttention(Vec<String>),
 }
 impl std::fmt::Display for UserDataError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -50,6 +58,15 @@ impl std::fmt::Display for UserDataError {
             Self::BuildNeedsAttention(issues) => write!(
                 f,
                 "This saved Ninja Build needs attention and cannot be loaded: {}",
+                issues.join("; ")
+            ),
+            Self::FormationNotFound(id) => write!(f, "Saved Formation {id} does not exist"),
+            Self::InvalidFormation(issues) => {
+                write!(f, "The Formation cannot be saved: {}", issues.join("; "))
+            }
+            Self::FormationNeedsAttention(issues) => write!(
+                f,
+                "This saved Formation needs attention and cannot be loaded: {}",
                 issues.join("; ")
             ),
         }
@@ -173,6 +190,76 @@ pub trait SavedNinjaBuildRepository {
     fn delete_build(&mut self, id: SavedNinjaBuildId) -> AppResult<()>;
 }
 
+/// Storage of Saved Formations (M11): the same contract as the other kinds for a different
+/// configuration, the whole editable Formation. Members are stored by value with their identities
+/// and positions; roles, names, results and catalogue data are never stored. Every write is one
+/// transaction. Names, timestamps and identities follow Saved Ninja Builds.
+pub trait SavedFormationRepository {
+    fn create_formation(
+        &mut self,
+        name: &str,
+        formation: &ManualFormation,
+        at: &str,
+    ) -> AppResult<SavedFormation>;
+    /// Most recently updated first, then newest identity first.
+    fn list_formations(&self) -> AppResult<Vec<SavedFormation>>;
+    fn get_formation(&self, id: SavedFormationId) -> AppResult<Option<SavedFormation>>;
+    fn rename_formation(
+        &mut self,
+        id: SavedFormationId,
+        name: &str,
+        at: &str,
+    ) -> AppResult<SavedFormation>;
+    /// Replaces the stored Formation ("Save" of a loaded document); name and `created_at` stay.
+    fn replace_formation(
+        &mut self,
+        id: SavedFormationId,
+        formation: &ManualFormation,
+        at: &str,
+    ) -> AppResult<SavedFormation>;
+    /// A new identity with the same members; no link to the original remains.
+    fn duplicate_formation(
+        &mut self,
+        id: SavedFormationId,
+        name: &str,
+        at: &str,
+    ) -> AppResult<SavedFormation>;
+    fn delete_formation(&mut self, id: SavedFormationId) -> AppResult<()>;
+}
+/// What every adapter requires of a Formation before it writes it, independently of any
+/// catalogue: identities unique and issued, and each `character_id` at most once. (Roles are a
+/// catalogue fact and are validated by the use case, never stored.)
+pub fn ensure_storable(formation: &ManualFormation) -> Result<(), UserDataError> {
+    let mut problems = vec![];
+    let mut ids = std::collections::BTreeSet::new();
+    let mut characters = std::collections::BTreeSet::new();
+    for (position, member) in formation.members_in_order() {
+        if member.member_id.0 == 0 || member.member_id.0 >= formation.next_member_id {
+            problems.push(format!(
+                "Member {} has an identity that was never issued",
+                position + 1
+            ));
+        }
+        if !ids.insert(member.member_id) {
+            problems.push(format!(
+                "Member identity {} appears more than once",
+                member.member_id
+            ));
+        }
+        if !characters.insert(&member.build.profile.character_id) {
+            problems.push(format!(
+                "Ninja {} appears more than once",
+                member.build.profile.character_id
+            ));
+        }
+    }
+    if problems.is_empty() {
+        Ok(())
+    } else {
+        Err(UserDataError::InvalidFormation(problems))
+    }
+}
+
 #[derive(Debug, Clone)]
 struct Row {
     name: String,
@@ -188,6 +275,8 @@ pub struct InMemoryUserData {
     last_id: BTreeMap<&'static str, i64>,
     builds: BTreeMap<i64, SavedNinjaBuild>,
     last_build_id: i64,
+    formations: BTreeMap<i64, SavedFormation>,
+    last_formation_id: i64,
 }
 impl InMemoryUserData {
     fn saved<L: SavedLoadoutKind>(id: i64, row: &Row) -> AppResult<SavedLoadout<L>> {
@@ -369,6 +458,99 @@ impl SavedNinjaBuildRepository for InMemoryUserData {
             .remove(&id.0)
             .map(|_| ())
             .ok_or_else(|| UserDataError::BuildNotFound(id).into())
+    }
+}
+
+impl InMemoryUserData {
+    fn formation_mut(&mut self, id: SavedFormationId) -> AppResult<&mut SavedFormation> {
+        Ok(self
+            .formations
+            .get_mut(&id.0)
+            .ok_or(UserDataError::FormationNotFound(id))?)
+    }
+    fn insert_formation(
+        &mut self,
+        name: String,
+        formation: &ManualFormation,
+        at: &str,
+    ) -> AppResult<SavedFormation> {
+        ensure_storable(formation)?;
+        self.last_formation_id += 1;
+        let saved = SavedFormation {
+            id: SavedFormationId(self.last_formation_id),
+            name,
+            created_at: at.into(),
+            updated_at: at.into(),
+            formation: formation.clone(),
+        };
+        self.formations
+            .insert(self.last_formation_id, saved.clone());
+        Ok(saved)
+    }
+}
+impl SavedFormationRepository for InMemoryUserData {
+    fn create_formation(
+        &mut self,
+        name: &str,
+        formation: &ManualFormation,
+        at: &str,
+    ) -> AppResult<SavedFormation> {
+        self.insert_formation(normalize_name(name)?, formation, at)
+    }
+    fn list_formations(&self) -> AppResult<Vec<SavedFormation>> {
+        let mut all: Vec<_> = self.formations.values().cloned().collect();
+        all.sort_by(|a, b| (&b.updated_at, b.id).cmp(&(&a.updated_at, a.id)));
+        Ok(all)
+    }
+    fn get_formation(&self, id: SavedFormationId) -> AppResult<Option<SavedFormation>> {
+        Ok(self.formations.get(&id.0).cloned())
+    }
+    fn rename_formation(
+        &mut self,
+        id: SavedFormationId,
+        name: &str,
+        at: &str,
+    ) -> AppResult<SavedFormation> {
+        let name = normalize_name(name)?;
+        let saved = self.formation_mut(id)?;
+        saved.name = name;
+        saved.updated_at = at.into();
+        Ok(saved.clone())
+    }
+    fn replace_formation(
+        &mut self,
+        id: SavedFormationId,
+        formation: &ManualFormation,
+        at: &str,
+    ) -> AppResult<SavedFormation> {
+        ensure_storable(formation)?;
+        let saved = self.formation_mut(id)?;
+        // The counter never goes down: an identity once issued stays retired.
+        let counter = saved.formation.next_member_id.max(formation.next_member_id);
+        saved.formation = formation.clone();
+        saved.formation.next_member_id = counter;
+        saved.updated_at = at.into();
+        Ok(saved.clone())
+    }
+    fn duplicate_formation(
+        &mut self,
+        id: SavedFormationId,
+        name: &str,
+        at: &str,
+    ) -> AppResult<SavedFormation> {
+        let name = normalize_name(name)?;
+        let source = self
+            .formations
+            .get(&id.0)
+            .cloned()
+            .ok_or(UserDataError::FormationNotFound(id))?;
+        self.insert_formation(name, &source.formation, at)
+    }
+    fn delete_formation(&mut self, id: SavedFormationId) -> AppResult<()> {
+        self.formations
+            .remove(&id.0)
+            .map(|_| ())
+            .ok_or_else(|| UserDataError::FormationNotFound(id).into())
     }
 }
 

@@ -21,6 +21,8 @@ Seleccionar ninja, configuración persistente del perfil, Equipment y Accessorie
 ### Fase 4 — Formation Builder
 Main Character + 4 Special Ninjas. Aplicar pasivas cruzadas, naturalezas, roles, grupos y targets especiales.
 
+_Estado (M11, ADR-036): primera versión implementada como workspace manual de hasta cuatro miembros editables (el Main es informativo y no participa en la evaluación) con evaluación estática conjunta, procedencia fuente/receptor y Saved Formations. Grupos por franquicia, posiciones mecánicas, enemigos y escenarios siguen fuera._
+
 ### Fase 5 — Optimización independiente
 Equipment Optimizer y Accessory Optimizer.
 

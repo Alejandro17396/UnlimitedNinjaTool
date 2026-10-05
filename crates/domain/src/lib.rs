@@ -5,10 +5,12 @@ use std::collections::BTreeMap;
 
 mod accessory_build;
 mod equipment_build;
+mod formation;
 mod ninja_build;
 mod saved_loadout;
 pub use accessory_build::*;
 pub use equipment_build::*;
+pub use formation::*;
 pub use ninja_build::*;
 pub use saved_loadout::*;
 mod assets;

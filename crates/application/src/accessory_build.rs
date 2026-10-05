@@ -37,10 +37,10 @@ pub struct AccessoryOptionsDto {
     /// Scopes, stages and stats the Advanced Filters drawer may offer.
     pub semantic: crate::semantic_filter::SemanticOptionsDto,
 }
-fn slot_label(slot: &AccessorySlot) -> String {
+pub(crate) fn slot_label(slot: &AccessorySlot) -> String {
     presentation::label(&enum_text(slot))
 }
-fn family_label(family: &AttributeFamily) -> String {
+pub(crate) fn family_label(family: &AttributeFamily) -> String {
     presentation::label(&enum_text(family))
 }
 pub(crate) fn sets(snapshot: &CatalogueSnapshot) -> Vec<&AccessorySetDefinition> {
@@ -428,6 +428,16 @@ pub(crate) fn build_dto(
 ) -> AppResult<AccessoryBuildDto> {
     let definitions = sets(snapshot);
     let available = options(snapshot)?;
+    build_dto_with(snapshot, &definitions, &available, loadout, raw)
+}
+/// `build_dto` with the catalogue's sets and piece options already built (see the Equipment one).
+pub(crate) fn build_dto_with(
+    snapshot: &CatalogueSnapshot,
+    definitions: &[&AccessorySetDefinition],
+    available: &[AccessoryOptionDto],
+    loadout: &ManualAccessoryLoadout,
+    raw: AccessoryBuildResult,
+) -> AppResult<AccessoryBuildDto> {
     let mut equipped = vec![];
     for (_, s) in loadout.slots() {
         if let Some(s) = s {

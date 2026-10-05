@@ -50,7 +50,7 @@ pub(crate) fn awakening_label(stage: &Stage) -> String {
         stage.0.clone()
     }
 }
-fn stage_dto(stage: &Stage) -> StageDto {
+pub(crate) fn stage_dto(stage: &Stage) -> StageDto {
     StageDto {
         stage: stage.0.clone(),
         label: awakening_label(stage),
@@ -78,7 +78,7 @@ pub struct AttributeDto {
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub contributions: Vec<ContributionDto>,
 }
-fn attributes(ninja: &NinjaDefinition) -> Vec<AttributeDto> {
+pub(crate) fn attributes(ninja: &NinjaDefinition) -> Vec<AttributeDto> {
     ATTRIBUTES
         .iter()
         .map(|(code, label, stat_id)| {
@@ -144,7 +144,10 @@ fn weapon_rules(combat_type: Option<CombatType>) -> Vec<WeaponRuleDto> {
         .collect()
 }
 
-fn ninja_of<'a>(snapshot: &'a CatalogueSnapshot, id: &ContentId) -> AppResult<&'a NinjaDefinition> {
+pub(crate) fn ninja_of<'a>(
+    snapshot: &'a CatalogueSnapshot,
+    id: &ContentId,
+) -> AppResult<&'a NinjaDefinition> {
     snapshot
         .contents
         .iter()
@@ -426,7 +429,25 @@ pub struct ReasonDto {
     pub explanation: String,
 }
 fn reason(code: &str) -> ReasonDto {
+    reason_in(code, false)
+}
+/// The explanation of an engine reason code. A single-Ninja build and a Formation read the same
+/// codes differently: with one Ninja there are no allies at all, in a Formation a selector can be
+/// known and still match nobody, and enemies are a context a Formation does not have.
+pub(crate) fn reason_in(code: &str, formation: bool) -> ReasonDto {
     let (category, text) = match code {
+        "NO_TARGETS" if formation => (
+            "TARGET",
+            "Its selector is known, but no member of this Formation matches it.",
+        ),
+        "ENEMY_CONTEXT_REQUIRED" => (
+            "ENEMY",
+            "Aimed at enemies; a Formation has no enemy context to apply it to.",
+        ),
+        "QUANTITY_SELECTION" if formation => (
+            "SELECTION",
+            "Affects only some of the allies and which ones is not known; the Main is not modeled, so it is never assumed to cover everyone.",
+        ),
         "SCENARIO_TRIGGER" => (
             "TRIGGER",
             "Needs an event (a skill, an attack, a death...); nothing is executed without a scenario.",
@@ -531,7 +552,7 @@ pub struct NinjaBuildDto {
     pub raw: core::NinjaBuildResult,
 }
 
-fn origin_of(source: &ContributionSource) -> &'static str {
+pub(crate) fn origin_of(source: &ContributionSource) -> &'static str {
     match source {
         ContributionSource::Ninja(_) => "NINJA",
         ContributionSource::Equipment(_) => "EQUIPMENT",

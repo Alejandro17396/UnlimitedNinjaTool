@@ -17,8 +17,20 @@ use super::*;
 /// user's profile. There is one actor and no formation: no allies, no enemies, no groups (the
 /// catalogue records no group membership) and no main-character flag are invented.
 pub fn ninja_actor(definition: &NinjaDefinition, profile: &ProfileNinja) -> Actor {
+    ninja_actor_with_id(
+        definition,
+        profile,
+        format!("ninja-build:{}", definition.id).as_str().into(),
+    )
+}
+/// The same construction under an identity chosen by the context (a Formation member).
+pub(crate) fn ninja_actor_with_id(
+    definition: &NinjaDefinition,
+    profile: &ProfileNinja,
+    actor_id: ActorId,
+) -> Actor {
     Actor {
-        actor_id: format!("ninja-build:{}", definition.id).as_str().into(),
+        actor_id,
         team: "player".into(),
         character_id: definition.id.clone(),
         role: definition.role,
@@ -69,6 +81,8 @@ pub struct NinjaImmunity {
     pub provenance: NinjaProvenance,
     pub mechanic_id: String,
     pub value: Option<f64>,
+    /// The actor that receives it (the Ninja itself in a single-Ninja build).
+    pub recipient: ActorId,
 }
 
 /// The Ninja on its own: resolved for the selected awakening and evaluated statically.
@@ -123,24 +137,55 @@ pub fn evaluate_ninja(
     profile: &ProfileNinja,
     stats: &StatCatalogue,
 ) -> Result<NinjaEvaluation> {
+    let actor = ninja_actor(definition, profile);
+    evaluate_ninja_as(
+        definition,
+        profile,
+        &actor,
+        std::slice::from_ref(&actor),
+        stats,
+        false,
+    )
+}
+/// The Ninja evaluated as `actor` among `actors`. A single-Ninja build passes itself alone; a
+/// Formation passes every member (`formation`), so that the Ninja's static effects reach the
+/// allies its selectors choose. The ledger holds the contributions to every recipient.
+pub(crate) fn evaluate_ninja_as(
+    definition: &NinjaDefinition,
+    profile: &ProfileNinja,
+    actor: &Actor,
+    actors: &[Actor],
+    stats: &StatCatalogue,
+    formation: bool,
+) -> Result<NinjaEvaluation> {
     if definition.id != profile.character_id {
         return Err(invalid("Profile does not refer to this Ninja definition"));
     }
-    let actor = ninja_actor(definition, profile);
     let resolved = resolve_ninja(definition, &profile.awakening_stage)?;
-    let mut evaluation = evaluate_static(&EvaluationContext {
-        actors: std::slice::from_ref(&actor),
-        ninjas: &[NinjaSource {
-            definition,
-            actor_id: &actor.actor_id,
-            stage: &profile.awakening_stage,
-        }],
-        equipment: &[],
-        accessories: &[],
-        stats,
-    })?;
-    relabel_formation_context(&mut evaluation.inactive_effects);
-    relabel_formation_context(&mut evaluation.unresolved_effects);
+    let mut evaluation = evaluate_static_with(
+        &EvaluationContext {
+            actors,
+            ninjas: &[NinjaSource {
+                definition,
+                actor_id: &actor.actor_id,
+                stage: &profile.awakening_stage,
+            }],
+            equipment: &[],
+            accessories: &[],
+            stats,
+        },
+        TargetPolicy { formation },
+    )?;
+    for records in [
+        &mut evaluation.inactive_effects,
+        &mut evaluation.unresolved_effects,
+    ] {
+        if formation {
+            relabel_enemy_context(records);
+        } else {
+            relabel_formation_context(records);
+        }
+    }
 
     let index = indexed_effects(&resolved);
     let mut seen = BTreeSet::new();
@@ -214,6 +259,7 @@ pub fn evaluate_ninja(
                 provenance: provenance(&i.source_effect_id)?,
                 mechanic_id: i.mechanic_id.clone(),
                 value: i.value,
+                recipient: i.actor_id.clone(),
             })
         })
         .collect::<Result<Vec<_>>>()?;
@@ -321,7 +367,7 @@ pub struct NinjaBuildResult {
     pub evaluation: EvaluationResult,
 }
 
-fn from_builder(
+pub(crate) fn from_builder(
     origin: fn(BuildSource) -> ContributionSource,
 ) -> impl Fn(&BuildContribution) -> ComposedContribution {
     move |c| ComposedContribution {
@@ -330,7 +376,7 @@ fn from_builder(
         shared_scope: c.shared_scope,
     }
 }
-fn from_granted(
+pub(crate) fn from_granted(
     origin: fn(BuildSource) -> ContributionSource,
 ) -> impl Fn(&GrantedEffect) -> ComposedConditional {
     move |g| ComposedConditional {

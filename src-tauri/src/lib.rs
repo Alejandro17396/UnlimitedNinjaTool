@@ -17,11 +17,13 @@ use std::{
 };
 use tauri::Manager;
 mod catalogue_install;
+mod formation;
 mod generators;
 #[cfg(test)]
 mod integrity;
 mod media;
 mod repair;
+mod snapshot;
 mod stat_maximum;
 #[cfg(test)]
 mod user_data_tests;
@@ -97,6 +99,9 @@ impl ApiError {
             Some(UserDataError::BuildNotFound(_)) => "NOT_FOUND",
             Some(UserDataError::InvalidBuild(_)) => "INVALID_BUILD",
             Some(UserDataError::BuildNeedsAttention(_)) => "NEEDS_ATTENTION",
+            Some(UserDataError::FormationNotFound(_)) => "NOT_FOUND",
+            Some(UserDataError::InvalidFormation(_)) => "INVALID_FORMATION",
+            Some(UserDataError::FormationNeedsAttention(_)) => "NEEDS_ATTENTION",
             None => return Self::from_read(error),
         };
         Self {
@@ -769,10 +774,26 @@ pub fn run() {
             });
             app.manage(DesktopState::new(repository));
             app.manage(UserDataState::new(user_data));
-            app.manage(generators::GeneratorState::new());
+            let snapshots = snapshot::SharedSnapshot::new();
+            app.manage(snapshots.clone());
+            app.manage(generators::GeneratorState::new(snapshots));
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            formation::evaluate_formation,
+            formation::inspect_formation_member,
+            formation::add_formation_member,
+            formation::replace_formation_member,
+            formation::remove_formation_member,
+            formation::move_formation_member,
+            formation::list_saved_formations,
+            formation::get_saved_formation,
+            formation::create_saved_formation,
+            formation::rename_saved_formation,
+            formation::update_saved_formation,
+            formation::duplicate_saved_formation,
+            formation::delete_saved_formation,
+            formation::load_saved_formation,
             generators::get_ninja_generator_options,
             generators::start_ninja_search,
             generators::get_ninja_families,

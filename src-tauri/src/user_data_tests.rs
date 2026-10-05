@@ -4,11 +4,15 @@
 use super::*;
 use application::{
     desktop::reference_catalogue,
+    saved_formations,
     saved_loadouts::{self, SavedLoadoutDto},
     saved_ninja_builds,
-    user_data::{SavedLoadoutRepository, SavedNinjaBuildRepository},
+    user_data::{SavedFormationRepository, SavedLoadoutRepository, SavedNinjaBuildRepository},
 };
-use domain::{ManualAccessoryLoadout, ManualEquipmentLoadout, ManualNinjaBuild, SavedNinjaBuildId};
+use domain::{
+    FormationMember, FormationMemberId, ManualAccessoryLoadout, ManualEquipmentLoadout,
+    ManualFormation, ManualNinjaBuild, SavedFormationId, SavedNinjaBuildId,
+};
 use serde_json::json;
 
 const T0: &str = "2026-09-30T10:00:00Z";
@@ -446,6 +450,190 @@ fn saved_ninja_builds_survive_the_real_repair_and_a_replaced_catalogue() -> AppR
     import_catalogue(&mut replaced, &reference)?;
     assert_eq!(
         saved_ninja_builds::list(&user, &replaced, None)?[0].status,
+        "READY"
+    );
+    drop(user);
+    assert_eq!(std::fs::read(&user_path)?, before, "listing never rewrites");
+    Ok(())
+}
+
+// ---- Formation Builder (M11).
+
+fn formation_of(members: &[(&str, &str)]) -> ManualFormation {
+    let mut formation = ManualFormation::default();
+    for (slot, (ninja, stage)) in members.iter().enumerate() {
+        formation.members[slot] = Some(FormationMember {
+            member_id: FormationMemberId(slot as u64 + 1),
+            build: ninja_build(ninja, stage, equipment("izanami", "BASE")),
+        });
+    }
+    formation.next_member_id = members.len() as u64 + 1;
+    formation
+}
+/// Saved Formations cross the command boundary with their own actionable codes.
+#[test]
+fn saved_formation_failures_keep_their_own_codes_across_the_command_boundary() -> AppResult<()> {
+    let dir = tempfile::tempdir()?;
+    let catalogue = DesktopState::new(Ok(
+        open_catalogue(&dir.path().join("catalogue.sqlite")).unwrap()
+    ));
+    let snapshots = snapshot::SharedSnapshot::new();
+    let user = UserDataState::new(Ok(
+        open_user_data(&dir.path().join("user-data.sqlite")).unwrap()
+    ));
+    let snapshot = snapshots.get(&catalogue).unwrap();
+    let run = |work: fn(
+        &application::catalogue::CatalogueSnapshot,
+        &mut SqliteUserData,
+    ) -> AppResult<()>| {
+        let snapshot = snapshot.clone();
+        user.with(|u| work(&snapshot, u).map_err(ApiError::from_formation))
+            .unwrap_err()
+            .code
+    };
+    fn good() -> ManualFormation {
+        formation_of(&[("shodai_hokage", "BASE"), ("natsu_dragneel", "AW2")])
+    }
+    assert_eq!(
+        run(
+            |s, u| saved_formations::create(u, s, "  ", &ManualFormation::default(), T0)
+                .map(|_| ())
+        ),
+        "INVALID_NAME"
+    );
+    assert_eq!(
+        run(|s, u| saved_formations::create(
+            u,
+            s,
+            "Ghost",
+            &formation_of(&[("nobody", "BASE")]),
+            T0
+        )
+        .map(|_| ())),
+        "INVALID_FORMATION"
+    );
+    assert_eq!(
+        run(|s, u| saved_formations::create(
+            u,
+            s,
+            "Twice",
+            &formation_of(&[("shodai_hokage", "BASE"), ("shodai_hokage", "AW1")]),
+            T0
+        )
+        .map(|_| ())),
+        "INVALID_FORMATION"
+    );
+    assert_eq!(
+        run(|s, u| saved_formations::get(u, s, SavedFormationId(7)).map(|_| ())),
+        "NOT_FOUND"
+    );
+    assert_eq!(
+        run(|s, u| {
+            saved_formations::update(u, s, SavedFormationId(7), &good(), T0).map(|_| ())
+        }),
+        "NOT_FOUND",
+        "Save of a deleted document never creates it again"
+    );
+    // A stored Formation that names a missing Ninja is kept and reports NEEDS_ATTENTION on load.
+    let id = user
+        .with(|u| {
+            u.create_formation("Stale", &formation_of(&[("nobody", "BASE")]), T0)
+                .map_err(ApiError::from_formation)
+        })
+        .unwrap()
+        .id;
+    let error = user
+        .with(|u| saved_formations::load(&*u, &snapshot, id).map_err(ApiError::from_formation))
+        .unwrap_err();
+    assert_eq!(error.code, "NEEDS_ATTENTION");
+    // The composition errors carry the Formation codes.
+    let too_many = application::formation::evaluate(
+        &snapshot,
+        &formation_of(&[
+            ("shodai_hokage", "BASE"),
+            ("otsutsuki_jigen", "BASE"),
+            ("nobody", "BASE"),
+        ]),
+    )
+    .map_err(ApiError::from_formation)
+    .unwrap_err();
+    assert_eq!(too_many.code, "INVALID_FORMATION");
+    let missing = application::formation::remove_member(&good(), FormationMemberId(99))
+        .map_err(ApiError::from_formation)
+        .unwrap_err();
+    assert_eq!(missing.code, "MEMBER_NOT_FOUND");
+    Ok(())
+}
+/// One catalogue snapshot is shared by every read-only feature, and Formation depends on no
+/// Generator state.
+#[test]
+fn the_catalogue_snapshot_is_read_once_and_shared() -> AppResult<()> {
+    let dir = tempfile::tempdir()?;
+    let catalogue = DesktopState::new(Ok(
+        open_catalogue(&dir.path().join("catalogue.sqlite")).unwrap()
+    ));
+    let snapshots = snapshot::SharedSnapshot::new();
+    let first = snapshots.get(&catalogue).unwrap();
+    let second = snapshots.get(&catalogue).unwrap();
+    assert!(std::sync::Arc::ptr_eq(&first, &second));
+    // The Generators read the very same one.
+    let generators = generators::GeneratorState::new(snapshots.clone());
+    assert!(std::sync::Arc::ptr_eq(
+        &first,
+        &generators.snapshot(&catalogue).unwrap()
+    ));
+    // Evaluating a Formation uses it and never needs a Generator.
+    let formation = formation_of(&[("shodai_hokage", "BASE"), ("natsu_dragneel", "AW2")]);
+    let evaluation = application::formation::evaluate(&first, &formation)?;
+    assert_eq!((evaluation.status, evaluation.members.len()), ("VALID", 2));
+    Ok(())
+}
+#[test]
+fn saved_formations_survive_the_real_repair_and_a_replaced_catalogue() -> AppResult<()> {
+    let dir = tempfile::tempdir()?;
+    let catalogue_path = dir.path().join("catalogue.sqlite");
+    let user_path = dir.path().join("user-data.sqlite");
+    let mut old = SqliteCatalogue::open(&catalogue_path)?;
+    import_catalogue(&mut old, &frozen_05_pack())?;
+    drop(old);
+    {
+        let mut db = open_user_data(&user_path).unwrap();
+        db.create_formation(
+            "Team",
+            &formation_of(&[("shodai_hokage", "BASE"), ("natsu_dragneel", "AW2")]),
+            T0,
+        )?;
+    }
+    let before = std::fs::read(&user_path)?;
+    // The 0.5.0 -> 0.6.0 upgrade with its backup never opens the user file.
+    let catalogue = open_catalogue(&catalogue_path).unwrap();
+    assert_eq!(std::fs::read(&user_path)?, before);
+    let user = open_user_data(&user_path).unwrap();
+    let snapshot = catalogue.snapshot()?.unwrap();
+    let listed = saved_formations::list(&user, &snapshot, None)?;
+    assert_eq!((listed.len(), listed[0].status), (1, "READY"));
+    // A catalogue without those Ninjas keeps the Formation, flagged, and it recovers with the pack.
+    let mut replaced = SqliteCatalogue::in_memory()?;
+    let reference = reference_catalogue()?;
+    import_catalogue(&mut replaced, &reference)?;
+    let custom = ValidatedCatalogue::new(
+        PackInfo {
+            id: "custom".into(),
+            version: "1".into(),
+        },
+        reference.documents()[..1].to_vec(),
+        reference.stats_json().into(),
+        Default::default(),
+    )?;
+    import_catalogue(&mut replaced, &custom)?;
+    let flagged = saved_formations::list(&user, &replaced.snapshot()?.unwrap(), None)?;
+    assert_eq!(
+        (flagged[0].status, flagged[0].can_apply),
+        ("NEEDS_ATTENTION", false)
+    );
+    import_catalogue(&mut replaced, &reference)?;
+    assert_eq!(
+        saved_formations::list(&user, &replaced.snapshot()?.unwrap(), None)?[0].status,
         "READY"
     );
     drop(user);

@@ -2,8 +2,9 @@
 //! progression rule as Equipment (bounded by the lowest required piece); pairs need both
 //! required slots from one set, the 8-piece needs all eight from one set.
 use super::equipment_build::{
-    BuildContribution, BuildSource, BuildSummary, GrantedEffect, PreviewState, SelectionIssue,
-    Wearer, equipment_stage_rank, grant_effects, progression_order, summarize, unbound_wearer,
+    BonusOutputs, BuildContribution, BuildImmunity, BuildSource, BuildSummary, GrantedEffect,
+    PreviewState, SelectionIssue, Wearer, equipment_stage_rank, grant_effects_in,
+    progression_order, summarize, unbound_wearer,
 };
 use super::*;
 
@@ -211,6 +212,8 @@ pub struct AccessoryBuildResult {
     pub summary: Vec<BuildSummary>,
     pub ledger: Vec<BuildContribution>,
     pub conditional_effects: Vec<GrantedEffect>,
+    /// Immunities granted by the active pair and full-set bonuses.
+    pub immunities: Vec<BuildImmunity>,
     /// One contextual preview per equipped piece, in slot order.
     pub piece_previews: Vec<AccessoryPiecePreview>,
     pub evaluation: EvaluationResult,
@@ -259,6 +262,16 @@ pub fn evaluate_accessory_build_for(
     stats: &StatCatalogue,
     wearer: Option<&Actor>,
 ) -> Result<AccessoryBuildResult> {
+    evaluate_accessory_build_in(loadout, definitions, stats, wearer, None)
+}
+/// The Accessory counterpart of `evaluate_equipment_build_in`.
+pub fn evaluate_accessory_build_in(
+    loadout: &ManualAccessoryLoadout,
+    definitions: &[&AccessorySetDefinition],
+    stats: &StatCatalogue,
+    wearer: Option<&Actor>,
+    formation: Option<&[Actor]>,
+) -> Result<AccessoryBuildResult> {
     let owner = wearer
         .cloned()
         .unwrap_or_else(|| unbound_wearer("accessory"));
@@ -266,6 +279,7 @@ pub fn evaluate_accessory_build_for(
     let mut out = EvaluationResult::default();
     let mut ledger = vec![];
     let mut conditional_effects = vec![];
+    let mut immunities = vec![];
     let find = |id: &ContentId| {
         definitions
             .iter()
@@ -347,12 +361,13 @@ pub fn evaluate_accessory_build_for(
             let d = find(&status.pieces[0].set_id)?;
             let stages: Vec<_> = status.pieces.iter().map(|p| p.stage.clone()).collect();
             if let Some(bonus) = select_pair_bonus(d, slots, &stages)? {
-                grant_effects(
+                grant_effects_in(
                     &d.id,
                     Wearer {
                         actor: &owner,
                         bound,
                     },
+                    formation,
                     &bonus.effects,
                     &BuildSource {
                         set_id: d.id.clone(),
@@ -362,8 +377,11 @@ pub fn evaluate_accessory_build_for(
                         pair: Some(category),
                     },
                     &mut out,
-                    &mut ledger,
-                    &mut conditional_effects,
+                    BonusOutputs {
+                        ledger: &mut ledger,
+                        conditional_effects: &mut conditional_effects,
+                        immunities: &mut immunities,
+                    },
                 );
                 status.state = BonusState::Active;
                 status.set_id = Some(d.id.clone());
@@ -403,12 +421,13 @@ pub fn evaluate_accessory_build_for(
         let d = find(&sets[0])?;
         let stages: Vec<_> = selected.values().map(|(_, s)| s.clone()).collect();
         if let Some(bonus) = select_full_bonus(d, &stages)? {
-            grant_effects(
+            grant_effects_in(
                 &d.id,
                 Wearer {
                     actor: &owner,
                     bound,
                 },
+                formation,
                 &bonus.effects,
                 &BuildSource {
                     set_id: d.id.clone(),
@@ -418,8 +437,11 @@ pub fn evaluate_accessory_build_for(
                     pair: None,
                 },
                 &mut out,
-                &mut ledger,
-                &mut conditional_effects,
+                BonusOutputs {
+                    ledger: &mut ledger,
+                    conditional_effects: &mut conditional_effects,
+                    immunities: &mut immunities,
+                },
             );
             full_set.state = BonusState::Active;
             full_set.set_id = Some(d.id.clone());
@@ -536,6 +558,7 @@ pub fn evaluate_accessory_build_for(
         summary: summarize(&ledger),
         ledger,
         conditional_effects,
+        immunities,
         piece_previews,
         evaluation: out,
     })

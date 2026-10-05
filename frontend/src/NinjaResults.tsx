@@ -1,15 +1,17 @@
-import { useMemo, type ReactNode } from "react";
-import type {
-  ComposedConditional,
-  ComposedContribution,
-  ContributionOrigin,
-  NinjaBuild,
-} from "./api";
-import { Breakdown, contributionColumns } from "./BuildResults";
+import { useMemo, useState, type ReactNode } from "react";
+import { errorMessage, type ContributionOrigin, type NinjaBuild } from "./api";
+import { contributionColumns } from "./BuildResults";
 import { DataTable, type Column } from "./DataTable";
 import { t, tf } from "./i18n";
 import { attributeText } from "./NinjaCard";
 import { BonusText } from "./ItemDetailsPopover";
+import {
+  viewOfNinjaBuild,
+  type LedgerRow,
+  type NinjaBuildView,
+  type SummaryRow,
+  type ViewConditional,
+} from "./ninjaView";
 import { effectColumns } from "./PlayerDetail";
 import { Tabs } from "./Tabs";
 
@@ -25,30 +27,133 @@ const originLabel = (origin: ContributionOrigin) =>
 /** Text of a build issue's scope. */
 export const scopeLabel = (scope: ContributionOrigin) => originLabel(scope);
 
-const ledgerColumns: Column<ComposedContribution>[] = [
-  {
-    id: "origin",
-    label: t("nbColOrigin"),
-    value: (r) => originLabel(r.origin),
-    visible: true,
-  },
-  ...contributionColumns.map((c) => ({
-    ...c,
-    value: (r: ComposedContribution) => {
-      const text = c.value(r);
-      // A piece with an issue stays in the ledger and says so where it is read.
-      return c.id === "source" && r.flagged
-        ? `${text} · ${t("nbNeedsAttention")}`
-        : text;
+function ledgerColumns(formation: boolean): Column<LedgerRow>[] {
+  return [
+    {
+      id: "origin",
+      label: t("nbColOrigin"),
+      value: (r) => originLabel(r.origin),
+      visible: true,
     },
-  })),
-  {
-    id: "scope",
-    label: t("nbColScope"),
-    value: (r) => t(r.shared_scope ? "nbScopeShared" : "nbScopeThisNinja"),
-    visible: false,
-  },
-];
+    ...(formation
+      ? [
+          {
+            id: "from",
+            label: t("fbColFrom"),
+            value: (r: LedgerRow) =>
+              r.scope === "OWN"
+                ? t("fbOwn")
+                : (r.source_member_name ?? t("fbOwn")),
+            visible: true,
+          },
+        ]
+      : []),
+    ...contributionColumns.map((c) => ({
+      ...c,
+      value: (r: LedgerRow) => {
+        const text = c.value(r);
+        // A piece with an issue stays in the ledger and says so where it is read.
+        return c.id === "source" && r.flagged
+          ? `${text} · ${t("nbNeedsAttention")}`
+          : text;
+      },
+    })),
+    ...(formation
+      ? []
+      : [
+          {
+            id: "scope",
+            label: t("nbColScope"),
+            value: (r: LedgerRow) =>
+              t(r.shared_scope ? "nbScopeShared" : "nbScopeThisNinja"),
+            visible: false,
+          },
+        ]),
+  ];
+}
+
+/**
+ * The contributions Rust aggregated into one summary row. Alone, they are listed as they are. In a
+ * Formation Rust has already split the row by source (own Ninja, Equipment and Accessories, then
+ * each ally's), so this only lays the groups out: no number is added here.
+ */
+function NinjaBreakdown({
+  row,
+  result,
+}: {
+  row: SummaryRow;
+  result: NinjaBuildView;
+}) {
+  const part = (i: number) => result.ledger[i];
+  if (row.groups?.length) {
+    const own = row.groups.filter((g) => g.own);
+    const allies = new Map<number, typeof own>();
+    for (const g of row.groups.filter((g) => !g.own))
+      allies.set(g.source_member_id, [
+        ...(allies.get(g.source_member_id) ?? []),
+        g,
+      ]);
+    const list = (groups: typeof own) => (
+      <ul>
+        {groups.map((g) => (
+          <li key={`${g.source_member_id}-${g.origin}`}>
+            <span>{originLabel(g.origin)}</span>
+            <b>{g.value}</b>
+            <ul className="breakdown-parts">
+              {g.ledger_indices.flatMap((i) =>
+                part(i) ? (
+                  <li key={i}>
+                    <span>{part(i).source}</span>
+                    <b>{part(i).value}</b>
+                  </li>
+                ) : (
+                  []
+                ),
+              )}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    );
+    return (
+      <div className="breakdown formation-breakdown">
+        <h4>{t("ebBreakdown")}</h4>
+        {own.length > 0 && (
+          <section aria-label={t("fbOwn")}>
+            <h5>{t("fbOwn")}</h5>
+            {list(own)}
+          </section>
+        )}
+        {allies.size > 0 && (
+          <section aria-label={t("fbFormationGroup")}>
+            <h5>{t("fbFormationGroup")}</h5>
+            {[...allies.entries()].map(([id, groups]) => (
+              <div key={id} className="breakdown-ally">
+                <h6>{groups[0].source_member_name}</h6>
+                {list(groups)}
+              </div>
+            ))}
+          </section>
+        )}
+      </div>
+    );
+  }
+  const parts = row.ledger_indices.flatMap((i) => result.ledger[i] ?? []);
+  if (!parts.length) return <p className="muted">{t("ebBreakdownMissing")}</p>;
+  return (
+    <div className="breakdown">
+      <h4>{t("ebBreakdown")}</h4>
+      <ul>
+        {parts.map((c) => (
+          <li key={c.id}>
+            <span>{c.source}</span>
+            <b>{c.value}</b>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 function Section({
   title,
@@ -69,7 +174,7 @@ function Section({
   );
 }
 
-function Overview({ result }: { result: NinjaBuild }) {
+function Overview({ result }: { result: NinjaBuildView }) {
   const { ninja, equipment, accessories } = result;
   return (
     <>
@@ -227,6 +332,17 @@ function Overview({ result }: { result: NinjaBuild }) {
           <p>
             {t("nbImmunities")}:{" "}
             {[...new Set(result.immunities.map((i) => i.mechanic))].join(", ")}
+            {result.context === "FORMATION" &&
+              result.immunities.some((i) => i.scope === "FORMATION") && (
+                <span className="muted">
+                  {" · "}
+                  {tf("fbImmunitiesFromAllies", {
+                    count: result.immunities.filter(
+                      (i) => i.scope === "FORMATION",
+                    ).length,
+                  })}
+                </span>
+              )}
           </p>
         )}
         {result.unresolved_stats.length > 0 && (
@@ -256,13 +372,54 @@ function Overview({ result }: { result: NinjaBuild }) {
   );
 }
 
-function ConditionalCard({ effect }: { effect: ComposedConditional }) {
+/** The engine's result for a Formation member is large, so it is only asked for when wanted. */
+function TechnicalOnDemand({ load }: { load: () => Promise<unknown> }) {
+  const [state, setState] = useState<
+    { text: string } | { error: string } | "loading" | undefined
+  >();
+  return (
+    <>
+      {state === undefined && (
+        <button
+          type="button"
+          onClick={() => {
+            setState("loading");
+            load()
+              .then((value) =>
+                setState({ text: JSON.stringify(value, null, 2) }),
+              )
+              .catch((e) => setState({ error: errorMessage(e) }));
+          }}
+        >
+          {t("fbShowTechnical")}
+        </button>
+      )}
+      {state === "loading" && <p role="status">{t("ebEvaluating")}</p>}
+      {state && typeof state === "object" && "error" in state && (
+        <p role="alert" className="error">
+          {state.error}
+        </p>
+      )}
+      {state && typeof state === "object" && "text" in state && (
+        <pre>{state.text}</pre>
+      )}
+    </>
+  );
+}
+
+function ConditionalCard({ effect }: { effect: ViewConditional }) {
   return (
     <article className="bonus-card conditional-card">
       <h4>
         {effect.source}{" "}
         <span className="tag">{originLabel(effect.origin)}</span>
+        {effect.scope === "ALLY" && (
+          <span className="tag">{effect.source_member_name}</span>
+        )}
       </h4>
+      {effect.scope === "ALLY" && (
+        <p className="muted">{t("fbAllyPendingNote")}</p>
+      )}
       <p>
         {tf("ebSupportTiming", {
           support: effect.support,
@@ -298,21 +455,43 @@ export function NinjaResults({
   result,
   stale,
 }: {
-  result: NinjaBuild;
+  result: NinjaBuildView | NinjaBuild;
   stale: boolean;
 }) {
+  // A single-Ninja build is presented through the same view a Formation member has.
+  const view = useMemo(
+    () => ("context" in result ? result : viewOfNinjaBuild(result)),
+    [result],
+  );
+  return <ViewResults result={view} stale={stale} />;
+}
+function ViewResults({
+  result,
+  stale,
+}: {
+  result: NinjaBuildView;
+  stale: boolean;
+}) {
+  const formation = result.context === "FORMATION";
   const technical = useMemo(
-    () => JSON.stringify(result.raw, null, 2),
-    [result.raw],
+    () => JSON.stringify(result.technical, null, 2),
+    [result.technical],
   );
   const grouped = useMemo(
     () =>
       (["NINJA", "EQUIPMENT", "ACCESSORY"] as const).map((origin) => ({
         origin,
-        items: result.conditional_effects.filter((c) => c.origin === origin),
+        items: result.conditional_effects.filter(
+          (c) => c.origin === origin && c.scope !== "ALLY",
+        ),
       })),
     [result.conditional_effects],
   );
+  const allyPending = useMemo(
+    () => result.conditional_effects.filter((c) => c.scope === "ALLY"),
+    [result.conditional_effects],
+  );
+  const columns = useMemo(() => ledgerColumns(formation), [formation]);
   return (
     <div className={stale ? "results stale" : "results"}>
       <Tabs
@@ -334,7 +513,7 @@ export function NinjaResults({
                   rows={result.summary}
                   columns={contributionColumns}
                   rowId={(r) => r.id}
-                  expand={(row) => <Breakdown row={row} result={result} />}
+                  expand={(row) => <NinjaBreakdown row={row} result={result} />}
                 />
               </>
             ),
@@ -345,7 +524,9 @@ export function NinjaResults({
             badge: result.conditional_effects.length,
             content: (
               <>
-                <p className="muted">{t("nbContextHint")}</p>
+                <p className="muted">
+                  {t(formation ? "fbContextHint" : "nbContextHint")}
+                </p>
                 {!result.conditional_effects.length && (
                   <p>{t("ebNoneGranted")}</p>
                 )}
@@ -363,6 +544,20 @@ export function NinjaResults({
                       </section>
                     ),
                 )}
+                {allyPending.length > 0 && (
+                  <section aria-label={t("fbAllyPending")}>
+                    <h3>
+                      {t("fbAllyPending")}{" "}
+                      <span className="tab-badge">{allyPending.length}</span>
+                    </h3>
+                    {allyPending.map((effect) => (
+                      <ConditionalCard
+                        key={`${effect.scope}-${effect.id}`}
+                        effect={effect}
+                      />
+                    ))}
+                  </section>
+                )}
               </>
             ),
           },
@@ -372,10 +567,12 @@ export function NinjaResults({
             badge: result.ledger.length,
             content: (
               <>
-                <p className="muted">{t("nbLedgerHint")}</p>
+                <p className="muted">
+                  {t(formation ? "fbLedgerHint" : "nbLedgerHint")}
+                </p>
                 <DataTable
                   rows={result.ledger}
-                  columns={ledgerColumns}
+                  columns={columns}
                   rowId={(r) => r.id}
                 />
               </>
@@ -387,7 +584,11 @@ export function NinjaResults({
             content: (
               <>
                 <h3>{t("ebTechnicalTitle")}</h3>
-                <pre>{technical}</pre>
+                {result.technical === undefined && result.loadTechnical ? (
+                  <TechnicalOnDemand load={result.loadTechnical} />
+                ) : (
+                  <pre>{technical}</pre>
+                )}
                 {result.equipment.active_bonuses.map((b) => (
                   <details key={`${b.set_id}/${b.threshold}`}>
                     <summary>

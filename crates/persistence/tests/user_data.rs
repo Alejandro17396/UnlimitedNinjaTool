@@ -468,6 +468,10 @@ fn user_database_is_independent_of_the_catalogue() -> AppResult<()> {
             "saved_accessory_loadouts",
             "saved_equipment_loadout_slots",
             "saved_equipment_loadouts",
+            "saved_formation_accessory_slots",
+            "saved_formation_equipment_slots",
+            "saved_formation_members",
+            "saved_formations",
             "saved_ninja_build_accessory_slots",
             "saved_ninja_build_equipment_slots",
             "saved_ninja_builds",
@@ -502,7 +506,7 @@ fn user_database_is_independent_of_the_catalogue() -> AppResult<()> {
     let version: i64 =
         raw.query_row("SELECT max(version) FROM user_migrations", [], |r| r.get(0))?;
     assert_eq!(
-        version, 2,
+        version, 4,
         "user data has its own schema version, unrelated to the pack version"
     );
     Ok(())
@@ -518,7 +522,7 @@ fn modified_or_newer_migration_history_is_rejected_without_writing() -> AppResul
         }
         let raw = Connection::open(&path)?;
         if newer {
-            raw.execute("INSERT INTO user_migrations VALUES (3,'future')", [])?;
+            raw.execute("INSERT INTO user_migrations VALUES (5,'future')", [])?;
         } else {
             raw.execute(
                 "UPDATE user_migrations SET sql='modified' WHERE version=1",
@@ -888,11 +892,11 @@ fn migration_002_upgrades_an_existing_m5e_database_without_touching_its_loadouts
         .prepare("SELECT version FROM user_migrations ORDER BY version")?
         .query_map([], |r| r.get(0))?
         .collect::<rusqlite::Result<_>>()?;
-    assert_eq!(history, [1, 2]);
+    assert_eq!(history, [1, 2, 3, 4]);
     assert_eq!(count(&raw, "saved_equipment_loadouts"), 1);
     // Reopening applies nothing twice.
     drop(SqliteUserData::open(&path)?);
-    assert_eq!(count(&raw, "user_migrations"), 2);
+    assert_eq!(count(&raw, "user_migrations"), 4);
     Ok(())
 }
 #[test]
@@ -945,6 +949,453 @@ fn ninja_build_contract_matches_the_in_memory_reference_implementation() -> AppR
     assert_eq!(
         script(&mut InMemoryUserData::default()),
         script(&mut SqliteUserData::in_memory()?)
+    );
+    Ok(())
+}
+
+// ---- Saved Formations (M11, migration 003).
+
+fn member(id: u64, build: ManualNinjaBuild) -> FormationMember {
+    FormationMember {
+        member_id: FormationMemberId(id),
+        build,
+    }
+}
+/// Two members with gaps (positions 1 and 3), partial gear and a full build.
+fn formation() -> ManualFormation {
+    let mut f = ManualFormation::default();
+    f.members[1] = Some(member(4, full_build()));
+    f.members[3] = Some(member(
+        2,
+        ninja_build("shodai_hokage", "EARTH", "AW1", six(), Default::default()),
+    ));
+    f.next_member_id = 5;
+    f
+}
+fn saved_formations(db: &SqliteUserData) -> Vec<SavedFormation> {
+    db.list_formations().unwrap()
+}
+
+#[test]
+fn a_saved_formation_round_trips_gaps_order_identities_and_partial_gear() -> AppResult<()> {
+    let dir = tempfile::tempdir()?;
+    let path = dir.path().join("user-data.sqlite");
+    let original = formation();
+    let id = {
+        let mut db = SqliteUserData::open(&path)?;
+        let saved = db.create_formation("  Team ", &original, T0)?;
+        assert_eq!(
+            (saved.name.as_str(), saved.created_at.as_str()),
+            ("Team", T0)
+        );
+        saved.id
+    };
+    // Durable across reopening, exactly as written.
+    let db = SqliteUserData::open(&path)?;
+    let read = db.get_formation(id)?.unwrap();
+    assert_eq!(read.formation.members, original.members);
+    assert_eq!(read.formation.members[0], None);
+    assert_eq!(read.formation.members[2], None);
+    assert_eq!(
+        read.formation.members[1].as_ref().unwrap().member_id,
+        FormationMemberId(4)
+    );
+    assert_eq!(
+        read.formation.members[3]
+            .as_ref()
+            .unwrap()
+            .build
+            .equipment
+            .occupied(),
+        6
+    );
+    // The counter is not stored; it stays above every identity present.
+    assert_eq!(read.formation.next_member_id, 5);
+    Ok(())
+}
+#[test]
+fn the_empty_workspace_and_a_single_member_are_stored() -> AppResult<()> {
+    let mut db = SqliteUserData::in_memory()?;
+    let empty = db.create_formation("Empty", &ManualFormation::default(), T0)?;
+    assert_eq!(empty.formation.occupied(), 0);
+    let mut one = ManualFormation::default();
+    one.members[0] = Some(member(
+        1,
+        ninja_build(
+            "natsu_dragneel",
+            "NONE",
+            "BASE",
+            Default::default(),
+            Default::default(),
+        ),
+    ));
+    one.next_member_id = 2;
+    let saved = db.create_formation("One", &one, T1)?;
+    assert_eq!(saved.formation.members, one.members);
+    Ok(())
+}
+#[test]
+fn save_save_as_rename_duplicate_and_delete_are_localized_and_atomic() -> AppResult<()> {
+    let mut db = SqliteUserData::in_memory()?;
+    let a = db.create_formation("A", &formation(), T0)?;
+    let ninja = db.create_build("Ninja", &full_build(), T0)?;
+    let loadout = create_equipment(&mut db, "Six", &six(), T0);
+    // Save of a loaded document updates that identity only.
+    let mut changed = formation();
+    changed.members[1].as_mut().unwrap().build.profile.nature =
+        serde_json::from_value(json!("WATER"))?;
+    let updated = db.replace_formation(a.id, &changed, T1)?;
+    assert_eq!(
+        (updated.created_at.as_str(), updated.updated_at.as_str()),
+        (T0, T1)
+    );
+    assert_eq!(updated.formation.members, changed.members);
+    // Save As: another identity, the original untouched.
+    let b = db.create_formation("B", &formation(), T1)?;
+    assert_ne!(a.id, b.id);
+    assert_eq!(
+        db.get_formation(a.id)?.unwrap().formation.members,
+        changed.members
+    );
+    let renamed = db.rename_formation(b.id, "B2", T2)?;
+    assert_eq!(
+        (
+            renamed.name.as_str(),
+            renamed.created_at.as_str(),
+            renamed.updated_at.as_str()
+        ),
+        ("B2", T1, T2)
+    );
+    let copy = db.duplicate_formation(a.id, "A copy", T2)?;
+    assert_eq!(copy.formation.members, changed.members);
+    assert_eq!(saved_formations(&db).len(), 3);
+    // Deleting a Formation touches no Saved Ninja Build and no Saved Loadout, and leaves no orphan rows.
+    db.delete_formation(a.id)?;
+    assert_eq!(saved_formations(&db).len(), 2);
+    assert_eq!(db.get_build(ninja.id)?.unwrap().build, full_build());
+    assert_eq!(equipment_list(&db).len(), 1);
+    assert_eq!(loadout.id, equipment_list(&db)[0].id);
+    // Identities are never reused.
+    let c = db.create_formation("C", &formation(), T2)?;
+    assert!(c.id.0 > copy.id.0);
+    Ok(())
+}
+#[test]
+fn deleting_a_formation_leaves_no_orphan_rows() -> AppResult<()> {
+    let dir = tempfile::tempdir()?;
+    let path = dir.path().join("user-data.sqlite");
+    let mut db = SqliteUserData::open(&path)?;
+    let a = db.create_formation("A", &formation(), T0)?;
+    db.create_formation("B", &formation(), T0)?;
+    let raw = Connection::open(&path)?;
+    assert_eq!(count(&raw, "saved_formation_members"), 4);
+    assert_eq!(count(&raw, "saved_formation_equipment_slots"), 24);
+    db.delete_formation(a.id)?;
+    assert_eq!(count(&raw, "saved_formation_members"), 2);
+    assert_eq!(count(&raw, "saved_formation_equipment_slots"), 12);
+    // Replacing with fewer members removes the rows of the ones that left.
+    let b = db.list_formations()?[0].id;
+    db.replace_formation(b, &ManualFormation::default(), T1)?;
+    assert_eq!(count(&raw, "saved_formation_members"), 0);
+    assert_eq!(count(&raw, "saved_formation_equipment_slots"), 0);
+    assert_eq!(count(&raw, "saved_formation_accessory_slots"), 0);
+    Ok(())
+}
+#[test]
+fn errors_are_structured_names_follow_the_other_kinds_and_a_failed_write_rolls_back()
+-> AppResult<()> {
+    let mut db = SqliteUserData::in_memory()?;
+    let a = db.create_formation("A", &formation(), T0)?;
+    assert!(matches!(
+        error_of(db.create_formation("  ", &formation(), T1)),
+        UserDataError::InvalidName(_)
+    ));
+    assert!(matches!(
+        error_of(db.create_formation(&"x".repeat(MAX_NAME_CHARS + 1), &formation(), T1)),
+        UserDataError::InvalidName(_)
+    ));
+    let missing = SavedFormationId(999);
+    assert!(db.get_formation(missing)?.is_none());
+    assert!(matches!(
+        error_of(db.rename_formation(missing, "x", T1)),
+        UserDataError::FormationNotFound(_)
+    ));
+    assert!(matches!(
+        error_of(db.replace_formation(missing, &formation(), T1)),
+        UserDataError::FormationNotFound(_)
+    ));
+    assert!(matches!(
+        error_of(db.duplicate_formation(missing, "x", T1)),
+        UserDataError::FormationNotFound(_)
+    ));
+    assert!(matches!(
+        error_of(db.delete_formation(missing)),
+        UserDataError::FormationNotFound(_)
+    ));
+    // The same Ninja twice and a member identity never issued are refused before any write.
+    let mut twice = formation();
+    twice.members[0] = Some(member(3, full_build()));
+    assert!(matches!(
+        error_of(db.create_formation("Twice", &twice, T1)),
+        UserDataError::InvalidFormation(_)
+    ));
+    let mut unissued = formation();
+    unissued.next_member_id = 3;
+    assert!(matches!(
+        error_of(db.replace_formation(a.id, &unissued, T1)),
+        UserDataError::InvalidFormation(_)
+    ));
+    // Nothing changed.
+    assert_eq!(saved_formations(&db).len(), 1);
+    assert_eq!(
+        db.get_formation(a.id)?.unwrap().formation.members,
+        formation().members
+    );
+    assert_eq!(db.get_formation(a.id)?.unwrap().updated_at, T0);
+    Ok(())
+}
+#[test]
+fn storage_enforces_the_formation_invariants_and_keeps_no_reference_out() -> AppResult<()> {
+    let dir = tempfile::tempdir()?;
+    let path = dir.path().join("user-data.sqlite");
+    let mut db = SqliteUserData::open(&path)?;
+    let a = db.create_formation("A", &formation(), T0)?;
+    let raw = Connection::open(&path)?;
+    raw.pragma_update(None, "foreign_keys", true)?;
+    let attempt = |sql: &str| raw.execute(sql, []).is_err();
+    let head = a.id.0;
+    // The same Ninja twice, the same position twice, a fifth position and a non-positive identity.
+    assert!(
+        attempt(&format!(
+            "INSERT INTO saved_formation_members VALUES ({head}, 9, 0, 'ninja:natsu_dragneel', 'NONE', 'BASE')"
+        )),
+        "same character"
+    );
+    assert!(
+        attempt(&format!(
+            "INSERT INTO saved_formation_members VALUES ({head}, 9, 1, 'ninja:other', 'NONE', 'BASE')"
+        )),
+        "same position"
+    );
+    assert!(
+        attempt(&format!(
+            "INSERT INTO saved_formation_members VALUES ({head}, 9, 4, 'ninja:other', 'NONE', 'BASE')"
+        )),
+        "fifth position"
+    );
+    assert!(
+        attempt(&format!(
+            "INSERT INTO saved_formation_members VALUES ({head}, 0, 0, 'ninja:other', 'NONE', 'BASE')"
+        )),
+        "identity"
+    );
+    assert!(
+        attempt(&format!(
+            "INSERT INTO saved_formation_members VALUES ({head}, 9, 0, 'ninja:other', 'LAVA', 'BASE')"
+        )),
+        "nature"
+    );
+    // A slot cannot exist without a member of THAT Formation, nor with a name that is not a slot.
+    assert!(
+        attempt(&format!(
+            "INSERT INTO saved_formation_equipment_slots VALUES ({head}, 77, 'armor', 's', 'p', 'BASE')"
+        )),
+        "orphan slot"
+    );
+    assert!(
+        attempt(&format!(
+            "INSERT INTO saved_formation_equipment_slots VALUES ({head}, 4, 'necklace', 's', 'p', 'BASE')"
+        )),
+        "slot name"
+    );
+    assert!(
+        attempt(&format!(
+            "INSERT INTO saved_formation_accessory_slots VALUES ({head}, 4, 'weapon', 's', 'p', 'BASE')"
+        )),
+        "slot name"
+    );
+    // No foreign key leaves the Formation's own tables: not to the catalogue, Saved Ninja Builds or loadouts.
+    for table in [
+        "saved_formations",
+        "saved_formation_members",
+        "saved_formation_equipment_slots",
+        "saved_formation_accessory_slots",
+    ] {
+        let targets: Vec<String> = raw
+            .prepare(&format!(
+                "SELECT \"table\" FROM pragma_foreign_key_list('{table}')"
+            ))?
+            .query_map([], |r| r.get(0))?
+            .collect::<rusqlite::Result<_>>()?;
+        assert!(
+            targets.iter().all(|t| t.starts_with("saved_formation")),
+            "{table} -> {targets:?}"
+        );
+    }
+    // Neither roles, names nor results are columns anywhere.
+    let columns: Vec<String> = raw
+        .prepare("SELECT m.name FROM sqlite_master t, pragma_table_info(t.name) m WHERE t.name LIKE 'saved_formation%'")?
+        .query_map([], |r| r.get(0))?
+        .collect::<rusqlite::Result<_>>()?;
+    assert!(!columns.iter().any(|c| {
+        ["role", "portrait", "result", "ledger"]
+            .iter()
+            .any(|w| c.contains(w))
+    }));
+    Ok(())
+}
+#[test]
+fn migration_003_upgrades_an_existing_m6_database_without_touching_what_is_saved() -> AppResult<()>
+{
+    let dir = tempfile::tempdir()?;
+    let path = dir.path().join("user-data.sqlite");
+    // A database exactly as the Ninja Builder left it: migrations 001 and 002 with a saved
+    // loadout and a saved Ninja Build.
+    {
+        let raw = Connection::open(&path)?;
+        raw.execute_batch(
+            "CREATE TABLE user_migrations (version INTEGER PRIMARY KEY, sql TEXT NOT NULL)",
+        )?;
+        for (version, sql) in [
+            (1, include_str!("../migrations/user/001_saved_loadouts.sql")),
+            (
+                2,
+                include_str!("../migrations/user/002_saved_ninja_builds.sql"),
+            ),
+        ] {
+            raw.execute_batch(sql)?;
+            raw.execute(
+                "INSERT INTO user_migrations VALUES (?1, ?2)",
+                rusqlite::params![version, sql],
+            )?;
+        }
+        raw.execute("INSERT INTO saved_equipment_loadouts(name,created_at,updated_at) VALUES ('Old','a','a')", [])?;
+        raw.execute("INSERT INTO saved_equipment_loadout_slots VALUES (1,'armor','equipment_set:izanami','equipment_piece:izanami_armor','R1')", [])?;
+        raw.execute("INSERT INTO saved_ninja_builds(name,created_at,updated_at,character_id,nature,awakening_stage) VALUES ('Ninja','a','a','ninja:natsu_dragneel','FIRE','AW2')", [])?;
+    }
+    let mut db = SqliteUserData::open(&path)?;
+    assert_eq!(equipment_list(&db).len(), 1);
+    assert_eq!(builds(&db).len(), 1);
+    assert!(saved_formations(&db).is_empty());
+    db.create_formation("New", &formation(), T0)?;
+    drop(db);
+    let raw = Connection::open(&path)?;
+    let history: Vec<i64> = raw
+        .prepare("SELECT version FROM user_migrations ORDER BY version")?
+        .query_map([], |r| r.get(0))?
+        .collect::<rusqlite::Result<_>>()?;
+    assert_eq!(history, [1, 2, 3, 4]);
+    assert_eq!(count(&raw, "saved_ninja_builds"), 1);
+    assert_eq!(count(&raw, "saved_equipment_loadouts"), 1);
+    drop(SqliteUserData::open(&path)?);
+    assert_eq!(count(&raw, "user_migrations"), 4);
+    Ok(())
+}
+#[test]
+fn formation_contract_matches_the_in_memory_reference_implementation() -> AppResult<()> {
+    fn script<R: SavedFormationRepository>(repo: &mut R) -> Vec<serde_json::Value> {
+        let a = repo.create_formation("A", &formation(), T0).unwrap();
+        let mut other = ManualFormation::default();
+        other.members[2] = Some(member(
+            1,
+            ninja_build("shodai_hokage", "WIND", "BASE", Default::default(), eight()),
+        ));
+        other.next_member_id = 2;
+        let b = repo.create_formation("B", &other, T1).unwrap();
+        repo.rename_formation(a.id, "A2", T2).unwrap();
+        repo.replace_formation(b.id, &formation(), T2).unwrap();
+        let c = repo.duplicate_formation(a.id, "C", T2).unwrap();
+        repo.delete_formation(b.id).unwrap();
+        vec![
+            serde_json::to_value(repo.list_formations().unwrap()).unwrap(),
+            serde_json::to_value(repo.get_formation(c.id).unwrap()).unwrap(),
+            serde_json::to_value(repo.get_formation(b.id).unwrap()).unwrap(),
+        ]
+    }
+    assert_eq!(
+        script(&mut InMemoryUserData::default()),
+        script(&mut SqliteUserData::in_memory()?)
+    );
+    Ok(())
+}
+
+#[test]
+fn a_retired_member_identity_stays_retired_after_saving_and_loading() -> AppResult<()> {
+    let dir = tempfile::tempdir()?;
+    let path = dir.path().join("user-data.sqlite");
+    let id = {
+        let mut db = SqliteUserData::open(&path)?;
+        let mut f = ManualFormation::default();
+        f.members[0] = Some(member(1, full_build()));
+        // Identities 2 and 3 were issued before the save; 3 belonged to a member that has left.
+        f.next_member_id = 4;
+        let saved = db.create_formation("Team", &f, T0)?;
+        assert_eq!(saved.formation.next_member_id, 4);
+        // Saving an older counter never lowers it (a document cannot un-issue an identity).
+        let mut older = f.clone();
+        older.next_member_id = 2;
+        assert_eq!(
+            db.replace_formation(saved.id, &older, T1)?
+                .formation
+                .next_member_id,
+            4
+        );
+        // Duplicating keeps it too.
+        assert_eq!(
+            db.duplicate_formation(saved.id, "Copy", T1)?
+                .formation
+                .next_member_id,
+            4
+        );
+        saved.id
+    };
+    let db = SqliteUserData::open(&path)?;
+    assert_eq!(
+        db.get_formation(id)?.unwrap().formation.next_member_id,
+        4,
+        "above everything ever issued, not only above what is present"
+    );
+    Ok(())
+}
+#[test]
+fn migration_004_upgrades_a_formation_written_before_the_counter_existed() -> AppResult<()> {
+    let dir = tempfile::tempdir()?;
+    let path = dir.path().join("user-data.sqlite");
+    {
+        let raw = Connection::open(&path)?;
+        raw.execute_batch(
+            "CREATE TABLE user_migrations (version INTEGER PRIMARY KEY, sql TEXT NOT NULL)",
+        )?;
+        for (version, sql) in [
+            (1, include_str!("../migrations/user/001_saved_loadouts.sql")),
+            (
+                2,
+                include_str!("../migrations/user/002_saved_ninja_builds.sql"),
+            ),
+            (
+                3,
+                include_str!("../migrations/user/003_saved_formations.sql"),
+            ),
+        ] {
+            raw.execute_batch(sql)?;
+            raw.execute(
+                "INSERT INTO user_migrations VALUES (?1, ?2)",
+                rusqlite::params![version, sql],
+            )?;
+        }
+        raw.execute(
+            "INSERT INTO saved_formations(name,created_at,updated_at) VALUES ('Old','a','a')",
+            [],
+        )?;
+        raw.execute("INSERT INTO saved_formation_members VALUES (1, 6, 2, 'ninja:natsu_dragneel', 'NONE', 'BASE')", [])?;
+    }
+    let db = SqliteUserData::open(&path)?;
+    let old = &saved_formations(&db)[0];
+    // Nothing else is known about it: the counter goes above every identity present.
+    assert_eq!(old.formation.next_member_id, 7);
+    assert_eq!(
+        old.formation.members[2].as_ref().unwrap().member_id,
+        FormationMemberId(6)
     );
     Ok(())
 }

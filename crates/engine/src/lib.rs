@@ -11,6 +11,7 @@ pub mod equipment_generator;
 pub mod equipment_generator_reference;
 pub mod equipment_maximum;
 pub mod equipment_pool;
+pub mod formation;
 pub mod ninja_build;
 pub mod ninja_filter;
 pub mod ninja_generator;
@@ -224,6 +225,40 @@ pub fn weapon_compatibility(
 /// With a single Ninja there is nobody else to receive an effect aimed at allies or enemies:
 /// an empty candidate list on such a side means the effect needs a formation, not that it is
 /// inapplicable. Effects that select the Ninja itself keep `NO_TARGETS`.
+/// How the targets of an effect are selected in the context that evaluates it.
+#[derive(Debug, Clone, Copy, Default)]
+pub(crate) struct TargetPolicy {
+    /// Formation context (M11). The Main and any empty position are real allies that are not
+    /// modeled, so the modeled candidates do not tell how many allies a `quantity` selection
+    /// chooses among: such a selection is only static when it is large enough to cover every
+    /// ally that could exist, and stays pending otherwise.
+    pub formation: bool,
+}
+/// Allies a selector can choose among in a Formation: the Main and the four editable positions,
+/// minus the source unless it includes itself.
+const FORMATION_ALLY_POOL: usize = FORMATION_MEMBER_SLOTS + 1;
+impl TargetPolicy {
+    fn quantity_is_partial(&self, target: &TargetSelector, candidates: usize) -> bool {
+        let Some(quantity) = target.quantity else {
+            return false;
+        };
+        if self.formation && target.side == Side::Ally {
+            let pool = FORMATION_ALLY_POOL - usize::from(!target.include_self);
+            quantity < pool
+        } else {
+            quantity < candidates
+        }
+    }
+}
+/// Without enemy actors an effect aimed at enemies has nobody to apply to: the context is missing,
+/// which is not the same as a selector that matched nobody (Formation context, M11).
+pub(crate) fn relabel_enemy_context(records: &mut [EffectRecord]) {
+    for record in records {
+        if record.reason == "NO_TARGETS" && record.effect.target.side == Side::Enemy {
+            record.reason = "ENEMY_CONTEXT_REQUIRED".into();
+        }
+    }
+}
 pub(crate) fn relabel_formation_context(records: &mut [EffectRecord]) {
     for record in records {
         if record.reason == "NO_TARGETS" && record.effect.target.side != Side::Self_ {
@@ -355,7 +390,7 @@ fn record(id: &ContentId, source: &Actor, effect: &Effect, reason: &str) -> Effe
 }
 /// Why an effect that fires `ALWAYS` still cannot be counted as a plain static contribution
 /// (unsupported, timed, conditional, chance-based or a random/ranked selection). The one rule
-/// `apply_effect` and the Ninja static filters share; `None` means the effect is static.
+/// `apply_effect_with` and the Ninja static filters share; `None` means the effect is static.
 pub(crate) fn static_blocker(effect: &Effect) -> Option<&'static str> {
     if effect.calculation_support == CalculationSupport::None {
         Some("CALCULATION_SUPPORT_NONE")
@@ -377,12 +412,13 @@ pub(crate) fn static_blocker(effect: &Effect) -> Option<&'static str> {
         }
     }
 }
-fn apply_effect(
+fn apply_effect_with(
     id: &ContentId,
     source: &Actor,
     actors: &[Actor],
     effect: &Effect,
     out: &mut EvaluationResult,
+    policy: TargetPolicy,
 ) {
     out.active_effect_ids.insert(effect.id.clone());
     if !source.active || !source.alive {
@@ -404,7 +440,7 @@ fn apply_effect(
         return;
     }
     let candidates = target_candidates(&effect.target, source, actors);
-    if effect.target.quantity.is_some_and(|n| n < candidates.len()) {
+    if policy.quantity_is_partial(&effect.target, candidates.len()) {
         out.unresolved_effects
             .push(record(id, source, effect, "QUANTITY_SELECTION"));
         return;
@@ -650,6 +686,12 @@ fn piece_stats(
 }
 
 pub fn evaluate_static(context: &EvaluationContext<'_>) -> Result<EvaluationResult> {
+    evaluate_static_with(context, TargetPolicy::default())
+}
+pub(crate) fn evaluate_static_with(
+    context: &EvaluationContext<'_>,
+    policy: TargetPolicy,
+) -> Result<EvaluationResult> {
     if context
         .actors
         .iter()
@@ -672,12 +714,13 @@ pub fn evaluate_static(context: &EvaluationContext<'_>) -> Result<EvaluationResu
         }
         let resolved = resolve_ninja(input.definition, input.stage)?;
         for effect in &resolved.effects {
-            apply_effect(
+            apply_effect_with(
                 &input.definition.id,
                 source,
                 context.actors,
                 effect,
                 &mut out,
+                policy,
             );
         }
         // Normal attack and skill events remain available, without executing them or changing
@@ -758,7 +801,7 @@ pub fn evaluate_static(context: &EvaluationContext<'_>) -> Result<EvaluationResu
             input.stage_order,
         )? {
             for effect in &bonus.effects {
-                apply_effect(&d.id, owner, context.actors, effect, &mut out);
+                apply_effect_with(&d.id, owner, context.actors, effect, &mut out, policy);
             }
         }
     }
@@ -810,7 +853,7 @@ pub fn evaluate_static(context: &EvaluationContext<'_>) -> Result<EvaluationResu
                 choose_pair_bonus(bonuses.clone(), key, &stages, input.stage_order)?
             {
                 for effect in &bonus.effects {
-                    apply_effect(&d.id, owner, context.actors, effect, &mut out);
+                    apply_effect_with(&d.id, owner, context.actors, effect, &mut out, policy);
                 }
             }
         }
@@ -823,7 +866,7 @@ pub fn evaluate_static(context: &EvaluationContext<'_>) -> Result<EvaluationResu
             input.stage_order,
         )? {
             for effect in &bonus.effects {
-                apply_effect(&d.id, owner, context.actors, effect, &mut out);
+                apply_effect_with(&d.id, owner, context.actors, effect, &mut out, policy);
             }
         }
     }
@@ -831,7 +874,7 @@ pub fn evaluate_static(context: &EvaluationContext<'_>) -> Result<EvaluationResu
     Ok(out)
 }
 
-fn finish(out: &mut EvaluationResult, catalogue: &StatCatalogue) -> Result<()> {
+pub(crate) fn finish(out: &mut EvaluationResult, catalogue: &StatCatalogue) -> Result<()> {
     let mut unresolved = BTreeMap::new();
     for entry in &out.ledger {
         let stat = catalogue

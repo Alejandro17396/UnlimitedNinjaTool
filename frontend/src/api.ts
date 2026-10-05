@@ -254,6 +254,8 @@ export function errorMessage(error: unknown): string {
       INVALID_PROFILE: t("egErrProfile"),
       INVALID_PAGE: t("egErrPage"),
       EVALUATION_FAILED: t("egErrEvaluation"),
+      INVALID_FORMATION: t("fbErrInvalid"),
+      MEMBER_NOT_FOUND: t("fbErrMember"),
     };
     return `${labels[String(error.code)] ?? t("error")}: ${String(error.message)}`;
   }
@@ -1364,3 +1366,207 @@ export const savedNinjaApi = {
     invoke<NinjaBuildDraft>("load_saved_ninja_build", { id }),
 };
 export type SavedNinjaApi = typeof savedNinjaApi;
+
+/**
+ * Formation Builder (M11). A Formation is a session document (`ManualFormation` on the wire): up
+ * to four members, each an identity plus a complete Ninja Build, with gaps and order kept. The
+ * Main is informative and is not part of it. Rust validates the composition (capacities, one
+ * `character_id` once), evaluates every member together and decides every number; these are only
+ * shapes, and React derives no mechanic from a label.
+ */
+export const FORMATION_POSITIONS = 4;
+export interface FormationMember {
+  /** Opaque identity of the member inside this document, independent of the Ninja. */
+  member_id: number;
+  build: NinjaBuildDraft;
+}
+export interface ManualFormation {
+  /** Exactly four positions (`MEMBER 1`-`MEMBER 4`); a gap is `null`. */
+  members: (FormationMember | null)[];
+  /** The identity the next member receives; never reused inside the document. */
+  next_member_id: number;
+}
+export const emptyFormation = (): ManualFormation => ({
+  members: [null, null, null, null],
+  next_member_id: 1,
+});
+/** Where the build of a new or replacing member comes from; Rust builds the catalogue one. */
+export type MemberSource =
+  | { kind: "CATALOGUE"; character_id: string }
+  | { kind: "BUILD"; build: NinjaBuildDraft };
+export interface FormationIssue {
+  scope: "FORMATION" | "NINJA" | "EQUIPMENT" | "ACCESSORY";
+  member_id: number | null;
+  /** Position (0-3) of that member. */
+  position: number | null;
+  /** Members a composition problem involves. */
+  member_ids: number[];
+  slot: string | null;
+  code: string;
+  message: string;
+  /** An incompatible weapon is reported and kept; it never blocks. */
+  blocking: boolean;
+}
+export interface ReplaceCandidate {
+  member_id: number;
+  position: number;
+  character_id: string;
+  name: string;
+  portrait_id: string | null;
+  role: CodeLabel | null;
+}
+export interface ChangeOutcome {
+  /** `UNCHANGED`: a replacement that would change nothing. */
+  status: "ACCEPTED" | "UNCHANGED" | "REJECTED";
+  formation: ManualFormation | null;
+  member_id: number | null;
+  issues: FormationIssue[];
+  /** Members whose replacement would make the incoming Ninja valid; a suggestion only. */
+  replace_candidates: ReplaceCandidate[];
+}
+/** One part of a summary row that one source contributes. */
+export interface SummaryGroup {
+  source_member_id: number;
+  source_member_name: string;
+  own: boolean;
+  origin: ContributionOrigin;
+  /** Formatted like the row. */
+  value: string;
+  ledger_indices: number[];
+}
+export interface FormationContribution extends BuildContribution {
+  origin: ContributionOrigin;
+  provenance: Provenance;
+  source_member_id: number;
+  source_member_name: string;
+  recipient_member_id: number;
+  scope: "OWN" | "FORMATION";
+  flagged: boolean;
+}
+export interface FormationSummaryRow extends BuildContribution {
+  ledger_indices: number[];
+  groups: SummaryGroup[];
+}
+export interface FormationPending {
+  /** Identity in the Formation's registry. */
+  id: number;
+  source_member_id: number;
+  source_member_name: string;
+  origin: ContributionOrigin;
+  provenance: Provenance;
+  source: string;
+  support: string;
+  timing: string;
+  reasons: ContextReason[];
+  rows: EffectRow[];
+}
+export interface FormationImmunity {
+  mechanic_id: string;
+  mechanic: string;
+  value: number | null;
+  source: string;
+  origin: ContributionOrigin;
+  provenance: Provenance;
+  source_member_id: number;
+  source_member_name: string;
+  recipient_member_id: number;
+  scope: "OWN" | "FORMATION";
+}
+export interface FormationMemberResult {
+  member_id: number;
+  position: number;
+  status: "VALID" | "NEEDS_ATTENTION";
+  issues: NinjaBuildIssue[];
+  ninja: NinjaSection;
+  equipment: EquipmentPart;
+  accessories: AccessoryPart;
+  summary: FormationSummaryRow[];
+  ledger: FormationContribution[];
+  immunities: FormationImmunity[];
+  own_pending: number[];
+  ally_pending: number[];
+  unresolved_stats: NinjaBuild["unresolved_stats"];
+  warnings: string[];
+  /** Left out of an evaluation (it is large): `formationApi.inspect` produces it on demand. */
+  technical?: unknown;
+}
+export interface FormationEvaluation {
+  status: "VALID" | "NEEDS_ATTENTION";
+  issues: FormationIssue[];
+  members: FormationMemberResult[];
+  pending: FormationPending[];
+  warnings: string[];
+}
+export const formationApi = {
+  evaluate: (formation: ManualFormation) =>
+    invoke<FormationEvaluation>("evaluate_formation", { formation }),
+  add: (formation: ManualFormation, source: MemberSource) =>
+    invoke<ChangeOutcome>("add_formation_member", { formation, source }),
+  replace: (
+    formation: ManualFormation,
+    memberId: number,
+    source: MemberSource,
+  ) =>
+    invoke<ChangeOutcome>("replace_formation_member", {
+      formation,
+      memberId,
+      source,
+    }),
+  /** The engine's own result for one member, evaluated again; read only in Technical. */
+  inspect: (formation: ManualFormation, memberId: number) =>
+    invoke<unknown>("inspect_formation_member", { formation, memberId }),
+  remove: (formation: ManualFormation, memberId: number) =>
+    invoke<ChangeOutcome>("remove_formation_member", { formation, memberId }),
+  move: (formation: ManualFormation, memberId: number, to: number) =>
+    invoke<ChangeOutcome>("move_formation_member", {
+      formation,
+      memberId,
+      to,
+    }),
+};
+
+/**
+ * Saved Formations (M11): a user-owned copy of the whole Formation, every member stored by value
+ * apart from the catalogue and from Saved Ninja Builds. Rust resolves identities, capacities and
+ * references against the current catalogue and decides whether the Formation can be loaded.
+ */
+export interface SavedFormationMember {
+  member_id: number;
+  position: number;
+  ninja: SavedNinjaBuild["ninja"];
+  equipment: SavedNinjaPart;
+  accessories: SavedNinjaPart;
+}
+export interface SavedFormation {
+  /** Opaque local identity, independent of the name. */
+  id: number;
+  kind: "formation";
+  name: string;
+  created_at: string;
+  updated_at: string;
+  status: SavedLoadoutStatus;
+  /** False when a stored reference or the composition cannot be reproduced. */
+  can_apply: boolean;
+  issue_count: number;
+  issues: FormationIssue[];
+  member_count: number;
+  members: SavedFormationMember[];
+}
+export const savedFormationApi = {
+  list: (query?: string) =>
+    invoke<SavedFormation[]>("list_saved_formations", { query }),
+  /** "Save" of a new document and "Save As": always a new saved Formation. */
+  create: (name: string, formation: ManualFormation) =>
+    invoke<SavedFormation>("create_saved_formation", { name, formation }),
+  rename: (id: number, name: string) =>
+    invoke<SavedFormation>("rename_saved_formation", { id, name }),
+  /** "Save" of a loaded document: replaces the stored Formation of that identity. */
+  update: (id: number, formation: ManualFormation) =>
+    invoke<SavedFormation>("update_saved_formation", { id, formation }),
+  duplicate: (id: number, name?: string) =>
+    invoke<SavedFormation>("duplicate_saved_formation", { id, name }),
+  remove: (id: number) => invoke<void>("delete_saved_formation", { id }),
+  /** The stored Formation to copy into the workspace; Rust refuses one that needs attention. */
+  load: (id: number) => invoke<ManualFormation>("load_saved_formation", { id }),
+};
+export type SavedFormationApi = typeof savedFormationApi;

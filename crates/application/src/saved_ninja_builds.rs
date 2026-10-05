@@ -67,20 +67,23 @@ pub struct SavedNinjaBuildDto {
     pub accessories: SavedPartDto,
 }
 
-const INCOMPATIBLE_WEAPON: &str = "INCOMPATIBLE_WEAPON";
+pub(crate) const INCOMPATIBLE_WEAPON: &str = "INCOMPATIBLE_WEAPON";
 
-fn snapshot_of(catalogue: &impl CatalogueRepository) -> AppResult<CatalogueSnapshot> {
+pub(crate) fn snapshot_of(catalogue: &impl CatalogueRepository) -> AppResult<CatalogueSnapshot> {
     Ok(catalogue
         .snapshot()?
         .ok_or("Catalogue has not been imported")?)
 }
-fn ninja_in<'a>(snapshot: &'a CatalogueSnapshot, id: &ContentId) -> Option<&'a NinjaDefinition> {
+pub(crate) fn ninja_in<'a>(
+    snapshot: &'a CatalogueSnapshot,
+    id: &ContentId,
+) -> Option<&'a NinjaDefinition> {
     snapshot.contents.iter().find_map(|c| match c {
         Content::NinjaDefinition(n) if n.id == *id => Some(n),
         _ => None,
     })
 }
-fn part<L: SavedKind>(loadout: &L, snapshot: &CatalogueSnapshot) -> SavedPartDto {
+pub(crate) fn part<L: SavedKind>(loadout: &L, snapshot: &CatalogueSnapshot) -> SavedPartDto {
     let described = loadout.describe(snapshot);
     let equipped = loadout.occupied();
     SavedPartDto {
@@ -94,7 +97,7 @@ fn part<L: SavedKind>(loadout: &L, snapshot: &CatalogueSnapshot) -> SavedPartDto
 
 /// Everything the current catalogue says against the stored build, in the order the Ninja Builder
 /// reports it: the Ninja, its awakening, its weapon, then stale selections.
-fn issues_of(
+pub(crate) fn issues_of(
     build: &ManualNinjaBuild,
     snapshot: &CatalogueSnapshot,
 ) -> AppResult<Vec<BuildIssueDto>> {
@@ -146,7 +149,7 @@ fn issues_of(
     issues.extend(slot_issues("ACCESSORY", &accessories));
     Ok(issues)
 }
-fn blocking(issues: &[BuildIssueDto]) -> Vec<String> {
+pub(crate) fn blocking(issues: &[BuildIssueDto]) -> Vec<String> {
     issues
         .iter()
         .filter(|i| i.code != INCOMPATIBLE_WEAPON)

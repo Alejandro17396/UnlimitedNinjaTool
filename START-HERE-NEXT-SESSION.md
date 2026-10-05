@@ -1,5 +1,10 @@
 # Start Here — Next Implementation Session
 
+**2026-10-05 - M11 Formation Builder ACCEPTED AND CLOSED** by `feat(formation): add Formation Builder` (resolve the hash with Git; base `68fb297`). Read [docs/34-formation-builder.md](docs/34-formation-builder.md) and
+[ADR-036](docs/adr/ADR-036-formation-builder.md) first. Rust owns the Formation rules (capacities,
+identity, evaluation, provenance, drift); React presents. The Main is informative and locked and is not an
+actor. No next milestone is started; wait for the user.
+
 **2026-10-05 - Ninja Generator ACCEPTED AND CLOSED.** The user accepted the final manual test
 and authorized closure with `feat(generator): add ninja generator` (resolve the full hash with
 Git; no milestone number assigned). Base: `dea36cb445087897e0083689daad3f99f8cc0865`.

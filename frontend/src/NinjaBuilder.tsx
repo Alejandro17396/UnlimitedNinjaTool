@@ -1,31 +1,25 @@
 import { useMemo, useRef, useState } from "react";
 import {
   ninjaBuilderApi,
-  savedAccessoryApi,
-  savedEquipmentApi,
   savedNinjaApi,
   type AccessoryLoadout,
   type EquipmentLoadout,
-  type NatureCode,
   type NinjaBuildDraft,
-  type NinjaBuildIssue,
   type NinjaProfile,
   type Summary,
 } from "./api";
-import { AccessoryPane, emptyAccessoryLoadout } from "./AccessoryBuilder";
-import { BuilderActions } from "./BuilderActions";
-import { EquipmentPane, emptyLoadout } from "./EquipmentBuilder";
-import { t, tf } from "./i18n";
-import { NinjaCard } from "./NinjaCard";
+import { emptyAccessoryLoadout } from "./AccessoryBuilder";
+import { emptyLoadout } from "./EquipmentBuilder";
+import { t } from "./i18n";
+import { NinjaBuildEditor, type NinjaTab } from "./NinjaBuildEditor";
 import { NinjaDetails } from "./NinjaDetails";
-import { NinjaResults, scopeLabel } from "./NinjaResults";
 import { NinjaSelector } from "./NinjaSelector";
+import { viewOfNinjaBuild } from "./ninjaView";
 import { PopoverProvider } from "./PopoverProvider";
 import { SavedNinjaControls } from "./SavedNinjaBuilds";
-import { Tabs } from "./Tabs";
 import { useEvaluation } from "./useEvaluation";
 
-export type NinjaTab = "equipment" | "accessories";
+export type { NinjaTab } from "./NinjaBuildEditor";
 /**
  * The Ninja Build draft and its editor state. It is held by the app for the session (it survives
  * navigating to another view, not a restart) and belongs only to the Ninja Builder: the standalone
@@ -47,33 +41,6 @@ export const emptyNinjaSession = (): NinjaSession => ({
 });
 export type SessionUpdate = (change: (s: NinjaSession) => NinjaSession) => void;
 
-const count = (loadout: object) =>
-  Object.values(loadout).filter(Boolean).length;
-
-function Issues({ issues }: { issues: NinjaBuildIssue[] }) {
-  return (
-    <section className="build-issues" aria-label={t("nbIssues")}>
-      <h2>
-        {t("nbStatusAttention")}{" "}
-        <span className="tag">
-          {tf(issues.length === 1 ? "nbIssueOne" : "nbIssueMany", {
-            count: issues.length,
-          })}
-        </span>
-      </h2>
-      <p className="muted">{t("nbIssuesHint")}</p>
-      <ul>
-        {issues.map((issue, i) => (
-          <li key={`${issue.code}-${issue.slot ?? ""}-${i}`}>
-            <span className="tag">{scopeLabel(issue.scope)}</span>{" "}
-            {issue.message}
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
 export function NinjaBuilder({
   session,
   update,
@@ -84,9 +51,6 @@ export function NinjaBuilder({
   const { ninja } = session;
   const [selecting, setSelecting] = useState(false);
   const [inspecting, setInspecting] = useState(false);
-  // Editors mount the first time their tab opens and then stay mounted (hidden), so search,
-  // filters and pages survive switching tabs without evaluating anything twice.
-  const [visited, setVisited] = useState<NinjaTab[]>([session.tab]);
   const changeRef = useRef<HTMLButtonElement>(null);
   const detailsRef = useRef<HTMLButtonElement>(null);
   const selectRef = useRef<HTMLButtonElement>(null);
@@ -109,7 +73,10 @@ export function NinjaBuilder({
     [ninja, session.equipment, session.accessories],
   );
   const evaluation = useEvaluation(draft, ninjaBuilderApi.evaluate);
-  const result = evaluation.result;
+  const view = useMemo(
+    () => (evaluation.result ? viewOfNinjaBuild(evaluation.result) : undefined),
+    [evaluation.result],
+  );
 
   // "Load" copies a saved build over the whole draft (Ninja, Nature, Awakening and both
   // loadouts); the open tab stays. Nothing stays linked to the saved build.
@@ -138,15 +105,6 @@ export function NinjaBuilder({
     );
   const patch = (change: Partial<NinjaProfile>) =>
     update((s) => (s.ninja ? { ...s, ninja: { ...s.ninja, ...change } } : s));
-  const setEquipment = (equipment: EquipmentLoadout) =>
-    update((s) => ({ ...s, equipment }));
-  const setAccessories = (accessories: AccessoryLoadout) =>
-    update((s) => ({ ...s, accessories }));
-  const openTab = (tab: NinjaTab) => {
-    setVisited((v) => (v.includes(tab) ? v : [...v, tab]));
-    update((s) => ({ ...s, tab }));
-  };
-  const weaponRules = ready?.weapon_rules;
   const stageLabel =
     ready?.awakening_stages.find((s) => s.stage === ninja?.awakening_stage)
       ?.label ??
@@ -190,96 +148,32 @@ export function NinjaBuilder({
             </button>
           </section>
         ) : (
-          <>
-            <NinjaCard
-              profile={ninja}
-              options={ready}
-              natureSelectors={result?.ninja.nature_selector_effects}
-              changeRef={changeRef}
-              detailsRef={detailsRef}
-              onNature={(nature: NatureCode) => patch({ nature })}
-              onAwakening={(awakening_stage) => patch({ awakening_stage })}
-              onChange={() => setSelecting(true)}
-              onDetails={() => setInspecting(true)}
-            />
-            {options.error && (
-              <div role="alert" className="error">
-                {options.error}{" "}
-                <button onClick={options.retry}>{t("retry")}</button>
-              </div>
-            )}
-            {evaluation.error && (
-              <div role="alert" className="error">
-                {evaluation.error}{" "}
-                <button onClick={evaluation.retry}>{t("retry")}</button>
-              </div>
-            )}
-            {result && result.issues.length > 0 && (
-              <Issues issues={result.issues} />
-            )}
-            <Tabs
-              label={t("nbEditorTabs")}
-              active={session.tab}
-              onActive={(id) => openTab(id as NinjaTab)}
-              tabs={[
-                {
-                  id: "equipment",
-                  label: t("Equipment"),
-                  badge: `${count(session.equipment)}/6`,
-                  content: visited.includes("equipment") && (
-                    <EquipmentPane
-                      loadout={session.equipment}
-                      onChange={setEquipment}
-                      previews={result?.equipment.previews}
-                      weaponRules={weaponRules}
-                      actions={
-                        <BuilderActions
-                          kind="equipment"
-                          api={savedEquipmentApi}
-                          loadout={session.equipment}
-                          onChange={setEquipment}
-                          empty={emptyLoadout}
-                        />
-                      }
-                    />
-                  ),
-                },
-                {
-                  id: "accessories",
-                  label: t("Accessories"),
-                  badge: `${count(session.accessories)}/8`,
-                  content: visited.includes("accessories") && (
-                    <AccessoryPane
-                      loadout={session.accessories}
-                      onChange={setAccessories}
-                      status={result?.accessories}
-                      actions={
-                        <BuilderActions
-                          kind="accessory"
-                          api={savedAccessoryApi}
-                          loadout={session.accessories}
-                          onChange={setAccessories}
-                          empty={emptyAccessoryLoadout}
-                        />
-                      }
-                    />
-                  ),
-                },
-              ]}
-            />
-            <section
-              className="builder-results"
-              aria-label={t("nbResults")}
-              aria-busy={evaluation.pending}
-            >
-              {!result && !evaluation.error && (
-                <p role="status">{t("ebEvaluating")}</p>
-              )}
-              {result && (
-                <NinjaResults result={result} stale={evaluation.pending} />
-              )}
-            </section>
-          </>
+          <NinjaBuildEditor
+            profile={ninja}
+            equipment={session.equipment}
+            accessories={session.accessories}
+            onProfile={patch}
+            onEquipment={(equipment) => update((s) => ({ ...s, equipment }))}
+            onAccessories={(accessories) =>
+              update((s) => ({ ...s, accessories }))
+            }
+            tab={session.tab}
+            onTab={(tab: NinjaTab) => update((s) => ({ ...s, tab }))}
+            ninjaOptions={ready}
+            result={view}
+            pending={evaluation.pending}
+            error={evaluation.error}
+            onRetry={evaluation.retry}
+            optionsError={
+              options.error
+                ? { message: options.error, retry: options.retry }
+                : undefined
+            }
+            changeRef={changeRef}
+            detailsRef={detailsRef}
+            onChange={() => setSelecting(true)}
+            onDetails={() => setInspecting(true)}
+          />
         )}
         {selecting && (
           <NinjaSelector

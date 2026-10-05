@@ -465,6 +465,17 @@ pub(crate) fn build_dto(
 ) -> AppResult<EquipmentBuildDto> {
     let definitions = equipment_sets(snapshot);
     let available = options(snapshot)?;
+    build_dto_with(snapshot, &definitions, &available, loadout, raw)
+}
+/// `build_dto` with the catalogue's sets and piece options already built, so that several loadouts
+/// of one evaluation (a Formation) share them instead of reading the whole catalogue each time.
+pub(crate) fn build_dto_with(
+    snapshot: &CatalogueSnapshot,
+    definitions: &[&EquipmentSetDefinition],
+    available: &[EquipmentOptionDto],
+    loadout: &ManualEquipmentLoadout,
+    raw: EquipmentBuildResult,
+) -> AppResult<EquipmentBuildDto> {
     let mut equipped = vec![];
     for (_, s) in loadout.slots() {
         if let Some(s) = s {

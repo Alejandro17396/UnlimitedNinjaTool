@@ -10,6 +10,8 @@ use std::{collections::HashMap, path::Path, time::Duration};
 const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/user/001_saved_loadouts.sql"),
     include_str!("../migrations/user/002_saved_ninja_builds.sql"),
+    include_str!("../migrations/user/003_saved_formations.sql"),
+    include_str!("../migrations/user/004_formation_member_counter.sql"),
 ];
 
 pub struct SqliteUserData {
@@ -524,6 +526,301 @@ impl SavedNinjaBuildRepository for SqliteUserData {
         let changed = tx.execute("DELETE FROM saved_ninja_builds WHERE id = ?1", [id.0])?;
         if changed == 0 {
             return Err(UserDataError::BuildNotFound(id).into());
+        }
+        tx.commit()?;
+        Ok(())
+    }
+}
+
+// ---- Saved Formations (M11): a head row, one row per member and the selections of both of each
+// member's loadouts, all by value and written in one transaction.
+const FORMATION_EQUIPMENT_SLOTS: &str = "saved_formation_equipment_slots";
+const FORMATION_ACCESSORY_SLOTS: &str = "saved_formation_accessory_slots";
+
+fn insert_member_slots<L: SavedLoadoutKind>(
+    tx: &Transaction,
+    table: &str,
+    formation_id: i64,
+    member_id: u64,
+    loadout: &L,
+) -> AppResult<()> {
+    for [slot, set_id, piece_id, stage] in selection_rows(loadout)? {
+        tx.execute(
+            &format!(
+                "INSERT INTO {table}(formation_id, member_id, slot, set_id, piece_id, stage)
+                 VALUES (?1,?2,?3,?4,?5,?6)"
+            ),
+            params![
+                formation_id,
+                member_id as i64,
+                slot,
+                set_id,
+                piece_id,
+                stage
+            ],
+        )?;
+    }
+    Ok(())
+}
+fn insert_formation_members(
+    tx: &Transaction,
+    id: i64,
+    formation: &ManualFormation,
+) -> AppResult<()> {
+    for (position, member) in formation.members_in_order() {
+        let profile = &member.build.profile;
+        tx.execute(
+            "INSERT INTO saved_formation_members
+                 (formation_id, member_id, display_slot, character_id, nature, awakening_stage)
+             VALUES (?1,?2,?3,?4,?5,?6)",
+            params![
+                id,
+                member.member_id.0 as i64,
+                position as i64,
+                profile.character_id.0,
+                nature_text(&profile.nature)?,
+                profile.awakening_stage.0
+            ],
+        )?;
+        insert_member_slots(
+            tx,
+            FORMATION_EQUIPMENT_SLOTS,
+            id,
+            member.member_id.0,
+            &member.build.equipment,
+        )?;
+        insert_member_slots(
+            tx,
+            FORMATION_ACCESSORY_SLOTS,
+            id,
+            member.member_id.0,
+            &member.build.accessories,
+        )?;
+    }
+    Ok(())
+}
+fn member_slots(
+    connection: &Connection,
+    table: &str,
+    formation_id: i64,
+    member_id: i64,
+) -> AppResult<serde_json::Map<String, serde_json::Value>> {
+    let mut stmt = connection.prepare(&format!(
+        "SELECT slot, set_id, piece_id, stage FROM {table}
+         WHERE formation_id = ?1 AND member_id = ?2"
+    ))?;
+    let mut map = serde_json::Map::new();
+    for row in stmt.query_map([formation_id, member_id], |r| {
+        Ok((
+            r.get::<_, String>(0)?,
+            r.get::<_, String>(1)?,
+            r.get::<_, String>(2)?,
+            r.get::<_, String>(3)?,
+        ))
+    })? {
+        let (slot, set_id, piece_id, stage) = row?;
+        map.insert(
+            slot,
+            serde_json::json!({"set_id": set_id, "piece_id": piece_id, "stage": stage}),
+        );
+    }
+    Ok(map)
+}
+fn read_formation(
+    connection: &Connection,
+    id: SavedFormationId,
+) -> AppResult<Option<SavedFormation>> {
+    let head: Option<(String, String, String, i64)> = connection
+        .query_row(
+            "SELECT name, created_at, updated_at, next_member_id FROM saved_formations WHERE id = ?1",
+            [id.0],
+            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)),
+        )
+        .optional()?;
+    let Some((name, created_at, updated_at, next_member_id)) = head else {
+        return Ok(None);
+    };
+    let rows = {
+        let mut stmt = connection.prepare(
+            "SELECT member_id, display_slot, character_id, nature, awakening_stage
+             FROM saved_formation_members WHERE formation_id = ?1 ORDER BY display_slot",
+        )?;
+        stmt.query_map([id.0], |r| {
+            Ok((
+                r.get::<_, i64>(0)?,
+                r.get::<_, i64>(1)?,
+                r.get::<_, String>(2)?,
+                r.get::<_, String>(3)?,
+                r.get::<_, String>(4)?,
+            ))
+        })?
+        .collect::<rusqlite::Result<Vec<_>>>()?
+    };
+    let mut formation = ManualFormation::default();
+    for (member_id, slot, character_id, nature, awakening_stage) in rows {
+        let build: ManualNinjaBuild = serde_json::from_value(serde_json::json!({
+            "profile": {
+                "character_id": character_id,
+                "nature": nature,
+                "awakening_stage": awakening_stage,
+            },
+            "equipment": member_slots(connection, FORMATION_EQUIPMENT_SLOTS, id.0, member_id)?,
+            "accessories": member_slots(connection, FORMATION_ACCESSORY_SLOTS, id.0, member_id)?,
+        }))?;
+        let position = usize::try_from(slot).map_err(|_| "A member has a negative position")?;
+        formation.members[position] = Some(FormationMember {
+            member_id: FormationMemberId(member_id as u64),
+            build,
+        });
+    }
+    // The stored counter keeps every identity ever issued retired; for a row written before it
+    // existed it can only be placed above every identity present.
+    formation.next_member_id = u64::try_from(next_member_id).unwrap_or(1);
+    Ok(Some(SavedFormation {
+        id,
+        name,
+        created_at,
+        updated_at,
+        formation: formation.with_counter_after_members(),
+    }))
+}
+fn required_formation(connection: &Connection, id: SavedFormationId) -> AppResult<SavedFormation> {
+    Ok(read_formation(connection, id)?.ok_or(UserDataError::FormationNotFound(id))?)
+}
+fn delete_formation_members(tx: &Transaction, id: i64) -> AppResult<()> {
+    for table in [
+        FORMATION_EQUIPMENT_SLOTS,
+        FORMATION_ACCESSORY_SLOTS,
+        "saved_formation_members",
+    ] {
+        tx.execute(
+            &format!("DELETE FROM {table} WHERE formation_id = ?1"),
+            [id],
+        )?;
+    }
+    Ok(())
+}
+
+impl SavedFormationRepository for SqliteUserData {
+    fn create_formation(
+        &mut self,
+        name: &str,
+        formation: &ManualFormation,
+        at: &str,
+    ) -> AppResult<SavedFormation> {
+        let name = normalize_name(name)?;
+        ensure_storable(formation)?;
+        let tx = self
+            .connection
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        tx.execute(
+            "INSERT INTO saved_formations(name, created_at, updated_at, next_member_id)
+             VALUES (?1,?2,?2,?3)",
+            params![name, at, formation.next_member_id as i64],
+        )?;
+        let id = tx.last_insert_rowid();
+        insert_formation_members(&tx, id, formation)?;
+        let saved = required_formation(&tx, SavedFormationId(id))?;
+        tx.commit()?;
+        Ok(saved)
+    }
+    fn list_formations(&self) -> AppResult<Vec<SavedFormation>> {
+        // One read transaction: every Formation comes from the same state.
+        let tx = self.connection.unchecked_transaction()?;
+        let ids = {
+            let mut stmt =
+                tx.prepare("SELECT id FROM saved_formations ORDER BY updated_at DESC, id DESC")?;
+            stmt.query_map([], |r| r.get::<_, i64>(0))?
+                .collect::<rusqlite::Result<Vec<_>>>()?
+        };
+        let formations = ids
+            .into_iter()
+            .map(|id| required_formation(&tx, SavedFormationId(id)))
+            .collect::<AppResult<Vec<_>>>()?;
+        tx.commit()?;
+        Ok(formations)
+    }
+    fn get_formation(&self, id: SavedFormationId) -> AppResult<Option<SavedFormation>> {
+        let tx = self.connection.unchecked_transaction()?;
+        let saved = read_formation(&tx, id)?;
+        tx.commit()?;
+        Ok(saved)
+    }
+    fn rename_formation(
+        &mut self,
+        id: SavedFormationId,
+        name: &str,
+        at: &str,
+    ) -> AppResult<SavedFormation> {
+        let name = normalize_name(name)?;
+        let tx = self
+            .connection
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let changed = tx.execute(
+            "UPDATE saved_formations SET name = ?1, updated_at = ?2 WHERE id = ?3",
+            params![name, at, id.0],
+        )?;
+        if changed == 0 {
+            return Err(UserDataError::FormationNotFound(id).into());
+        }
+        let saved = required_formation(&tx, id)?;
+        tx.commit()?;
+        Ok(saved)
+    }
+    fn replace_formation(
+        &mut self,
+        id: SavedFormationId,
+        formation: &ManualFormation,
+        at: &str,
+    ) -> AppResult<SavedFormation> {
+        ensure_storable(formation)?;
+        let tx = self
+            .connection
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let changed = tx.execute(
+            "UPDATE saved_formations
+             SET updated_at = ?1, next_member_id = max(next_member_id, ?3) WHERE id = ?2",
+            params![at, id.0, formation.next_member_id as i64],
+        )?;
+        if changed == 0 {
+            return Err(UserDataError::FormationNotFound(id).into());
+        }
+        delete_formation_members(&tx, id.0)?;
+        insert_formation_members(&tx, id.0, formation)?;
+        let saved = required_formation(&tx, id)?;
+        tx.commit()?;
+        Ok(saved)
+    }
+    fn duplicate_formation(
+        &mut self,
+        id: SavedFormationId,
+        name: &str,
+        at: &str,
+    ) -> AppResult<SavedFormation> {
+        let name = normalize_name(name)?;
+        let tx = self
+            .connection
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let source = required_formation(&tx, id)?;
+        tx.execute(
+            "INSERT INTO saved_formations(name, created_at, updated_at, next_member_id)
+             VALUES (?1,?2,?2,?3)",
+            params![name, at, source.formation.next_member_id as i64],
+        )?;
+        let copy = tx.last_insert_rowid();
+        insert_formation_members(&tx, copy, &source.formation)?;
+        let saved = required_formation(&tx, SavedFormationId(copy))?;
+        tx.commit()?;
+        Ok(saved)
+    }
+    fn delete_formation(&mut self, id: SavedFormationId) -> AppResult<()> {
+        let tx = self
+            .connection
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        delete_formation_members(&tx, id.0)?;
+        let changed = tx.execute("DELETE FROM saved_formations WHERE id = ?1", [id.0])?;
+        if changed == 0 {
+            return Err(UserDataError::FormationNotFound(id).into());
         }
         tx.commit()?;
         Ok(())

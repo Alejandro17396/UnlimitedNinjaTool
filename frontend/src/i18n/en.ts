@@ -1,4 +1,7 @@
+import { formation } from "./formation";
+
 export const en = {
+  ...formation,
   maximumFind: "Find maximum",
   maximumFindFor: "Find maximum for {stat} · {kind}",
   maximumPanel: "Single-stat maximum",

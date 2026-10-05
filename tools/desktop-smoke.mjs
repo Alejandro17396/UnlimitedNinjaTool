@@ -2704,7 +2704,7 @@ test(
       assert.equal(stored.equipmentSlots, 4, "two pieces per saved build");
       assert.equal(stored.accessorySlots, 4);
       assert.equal(stored.loadouts, 0, "no Saved Loadout was created");
-      assert.deepEqual(stored.history, [1, 2]);
+      assert.deepEqual(stored.history, [1, 2, 3, 4]);
       // The catalogue is exactly as it was: a saved Ninja is user data, not a definition.
       assert.deepEqual(
         await readFile(join(data, "catalogue.sqlite")),
@@ -3946,6 +3946,179 @@ test(
         1,
       );
       db.close();
+    } finally {
+      await app.close().catch(() => undefined);
+    }
+  },
+);
+
+// ---- M11: the Formation Builder -----------------------------------------------------------------
+test(
+  "real desktop: Formation Builder composes, evaluates the members together, protects destructive changes, saves and reloads a Formation",
+  { timeout: 480_000 },
+  async () => {
+    const data = join(suite, "formation-builder");
+    let app = await start(data, "M11-formation");
+    try {
+      let page = app.page;
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      const catalogueBefore = await readFile(join(data, "catalogue.sqlite"));
+      const open = async (page) =>
+        page
+          .locator("aside")
+          .getByRole("button", { name: "Formation Builder", exact: true })
+          .click();
+      await open(page);
+      const strip = page.getByRole("region", {
+        name: "Formation",
+        exact: true,
+      });
+      // The Main is informative and locked; four empty positions; nothing selected.
+      await expect(strip).toContainText("Locked");
+      await expect(
+        strip.getByRole("button", { name: "+ Add Ninja" }),
+      ).toHaveCount(4);
+      const add = async (name) => {
+        await strip
+          .getByRole("button", { name: "Add Ninja", exact: true })
+          .click();
+        await page
+          .getByRole("dialog", { name: "Add a Ninja" })
+          .getByRole("button", { name: "From catalogue" })
+          .click();
+        await page
+          .getByRole("dialog", { name: "Select a Ninja" })
+          .getByRole("button", { name: `Select ${name}`, exact: true })
+          .click();
+      };
+      await add("Natsu Dragneel");
+      await expect(
+        strip.getByRole("button", { name: "Member 1: Natsu Dragneel" }),
+      ).toHaveAttribute("aria-pressed", "true");
+      await add("Shodai Hokage");
+      await add("Kamado Nezuko");
+      await add("Otsutsuki Jigen");
+      // Natsu starts with no Nature and no awakening (the catalogue source), and every position is taken.
+      await strip
+        .getByRole("button", { name: "Member 1: Natsu Dragneel" })
+        .click();
+      const nature = page.getByLabel("Nature");
+      await expect(nature).toHaveValue("NONE");
+      await expect(page.getByLabel("Awakening")).toHaveValue("BASE");
+      await expect(
+        strip.getByRole("button", { name: "+ Add Ninja" }),
+      ).toHaveCount(0);
+
+      // The same Ninja twice is refused by Rust with the reason, and nobody is removed.
+      await strip
+        .getByRole("button", { name: "Add Ninja", exact: true })
+        .click();
+      await page
+        .getByRole("dialog", { name: "Add a Ninja" })
+        .getByRole("button", { name: "From catalogue" })
+        .click();
+      await page
+        .getByRole("dialog", { name: "Select a Ninja" })
+        .getByRole("button", { name: "Select Natsu Dragneel", exact: true })
+        .click();
+      const refused = page.getByRole("alertdialog", {
+        name: "Natsu Dragneel cannot be added",
+      });
+      await expect(refused).toContainText("more than once");
+      await refused.getByRole("button", { name: "Cancel" }).click();
+      await expect(
+        strip.getByRole("button", { name: /^Member \d: / }),
+      ).toHaveCount(4);
+
+      // Evaluated together: Natsu's aura reaches Shodai, with the ally named and grouped by Rust.
+      await strip
+        .getByRole("button", { name: "Member 2: Shodai Hokage" })
+        .click();
+      await page.getByRole("tab", { name: /^Detailed Ledger/ }).click();
+      await expect(
+        page.getByRole("cell", { name: "Natsu Dragneel", exact: true }).first(),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("cell", { name: "Own", exact: true }).first(),
+      ).toBeVisible();
+      // Nature of the selected member: the message does not claim it changes nothing.
+      await strip
+        .getByRole("button", { name: "Member 1: Natsu Dragneel" })
+        .click();
+      await expect(
+        page.getByText("An ally's effect or gear may still choose this Ninja"),
+      ).toBeVisible();
+
+      // Removing offers three ways out; Save Ninja Build creates an individual copy first.
+      await strip
+        .getByRole("button", { name: "Remove Otsutsuki Jigen" })
+        .click();
+      const protect = page.getByRole("alertdialog", {
+        name: "Remove Otsutsuki Jigen?",
+      });
+      await expect(
+        protect.getByRole("button", { name: "Remove without saving" }),
+      ).toBeVisible();
+      await protect
+        .getByRole("button", { name: "Save Ninja Build and remove" })
+        .click();
+      const naming = page.getByRole("dialog", { name: "Save Ninja Build" });
+      await naming.getByRole("textbox").fill("Jigen alone");
+      await naming.getByRole("button", { name: "Save", exact: true }).click();
+      await expect(
+        strip.getByRole("button", { name: /Otsutsuki Jigen/ }),
+      ).toHaveCount(0);
+
+      // Save the Formation: asks a name, creates one document and no Saved Ninja Build.
+      await page.getByRole("button", { name: "Save", exact: true }).click();
+      const save = page.getByRole("dialog", { name: "Save Formation" });
+      await save.getByRole("textbox").fill("Smoke team");
+      await save.getByRole("button", { name: "Save", exact: true }).click();
+      await expect(
+        page.getByText("Created Saved Formation “Smoke team”."),
+      ).toBeVisible();
+      await expect(page.getByText("Unsaved changes")).toHaveCount(0);
+      assert.deepEqual(app.errors, []);
+      await app.close();
+
+      // Only the explicit saves reached user data; the catalogue was never touched.
+      assert.ok(
+        catalogueBefore.equals(await readFile(join(data, "catalogue.sqlite"))),
+      );
+      const { DatabaseSync } = await import("node:sqlite");
+      const db = new DatabaseSync(join(data, "user-data.sqlite"));
+      const n = (table) =>
+        db.prepare(`SELECT count(*) AS n FROM ${table}`).get().n;
+      assert.equal(n("saved_formations"), 1);
+      assert.equal(n("saved_formation_members"), 3);
+      assert.equal(
+        n("saved_ninja_builds"),
+        1,
+        "only the protected member's copy",
+      );
+      db.close();
+
+      // A restart starts a new session; the saved Formation loads back by copy.
+      app = await start(data, "M11-formation-reopened");
+      page = app.page;
+      await open(page);
+      await expect(
+        page.getByText("This Formation has no Ninjas"),
+      ).toBeVisible();
+      await page.getByRole("button", { name: "Saved Formations" }).click();
+      const drawer = page.getByRole("dialog", { name: "Saved Formations" });
+      await drawer.getByRole("button", { name: "Load Smoke team" }).click();
+      const loaded = page.getByRole("region", {
+        name: "Formation",
+        exact: true,
+      });
+      await expect(
+        loaded.getByRole("button", { name: /^Member \d: / }),
+      ).toHaveCount(3);
+      await expect(page.getByText("Unsaved changes")).toHaveCount(0);
+      assert.deepEqual(app.errors, []);
     } finally {
       await app.close().catch(() => undefined);
     }
