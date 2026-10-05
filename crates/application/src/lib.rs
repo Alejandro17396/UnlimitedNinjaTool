@@ -13,6 +13,7 @@ pub mod equipment_generator;
 pub mod mechanics;
 pub mod ninja_build;
 pub mod ninja_filter;
+pub mod ninja_generator;
 pub mod presentation;
 pub mod preview;
 mod saved_accessory;

@@ -18,18 +18,22 @@ use std::sync::{Arc, Mutex};
 #[derive(Clone)]
 pub struct GeneratorState(Arc<Inner>);
 struct Inner {
+    gate: Arc<ComputeGate>,
     snapshot: Mutex<Option<Arc<CatalogueSnapshot>>>,
     equipment: equipment::EquipmentSearches,
     accessory: accessory::AccessorySearches,
+    ninja: application::ninja_generator::NinjaSearches,
 }
 impl GeneratorState {
     pub fn new() -> Self {
-        // One gate for both: two huge rankings must not run together.
+        // Share the compute gate across all Generator searches and Ninja lazy recovery.
         let gate = Arc::new(ComputeGate::default());
         Self(Arc::new(Inner {
+            gate: gate.clone(),
             snapshot: Mutex::new(None),
             equipment: equipment::EquipmentSearches::new("equipment", gate.clone()),
-            accessory: accessory::AccessorySearches::new("accessory", gate),
+            accessory: accessory::AccessorySearches::new("accessory", gate.clone()),
+            ninja: application::ninja_generator::NinjaSearches::new("ninja", gate),
         }))
     }
     /// The catalogue as the Generators read it: read once, under the catalogue's lock for as long
@@ -66,6 +70,82 @@ async fn heavy<T: Send + 'static>(
     tauri::async_runtime::spawn_blocking(work)
         .await
         .map_err(ApiError::unavailable)?
+}
+
+#[tauri::command]
+pub async fn get_ninja_generator_options(
+    catalogue: tauri::State<'_, DesktopState>,
+    generators: tauri::State<'_, GeneratorState>,
+) -> Result<application::ninja_generator::Options, ApiError> {
+    let (c, g) = (catalogue.inner().clone(), generators.inner().clone());
+    heavy(move || {
+        application::ninja_generator::options(g.snapshot(&c)?.as_ref())
+            .map_err(ApiError::from_generator)
+    })
+    .await
+}
+#[tauri::command]
+pub async fn start_ninja_search(
+    catalogue: tauri::State<'_, DesktopState>,
+    generators: tauri::State<'_, GeneratorState>,
+    request: application::ninja_generator::StartRequest,
+) -> Result<application::ninja_generator::SearchDto, ApiError> {
+    let (c, g) = (catalogue.inner().clone(), generators.inner().clone());
+    heavy(move || {
+        application::ninja_generator::start(&g.0.ninja, g.snapshot(&c)?, request)
+            .map_err(ApiError::from_generator)
+    })
+    .await
+}
+#[tauri::command]
+pub async fn get_ninja_families(
+    generators: tauri::State<'_, GeneratorState>,
+    request: application::ninja_generator::PageRequest,
+) -> Result<Vec<application::ninja_generator::BuildFamily>, ApiError> {
+    let g = generators.inner().clone();
+    heavy(move || {
+        application::ninja_generator::families(&g.0.ninja, request)
+            .map_err(ApiError::from_generator)
+    })
+    .await
+}
+#[tauri::command]
+pub async fn get_ninja_profiles(
+    generators: tauri::State<'_, GeneratorState>,
+    request: application::ninja_generator::ProfileRequest,
+) -> Result<application::ninja_generator::ProfilePage, ApiError> {
+    let g = generators.inner().clone();
+    heavy(move || {
+        let _gate = g.0.gate.acquire();
+        application::ninja_generator::profiles(&g.0.ninja, request)
+            .map_err(ApiError::from_generator)
+    })
+    .await
+}
+#[tauri::command]
+pub async fn get_ninja_concrete_builds(
+    generators: tauri::State<'_, GeneratorState>,
+    request: application::ninja_generator::ConcreteRequest,
+) -> Result<application::ninja_generator::ConcretePageDto, ApiError> {
+    let g = generators.inner().clone();
+    heavy(move || {
+        let _gate = g.0.gate.acquire();
+        application::ninja_generator::concrete(&g.0.ninja, request)
+            .map_err(ApiError::from_generator)
+    })
+    .await
+}
+#[tauri::command]
+pub async fn inspect_generated_ninja_build(
+    generators: tauri::State<'_, GeneratorState>,
+    request: application::ninja_generator::InspectRequest,
+) -> Result<application::ninja_build::NinjaBuildDto, ApiError> {
+    let g = generators.inner().clone();
+    heavy(move || {
+        let _gate = g.0.gate.acquire();
+        application::ninja_generator::inspect(&g.0.ninja, request).map_err(ApiError::from_generator)
+    })
+    .await
 }
 
 #[tauri::command]

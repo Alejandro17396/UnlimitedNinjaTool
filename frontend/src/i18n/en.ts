@@ -421,6 +421,7 @@ export const en = {
   snbLoadedNotice: "Loaded “{name}” into the Ninja Builder.",
   snbUpdatedNotice: "Updated “{name}” from the current Ninja Build.",
   NinjaBuilder: "Ninja Builder",
+  NinjaGenerator: "Ninja Generator",
   nbEyebrow: "BUILDER / ONE NINJA",
   nbIntro:
     "Choose a Ninja, then set its Equipment and Accessories by hand or from Saved Loadouts. A temporary build for this session.",

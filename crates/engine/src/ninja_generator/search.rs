@@ -1,0 +1,724 @@
+use super::*;
+use super::{
+    domain::{DistributionEntry, DomainData, distribution, prepare_accessories, prepare_equipment},
+    index::CombinedIndex,
+    projection::matches,
+};
+use crate::semantic_filter::{ContributionKind, Kinds};
+use ::domain::*;
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    sync::Arc,
+};
+
+pub struct SearchCatalogue<'a> {
+    pub ninjas: &'a [&'a NinjaDefinition],
+    pub equipment: &'a [&'a EquipmentSetDefinition],
+    pub accessories: &'a [&'a AccessorySetDefinition],
+    pub stats: &'a StatCatalogue,
+}
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct PreflightContext {
+    pub context: ProfileNinja,
+    pub baseline: ContributionVector,
+    pub baseline_satisfies: bool,
+    pub residuals: Vec<f64>,
+    pub status: String,
+    pub equipment_states: Option<usize>,
+    pub accessory_states: Option<usize>,
+    pub issue: Option<String>,
+}
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct NinjaResult {
+    pub ninja_id: ContentId,
+    pub role: NinjaRole,
+    pub combat_type: Option<CombatType>,
+    pub families: CertifiedCount,
+    pub concrete_builds: CertifiedCount,
+    pub eligible_contexts: usize,
+    pub baseline_satisfied_contexts: usize,
+}
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct BuildFamily {
+    pub id: usize,
+    pub context: ProfileNinja,
+    pub equipment: String,
+    pub accessories: String,
+    pub concrete_builds: CertifiedCount,
+    pub combined_profiles: CertifiedCount,
+    pub universal: bool,
+}
+struct Family {
+    dto: BuildFamily,
+    baseline: ContributionVector,
+    index: CombinedIndex,
+}
+pub struct NinjaSearch {
+    pub query: NinjaGeneratorQuery,
+    pub dimensions: Vec<Dimension>,
+    pub ninjas: Vec<NinjaResult>,
+    pub preflight: Vec<PreflightContext>,
+    pub work: Work,
+    families: Vec<Family>,
+}
+
+/// Registered static types include absent contexts, so absence remains a search outcome.
+pub fn contribution_kinds(c: &SearchCatalogue<'_>) -> Kinds {
+    let mut kinds = Kinds::new();
+    let mut effects = vec![];
+    for n in c.ninjas {
+        effects.extend(n.talent.effects.iter());
+        for a in &n.talent_awakenings {
+            for op in &a.operations {
+                match op {
+                    AwakeningOperation::AddEffectGroup { effects: e, .. }
+                    | AwakeningOperation::ReplaceEffectGroup { effects: e, .. } => {
+                        effects.extend(e)
+                    }
+                    _ => (),
+                }
+            }
+        }
+    }
+    for e in c.equipment {
+        for b in e
+            .set_bonuses
+            .iter()
+            .chain(e.variants.iter().flat_map(|v| v.set_bonuses.iter()))
+        {
+            effects.extend(&b.effects)
+        }
+        for p in e.pieces.iter().flat_map(|p| p.stats.iter()).chain(
+            e.variants
+                .iter()
+                .flat_map(|v| v.piece_stats.iter().flat_map(|p| p.stats.iter())),
+        ) {
+            kinds
+                .entry(p.stat_id.clone())
+                .or_default()
+                .insert(ContributionKind {
+                    operation: Operation::AddFlat,
+                    stacking_rule: Some("ADDITIVE".into()),
+                    cap_policy: None,
+                });
+        }
+    }
+    for a in c.accessories {
+        for b in a
+            .pair_bonuses
+            .iter()
+            .chain(a.variants.iter().flat_map(|v| v.pair_bonuses.iter()))
+        {
+            effects.extend(&b.effects)
+        }
+        for b in a
+            .full_set_bonus
+            .iter()
+            .chain(a.variants.iter().filter_map(|v| v.full_set_bonus.as_ref()))
+        {
+            effects.extend(&b.effects)
+        }
+        for p in a.pieces.iter().flat_map(|p| p.stats.iter()).chain(
+            a.variants
+                .iter()
+                .flat_map(|v| v.piece_stats.iter().flat_map(|p| p.stats.iter())),
+        ) {
+            kinds
+                .entry(p.stat_id.clone())
+                .or_default()
+                .insert(ContributionKind {
+                    operation: Operation::AddFlat,
+                    stacking_rule: Some("ADDITIVE".into()),
+                    cap_policy: None,
+                });
+        }
+    }
+    for e in effects {
+        if crate::static_blocker(e).is_some() {
+            continue;
+        }
+        for action in &e.actions {
+            if let EffectAction::ModifyStat {
+                stat_id,
+                operation,
+                stacking_rule,
+                cap_policy,
+                ..
+            } = action
+                && *operation != Operation::MultiplyCurrent
+                && stacking_rule.as_deref().is_none_or(|s| s == "ADDITIVE")
+            {
+                kinds
+                    .entry(stat_id.clone())
+                    .or_default()
+                    .insert(ContributionKind {
+                        operation: *operation,
+                        stacking_rule: stacking_rule.clone(),
+                        cap_policy: *cap_policy,
+                    });
+            }
+        }
+    }
+    kinds
+}
+fn fingerprint(c: &SearchCatalogue<'_>, owner: &Actor) -> String {
+    // Reuse across identities only when every wearer-dependent selector agrees.
+    let effects = c
+        .equipment
+        .iter()
+        .flat_map(|d| {
+            d.set_bonuses
+                .iter()
+                .chain(d.variants.iter().flat_map(|v| &v.set_bonuses))
+        })
+        .flat_map(|b| &b.effects)
+        .chain(
+            c.accessories
+                .iter()
+                .flat_map(|d| {
+                    d.pair_bonuses
+                        .iter()
+                        .chain(d.variants.iter().flat_map(|v| &v.pair_bonuses))
+                })
+                .flat_map(|b| &b.effects),
+        )
+        .chain(
+            c.accessories
+                .iter()
+                .flat_map(|d| {
+                    d.full_set_bonus
+                        .iter()
+                        .chain(d.variants.iter().filter_map(|v| v.full_set_bonus.as_ref()))
+                })
+                .flat_map(|b| &b.effects),
+        );
+    let mut role = false;
+    let mut nature = false;
+    let mut identity = false;
+    let mut combat = false;
+    for e in effects {
+        role |= !e.target.roles.is_empty();
+        nature |= !e.target.natures.is_empty();
+        combat |= !e.target.combat_types.is_empty();
+        identity |= !e.target.character_ids.is_empty() || !e.target.extra.is_empty();
+    }
+    format!(
+        "{:?}/{:?}/{:?}/{:?}/{:?}",
+        if owner.combat_type == Some(CombatType::Genjutsu) {
+            2
+        } else if owner.combat_type.is_some() {
+            1
+        } else {
+            0
+        },
+        role.then_some(owner.role),
+        nature.then_some(owner.nature),
+        identity.then_some(&owner.character_id),
+        combat.then_some(owner.combat_type)
+    )
+}
+type Distribution = BTreeMap<ContributionVector, DistributionEntry>;
+struct Prepared {
+    e: Arc<DomainData>,
+    a: Arc<DomainData>,
+    ec: BigCount,
+    ac: BigCount,
+    ed: Option<Distribution>,
+    ad: Option<Distribution>,
+}
+fn universal(
+    dims: &[Dimension],
+    mode: crate::semantic_filter::MatchMode,
+    b: &ContributionVector,
+    e: &DomainData,
+    a: &DomainData,
+) -> bool {
+    if dims.is_empty() {
+        return true;
+    }
+    let guaranteed = |i: usize| {
+        if !b[i].present {
+            return false;
+        }
+        let low = b[i].units + e.suffix_min[0][i] + a.suffix_min[0][i];
+        let high = b[i].units + e.suffix_max[0][i] + a.suffix_max[0][i];
+        let c = &dims[i].criterion;
+        c.comparator.holds(super::projection::amount(low), c.value)
+            && c.comparator.holds(super::projection::amount(high), c.value)
+    };
+    match mode {
+        crate::semantic_filter::MatchMode::All => (0..dims.len()).all(guaranteed),
+        crate::semantic_filter::MatchMode::Any => (0..dims.len()).any(guaranteed),
+    }
+}
+fn coverage_count(data: &DomainData, budget: &mut Budget) -> Result<BigCount> {
+    // No projection is needed to count a universal product. Mechanical distinctions stay lazy.
+    let mut dp = BTreeMap::<(u8, Vec<usize>), BigCount>::from([((0, vec![]), BigCount::one())]);
+    for atoms in &data.sets {
+        let mut local = BTreeMap::<u8, BigCount>::new();
+        for atom in atoms {
+            local
+                .entry(atom.mask)
+                .or_default()
+                .add(&BigCount::from_usize(atom.members.len()));
+        }
+        let mut next = dp.clone();
+        for ((mask, sig), n) in &dp {
+            for (am, count) in &local {
+                if mask & am != 0 {
+                    continue;
+                }
+                let state = super::domain::State {
+                    mask: *mask,
+                    signature: sig.clone(),
+                    vector: zero(data.width),
+                };
+                let atom = super::domain::Atom {
+                    magnitude: vec![],
+                    mask: *am,
+                    vector: zero(data.width),
+                    mechanical: atoms[0].mechanical.clone(),
+                    members: vec![],
+                };
+                let Some(s) = data.after(&state, &atom)? else {
+                    continue;
+                };
+                budget.step(2)?;
+                let key = (s.mask, s.signature);
+                if !next.contains_key(&key) {
+                    budget.step(1)?
+                }
+                next.entry(key).or_default().add(&n.product(count));
+            }
+        }
+        dp = next;
+    }
+    let mut n = BigCount::zero();
+    for ((mask, signature), count) in dp {
+        if data.final_state(&super::domain::State {
+            mask,
+            signature,
+            vector: zero(data.width),
+        }) {
+            n.add(&count)
+        }
+    }
+    Ok(n)
+}
+fn impossible_bounds(
+    dims: &[Dimension],
+    mode: crate::semantic_filter::MatchMode,
+    b: &ContributionVector,
+    e: &DomainData,
+    a: &DomainData,
+) -> Result<bool> {
+    use crate::semantic_filter::Comparator;
+    let mut impossible = vec![];
+    for (i, d) in dims.iter().enumerate() {
+        let low = b[i]
+            .units
+            .checked_add(e.suffix_min[0][i])
+            .and_then(|v| v.checked_add(a.suffix_min[0][i]))
+            .ok_or_else(|| error("UNSUPPORTED_PRECISION", "Combined envelope overflow"))?;
+        let high = b[i]
+            .units
+            .checked_add(e.suffix_max[0][i])
+            .and_then(|v| v.checked_add(a.suffix_max[0][i]))
+            .ok_or_else(|| error("UNSUPPORTED_PRECISION", "Combined envelope overflow"))?;
+        let present = b[i].present
+            || e.sets
+                .iter()
+                .chain(a.sets.iter())
+                .flatten()
+                .any(|atom| atom.vector[i].present);
+        let lo = super::projection::amount(low);
+        let hi = super::projection::amount(high);
+        let c = &d.criterion;
+        let impossible_numeric = match c.comparator {
+            Comparator::Gte | Comparator::Gt => !c.comparator.holds(hi, c.value),
+            Comparator::Lte | Comparator::Lt => !c.comparator.holds(lo, c.value),
+            Comparator::Eq => {
+                !Comparator::Gte.holds(hi, c.value) || !Comparator::Lte.holds(lo, c.value)
+            }
+        };
+        impossible.push(!present || impossible_numeric);
+    }
+    Ok(!dims.is_empty()
+        && match mode {
+            crate::semantic_filter::MatchMode::All => impossible.iter().any(|v| *v),
+            crate::semantic_filter::MatchMode::Any => impossible.iter().all(|v| *v),
+        })
+}
+impl NinjaSearch {
+    pub fn build(
+        c: &SearchCatalogue<'_>,
+        query: NinjaGeneratorQuery,
+        limits: SearchLimits,
+    ) -> Result<Self> {
+        let dimensions =
+            super::projection::resolve(&query.criteria, &contribution_kinds(c), c.stats)?;
+        crate::stat_maximum::normalize_compositions(&query.compositions)
+            .map_err(|e| error("INVALID_SCOPE", e.to_string()))?;
+        if query.compositions.is_empty() {
+            return Err(error(
+                "INVALID_SCOPE",
+                "Select explicit Equipment compositions",
+            ));
+        }
+        let mut search = Self {
+            query,
+            dimensions,
+            ninjas: vec![],
+            preflight: vec![],
+            work: Work::default(),
+            families: vec![],
+        };
+        let mut budget = Budget::new(limits);
+        let mut cached = BTreeMap::<String, Prepared>::new();
+        let ids: BTreeSet<_> = search.query.ninjas.ninja_ids.iter().cloned().collect();
+        let natures: BTreeSet<_> = search.query.ninjas.natures.iter().copied().collect();
+        let stages: BTreeSet<_> = search.query.ninjas.awakenings.iter().cloned().collect();
+        for id in ids {
+            let ninja = c
+                .ninjas
+                .iter()
+                .find(|n| n.id == id)
+                .ok_or_else(|| error("INVALID_POOL", "Unknown Ninja identity"))?;
+            let mut eligible = 0;
+            let mut satisfied = 0;
+            let first = search.families.len();
+            let mut certified = true;
+            for stage in crate::available_awakening_stages(ninja)?
+                .into_iter()
+                .filter(|s| stages.contains(s))
+            {
+                for nature in &natures {
+                    let context = ProfileNinja {
+                        character_id: id.clone(),
+                        awakening_stage: stage.clone(),
+                        nature: *nature,
+                    };
+                    eligible += 1;
+                    let evaluation = crate::ninja_build::evaluate_ninja(ninja, &context, c.stats)?;
+                    let (baseline, baseline_magnitude) = super::projection::project_bounded(
+                        &search.dimensions,
+                        evaluation.ledger.iter().map(|b| &b.entry),
+                    )?;
+                    let baseline_satisfies =
+                        matches(&search.dimensions, search.query.match_mode, &baseline);
+                    satisfied += usize::from(baseline_satisfies);
+                    let mut preflight = PreflightContext {
+                        context: context.clone(),
+                        baseline: baseline.clone(),
+                        baseline_satisfies,
+                        residuals: search
+                            .dimensions
+                            .iter()
+                            .zip(&baseline)
+                            .map(|(d, n)| d.criterion.value - super::projection::amount(n.units))
+                            .collect(),
+                        status: "PENDING".into(),
+                        equipment_states: None,
+                        accessory_states: None,
+                        issue: None,
+                    };
+                    let attempt = (|| -> Result<()> {
+                        let owner = crate::ninja_build::ninja_actor(ninja, &context);
+                        if owner.combat_type.is_none()
+                            && search.query.equipment.candidates.iter().any(|s| {
+                                c.equipment
+                                    .iter()
+                                    .find(|d| d.id == s.set_id)
+                                    .and_then(|d| d.pieces.iter().find(|p| p.id == s.piece_id))
+                                    .is_some_and(|p| {
+                                        p.slot == EquipmentSlot::Weapon && p.weapon_kind.is_some()
+                                    })
+                            })
+                        {
+                            return Err(error(
+                                "COMPATIBILITY_NOT_CERTIFIED",
+                                "This Ninja has no registered combat type; weapon compatibility cannot be certified",
+                            ));
+                        }
+                        let key = fingerprint(c, &owner);
+                        if !cached.contains_key(&key) {
+                            let mut equipment = c.equipment.to_vec();
+                            equipment.sort_by_key(|d| &d.id);
+                            let mut accessories = c.accessories.to_vec();
+                            accessories.sort_by_key(|d| &d.id);
+                            let e = prepare_equipment(
+                                &search.query.equipment,
+                                &search.query.compositions,
+                                &equipment,
+                                c.stats,
+                                &owner,
+                                &search.dimensions,
+                                &mut budget,
+                            )?;
+                            let a = prepare_accessories(
+                                &search.query.accessories,
+                                super::domain::AccessoryDomainScope {
+                                    scope: search.query.accessory_scope,
+                                    source: search.query.accessory_source,
+                                    relevance: search.query.accessory_relevance,
+                                },
+                                &accessories,
+                                c.stats,
+                                &owner,
+                                &search.dimensions,
+                                &mut budget,
+                            )?;
+                            let ec = coverage_count(&e, &mut budget)?;
+                            let ac = coverage_count(&a, &mut budget)?;
+                            cached.insert(
+                                key.clone(),
+                                Prepared {
+                                    e,
+                                    a,
+                                    ec,
+                                    ac,
+                                    ed: None,
+                                    ad: None,
+                                },
+                            );
+                        }
+                        let p = cached.get_mut(&key).unwrap();
+                        for (i, n) in baseline_magnitude.iter().enumerate() {
+                            n.checked_add(p.e.magnitude[i]).and_then(|n|n.checked_add(p.a.magnitude[i])).ok_or_else(||error("UNSUPPORTED_PRECISION","Canonical accumulation cannot be certified within its exact magnitude envelope"))?;
+                        }
+                        if p.ec.is_zero() || p.ac.is_zero() {
+                            preflight.status = "IMPOSSIBLE_COVERAGE_OR_CONTRIBUTION".into();
+                            return Ok(());
+                        }
+                        if impossible_bounds(
+                            &search.dimensions,
+                            search.query.match_mode,
+                            &baseline,
+                            &p.e,
+                            &p.a,
+                        )? {
+                            preflight.status = "IMPOSSIBLE_BOUNDS".into();
+                            return Ok(());
+                        }
+                        if universal(
+                            &search.dimensions,
+                            search.query.match_mode,
+                            &baseline,
+                            &p.e,
+                            &p.a,
+                        ) {
+                            let dto = BuildFamily {
+                                id: search.families.len(),
+                                context: context.clone(),
+                                equipment: "Any compatible loadout".into(),
+                                accessories: "Any valid loadout".into(),
+                                concrete_builds: CertifiedCount::exact(p.ec.product(&p.ac)),
+                                combined_profiles: CertifiedCount::pending(),
+                                universal: true,
+                            };
+                            search.families.push(Family {
+                                dto,
+                                baseline: baseline.clone(),
+                                index: CombinedIndex::new(p.e.clone(), p.a.clone(), None, None),
+                            });
+                            preflight.status = "UNIVERSAL".into();
+                            return Ok(());
+                        }
+                        if p.ed.is_none() {
+                            p.ed = Some(distribution(&p.e, &mut budget)?)
+                        }
+                        if p.ad.is_none() {
+                            p.ad = Some(distribution(&p.a, &mut budget)?)
+                        }
+                        let ed = p.ed.as_ref().unwrap();
+                        let ad = p.ad.as_ref().unwrap();
+                        preflight.equipment_states = Some(ed.len());
+                        preflight.accessory_states = Some(ad.len());
+                        let mut rectangles =
+                            BTreeMap::<Vec<ContributionVector>, Vec<ContributionVector>>::new();
+                        for ev in ed.keys() {
+                            let mut allowed = vec![];
+                            for av in ad.keys() {
+                                budget.step(2)?;
+                                if matches(
+                                    &search.dimensions,
+                                    search.query.match_mode,
+                                    &add(&add(&baseline, ev)?, av)?,
+                                ) {
+                                    allowed.push(av.clone())
+                                }
+                            }
+                            if !allowed.is_empty() {
+                                rectangles.entry(allowed).or_default().push(ev.clone())
+                            }
+                        }
+                        let mut groups: Vec<_> = rectangles.into_iter().collect();
+                        groups.sort_by_key(|(a, e)| {
+                            (
+                                e.iter().map(|v| ed[v].first.clone()).min(),
+                                a.iter().map(|v| ad[v].first.clone()).min(),
+                            )
+                        });
+                        preflight.status = if groups.is_empty() {
+                            "IMPOSSIBLE"
+                        } else {
+                            "EXACT"
+                        }
+                        .into();
+                        for (av, ev) in groups {
+                            let mut en = BigCount::zero();
+                            for v in &ev {
+                                en.add(&ed[v].count)
+                            }
+                            let mut an = BigCount::zero();
+                            for v in &av {
+                                an.add(&ad[v].count)
+                            }
+                            let dto = BuildFamily {
+                                id: search.families.len(),
+                                context: context.clone(),
+                                equipment: if ev.len() == ed.len() {
+                                    "Any compatible loadout"
+                                } else {
+                                    "Compatible loadout family; refine to view structures"
+                                }
+                                .into(),
+                                accessories: if av.len() == ad.len() {
+                                    "Any valid loadout"
+                                } else {
+                                    "Valid accessory family; refine to view structures"
+                                }
+                                .into(),
+                                concrete_builds: CertifiedCount::exact(en.product(&an)),
+                                combined_profiles: CertifiedCount::pending(),
+                                universal: false,
+                            };
+                            search.families.push(Family {
+                                dto,
+                                baseline: baseline.clone(),
+                                index: CombinedIndex::new(
+                                    p.e.clone(),
+                                    p.a.clone(),
+                                    Some(ev.into_iter().collect()),
+                                    Some(av.into_iter().collect()),
+                                ),
+                            });
+                        }
+                        Ok(())
+                    })();
+                    if let Err(e) = attempt {
+                        if e.code == "WORK_LIMIT_EXCEEDED"
+                            || e.code == "UNSUPPORTED_PRECISION"
+                            || e.code == "COMPATIBILITY_NOT_CERTIFIED"
+                        {
+                            certified = false;
+                            preflight.status = "NOT_CERTIFIED".into();
+                            preflight.issue = Some(e.message)
+                        } else {
+                            return Err(e);
+                        }
+                    }
+                    search.preflight.push(preflight);
+                }
+            }
+            let mut concrete = BigCount::zero();
+            for f in &search.families[first..] {
+                concrete.add(f.dto.concrete_builds.value.as_ref().unwrap())
+            }
+            search.ninjas.push(NinjaResult {
+                ninja_id: id,
+                role: ninja.role,
+                combat_type: ninja.combat_type,
+                families: if certified {
+                    CertifiedCount::exact(BigCount::from_usize(search.families.len() - first))
+                } else {
+                    CertifiedCount::uncertified()
+                },
+                concrete_builds: if certified {
+                    CertifiedCount::exact(concrete)
+                } else {
+                    CertifiedCount::uncertified()
+                },
+                eligible_contexts: eligible,
+                baseline_satisfied_contexts: satisfied,
+            });
+        }
+        search.work = budget.work;
+        Ok(search)
+    }
+    pub fn families(
+        &self,
+        id: &ContentId,
+        offset: usize,
+        limit: usize,
+    ) -> Result<Vec<BuildFamily>> {
+        if limit == 0 || limit > 25 {
+            return Err(error("INVALID_PAGE", "Family pages support 1..25 items"));
+        }
+        Ok(self
+            .families
+            .iter()
+            .filter(|f| &f.dto.context.character_id == id)
+            .skip(offset)
+            .take(limit)
+            .map(|f| f.dto.clone())
+            .collect())
+    }
+    pub fn profiles(
+        &mut self,
+        family: usize,
+        offset: usize,
+        limit: usize,
+        mut limits: SearchLimits,
+    ) -> Result<ProfilePage> {
+        let retained = self
+            .families
+            .iter()
+            .map(|f| f.index.retained_states())
+            .sum::<usize>();
+        limits.states = limits
+            .states
+            .min(2_000_000usize.saturating_sub(retained) as u64);
+        let f = self
+            .families
+            .get_mut(family)
+            .ok_or_else(|| error("INVALID_FAMILY", "Unknown family"))?;
+        let page = f
+            .index
+            .page(&f.dto.context, &f.baseline, offset, limit, limits)?;
+        f.dto.combined_profiles = page.count.clone();
+        Ok(page)
+    }
+    pub fn profile_count(&self, family: usize) -> Result<CertifiedCount> {
+        Ok(self
+            .families
+            .get(family)
+            .ok_or_else(|| error("INVALID_FAMILY", "Unknown family"))?
+            .dto
+            .combined_profiles
+            .clone())
+    }
+    pub fn concrete(
+        &mut self,
+        family: usize,
+        profile: usize,
+        offset: BigCount,
+        limit: usize,
+        mut limits: SearchLimits,
+    ) -> Result<ConcretePage> {
+        let retained = self
+            .families
+            .iter()
+            .map(|f| f.index.retained_states())
+            .sum::<usize>();
+        limits.states = limits
+            .states
+            .min(2_000_000usize.saturating_sub(retained) as u64);
+        let f = self
+            .families
+            .get_mut(family)
+            .ok_or_else(|| error("INVALID_FAMILY", "Unknown family"))?;
+        f.index
+            .concrete(&f.dto.context, profile, offset, limit, limits)
+    }
+}

@@ -65,6 +65,12 @@ impl ApiError {
     /// Equipment Generator failures the user can act on (bad criteria, page size or cursor) keep
     /// their own code; anything else is a storage or data problem.
     fn from_generator(error: Box<dyn std::error::Error + Send + Sync>) -> Self {
+        if let Some(e) = error.downcast_ref::<application::ninja_generator::NinjaGeneratorError>() {
+            return Self {
+                code: e.code,
+                message: e.message.clone(),
+            };
+        }
         if let Some(e) = error.downcast_ref::<application::search_session::SearchSuperseded>() {
             return Self {
                 code: e.code(),
@@ -767,6 +773,12 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            generators::get_ninja_generator_options,
+            generators::start_ninja_search,
+            generators::get_ninja_families,
+            generators::get_ninja_profiles,
+            generators::get_ninja_concrete_builds,
+            generators::inspect_generated_ninja_build,
             stat_maximum::maximize_equipment_stat,
             stat_maximum::maximize_accessory_stat,
             get_equipment_builder_options,

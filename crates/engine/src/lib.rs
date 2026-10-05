@@ -13,6 +13,7 @@ pub mod equipment_maximum;
 pub mod equipment_pool;
 pub mod ninja_build;
 pub mod ninja_filter;
+pub mod ninja_generator;
 pub mod semantic_filter;
 pub mod stat_maximum;
 use domain::*;

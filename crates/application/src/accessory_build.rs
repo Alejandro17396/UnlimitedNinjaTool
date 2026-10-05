@@ -364,7 +364,7 @@ pub struct ActiveAccessoryBonusDto {
     pub text: BonusDto,
 }
 /// Status of one pair or of the 8-piece bonus. `bonus` and `set_*`/`stage*` exist only when active.
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Serialize)]
 pub struct BonusStatusDto {
     /// Stable attribute-family code (`FORCE`, ...) of a pair; absent for the 8-piece bonus.
     pub family: Option<String>,

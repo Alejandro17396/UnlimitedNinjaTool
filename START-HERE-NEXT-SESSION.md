@@ -1,5 +1,39 @@
 # Start Here — Next Implementation Session
 
+**2026-10-05 - Ninja Generator ACCEPTED AND CLOSED.** The user accepted the final manual test
+and authorized closure with `feat(generator): add ninja generator` (resolve the full hash with
+Git; no milestone number assigned). Base: `dea36cb445087897e0083689daad3f99f8cc0865`.
+Read the [final architecture, API, UX, measurements, validation and limitations](docs/ninja-generator.md).
+This is complete; no next feature or milestone has started. Earlier scope statements below are
+historical and do not reopen Intake, Generic Attack applicability or Single-Stat Maximum.
+
+- Complete builds only: Ninja/Awakening/Nature + six Equipment + eight Accessories. Explicit pools
+  and scopes, Awakening/Nature multiselection, one Ninja Result per identity, exact-context families.
+- Exact compressed families and arbitrary-precision decimal-string counts, requested-dimension
+  Combined Profiles, lazy concrete recovery and real weapon compatibility; canonical order with
+  no optimization inferred from requirements. Unknown/incomplete counts remain explicit.
+- Master-detail results: Ninja -> Family -> Combined Profile -> Concrete Build. Preflight retains
+  every candidate; the grid contains only identities with found valid families and paginates those
+  identities ten at a time. Already certified context families remain accessible if other contexts
+  leave an identity's total unknown.
+- Concrete builds keep all fourteen image tiles and bound shared hovers visible during inline,
+  read-only Inspect. Open in Ninja Builder copies the exact context/gear into a draft, never saves
+  a Ninja. Selection, page, context and scroll survive inspecting/back/Builder navigation.
+- SUPPORT diagnosis is closed without a special solver patch: All/Support/manual agree, all 64
+  Scroll candidates survive binding, mixed-role family recovery/counts and reduced-pool brute
+  force pass. Keep these regression tests and late-session-response protection.
+- Static contributions only: no final HUD stats, Agility-to-Speed or unknown formulas; no scenario
+  evaluator/conditional buff activation, Ninja Maximum, Owned/Wishlist/Inventory, Formation,
+  multi-objective optimization or Pareto. Full snapshot/effect metadata and provenance remain
+  recoverable for later scenario/formation work. Session caches are memory-only; numerical and
+  work/retention limits are reported honestly in the report.
+- The accepted executable is `target/debug/unlimited-ninja-desktop.exe`, rebuilt after the final
+  valid-results cleanup. The ordinary release binary/profile was not updated for this milestone.
+  The final native smoke covers unchanged Concrete Builds/Inspect/navigation/Tauri; only the
+  frontend valid-results filtering/pagination followed it, covered by the complete frontend suite.
+
+**Previous closure - Single-Stat Maximum (2026-10-04).**
+
 **2026-10-04 — Single-Stat Maximum ACCEPTED AND CLOSED.** The user manually tested and accepted the functionality, then authorized this final review and commit. Closure commit: `feat(generator): add single-stat maximum` (resolve with Git); no milestone number assigned. Equipment respects current pool/compositions; Accessories respects ActivePairs, source and relevance without thresholds. Checked exact decimal optimization, canonical Builder witness and compact Find maximum action preserve Generate and its requirements. See [final architecture, API, measurements, validation and limitations](docs/single-stat-maximum.md). All 30 files belong to this feature or its documentation/tests; closure changes are documentation only after the successful suite and manual acceptance. **Ninja Maximum, Ninja Generator, multi-stat optimization, Owned/Wishlist/Custom Pool UI, inventory and Formation remain outside scope.** No next work is started; wait for the user. This closure supersedes the historical handoff below. The normal release executable and real profile were not updated by Single-Stat Maximum.
 
 **Historical handoff — before Single-Stat Maximum, 2026-10-04.** Git was clean on `feat/milestone-1-rust-core`. Commits of the day, oldest first: `560d563` Intake closure (import, package, conservative updates, `display_text` normalization), `d73a3b2` docs path cleanup, `b3b8ed1` generic Attack applicability ([docs/32](docs/32-generic-attack-applicability.md)), `8b23414` M10 status help ([docs/33](docs/33-milestone-10-status-help.md)), `a3d7817` CC Resistance stat-versus-state correction and Guard. No milestone was open or authorized at that point.

@@ -1,0 +1,1031 @@
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type Dispatch,
+  type SetStateAction,
+} from "react";
+import {
+  errorMessage,
+  type NatureCode,
+  type MatchMode,
+  type ContributionSource,
+  type Relevance,
+  type NinjaBuildDraft,
+  type NinjaBuild,
+} from "./api";
+import {
+  ninjaGeneratorApi,
+  countText,
+  projectionText,
+  type NinjaGeneratorOptions,
+  type NinjaSearch,
+  type NinjaQuery,
+  type BuildFamily,
+  type ProfilePage,
+  type ConcretePage,
+  type DomainProfile,
+} from "./ninjaGeneratorApi";
+import {
+  CriteriaEditor,
+  validNumber,
+  SYMBOL,
+  type DraftCriterion,
+} from "./SemanticFilters";
+import { CompositionFilter, STANDARD_COMPOSITIONS } from "./CompositionFilter";
+import { NinjaResults } from "./NinjaResults";
+import { PopoverProvider } from "./PopoverProvider";
+import { Media } from "./Media";
+import { ConfirmDialog } from "./SavedDialogs";
+import { NinjaConcretePieces } from "./NinjaConcretePieces";
+
+type Level = "ninjas" | "families" | "profiles" | "concrete";
+export interface NinjaGeneratorSession {
+  options?: NinjaGeneratorOptions;
+  poolMode: string;
+  manual: string[];
+  awakenings: string[];
+  natures: NatureCode[];
+  compositions: string[];
+  scope: "ACTIVE_PAIRS" | "ALL_COMPLETE";
+  source: ContributionSource;
+  relevance: Relevance;
+  mode: MatchMode;
+  criteria: DraftCriterion[];
+  applied?: NinjaQuery;
+  result?: NinjaSearch;
+  pending: boolean;
+  error: string;
+  level: Level;
+  ninjaPage: number;
+  ninja?: string;
+  family?: BuildFamily;
+  profile?: number;
+  familyOffset: number;
+  families: BuildFamily[];
+  profiles?: ProfilePage;
+  concrete?: ConcretePage;
+  inspected?: { rank: string; build: NinjaBuildDraft; result: NinjaBuild };
+  concreteScrollTop?: number;
+}
+export const emptyNinjaGeneratorSession = (): NinjaGeneratorSession => ({
+  poolMode: "ALL",
+  manual: [],
+  awakenings: ["BASE"],
+  natures: ["NONE"],
+  compositions: [...STANDARD_COMPOSITIONS],
+  scope: "ACTIVE_PAIRS",
+  source: "TOTAL_ACCESSORY",
+  relevance: "ANY_VALID",
+  mode: "ALL",
+  criteria: [],
+  pending: false,
+  error: "",
+  level: "ninjas",
+  ninjaPage: 0,
+  familyOffset: 0,
+  families: [],
+});
+type Update = Dispatch<SetStateAction<NinjaGeneratorSession>>;
+/** Mounted in App: navigation never disposes the session or loses an outstanding response. */
+export function useNinjaGenerator(update: Update) {
+  const serial = useRef(0);
+  async function run<T>(
+    job: () => Promise<T>,
+    apply: (s: NinjaGeneratorSession, r: T) => NinjaGeneratorSession,
+  ) {
+    const id = ++serial.current;
+    update((s) => ({ ...s, pending: true, error: "" }));
+    try {
+      const r = await job();
+      if (id === serial.current)
+        update((s) => ({ ...apply(s, r), pending: false, error: "" }));
+    } catch (e) {
+      if (id === serial.current)
+        update((s) => ({ ...s, pending: false, error: errorMessage(e) }));
+    }
+  }
+  return {
+    options: () =>
+      run(ninjaGeneratorApi.options, (s, options) => ({ ...s, options })),
+    start: (query: NinjaQuery) => {
+      update((s) => ({
+        ...s,
+        applied: query,
+        result: undefined,
+        level: "ninjas",
+        ninjaPage: 0,
+        ninja: undefined,
+        family: undefined,
+        profile: undefined,
+        families: [],
+        profiles: undefined,
+        concrete: undefined,
+        inspected: undefined,
+        concreteScrollTop: undefined,
+      }));
+      return run(
+        () => ninjaGeneratorApi.start(query),
+        (s, result) => ({ ...s, result }),
+      );
+    },
+    families: (id: string, ninja: string, offset: number) => {
+      update((s) => ({
+        ...s,
+        level: "families",
+        ninja,
+        familyOffset: offset,
+        family: s.ninja === ninja ? s.family : undefined,
+        profile: s.ninja === ninja ? s.profile : undefined,
+        families: [],
+        profiles: s.ninja === ninja ? s.profiles : undefined,
+        concrete: s.ninja === ninja ? s.concrete : undefined,
+        inspected: undefined,
+      }));
+      return run(
+        () => ninjaGeneratorApi.families(id, ninja, offset),
+        (s, families) => ({ ...s, families }),
+      );
+    },
+    profiles: (id: string, family: BuildFamily, offset: number) => {
+      update((s) => ({
+        ...s,
+        level: "profiles",
+        family,
+        profile: s.family?.id === family.id ? s.profile : undefined,
+        profiles: undefined,
+        concrete: s.family?.id === family.id ? s.concrete : undefined,
+        inspected: undefined,
+      }));
+      return run(
+        () => ninjaGeneratorApi.profiles(id, family.id, offset),
+        (s, profiles) => ({
+          ...s,
+          profiles,
+          family: s.family
+            ? { ...s.family, combined_profiles: profiles.count }
+            : undefined,
+          families: s.families.map((f) =>
+            f.id === family.id
+              ? { ...f, combined_profiles: profiles.count }
+              : f,
+          ),
+        }),
+      );
+    },
+    concrete: (id: string, family: number, profile: number, offset: string) => {
+      update((s) => ({
+        ...s,
+        level: "concrete",
+        profile,
+        concrete: undefined,
+        inspected: undefined,
+      }));
+      return run(
+        () => ninjaGeneratorApi.concrete(id, family, profile, offset),
+        (s, concrete) => ({ ...s, concrete }),
+      );
+    },
+    inspect: (
+      id: string,
+      family: number,
+      profile: number,
+      offset: string,
+      build: NinjaBuildDraft,
+    ) =>
+      run(
+        () => ninjaGeneratorApi.inspect(id, family, profile, offset),
+        (s, result) => ({ ...s, inspected: { rank: offset, build, result } }),
+      ),
+    navigate: (level: Level) => {
+      serial.current++;
+      update((s) => ({
+        ...s,
+        level,
+        pending: false,
+        error: "",
+        inspected: undefined,
+      }));
+    },
+  };
+}
+type Controller = ReturnType<typeof useNinjaGenerator>;
+function Choices({
+  title,
+  offered,
+  selected,
+  onChange,
+}: {
+  title: string;
+  offered: string[];
+  selected: string[];
+  onChange: (s: string[]) => void;
+}) {
+  return (
+    <fieldset className="ng-context-choice">
+      <legend>{title}</legend>
+      <div className="ng-choice-actions">
+        <button type="button" onClick={() => onChange([...offered])}>
+          Select all
+        </button>
+        <button type="button" onClick={() => onChange([])}>
+          Clear all
+        </button>
+      </div>
+      <div className="ng-choices">
+        {offered.map((value) => (
+          <label key={value}>
+            <input
+              type="checkbox"
+              checked={selected.includes(value)}
+              onChange={() =>
+                onChange(
+                  selected.includes(value)
+                    ? selected.filter((s) => s !== value)
+                    : [...selected, value],
+                )
+              }
+            />
+            {value}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+function Structure({
+  profile,
+  names,
+}: {
+  profile: DomainProfile;
+  names: Record<string, string>;
+}) {
+  return (
+    <ul>
+      {profile.signature.sets.map((s) => (
+        <li key={s.set_id}>
+          {names[s.set_id] ?? s.set_id} ×{s.pieces}
+          {s.slots !== null
+            ? ` · ${["Headband", "Necklace", "Pendant", "Amulet", "Bangle", "Bracelet", "Gloves", "Ring"].filter((_, i) => (s.slots! & (1 << i)) !== 0).join(", ")}`
+            : ""}
+          <span className="muted">
+            {s.bonuses.length
+              ? ` · ${s.bonuses.map((b) => `${b.pair === null ? `${b.threshold}-piece` : ["Force pair", "Chakra pair", "Agility pair", "Power pair"][b.pair]} ${b.stage}`).join(", ")}`
+              : " · no active bonuses"}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+export function NinjaGenerator({
+  session: s,
+  update,
+  controller: c,
+  onOpenInBuilder,
+  hasBuilderDraft,
+}: {
+  session: NinjaGeneratorSession;
+  update: Update;
+  controller: Controller;
+  onOpenInBuilder: (b: NinjaBuildDraft) => void;
+  hasBuilderDraft: boolean;
+}) {
+  const [replace, setReplace] = useState<NinjaBuildDraft>();
+  const restore = useRef<HTMLButtonElement>(null);
+  const pane = useRef<HTMLElement>(null);
+  const wasInspecting = useRef(Boolean(s.inspected));
+  useLayoutEffect(() => {
+    if (
+      wasInspecting.current &&
+      !s.inspected &&
+      s.level === "concrete" &&
+      pane.current
+    )
+      pane.current.scrollTop = s.concreteScrollTop ?? 0;
+    wasInspecting.current = Boolean(s.inspected);
+  }, [s.inspected, s.level, s.concreteScrollTop]);
+  useEffect(() => {
+    if (!s.options && !s.pending && !s.error) void c.options();
+  }, [s.options, s.pending, s.error]);
+  const patch = (change: Partial<NinjaGeneratorSession>) =>
+    update((current) => ({ ...current, ...change }));
+  const o = s.options;
+  if (!o)
+    return (
+      <section className="ninja-generator">
+        <h2>Ninja Generator</h2>
+        {s.error ? (
+          <p role="alert">
+            {s.error}
+            <button onClick={() => void c.options()}>Retry</button>
+          </p>
+        ) : (
+          <p role="status">Loading catalogue…</p>
+        )}
+      </section>
+    );
+  const options = { stats: o.stats, scopes: [], stages: [] };
+  const candidates = o.ninjas.filter((n) =>
+    s.poolMode === "ALL" || s.poolMode === "MANUAL"
+      ? s.poolMode !== "MANUAL" || s.manual.includes(n.id)
+      : n.role === s.poolMode,
+  );
+  const stages = [...new Set(o.ninjas.flatMap((n) => n.awakenings))].sort(
+    (a, b) =>
+      a === b
+        ? 0
+        : a === "BASE"
+          ? -1
+          : b === "BASE"
+            ? 1
+            : a.localeCompare(b, undefined, { numeric: true }),
+  );
+  const valid =
+    s.compositions.length > 0 &&
+    s.awakenings.length > 0 &&
+    s.natures.length > 0 &&
+    candidates.length > 0 &&
+    s.criteria.every((row) => validNumber(row.value)) &&
+    (s.relevance !== "EVERY_SET_CONTRIBUTES" || s.criteria.length > 0);
+  const makeQuery = () => {
+    const query: NinjaQuery = {
+      ninjas: {
+        ninja_ids: candidates.map((n) => n.id),
+        awakenings: s.awakenings,
+        natures: s.natures,
+      },
+      equipment: o.equipment,
+      accessories: o.accessories,
+      compositions: s.compositions.map((k) => k.split("+").map(Number)),
+      accessory_scope: s.scope,
+      accessory_source: s.source,
+      accessory_relevance: s.relevance,
+      match_mode: s.mode,
+      criteria: s.criteria.map(({ stat_id, kind, comparator, value }) => ({
+        stat_id,
+        kind,
+        comparator,
+        value: Number(value),
+      })),
+    };
+    return query;
+  };
+  const generate = () => void c.start(makeQuery());
+  const changed =
+    s.applied &&
+    (!valid || JSON.stringify(makeQuery()) !== JSON.stringify(s.applied));
+  const id = s.result?.session_id;
+  const selected = o.ninjas.find((n) => n.id === s.ninja);
+  const result = s.result?.ninjas.find((n) => n.ninja_id === s.ninja);
+  // A certified successful context can establish a valid family even when another
+  // context leaves the identity's total count uncertified. Unknown is never zero.
+  const ninjasWithCertifiedContexts = new Set(
+    s.result?.preflight
+      .filter((p) => p.status === "EXACT" || p.status === "UNIVERSAL")
+      .map((p) => p.context.character_id),
+  );
+  const validNinjas =
+    s.result?.ninjas.filter((n) =>
+      n.families.value !== null
+        ? BigInt(n.families.value) > 0n
+        : ninjasWithCertifiedContexts.has(n.ninja_id),
+    ) ?? [];
+  const ninjaPageCount = Math.ceil(validNinjas.length / 10);
+  const pageNinjas = validNinjas.slice(
+    s.ninjaPage * 10,
+    (s.ninjaPage + 1) * 10,
+  );
+  const requirements =
+    s.applied?.criteria
+      .map(
+        (d) =>
+          `${o.stats.find((stat) => stat.stat_id === d.stat_id)?.label ?? d.stat_id} ${SYMBOL[d.comparator]} ${d.value}`,
+      )
+      .join(s.applied.match_mode === "ALL" ? " · AND · " : " · OR · ") ||
+    "No requirements — complete compatible builds";
+  const open = (b: NinjaBuildDraft) => {
+    if (hasBuilderDraft) setReplace(b);
+    else onOpenInBuilder(b);
+  };
+  return (
+    <section className="ninja-generator" ref={pane}>
+      <h2>Ninja Generator</h2>
+      <p className="muted">
+        Complete builds · certified static contributions · canonical order
+      </p>
+      <details className="ng-query" open={!s.result}>
+        <summary>Query and scopes</summary>
+        <div className="ng-query-grid">
+          <section
+            className="ng-scope ng-scope-ninja"
+            aria-labelledby="ng-ninja-scope"
+          >
+            <h3 id="ng-ninja-scope">Ninja scope</h3>
+            <label className="ng-field">
+              <span>Pool</span>
+              <select
+                aria-label="Ninja pool"
+                value={s.poolMode}
+                onChange={(e) => patch({ poolMode: e.target.value })}
+              >
+                {["ALL", "VANGUARD", "ASSAULTER", "SUPPORT", "MANUAL"].map(
+                  (v) => (
+                    <option key={v}>{v}</option>
+                  ),
+                )}
+              </select>
+            </label>
+            <p className="ng-pool-summary">
+              {candidates.length} candidate Ninjas
+            </p>
+            {s.poolMode === "MANUAL" && (
+              <fieldset>
+                <legend>Manual Ninja selection</legend>
+                <button
+                  onClick={() => patch({ manual: o.ninjas.map((n) => n.id) })}
+                >
+                  Select all
+                </button>
+                <button onClick={() => patch({ manual: [] })}>Clear all</button>
+                <div className="ng-manual">
+                  {o.ninjas.map((n) => (
+                    <label key={n.id}>
+                      <input
+                        type="checkbox"
+                        checked={s.manual.includes(n.id)}
+                        onChange={() =>
+                          patch({
+                            manual: s.manual.includes(n.id)
+                              ? s.manual.filter((id) => id !== n.id)
+                              : [...s.manual, n.id],
+                          })
+                        }
+                      />
+                      {n.name}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            )}
+            <div className="ng-contexts">
+              <Choices
+                title="Awakening"
+                offered={stages}
+                selected={s.awakenings}
+                onChange={(awakenings) => patch({ awakenings })}
+              />
+              <Choices
+                title="Nature"
+                offered={o.natures}
+                selected={s.natures}
+                onChange={(natures) =>
+                  patch({ natures: natures as NatureCode[] })
+                }
+              />
+            </div>
+            <p className="muted ng-scope-note">
+              Unavailable contexts are excluded for each Ninja without
+              substitution.
+            </p>
+          </section>
+          <section className="ng-scope" aria-labelledby="ng-equipment-scope">
+            <h3 id="ng-equipment-scope">Equipment scope</h3>
+            <p className="ng-pool-summary">
+              Pool: All Equipment · {o.equipment.candidates.length} candidates
+            </p>
+            <CompositionFilter
+              offered={o.compositions.map((parts) => ({
+                parts,
+                label: parts.join("+"),
+              }))}
+              selected={s.compositions}
+              onChange={(compositions) => patch({ compositions })}
+            />
+            <p className="muted ng-scope-note">Equipment relevance: AnyValid</p>
+          </section>
+          <section className="ng-scope" aria-labelledby="ng-accessory-scope">
+            <h3 id="ng-accessory-scope">Accessory scope</h3>
+            <p className="ng-pool-summary">
+              Pool: All Accessories · {o.accessories.candidates.length}{" "}
+              candidates
+            </p>
+            <label className="ng-field">
+              <span>Accessory scope</span>
+              <select
+                aria-label="Accessory scope"
+                value={s.scope}
+                onChange={(e) =>
+                  patch({ scope: e.target.value as typeof s.scope })
+                }
+              >
+                <option value="ACTIVE_PAIRS">ActivePairs</option>
+                <option value="ALL_COMPLETE">AllComplete</option>
+              </select>
+            </label>
+            <label className="ng-field">
+              <span>Accessory source</span>
+              <select
+                aria-label="Accessory source"
+                value={s.source}
+                onChange={(e) =>
+                  patch({ source: e.target.value as ContributionSource })
+                }
+              >
+                <option value="TOTAL_ACCESSORY">Total Accessory</option>
+                <option value="SET_BONUSES">Set bonuses</option>
+              </select>
+            </label>
+            <label className="ng-field">
+              <span>Accessory relevance</span>
+              <select
+                aria-label="Accessory relevance"
+                value={s.relevance}
+                onChange={(e) =>
+                  patch({ relevance: e.target.value as Relevance })
+                }
+              >
+                <option value="ANY_VALID">AnyValid</option>
+                <option value="EVERY_SET_CONTRIBUTES">
+                  Every set contributes
+                </option>
+              </select>
+            </label>
+          </section>
+        </div>
+        <section
+          className="ng-requirements-editor"
+          aria-labelledby="ng-static-requirements"
+        >
+          <h3 id="ng-static-requirements">Static requirements</h3>
+          <label className="ng-field ng-match">
+            <span>Match</span>
+            <select
+              aria-label="Match requirements"
+              value={s.mode}
+              onChange={(e) => patch({ mode: e.target.value as MatchMode })}
+            >
+              <option>ALL</option>
+              <option>ANY</option>
+            </select>
+          </label>
+          <CriteriaEditor
+            options={options}
+            criteria={s.criteria}
+            onChange={(criteria) => patch({ criteria })}
+          />
+          <p className="muted">
+            Requirements constrain static contributions. They do not maximize or
+            rank stats.
+          </p>
+          <button disabled={!valid} onClick={generate}>
+            Generate complete builds
+          </button>
+        </section>
+      </details>
+      {s.pending && <p role="status">Computing the requested page…</p>}
+      {s.error && (
+        <p role="alert" className="error">
+          {s.error}
+        </p>
+      )}
+      {s.result && (
+        <>
+          {changed && (
+            <p role="status">
+              Form changed. These results still use the previous query.
+            </p>
+          )}
+          <p className="ng-requirements">{requirements}</p>
+          <p className="muted">
+            Applied scope: Equipment{" "}
+            {s.applied?.compositions.map((c) => c.join("+")).join(" / ")} ·
+            Accessories {s.applied?.accessory_scope} /{" "}
+            {s.applied?.accessory_source} / {s.applied?.accessory_relevance}
+          </p>
+          <p>
+            {s.result.ninjas.length} candidate Ninjas ·{" "}
+            {s.result.preflight.length} eligible contexts ·{" "}
+            {s.result.preflight.filter((p) => p.baseline_satisfies).length}{" "}
+            baselines satisfy ·{" "}
+            {s.result.preflight.filter((p) => p.status === "UNIVERSAL").length}{" "}
+            certified universes
+          </p>
+          {s.result.preflight.some((p) => p.issue) && (
+            <p role="alert">
+              Some contexts are not certified within the search budget or
+              precision contract. Unknown counts are not zero. Certified
+              families remain available.
+            </p>
+          )}
+          <nav className="ng-path" aria-label="Result navigation">
+            <button
+              disabled={s.level === "ninjas"}
+              onClick={() => c.navigate("ninjas")}
+            >
+              Ninja Results
+            </button>
+            {selected && (
+              <button
+                disabled={s.level === "families"}
+                onClick={() => c.navigate("families")}
+              >
+                {selected.name} · Build Families
+              </button>
+            )}
+            {s.family && (
+              <button
+                disabled={s.level === "profiles"}
+                onClick={() => c.navigate("profiles")}
+              >
+                Family {s.family.id + 1} · Combined Profiles
+              </button>
+            )}
+            {s.profile !== undefined && s.concrete && (
+              <button
+                disabled={s.level === "concrete" && !s.inspected}
+                onClick={() => c.navigate("concrete")}
+              >
+                Profile {s.profile + 1} · Concrete Builds
+              </button>
+            )}
+          </nav>
+          {s.level === "ninjas" && (
+            <>
+              <div className="ng-results-heading">
+                <h3>
+                  Ninja Results {"\u00b7"} {validNinjas.length}{" "}
+                  {validNinjas.length === 1 ? "Ninja" : "Ninjas"} with valid
+                  builds
+                </h3>
+                <nav
+                  className="ng-ninja-pager"
+                  aria-label="Ninja Results pages"
+                >
+                  <button
+                    disabled={s.pending || s.ninjaPage === 0}
+                    onClick={() => patch({ ninjaPage: s.ninjaPage - 1 })}
+                  >
+                    Previous
+                  </button>
+                  <span>
+                    Page {ninjaPageCount === 0 ? 0 : s.ninjaPage + 1} of{" "}
+                    {ninjaPageCount}
+                  </span>
+                  <button
+                    disabled={s.pending || s.ninjaPage + 1 >= ninjaPageCount}
+                    onClick={() => patch({ ninjaPage: s.ninjaPage + 1 })}
+                  >
+                    Next
+                  </button>
+                </nav>
+              </div>
+              {ninjaPageCount === 0 && (
+                <p>
+                  {s.result.ninjas.some((n) => n.families.status !== "EXACT")
+                    ? "No certified Build Families found. Some counts remain uncertified."
+                    : "No Ninjas with valid builds found for this query."}
+                </p>
+              )}
+              <div className="ng-ninjas">
+                {pageNinjas.map((r) => {
+                  const n = o.ninjas.find((n) => n.id === r.ninja_id)!;
+                  return (
+                    <article className="ng-ninja" key={n.id}>
+                      <Media
+                        id={n.portrait_id ?? undefined}
+                        name={n.name}
+                        className="portrait"
+                      />
+                      <div>
+                        <h3>{n.name}</h3>
+                        <p>
+                          {n.role} · {n.combat_type ?? "Unknown combat type"}
+                        </p>
+                        <p>
+                          {countText(r.families)} Build Families ·{" "}
+                          {countText(r.concrete_builds)} Concrete Builds
+                        </p>
+                        <p className="muted">
+                          {r.baseline_satisfied_contexts}/{r.eligible_contexts}{" "}
+                          eligible baselines satisfy
+                        </p>
+                        <button
+                          disabled={s.pending || r.families.value === "0"}
+                          onClick={() => void c.families(id!, n.id, 0)}
+                        >
+                          View families
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </>
+          )}
+          {s.level === "families" && (
+            <>
+              <h3>{selected?.name} — Build Families</h3>
+              {s.result.preflight
+                .filter((p) => p.context.character_id === s.ninja && p.issue)
+                .map((p, i) => (
+                  <p key={i} role="alert">
+                    {p.context.awakening_stage} / {p.context.nature}: {p.issue}
+                  </p>
+                ))}
+              {!s.families.length && !s.pending && (
+                <p>
+                  {result?.families.status === "EXACT"
+                    ? "No complete builds satisfy this query."
+                    : "No certified families are available. This does not establish impossibility."}
+                </p>
+              )}
+              {s.families.map((f) => (
+                <article className="ng-family" key={f.id}>
+                  <h4>Build Family {f.id + 1}</h4>
+                  <p>
+                    Awakening: {f.context.awakening_stage} · Nature:{" "}
+                    {f.context.nature}
+                  </p>
+                  <p>Equipment: {f.equipment}</p>
+                  <p>Accessories: {f.accessories}</p>
+                  <p>
+                    {countText(f.concrete_builds)} Concrete Builds · Combined
+                    Profiles: {countText(f.combined_profiles)}
+                  </p>
+                  <p className="muted">
+                    Guarantees the complete {s.applied?.match_mode} query
+                    predicate. Other stats may vary.
+                  </p>
+                  <button
+                    disabled={s.pending}
+                    onClick={() => void c.profiles(id!, f, 0)}
+                  >
+                    Explore Combined Profiles
+                  </button>
+                </article>
+              ))}
+              <div className="ng-pagination">
+                <button
+                  disabled={s.pending || s.familyOffset === 0}
+                  onClick={() =>
+                    void c.families(
+                      id!,
+                      s.ninja!,
+                      Math.max(0, s.familyOffset - 10),
+                    )
+                  }
+                >
+                  Previous families
+                </button>
+                <span>Page {Math.floor(s.familyOffset / 10) + 1}</span>
+                <button
+                  disabled={
+                    s.pending ||
+                    s.families.length < 10 ||
+                    (result?.families.value !== null &&
+                      BigInt(result?.families.value ?? "0") <=
+                        BigInt(s.familyOffset + 10))
+                  }
+                  onClick={() =>
+                    void c.families(id!, s.ninja!, s.familyOffset + 10)
+                  }
+                >
+                  Next families
+                </button>
+              </div>
+            </>
+          )}
+          {s.level === "profiles" && s.profiles && (
+            <>
+              <h3>
+                Combined Profiles · {s.family?.context.awakening_stage} /{" "}
+                {s.family?.context.nature}
+              </h3>
+              <p>Count: {countText(s.profiles.count)}</p>
+              {s.profiles.issue && <p role="alert">{s.profiles.issue}</p>}
+              {s.profiles.items.map((p) => (
+                <article className="ng-profile" key={p.id}>
+                  <h4>Profile {p.id + 1}</h4>
+                  <div className="ng-selections">
+                    <section>
+                      <h5>Equipment structure / effective bonuses</h5>
+                      <Structure
+                        profile={p.equipment}
+                        names={o.equipment_sets}
+                      />
+                    </section>
+                    <section>
+                      <h5>Accessory structure / bonus state</h5>
+                      <Structure
+                        profile={p.accessories}
+                        names={o.accessory_sets}
+                      />
+                    </section>
+                  </div>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Requirement / contribution kind</th>
+                        <th>Ninja</th>
+                        <th>Equipment</th>
+                        <th>
+                          Accessories
+                          {s.applied?.accessory_source === "SET_BONUSES"
+                            ? " · set bonuses"
+                            : ""}
+                        </th>
+                        <th>Total</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {s.result!.dimensions.map((d, i) => (
+                        <tr key={i}>
+                          <th>
+                            {o.stats.find(
+                              (stat) => stat.stat_id === d.criterion.stat_id,
+                            )?.label ?? d.criterion.stat_id}{" "}
+                            {SYMBOL[d.criterion.comparator]} {d.criterion.value}
+                            <small>
+                              {d.kind.operation} ·{" "}
+                              {d.kind.stacking_rule ?? "unspecified stacking"} ·{" "}
+                              {d.kind.cap_policy ?? "unspecified cap"}
+                            </small>
+                          </th>
+                          <td>{projectionText(p.baseline[i])}</td>
+                          <td>
+                            {projectionText(p.equipment.contributions[i])}
+                          </td>
+                          <td>
+                            {projectionText(p.accessories.contributions[i])}
+                          </td>
+                          <td>{projectionText(p.total[i])}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <p>
+                    {BigInt(p.concrete_count).toLocaleString()} Concrete Builds
+                  </p>
+                  <button
+                    disabled={s.pending}
+                    onClick={() =>
+                      void c.concrete(id!, s.family!.id, p.id, "0")
+                    }
+                  >
+                    Request Concrete Builds
+                  </button>
+                </article>
+              ))}
+              <div className="ng-pagination">
+                <button
+                  disabled={s.pending || s.profiles.offset === 0}
+                  onClick={() =>
+                    void c.profiles(
+                      id!,
+                      s.family!,
+                      Math.max(0, s.profiles!.offset - 5),
+                    )
+                  }
+                >
+                  Previous profiles
+                </button>
+                <span>Page {Math.floor(s.profiles.offset / 5) + 1}</span>
+                <button
+                  disabled={s.pending || !s.profiles.has_more}
+                  onClick={() =>
+                    void c.profiles(id!, s.family!, s.profiles!.offset + 5)
+                  }
+                >
+                  Next profiles
+                </button>
+              </div>
+            </>
+          )}
+          {s.level === "concrete" && s.concrete && (
+            <PopoverProvider
+              scope={`ninja-concrete/${id}/${s.family?.id}/${s.profile}/${s.concrete.offset}`}
+            >
+              <h3>
+                Concrete Builds · {s.family?.context.awakening_stage} /{" "}
+                {s.family?.context.nature}
+              </h3>
+              {s.concrete.items.map((b, i) => {
+                const rank = (
+                  BigInt(s.concrete!.offset) + BigInt(i)
+                ).toString();
+                return (
+                  <article className="ng-concrete" key={rank}>
+                    <h4>
+                      Concrete Build {(BigInt(rank) + 1n).toLocaleString()}
+                    </h4>
+                    <p>
+                      {selected?.name} · {b.profile.awakening_stage} /{" "}
+                      {b.profile.nature}
+                    </p>
+                    <NinjaConcretePieces
+                      presentation={s.concrete!.presentation[i]}
+                      number={(BigInt(rank) + 1n).toString()}
+                    />
+                    <div className="generated-actions">
+                      <button
+                        disabled={s.pending}
+                        aria-expanded={s.inspected?.rank === rank}
+                        aria-controls={`ng-inspector-${rank}`}
+                        onClick={() => {
+                          patch({
+                            concreteScrollTop: pane.current?.scrollTop ?? 0,
+                          });
+                          void c.inspect(
+                            id!,
+                            s.family!.id,
+                            s.profile!,
+                            rank,
+                            b,
+                          );
+                        }}
+                      >
+                        Inspect build
+                      </button>
+                      <button ref={restore} onClick={() => open(b)}>
+                        Open in Ninja Builder
+                      </button>
+                    </div>
+                    {s.inspected?.rank === rank && (
+                      <section
+                        className="ng-concrete-inspector"
+                        id={`ng-inspector-${rank}`}
+                        aria-label={`Concrete Build ${(BigInt(rank) + 1n).toString()} inspector`}
+                      >
+                        <header className="ng-inspector-heading">
+                          <h3>Inspect build · read-only</h3>
+                          <button onClick={() => c.navigate("concrete")}>
+                            Close inspector
+                          </button>
+                        </header>
+                        <NinjaResults
+                          result={s.inspected.result}
+                          stale={false}
+                        />
+                      </section>
+                    )}
+                  </article>
+                );
+              })}
+              <div className="ng-pagination">
+                <button
+                  disabled={s.pending || s.concrete.offset === "0"}
+                  onClick={() =>
+                    void c.concrete(
+                      id!,
+                      s.family!.id,
+                      s.profile!,
+                      (BigInt(s.concrete!.offset) > 6n
+                        ? BigInt(s.concrete!.offset) - 6n
+                        : 0n
+                      ).toString(),
+                    )
+                  }
+                >
+                  Previous builds
+                </button>
+                <span>
+                  Page {(BigInt(s.concrete.offset) / 6n + 1n).toLocaleString()}
+                </span>
+                <button
+                  disabled={s.pending || !s.concrete.has_more}
+                  onClick={() =>
+                    void c.concrete(
+                      id!,
+                      s.family!.id,
+                      s.profile!,
+                      (BigInt(s.concrete!.offset) + 6n).toString(),
+                    )
+                  }
+                >
+                  Next builds
+                </button>
+              </div>
+            </PopoverProvider>
+          )}
+        </>
+      )}
+      {replace && (
+        <ConfirmDialog
+          title="Replace Ninja Builder draft?"
+          body="This copies this exact complete build into the temporary Ninja Builder draft. Saved Ninjas are unaffected."
+          confirm="Open in Ninja Builder"
+          busy={false}
+          error=""
+          restore={restore}
+          onCancel={() => setReplace(undefined)}
+          onConfirm={() => {
+            onOpenInBuilder(replace);
+            setReplace(undefined);
+          }}
+        />
+      )}
+    </section>
+  );
+}

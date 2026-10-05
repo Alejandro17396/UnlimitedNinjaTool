@@ -24,6 +24,11 @@ import {
 import { useGeneratorSearch } from "./generatorSearch";
 import { t } from "./i18n";
 import { NinjaBuilder, emptyNinjaSession } from "./NinjaBuilder";
+import {
+  NinjaGenerator,
+  emptyNinjaGeneratorSession,
+  useNinjaGenerator,
+} from "./NinjaGenerator";
 import { RuntimeDetails } from "./RuntimeDetails";
 import { Media } from "./Media";
 import { PopoverProvider } from "./PopoverProvider";
@@ -469,6 +474,7 @@ export default function App() {
     | "EquipmentBuilder"
     | "AccessoryBuilder"
     | "NinjaBuilder"
+    | "NinjaGenerator"
     | "EquipmentGenerator"
     | "AccessoryGenerator"
   >("Ninjas");
@@ -497,6 +503,10 @@ export default function App() {
     emptyAccessoryLoadout,
   );
   const [ninjaSession, setNinjaSession] = useState(emptyNinjaSession);
+  const [ninjaGeneratorSession, setNinjaGeneratorSession] = useState(
+    emptyNinjaGeneratorSession,
+  );
+  const ninjaSearch = useNinjaGenerator(setNinjaGeneratorSession);
   // The generator keeps its criteria and results for the session too. Opening a result copies it
   // into the Equipment Builder's draft; nothing stays linked to the search.
   const [generatorSession, setGeneratorSession] = useState(
@@ -571,6 +581,12 @@ export default function App() {
         >
           {t("AccessoryGenerator")}
         </button>
+        <button
+          aria-current={view === "NinjaGenerator" ? "page" : undefined}
+          onClick={() => setView("NinjaGenerator")}
+        >
+          {t("NinjaGenerator")}
+        </button>
 
         <span className="nav-label">{t("laboratory")}</span>
         <button
@@ -597,7 +613,24 @@ export default function App() {
               : t("readOnly")}
           </span>
         </header>
-        {view === "EquipmentGenerator" ? (
+        {view === "NinjaGenerator" ? (
+          <NinjaGenerator
+            session={ninjaGeneratorSession}
+            update={setNinjaGeneratorSession}
+            controller={ninjaSearch}
+            hasBuilderDraft={ninjaSession.ninja !== null}
+            onOpenInBuilder={(build) => {
+              const next = structuredClone(build);
+              setNinjaSession({
+                ninja: next.profile,
+                equipment: next.equipment,
+                accessories: next.accessories,
+                tab: "equipment",
+              });
+              setView("NinjaBuilder");
+            }}
+          />
+        ) : view === "EquipmentGenerator" ? (
           <EquipmentGenerator
             session={generatorSession}
             update={setGeneratorSession}

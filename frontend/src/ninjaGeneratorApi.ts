@@ -1,0 +1,199 @@
+import { invoke } from "@tauri-apps/api/core";
+import type {
+  SemanticStat,
+  SemanticCriterion,
+  MatchMode,
+  EquipmentSelection,
+  AccessorySelection,
+  NinjaProfile,
+  NatureCode,
+  ContributionSource,
+  Relevance,
+  NinjaBuildDraft,
+  NinjaBuild,
+  SavedSlot,
+  PiecePreview,
+  BonusStatus,
+} from "./api";
+export interface CertifiedCount {
+  status: "EXACT" | "PENDING" | "NOT_CERTIFIED" | "INCOMPLETE";
+  value: string | null;
+}
+export interface Projection {
+  units: string;
+  present: boolean;
+}
+export interface NinjaOption {
+  id: string;
+  name: string;
+  portrait_id: string | null;
+  role: string;
+  combat_type: string | null;
+  awakenings: string[];
+}
+export interface NinjaGeneratorOptions {
+  ninjas: NinjaOption[];
+  stats: SemanticStat[];
+  equipment: { candidates: EquipmentSelection[] };
+  accessories: { candidates: AccessorySelection[] };
+  compositions: number[][];
+  natures: NatureCode[];
+  equipment_sets: Record<string, string>;
+  accessory_sets: Record<string, string>;
+}
+export interface NinjaQuery {
+  ninjas: { ninja_ids: string[]; awakenings: string[]; natures: NatureCode[] };
+  equipment: NinjaGeneratorOptions["equipment"];
+  accessories: NinjaGeneratorOptions["accessories"];
+  compositions: number[][];
+  accessory_scope: "ACTIVE_PAIRS" | "ALL_COMPLETE";
+  accessory_source: ContributionSource;
+  accessory_relevance: Relevance;
+  match_mode: MatchMode;
+  criteria: SemanticCriterion[];
+}
+export interface NinjaResult {
+  ninja_id: string;
+  role: string;
+  combat_type: string | null;
+  families: CertifiedCount;
+  concrete_builds: CertifiedCount;
+  eligible_contexts: number;
+  baseline_satisfied_contexts: number;
+}
+export interface Work {
+  preparation: number;
+  states: number;
+  transitions: number;
+}
+export interface PreflightContext {
+  context: NinjaProfile;
+  baseline: Projection[];
+  baseline_satisfies: boolean;
+  residuals: number[];
+  status: string;
+  equipment_states: number | null;
+  accessory_states: number | null;
+  issue: string | null;
+}
+export interface Dimension {
+  criterion: SemanticCriterion;
+  kind: {
+    operation: string;
+    stacking_rule: string | null;
+    cap_policy: string | null;
+  };
+}
+export interface NinjaSearch {
+  session_id: string;
+  ninjas: NinjaResult[];
+  preflight: PreflightContext[];
+  dimensions: Dimension[];
+  work: Work;
+}
+export interface BuildFamily {
+  id: number;
+  context: NinjaProfile;
+  equipment: string;
+  accessories: string;
+  concrete_builds: CertifiedCount;
+  combined_profiles: CertifiedCount;
+  universal: boolean;
+}
+export interface DomainProfile {
+  signature: {
+    sets: {
+      set_id: string;
+      pieces: number;
+      slots: number | null;
+      bonuses: { threshold: number; pair: number | null; stage: string }[];
+    }[];
+  };
+  contributions: Projection[];
+  concrete_count: string;
+}
+export interface CombinedProfile {
+  id: number;
+  context: NinjaProfile;
+  baseline: Projection[];
+  equipment: DomainProfile;
+  accessories: DomainProfile;
+  total: Projection[];
+  concrete_count: string;
+}
+export interface ProfilePage {
+  offset: number;
+  items: CombinedProfile[];
+  count: CertifiedCount;
+  has_more: boolean;
+  issue: string | null;
+  work: Work;
+}
+export interface ConcretePage {
+  offset: string;
+  items: NinjaBuildDraft[];
+  count: CertifiedCount;
+  has_more: boolean;
+  work: Work;
+  presentation: ConcreteBuildPresentation[];
+}
+export interface ConcreteGear {
+  slots: (SavedSlot & {
+    asset_id: string | null;
+    pair_family: string | null;
+  })[];
+  previews: PiecePreview[];
+}
+export interface ConcreteBuildPresentation {
+  equipment: ConcreteGear;
+  accessories: ConcreteGear;
+  pairs: BonusStatus[];
+}
+export const ninjaGeneratorApi = {
+  options: () => invoke<NinjaGeneratorOptions>("get_ninja_generator_options"),
+  start: (query: NinjaQuery) =>
+    invoke<NinjaSearch>("start_ninja_search", { request: { query } }),
+  families: (session_id: string, ninja_id: string, offset: number) =>
+    invoke<BuildFamily[]>("get_ninja_families", {
+      request: { session_id, ninja_id, offset, limit: 10 },
+    }),
+  profiles: (session_id: string, family_id: number, offset: number) =>
+    invoke<ProfilePage>("get_ninja_profiles", {
+      request: { session_id, family_id, offset, limit: 5 },
+    }),
+  concrete: (
+    session_id: string,
+    family_id: number,
+    profile_id: number,
+    offset: string,
+  ) =>
+    invoke<ConcretePage>("get_ninja_concrete_builds", {
+      request: { session_id, family_id, profile_id, offset, limit: 6 },
+    }),
+  inspect: (
+    session_id: string,
+    family_id: number,
+    profile_id: number,
+    offset: string,
+  ) =>
+    invoke<NinjaBuild>("inspect_generated_ninja_build", {
+      request: { session_id, family_id, profile_id, offset },
+    }),
+};
+export function countText(count: CertifiedCount) {
+  return count.status === "EXACT" && count.value !== null
+    ? BigInt(count.value).toLocaleString()
+    : count.status.replaceAll("_", " ").toLowerCase();
+}
+export function projectionText(value: Projection) {
+  if (!value.present) return "Absent";
+  let n = BigInt(value.units);
+  const negative = n < 0n;
+  if (negative) n = -n;
+  const whole = n / 1000000n;
+  const fraction = (n % 1000000n)
+    .toString()
+    .padStart(6, "0")
+    .replace(/0+$/, "");
+  return `${negative ? "-" : ""}${whole.toLocaleString()}${fraction ? `.${fraction}` : ""}`;
+}

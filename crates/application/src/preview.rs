@@ -92,7 +92,7 @@ pub(crate) fn bonus_dto(
 
 /// A bonus that is not (yet) granted. It is labelled with the stage it would have if reached at
 /// the inspected piece's own stage; it is never part of the ledger.
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Serialize)]
 pub struct PotentialBonusDto {
     pub stage: String,
     pub stage_label: String,
@@ -115,7 +115,7 @@ pub(crate) fn potential_dto(
     })
 }
 /// One row of a contextual preview: a threshold, a pair or the full set.
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Serialize)]
 pub struct BonusProgressDto {
     /// `THRESHOLD`, `PAIR` or `FULL_SET`.
     pub kind: &'static str,
@@ -134,13 +134,13 @@ pub struct BonusProgressDto {
     pub active: Option<BonusDto>,
     pub potential: Option<PotentialBonusDto>,
 }
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Serialize)]
 pub struct SetProgressDto {
     pub current: usize,
     pub required: usize,
 }
 /// Build-aware preview of one equipped piece.
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Serialize)]
 pub struct PiecePreviewDto {
     /// Slot code as in the loadout (`ARMOR`, `HEADBAND`, ...).
     pub slot: String,
