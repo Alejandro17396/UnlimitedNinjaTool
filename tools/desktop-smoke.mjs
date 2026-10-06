@@ -5149,3 +5149,89 @@ test(
     }
   },
 );
+
+test(
+  "real desktop: Guided Discovery queries the strategic engine and explains a result",
+  { timeout: 120_000 },
+  async () => {
+    const data = join(suite, "guided-discovery");
+    const app = await start(data, "guided-discovery");
+    try {
+      const page = app.page;
+      const before = await readFile(join(data, "catalogue.sqlite"));
+      const userBefore = await readFile(join(data, "user-data.sqlite"));
+      await page
+        .getByRole("navigation", { name: "LIBRARY" })
+        .getByRole("button", { name: /Guided Discovery/ })
+        .click();
+      await expect(
+        page.getByRole("heading", { name: "Guided Discovery" }),
+      ).toBeVisible();
+      const ipc = (command, args) =>
+        page.evaluate(
+          ({ command, args }) =>
+            window.__TAURI_INTERNALS__.invoke(command, args),
+          { command, args },
+        );
+      // The defaults come from the engine.
+      const options = await ipc("get_strategic_discovery_options");
+      assert.equal(options.default_min_band, "MODERATE");
+      assert.equal(options.default_tier, "BASE");
+      assert.equal(options.default_stage, "MAX");
+      // AND over real IPC: every Tanking + Damage result is in both single queries.
+      const query = (profiles, extra = {}) =>
+        ipc("discover_strategic_profiles", {
+          request: {
+            profiles,
+            min_band: "MINOR",
+            tier: "BASE",
+            lens: null,
+            stage: "MAX",
+            kind: "NINJA",
+            ...extra,
+          },
+        });
+      const both = await query(["TANKING", "DAMAGE"]);
+      const tanking = await query(["TANKING"]);
+      const damage = await query(["DAMAGE"]);
+      const ids = (r) => r.results.map((c) => c.entity.id);
+      for (const id of ids(both)) {
+        assert.ok(ids(tanking).includes(id));
+        assert.ok(ids(damage).includes(id));
+      }
+      const current = await query(["TANKING"], { stage: "CURRENT" });
+      assert.equal(current.current.kind_supported, true);
+      assert.equal(current.evaluated, 0, "no Saved Ninja Build: no Current");
+      // The UI: choose a profile, open Why? of the first result, close it.
+      await page.getByRole("button", { name: /^Tanking$/ }).click();
+      const first = (await query(["TANKING"], { min_band: "MODERATE" }))
+        .results[0];
+      if (first) {
+        await page
+          .getByRole("button", { name: `Why is ${first.entity.name} listed?` })
+          .click();
+        const why = page.getByRole("article", { name: "Why?" });
+        await expect(
+          why.getByRole("heading", { name: first.entity.name }),
+        ).toBeVisible();
+        await why.getByRole("button", { name: "Close" }).click();
+        await expect(why).toHaveCount(0);
+      } else {
+        await expect(page.getByText(/No Ninjas reach Tanking/)).toBeVisible();
+      }
+      await page.getByRole("radio", { name: "Current" }).click();
+      await expect(
+        page.getByText(/No Saved Ninja Build exists yet/),
+      ).toBeVisible();
+      // Read-only: neither the catalogue nor the user data changed.
+      assert.deepEqual(await readFile(join(data, "catalogue.sqlite")), before);
+      assert.deepEqual(
+        await readFile(join(data, "user-data.sqlite")),
+        userBefore,
+      );
+      assert.deepEqual(app.errors, []);
+    } finally {
+      await app.close().catch(() => undefined);
+    }
+  },
+);

@@ -1,10 +1,16 @@
 # Start Here — Next Implementation Session
 
+## Guided Discovery UI — CLOSED AND COMMITTED (2026-10-06)
+
+The current handoff is the top block of [docs/CURRENT-STATE.md](docs/CURRENT-STATE.md) (this file is older). Read
+[docs/43](docs/43-guided-discovery-ui.md) and [ADR-045](docs/adr/ADR-045-guided-discovery-ui.md): the UI over the Strategic
+Signals Engine (sidebar LIBRARY -> Guided Discovery), presentation only, cached index per catalogue revision, Current from
+Saved Ninja Builds. Manual test plan: docs/43 §16 (the user will test in more detail later). Backlog: compact Strategic Profiles summary in the
+Library detail (docs/43 §17), not started. Never commit or start another milestone unprompted.
+
 ## Strategic Signals Engine — ACCEPTED AND CLOSED (2026-10-06)
 
-The current handoff is the top block of [docs/CURRENT-STATE.md](docs/CURRENT-STATE.md) (this file is older). Strategic
-Profiles v1 engine: [docs/42](docs/42-strategic-signals-engine.md), [ADR-044](docs/adr/ADR-044-strategic-signals-engine.md).
-Do not start the Guided Discovery UI until the user says so.
+Strategic Profiles v1 engine: [docs/42](docs/42-strategic-signals-engine.md), [ADR-044](docs/adr/ADR-044-strategic-signals-engine.md).
 
 ## Ninja Order Results — ACCEPTED AND CLOSED (2026-10-06)
 

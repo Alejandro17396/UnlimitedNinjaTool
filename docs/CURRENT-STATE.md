@@ -1,5 +1,26 @@
 # Current state — start here
 
+**2026-10-06 — Guided Discovery UI (Strategic Profiles): CLOSED AND COMMITTED** (closure commit
+`feat(strategy): add guided discovery UI`; resolve the hash with Git; the user will run a more detailed manual test later). Read [docs/43](43-guided-discovery-ui.md) and [ADR-045](adr/ADR-045-guided-discovery-ui.md). Based on HEAD
+`a15bf54` (Strategic Signals Engine closure, tree was clean). No engine, catalogue, persistence or Collections change.
+- `application::strategic_discovery` (presentation over `engine::strategic`): `DiscoveryIndex` (MAX populations + BASE signals
+  + cached other stages), `discover` (engine `match_profile` + `rank_matches` -> cards), `explain` (EntityProfile -> Why?),
+  `CurrentStages` (Current = awakening of the user's Saved Ninja Builds, only when they agree; ambiguous/missing/unavailable
+  are listed, never Max; sets have no Current — user decision), `options` (engine defaults).
+- Tauri `src-tauri/src/strategic.rs`: `StrategicState` caches one index per catalogue identity `pack@version+rN` (rebuilt
+  after a runtime write moves the revision); commands `get_strategic_discovery_options`, `discover_strategic_profiles`,
+  `explain_strategic_profile` (read-only).
+- Frontend: `GuidedDiscovery.tsx`, `strategicApi.ts`, `i18n/discovery.ts` (`dsc*` keys — `gd*` belongs to the Game Data
+  Manager), entry at the top of the sidebar's LIBRARY group, Library link, Open in Library, Advanced filters link.
+  Controls: profile chips (AND), Moderate/High, Awakening/stage Base|Current|Max (default Max), Contribution
+  Guaranteed|Formation-aware|Potential (engine BASE default = Formation-aware), Point of view All|Carrier|Enabler|Suppressor,
+  kind Ninjas|Equipment|Accessories with counts. Why?: axes + contributions + how they compare, channels with unverified
+  axes, rare capabilities and counters (coverage) apart, carrier totals, Tempo secondary, not evaluated.
+- Measured (real package): index 0.22 s release / 1.1 s debug once per revision; query 23 ms / 110 ms; Why? ~1 ms.
+Validation: Rust workspace 916 passed / 0 failed / 24 ignored (was 901 / 23); frontend 559 passed (12 new); desktop smokes 25/25 (new Guided Discovery real-IPC smoke); Clippy `-D warnings`, rustfmt, TypeScript, Prettier clean; Tauri DEBUG build
+`target\debug\unlimited-ninja-desktop.exe`. Manual smoke plan: docs/43 §16. Backlog (not started): compact Strategic Profiles summary in the Library detail (docs/43 §17).
+No next milestone is started; wait for the user.
+
 **2026-10-06 — Strategic Signals Engine (Strategic Profiles v1): ACCEPTED AND CLOSED** (closure commit
 `feat(strategy): add strategic signals engine`; resolve the hash with Git).
 Read [docs/42](42-strategic-signals-engine.md) and [ADR-044](adr/ADR-044-strategic-signals-engine.md); the
@@ -35,7 +56,7 @@ specification/handoff it implements is `C:\IA\STRATEGIC-PROFILES-ANALYSIS.md` (u
   magnitude guard for templates, anti-sustain/anti-aid/specific CC resistance as counters, event hits unscored, Guaranteed tier).
 Validation: Rust workspace 901 passed / 0 failed / 23 ignored (was 859 / 22 before this milestone); Clippy (`--workspace --all-targets -D warnings`), rustfmt and `git diff --check` clean.
 suites not affected (no file there changed) and not rerun.
-**Next (not started):** Guided Discovery UI (docs/42 §20). Never start it without the user.
+**Next:** Guided Discovery UI — closed (see the block above).
 
 **2026-10-06 — Validated Ninja catalogue INSTALLED on the real profile.**
 The user explicitly authorized deployment of the two validated passes from `7ae397f`, closed the

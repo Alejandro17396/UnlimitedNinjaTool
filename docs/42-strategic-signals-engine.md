@@ -422,7 +422,7 @@ v1, text-only, queries), `crates/application/tests/strategic_profiles.rs` (2), i
 `--workspace --all-targets -D warnings` and rustfmt clean; `git diff --check` clean. Frontend, Python and desktop suites are
 not affected (no file there changed) and were not rerun.
 
-## 20. Next milestone: Guided Discovery UI (not started)
+## 20. Next milestone: Guided Discovery UI (implemented in [docs/43](43-guided-discovery-ui.md); list below kept as the original plan)
 
 What remains, exactly:
 

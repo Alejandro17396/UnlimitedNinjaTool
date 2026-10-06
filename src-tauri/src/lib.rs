@@ -29,6 +29,7 @@ mod media;
 mod repair;
 mod snapshot;
 mod stat_maximum;
+mod strategic;
 #[cfg(test)]
 mod user_data_tests;
 
@@ -764,6 +765,8 @@ pub fn run() {
             let snapshots = snapshot::SharedSnapshot::new();
             app.manage(snapshots.clone());
             app.manage(generators::GeneratorState::new(snapshots));
+            // Guided Discovery: the strategic index, rebuilt when the catalogue identity changes.
+            app.manage(strategic::StrategicState::new());
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -817,6 +820,9 @@ pub fn run() {
             generators::get_ninja_profiles,
             generators::get_ninja_concrete_builds,
             generators::inspect_generated_ninja_build,
+            strategic::get_strategic_discovery_options,
+            strategic::discover_strategic_profiles,
+            strategic::explain_strategic_profile,
             stat_maximum::maximize_equipment_stat,
             stat_maximum::maximize_accessory_stat,
             get_equipment_builder_options,

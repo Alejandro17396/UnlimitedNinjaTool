@@ -46,6 +46,7 @@ import {
   useNinjaGenerator,
 } from "./NinjaGenerator";
 import { EntityDetailView, Sections } from "./EntityDetailView";
+import { GuidedDiscovery, emptyDiscoverySession } from "./GuidedDiscovery";
 import { Media } from "./Media";
 
 const categories: Category[] = ["Ninjas", "Equipment", "Accessories"];
@@ -117,12 +118,15 @@ function Catalogue({
   session,
   update,
   filters,
+  onDiscover,
 }: {
   category: Category;
   session: CatalogueSession;
   update: (category: Category, patch: Partial<CatalogueSession>) => void;
   /** Applied filters of the three lists: they outlive this view like the search and the page. */
   filters: FilterSession;
+  /** Opens Guided Discovery (strategic profiles) for players who do not know every stat. */
+  onDiscover: () => void;
 }) {
   const { rows, selected, query, page } = session;
   const [error, setError] = useState("");
@@ -187,6 +191,9 @@ function Catalogue({
             roles={facets.roles}
             combats={facets.combats}
           />
+          <button type="button" className="gd-link" onClick={onDiscover}>
+            {t("dscLibraryLink")} →
+          </button>
         </div>
         {error ? (
           <ErrorBox message={error} retry={() => setAttempt((a) => a + 1)} />
@@ -393,6 +400,7 @@ function Evaluator() {
 }
 export default function App() {
   const [view, setView] = useState<
+    | "GuidedDiscovery"
     | Category
     | "Collections"
     | "Evaluator"
@@ -444,6 +452,15 @@ export default function App() {
   // Library and Collection-picker filters: application state kept while the user navigates, never
   // saved. They are query data only; a Collection never stores them.
   const libraryFilters = useFilterSession();
+  // Guided Discovery keeps its choices, results and open "Why?" while the user navigates.
+  const [discoverySession, setDiscoverySession] = useState(
+    emptyDiscoverySession,
+  );
+  const updateDiscovery = useCallback(
+    (patch: Partial<ReturnType<typeof emptyDiscoverySession>>) =>
+      setDiscoverySession((previous) => ({ ...previous, ...patch })),
+    [],
+  );
   const collectionFilters = useFilterSession();
   // The generator keeps its criteria and results for the session too. Opening a result copies it
   // into the Equipment Builder's draft; nothing stays linked to the search.
@@ -486,6 +503,13 @@ export default function App() {
       search: undefined,
       ui: emptyAccessoryGeneratorUi(),
     }));
+    // Strategic profiles are relative to the catalogue: answers of the previous revision go.
+    setDiscoverySession((s) => ({
+      ...s,
+      response: undefined,
+      answered: undefined,
+      selected: null,
+    }));
     setNinjaGeneratorSession((s) => ({
       ...s,
       options: undefined,
@@ -516,6 +540,15 @@ export default function App() {
         </div>
         <span className="nav-label">{t("library")}</span>
         <nav aria-label={t("library")}>
+          <button
+            aria-current={view === "GuidedDiscovery" ? "page" : undefined}
+            onClick={() => setView("GuidedDiscovery")}
+          >
+            <span className="nav-number" aria-hidden="true">
+              ✦
+            </span>
+            {t("GuidedDiscovery")}
+          </button>
           {categories.map((category, i) => (
             <button
               key={category}
@@ -618,7 +651,18 @@ export default function App() {
                 : t("readOnly")}
           </span>
         </header>
-        {view === "NinjaGenerator" ? (
+        {view === "GuidedDiscovery" ? (
+          <GuidedDiscovery
+            session={discoverySession}
+            update={updateDiscovery}
+            onOpenInLibrary={(category, id) => {
+              // Read-only navigation: the entry opens in its Library list, nothing else changes.
+              updateCatalogue(category, { selected: id, query: "", page: 0 });
+              setView(category);
+            }}
+            onAdvancedFilters={(category) => setView(category)}
+          />
+        ) : view === "NinjaGenerator" ? (
           <NinjaGenerator
             session={ninjaGeneratorSession}
             update={setNinjaGeneratorSession}
@@ -693,6 +737,7 @@ export default function App() {
             session={catalogues[view]}
             update={updateCatalogue}
             filters={libraryFilters}
+            onDiscover={() => setView("GuidedDiscovery")}
           />
         )}
       </main>

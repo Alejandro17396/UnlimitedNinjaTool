@@ -1,4 +1,5 @@
 import { collections } from "./collections";
+import { discovery } from "./discovery";
 import { formation } from "./formation";
 import { gameData } from "./gameData";
 import { library } from "./library";
@@ -8,6 +9,7 @@ export const en = {
   ...gameData,
   ...collections,
   ...library,
+  ...discovery,
   nmNoBuild:
     "No complete build exists in this universe: some Equipment or Accessory side cannot be filled, or no Ninja context is eligible.",
   nmHint:
