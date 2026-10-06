@@ -1,10 +1,10 @@
 //! Equipment and Accessory Generators over IPC (M8, M9, M9.2): read-only, nothing is stored. The
 //! candidate pool is the whole catalogue. A search is a temporary session kept in Rust: Generate
 //! ranks the Structural Combinations once and answers with page 1; every other page is expanded from
-//! that ranking. Heavy work never holds the catalogue's lock (`DesktopState`): the catalogue is
-//! immutable while the application runs, so one snapshot of it is read once and shared, and the
-//! rankings run behind their own gate, one at a time, so that Builders, details and images keep
-//! answering and two rankings never add their memory peaks.
+//! that ranking. Heavy work never holds the catalogue's lock (`DesktopState`): one snapshot of the
+//! catalogue is read once and shared until the catalogue changes (`write_catalogue`, which also
+//! invalidates every session), and the rankings run behind their own gate, one at a time, so that
+//! Builders, details and images keep answering and two rankings never add their memory peaks.
 use crate::{ApiError, DesktopState, UserDataState, snapshot::SharedSnapshot};
 use application::{
     AppResult, accessory_generator as accessory,
@@ -45,6 +45,27 @@ impl GeneratorState {
         catalogue: &DesktopState,
     ) -> Result<Arc<CatalogueSnapshot>, ApiError> {
         self.0.snapshot.get(catalogue)
+    }
+    /// The catalogue is now at `revision`: every Generator drops its session, abandons the
+    /// rankings still running and never serves a session of an older revision again.
+    #[cfg_attr(not(test), allow(dead_code))]
+    pub(crate) fn invalidate(&self, revision: u64) {
+        self.0.equipment.invalidate(revision);
+        self.0.accessory.invalidate(revision);
+        self.0.ninja.invalidate(revision);
+    }
+    /// The one runtime write of the catalogue (none is exposed as a command yet): the write, the
+    /// shared snapshot and every search session are changed in one step, under the snapshot's
+    /// lock, so no feature works with a snapshot or a session of the previous revision afterwards.
+    #[cfg_attr(not(test), allow(dead_code))]
+    pub(crate) fn write_catalogue<T>(
+        &self,
+        catalogue: &DesktopState,
+        work: impl FnOnce(&mut persistence::SqliteCatalogue) -> Result<T, ApiError>,
+    ) -> Result<T, ApiError> {
+        self.0
+            .snapshot
+            .write(catalogue, work, |revision| self.invalidate(revision))
     }
 }
 
@@ -383,3 +404,7 @@ pub async fn list_accessory_profile_variants(
     })
     .await
 }
+
+#[cfg(test)]
+#[path = "generators_tests.rs"]
+mod tests;

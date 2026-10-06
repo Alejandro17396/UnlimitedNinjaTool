@@ -251,6 +251,11 @@ pub struct Session {
     concrete: Mutex<BTreeMap<(usize, usize, String, usize), ConcretePageDto>>,
 }
 pub type NinjaSearches = SearchSlot<Session>;
+impl crate::search_session::CatalogueBound for Session {
+    fn catalogue_revision(&self) -> u64 {
+        self.snapshot.revision
+    }
+}
 #[derive(Debug, Clone, Serialize)]
 pub struct SearchDto {
     pub session_id: String,
@@ -475,6 +480,8 @@ fn start_with(
             SortLimits::default(),
         )?;
         let applied: &[SortKey] = if search.order.applied { &sort } else { &[] };
+        // Ninja sessions are found by their id, never by key: the catalogue revision they belong
+        // to is enforced by the slot (`CatalogueBound`), so the key keeps its ADR-039 contract.
         let key = session_key(&query, applied)?;
         let labels = sort_labels(&search.order.keys, &s.stats);
         Ok((

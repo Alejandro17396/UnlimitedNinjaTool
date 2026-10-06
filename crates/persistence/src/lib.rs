@@ -5,7 +5,11 @@ use application::{AppResult, parse_content};
 use domain::*;
 use rusqlite::{Connection, OptionalExtension, TransactionBehavior, params};
 use serde::{Serialize, de::DeserializeOwned};
-use std::{path::Path, time::Duration};
+use sha2::{Digest, Sha256};
+use std::{
+    path::{Path, PathBuf},
+    time::Duration,
+};
 
 pub mod package;
 pub mod user_data;
@@ -14,6 +18,7 @@ pub use user_data::SqliteUserData;
 const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/001_catalogue.sql"),
     include_str!("../migrations/002_package_baselines.sql"),
+    include_str!("../migrations/003_catalogue_revision.sql"),
 ];
 
 pub struct SqliteCatalogue {
@@ -24,6 +29,44 @@ impl SqliteCatalogue {
     pub fn backup_to(&self, path: &Path) -> AppResult<()> {
         self.connection.backup(rusqlite::MAIN_DB, path, None)?;
         Ok(())
+    }
+    /// The backup a catalogue write takes before it writes: a consistent copy in `directory`,
+    /// named `catalogue-before-<reason>-r<revision>-<unique>.sqlite` after why it was taken and
+    /// the revision it preserves. The file is kept even if the write that follows fails; if the
+    /// backup itself fails nothing is kept and the caller must not write. Media and user data are
+    /// never part of it. `reason` is a short lowercase slug (`package`, `m4-1`, ...).
+    pub fn backup_with_reason(&self, directory: &Path, reason: &str) -> AppResult<PathBuf> {
+        if reason.is_empty()
+            || !reason
+                .chars()
+                .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+        {
+            return Err(format!("Invalid backup reason {reason:?}").into());
+        }
+        let revision = self.catalogue_revision()?;
+        let file = tempfile::Builder::new()
+            .prefix(&format!("catalogue-before-{reason}-r{revision}-"))
+            .suffix(".sqlite")
+            .tempfile_in(directory)?;
+        self.backup_to(file.path())?;
+        let (_, path) = file.keep()?;
+        Ok(path)
+    }
+    /// The stored catalogue's current revision (migration 003).
+    pub fn catalogue_revision(&self) -> AppResult<u64> {
+        read_revision(&self.connection)?
+            .ok_or_else(|| "Catalogue revision unavailable: database predates migration 003".into())
+    }
+    /// The stored catalogue exactly as it is, without validating it (the Audit's input).
+    pub fn stored_catalogue(&self) -> AppResult<Option<StoredCatalogue>> {
+        let tx = self.connection.unchecked_transaction()?;
+        let stored = read_stored(&tx)?;
+        tx.commit()?;
+        Ok(stored)
+    }
+    /// The upstream snapshot of the last applied version of `package_id`, if any.
+    pub fn package_baseline(&self, package_id: &str) -> AppResult<Option<serde_json::Value>> {
+        read_baseline(&self.connection, package_id)
     }
     pub fn open(path: &Path) -> AppResult<Self> {
         Self::from_connection(Connection::open(path)?)
@@ -100,10 +143,43 @@ impl CatalogueWriter for SqliteCatalogue {
         Ok(())
     }
 }
+/// Every catalogue write goes through here: it replaces the stored catalogue and, when what is
+/// stored afterwards differs from what was stored before, makes it the next revision in the same
+/// transaction. Rewriting an identical catalogue keeps the revision.
 fn write_catalogue(
     tx: &rusqlite::Transaction<'_>,
     catalogue: &ValidatedCatalogue,
 ) -> AppResult<()> {
+    let before = stored_fingerprint(tx)?;
+    replace_rows(tx, catalogue)?;
+    if stored_fingerprint(tx)? != before {
+        tx.execute(
+            "UPDATE catalogue_revision SET revision = revision + 1 WHERE singleton = 1",
+            [],
+        )?;
+    }
+    Ok(())
+}
+/// A digest of every stored catalogue row, in storage order.
+fn stored_fingerprint(connection: &Connection) -> AppResult<Vec<u8>> {
+    let mut digest = Sha256::new();
+    for sql in [
+        "SELECT pack_id || char(31) || pack_version || char(31) || asset_schema_version || char(31) || stats_document FROM catalogue_info",
+        "SELECT position || char(31) || document FROM catalogue_content ORDER BY position",
+        "SELECT position || char(31) || id || char(31) || relative_path || char(31) || media_type FROM catalogue_assets ORDER BY position",
+        "SELECT position || char(31) || entity_id || char(31) || role || char(31) || asset_id FROM catalogue_entity_assets ORDER BY position",
+    ] {
+        let mut stmt = connection.prepare(sql)?;
+        let mut rows = stmt.query([])?;
+        while let Some(row) = rows.next()? {
+            digest.update(row.get::<_, String>(0)?.as_bytes());
+            digest.update([30u8]);
+        }
+        digest.update([29u8]);
+    }
+    Ok(digest.finalize().to_vec())
+}
+fn replace_rows(tx: &rusqlite::Transaction<'_>, catalogue: &ValidatedCatalogue) -> AppResult<()> {
     tx.execute_batch("DELETE FROM catalogue_entity_assets; DELETE FROM catalogue_entities; DELETE FROM catalogue_assets; DELETE FROM catalogue_content; DELETE FROM catalogue_info;")?;
     for (position, (content, document)) in catalogue
         .snapshot()
@@ -176,6 +252,7 @@ impl CatalogueRepository for SqliteCatalogue {
             .optional()?;
         document.map(|text| parse_content(&text)).transpose()
     }
+    /// The snapshot carries the revision it was read at, from the same read transaction.
     fn snapshot(&self) -> AppResult<Option<CatalogueSnapshot>> {
         let tx = self.connection.unchecked_transaction()?;
         let pack = read_catalogue(&tx)?;
@@ -183,7 +260,26 @@ impl CatalogueRepository for SqliteCatalogue {
         Ok(pack.map(|p| p.snapshot().clone()))
     }
 }
+/// `None` when the revision table does not exist: a read-only view of a database that was never
+/// migrated past 002 (planning never migrates).
+fn read_revision(connection: &Connection) -> AppResult<Option<u64>> {
+    let exists: bool = connection.query_row("SELECT EXISTS(SELECT 1 FROM sqlite_master WHERE type='table' AND name='catalogue_revision')", [], |r| r.get(0))?;
+    if !exists {
+        return Ok(None);
+    }
+    let revision: i64 = connection.query_row(
+        "SELECT revision FROM catalogue_revision WHERE singleton=1",
+        [],
+        |r| r.get(0),
+    )?;
+    Ok(Some(u64::try_from(revision)?))
+}
 fn read_catalogue(connection: &Connection) -> AppResult<Option<ValidatedCatalogue>> {
+    read_stored(connection)?
+        .map(|stored| stored.validate())
+        .transpose()
+}
+fn read_stored(connection: &Connection) -> AppResult<Option<StoredCatalogue>> {
     let metadata: Option<(String,String,String,String)> = connection.query_row("SELECT pack_id,pack_version,asset_schema_version,stats_document FROM catalogue_info WHERE singleton=1", [],
             |r| Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?))).optional()?;
     let Some((id, version, schema_version, stats_json)) = metadata else {
@@ -237,17 +333,17 @@ fn read_catalogue(connection: &Connection) -> AppResult<Option<ValidatedCatalogu
         })
         .collect::<AppResult<Vec<_>>>()?
     };
-    let pack = ValidatedCatalogue::new(
-        PackInfo { id, version },
+    Ok(Some(StoredCatalogue {
+        info: PackInfo { id, version },
+        revision: read_revision(connection)?.unwrap_or(0),
         documents,
         stats_json,
-        AssetManifest {
+        assets: AssetManifest {
             schema_version,
             assets,
             entity_assets,
         },
-    )?;
-    Ok(Some(pack))
+    }))
 }
 
 impl SqliteCatalogue {

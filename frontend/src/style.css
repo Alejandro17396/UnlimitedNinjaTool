@@ -3793,3 +3793,157 @@ button.primary:hover:not(:disabled) {
   padding: 5px 10px;
   font-size: 12px;
 }
+/* Game Data Manager (Tools): read-only Audit. */
+.gdm {
+  padding: 32px 40px;
+  overflow-y: auto;
+  width: 100%;
+  max-width: 1450px;
+  margin: 0 auto;
+}
+.gdm-intro {
+  color: #a0adbd;
+  max-width: 820px;
+}
+.gdm-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+}
+.gdm-catalogue {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 13px;
+  margin: 14px 0;
+}
+.gdm-ok {
+  color: #8fc79a;
+}
+.gdm-bad {
+  color: #e48b7f;
+}
+.gdm-counters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.gdm-counter {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  opacity: 0.55;
+}
+.gdm-counter[aria-pressed="true"] {
+  opacity: 1;
+}
+.gdm-count {
+  font-size: 20px;
+  font-weight: 700;
+}
+.gdm-error .gdm-count,
+.gdm-badge.gdm-error {
+  color: #ef9a8e;
+}
+.gdm-warning .gdm-count,
+.gdm-badge.gdm-warning {
+  color: #e8c27a;
+}
+.gdm-info .gdm-count,
+.gdm-badge.gdm-info {
+  color: #8fb6e3;
+}
+.gdm-filters {
+  display: grid;
+  grid-template-columns: 200px 280px minmax(0, 420px);
+  gap: 14px;
+  margin-top: 16px;
+}
+.gdm-filters label {
+  display: grid;
+  gap: 6px;
+  font-size: 11px;
+  color: #a5aebc;
+}
+.gdm-filters select {
+  background: #171c24;
+  border: 1px solid #35404e;
+  color: #f1f3f6;
+  padding: 10px;
+  border-radius: 6px;
+}
+.gdm-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 400px);
+  gap: 18px;
+  align-items: start;
+}
+.gdm-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.gdm-list button {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  align-items: flex-start;
+}
+.gdm-list button[aria-pressed="true"] {
+  border-color: #dfa06b;
+}
+.gdm-badge {
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  min-width: 64px;
+  padding-top: 2px;
+}
+.gdm-line {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.gdm-line small {
+  color: #8c98a8;
+}
+.gdm-message {
+  color: #bac5d4;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gdm-detail {
+  position: sticky;
+  top: 0;
+  border: 1px solid #303845;
+  border-radius: 7px;
+  padding: 16px;
+  background: #161b23;
+  overflow-wrap: anywhere;
+}
+.gdm-full-message {
+  white-space: pre-wrap;
+}
+.gdm-details h3 {
+  font-size: 12px;
+  margin: 12px 0 6px;
+  color: #a5aebc;
+}
+.gdm-details ol {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+}
+.gdm-details li {
+  white-space: pre-wrap;
+  font-size: 12px;
+  color: #bac5d4;
+}

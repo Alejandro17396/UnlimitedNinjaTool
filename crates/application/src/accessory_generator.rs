@@ -462,6 +462,11 @@ pub struct SearchPageRequest {
 pub type SearchPageDto = crate::search_session::SearchPageDto<CombinationDto, SearchStatsDto>;
 /// The Accessory Generator's session slot: at most one search at a time.
 pub type AccessorySearches = SearchSlot<AccessorySearch>;
+impl crate::search_session::CatalogueBound for AccessorySearch {
+    fn catalogue_revision(&self) -> u64 {
+        self.snapshot.revision
+    }
+}
 
 /// What one Accessory search keeps: the ranking of the query over the whole catalogue and the owned
 /// inputs a page needs to be expanded from it (the solver borrows them, so it is rebuilt for each
@@ -673,7 +678,7 @@ impl AccessorySearch {
     }
 }
 /// Identifies the query, the frozen pool and the catalogue a session answers: another pool is
-/// another search.
+/// another search, and so is another catalogue identity (base pack, version AND revision).
 fn search_key(
     snapshot: &CatalogueSnapshot,
     query: &AccessoryGeneratorQuery,
@@ -681,9 +686,8 @@ fn search_key(
     pool: &FrozenPool,
 ) -> AppResult<String> {
     let mut key = format!(
-        "{}@{}#{}|{}|{}",
-        snapshot.info.id,
-        snapshot.info.version,
+        "{}#{}|{}|{}",
+        snapshot.identity(),
         snapshot.contents.len(),
         serde_json::to_string(query)?,
         serde_json::to_string(&pool.canonical())?

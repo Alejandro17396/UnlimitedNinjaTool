@@ -1319,6 +1319,65 @@ test(
 );
 
 test(
+  "real desktop: Game Data Manager audits the catalogue read-only",
+  { timeout: 120_000 },
+  async () => {
+    const data = join(suite, "game-data");
+    const app = await start(data, "game-data");
+    try {
+      const page = app.page;
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      const catalogue = join(data, "catalogue.sqlite");
+      const before = await readFile(catalogue);
+      await page
+        .getByRole("button", { name: "Manage Game Data", exact: true })
+        .click();
+      await expect(
+        page.getByRole("heading", { name: "Game Data Manager" }),
+      ).toBeVisible();
+      // A first run: the seed is revision 1 and every bundled image is there and what it says.
+      await expect(page.getByTestId("audit-catalogue")).toContainText(
+        "unlimited-ninja-reference@0.6.0+r1",
+      );
+      await expect(page.getByTestId("count-ERROR")).toHaveText("0");
+      const findings = page.getByRole("list", { name: "Findings" });
+      await findings.getByText("CATALOGUE_SUMMARY").click();
+      await expect(
+        page.getByRole("complementary", { name: "Finding" }),
+      ).toContainText("revision 1");
+      // Read-only: no action that could change game data exists in the view.
+      const labels = await page
+        .getByRole("main")
+        .getByRole("button")
+        .allTextContents();
+      for (const forbidden of [
+        /fix/i,
+        /edit/i,
+        /delete/i,
+        /archive/i,
+        /apply/i,
+        /import/i,
+        /export/i,
+      ])
+        assert.deepEqual(
+          labels.filter((label) => forbidden.test(label)),
+          [],
+          String(forbidden),
+        );
+      await page.getByRole("button", { name: "Refresh audit" }).click();
+      await expect(page.getByTestId("count-ERROR")).toHaveText("0");
+      // Auditing wrote nothing.
+      assert.deepEqual(await readFile(catalogue), before);
+      assert.deepEqual(app.errors, []);
+    } finally {
+      await app.close();
+    }
+  },
+);
+
+test(
   "real desktop renders corrupted SQLite without replacing it",
   { timeout: 90_000 },
   async () => {

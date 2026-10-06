@@ -7,12 +7,14 @@ pub mod accessory_build;
 pub mod accessory_generator;
 pub mod candidate_source;
 pub mod catalogue;
+pub mod catalogue_audit;
 pub mod catalogue_update;
 pub mod collections;
 pub mod desktop;
 pub mod equipment_build;
 pub mod equipment_generator;
 pub mod formation;
+pub mod issue;
 pub mod mechanics;
 pub mod ninja_build;
 pub mod ninja_filter;
@@ -20,6 +22,7 @@ pub mod ninja_generator;
 pub mod ninja_maximum;
 pub mod presentation;
 pub mod preview;
+pub mod provenance;
 mod saved_accessory;
 mod saved_equipment;
 pub mod saved_formations;
@@ -31,6 +34,7 @@ pub mod sort_options;
 pub mod stat_maximum;
 pub mod user_data;
 mod variants;
+pub mod vocabulary;
 use std::{
     error::Error,
     fs,
@@ -92,10 +96,52 @@ fn validate_nested_effects(value: &Value, path: &str) -> AppResult<()> {
     Ok(())
 }
 
-fn validate(value: &Value, schema: &jsonschema::Validator, label: &str) -> AppResult<()> {
-    let errors: Vec<_> = schema
+/// Every nested-effect schema error of a document, as `(JSON pointer, message)`, in document
+/// order: the definition `validate_nested_effects` applies, without stopping at the first error.
+fn nested_effect_errors(value: &Value, path: &str, out: &mut Vec<(String, String)>) {
+    match value {
+        Value::Object(fields) => {
+            for (key, child) in fields {
+                if key == "effects" {
+                    match child.as_array() {
+                        None => out.push((
+                            format!("{path}/effects"),
+                            format!("{path}/effects must be an array"),
+                        )),
+                        Some(effects) => {
+                            for (index, effect) in effects.iter().enumerate() {
+                                let at = format!("{path}/effects/{index}");
+                                out.extend(
+                                    schema_errors(effect, &EFFECT_SCHEMA)
+                                        .into_iter()
+                                        .map(|(p, m)| (format!("{at}{p}"), m)),
+                                );
+                            }
+                        }
+                    }
+                }
+                nested_effect_errors(child, &format!("{path}/{key}"), out);
+            }
+        }
+        Value::Array(values) => {
+            for (index, child) in values.iter().enumerate() {
+                nested_effect_errors(child, &format!("{path}/{index}"), out);
+            }
+        }
+        _ => {}
+    }
+}
+/// Every schema error of `value`, as `(JSON pointer, message)`.
+fn schema_errors(value: &Value, schema: &jsonschema::Validator) -> Vec<(String, String)> {
+    schema
         .iter_errors(value)
-        .map(|e| format!("{}: {}", e.instance_path, e))
+        .map(|e| (e.instance_path.to_string(), e.to_string()))
+        .collect()
+}
+fn validate(value: &Value, schema: &jsonschema::Validator, label: &str) -> AppResult<()> {
+    let errors: Vec<_> = schema_errors(value, schema)
+        .into_iter()
+        .map(|(path, message)| format!("{path}: {message}"))
         .collect();
     if !errors.is_empty() {
         return Err(format!("{label}: {}", errors.join("; ")).into());
@@ -110,6 +156,74 @@ pub fn parse_content(text: &str) -> AppResult<Content> {
     validate_nested_effects(&value, "")?;
     let content = serde_json::from_value(value)?;
     variants::validate(&content)?;
+    Ok(content)
+}
+/// `parse_content` reporting typed issues instead of one string: the same steps, the same schemas
+/// and the same rules, in the same order, so it accepts exactly what `parse_content` accepts
+/// (`Ok`). Otherwise it reports what is wrong at the first step that refuses the document, every
+/// schema error of that step with its JSON pointer.
+pub fn content_issues(text: &str) -> Result<Content, Vec<issue::ValidationIssue>> {
+    use issue::{IssueScope, ValidationIssue};
+    let mut value: Value = serde_json::from_str(text).map_err(|e| {
+        vec![ValidationIssue::from_error(
+            "CONTENT_JSON_INVALID",
+            IssueScope::Catalogue,
+            e,
+        )]
+    })?;
+    let scope = match value.get("kind").and_then(Value::as_str) {
+        Some("equipment_set_definition") => IssueScope::Equipment,
+        Some("accessory_set_definition") => IssueScope::Accessory,
+        Some("ninja_definition") => IssueScope::Ninja,
+        _ => IssueScope::Catalogue,
+    };
+    let id = value.get("id").and_then(Value::as_str).map(str::to_owned);
+    let name = value.get("name").and_then(Value::as_str).map(str::to_owned);
+    let located = |mut issue: ValidationIssue| {
+        issue.entity_id = id.clone();
+        issue.content_id = id.clone();
+        issue.entity_name = name.clone();
+        issue
+    };
+    let all = |errors: Vec<(String, String)>| {
+        errors
+            .into_iter()
+            .map(|(path, message)| {
+                located(ValidationIssue::error("CONTENT_SCHEMA", scope, message).at(path))
+            })
+            .collect::<Vec<_>>()
+    };
+    mechanics::normalize_ids(&mut value);
+    if let Err(e) = mechanics::validate_actions(&value, None) {
+        return Err(vec![located(ValidationIssue::from_error(
+            "CONTENT_ACTION_INVALID",
+            scope,
+            e,
+        ))]);
+    }
+    let errors = schema_errors(&value, &CONTENT_SCHEMA);
+    if !errors.is_empty() {
+        return Err(all(errors));
+    }
+    let mut nested = Vec::new();
+    nested_effect_errors(&value, "", &mut nested);
+    if !nested.is_empty() {
+        return Err(all(nested));
+    }
+    let content: Content = serde_json::from_value(value).map_err(|e| {
+        vec![located(ValidationIssue::from_error(
+            "CONTENT_STRUCTURE_INVALID",
+            scope,
+            e,
+        ))]
+    })?;
+    variants::validate(&content).map_err(|e| {
+        vec![located(ValidationIssue::from_error(
+            "CONTENT_VARIANTS_INVALID",
+            scope,
+            e,
+        ))]
+    })?;
     Ok(content)
 }
 pub fn load_content(path: &Path) -> AppResult<Content> {

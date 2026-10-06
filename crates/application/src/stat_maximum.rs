@@ -62,6 +62,8 @@ pub struct PoolDto {
     pub label: String,
     pub identity: String,
     pub candidate_count: usize,
+    /// The identity of the catalogue the answer was computed from (`pack@version+rN`): an answer
+    /// of another revision is another catalogue's answer.
     pub catalogue_revision: String,
     /// What the pool was resolved from, when it came from a Candidate Source.
     pub source: Option<SourceInfoDto>,
@@ -412,7 +414,7 @@ fn present<L, B, S, W>(
             label: label.into(),
             identity: raw.pool.identity,
             candidate_count: raw.pool.candidate_count,
-            catalogue_revision: format!("{}@{}", snapshot.info.id, snapshot.info.version),
+            catalogue_revision: snapshot.identity().to_string(),
             source: None,
             frozen: None,
         },

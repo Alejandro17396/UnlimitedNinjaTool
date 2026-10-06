@@ -71,6 +71,27 @@ pub struct PackInfo {
     pub version: String,
 }
 
+/// Which effective catalogue a result, session or cache was computed from. `pack_id` and
+/// `pack_version` name the package (base) the catalogue was installed from and do not change when
+/// the catalogue changes locally; `revision` does: it is the stored catalogue's monotonic revision
+/// (see migration 003). Two catalogues are the same exactly when their identities are equal; a
+/// result of one identity must never be served for another.
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize)]
+pub struct CatalogueIdentity {
+    pub pack_id: String,
+    pub pack_version: String,
+    pub revision: u64,
+}
+impl std::fmt::Display for CatalogueIdentity {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            f,
+            "{}@{}+r{}",
+            self.pack_id, self.pack_version, self.revision
+        )
+    }
+}
+
 /// Immutable validated input: adapters cannot receive partially validated payloads.
 #[derive(Debug, Clone)]
 pub struct ValidatedCatalogue {
@@ -86,6 +107,148 @@ pub struct CatalogueSnapshot {
     pub contents: Vec<Content>,
     pub stats: StatCatalogue,
     pub assets: AssetManifest,
+    /// The stored revision this snapshot was read at. 0 for a catalogue that was never stored (a
+    /// package being planned) or that was read from a database older than migration 003. Never
+    /// serialized: the serialized snapshot is the catalogue's content (package baselines are
+    /// compared with it), the revision is only where that content sits in the store's history.
+    #[serde(skip)]
+    pub revision: u64,
+}
+impl CatalogueSnapshot {
+    pub fn identity(&self) -> CatalogueIdentity {
+        CatalogueIdentity {
+            pack_id: self.info.id.clone(),
+            pack_version: self.info.version.clone(),
+            revision: self.revision,
+        }
+    }
+}
+
+/// What a catalogue store holds, read back WITHOUT validating it: the input `ValidatedCatalogue`
+/// validates, and what the Audit inspects, so that a stored catalogue that no longer validates is
+/// reported item by item instead of stopping at its first error.
+#[derive(Debug, Clone)]
+pub struct StoredCatalogue {
+    pub info: PackInfo,
+    pub revision: u64,
+    pub documents: Vec<String>,
+    pub stats_json: String,
+    pub assets: AssetManifest,
+}
+impl StoredCatalogue {
+    pub fn validate(&self) -> AppResult<ValidatedCatalogue> {
+        Ok(ValidatedCatalogue::new(
+            self.info.clone(),
+            self.documents.clone(),
+            self.stats_json.clone(),
+            self.assets.clone(),
+        )?
+        .at_revision(self.revision))
+    }
+}
+impl From<&ValidatedCatalogue> for StoredCatalogue {
+    fn from(catalogue: &ValidatedCatalogue) -> Self {
+        Self {
+            info: catalogue.info.clone(),
+            revision: catalogue.snapshot.revision,
+            documents: catalogue.documents.clone(),
+            stats_json: catalogue.stats_json.clone(),
+            assets: catalogue.snapshot.assets.clone(),
+        }
+    }
+}
+
+/// The entities a definition declares: the Ninja itself, or each piece of a set.
+pub(crate) fn content_entities(content: &Content) -> Vec<CatalogueEntity> {
+    let owner_id = entry(content).id;
+    match content {
+        Content::NinjaDefinition(d) => vec![CatalogueEntity {
+            id: EntityId(d.id.0.clone()),
+            owner_id,
+            kind: EntityKind::Ninja,
+        }],
+        Content::EquipmentSetDefinition(d) => d
+            .pieces
+            .iter()
+            .map(|p| CatalogueEntity {
+                id: EntityId(p.id.0.clone()),
+                owner_id: owner_id.clone(),
+                kind: EntityKind::EquipmentPiece,
+            })
+            .collect(),
+        Content::AccessorySetDefinition(d) => d
+            .pieces
+            .iter()
+            .map(|p| CatalogueEntity {
+                id: EntityId(p.id.0.clone()),
+                owner_id: owner_id.clone(),
+                kind: EntityKind::AccessoryPiece,
+            })
+            .collect(),
+    }
+}
+/// The stat registry's own consistency; returns the registered stat IDs.
+pub(crate) fn check_stat_registry(stats: &StatCatalogue) -> AppResult<BTreeSet<String>> {
+    let mut ids = BTreeSet::new();
+    for stat in &stats.stats {
+        if stat.id.0.trim().is_empty() || !ids.insert(stat.id.0.clone()) {
+            return Err(format!("Empty or duplicate stat ID {}", stat.id).into());
+        }
+    }
+    for relationship in &stats.relationships {
+        if !ids.contains(&relationship.from.0) || !ids.contains(&relationship.to.0) {
+            return Err("Unknown stat relationship endpoint".into());
+        }
+    }
+    let mut group_ids = BTreeSet::new();
+    for group in &stats.display_groups {
+        if group.id.trim().is_empty()
+            || group.display_name.trim().is_empty()
+            || group.stat_ids.len() < 2
+            || !group_ids.insert(group.id.clone())
+            || group.stat_ids.iter().any(|s| !ids.contains(&s.0))
+        {
+            return Err(format!("Invalid stat display group {}", group.id).into());
+        }
+    }
+    Ok(ids)
+}
+/// Every stat and status a definition refers to is registered.
+pub(crate) fn check_content_references(
+    content: &Content,
+    stat_ids: &BTreeSet<String>,
+    statuses: &[StatusDefinition],
+) -> AppResult<()> {
+    validate_stat_refs(&serde_json::to_value(content)?, stat_ids)?;
+    crate::mechanics::validate_actions(&serde_json::to_value(content)?, Some(statuses))
+}
+/// Why a media link is refused: its entity is unknown, or the role does not fit the entity.
+pub(crate) fn check_entity_asset(
+    reference: &EntityAssetRef,
+    entities: &BTreeMap<EntityId, EntityKind>,
+) -> Result<(), (&'static str, String)> {
+    let kind = entities.get(&reference.entity_id).ok_or_else(|| {
+        (
+            "ASSET_LINK_UNKNOWN_ENTITY",
+            format!("Unknown asset entity {}", reference.entity_id.0),
+        )
+    })?;
+    let compatible = match kind {
+        EntityKind::Ninja => reference.role != AssetRole::ItemImage,
+        EntityKind::EquipmentPiece | EntityKind::AccessoryPiece => {
+            reference.role == AssetRole::ItemImage
+        }
+    };
+    if !compatible {
+        return Err((
+            "ASSET_LINK_ROLE_INCOMPATIBLE",
+            format!(
+                "Asset role {:?} incompatible with entity {}",
+                reference.role, reference.entity_id.0
+            ),
+        ));
+    }
+    Ok(())
 }
 impl ValidatedCatalogue {
     pub fn new(
@@ -103,28 +266,7 @@ impl ValidatedCatalogue {
             .map(|text| parse_content(text))
             .collect::<AppResult<Vec<_>>>()?;
         let stats = crate::mechanics::parse_stats(&stats_json)?;
-        let mut ids = BTreeSet::new();
-        for stat in &stats.stats {
-            if stat.id.0.trim().is_empty() || !ids.insert(stat.id.0.clone()) {
-                return Err(format!("Empty or duplicate stat ID {}", stat.id).into());
-            }
-        }
-        for relationship in &stats.relationships {
-            if !ids.contains(&relationship.from.0) || !ids.contains(&relationship.to.0) {
-                return Err("Unknown stat relationship endpoint".into());
-            }
-        }
-        let mut group_ids = BTreeSet::new();
-        for group in &stats.display_groups {
-            if group.id.trim().is_empty()
-                || group.display_name.trim().is_empty()
-                || group.stat_ids.len() < 2
-                || !group_ids.insert(group.id.clone())
-                || group.stat_ids.iter().any(|s| !ids.contains(&s.0))
-            {
-                return Err(format!("Invalid stat display group {}", group.id).into());
-            }
-        }
+        let ids = check_stat_registry(&stats)?;
         let mut content_ids = BTreeSet::new();
         let mut entities = Vec::new();
         for content in &contents {
@@ -132,36 +274,8 @@ impl ValidatedCatalogue {
             if owner_id.0.trim().is_empty() || !content_ids.insert(owner_id.clone()) {
                 return Err(format!("Empty or duplicate content ID {owner_id}").into());
             }
-            match content {
-                Content::NinjaDefinition(d) => entities.push(CatalogueEntity {
-                    id: EntityId(d.id.0.clone()),
-                    owner_id: owner_id.clone(),
-                    kind: EntityKind::Ninja,
-                }),
-                Content::EquipmentSetDefinition(d) => {
-                    for p in &d.pieces {
-                        entities.push(CatalogueEntity {
-                            id: EntityId(p.id.0.clone()),
-                            owner_id: owner_id.clone(),
-                            kind: EntityKind::EquipmentPiece,
-                        });
-                    }
-                }
-                Content::AccessorySetDefinition(d) => {
-                    for p in &d.pieces {
-                        entities.push(CatalogueEntity {
-                            id: EntityId(p.id.0.clone()),
-                            owner_id: owner_id.clone(),
-                            kind: EntityKind::AccessoryPiece,
-                        });
-                    }
-                }
-            }
-            validate_stat_refs(&serde_json::to_value(content)?, &ids)?;
-            crate::mechanics::validate_actions(
-                &serde_json::to_value(content)?,
-                Some(&stats.statuses),
-            )?;
+            entities.extend(content_entities(content));
+            check_content_references(content, &ids, &stats.statuses)?;
         }
         let mut entity_map = BTreeMap::new();
         for entity in &entities {
@@ -172,28 +286,14 @@ impl ValidatedCatalogue {
             }
         }
         for reference in &assets.entity_assets {
-            let kind = entity_map
-                .get(&reference.entity_id)
-                .ok_or_else(|| format!("Unknown asset entity {}", reference.entity_id.0))?;
-            let compatible = match kind {
-                EntityKind::Ninja => reference.role != AssetRole::ItemImage,
-                EntityKind::EquipmentPiece | EntityKind::AccessoryPiece => {
-                    reference.role == AssetRole::ItemImage
-                }
-            };
-            if !compatible {
-                return Err(format!(
-                    "Asset role {:?} incompatible with entity {}",
-                    reference.role, reference.entity_id.0
-                )
-                .into());
-            }
+            check_entity_asset(reference, &entity_map).map_err(|(_, message)| message)?;
         }
         let snapshot = CatalogueSnapshot {
             info: info.clone(),
             contents,
             stats,
             assets,
+            revision: 0,
         };
         Ok(Self {
             info,
@@ -202,6 +302,11 @@ impl ValidatedCatalogue {
             snapshot,
             entities,
         })
+    }
+    /// The same catalogue, as the store holds it at `revision`.
+    pub fn at_revision(mut self, revision: u64) -> Self {
+        self.snapshot.revision = revision;
+        self
     }
     pub fn info(&self) -> &PackInfo {
         &self.info
@@ -276,8 +381,19 @@ pub struct InMemoryCatalogue {
     data: Option<CatalogueSnapshot>,
 }
 impl CatalogueWriter for InMemoryCatalogue {
+    /// The revision rule of every store: a write that changes the catalogue is the next revision,
+    /// rewriting the same catalogue keeps the current one.
     fn replace_catalogue(&mut self, catalogue: &ValidatedCatalogue) -> AppResult<()> {
-        self.data = Some(catalogue.snapshot.clone());
+        let previous = self.data.as_ref().map_or(0, |s| s.revision);
+        let unchanged = match &self.data {
+            Some(current) => {
+                serde_json::to_value(current)? == serde_json::to_value(&catalogue.snapshot)?
+            }
+            None => false,
+        };
+        let mut snapshot = catalogue.snapshot.clone();
+        snapshot.revision = if unchanged { previous } else { previous + 1 };
+        self.data = Some(snapshot);
         Ok(())
     }
 }

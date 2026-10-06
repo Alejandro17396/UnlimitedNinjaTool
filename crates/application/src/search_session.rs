@@ -10,6 +10,11 @@
 //! session identifiers and the page DTO both Generators answer with. Nothing here is persisted,
 //! cached between runs or kept as history. A session is an optimization, never a dependency: a
 //! page request that names a session that no longer exists is answered by ranking again.
+//!
+//! A session belongs to the catalogue revision it was built from (`CatalogueBound`). When the
+//! catalogue changes, `invalidate` drops the session, abandons the builds still running and
+//! refuses, from then on, to publish or serve any session of an older revision: results of one
+//! catalogue are never served as results of another.
 use crate::{
     AppResult, candidate_source::ResolvedPoolDto, equipment_generator::PageCountsDto,
     sort_options::OrderDto,
@@ -43,6 +48,27 @@ fn locked<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
         .unwrap_or_else(|poisoned| poisoned.into_inner())
 }
 
+/// A session that was built from a catalogue revision older than the slot's: the catalogue changed
+/// while it was being built. Nothing of it is published; the request has to be made again.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CatalogueChanged;
+impl CatalogueChanged {
+    pub fn code(&self) -> &'static str {
+        "CATALOGUE_CHANGED"
+    }
+}
+impl std::fmt::Display for CatalogueChanged {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("The game data changed while this search was running; run it again")
+    }
+}
+impl std::error::Error for CatalogueChanged {}
+
+/// What a session was computed from: the catalogue revision of its snapshot.
+pub trait CatalogueBound {
+    fn catalogue_revision(&self) -> u64;
+}
+
 /// Lets one ranking be built at a time across every Generator. It is not the catalogue's lock:
 /// nothing else in the application waits for it.
 #[derive(Default)]
@@ -68,6 +94,8 @@ struct SlotState<S> {
     latest: u64,
     serial: u64,
     current: Option<Arc<SearchEntry<S>>>,
+    /// The oldest catalogue revision a session may belong to (raised by `invalidate`).
+    floor: u64,
 }
 
 /// At most one session of one Generator.
@@ -78,7 +106,7 @@ pub struct SearchSlot<S> {
     state: Mutex<SlotState<S>>,
     builds: AtomicU64,
 }
-impl<S> SearchSlot<S> {
+impl<S: CatalogueBound> SearchSlot<S> {
     pub fn new(kind: &'static str, gate: Arc<ComputeGate>) -> Self {
         let nonce = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
@@ -92,6 +120,7 @@ impl<S> SearchSlot<S> {
                 latest: 0,
                 serial: 0,
                 current: None,
+                floor: 0,
             }),
             builds: AtomicU64::new(0),
         }
@@ -107,6 +136,20 @@ impl<S> SearchSlot<S> {
     /// Drops the session, if any.
     pub fn clear(&self) {
         locked(&self.state).current = None;
+    }
+    /// The catalogue is now at `revision`: drops the session, abandons every build that is still
+    /// running (it publishes nothing, `SearchSuperseded`), and from now on refuses to publish or
+    /// serve a session built from an older revision (`CatalogueChanged`). A lower revision than
+    /// one already seen never lowers the floor.
+    pub fn invalidate(&self, revision: u64) {
+        let mut state = locked(&self.state);
+        state.current = None;
+        state.latest += 1;
+        state.floor = state.floor.max(revision);
+    }
+    /// The oldest catalogue revision this slot still accepts.
+    pub fn revision_floor(&self) -> u64 {
+        locked(&self.state).floor
     }
 
     fn publish(&self, state: &mut SlotState<S>, key: String, value: S) -> Arc<SearchEntry<S>> {
@@ -151,6 +194,9 @@ impl<S> SearchSlot<S> {
         if state.latest != ticket {
             return Err(SearchSuperseded.into());
         }
+        if value.catalogue_revision() < state.floor {
+            return Err(CatalogueChanged.into());
+        }
         let entry = self.publish(&mut state, key, value);
         state.current = Some(entry.clone());
         Ok(entry)
@@ -159,10 +205,12 @@ impl<S> SearchSlot<S> {
     /// The session a page request names, if it is still the current one for that query and
     /// catalogue. Cheap: never ranks.
     pub fn find(&self, id: &str, key: &str) -> Option<Arc<SearchEntry<S>>> {
-        locked(&self.state)
+        let state = locked(&self.state);
+        state
             .current
             .as_ref()
             .filter(|entry| entry.id == id && entry.key == key)
+            .filter(|entry| entry.value.catalogue_revision() >= state.floor)
             .cloned()
     }
 
@@ -181,16 +229,23 @@ impl<S> SearchSlot<S> {
         }
         let _gate = self.gate.acquire();
         // Another request may have built the very same ranking while this one waited.
-        if let Some(entry) = locked(&self.state)
-            .current
-            .as_ref()
-            .filter(|entry| entry.key == key)
         {
-            return Ok(entry.clone());
+            let state = locked(&self.state);
+            if let Some(entry) = state
+                .current
+                .as_ref()
+                .filter(|entry| entry.key == key)
+                .filter(|entry| entry.value.catalogue_revision() >= state.floor)
+            {
+                return Ok(entry.clone());
+            }
         }
         self.builds.fetch_add(1, Ordering::Relaxed);
         let value = build()?;
         let mut state = locked(&self.state);
+        if value.catalogue_revision() < state.floor {
+            return Err(CatalogueChanged.into());
+        }
         let entry = self.publish(&mut state, key.to_string(), value);
         if state.current.is_none() {
             state.current = Some(entry.clone());
@@ -240,9 +295,82 @@ mod tests {
     use std::thread;
     use std::time::Duration;
 
+    impl CatalogueBound for u32 {
+        fn catalogue_revision(&self) -> u64 {
+            0
+        }
+    }
+    /// A session value that knows the revision it was built from.
+    #[derive(Debug, PartialEq)]
+    struct AtRevision(u64);
+    impl CatalogueBound for AtRevision {
+        fn catalogue_revision(&self) -> u64 {
+            self.0
+        }
+    }
+
     #[allow(clippy::borrowed_box)]
     fn superseded(error: &Box<dyn std::error::Error + Send + Sync>) -> bool {
         error.downcast_ref::<SearchSuperseded>().is_some()
+    }
+    #[allow(clippy::borrowed_box)]
+    fn changed(error: &Box<dyn std::error::Error + Send + Sync>) -> bool {
+        error.downcast_ref::<CatalogueChanged>().is_some()
+    }
+
+    /// Invalidation drops the session; the old id no longer answers and an older revision is
+    /// neither published nor served again.
+    #[test]
+    fn invalidation_drops_the_session_and_refuses_older_revisions() {
+        let slot = SearchSlot::<AtRevision>::new("t", Arc::new(ComputeGate::default()));
+        let first = slot.start("q".into(), || Ok(AtRevision(1))).unwrap();
+        assert!(slot.find(&first.id, "q").is_some());
+        slot.invalidate(2);
+        assert!(slot.current().is_none());
+        assert!(slot.find(&first.id, "q").is_none());
+        assert_eq!(slot.revision_floor(), 2);
+        // A build that still used the old catalogue publishes nothing.
+        let stale = slot.start("q".into(), || Ok(AtRevision(1)));
+        assert!(changed(&stale.err().unwrap()));
+        assert!(slot.current().is_none());
+        let stale = slot.find_or_rebuild("gone", "q", || Ok(AtRevision(1)));
+        assert!(changed(&stale.err().unwrap()));
+        assert!(slot.current().is_none());
+        // The current revision is accepted, and a lower invalidation never lowers the floor.
+        let fresh = slot.start("q".into(), || Ok(AtRevision(2))).unwrap();
+        assert_eq!(slot.current().unwrap().id, fresh.id);
+        slot.invalidate(1);
+        assert_eq!(slot.revision_floor(), 2);
+        assert!(slot.current().is_none());
+        // Invalidating at the same revision is deterministic: same floor, no session.
+        slot.invalidate(2);
+        assert_eq!(slot.revision_floor(), 2);
+    }
+
+    /// A build that is running when the catalogue changes is abandoned: it publishes nothing.
+    #[test]
+    fn a_build_running_while_the_catalogue_changes_publishes_nothing() {
+        let slot = Arc::new(SearchSlot::<AtRevision>::new(
+            "t",
+            Arc::new(ComputeGate::default()),
+        ));
+        let (building, wait_building) = mpsc::channel::<()>();
+        let (release, released) = mpsc::channel::<()>();
+        let running = {
+            let slot = slot.clone();
+            thread::spawn(move || {
+                slot.start("q".into(), || {
+                    building.send(()).unwrap();
+                    released.recv().unwrap();
+                    Ok(AtRevision(1))
+                })
+            })
+        };
+        wait_building.recv().unwrap();
+        slot.invalidate(2);
+        release.send(()).unwrap();
+        assert!(superseded(&running.join().unwrap().err().unwrap()));
+        assert!(slot.current().is_none());
     }
 
     /// A start that is replaced while it builds publishes nothing; the one that replaced it does.

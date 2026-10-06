@@ -23,9 +23,13 @@ fn keyed(values: &Value, key: &impl Fn(&Value) -> String) -> BTreeMap<String, Va
         .collect()
 }
 
-// Domain Option fields serialize as null; the interchange schema requires absent optional
-// fields instead. Full-set null is meaningful and required for accessories without that bonus.
-fn interchange(value: &mut Value) {
+/// The canonical JSON of serialized domain values. Domain `Option` fields serialize as `null`, but
+/// the content schema requires those optional fields to be ABSENT instead; this removes exactly
+/// those nulls (a `null` full-set bonus stays: it is meaningful and required for accessories
+/// without that bonus). It is how two serialized catalogues, documents or baselines are compared
+/// (package updates, provenance) and how a document produced from domain types (a future Draft)
+/// must be written: never store a raw `serde_json::to_value` of a definition.
+pub fn canonical_value(value: &mut Value) {
     match value {
         Value::Object(fields) => {
             let optional: &[&str] =
@@ -42,16 +46,28 @@ fn interchange(value: &mut Value) {
                 };
             fields.retain(|key, value| !value.is_null() || !optional.contains(&key.as_str()));
             for value in fields.values_mut() {
-                interchange(value);
+                canonical_value(value);
             }
         }
         Value::Array(values) => {
             for value in values {
-                interchange(value);
+                canonical_value(value);
             }
         }
         _ => {}
     }
+}
+
+/// The canonical JSON document of a definition (`canonical_value` of its serialization). It keeps
+/// every field the definition has, known or not (unknown ones are kept by `extra`), adds no null
+/// the schema refuses, and validates again as the same definition. It may differ from the stored
+/// text only by EMPTY defaults: serde writes some out (`include_self: false`, `roles: []`) and
+/// omits others (`variants: []`), never a value that means something. The stored text itself is
+/// what is kept (ADR-015); this is the form to compare definitions with and to produce new ones.
+pub fn canonical_document(content: &domain::Content) -> AppResult<Value> {
+    let mut value = serde_json::to_value(content)?;
+    canonical_value(&mut value);
+    Ok(value)
 }
 
 fn merge_rows(
@@ -95,9 +111,9 @@ pub fn plan_update(
         .transpose()?
         .unwrap_or(json!({}));
     let mut baseline = baseline.cloned().unwrap_or(json!({}));
-    interchange(&mut incoming);
-    interchange(&mut current);
-    interchange(&mut baseline);
+    canonical_value(&mut incoming);
+    canonical_value(&mut current);
+    canonical_value(&mut baseline);
     let mut report = UpdateReport::default();
     let by_id = |v: &Value| v["id"].as_str().unwrap_or_default().to_owned();
     let contents = merge_rows(

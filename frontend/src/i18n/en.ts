@@ -1,9 +1,11 @@
 import { collections } from "./collections";
 import { formation } from "./formation";
+import { gameData } from "./gameData";
 import { library } from "./library";
 
 export const en = {
   ...formation,
+  ...gameData,
   ...collections,
   ...library,
   nmNoBuild:

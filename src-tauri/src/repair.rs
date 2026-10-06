@@ -60,13 +60,8 @@ pub fn repair_known_legacy(repo: &mut SqliteCatalogue, directory: &Path) -> AppR
     if !matches {
         return Ok(());
     }
-    // Reserve a unique backup path; retain it even if the subsequent import fails.
-    let file = tempfile::Builder::new()
-        .prefix("catalogue-before-m4-1-")
-        .suffix(".sqlite")
-        .tempfile_in(directory)?;
-    repo.backup_to(file.path())?;
-    file.keep()?;
+    // A unique backup, retained even if the subsequent import fails.
+    repo.backup_with_reason(directory, "m4-1")?;
     import_catalogue(repo, &replacement)?;
     Ok(())
 }

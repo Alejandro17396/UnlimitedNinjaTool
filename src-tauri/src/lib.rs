@@ -19,6 +19,7 @@ use tauri::Manager;
 mod catalogue_install;
 mod collections;
 mod formation;
+mod game_data;
 mod generators;
 #[cfg(test)]
 mod integrity;
@@ -76,6 +77,12 @@ impl ApiError {
             };
         }
         if let Some(e) = error.downcast_ref::<application::search_session::SearchSuperseded>() {
+            return Self {
+                code: e.code(),
+                message: e.to_string(),
+            };
+        }
+        if let Some(e) = error.downcast_ref::<application::search_session::CatalogueChanged>() {
             return Self {
                 code: e.code(),
                 message: e.to_string(),
@@ -205,6 +212,19 @@ impl DesktopState {
             ApiError::unavailable("Catalogue connection is unavailable; restart the application")
         })?;
         work(guard.as_ref().map_err(Clone::clone)?)
+    }
+    /// The catalogue connection for a write. Only `SharedSnapshot::write` may call it: a write
+    /// must invalidate the shared snapshot and the sessions built from it in the same step. No
+    /// command writes the catalogue yet.
+    #[cfg_attr(not(test), allow(dead_code))]
+    fn with_mut<T>(
+        &self,
+        work: impl FnOnce(&mut SqliteCatalogue) -> Result<T, ApiError>,
+    ) -> Result<T, ApiError> {
+        let mut guard = self.0.lock().map_err(|_| {
+            ApiError::unavailable("Catalogue connection is unavailable; restart the application")
+        })?;
+        work(guard.as_mut().map_err(|e| e.clone())?)
     }
 }
 async fn blocking<T: Send + 'static>(
@@ -689,7 +709,8 @@ pub fn run() {
                 roots.push(bundled);
                 roots
             });
-            app.manage(media::MediaRoot(media_roots));
+            let installed_root = directory.as_ref().ok().map(|_| 0);
+            app.manage(media::MediaRoot(media_roots, installed_root));
             let path = directory.clone().map(|p| p.join("catalogue.sqlite"));
             if let Some(request) = &install {
                 let database = path.as_ref().map_err(Clone::clone).map_err(|e| e.message)?;
@@ -751,6 +772,7 @@ pub fn run() {
             collections::remove_collection_member,
             collections::list_collection_candidates,
             collections::describe_candidate_source,
+            game_data::audit_catalogue,
             generators::get_ninja_generator_options,
             generators::start_ninja_search,
             generators::apply_ninja_order,

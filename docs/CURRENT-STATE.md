@@ -1,5 +1,15 @@
 # Current state — start here
 
+**2026-10-06 — Game Data Manager: Foundations & Read-only Audit ACCEPTED AND CLOSED** after the user's manual test; closure commit `feat(data): add catalogue foundations and read-only audit` (resolve the hash with Git). No next work is started.
+Read [docs/39](39-game-data-manager-foundations.md) and [ADR-041](adr/ADR-041-game-data-manager-foundations.md). Based on HEAD `33ef746`. Summary:
+- Catalogue migration 003: monotonic `catalogue_revision` (0 = empty, existing catalogue = 1, +1 per committed write that changes the stored rows, triggers refuse lowering/removing it). `pack_id`/`pack_version` keep naming the base; the effective identity is `pack@version+rN` (`CatalogueSnapshot::identity`, revision not serialized). Equipment/Accessory session keys and Maximum's `catalogue_revision` use it.
+- Runtime write path prepared, NOT exposed: `GeneratorState::write_catalogue` -> `SharedSnapshot::write` (snapshot lock held, snapshot dropped) -> `DesktopState::with_mut`; every Generator slot is invalidated with a revision floor (`CATALOGUE_CHANGED`). No command writes catalogue content.
+- `ValidationIssue` (severity/code/scope/entity/content/path/message); `content_issues` = `parse_content` with typed issues; `ValidatedCatalogue::new` split into reusable checks with identical messages. Provenance derived (package baseline / seed / local, locally modified); archived deferred to migration 004 (Archive milestone).
+- Read-only Audit (`application::catalogue_audit`) + command `audit_catalogue` + view **Tools -> Manage Game Data** (counters, severity/area/issue-type filters, search, detail with the pending notes' recorded text, Open in Library; pending editorial notes listed last within Warnings). `backup_with_reason` (package and repair use it). `canonical_value`/`canonical_document` public, round-trip pinned on 196 real documents.
+- Audit of a COPY of the real profile: 0 errors, 115 warnings (114 pending editorial notes, 1 dangling `ninja:hashirama_madara`), all 1075 images present and matching; real profile never opened by tests.
+Validation: Rust 809 passed / 21 ignored (workspace), Clippy and rustfmt clean, frontend 516 passed, TypeScript, Prettier, build, DEBUG build, desktop smokes 22/22 plus both Ninja Generator UI smokes passed, `git diff --check` clean.
+**Future distribution requirement (not solved):** a new public distribution must start with the complete, current official catalogue; going from the reduced seed to the full catalogue by running CLI/scripts by hand is not acceptable.
+
 **2026-10-06 — Library & Collections Advanced Filtering ACCEPTED AND CLOSED** after the user's manual test; closure commit `feat(library): add advanced filtering and collection editor` (resolve the hash with Git). No next work is started; fine spacing of the Collections panels is left for a future polish pass.
 Read [docs/38](38-library-collections-filters.md) and [ADR-040](adr/ADR-040-library-collections-filters.md).
 Based on HEAD `8b78268`. Summary:

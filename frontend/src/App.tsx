@@ -35,6 +35,7 @@ import {
   type FilterSession,
 } from "./libraryFilters";
 import { FormationBuilder } from "./FormationBuilder";
+import { GameDataManager } from "./GameDataManager";
 import { emptyFormationSession } from "./formationSession";
 import { NinjaBuilder, emptyNinjaSession } from "./NinjaBuilder";
 import {
@@ -534,6 +535,7 @@ export default function App() {
     | "NinjaGenerator"
     | "EquipmentGenerator"
     | "AccessoryGenerator"
+    | "GameDataManager"
   >("Ninjas");
   // Lists and navigation survive view changes, but a fresh app reads the catalogue again.
   const [catalogues, setCatalogues] = useState<
@@ -667,6 +669,15 @@ export default function App() {
           {t("NinjaGenerator")}
         </button>
 
+        <div className="nav-divider" />
+        <span className="nav-label">{t("tools")}</span>
+        <button
+          aria-current={view === "GameDataManager" ? "page" : undefined}
+          onClick={() => setView("GameDataManager")}
+        >
+          {t("GameDataManager")}
+        </button>
+
         <span className="nav-label">{t("laboratory")}</span>
         <button
           className="eval-nav"
@@ -750,6 +761,14 @@ export default function App() {
           <Collections filters={collectionFilters} />
         ) : view === "Evaluator" ? (
           <Evaluator />
+        ) : view === "GameDataManager" ? (
+          <GameDataManager
+            onOpenInLibrary={(category, id) => {
+              // Read-only navigation: the entry opens in its Library list, nothing else changes.
+              updateCatalogue(category, { selected: id, query: "", page: 0 });
+              setView(category);
+            }}
+          />
         ) : (
           <Catalogue
             key={view}

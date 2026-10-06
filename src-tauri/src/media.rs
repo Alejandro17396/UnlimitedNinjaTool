@@ -5,7 +5,9 @@ use domain::AssetId;
 use std::path::Path;
 use std::path::PathBuf;
 
-pub struct MediaRoot(pub Result<Vec<PathBuf>, String>);
+/// The media roots in resolution order, and which of them packages install into (the user data
+/// directory's `assets`), when there is one.
+pub struct MediaRoot(pub Result<Vec<PathBuf>, String>, pub Option<usize>);
 
 #[cfg(test)]
 pub fn read(

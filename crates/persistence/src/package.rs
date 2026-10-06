@@ -77,12 +77,7 @@ pub fn apply(
     {
         return Ok(plan);
     }
-    let backup = tempfile::Builder::new()
-        .prefix("catalogue-before-package-")
-        .suffix(".sqlite")
-        .tempfile_in(directory)?;
-    repository.backup_to(backup.path())?;
-    backup.keep()?;
+    repository.backup_with_reason(directory, "package")?;
     for asset in &incoming.snapshot().assets.assets {
         let source = root.join("assets").join(asset.relative_path.as_str());
         let destination = directory.join("assets").join(asset.relative_path.as_str());
