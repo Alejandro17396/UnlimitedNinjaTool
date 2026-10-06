@@ -1,5 +1,11 @@
 # Start Here — Next Implementation Session
 
+## Strategic Signals Engine — ACCEPTED AND CLOSED (2026-10-06)
+
+The current handoff is the top block of [docs/CURRENT-STATE.md](docs/CURRENT-STATE.md) (this file is older). Strategic
+Profiles v1 engine: [docs/42](docs/42-strategic-signals-engine.md), [ADR-044](docs/adr/ADR-044-strategic-signals-engine.md).
+Do not start the Guided Discovery UI until the user says so.
+
 ## Ninja Order Results — ACCEPTED AND CLOSED (2026-10-06)
 
 **2026-10-06 — Ninja Order Results ACCEPTED AND CLOSED (identities and Build Families)** after the user's manual test; closure commit `feat(ninja): add result ordering` (resolve the hash with Git). No next work is started.

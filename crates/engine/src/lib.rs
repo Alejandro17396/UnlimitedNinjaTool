@@ -20,6 +20,7 @@ pub mod ninja_generator;
 pub mod semantic_filter;
 pub mod sort_order;
 pub mod stat_maximum;
+pub mod strategic;
 use domain::*;
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};

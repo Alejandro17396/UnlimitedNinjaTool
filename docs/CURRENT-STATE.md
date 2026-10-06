@@ -1,5 +1,42 @@
 # Current state — start here
 
+**2026-10-06 — Strategic Signals Engine (Strategic Profiles v1): ACCEPTED AND CLOSED** (closure commit
+`feat(strategy): add strategic signals engine`; resolve the hash with Git).
+Read [docs/42](42-strategic-signals-engine.md) and [ADR-044](adr/ADR-044-strategic-signals-engine.md); the
+specification/handoff it implements is `C:\IA\STRATEGIC-PROFILES-ANALYSIS.md` (unchanged). Based on HEAD `960d529`
+(tree was clean). Domain/application only: no UI, no Tauri command, no frontend, no persistence or catalogue change.
+- `engine::strategic` (`crates/engine/src/strategic/`): `SignalAtom` extraction for Ninjas (`resolve_ninja`, MAX by default,
+  any stage on request), Equipment (2/4/6 cumulative via `choose_bonus`) and Accessories (pairs / 8-piece via
+  `select_pair_bonus`/`select_full_bonus`); availability STATIC / FORMATION / CONDITIONAL / EVENT (via `static_blocker`) and
+  TEXT_ONLY records; scope classes + lenses Carrier/Enabler/Suppressor (carrier via `target_candidates`); catalogue-relative
+  populations (kind × unit × axis × stat family × operation × scope class + qualification × availability), mid-rank ECDF with
+  shrinkage n0 = 3, ratio-to-median guard, mode/median templates, rare capabilities (n ≤ 3), bands NONE…EXCEPTIONAL
+  (all thresholds in `StrategicConfig`); peak-dominated profiles (breadth +1 band max), shapes, hybrids, Damage channels
+  with unverified axes, counters with coverage (RID vs Ignore Defense, shield resistance vs shields), multi-profile AND
+  queries (Moderate default, configurable). Profiles: TANKING, DAMAGE, CONTROL (CC enablement only), ANTI_CONTROL; Tempo
+  secondary; nothing stored.
+- `application::strategic_profiles`: `strategic_index`, `strategic_profile`, `strategic_profile_at`, `strategic_query` over
+  the active catalogue.
+- Manual review without UI: `cargo test -p engine --test strategic_report -- --ignored --nocapture`
+  (`SP_FILTER="Name;Other"` for the "Why?" detail, `SP_TIER=GUARANTEED|BASE|POTENTIAL`).
+- Review round 1 (same day): **effective carrier totals** (`EntityProfile.carrier`, docs/42 §7.1): what the unit
+  itself receives from its own simultaneous static signals per exact stat/operation/cap (Hashirama-Madara DEF
+  +115 = 80 SELF + 35 TEAM; AIR 70, or 110 with a Fire/Water/Earth build), one Nature at a time via
+  `CarrierReach` (from `target_candidates`), unbanded, populations untouched; equals `evaluate_static` for all
+  81 Ninjas x 6 Natures (test). Thresholds made explicit: query filter `DEFAULT_QUERY_MIN_BAND` = MODERATE vs
+  hybrid label `DEFAULT_HYBRID_MIN_BAND` = HIGH (unchanged). Hybrid sanity check in docs/42 §10.2: 39/81 Ninjas,
+  17/55 Equipment, 15/49 Accessories; 36 High+ axes are exactly their population median (tie-heavy
+  distributions).
+- Review round 2 (user decision): **the median value is never High** — `BandThresholds::by_ratio` needs
+  `ratio > 1.0` for High (other bounds, ECDF and `DEFAULT_HYBRID_MIN_BAND` = High unchanged). 33 bands moved
+  High -> Moderate (31 Ninja, 2 Equipment Control); hybrids 71 -> 50 (Ninja 20/81, Equipment 15/55, Accessory
+  15/49); docs/42 §10.2.
+- Deviations from the analysis listed in docs/42 §17 (qualification classes instead of per-qualifier populations, raw-value
+  magnitude guard for templates, anti-sustain/anti-aid/specific CC resistance as counters, event hits unscored, Guaranteed tier).
+Validation: Rust workspace 901 passed / 0 failed / 23 ignored (was 859 / 22 before this milestone); Clippy (`--workspace --all-targets -D warnings`), rustfmt and `git diff --check` clean.
+suites not affected (no file there changed) and not rerun.
+**Next (not started):** Guided Discovery UI (docs/42 §20). Never start it without the user.
+
 **2026-10-06 — Validated Ninja catalogue INSTALLED on the real profile.**
 The user explicitly authorized deployment of the two validated passes from `7ae397f`, closed the
 app and authorized reopening it. See [the installation record](reports/2026-10-06-instalacion-catalogo-ninjas.md).

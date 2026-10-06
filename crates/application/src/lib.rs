@@ -34,6 +34,7 @@ pub mod search_session;
 pub mod semantic_filter;
 pub mod sort_options;
 pub mod stat_maximum;
+pub mod strategic_profiles;
 pub mod user_data;
 mod variants;
 pub mod vocabulary;
