@@ -224,6 +224,14 @@
       "kind": "RATE_STAT"
     },
     {
+      "id": "stat:defense_shield_resistance",
+      "display_name": "Resistance to Defense Shield",
+      "kind": "RATE_STAT",
+      "aliases": [
+        "Defense Shield Resistance"
+      ]
+    },
+    {
       "id": "stat:crit_damage_resistance",
       "display_name": "Crit Damage Resistance",
       "kind": "RATE_STAT"
@@ -1312,6 +1320,25 @@
         "SEPARATE_FROM_NORMAL_DEFENSE",
         "DIRECT_OR_DOT_PER_SOURCE_MECHANIC",
         "STICKY_ACID_BYPASSES"
+      ]
+    },
+    {
+      "id": "mechanic:defense_shield_resistance",
+      "stat_ids": [
+        "stat:defense_shield_resistance",
+        "stat:physical_defense_shield",
+        "stat:strategy_defense_shield"
+      ],
+      "basis": null,
+      "timing": "ON_ATTACK",
+      "formula": "effective_shield_percent = enemy_shield_percent - sum(bearer_resistance_points)",
+      "rules": [
+        "BEARER_LOCAL",
+        "SUBTRACTS_PERCENTAGE_POINTS_NOT_MULTIPLICATIVE",
+        "APPLIES_TO_PHYSICAL_AND_STRATEGY_DEFENSE_SHIELDS",
+        "DOES_NOT_DEBUFF_ENEMY",
+        "SOURCES_STACK_ADDITIVELY",
+        "NO_FLOOR_EFFECTIVE_COEFFICIENT_CAN_BE_NEGATIVE"
       ]
     },
     {

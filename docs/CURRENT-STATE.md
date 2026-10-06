@@ -1,5 +1,37 @@
 # Current state — start here
 
+**2026-10-06 — Validated Ninja catalogue INSTALLED on the real profile.**
+The user explicitly authorized deployment of the two validated passes from `7ae397f`, closed the
+app and authorized reopening it. See [the installation record](reports/2026-10-06-instalacion-catalogo-ninjas.md).
+The unchanged package `2026.10.05-ninja-semantics-2` was applied with the current conservative
+Rust package CLI after a successful trial on a consistent real-profile copy: 81 Ninja definitions
+updated, 185 total definitions, 1075 registered assets, zero conflicts, revision **7 -> 8**.
+Mandatory pre-update backup created in the real profile; catalogue content state preserved,
+user-data.sqlite byte-identical before/after/reopen, repeated installation a byte-identical no-op.
+Windows package redirection was explicitly avoided using the existing Explorer window's launch
+context. The reopened app's database handles confirm the physical real profile under
+`C:\Users\Alex\AppData\Local\com.unlimitedninja.catalogue`; version/revision were checked read-only.
+No parser/model changes, no full test-suite rerun. The 44/50 resolved fragments, all six pending
+fragments and Miko Shion/Hayate&Yugao decisions remain exactly as documented; do not resolve them
+without a separate user request. Historical NOT INSTALLED statements below describe the earlier
+closure and are superseded by this explicitly authorized installation. Public distribution TODO
+remains separate; no Game Data Manager feature was added.
+
+**2026-10-06 — Catalogue static-clause fixes before Strategic Profiles: ACCEPTED, INSTALLED AND CLOSED**
+(closure commit `fix(catalogue): structure static clauses before strategic profiles`; resolve the hash with Git).
+Package `2026.10.06-catalogue-fixes` regenerated with the normal Intake pipeline: 11 Ninja definitions gain
+effects (Kurotsuchi, Urashiki, Menma, Hiruko, Danzo, Sai, Human Path Pain AW1, 7-tail Fuu AW1, Hayate&Yugao AW1,
+Orochimaru (Akatsuki) lowest-HP ally) or a corrected target (Jigen AW1 -> `group:ninja:hashirama_madara`); new stat
+`stat:defense_shield_resistance` + rule `mechanic:defense_shield_resistance` (user-confirmed: points subtracted
+from the shield coefficient, sources additive, no floor). No existing effect changed; Uchiha Sarada was already
+correct (`is_main_character`). Rules in [docs/36](36-ninja-catalogue-semantics.md). Installed on the real profile
+with the authorized canonical `persistence apply-package` after an identical trial on a copy: revision **8 -> 9**,
+1 added / 11 updated / 2425 unchanged / 0 conflicts, mandatory backup
+`catalogue-before-package-r8-20261006T171047-DKYbuo.sqlite`, user-data byte-identical, Audit 0 errors
+(warnings 89 -> 87: Jigen's `TARGET_CHARACTER_UNKNOWN` and Orochimaru's pending note resolved). The Strategic
+Profiles analysis outside the repo (`C:\IA\STRATEGIC-PROFILES-ANALYSIS.md`) was regenerated on revision 9.
+Strategic Profiles itself is NOT started; Control/CC application stays a separate future task.
+
 **2026-10-06 — Game Data Manager: Apply, Recovery, Archive & Assets ACCEPTED AND CLOSED** after the user's manual test (third Game Data Manager milestone, on HEAD `3aa9bb0`); closure commit `feat(data): add game data apply, recovery and assets` (resolve the hash with Git). No next work is started.
 Read [docs/41](41-game-data-manager-apply.md) and [ADR-043](adr/ADR-043-game-data-manager-apply.md). Summary:
 - `Draft -> Validate -> Preview -> Confirm -> Backup -> Apply` is the only way from a Draft to the catalogue: one Rust sequence (`game_data::run_write` under `GeneratorState::write_catalogue`): pure plan (`application::catalogue_apply`: optimistic lock on `base_revision`, the Draft evaluated again, the Preview's overlay validated as a whole) -> staged images installed -> mandatory labelled backup -> one IMMEDIATE transaction (`SqliteCatalogue::write_runtime`, lock checked again, revision + 1) -> retention -> snapshot/sessions invalidated (only when the revision moved). Refusals are structured (`STALE_REVISION`, `INVALID`, `NO_CHANGES`, `WARNINGS_NOT_CONFIRMED`, `CATALOGUE_INVALID`, `DELETE_*`) and change nothing.

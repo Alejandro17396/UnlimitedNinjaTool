@@ -301,6 +301,61 @@
         "source_text": "Decreases enemies' attack by 30%, damage rate by 40%, and crit damage by 30%."
       },
       {
+        "id": "effect:intake:ninja_source_1351948016864722954:60bf1b5915365c2b:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:hp",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Born with 30% hp and 30% defenses."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351948016864722954:86f443ef9dca2c56:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "SELF",
+          "selection": "ALL"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:physical_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          },
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:strategy_defense",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Born with 30% hp and 30% defenses."
+      },
+      {
         "id": "effect:intake:ninja_source_1351948016864722954:75130e3ceaad37e7:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",

@@ -1940,7 +1940,7 @@
       "name": "Otsutsuki Jigen",
       "file": "content/ninja_otsutsuki_jigen.json",
       "manifest": "ninjas/Assaulter/Ōtsutsuki Jigen/manifest.json",
-      "sha256": "bc0e1ababa720e8e840fd853ffb10c79302d3fc2828d73553f06be91f68cb4e6",
+      "sha256": "a1301cc7130b42f69bd2a3cc2bb9f8dc85f4c039ef9525f75da6a4d2cef7e5c4",
       "occurrences": [
         {
           "statusId": "status:death_seed",
@@ -3531,7 +3531,7 @@
       "name": "Urashiki Ōtsutsuki",
       "file": "content/ninja_source_1351938243528232992.json",
       "manifest": "ninjas/Assaulter/Urashiki Ōtsutsuki/manifest.json",
-      "sha256": "2136c7a5464d9e622a0bd2c9ab22617688c5acb859e4ffa68e234ee495bdeb05",
+      "sha256": "1b522429abd3ad592dd14b1811a8441248e20493c22a7703e52100d473277d57",
       "occurrences": [
         {
           "statusId": "guide:charm",
@@ -4800,7 +4800,7 @@
       "name": "Human Path Pain",
       "file": "content/ninja_source_1351944401437462682.json",
       "manifest": "ninjas/Assaulter/Human Path Pain/manifest.json",
-      "sha256": "065d9475e7de7944a6f82a4471380eb11e9251521daf1b3fd5928c9a2c10ab6f",
+      "sha256": "1afd3a97ffeeb74ec9239a91ae51f2e080fd76ff93bf457024b54e66432f507a",
       "occurrences": [
         {
           "statusId": "status:death_seed",
@@ -5032,7 +5032,7 @@
       "name": "Hayate&Yugao",
       "file": "content/ninja_source_1351945614606205018.json",
       "manifest": "ninjas/Assaulter/Hayate&Yugao/manifest.json",
-      "sha256": "39e335490e4dac0530f540317b00ce187c81a0b864567e64d55cb1fac1cd3930",
+      "sha256": "fd1e25f29e7837dbcdace321df8ca8eb1b538888f48bf0121fa36f3679abe647",
       "occurrences": [
         {
           "statusId": "status:death_seed",
@@ -5106,7 +5106,7 @@
       "name": "7-tail Fuu",
       "file": "content/ninja_source_1351945792109412412.json",
       "manifest": "ninjas/Assaulter/7-tail Fuu/manifest.json",
-      "sha256": "645497c7edc2f9b9f86301d23c9fdc33b82caa0610a6ce7bb79c3e3ed688eb13",
+      "sha256": "07e39f9976f2ccd4b34c59fb2b8420403de76d475a9eb0d270355917eafb7a94",
       "occurrences": [
         {
           "statusId": "status:death_seed",
@@ -5396,7 +5396,7 @@
       "name": "Kurotsuchi",
       "file": "content/ninja_source_1351946726608736328.json",
       "manifest": "ninjas/Supporter/Kurotsuchi/manifest.json",
-      "sha256": "6386b51589415663632ce7b9e60a6e60b6f242886553088a1f79d258c4cbfebd",
+      "sha256": "c20869e6c41facee273f7770ce27e1d177342318c05ce60f4b24e87dd691a090",
       "occurrences": [
         {
           "statusId": "guide:charm",
@@ -5900,7 +5900,7 @@
       "name": "Uzumaki Menma",
       "file": "content/ninja_source_1351948016864722954.json",
       "manifest": "ninjas/Supporter/Uzumaki Menma/manifest.json",
-      "sha256": "9328c43f3646c76432302189d0c35f1a1f6f29e7a69bb2f854091d19922c04cc",
+      "sha256": "2e44a17f93bda32cecb2ef339f604d83ca011e4fc3278312071b3c8e3dc3f400",
       "occurrences": [
         {
           "statusId": "guide:charm",
@@ -6845,7 +6845,7 @@
       "name": "Hiruko Sasori",
       "file": "content/ninja_source_1383018124906860677.json",
       "manifest": "ninjas/Assaulter/Hiruko Sasori/manifest.json",
-      "sha256": "5a73946b841b312c08ac5ba4219fb184ddb009d2ae0fc8fc82b8c77126a9d2c2",
+      "sha256": "48d23e6ec597c7eceb30692d413a4ff864e3f3e695db11805a708be2c17f32a8",
       "occurrences": [
         {
           "statusId": "status:death_seed",
@@ -6917,7 +6917,7 @@
       "name": "Hokage Candidate Danzo",
       "file": "content/ninja_source_1394654274012840076.json",
       "manifest": "ninjas/Assaulter/Hokage Candidate Danzo/manifest.json",
-      "sha256": "e91f7f9e0428245ba361d64fef6f1cec19fb470c1cf4e20b50295a1e79eefc75",
+      "sha256": "c6efa98355735a29d866d05de13ebb0493a6eced32a3e1aff70a80998471ab4a",
       "occurrences": [
         {
           "statusId": "status:freeze",
@@ -6990,7 +6990,7 @@
       "name": "Sai (Errant Knight)",
       "file": "content/ninja_source_1407337625219764324.json",
       "manifest": "ninjas/Vanguard/Sai (Errant Knight)/manifest.json",
-      "sha256": "bba9c3e9f8b25c7e2bf5e00ddaef0075e51286e6a96ecdf75f3a9ffba40a887b",
+      "sha256": "ceb1242e4fe3fdb8d977c62c5df8b9d74ac616f91f2d087e0ffefd300113afd2",
       "occurrences": [
         {
           "statusId": "status:death_seed",
@@ -7829,7 +7829,7 @@
       "name": "Orochimaru (Akatsuki)",
       "file": "content/ninja_source_1535242673688944792.json",
       "manifest": "ninjas/Supporter/Orochimaru (Akatsuki)/manifest.json",
-      "sha256": "217a91e662beb9a56deb77557dd0b78da874a768e5cb32812c931339b0c6abfb",
+      "sha256": "a19714fbec2e2293f8090ee68692dff86cce1c3d9c3de64787642ba4c2dd800f",
       "occurrences": [
         {
           "statusId": "guide:charm",

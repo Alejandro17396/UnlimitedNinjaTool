@@ -215,5 +215,52 @@ class NinjaSemantics(unittest.TestCase):
         rows=ninja_semantics.skill_modifiers("Increases all allies' attack by 30%, and aid rate by 40%.",self.p.stats)
         self.assertTrue(all(e['lifetime']=={'type':'UNSPECIFIED'} for e in rows))
 
+    def test_in_battle_aura_is_an_ordinary_permanent_team_aura(self):
+        team={'side':'ALLY','selection':'ALL','include_self':True}
+        rows=self.stats("When this ninja is in battle, increases all allies' speed by 116%, hp by 30%, avoid injury and defenses by 40%.")
+        self.assertEqual(rows,[(team,'stat:speed',116),(team,'stat:hp',30),(team,'stat:avoid_injury',40),
+                               (team,'stat:physical_defense',40),(team,'stat:strategy_defense',40)])
+        rows=self.stats("When in battle, increases all allies' speed by 112%, and damage rate by 30%.")
+        self.assertEqual(rows,[(team,'stat:speed',112),(team,'stat:damage_rate',30)])
+        effects=self.p.static_line("When in battle, increases all allies' speed by 112%, and damage rate by 30%.",'ninja:test')
+        self.assertTrue(all(e['trigger']=='ALWAYS' and e['lifetime']=={'type':'WHILE_SOURCE_ACTIVE'} and not e['conditions'] for e in effects))
+
+    def test_born_with_is_self_and_keeps_only_an_explicit_cap_permission(self):
+        own={'side':'SELF','selection':'ALL'}
+        self.assertEqual(self.stats('Born with 30% hp and 30% defenses.'),
+                         [(own,'stat:hp',30),(own,'stat:physical_defense',30),(own,'stat:strategy_defense',30)])
+        for text,stat,value in [('Born with 30% crit rate (can exceed cap).','stat:crit_rate',30),
+                                ('Born with 40% crit (can exceed cap).','stat:crit_rate',40),
+                                ('Born with 50% block rate (can exceed cap).','stat:block_rate',50)]:
+            (target,action),=self.rows(text)
+            self.assertEqual((target,action['stat_id'],action['value'],action['cap_policy']),(own,stat,value,'CAN_EXCEED_CAP'))
+        (_,action),=self.rows('Born with 25% s.crit.')
+        self.assertNotIn('cap_policy',action)
+        # A PvE exclusion is a condition: only the PvP-conditioned effect exists.
+        effects=self.p.static_line('Born with 50% s.block (not effective in PvE).','ninja:test')
+        self.assertEqual([e['conditions'] for e in effects],[[{'type':'BATTLE_MODE','mode':'PVP'}]])
+
+    def test_all_allies_ignore_enemy_defenses_is_a_team_ignore_defense(self):
+        self.assertEqual(self.stats('All allies ignore 40% enemy defenses.'),
+                         [({'side':'ALLY','selection':'ALL','include_self':True},'stat:ignore_defense',40)])
+
+    def test_defense_shield_resistance_is_its_own_bearer_stat(self):
+        own={'side':'SELF','selection':'ALL'}
+        for text in ('Self resistance to defense shield by 25%.','Born with 25% resistance to defense shield.'):
+            self.assertEqual(self.stats(text),[(own,'stat:defense_shield_resistance',25)])
+        rule=next(r for r in self.p.stats['combat_rules'] if r['id']=='mechanic:defense_shield_resistance')
+        self.assertIn('SUBTRACTS_PERCENTAGE_POINTS_NOT_MULTIPLICATIVE',rule['rules'])
+        self.assertIn('BEARER_LOCAL',rule['rules'])
+        self.assertIn('SOURCES_STACK_ADDITIVELY',rule['rules'])
+        self.assertIn('NO_FLOOR_EFFECTIVE_COEFFICIENT_CAN_BE_NEGATIVE',rule['rules'])
+        self.assertFalse(any('UNSPECIFIED' in r for r in rule['rules']))
+
+    def test_lowest_hp_ally_is_one_ranked_ally_never_the_team(self):
+        effects=self.p.static_line('Increases the avoid injury of the lowest hp ally by 50%.','ninja:test')
+        self.assertEqual(len(effects),1)
+        self.assertEqual(effects[0]['target'],{'side':'ALLY','selection':'LOWEST','include_self':True,
+                                               'quantity':1,'ranking_key':'CURRENT_HP'})
+        self.assertEqual([(a['stat_id'],a['value']) for a in effects[0]['actions']],[('stat:avoid_injury',50)])
+
 
 if __name__ == '__main__': unittest.main()

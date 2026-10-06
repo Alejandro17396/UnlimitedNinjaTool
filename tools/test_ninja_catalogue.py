@@ -58,5 +58,43 @@ class CatalogueRegressions(unittest.TestCase):
                 for a in e['actions']:
                     if a.get('stat_id')=='stat:dot_damage': self.assertEqual(len(a['dot_types']),types)
 
+    def awakening(self, name, stage='AW1'):
+        return [e for a in self.ninjas[name]['talent_awakenings'] if a['stage']==stage
+                for o in a['operations'] for e in o.get('effects',[])]
+
+    def test_static_clauses_found_by_the_strategic_profiles_analysis(self):
+        for stat,value in [('stat:speed',116),('stat:hp',30),('stat:avoid_injury',40),('stat:physical_defense',40),('stat:strategy_defense',40)]:
+            self.has('Kurotsuchi',stat,value,'ALLY')
+        self.has('Urashiki Ōtsutsuki','stat:speed',112,'ALLY')
+        self.has('Urashiki Ōtsutsuki','stat:damage_rate',30,'ALLY')
+        for stat in ('stat:hp','stat:physical_defense','stat:strategy_defense'):
+            self.has('Uzumaki Menma',stat,30,'SELF')
+        self.assertFalse(any(e['target']['side']=='ALLY' and 'Born with' in e['source_text'] for e in self.ninjas['Uzumaki Menma']['talent']['effects']))
+        for name,stat,value in [('Hiruko Sasori','stat:crit_rate',30),('Hokage Candidate Danzo','stat:crit_rate',40),('Sai (Errant Knight)','stat:block_rate',50)]:
+            self.has(name,stat,value,'SELF')
+            born=[a for e in self.ninjas[name]['talent']['effects'] if e['source_text'].startswith('Born with') for a in e['actions']]
+            self.assertEqual([(a['stat_id'],a['cap_policy']) for a in born],[(stat,'CAN_EXCEED_CAP')])
+        (pain,)=self.awakening('Human Path Pain')
+        self.assertEqual(pain['target'],{'side':'ALLY','selection':'ALL','include_self':True})
+        self.assertEqual([(a['stat_id'],a['value']) for a in pain['actions']],[('stat:ignore_defense',40)])
+        for name in ('7-tail Fuu','Hayate&Yugao'):
+            (effect,)=self.awakening(name)
+            self.assertEqual(effect['target'],{'side':'SELF','selection':'ALL'})
+            self.assertEqual([(a['stat_id'],a['value']) for a in effect['actions']],[('stat:defense_shield_resistance',25)])
+
+    def test_scopes_that_are_not_the_team(self):
+        (sarada,)=self.awakening('Uchiha Sarada')
+        self.assertTrue(sarada['target']['is_main_character'])
+        oro=self.ninjas['Orochimaru (Akatsuki)']
+        ranked=[e for e in oro['talent']['effects'] if e['target']['selection']!='ALL']
+        self.assertEqual(len(ranked),1)
+        self.assertEqual(ranked[0]['target'],{'side':'ALLY','selection':'LOWEST','include_self':True,'quantity':1,'ranking_key':'CURRENT_HP'})
+        self.assertEqual([(a['stat_id'],a['value']) for a in ranked[0]['actions']],[('stat:avoid_injury',50)])
+        self.assertNotIn('editorial_notes',oro)
+        (jigen,)=self.awakening('Otsutsuki Jigen')
+        self.assertEqual(jigen['target'].get('character_group_ids'),['group:ninja:hashirama_madara'])
+        self.assertNotIn('character_ids',jigen['target'])
+        self.assertIn('group:ninja:hashirama_madara',self.ninjas['Hashirama-Madara']['character_group_ids'])
+
 
 if __name__ == '__main__': unittest.main()

@@ -299,6 +299,33 @@
         "source_text": "Increases all allies' speed by 118%, hp by 40%, final damage reduction by 40%, resistance to ignore defense by 20%, attack by 35%, and defenses by 50%."
       },
       {
+        "id": "effect:intake:ninja_source_1535242673688944792:b4d08e9a5110a46e:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "LOWEST",
+          "include_self": true,
+          "quantity": 1,
+          "ranking_key": "CURRENT_HP"
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:avoid_injury",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 50.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "Increases the avoid injury of the lowest hp ally by 50%."
+      },
+      {
         "id": "effect:intake:ninja_source_1535242673688944792:9a0e9ebf5600e7b7:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
@@ -495,14 +522,6 @@
     }
   ],
   "gender": "MALE",
-  "editorial_notes": [
-    {
-      "field": "effects",
-      "source": "Intake + user import policy, 2026-10-03",
-      "validation": "Source retained; pending mechanics excluded from static totals",
-      "note": "These source clauses require additional representation. Their supported contributions are structured; remaining target/stat semantics stay documented and are excluded from static totals: Increases the avoid injury of the lowest hp ally by 50%."
-    }
-  ],
   "catalogue_identity": {
     "namespace": "discord-role-thread",
     "key": "1535242673688944792"

@@ -197,10 +197,12 @@ fn the_real_package_audits_without_errors_and_within_the_known_vocabulary() {
             .iter()
             .any(|f| f.message.contains("group:ninja:naruto"))
     );
+    // Jigen targets the Hashirama-Madara group, which the package declares: no dangling reference.
+    assert!(find(&report, "TARGET_CHARACTER_UNKNOWN").is_empty());
     assert!(
-        find(&report, "TARGET_CHARACTER_UNKNOWN")
+        find(&report, "TARGET_GROUP_UNKNOWN")
             .iter()
-            .any(|f| f.message.contains("ninja:hashirama_madara"))
+            .all(|f| !f.message.contains("hashirama_madara"))
     );
     let pending = find(&report, "EDITORIAL_NOTES_PENDING");
     assert!(!pending.is_empty());

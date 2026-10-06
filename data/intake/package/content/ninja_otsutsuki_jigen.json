@@ -331,8 +331,8 @@
                 "side": "ALLY",
                 "selection": "ALL",
                 "include_self": false,
-                "character_ids": [
-                  "ninja:hashirama_madara"
+                "character_group_ids": [
+                  "group:ninja:hashirama_madara"
                 ]
               },
               "conditions": [],
@@ -770,7 +770,7 @@
   "notes": [
     "Base attributes, rating and source come from the user-supplied Stats Card (pack 0.6.0); the Stats Card labels the Power display slot HP. No conversion formula is inferred.",
     "Sealed Cauldron is the ninja's normal attack, not a second skill: its effects use ON_NORMAL_ATTACK and are never evaluated by the static evaluator.",
-    "Wedge·Absorption targets the single ninja ninja:hashirama_madara (\"Hashirama & Madara\"), a character that is not in the catalogue yet. The reference is reserved for that future entity and is never resolved by name.",
+    "Wedge·Absorption targets the curated group group:ninja:hashirama_madara (\"Hashirama & Madara\"), whose only member is the double ninja Hashirama-Madara (data/reference/ninja-selectors.json). Exact references to one Ninja use a group, like Indra&Ashura's; the target is never resolved by name.",
     "The Stats Card biography is not recorded."
   ],
   "rating": "SR",

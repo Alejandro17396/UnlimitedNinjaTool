@@ -560,7 +560,7 @@ fn wedge_mahakala_skill() {
 }
 
 #[test]
-fn hashirama_and_madara_is_one_reserved_character_not_two() {
+fn hashirama_and_madara_is_the_curated_group_of_the_one_double_ninja() {
     let d = typed(&jigen());
     let effect = &d.talent_awakenings[0].operations;
     let AwakeningOperation::AddEffectGroup { effects, .. } = &effect[0] else {
@@ -569,17 +569,45 @@ fn hashirama_and_madara_is_one_reserved_character_not_two() {
     let t = &effects[0].target;
     assert_eq!(t.side, Side::Ally);
     assert!(!t.include_self);
-    assert_eq!(t.character_ids, [ContentId::from("ninja:hashirama_madara")]);
-    assert!(t.character_group_ids.is_empty());
-    // The reference is reserved for a future ninja: it is not a catalogue entity yet.
-    let seed = reference_catalogue().unwrap();
-    assert!(
-        seed.entities()
-            .iter()
-            .all(|e| e.id.0 != "ninja:hashirama_madara")
+    // Like Indra&Ashura's, the exact reference is the curated group, never a reserved ID or a name.
+    assert!(t.character_ids.is_empty());
+    assert_eq!(
+        t.character_group_ids,
+        [GroupId::from("group:ninja:hashirama_madara")]
+    );
+    let selectors: Value = serde_json::from_str(
+        &std::fs::read_to_string(root().join("data/reference/ninja-selectors.json")).unwrap(),
+    )
+    .unwrap();
+    let group = selectors["groups"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|g| g["id"] == "group:ninja:hashirama_madara")
+        .unwrap();
+    assert_eq!(
+        group["members"],
+        json!(["ninja:source_1351943486869344297"])
+    );
+    assert_eq!(group["membership_status"], "CONFIRMED");
+    // That one member is the Hashirama-Madara of the package, and carries the group.
+    let hm: Value = serde_json::from_str(
+        &std::fs::read_to_string(
+            root().join("data/intake/package/content/ninja_source_1351943486869344297.json"),
+        )
+        .unwrap(),
+    )
+    .unwrap();
+    assert_eq!(hm["name"], "Hashirama-Madara");
+    assert_eq!(
+        hm["character_group_ids"],
+        json!(["group:ninja:hashirama_madara"])
     );
     let notes = jigen()["notes"].to_string();
-    assert!(notes.contains("ninja:hashirama_madara") && notes.contains("not in the catalogue yet"));
+    assert!(
+        notes.contains("group:ninja:hashirama_madara")
+            && !notes.contains("not in the catalogue yet")
+    );
 }
 
 fn case(actors: Value, stage: &str) -> CalculationCase {
@@ -674,18 +702,28 @@ fn static_evaluation_applies_the_talent_only_and_never_executes_normal_attack_or
 }
 
 #[test]
-fn wedge_absorption_applies_only_to_the_reserved_character() {
+fn wedge_absorption_applies_only_to_the_hashirama_madara_group() {
+    let mut hm = actor(
+        "hm",
+        "A",
+        "ninja:source_1351943486869344297",
+        "ASSAULTER",
+        "NONE",
+    );
+    hm["character_group_ids"] = json!(["group:ninja:hashirama_madara"]);
     let actors = json!([
         actor("jigen", "A", "ninja:otsutsuki_jigen", "ASSAULTER", "NONE"),
-        actor("hm", "A", "ninja:hashirama_madara", "ASSAULTER", "NONE"),
-        actor("hashirama", "A", "ninja:hashirama", "ASSAULTER", "NONE"),
-        actor("madara", "A", "ninja:madara", "ASSAULTER", "NONE")
+        hm,
+        // The old reserved ID alone no longer matches anything: membership is structured.
+        actor("reserved", "A", "ninja:hashirama_madara", "SUPPORT", "NONE"),
+        actor("hashirama", "A", "ninja:hashirama", "SUPPORT", "NONE"),
+        actor("madara", "A", "ninja:madara", "VANGUARD", "NONE")
     ]);
     let base = evaluate_case(&root(), &case(actors.clone(), "BASE")).unwrap();
     assert_eq!(total(&base, "hm", "stat:avoid_injury"), 0.0);
     let aw1 = evaluate_case(&root(), &case(actors, "AW1")).unwrap();
     assert_eq!(total(&aw1, "hm", "stat:avoid_injury"), 20.0);
-    for other in ["jigen", "hashirama", "madara"] {
+    for other in ["jigen", "reserved", "hashirama", "madara"] {
         // Jigen's own avoid injury comes from his talent (+60); the others get nothing.
         let expected = if other == "jigen" { 60.0 } else { 0.0 };
         assert_eq!(total(&aw1, other, "stat:avoid_injury"), expected, "{other}");

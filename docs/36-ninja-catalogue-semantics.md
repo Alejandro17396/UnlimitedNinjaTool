@@ -67,3 +67,21 @@ immunities. Explicit skill modifiers in the confirmed Counter/Aid/gender familie
 duration; absent duration uses `Lifetime::Unspecified`, never a permanent lifetime. Sai's S.Block
 keeps its source's PvP condition. Miko Shion's S.Crit/S.Block damage-reduction identity is a
 separate review item. See [the second audit](reports/2026-10-05-segunda-tanda-ninjas.md).
+
+Static-clause pass (2026-10-06, before Strategic Profiles; package `2026.10.06-catalogue-fixes`):
+`When (this ninja is) in battle, ...` is the ordinary while-source-active aura (Kurotsuchi, Urashiki).
+`Born with X% a and Y% b` is a list of SELF modifiers: a passive own contribution while the Ninja is
+active, never a change to the definition's base attributes (user-confirmed); an item may only carry `(can exceed cap)`
+(`cap_policy: CAN_EXCEED_CAP`), any other parenthetical (Sai's PvE exclusion) keeps its own
+condition grammar. `All allies ignore X% enemy defenses` is team `stat:ignore_defense`.
+`Increases the <stat> of the lowest/highest hp ally` is one ranked ally (`LOWEST`/`HIGHEST`,
+`quantity 1`, `CURRENT_HP`): `static_blocker` keeps it out of totals and filters, never a team aura.
+The game's tie-break between allies with exactly the same lowest HP is unknown and deliberately not modelled
+(not assumed random); the capability itself is "+50 Avoid Injury to one lowest-HP ally".
+Resistance to Defense Shield is its own bearer stat `stat:defense_shield_resistance` with the
+declarative rule `mechanic:defense_shield_resistance`: it subtracts percentage points from the enemy
+P/S shield coefficient (70 - 25 = 45, never 70 x 0.75). User-confirmed (2026-10-06): sources stack
+additively (+25 and +25 = +50) and there is no floor at 0 (shield 20 - resistance 25 = -5). Shields are not
+executed by the engine yet; the rule documents the semantics for that implementation. Jigen's Wedge·Absorption targets `group:ninja:hashirama_madara`
+(the reserved `ninja:hashirama_madara` ID never matched the real Hashirama-Madara). Uchiha Sarada's
+AW1 was already `is_main_character` and unchanged.

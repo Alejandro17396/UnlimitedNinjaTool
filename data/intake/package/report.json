@@ -2449,7 +2449,7 @@
       "id": "ninja:source_1351938243528232992",
       "section": "TALENT",
       "title": "Yomotsu Hirasaka",
-      "static_effects": 13,
+      "static_effects": 15,
       "source_retained": true,
       "permanent_stat_clauses_pending": [],
       "permanent_fragments_pending": []
@@ -2563,7 +2563,7 @@
       "id": "ninja:source_1351946726608736328",
       "section": "TALENT",
       "title": "Lava Release",
-      "static_effects": 7,
+      "static_effects": 10,
       "source_retained": true,
       "permanent_stat_clauses_pending": [],
       "permanent_fragments_pending": []
@@ -2914,7 +2914,7 @@
       "id": "ninja:source_1351948016864722954",
       "section": "TALENT",
       "title": "TALENT",
-      "static_effects": 11,
+      "static_effects": 13,
       "source_retained": true,
       "permanent_stat_clauses_pending": [],
       "permanent_fragments_pending": []
@@ -3267,7 +3267,7 @@
       "id": "ninja:source_1351944401437462682",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1: Chakra Transfer",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
       "permanent_stat_clauses_pending": [],
       "permanent_fragments_pending": []
@@ -3496,7 +3496,7 @@
       "id": "ninja:source_1351945614606205018",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
       "permanent_stat_clauses_pending": [],
       "permanent_fragments_pending": []
@@ -3523,7 +3523,7 @@
       "id": "ninja:source_1351945792109412412",
       "section": "TALENT_AWAKENING",
       "title": "Talent Awakening 1: Insect Bite",
-      "static_effects": 0,
+      "static_effects": 1,
       "source_retained": true,
       "permanent_stat_clauses_pending": [],
       "permanent_fragments_pending": []
@@ -3606,7 +3606,7 @@
       "id": "ninja:source_1383018124906860677",
       "section": "TALENT",
       "title": "Eight Waves of Needles",
-      "static_effects": 15,
+      "static_effects": 16,
       "source_retained": true,
       "permanent_stat_clauses_pending": [],
       "permanent_fragments_pending": []
@@ -3633,7 +3633,7 @@
       "id": "ninja:source_1394654274012840076",
       "section": "TALENT",
       "title": "Four Symbols Sea: Reverse Four Symbols Sealing",
-      "static_effects": 16,
+      "static_effects": 17,
       "source_retained": true,
       "permanent_stat_clauses_pending": [],
       "permanent_fragments_pending": []
@@ -3669,7 +3669,7 @@
       "id": "ninja:source_1407337625219764324",
       "section": "TALENT",
       "title": "Talent: Ink Flush",
-      "static_effects": 14,
+      "static_effects": 15,
       "source_retained": true,
       "permanent_stat_clauses_pending": [],
       "permanent_fragments_pending": []
@@ -3977,11 +3977,9 @@
       "id": "ninja:source_1535242673688944792",
       "section": "TALENT",
       "title": "Yamata no Jutsu",
-      "static_effects": 15,
+      "static_effects": 16,
       "source_retained": true,
-      "permanent_stat_clauses_pending": [
-        "Increases the avoid injury of the lowest hp ally by 50%."
-      ],
+      "permanent_stat_clauses_pending": [],
       "permanent_fragments_pending": []
     },
     {

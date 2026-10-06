@@ -314,8 +314,31 @@ def parse(text, stats):
         return [({'side':'SELF','selection':'ALL'}, [modify('stat:resistance_to_ignore_defense',float(own_resistance[1]),text)])], []
     event = attacked_event(text)
     if event: return parse(event['permanent'], stats)
-    born = re.fullmatch(r'Born with (\d+(?:\.\d+)?)%\s+(s\.\s*(?:crit|block))\.?',text,re.I)
-    if born: return parse(f'Increases self {born[2]} by {born[1]}%.',stats)
+    # 'Born with' states the bearer's own permanent values: SELF modifiers. An item may
+    # only carry an explicit cap permission; any other parenthetical (a PvE exclusion)
+    # is a condition and stays with its own grammar.
+    born = re.fullmatch(r'Born with (.+?)\.?', text, re.I)
+    if born:
+        items = [re.fullmatch(r'(\d+(?:\.\d+)?)%\s+([^()]+?)(\s*\(can exceed cap\))?', item.strip(), re.I)
+                 for item in re.split(r',\s*(?:and\s+)?|\s+and\s+(?=\d)', born[1])]
+        if all(items):
+            return parse(' '.join(f'Increases self {m[2]} by {m[1]}%{m[3] or ""}.' for m in items), stats)
+    # 'When (this ninja is) in battle' restates the while-source-active lifetime of a
+    # talent aura; it is neither an event nor a scenario condition.
+    in_battle = re.match(r'When (?:this ninja is )?in battle,\s*', text, re.I)
+    if in_battle: return parse(text[in_battle.end():], stats)
+    ignore = re.fullmatch(r'All allies ignore (\d+(?:\.\d+)?)% enemy defenses\.?', text, re.I)
+    if ignore: return parse(f"Increases all allies' ignore defense by {ignore[1]}%.", stats)
+    own_stat = re.fullmatch(r'Self (.+?) by (\d+(?:\.\d+)?)%\.?', text, re.I)
+    if own_stat and own_stat[1].lower() in stat_labels(stats):
+        return parse(f'Increases self {own_stat[1]} by {own_stat[2]}%.', stats)
+    # One ally chosen by an HP ranking: a single-target, never a team aura.
+    ranked = re.fullmatch(r'Increases the (.+?) of the (lowest|highest) hp ally by (\d+(?:\.\d+)?)%\.?', text, re.I)
+    ranked_ids = stat_labels(stats).get(ranked[1].lower()) if ranked else None
+    if ranked_ids:
+        target = {'side': 'ALLY', 'selection': ranked[2].upper(), 'include_self': True,
+                  'quantity': 1, 'ranking_key': 'CURRENT_HP'}
+        return [(target, [modify(sid, float(ranked[3]), text) for sid in ranked_ids])], []
     if DYNAMIC.search(text):
         return [], [text] if re.search(r'\b(?:immune\s+to|gains?\s+immunity\s+to)\b',text,re.I) else []
     if re.match(r'^immune\s+(?:to\b|control\b)', text, re.I):

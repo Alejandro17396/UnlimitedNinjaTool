@@ -142,6 +142,56 @@
         "source_text": "Increases self agility, chakra, and force (60%), 86% speed, 70% damage rate, and 60% avoid injury."
       },
       {
+        "id": "effect:intake:ninja_source_1351938243528232992:427bbb31fa58060e:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:speed",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 112.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "When in battle, increases all allies' speed by 112%, and damage rate by 30%."
+      },
+      {
+        "id": "effect:intake:ninja_source_1351938243528232992:51de77b1656497c2:1",
+        "trigger": "ALWAYS",
+        "resolution_timing": "IMMEDIATE",
+        "lifetime": {
+          "type": "WHILE_SOURCE_ACTIVE"
+        },
+        "target": {
+          "side": "ALLY",
+          "selection": "ALL",
+          "include_self": true
+        },
+        "conditions": [],
+        "actions": [
+          {
+            "type": "MODIFY_STAT",
+            "stat_id": "stat:damage_rate",
+            "operation": "ADD_PERCENT_POINTS",
+            "value": 30.0,
+            "stacking_rule": "ADDITIVE"
+          }
+        ],
+        "calculation_support": "FULL",
+        "source_text": "When in battle, increases all allies' speed by 112%, and damage rate by 30%."
+      },
+      {
         "id": "effect:intake:ninja_source_1351938243528232992:06c91fa49067d78e:1",
         "trigger": "ALWAYS",
         "resolution_timing": "IMMEDIATE",
