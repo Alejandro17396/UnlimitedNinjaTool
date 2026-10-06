@@ -1378,6 +1378,153 @@ test(
 );
 
 test(
+  "real desktop: Game Data Manager Drafts (Import JSON, edit, validate, preview, cancel) write nothing",
+  { timeout: 240_000 },
+  async () => {
+    const data = join(suite, "game-data-drafts");
+    const app = await start(data, "game-data-drafts");
+    try {
+      const page = app.page;
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      const files = async () => [
+        await readFile(join(data, "catalogue.sqlite")),
+        await readFile(join(data, "user-data.sqlite")),
+      ];
+      const before = await files();
+      const tab = (name) =>
+        page
+          .getByRole("tablist", { name: "Game data" })
+          .getByRole("tab", { name, exact: true })
+          .click();
+      const status = page.getByTestId("draft-status");
+      await page
+        .getByRole("button", { name: "Manage Game Data", exact: true })
+        .click();
+
+      // 1. An AI produced a canonical Ninja document: import it as a Draft.
+      const natsu = JSON.parse(
+        await readFile(
+          join(root, "data/examples/ninjas/natsu_dragneel.json"),
+          "utf8",
+        ),
+      );
+      const ai = { ...natsu, id: "ninja:custom:ai_natsu", name: "AI Natsu" };
+      await tab("Ninjas");
+      await page.getByRole("button", { name: "Import JSON" }).click();
+      await page.getByLabel("JSON to import").fill(JSON.stringify(ai, null, 2));
+      await page
+        .getByRole("button", { name: "Create Draft from JSON" })
+        .click();
+      await expect(page.getByText("Draft · New · Ninja")).toBeVisible();
+      await expect(status).toHaveText(/Has warnings|Ready/);
+      // 2. The form shows it; change a value there.
+      const name = page.getByLabel("Name", { exact: true });
+      await expect(name).toHaveValue("AI Natsu");
+      await name.fill("AI Natsu Prime");
+      await expect(status).toHaveText("Not validated");
+      // 3. The JSON follows without losing anything.
+      await page.getByRole("tab", { name: "JSON" }).click();
+      const json = JSON.parse(
+        await page.getByLabel("Draft document (JSON)").inputValue(),
+      );
+      assert.equal(json.name, "AI Natsu Prime");
+      assert.deepEqual(
+        { ...json, name: ai.name },
+        ai,
+        "every other field is the imported one",
+      );
+      // 4. Validate and Preview: the Draft, rendered by the Library view.
+      await page.getByRole("button", { name: "Validate", exact: true }).click();
+      await expect(status).toHaveText(/Has warnings|Ready/);
+      await page.getByRole("tab", { name: "Preview" }).click();
+      await expect(
+        page.getByText("New definition ninja:custom:ai_natsu."),
+      ).toBeVisible();
+      await expect(
+        page
+          .getByRole("region", { name: "Preview", exact: true })
+          .getByRole("heading", { name: "AI Natsu Prime" }),
+      ).toBeVisible();
+      // 5. Cancel: confirmed, discarded.
+      await page.getByRole("button", { name: "Close Draft" }).click();
+      await page.getByRole("button", { name: "Discard changes" }).click();
+      await expect(page.getByText("Draft · New · Ninja")).toHaveCount(0);
+
+      // An Edit opened and left as it is means no change at all (canonical round-trip).
+      await page
+        .getByRole("button", { name: /Natsu Dragneel/ })
+        .last()
+        .click();
+      await page.getByRole("button", { name: "Edit Draft" }).click();
+      await expect(status).toHaveText("No changes");
+      await page.getByRole("tab", { name: "Preview" }).click();
+      await expect(page.getByTestId("no-changes")).toBeVisible();
+      await expect(page.getByTestId("impact-line")).toContainText(
+        "0 Collections",
+      );
+      await page.getByRole("button", { name: "Close Draft" }).click();
+
+      // Equipment: a Duplicate gets new identities and pending images; Accessories: a New Draft.
+      await tab("Equipment");
+      await page
+        .getByRole("button", { name: /Izanami/ })
+        .last()
+        .click();
+      await page.getByRole("button", { name: "Duplicate Draft" }).click();
+      await expect(
+        page.getByText("Draft · Duplicate · Equipment set"),
+      ).toBeVisible();
+      await expect(status).toHaveText(/Has warnings|Ready/);
+      await page.getByRole("tab", { name: "Preview" }).click();
+      await expect(
+        page.getByText(/New definition equipment_set:custom:izanami_copy/),
+      ).toBeVisible();
+      await expect(
+        page.getByText("Pending (no image yet)").first(),
+      ).toBeVisible();
+      await page.getByRole("button", { name: "Close Draft" }).click();
+      // View opens the entry read-only in its Library list; the tool keeps its tab.
+      await page.getByRole("button", { name: "View", exact: true }).click();
+      await expect(
+        page.getByRole("heading", { name: "Izanami" }),
+      ).toBeVisible();
+      await page
+        .getByRole("button", { name: "Manage Game Data", exact: true })
+        .click();
+      await tab("Accessories");
+      await page.getByRole("button", { name: "New Draft" }).click();
+      await expect(page.getByText("Draft · New · Accessory set")).toBeVisible();
+      await expect(status).toHaveText(/Has warnings|Ready/);
+      await page.getByRole("button", { name: "Close Draft" }).click();
+
+      // Nothing was written: same files, same revision, same Ninja in the Library.
+      assert.deepEqual(await files(), before);
+      await tab("Audit");
+      await expect(page.getByTestId("audit-catalogue")).toContainText(
+        "unlimited-ninja-reference@0.6.0+r1",
+      );
+      await page
+        .locator("aside")
+        .getByRole("navigation")
+        .getByRole("button", { name: /Ninjas$/ })
+        .click();
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      await expect(page.getByRole("button", { name: /AI Natsu/ })).toHaveCount(
+        0,
+      );
+      assert.deepEqual(await files(), before);
+      assert.deepEqual(app.errors, []);
+    } finally {
+      await app.close();
+    }
+  },
+);
+
+test(
   "real desktop renders corrupted SQLite without replacing it",
   { timeout: 90_000 },
   async () => {

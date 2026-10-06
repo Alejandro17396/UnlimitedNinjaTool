@@ -200,19 +200,20 @@ it("offers no action that could change game data", async () => {
   render(<GameDataManager onOpenInLibrary={() => {}} />);
   await screen.findByText("4 of 4 findings");
   const names = screen.getAllByRole("button").map((b) => b.textContent ?? "");
+  // Drafts can be made (Edit, Import), never applied: see GameDataDrafts.test.tsx.
   for (const forbidden of [
     /fix/i,
-    /edit/i,
     /delete/i,
     /archive/i,
+    /restore/i,
     /apply/i,
-    /import/i,
     /export/i,
     /save/i,
+    /update pack/i,
   ])
     expect(names.filter((n) => forbidden.test(n))).toEqual([]);
-  expect(screen.getByText(/never changes the catalogue/)).toBeVisible();
-  // The only command it ever sends is the Audit.
+  expect(screen.getByText(/Nothing here changes the catalogue/)).toBeVisible();
+  // Opening the tool only audits.
   expect(new Set(mockInvoke.mock.calls.map(([command]) => command))).toEqual(
     new Set(["audit_catalogue"]),
   );

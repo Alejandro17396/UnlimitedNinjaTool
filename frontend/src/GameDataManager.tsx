@@ -1,9 +1,20 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import type { Category } from "./api";
-import { errorMessage } from "./api";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type Dispatch,
+  type SetStateAction,
+} from "react";
+import type { Category, Summary } from "./api";
+import { api, errorMessage } from "./api";
+import { DraftEditor, openSession, type DraftSession } from "./DraftEditor";
 import {
   gameDataApi,
   type AuditReport,
+  type Draft,
+  type DraftKind,
+  type DraftVocabulary,
   type Finding,
   type IssueScope,
   type Severity,
@@ -330,19 +341,397 @@ function FindingDetail({
   );
 }
 
-/** Tools / Manage Game Data. In this version it only audits: it has no way to change any data. */
+export type GameDataTab = "AUDIT" | Category;
+const tabs: GameDataTab[] = ["AUDIT", "Ninjas", "Equipment", "Accessories"];
+const kindOf: Record<Category, DraftKind> = {
+  Ninjas: "ninja_definition",
+  Equipment: "equipment_set_definition",
+  Accessories: "accessory_set_definition",
+};
+/** What the Game Data Manager keeps while the user is elsewhere in the application (memory only:
+ * a Draft is never persisted and is lost when the application closes). */
+export interface GameDataSession {
+  tab: GameDataTab;
+  draft: DraftSession | null;
+  query: Record<Category, string>;
+  selected: Record<Category, string>;
+}
+export const emptyGameDataSession: GameDataSession = {
+  tab: "AUDIT",
+  draft: null,
+  query: { Ninjas: "", Equipment: "", Accessories: "" },
+  selected: { Ninjas: "", Equipment: "", Accessories: "" },
+};
+
+/** The text of a file the user chose, read in memory (nothing is copied anywhere). */
+function readFile(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result ?? ""));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsText(file);
+  });
+}
+
+function ImportPanel({
+  onDraft,
+  onCancel,
+}: {
+  onDraft: (draft: Draft) => void;
+  onCancel: () => void;
+}) {
+  const [text, setText] = useState("");
+  const [label, setLabel] = useState<string | null>(null);
+  const [issues, setIssues] = useState<Finding[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const run = async () => {
+    setBusy(true);
+    setError("");
+    try {
+      const outcome = await gameDataApi.importDraft(text, label);
+      if (outcome.draft) onDraft(outcome.draft);
+      else setIssues(outcome.issues);
+    } catch (e) {
+      setError(errorMessage(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <section className="gdm-import" aria-label={t("gdImportTitle")}>
+      <h3>{t("gdImportTitle")}</h3>
+      <p className="muted">{t("gdImportHelp")}</p>
+      <label className="gdf-field">
+        {t("gdImportFile")}
+        <input
+          type="file"
+          accept=".json,application/json"
+          onChange={async (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            setText(await readFile(file));
+            setLabel(file.name);
+            setIssues([]);
+          }}
+        />
+      </label>
+      {label && (
+        <p className="muted">{tf("gdImportFileLoaded", { name: label })}</p>
+      )}
+      <label className="gdf-field">
+        {t("gdImportText")}
+        <textarea
+          className="gdd-json-text"
+          spellCheck={false}
+          value={text}
+          onChange={(e) => {
+            setText(e.target.value);
+            setIssues([]);
+          }}
+        />
+      </label>
+      {issues.length > 0 && (
+        <div className="error" role="alert">
+          <p>{t("gdImportRefused")}</p>
+          <ul>
+            {issues.map((issue, i) => (
+              <li key={i}>
+                <code>{issue.code}</code> {issue.message}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {error && (
+        <div className="error" role="alert">
+          {error}
+        </div>
+      )}
+      <div className="gdm-toolbar">
+        <button
+          className="primary"
+          disabled={busy || !text.trim()}
+          onClick={() => void run()}
+        >
+          {t("gdImportRun")}
+        </button>
+        <button onClick={onCancel}>{t("gdCancel")}</button>
+      </div>
+    </section>
+  );
+}
+
+function CatalogueTab({
+  category,
+  query,
+  selected,
+  onQuery,
+  onSelect,
+  onOpen,
+  onView,
+}: {
+  category: Category;
+  query: string;
+  selected: string;
+  onQuery: (query: string) => void;
+  onSelect: (id: string) => void;
+  onOpen: (open: () => Promise<Draft>) => void;
+  /** View = the entry's read-only detail in its Library list (the Audit's navigation). */
+  onView: (category: Category, contentId: string) => void;
+}) {
+  const [rows, setRows] = useState<Summary[]>();
+  const [error, setError] = useState("");
+  const [attempt, setAttempt] = useState(0);
+  const [importing, setImporting] = useState(false);
+  useEffect(() => {
+    let current = true;
+    setRows(undefined);
+    setError("");
+    api
+      .list(category)
+      .then((list) => current && setRows(list))
+      .catch((e) => current && setError(errorMessage(e)));
+    return () => {
+      current = false;
+    };
+  }, [category, attempt]);
+  const needle = query.trim().toLocaleLowerCase();
+  const visible = (rows ?? []).filter(
+    (row) =>
+      !needle ||
+      row.name.toLocaleLowerCase().includes(needle) ||
+      row.id.toLocaleLowerCase().includes(needle),
+  );
+  const chosen = rows?.find((row) => row.id === selected);
+  return (
+    <section className="gdm-catalogue-tab" aria-label={category}>
+      <div className="gdm-toolbar">
+        <h2>{t(`gdTab${category}` as MessageKey)}</h2>
+        <div className="gdm-actions">
+          <button
+            onClick={() => onOpen(() => gameDataApi.newDraft(kindOf[category]))}
+          >
+            {t("gdNewDraft")}
+          </button>
+          <button onClick={() => setImporting(true)}>
+            {t("gdImportJson")}
+          </button>
+        </div>
+      </div>
+      {importing && (
+        <ImportPanel
+          onDraft={(draft) => {
+            setImporting(false);
+            onOpen(async () => draft);
+          }}
+          onCancel={() => setImporting(false)}
+        />
+      )}
+      {error && (
+        <div className="error" role="alert">
+          <p>{error}</p>
+          <button onClick={() => setAttempt((a) => a + 1)}>{t("retry")}</button>
+        </div>
+      )}
+      <label className="gdf-field gdm-search">
+        {t("gdListSearch")}
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => onQuery(e.target.value)}
+        />
+      </label>
+      {!rows && !error && (
+        <p role="status" className="muted">
+          {t("gdListLoading")}
+        </p>
+      )}
+      {rows && (
+        <>
+          <p className="count" role="status">
+            {tf("gdListCount", { shown: visible.length, total: rows.length })}
+          </p>
+          <div className="gdm-body">
+            {visible.length === 0 ? (
+              <p className="empty">{t("gdListEmpty")}</p>
+            ) : (
+              <ul
+                className="gdm-list gdm-entries"
+                aria-label={t(`gdTab${category}` as MessageKey)}
+              >
+                {visible.map((row) => (
+                  <li key={row.id}>
+                    <button
+                      aria-pressed={selected === row.id}
+                      onClick={() => onSelect(row.id)}
+                    >
+                      <span className="gdm-line">
+                        <strong>{row.name}</strong>
+                        <small>{row.id}</small>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <aside className="gdm-detail" aria-label={t("gdDetail")}>
+              {chosen ? (
+                <>
+                  <strong>{chosen.name}</strong>
+                  <p>
+                    <code>{chosen.id}</code>
+                  </p>
+                  <div className="gdm-actions">
+                    <button onClick={() => onView(category, chosen.id)}>
+                      {t("gdView")}
+                    </button>
+                    <button
+                      onClick={() =>
+                        onOpen(() => gameDataApi.editDraft(chosen.id))
+                      }
+                    >
+                      {t("gdEditDraft")}
+                    </button>
+                    <button
+                      onClick={() =>
+                        onOpen(() => gameDataApi.duplicateDraft(chosen.id))
+                      }
+                    >
+                      {t("gdDuplicateDraft")}
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <span className="muted">{t("gdChooseEntry")}</span>
+              )}
+            </aside>
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
+
+/** Tools / Manage Game Data: the Audit, and Drafts of Ninjas, Equipment and Accessory sets (New,
+ * Edit, Duplicate, Import JSON; validated and previewed). Nothing here can change game data:
+ * there is no Apply, Delete, Archive or Restore. */
 export function GameDataManager({
   onOpenInLibrary,
+  session: shared,
+  setSession: setShared,
 }: {
   onOpenInLibrary: (category: Category, contentId: string) => void;
+  session?: GameDataSession;
+  setSession?: Dispatch<SetStateAction<GameDataSession>>;
 }) {
+  const [local, setLocal] = useState(emptyGameDataSession);
+  const session = shared ?? local;
+  const setSession = setShared ?? setLocal;
+  const [vocabulary, setVocabulary] = useState<DraftVocabulary>();
+  const [opening, setOpening] = useState(false);
+  const [error, setError] = useState("");
+  const setDraft: Dispatch<SetStateAction<DraftSession | null>> = useCallback(
+    (action) =>
+      setSession((s) => ({
+        ...s,
+        draft: typeof action === "function" ? action(s.draft) : action,
+      })),
+    [setSession],
+  );
+  // The form's closed vocabularies, read once a Draft is open.
+  useEffect(() => {
+    if (!session.draft || vocabulary) return;
+    gameDataApi
+      .vocabulary()
+      .then(setVocabulary)
+      .catch((e) => setError(errorMessage(e)));
+  }, [session.draft, vocabulary]);
+  const open = async (make: () => Promise<Draft>) => {
+    setOpening(true);
+    setError("");
+    try {
+      const draft = await make();
+      setSession((s) => ({ ...s, draft: openSession(draft) }));
+    } catch (e) {
+      setError(errorMessage(e));
+    } finally {
+      setOpening(false);
+    }
+  };
   return (
     <section className="gdm" aria-label={t("gdTitle")}>
       <span className="eyebrow">{t("gdEyebrow")}</span>
       <h1>{t("gdTitle")}</h1>
       <p className="gdm-intro">{t("gdIntro")}</p>
       <p className="notice">{t("gdReadOnly")}</p>
-      <Audit onOpenInLibrary={onOpenInLibrary} />
+      {error && (
+        <div className="error" role="alert">
+          {error}
+        </div>
+      )}
+      {session.draft ? (
+        <DraftEditor
+          session={session.draft}
+          setSession={setDraft}
+          vocabulary={vocabulary}
+          onClose={() => setDraft(null)}
+        />
+      ) : (
+        <>
+          <div
+            className="detail-tabs gdm-tabs"
+            role="tablist"
+            aria-label={t("gdTabs")}
+          >
+            {tabs.map((tab) => (
+              <button
+                key={tab}
+                role="tab"
+                aria-selected={session.tab === tab}
+                onClick={() => setSession((s) => ({ ...s, tab }))}
+              >
+                {t(
+                  tab === "AUDIT"
+                    ? "gdTabAudit"
+                    : (`gdTab${tab}` as MessageKey),
+                )}
+              </button>
+            ))}
+          </div>
+          {opening && (
+            <p role="status" className="muted">
+              {t("gdOpening")}
+            </p>
+          )}
+          {session.tab === "AUDIT" ? (
+            <Audit onOpenInLibrary={onOpenInLibrary} />
+          ) : (
+            <CatalogueTab
+              key={session.tab}
+              category={session.tab}
+              query={session.query[session.tab]}
+              selected={session.selected[session.tab]}
+              onQuery={(query) =>
+                setSession((s) =>
+                  s.tab === "AUDIT"
+                    ? s
+                    : { ...s, query: { ...s.query, [s.tab]: query } },
+                )
+              }
+              onSelect={(id) =>
+                setSession((s) =>
+                  s.tab === "AUDIT"
+                    ? s
+                    : { ...s, selected: { ...s.selected, [s.tab]: id } },
+                )
+              }
+              onOpen={(make) => void open(make)}
+              onView={onOpenInLibrary}
+            />
+          )}
+        </>
+      )}
     </section>
   );
 }

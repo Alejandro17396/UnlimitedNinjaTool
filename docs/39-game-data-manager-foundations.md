@@ -225,7 +225,9 @@ as the same definition and is a fixed point. It differs from the stored text onl
 writes as `null`**, all accepted by the schema: `MODIFY_STAT.cap_policy` (2 826), `ADD_IMMUNITY.value`
 (380), `EquipmentPiece.weapon_kind` on non-weapons (290). It was deliberately not changed: package updates
 compare and write with it. **TODO (Draft milestone)**: a Draft keeps the stored/imported text verbatim
-(ADR-015) and must not write those nulls when it produces a new document.
+(ADR-015) and must not write those nulls when it produces a new document. *Resolved by the Draft milestone:
+see [docs/40](40-game-data-manager-drafts.md) §6 (canonical round-trip definition, tested on all 196
+real definitions).*
 
 ## 10. Product decisions already fixed
 

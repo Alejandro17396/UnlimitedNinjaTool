@@ -3947,3 +3947,273 @@ button.primary:hover:not(:disabled) {
   font-size: 12px;
   color: #bac5d4;
 }
+/* Game Data Manager: catalogue tabs and Drafts (second milestone). */
+.gdm-tabs {
+  margin-top: 20px;
+}
+.gdm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gdm-search {
+  max-width: 420px;
+  margin-top: 12px;
+}
+.gdm-import {
+  border: 1px solid #303845;
+  border-radius: 7px;
+  padding: 16px;
+  margin: 14px 0;
+  background: #161b23;
+}
+.gdd {
+  margin-top: 16px;
+}
+.gdd-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.gdd-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 12px;
+}
+.gdd-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gdd-status {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid #35404e;
+}
+.gdd-status-ready,
+.gdd-status-no_changes {
+  color: #8fc79a;
+}
+.gdd-status-has_warnings,
+.gdd-status-stale_revision {
+  color: #e8c27a;
+}
+.gdd-status-invalid {
+  color: #ef9a8e;
+}
+.gdd-status-not_validated {
+  color: #8c98a8;
+}
+.gdd-confirm,
+.gdd-stale {
+  border: 1px solid #6d5a33;
+  border-radius: 7px;
+  padding: 12px 16px;
+  margin: 10px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+}
+.gdd-confirm p,
+.gdd-stale p {
+  flex-basis: 100%;
+  margin: 0;
+}
+.gdd-issue {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  border: 1px solid #303845;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+.gdd-message {
+  color: #bac5d4;
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+.gdd-json-text {
+  width: 100%;
+  min-height: 420px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  background: #11151c;
+  color: #e4e8ee;
+  border: 1px solid #35404e;
+  border-radius: 6px;
+  padding: 10px;
+}
+.gdd-json-text[aria-invalid="true"] {
+  border-color: #e48b7f;
+}
+.gdd-preview section {
+  margin: 16px 0;
+}
+.gdd-diff {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.gdd-diff th,
+.gdd-diff td {
+  text-align: left;
+  border-bottom: 1px solid #303845;
+  padding: 6px 8px;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.gdd-added td:last-child {
+  color: #8fc79a;
+}
+.gdd-removed td:nth-child(2) {
+  color: #ef9a8e;
+}
+.gdd-media,
+.gdd-impact {
+  font-size: 12px;
+  display: grid;
+  gap: 4px;
+}
+.gdd-visual {
+  border-top: 1px solid #303845;
+  padding-top: 12px;
+}
+.gdd-document {
+  max-height: 420px;
+  overflow: auto;
+  font-size: 11px;
+  white-space: pre-wrap;
+}
+.gdf {
+  display: grid;
+  gap: 14px;
+  margin-top: 12px;
+}
+.gdf-section {
+  border: 1px solid #303845;
+  border-radius: 7px;
+  padding: 12px 16px;
+  display: grid;
+  gap: 10px;
+}
+.gdf-section legend {
+  font-weight: 600;
+  padding: 0 6px;
+}
+.gdf-field {
+  display: grid;
+  gap: 4px;
+  font-size: 11px;
+  color: #a5aebc;
+}
+.gdf-field input,
+.gdf-field select,
+.gdf-field textarea {
+  background: #171c24;
+  border: 1px solid #35404e;
+  color: #f1f3f6;
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.gdf-field input[readonly],
+.gdf-field select:disabled {
+  opacity: 0.6;
+}
+.gdf-field input[aria-invalid="true"] {
+  border-color: #e48b7f;
+}
+.gdf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+.gdf-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: end;
+}
+.gdf-attributes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+.gdf-attribute {
+  display: grid;
+  gap: 6px;
+}
+.gdf-check {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+}
+.gdf-roles {
+  border: none;
+  padding: 0;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: #a5aebc;
+}
+.gdf-skill,
+.gdf-piece,
+.gdf-bonus {
+  border-top: 1px solid #262d38;
+  padding-top: 10px;
+  display: grid;
+  gap: 8px;
+}
+.gdf-piece h5 {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #a5aebc;
+}
+.gdf-stats {
+  display: grid;
+  gap: 6px;
+}
+.gdf-site h4 {
+  margin: 6px 0;
+  font-size: 13px;
+}
+.gdf-effect {
+  border: 1px solid #303845;
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 8px;
+  display: grid;
+  gap: 8px;
+}
+.gdf-advanced {
+  background: #13171d;
+  font-size: 12px;
+}
+.gdf-action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: end;
+  border-left: 2px solid #35404e;
+  padding-left: 10px;
+}
+.gdf-note {
+  font-size: 12px;
+  margin: 0;
+}
+.gdf button {
+  justify-self: start;
+}
+.gdf-grid .gdf-check {
+  align-self: center;
+}
