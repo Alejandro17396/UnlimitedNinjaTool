@@ -354,6 +354,9 @@ export interface EquipmentBuild extends BuildCommon {
 }
 export const equipmentBuilderApi = {
   options: () => invoke<EquipmentOptions>("get_equipment_builder_options"),
+  /** Only the filter options (scopes, stages, stats): the Library does not need the pieces. */
+  semanticOptions: () =>
+    invoke<SemanticOptions>("get_equipment_semantic_options"),
   evaluate: (loadout: EquipmentLoadout) =>
     invoke<EquipmentBuild>("evaluate_equipment_build", { loadout }),
   /** The scope of an Equipment query is its threshold (2, 4 or 6). */
@@ -693,6 +696,9 @@ export interface AccessoryBuild extends BuildCommon {
 }
 export const accessoryBuilderApi = {
   options: () => invoke<AccessoryOptions>("get_accessory_builder_options"),
+  /** Only the filter options (scopes, stages, stats): the Library does not need the pieces. */
+  semanticOptions: () =>
+    invoke<SemanticOptions>("get_accessory_semantic_options"),
   evaluate: (loadout: AccessoryLoadout) =>
     invoke<AccessoryBuild>("evaluate_accessory_build", { loadout }),
   /** One independent filter group per scope (a pair family or `FULL_SET`). */

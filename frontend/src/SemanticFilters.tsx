@@ -22,6 +22,7 @@ import type {
 } from "./api";
 import { t, tf } from "./i18n";
 import { DetailsPopover } from "./ItemDetailsPopover";
+import { useAppliedState, type Persisted } from "./useAppliedState";
 import { useEvaluation } from "./useEvaluation";
 
 /**
@@ -45,8 +46,9 @@ export const MAX_CHIPS = 3;
 export function useSemanticFilter(
   options: SemanticOptions | undefined,
   run: (query: SemanticQuery) => Promise<SemanticResult>,
+  persist?: Persisted<SemanticQuery>,
 ) {
-  const [applied, setApplied] = useState<SemanticQuery>();
+  const [applied, setApplied] = useAppliedState(persist);
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   // Only the newest request may publish: a late answer to an older query is dropped.
@@ -68,12 +70,11 @@ export function useSemanticFilter(
       setApplied(query);
       setOpen(false);
     },
-    removeCriterion: (index: number) =>
-      setApplied((q) => {
-        if (!q) return q;
-        const criteria = q.criteria.filter((_, i) => i !== index);
-        return criteria.length ? { ...q, criteria } : undefined;
-      }),
+    removeCriterion: (index: number) => {
+      if (!applied) return;
+      const criteria = applied.criteria.filter((_, i) => i !== index);
+      setApplied(criteria.length ? { ...applied, criteria } : undefined);
+    },
     clear: () => setApplied(undefined),
     result,
     pending: applied !== undefined && evaluation.pending,

@@ -2048,9 +2048,7 @@ test(
         .click();
       const full = group("Full Set / 8-piece");
       await expect(full.getByLabel("Results")).toHaveCount(0);
-      await full
-        .getByLabel("Aggregation")
-        .selectOption({ label: "Cumulative" });
+      await full.getByLabel("Evaluation").selectOption("CUMULATIVE");
       await full
         .getByLabel("Full Set Stat 1")
         .selectOption({ label: "CC Resistance" });
@@ -2070,8 +2068,8 @@ test(
       // The 8-piece bonus alone gives only 5, so bonus only finds nothing.
       await summary(alib).getByRole("button", { name: "Edit filters" }).click();
       await group("Full Set / 8-piece")
-        .getByLabel("Aggregation")
-        .selectOption({ label: "Bonus only" });
+        .getByLabel("Evaluation")
+        .selectOption("BONUS_ONLY");
       await drawer.getByRole("button", { name: "Apply" }).click();
       await expect(summary(alib)).toContainText("0 matching full sets");
       await summary(alib).getByRole("button", { name: "Clear all" }).click();
@@ -3173,7 +3171,6 @@ test(
         drawer.getByRole("group", { name: `Static effect ${n}`, exact: true });
       await row(1).getByLabel("Target 1").selectOption("SELF");
       await row(1).getByLabel("Stat 1").selectOption("stat:control_resistance");
-      await row(1).getByLabel("Comparator 1").selectOption("GTE");
       await row(1).getByLabel("Value 1").fill("50");
       const apply = drawer.getByRole("button", { name: "Apply filters" });
       // Apply collapses the editor so the answer is in view; the summary reopens it.
@@ -3195,12 +3192,12 @@ test(
       await expect(drawer.getByText("1 results")).toBeVisible();
       assert.deepEqual(await listed(), ["Natsu Dragneel"]);
 
-      // Enemies: debuffs are negative. Every awakening is searched on its own.
+      // Enemies are reduced: "Reduce Attack by at least 30%" is LTE -30 for Rust. Every awakening
+      // is searched on its own.
       await edit();
       await row(1).getByLabel("Target 1").selectOption("ENEMY");
       await row(1).getByLabel("Stat 1").selectOption("stat:attack");
-      await row(1).getByLabel("Comparator 1").selectOption("LTE");
-      await row(1).getByLabel("Value 1").fill("-30");
+      await row(1).getByLabel("Value 1").fill("30");
       await apply.click();
       await expect(drawer.getByText("4 results")).toBeVisible();
       await expect(
@@ -4483,6 +4480,124 @@ test(
         loaded.getByRole("button", { name: /^Member \d: / }),
       ).toHaveCount(3);
       await expect(page.getByText("Unsaved changes")).toHaveCount(0);
+      assert.deepEqual(app.errors, []);
+    } finally {
+      await app.close().catch(() => undefined);
+    }
+  },
+);
+
+test(
+  "real desktop: Library and Collection candidates filter by static effects, keep the filters while navigating and never touch a Collection",
+  { timeout: 240_000 },
+  async () => {
+    const data = join(suite, "library-filters");
+    const app = await start(data, "library-filters");
+    try {
+      const page = app.page;
+      const nav = (name) =>
+        page
+          .locator("aside")
+          .getByRole("navigation")
+          .getByRole("button", { name: new RegExp(`${name}$`) })
+          .click();
+      const ninjas = page.getByRole("region", { name: "Ninjas", exact: true });
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      await expect(ninjas).toContainText("4 results");
+
+      // Role is a typed simple filter; the static effect is Rust's answer; both narrow the list.
+      await page.getByLabel("Role", { exact: true }).selectOption("SUPPORT");
+      await expect(ninjas).toContainText(/\d results/);
+      const supporters = await ninjas.locator("li").count();
+      assert.ok(supporters < 4);
+      await page.getByLabel("Role", { exact: true }).selectOption("");
+      await page.getByRole("button", { name: "Advanced filters" }).click();
+      await page.getByRole("button", { name: "Add static effect" }).click();
+      await page.getByLabel("Stat 1", { exact: true }).selectOption({
+        label: "CC Resistance",
+      });
+      await page.getByLabel("Amount 1").selectOption("ANY");
+      await page.getByRole("button", { name: "Apply filters" }).click();
+      await expect(
+        page.getByText("Self · Increase CC Resistance (any amount)"),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: /Otsutsuki Jigen/ }),
+      ).toBeVisible();
+      const filtered = await ninjas.locator("li").count();
+      assert.ok(filtered >= 1 && filtered <= 4);
+
+      // Navigating away and back keeps the filters; Clear all removes them at once.
+      await nav("Equipment");
+      await expect(page.getByRole("button", { name: /Izanami/ })).toBeVisible();
+      await nav("Ninjas");
+      await expect(
+        page.getByText("Self · Increase CC Resistance (any amount)"),
+      ).toBeVisible();
+      assert.equal(await ninjas.locator("li").count(), filtered);
+      await page.getByRole("button", { name: /^Clear all filters/ }).click();
+      await expect(ninjas).toContainText("4 results");
+
+      // Equipment: the Builder's semantic query over the Library's sets.
+      await nav("Equipment");
+      const equipment = page.getByRole("region", {
+        name: "Equipment",
+        exact: true,
+      });
+      await expect(equipment).toContainText("3 results");
+      await page.getByRole("button", { name: "Advanced filters" }).click();
+      await page.getByLabel("Scope", { exact: true }).selectOption("6");
+      await page
+        .getByLabel("Stat 1", { exact: true })
+        .selectOption({ label: "Attack" });
+      await page.getByLabel("Value 1", { exact: true }).fill("41");
+      await page.getByRole("button", { name: "Apply", exact: true }).click();
+      await expect(equipment).toContainText("1 results");
+      await expect(page.getByRole("button", { name: /Izanami/ })).toBeVisible();
+      await expect(page.getByText(/Matches at/).first()).toBeVisible();
+
+      // Collections: the filter narrows the candidates, never the members.
+      await nav("Collections");
+      await page.getByRole("tab", { name: "Equipment" }).click();
+      await page.getByRole("button", { name: "New Collection" }).click();
+      await page.getByLabel("Name", { exact: true }).fill("Filtered pool");
+      await page.getByRole("button", { name: "Create", exact: true }).click();
+      await expect(
+        page.getByRole("heading", { name: "Filtered pool" }),
+      ).toBeVisible();
+      await page
+        .getByRole("button", { name: "Add Yin-Yang", exact: true })
+        .click();
+      await page.getByRole("button", { name: "Advanced filters" }).click();
+      await page.getByLabel("Scope", { exact: true }).selectOption("6");
+      await page
+        .getByLabel("Stat 1", { exact: true })
+        .selectOption({ label: "Attack" });
+      await page.getByLabel("Value 1", { exact: true }).fill("41");
+      await page.getByRole("button", { name: "Apply", exact: true }).click();
+      await expect(
+        page.getByRole("button", { name: "Add Izanami", exact: true }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: "Add Iron Will", exact: true }),
+      ).toHaveCount(0);
+      // The member Yin-Yang does not match and is still a member.
+      await expect(
+        page.getByRole("button", { name: "Remove Yin-Yang", exact: true }),
+      ).toBeVisible();
+      await nav("Ninjas");
+      await nav("Collections");
+      await page.getByRole("tab", { name: "Equipment" }).click();
+      await page.getByRole("button", { name: /Filtered pool/ }).click();
+      await expect(
+        page.getByRole("button", { name: /^Clear all filters/ }),
+      ).toBeVisible();
+      await page.getByRole("button", { name: /^Clear all filters/ }).click();
+      await expect(
+        page.getByRole("button", { name: "Add Iron Will", exact: true }),
+      ).toBeVisible();
       assert.deepEqual(app.errors, []);
     } finally {
       await app.close().catch(() => undefined);

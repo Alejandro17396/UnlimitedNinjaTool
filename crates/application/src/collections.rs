@@ -221,6 +221,10 @@ pub struct CandidateEntityDto {
     pub portrait_id: Option<String>,
     /// `Support · Ninjutsu` for a Ninja, `6 pieces` for a set.
     pub detail: String,
+    /// Typed `Role` / `Combat Type` of a Ninja (`SUPPORT`, `GENJUTSU`...), as the Library lists
+    /// them; the picker's simple filters use these, never the display text. Absent for sets.
+    pub role_code: Option<String>,
+    pub combat_type_code: Option<String>,
     /// Registered stages in progression order (empty for Ninjas).
     pub stages: Vec<String>,
 }
@@ -244,6 +248,8 @@ pub fn catalogue_entities(
                 .flatten()
                 .collect::<Vec<_>>()
                 .join(" \u{b7} "),
+                role_code: Some(enum_text(&n.role)),
+                combat_type_code: n.combat_type.as_ref().map(enum_text),
                 stages: vec![],
             })
             .collect(),
@@ -255,6 +261,8 @@ pub fn catalogue_entities(
                     name: d.name.clone(),
                     portrait_id: None,
                     detail: format!("{} pieces", d.pieces.len()),
+                    role_code: None,
+                    combat_type_code: None,
                     stages: stage_labels(&engine::equipment_pool::registered_stages(d)?),
                 })
             })
@@ -267,6 +275,8 @@ pub fn catalogue_entities(
                     name: d.name.clone(),
                     portrait_id: None,
                     detail: format!("{} pieces", d.pieces.len()),
+                    role_code: None,
+                    combat_type_code: None,
                     stages: stage_labels(&engine::accessory_pool::registered_stages(d)?),
                 })
             })

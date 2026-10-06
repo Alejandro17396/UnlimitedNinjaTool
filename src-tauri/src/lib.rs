@@ -22,6 +22,7 @@ mod formation;
 mod generators;
 #[cfg(test)]
 mod integrity;
+mod library_filters;
 mod media;
 mod repair;
 mod snapshot;
@@ -343,49 +344,7 @@ async fn evaluate_ninja_build(
     })
     .await
 }
-#[tauri::command]
-async fn filter_equipment_sets(
-    state: tauri::State<'_, DesktopState>,
-    query: application::semantic_filter::EquipmentSemanticQuery,
-) -> Result<application::semantic_filter::SemanticResultDto, ApiError> {
-    blocking(state.inner().clone(), move |r| {
-        application::semantic_filter::query_equipment_sets(r, &query).map_err(ApiError::from_read)
-    })
-    .await
-}
-#[tauri::command]
-async fn filter_accessory_sets(
-    state: tauri::State<'_, DesktopState>,
-    query: application::semantic_filter::AccessorySemanticQuery,
-) -> Result<application::semantic_filter::AccessorySemanticResultDto, ApiError> {
-    blocking(state.inner().clone(), move |r| {
-        application::semantic_filter::query_accessory_sets(r, &query).map_err(ApiError::from_read)
-    })
-    .await
-}
-
 // The Equipment and Accessory Generator options, with their searches, live in `generators`.
-
-/// Advanced Filters of the Ninja selector (M7): read-only, static information only.
-#[tauri::command]
-async fn get_ninja_filter_options(
-    state: tauri::State<'_, DesktopState>,
-) -> Result<application::ninja_filter::NinjaFilterOptionsDto, ApiError> {
-    blocking(state.inner().clone(), |r| {
-        application::ninja_filter::ninja_filter_options(r).map_err(ApiError::from_read)
-    })
-    .await
-}
-#[tauri::command]
-async fn filter_ninjas(
-    state: tauri::State<'_, DesktopState>,
-    query: application::ninja_filter::NinjaSemanticQuery,
-) -> Result<application::ninja_filter::NinjaFilterResultDto, ApiError> {
-    blocking(state.inner().clone(), move |r| {
-        application::ninja_filter::query_ninjas(r, &query).map_err(ApiError::from_read)
-    })
-    .await
-}
 
 /// Work that reads the catalogue (to validate references) and reads or writes user data. The lock
 /// order is always catalogue first, user data second; the catalogue is only ever read.
@@ -805,8 +764,10 @@ pub fn run() {
             evaluate_equipment_build,
             get_accessory_builder_options,
             evaluate_accessory_build,
-            filter_equipment_sets,
-            filter_accessory_sets,
+            library_filters::get_equipment_semantic_options,
+            library_filters::get_accessory_semantic_options,
+            library_filters::filter_equipment_sets,
+            library_filters::filter_accessory_sets,
             generators::get_equipment_generator_options,
             generators::maximize_ninja_stat,
             generators::start_equipment_search,
@@ -816,8 +777,8 @@ pub fn run() {
             generators::start_accessory_search,
             generators::get_accessory_search_page,
             generators::list_accessory_profile_variants,
-            get_ninja_filter_options,
-            filter_ninjas,
+            library_filters::get_ninja_filter_options,
+            library_filters::filter_ninjas,
             get_ninja_options,
             get_resolved_ninja,
             evaluate_ninja_build,

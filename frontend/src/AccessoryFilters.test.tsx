@@ -460,10 +460,10 @@ it("Full Set has no pair projection choice and always projects eight pieces", as
   await openDrawer(user);
   const full = await addScope(user, "Full Set / 8-piece", "1");
   expect(within(full).queryByLabelText("Results")).toBeNull();
-  expect(within(full).getByLabelText("Aggregation")).toBeInTheDocument();
+  expect(within(full).getByLabelText("Evaluation")).toBeInTheDocument();
   await user.selectOptions(
-    within(full).getByLabelText("Aggregation"),
-    "Cumulative",
+    within(full).getByLabelText("Evaluation"),
+    "CUMULATIVE",
   );
   await applyAndWait(user, "1 matching full set · 8 visible pieces");
   expect(queries()[0].groups[0]).toMatchObject({

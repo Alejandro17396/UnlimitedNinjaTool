@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   accessoryGeneratorApi,
   api,
@@ -25,6 +25,15 @@ import {
 } from "./EquipmentGenerator";
 import { useGeneratorSearch } from "./generatorSearch";
 import { t } from "./i18n";
+import {
+  LibraryFilterBar,
+  ReasonLines,
+  domainOf,
+  summaryFacets,
+  useFilterSession,
+  useLibraryFilter,
+  type FilterSession,
+} from "./libraryFilters";
 import { FormationBuilder } from "./FormationBuilder";
 import { emptyFormationSession } from "./formationSession";
 import { NinjaBuilder, emptyNinjaSession } from "./NinjaBuilder";
@@ -238,14 +247,26 @@ function Catalogue({
   category,
   session,
   update,
+  filters,
 }: {
   category: Category;
   session: CatalogueSession;
   update: (category: Category, patch: Partial<CatalogueSession>) => void;
+  /** Applied filters of the three lists: they outlive this view like the search and the page. */
+  filters: FilterSession;
 }) {
   const { rows, selected, query, page } = session;
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
+  const filter = useLibraryFilter(domainOf[category], filters);
+  const facets = useMemo(() => summaryFacets(rows ?? []), [rows]);
+  // A different set of filters is a different list: it starts again from its first page.
+  const lastFilters = useRef(filter.signature);
+  useEffect(() => {
+    if (lastFilters.current === filter.signature) return;
+    lastFilters.current = filter.signature;
+    update(category, { page: 0 });
+  }, [filter.signature, category, update]);
   useEffect(() => {
     if (rows !== undefined) return;
     let current = true;
@@ -262,9 +283,14 @@ function Catalogue({
       current = false;
     };
   }, [category, rows, attempt, update]);
-  const filtered = (rows ?? []).filter((row) =>
-    row.name.toLocaleLowerCase().includes(query.toLocaleLowerCase().trim()),
+  // Name, simple facets and the advanced query narrow the list together (AND).
+  const filtered = (rows ?? []).filter(
+    (row) =>
+      row.name.toLocaleLowerCase().includes(query.toLocaleLowerCase().trim()) &&
+      filter.facetsAllow(row.role_code, row.combat_type_code) &&
+      filter.allows(row.id),
   );
+  const explanation = selected ? filter.explanation(selected) : null;
   const pages = Math.max(1, Math.ceil(filtered.length / cataloguePageSize));
   const currentPage = Math.min(page, pages - 1);
   const visible = filtered.slice(
@@ -287,12 +313,17 @@ function Catalogue({
               update(category, { query: e.target.value, page: 0 })
             }
           />
+          <LibraryFilterBar
+            filter={filter}
+            roles={facets.roles}
+            combats={facets.combats}
+          />
         </div>
         {error ? (
           <ErrorBox message={error} retry={() => setAttempt((a) => a + 1)} />
         ) : !rows ? (
           <p role="status">{t("loading")}</p>
-        ) : (
+        ) : !filter.ready || filter.error ? null : (
           <>
             <p className="count" role="status">
               {filtered.length} {t("results")}
@@ -316,6 +347,7 @@ function Catalogue({
                           .filter(Boolean)
                           .join(" · ")}
                       </small>
+                      <ReasonLines lines={filter.reasons(row.id)} />
                     </span>
                     <span aria-hidden="true">›</span>
                   </button>
@@ -357,11 +389,19 @@ function Catalogue({
         aria-label={t("definition")}
       >
         {selected ? (
-          <EntityDetail
-            key={`${category}-${selected}`}
-            category={category}
-            id={selected}
-          />
+          <>
+            {explanation && (
+              <details className="section library-explain">
+                <summary>{t("lfExplainTitle")}</summary>
+                {explanation}
+              </details>
+            )}
+            <EntityDetail
+              key={`${category}-${selected}`}
+              category={category}
+              id={selected}
+            />
+          </>
         ) : (
           <div className="welcome">
             <span className="seal" aria-hidden="true">
@@ -529,6 +569,10 @@ export default function App() {
     emptyNinjaGeneratorSession,
   );
   const ninjaSearch = useNinjaGenerator(setNinjaGeneratorSession);
+  // Library and Collection-picker filters: application state kept while the user navigates, never
+  // saved. They are query data only; a Collection never stores them.
+  const libraryFilters = useFilterSession();
+  const collectionFilters = useFilterSession();
   // The generator keeps its criteria and results for the session too. Opening a result copies it
   // into the Equipment Builder's draft; nothing stays linked to the search.
   const [generatorSession, setGeneratorSession] = useState(
@@ -703,7 +747,7 @@ export default function App() {
             onChange={setAccessoryLoadout}
           />
         ) : view === "Collections" ? (
-          <Collections />
+          <Collections filters={collectionFilters} />
         ) : view === "Evaluator" ? (
           <Evaluator />
         ) : (
@@ -712,6 +756,7 @@ export default function App() {
             category={view}
             session={catalogues[view]}
             update={updateCatalogue}
+            filters={libraryFilters}
           />
         )}
       </main>

@@ -53,6 +53,9 @@ export interface CandidateEntity {
   name: string;
   portrait_id: string | null;
   detail: string;
+  /** Typed Role / Combat Type of a Ninja (the picker's simple filters); null for sets. */
+  role_code: string | null;
+  combat_type_code: string | null;
   /** Registered stages in progression order (empty for Ninjas). */
   stages: string[];
 }

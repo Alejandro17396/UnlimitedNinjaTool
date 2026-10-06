@@ -23,6 +23,7 @@ import {
   validNumber,
   type DraftCriterion,
 } from "./SemanticFilters";
+import { useAppliedState, type Persisted } from "./useAppliedState";
 import { useEvaluation } from "./useEvaluation";
 
 /**
@@ -39,8 +40,9 @@ const pieceKey = (setId: string, pieceId: string) => `${setId}|${pieceId}`;
 export function useAccessoryFilter(
   options: SemanticOptions | undefined,
   run: (query: AccessoryQuery) => Promise<AccessoryFilterResult>,
+  persist?: Persisted<AccessoryQuery>,
 ) {
-  const [applied, setApplied] = useState<AccessoryQuery>();
+  const [applied, setApplied] = useAppliedState(persist);
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   // Only the newest request may publish: a late answer to an older query is dropped.
@@ -58,6 +60,13 @@ export function useAccessoryFilter(
         : undefined,
     [result],
   );
+  const sets = useMemo(
+    () =>
+      result
+        ? new Set(result.groups.flatMap((g) => g.matches.map((m) => m.set_id)))
+        : undefined,
+    [result],
+  );
   return {
     options: options ?? NO_OPTIONS,
     applied,
@@ -69,12 +78,11 @@ export function useAccessoryFilter(
       setApplied(query);
       setOpen(false);
     },
-    removeGroup: (scope: string) =>
-      setApplied((q) => {
-        if (!q) return q;
-        const groups = q.groups.filter((g) => g.scope !== scope);
-        return groups.length ? { groups } : undefined;
-      }),
+    removeGroup: (scope: string) => {
+      if (!applied) return;
+      const groups = applied.groups.filter((g) => g.scope !== scope);
+      setApplied(groups.length ? { groups } : undefined);
+    },
     clear: () => setApplied(undefined),
     result,
     pending: applied !== undefined && evaluation.pending,
@@ -83,6 +91,11 @@ export function useAccessoryFilter(
     /** Candidates are known only once Rust answers: until then nothing is hidden. */
     allows: (setId: string, pieceId: string) =>
       !reasons || reasons.has(pieceKey(setId, pieceId)),
+    /**
+     * Whether a SET is listed: it matched in at least one filter group (the groups are united,
+     * exactly as for the pieces of the Builder). Sets are kept until Rust answers.
+     */
+    allowsSet: (setId: string) => !sets || sets.has(setId),
     reasonsFor: (setId: string, pieceId: string): PieceReason[] =>
       reasons?.get(pieceKey(setId, pieceId)) ?? [],
     matchFor: (scope: string, setId: string): AccessoryGroupMatch | undefined =>
@@ -95,14 +108,18 @@ export type AccessoryFilter = ReturnType<typeof useAccessoryFilter>;
 
 const scopeOf = (options: SemanticOptions, id: string) =>
   options.scopes.find((s) => s.id === id);
+// Only the full set has a choice here: its 8-piece bonus alone, or the whole set's total.
 const aggregationText = (a: Aggregation) =>
-  t(a === "CUMULATIVE" ? "sfCumulative" : "sfBonusOnly");
+  t(a === "CUMULATIVE" ? "sfaCumulativeShort" : "sfaSpecificShort");
 const stageText = (options: SemanticOptions, stage: string | null) =>
   options.stages.find((s) => s.stage === stage)?.label ??
   stage ??
   t("sfAnyStage");
 /** `Force pair · Any registered stage · Match ALL · Matching pair` */
-function groupHeadline(options: SemanticOptions, g: AccessoryFilterGroup) {
+export function groupHeadline(
+  options: SemanticOptions,
+  g: AccessoryFilterGroup,
+) {
   const scope = scopeOf(options, g.scope);
   return [
     scope?.label ?? g.scope,
@@ -184,13 +201,32 @@ function toQuery(
 
 export function AccessoryFiltersDrawer({
   filter,
+  showProjection = true,
+  intro,
 }: {
   filter: AccessoryFilter;
+  /**
+   * Which pieces of a matching set are shown matters to the Builder's Library only. Where whole
+   * sets are listed it is hidden, and the groups ask for the entire matching set.
+   */
+  showProjection?: boolean;
+  /** Replaces the Builder wording of the introduction. */
+  intro?: string;
 }) {
   if (!filter.open) return null;
-  return <DrawerForm filter={filter} />;
+  return (
+    <DrawerForm filter={filter} showProjection={showProjection} intro={intro} />
+  );
 }
-function DrawerForm({ filter }: { filter: AccessoryFilter }) {
+function DrawerForm({
+  filter,
+  showProjection,
+  intro,
+}: {
+  filter: AccessoryFilter;
+  showProjection: boolean;
+  intro?: string;
+}) {
   const { options } = filter;
   const [draft, setDraft] = useState(() => draftFrom(options, filter.applied));
   const valid = draft.every(
@@ -226,7 +262,18 @@ function DrawerForm({ filter }: { filter: AccessoryFilter }) {
             className="primary"
             disabled={!valid}
             onClick={() =>
-              filter.apply(draft.length ? toQuery(options, draft) : undefined)
+              filter.apply(
+                draft.length
+                  ? toQuery(
+                      options,
+                      draft.map((g) =>
+                        showProjection
+                          ? g
+                          : { ...g, projection: "ENTIRE_MATCHING_SET" },
+                      ),
+                    )
+                  : undefined,
+              )
             }
           >
             {t("sfApply")}
@@ -234,7 +281,7 @@ function DrawerForm({ filter }: { filter: AccessoryFilter }) {
         </>
       }
     >
-      <p className="muted">{t("sfaIntro")}</p>
+      <p className="muted">{intro ?? t("sfaIntro")}</p>
       <div className="scope-adders" role="group" aria-label={t("sfScope")}>
         {options.scopes.map((s) => (
           <button
@@ -256,6 +303,7 @@ function DrawerForm({ filter }: { filter: AccessoryFilter }) {
             options={options}
             scope={scope}
             group={g}
+            showProjection={showProjection}
             onChange={(patch) => change(g.scope, patch)}
             onRemove={() => setDraft(draft.filter((x) => x.scope !== g.scope))}
           />
@@ -273,12 +321,14 @@ function GroupEditor({
   options,
   scope,
   group,
+  showProjection,
   onChange,
   onRemove,
 }: {
   options: SemanticOptions;
   scope: SemanticScope;
   group: DraftGroup;
+  showProjection: boolean;
   onChange: (patch: Partial<DraftGroup>) => void;
   onRemove: () => void;
 }) {
@@ -306,7 +356,7 @@ function GroupEditor({
         </select>
         {scope.aggregation && (
           <>
-            <label htmlFor={`${id}-aggregation`}>{t("sfAggregation")}</label>
+            <label htmlFor={`${id}-aggregation`}>{t("sfaEvaluate")}</label>
             <select
               id={`${id}-aggregation`}
               value={group.aggregation}
@@ -314,8 +364,8 @@ function GroupEditor({
                 onChange({ aggregation: e.target.value as Aggregation })
               }
             >
-              <option value="BONUS_ONLY">{t("sfBonusOnly")}</option>
-              <option value="CUMULATIVE">{t("sfCumulative")}</option>
+              <option value="CUMULATIVE">{t("sfaCumulativeFull")}</option>
+              <option value="BONUS_ONLY">{t("sfaSpecific")}</option>
             </select>
           </>
         )}
@@ -330,7 +380,7 @@ function GroupEditor({
           <option value="ALL">{t("sfMatchAll")}</option>
           <option value="ANY">{t("sfMatchAny")}</option>
         </select>
-        {scope.projection && (
+        {scope.projection && showProjection && (
           <>
             <label htmlFor={`${id}-projection`}>{t("sfaResults")}</label>
             <select
@@ -346,6 +396,7 @@ function GroupEditor({
           </>
         )}
       </div>
+      {scope.aggregation && <p className="muted">{t("sfaEvaluateNote")}</p>}
       <h4>{t("sfCriteria")}</h4>
       <CriteriaEditor
         options={options}

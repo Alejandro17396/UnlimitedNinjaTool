@@ -280,10 +280,7 @@ describe("static effects are target-aware", () => {
       within(drawer).getByLabelText("Stat 1"),
       "stat:control_resistance",
     );
-    await user.selectOptions(
-      within(drawer).getByLabelText("Comparator 1"),
-      "GTE",
-    );
+    // Increase / at least is the default: GTE for Rust.
     await user.type(within(drawer).getByLabelText("Value 1"), "50");
     await user.click(
       within(drawer).getByRole("button", { name: "Apply filters" }),
@@ -316,7 +313,9 @@ describe("static effects are target-aware", () => {
       name: "Applied advanced filters",
     });
     expect(
-      within(summary).getByText("Self · Control Resistance >= 50%"),
+      within(summary).getByText(
+        "Self · Increase Control Resistance by at least 50%",
+      ),
     ).toBeInTheDocument();
     expect(
       within(summary).getByText("2 Ninjas match the advanced filters"),
@@ -329,9 +328,13 @@ describe("static effects are target-aware", () => {
     await user.click(
       within(drawer).getByRole("button", { name: "Add static effect" }),
     );
-    await user.selectOptions(
-      within(drawer).getByLabelText("Target 1"),
-      "ALLY:FIRE",
+    await user.selectOptions(within(drawer).getByLabelText("Target 1"), "ALLY");
+    // The receiver Nature is chosen among the allies' own variants.
+    await user.click(
+      within(drawer).getByRole("checkbox", { name: "Allies · Fire" }),
+    );
+    await user.click(
+      within(drawer).getByRole("checkbox", { name: "All allies" }),
     );
     await user.type(within(drawer).getByLabelText("Value 1"), "20");
     await user.click(
@@ -471,11 +474,9 @@ describe("combining criteria and filters", () => {
       within(effect).getByLabelText("Target 1"),
       "ENEMY",
     );
-    await user.selectOptions(
-      within(effect).getByLabelText("Comparator 1"),
-      "LTE",
-    );
-    await user.type(within(effect).getByLabelText("Value 1"), "-15");
+    // Enemies are reduced by default: "Reduce Attack by at least 15%" is LTE -15.
+    expect(within(effect).getByLabelText("Direction 1")).toHaveValue("REDUCE");
+    await user.type(within(effect).getByLabelText("Value 1"), "15");
     await user.click(
       within(drawer).getByRole("button", { name: "Add static effect" }),
     );
@@ -712,13 +713,20 @@ describe("applied state", () => {
       within(drawer).getByLabelText("Target 1"),
       "ENEMY",
     );
-    await user.type(within(drawer).getByLabelText("Value 1"), "-30");
+    await user.type(within(drawer).getByLabelText("Value 1"), "30");
     await user.click(
       within(drawer).getByRole("button", { name: "Apply filters" }),
     );
     await waitFor(() => expect(calls("filter_ninjas")).toHaveLength(1));
+    expect(lastQuery().effects[0]).toMatchObject({
+      comparator: "LTE",
+      value: -30,
+    });
+    // The signed comparison is read back as the words it was written in.
     expect(within(drawer).getByLabelText("Target 1")).toHaveValue("ENEMY");
-    expect(within(drawer).getByLabelText("Value 1")).toHaveValue(-30);
+    expect(within(drawer).getByLabelText("Direction 1")).toHaveValue("REDUCE");
+    expect(within(drawer).getByLabelText("Amount 1")).toHaveValue("AT_LEAST");
+    expect(within(drawer).getByLabelText("Value 1")).toHaveValue(30);
     expect(
       within(drawer).getByText("Advanced filters · 1"),
     ).toBeInTheDocument();
@@ -917,6 +925,9 @@ describe("presenting a match", () => {
           },
         ],
       }),
-    ).toEqual(["Force (Growth) > 42", "Allies · Fire · Defense <= -5%"]);
+    ).toEqual([
+      "Force (Growth) > 42",
+      "Allies · Fire · Reduce Defense by at least 5%",
+    ]);
   });
 });

@@ -214,9 +214,7 @@ fn accessory_sets(snapshot: &CatalogueSnapshot) -> Vec<&AccessorySetDefinition> 
         })
         .collect()
 }
-pub(crate) fn equipment_semantic_options(
-    snapshot: &CatalogueSnapshot,
-) -> AppResult<SemanticOptionsDto> {
+pub fn equipment_semantic_options(snapshot: &CatalogueSnapshot) -> AppResult<SemanticOptionsDto> {
     let sets = equipment_sets(snapshot);
     let mut stages = BTreeSet::new();
     for d in &sets {
@@ -240,9 +238,7 @@ pub(crate) fn equipment_semantic_options(
         &snapshot.stats,
     ))
 }
-pub(crate) fn accessory_semantic_options(
-    snapshot: &CatalogueSnapshot,
-) -> AppResult<SemanticOptionsDto> {
+pub fn accessory_semantic_options(snapshot: &CatalogueSnapshot) -> AppResult<SemanticOptionsDto> {
     let sets = accessory_sets(snapshot);
     let mut stages = BTreeSet::new();
     for d in &sets {
@@ -352,7 +348,14 @@ pub fn query_equipment_sets(
     let snapshot = repository
         .snapshot()?
         .ok_or("Catalogue has not been imported")?;
-    let sets = equipment_sets(&snapshot);
+    query_equipment_sets_in(&snapshot, query)
+}
+/// The same query over a snapshot the caller already holds (no catalogue read).
+pub fn query_equipment_sets_in(
+    snapshot: &CatalogueSnapshot,
+    query: &EquipmentSemanticQuery,
+) -> AppResult<SemanticResultDto> {
+    let sets = equipment_sets(snapshot);
     let outcomes = semantic_filter_equipment(query, &sets, &snapshot.stats)?;
     let name = |id: &ContentId| {
         sets.iter()
@@ -441,7 +444,14 @@ pub fn query_accessory_sets(
     let snapshot = repository
         .snapshot()?
         .ok_or("Catalogue has not been imported")?;
-    let sets = accessory_sets(&snapshot);
+    query_accessory_sets_in(&snapshot, query)
+}
+/// The same query over a snapshot the caller already holds (no catalogue read).
+pub fn query_accessory_sets_in(
+    snapshot: &CatalogueSnapshot,
+    query: &AccessorySemanticQuery,
+) -> AppResult<AccessorySemanticResultDto> {
+    let sets = accessory_sets(snapshot);
     let outcomes = semantic_filter_accessories(query, &sets, &snapshot.stats)?;
     let name = |id: &ContentId| {
         sets.iter()

@@ -14,11 +14,11 @@ import {
   type NinjaFilterOptions,
   type NinjaMatch,
   type NinjaQuery,
-  type OpponentScope,
 } from "./api";
 import { t, tf } from "./i18n";
 import {
   COMPARATORS,
+  DrawerFrame,
   SYMBOL,
   defaultKind,
   kindFor,
@@ -26,6 +26,21 @@ import {
   statOf,
   validNumber,
 } from "./SemanticFilters";
+import {
+  FAMILIES,
+  commonStats,
+  expandBlock,
+  groupAtoms,
+  isMagnitudeKind,
+  lineText,
+  resolvedKind,
+  targetsOfFamily,
+  targetsText,
+  type Amount,
+  type Direction,
+  type Family,
+} from "./ninjaEffects";
+import { useAppliedState, type Persisted } from "./useAppliedState";
 import { useEvaluation } from "./useEvaluation";
 
 /**
@@ -41,11 +56,12 @@ const MAX_CHIPS = 4;
 /** Reason lines shown under a Ninja before the rest collapse. */
 export const MAX_REASON_LINES = 3;
 
-export function useNinjaFilter() {
+export function useNinjaFilter(persist?: Persisted<NinjaQuery>) {
   const [options, setOptions] = useState<NinjaFilterOptions>();
   const [optionsError, setOptionsError] = useState("");
-  const [applied, setApplied] = useState<NinjaQuery>();
+  const [applied, setApplied] = useAppliedState(persist);
   const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
   const requested = useRef(false);
   const live = useRef(true);
   useEffect(() => {
@@ -69,6 +85,10 @@ export function useNinjaFilter() {
         if (live.current) setOptionsError(errorMessage(e));
       });
   }, []);
+  // A query that outlived the view (kept by the caller) needs the options to be read again.
+  useEffect(() => {
+    if (applied) loadOptions();
+  }, [applied, loadOptions]);
   // Only the newest request may publish: a late answer to an older query is dropped.
   const evaluation = useEvaluation(applied, ninjaFilterApi.filter);
   const result = applied ? evaluation.result : undefined;
@@ -83,6 +103,8 @@ export function useNinjaFilter() {
     loadOptions,
     /** Whether the editor section is expanded; Apply collapses it so the answer is in view. */
     open,
+    /** Opener of the drawer variant: focus returns to it when the drawer closes. */
+    trigger,
     setOpen: (next: boolean) => {
       setOpen(next);
       if (next) loadOptions();
@@ -93,30 +115,28 @@ export function useNinjaFilter() {
       setOpen(false);
     },
     clear: () => setApplied(undefined),
-    removeAttribute: (index: number) =>
-      setApplied((q) => {
-        if (!q) return q;
-        const attributes = q.attributes.filter((_, i) => i !== index);
-        return attributes.length || q.effects.length || q.immunities?.length
-          ? { ...q, attributes }
-          : undefined;
-      }),
-    removeEffect: (index: number) =>
-      setApplied((q) => {
-        if (!q) return q;
-        const effects = q.effects.filter((_, i) => i !== index);
-        return effects.length || q.attributes.length || q.immunities?.length
-          ? { ...q, effects }
-          : undefined;
-      }),
-    removeImmunity: (index: number) =>
-      setApplied((q) => {
-        if (!q) return q;
-        const immunities = (q.immunities ?? []).filter((_, i) => i !== index);
-        return immunities.length || q.attributes.length || q.effects.length
-          ? { ...q, immunities }
-          : undefined;
-      }),
+    /** Removes the criteria a chip stands for (indices into the applied query's arrays). */
+    removeParts: (part: ChipRemoval) => {
+      const q = applied;
+      if (!q) return;
+      const attributes = q.attributes.filter(
+        (_, i) => !part.attributes.includes(i),
+      );
+      const effects = q.effects.filter((_, i) => !part.effects.includes(i));
+      const immunities = (q.immunities ?? []).filter(
+        (_, i) => !part.immunities.includes(i),
+      );
+      setApplied(
+        attributes.length || effects.length || immunities.length
+          ? {
+              ...q,
+              attributes,
+              effects,
+              ...(q.immunities ? { immunities } : {}),
+            }
+          : undefined,
+      );
+    },
     result,
     pending: applied !== undefined && evaluation.pending,
     error: applied ? evaluation.error : undefined,
@@ -138,14 +158,24 @@ interface DraftAttribute {
   comparator: Comparator;
   value: string;
 }
-interface DraftEffect {
+/** One effect of a block: what the targets receive. `value` is a non-negative amount unless SIGNED. */
+interface DraftLine {
   key: number;
-  /** `FilterTarget.id`: `SELF`, `ALLY`, `ALLY:FIRE`, `ENEMY`. */
-  target: string;
   stat_id: string;
   kind: string | null;
+  direction: Direction;
+  amount: Amount;
+  /** Only for the signed (advanced) direction. */
   comparator: Comparator;
   value: string;
+}
+/** Targets of one family times lines: it expands to the atoms Rust evaluates. */
+interface DraftBlock {
+  key: number;
+  family: Family;
+  /** `FilterTarget.id`s: `SELF`, `ALLY`, `ALLY:FIRE`, `ENEMY`, `ALLY:VS:ANY:EARTH`... */
+  targets: string[];
+  lines: DraftLine[];
 }
 interface Draft {
   immunities: string[];
@@ -153,24 +183,13 @@ interface Draft {
   stage: string;
   match_mode: MatchMode;
   attributes: DraftAttribute[];
-  effects: DraftEffect[];
+  blocks: DraftBlock[];
 }
-const targetId = (
-  side: string,
-  nature: string | null,
-  opponent?: OpponentScope | null,
-  gender?: string | null,
-) =>
-  (nature ? `${side}:${nature}` : side) +
-  (gender ? `:${gender}` : "") +
-  (opponent
-    ? `:VS:${opponent.role ?? "ANY"}:${opponent.nature ?? "ANY"}${opponent.gender ? `:${opponent.gender}` : ""}`
-    : "");
-/** Stats a target really receives, in the options' order. */
-function statsFor(options: NinjaFilterOptions, target: string) {
-  const ids = options.targets.find((x) => x.id === target)?.stat_ids ?? [];
-  return options.stats.filter((s) => ids.includes(s.stat_id));
-}
+const statsIn = (options: NinjaFilterOptions) => ({
+  scopes: [],
+  stages: options.stages,
+  stats: options.stats,
+});
 function blankAttribute(options: NinjaFilterOptions): DraftAttribute {
   return {
     key: newKey(),
@@ -180,25 +199,74 @@ function blankAttribute(options: NinjaFilterOptions): DraftAttribute {
     value: "",
   };
 }
-function blankEffect(options: NinjaFilterOptions): DraftEffect {
-  const target = options.targets[0]?.id ?? "";
-  const stat = statsFor(options, target)[0];
-  return {
+/** Contribution types that store a reduction as a positive magnitude cannot be "increased". */
+function allowedDirection(
+  options: NinjaFilterOptions,
+  line: Pick<DraftLine, "stat_id" | "kind" | "direction">,
+): Direction {
+  const stat = statOf(statsIn(options), line.stat_id);
+  return line.direction === "INCREASE" &&
+    isMagnitudeKind(resolvedKind(stat, line.kind)?.id)
+    ? "REDUCE"
+    : line.direction;
+}
+function blankLine(
+  options: NinjaFilterOptions,
+  family: Family,
+  targets: string[],
+): DraftLine {
+  const stat = commonStats(options, targets)[0];
+  const line: DraftLine = {
     key: newKey(),
-    target,
     stat_id: stat?.stat_id ?? "",
     kind: defaultKind(stat),
+    direction: family === "ENEMY" ? "REDUCE" : "INCREASE",
+    amount: "AT_LEAST",
     comparator: "GTE",
     value: "",
   };
+  return { ...line, direction: allowedDirection(options, line) };
 }
-function initialDraft(applied: NinjaQuery | undefined): Draft {
+function blankBlock(options: NinjaFilterOptions): DraftBlock {
+  const family =
+    FAMILIES.find((f) => targetsOfFamily(options, f).length) ?? "SELF";
+  const targets = targetsOfFamily(options, family)
+    .slice(0, 1)
+    .map((x) => x.id);
+  return {
+    key: newKey(),
+    family,
+    targets,
+    lines: [blankLine(options, family, targets)],
+  };
+}
+/** After the targets change: lines keep their stat when every target still receives it. */
+function reconcile(options: NinjaFilterOptions, block: DraftBlock): DraftBlock {
+  const stats = commonStats(options, block.targets);
+  return {
+    ...block,
+    lines: block.lines.map((line) => {
+      if (stats.some((s) => s.stat_id === line.stat_id)) return line;
+      const stat = stats[0];
+      const next = {
+        ...line,
+        stat_id: stat?.stat_id ?? "",
+        kind: defaultKind(stat),
+      };
+      return { ...next, direction: allowedDirection(options, next) };
+    }),
+  };
+}
+function initialDraft(
+  options: NinjaFilterOptions,
+  applied: NinjaQuery | undefined,
+): Draft {
   if (!applied)
     return {
       stage: "",
       match_mode: "ALL",
       attributes: [],
-      effects: [],
+      blocks: [],
       immunities: [],
     };
   return {
@@ -212,21 +280,40 @@ function initialDraft(applied: NinjaQuery | undefined): Draft {
       comparator: c.comparator,
       value: String(c.value),
     })),
-    effects: applied.effects.map((c) => ({
+    // The atoms of the applied query are the truth; the blocks are their deterministic grouping.
+    blocks: groupAtoms(options, applied.effects).map((b) => ({
       key: newKey(),
-      target: targetId(
-        c.target.side,
-        c.target.nature,
-        c.target.opponent,
-        c.target.gender,
-      ),
-      stat_id: c.stat_id,
-      kind: c.kind,
-      comparator: c.comparator,
-      value: String(c.value),
+      family: b.family,
+      targets: b.targets,
+      lines: b.lines.map(({ line }) => ({
+        key: newKey(),
+        stat_id: line.stat_id,
+        kind: line.kind,
+        direction: line.direction,
+        amount: line.amount,
+        comparator: line.comparator,
+        value:
+          line.amount === "ANY" && line.direction !== "SIGNED"
+            ? ""
+            : String(line.value),
+      })),
     })),
   };
 }
+const toLine = (l: DraftLine) => ({
+  line: {
+    stat_id: l.stat_id,
+    kind: l.kind,
+    direction: l.direction,
+    amount: l.amount,
+    comparator: l.comparator,
+    value: l.amount === "ANY" && l.direction !== "SIGNED" ? 0 : Number(l.value),
+  },
+});
+const expandDraft = (options: NinjaFilterOptions, draft: Draft) =>
+  draft.blocks.flatMap((b) =>
+    expandBlock(options, { targets: b.targets, lines: b.lines.map(toLine) }),
+  );
 function toQuery(options: NinjaFilterOptions, draft: Draft): NinjaQuery {
   return {
     ...(draft.immunities.length ? { immunities: draft.immunities } : {}),
@@ -238,59 +325,61 @@ function toQuery(options: NinjaFilterOptions, draft: Draft): NinjaQuery {
       comparator: c.comparator,
       value: Number(c.value),
     })),
-    effects: draft.effects.map((c) => {
-      const target = options.targets.find((x) => x.id === c.target);
-      return {
-        target: {
-          side: target?.side ?? "SELF",
-          nature: target?.nature ?? null,
-          ...(target?.opponent ? { opponent: target.opponent } : {}),
-          ...(target?.gender ? { gender: target.gender } : {}),
-        },
-        stat_id: c.stat_id,
-        kind: c.kind,
-        comparator: c.comparator,
-        value: Number(c.value),
-      };
-    }),
+    effects: expandDraft(options, draft),
   };
+}
+/** "At most" is two criteria that must BOTH hold, which only Match ALL can say. */
+const needsAll = (l: DraftLine) =>
+  l.direction !== "SIGNED" && l.amount === "AT_MOST";
+function lineValid(l: DraftLine, match: MatchMode) {
+  if (!l.stat_id) return false;
+  if (match === "ANY" && needsAll(l)) return false;
+  if (l.direction === "SIGNED") return validNumber(l.value);
+  return l.amount === "ANY" || (validNumber(l.value) && Number(l.value) >= 0);
 }
 
 // ---- Applied query, in words ------------------------------------------------------------------
 
 const measureText = (measure: "VALUE" | "GROWTH") =>
   t(measure === "VALUE" ? "nfMeasureValue" : "nfMeasureGrowth");
-/** `Power (Registered) >= 450000` and `Self · Control Resistance >= 50%`. */
-export function chipTexts(options: NinjaFilterOptions, query: NinjaQuery) {
+export interface ChipRemoval {
+  attributes: number[];
+  effects: number[];
+  immunities: number[];
+}
+export interface Chip {
+  text: string;
+  remove: ChipRemoval;
+}
+/**
+ * The applied criteria in words: `Force (Growth) > 42`, and for the static effects one chip per
+ * block line, such as `Allies · Earth, Water · Increase CC Resistance by at least 25%`. Each chip
+ * knows which criteria of the query it stands for.
+ */
+export function chipModel(
+  options: NinjaFilterOptions,
+  query: NinjaQuery,
+): Chip[] {
+  const none = { attributes: [], effects: [], immunities: [] };
   return [
-    ...query.attributes.map(
-      (c) =>
-        `${options.attributes.find((a) => a.code === c.attribute)?.label ?? c.attribute} (${measureText(c.measure)}) ${SYMBOL[c.comparator]} ${c.value}`,
+    ...query.attributes.map((c, index) => ({
+      text: `${options.attributes.find((a) => a.code === c.attribute)?.label ?? c.attribute} (${measureText(c.measure)}) ${SYMBOL[c.comparator]} ${c.value}`,
+      remove: { ...none, attributes: [index] },
+    })),
+    ...groupAtoms(options, query.effects).flatMap((block) =>
+      block.lines.map(({ line, atoms }) => ({
+        text: `${targetsText(options, block.targets)} · ${lineText(options, line, SYMBOL)}`,
+        remove: { ...none, effects: atoms },
+      })),
     ),
-    ...query.effects.map((c) => {
-      const target = options.targets.find(
-        (x) =>
-          x.id ===
-          targetId(
-            c.target.side,
-            c.target.nature,
-            c.target.opponent,
-            c.target.gender,
-          ),
-      );
-      const stat = statOf(
-        { scopes: [], stages: options.stages, stats: options.stats },
-        c.stat_id,
-      );
-      const unit = kindFor(stat, c.kind)?.unit ?? "";
-      return `${target?.label ?? c.target.side} · ${stat?.label ?? c.stat_id} ${SYMBOL[c.comparator]} ${c.value}${unit}`;
-    }),
-    ...(query.immunities ?? []).map(
-      (id) =>
-        `${t("nfImmuneTo")} ${options.immunities?.find((i) => i.code === id)?.label ?? id}`,
-    ),
+    ...(query.immunities ?? []).map((id, index) => ({
+      text: `${t("nfImmuneTo")} ${options.immunities?.find((i) => i.code === id)?.label ?? id}`,
+      remove: { ...none, immunities: [index] },
+    })),
   ];
 }
+export const chipTexts = (options: NinjaFilterOptions, query: NinjaQuery) =>
+  chipModel(options, query).map((c) => c.text);
 
 /**
  * Why a Ninja is listed: what it gives, as Rust computed it. Awakenings that show the same thing
@@ -328,19 +417,16 @@ export function matchReasons(match: NinjaMatch, applied: NinjaQuery): string[] {
   return lines;
 }
 
+/** Number of criteria of a query: own stats, static effects and immunities. */
+export const criteriaCount = (query: NinjaQuery | undefined) =>
+  (query?.attributes.length ?? 0) +
+  (query?.effects.length ?? 0) +
+  (query?.immunities?.length ?? 0);
 /** The applied filters between the simple ones and the list, visible with the section closed. */
 export function NinjaFilterSummary({ filter }: { filter: NinjaFilter }) {
   const { applied, options } = filter;
   if (!applied || !options) return null;
-  const chips = chipTexts(options, applied);
-  const remove = (index: number) =>
-    index < applied.attributes.length
-      ? filter.removeAttribute(index)
-      : index < applied.attributes.length + applied.effects.length
-        ? filter.removeEffect(index - applied.attributes.length)
-        : filter.removeImmunity(
-            index - applied.attributes.length - applied.effects.length,
-          );
+  const chips = chipModel(options, applied);
   const shown = chips.slice(0, MAX_CHIPS);
   const hidden = chips.length - shown.length;
   const stage =
@@ -357,13 +443,13 @@ export function NinjaFilterSummary({ filter }: { filter: NinjaFilter }) {
         </strong>
       </p>
       <ul className="chips">
-        {shown.map((text, index) => (
-          <li key={`${text}-${index}`} className="chip">
-            <span>{text}</span>
+        {shown.map((chip, index) => (
+          <li key={`${chip.text}-${index}`} className="chip">
+            <span>{chip.text}</span>
             <button
               type="button"
-              aria-label={tf("nfRemoveChip", { chip: text })}
-              onClick={() => remove(index)}
+              aria-label={tf("nfRemoveChip", { chip: chip.text })}
+              onClick={() => filter.removeParts(chip.remove)}
             >
               ×
             </button>
@@ -415,10 +501,7 @@ export function NinjaAdvancedFilters({ filter }: { filter: NinjaFilter }) {
   useEffect(() => {
     if (filter.open) section.current?.scrollIntoView?.({ block: "nearest" });
   }, [filter.open]);
-  const count =
-    (filter.applied?.attributes.length ?? 0) +
-    (filter.applied?.effects.length ?? 0) +
-    (filter.applied?.immunities?.length ?? 0);
+  const count = criteriaCount(filter.applied);
   return (
     <details
       ref={section}
@@ -455,6 +538,41 @@ export function NinjaAdvancedFilters({ filter }: { filter: NinjaFilter }) {
   );
 }
 
+/**
+ * The same editor as a side drawer, for the Library and the Collection pickers, where the list
+ * pane is too narrow for rows of four or five controls. The query it builds is the Selector's.
+ */
+export function NinjaFiltersDrawer({ filter }: { filter: NinjaFilter }) {
+  if (!filter.open) return null;
+  return (
+    <DrawerFrame
+      className="ninja-selector"
+      trigger={filter.trigger}
+      onClose={() => filter.setOpen(false)}
+    >
+      {filter.optionsError && (
+        <div role="alert" className="error">
+          {filter.optionsError}{" "}
+          <button type="button" onClick={filter.loadOptions}>
+            {t("retry")}
+          </button>
+        </div>
+      )}
+      {!filter.options && !filter.optionsError && (
+        <p role="status">{t("nfLoading")}</p>
+      )}
+      {filter.options && (
+        <AdvancedForm
+          options={filter.options}
+          applied={filter.applied}
+          onApply={filter.apply}
+          onClear={filter.clear}
+        />
+      )}
+    </DrawerFrame>
+  );
+}
+
 function AdvancedForm({
   options,
   applied,
@@ -467,25 +585,43 @@ function AdvancedForm({
   onClear: () => void;
 }) {
   const id = useId();
-  const [draft, setDraft] = useState(() => initialDraft(applied));
+  const [draft, setDraft] = useState(() => initialDraft(options, applied));
   const change = (patch: Partial<Draft>) => setDraft({ ...draft, ...patch });
-  const rows =
-    draft.attributes.length + draft.effects.length + draft.immunities.length;
+  const lines = draft.blocks.reduce((sum, b) => sum + b.lines.length, 0);
+  const rows = draft.attributes.length + lines + draft.immunities.length;
+  const atomCount = expandDraft(options, draft).length;
+  const blocksValid = draft.blocks.every(
+    (b) =>
+      b.targets.length > 0 &&
+      b.lines.length > 0 &&
+      b.lines.every((l) => lineValid(l, draft.match_mode)),
+  );
   const valid =
-    draft.attributes.every((c) => validNumber(c.value)) &&
-    draft.effects.every((c) => validNumber(c.value));
+    draft.attributes.every((c) => validNumber(c.value)) && blocksValid;
+  const anyAtMost =
+    draft.match_mode === "ANY" &&
+    draft.blocks.some((b) => b.lines.some(needsAll));
   const setAttribute = (key: number, patch: Partial<DraftAttribute>) =>
     change({
       attributes: draft.attributes.map((c) =>
         c.key === key ? { ...c, ...patch } : c,
       ),
     });
-  const setEffect = (key: number, patch: Partial<DraftEffect>) =>
+  const setBlock = (key: number, next: (block: DraftBlock) => DraftBlock) =>
     change({
-      effects: draft.effects.map((c) =>
-        c.key === key ? { ...c, ...patch } : c,
-      ),
+      blocks: draft.blocks.map((b) => (b.key === key ? next(b) : b)),
     });
+  const setLine = (block: DraftBlock, key: number, patch: Partial<DraftLine>) =>
+    setBlock(block.key, (b) => ({
+      ...b,
+      lines: b.lines.map((l) => (l.key === key ? { ...l, ...patch } : l)),
+    }));
+  const withStat = (line: DraftLine, stat_id: string): DraftLine => {
+    const stat = statOf(statsIn(options), stat_id);
+    const next = { ...line, stat_id, kind: defaultKind(stat) };
+    return { ...next, direction: allowedDirection(options, next) };
+  };
+  let n = 0;
   return (
     <div className="ninja-advanced-body">
       <p className="muted">{t("nfIntro")}</p>
@@ -514,21 +650,24 @@ function AdvancedForm({
         </select>
       </div>
       <p className="muted">{t("nfAwakeningNote")}</p>
+      <p className="muted">
+        {t(draft.match_mode === "ALL" ? "nfMatchAllNote" : "nfMatchAnyNote")}
+      </p>
 
       <h3>{t("nfOwnStats")}</h3>
       <p className="muted">{t("nfOwnStatsNote")}</p>
       <ol className="criteria-list">
         {draft.attributes.map((c, index) => {
-          const n = index + 1;
+          const k = index + 1;
           return (
             <li
               key={c.key}
               className="criterion-row"
               role="group"
-              aria-label={tf("nfOwnStat", { n })}
+              aria-label={tf("nfOwnStat", { n: k })}
             >
               <select
-                aria-label={`${t("nfAttribute")} ${n}`}
+                aria-label={`${t("nfAttribute")} ${k}`}
                 value={c.attribute}
                 onChange={(e) =>
                   setAttribute(c.key, { attribute: e.target.value })
@@ -542,7 +681,7 @@ function AdvancedForm({
               </select>
               <select
                 className="criterion-wide"
-                aria-label={`${t("nfMeasure")} ${n}`}
+                aria-label={`${t("nfMeasure")} ${k}`}
                 value={c.measure}
                 onChange={(e) =>
                   setAttribute(c.key, {
@@ -554,7 +693,7 @@ function AdvancedForm({
                 <option value="GROWTH">{t("nfMeasureGrowth")}</option>
               </select>
               <ComparatorAndValue
-                n={n}
+                n={k}
                 comparator={c.comparator}
                 value={c.value}
                 unit=""
@@ -565,7 +704,7 @@ function AdvancedForm({
               />
               <button
                 type="button"
-                aria-label={tf("nfRemoveOwnStat", { n })}
+                aria-label={tf("nfRemoveOwnStat", { n: k })}
                 onClick={() =>
                   change({
                     attributes: draft.attributes.filter((x) => x.key !== c.key),
@@ -591,99 +730,285 @@ function AdvancedForm({
       <h3>{t("nfStaticEffects")}</h3>
       <p className="muted">{t("nfStaticEffectsNote")}</p>
       {!options.targets.length && <p className="muted">{t("nfNoEffects")}</p>}
-      <ol className="criteria-list">
-        {draft.effects.map((c, index) => {
-          const n = index + 1;
-          const stats = statsFor(options, c.target);
-          const stat = statOf(
-            { scopes: [], stages: options.stages, stats: options.stats },
-            c.stat_id,
-          );
+      <ol className="criteria-list effect-blocks">
+        {draft.blocks.map((block, blockIndex) => {
+          const b = blockIndex + 1;
+          const familyTargets = targetsOfFamily(options, block.family);
+          const stats = commonStats(options, block.targets);
+          const vs = block.family === "SELF_VS" || block.family === "ALLY_VS";
           return (
             <li
-              key={c.key}
-              className="criterion-row"
+              key={block.key}
+              className="effect-block"
               role="group"
-              aria-label={tf("nfEffect", { n })}
+              aria-label={tf("nfEffect", { n: b })}
             >
-              <select
-                aria-label={`${t("nfTarget")} ${n}`}
-                value={c.target}
-                onChange={(e) => {
-                  const available = statsFor(options, e.target.value);
-                  const keep = available.find((s) => s.stat_id === c.stat_id);
-                  const next = keep ?? available[0];
-                  setEffect(c.key, {
-                    target: e.target.value,
-                    stat_id: next?.stat_id ?? "",
-                    kind: keep ? c.kind : defaultKind(next),
-                  });
-                }}
-              >
-                {options.targets.map((x) => (
-                  <option key={x.id} value={x.id}>
-                    {x.label}
-                  </option>
-                ))}
-              </select>
-              <select
-                className="criterion-wide"
-                aria-label={`${t("nfStat")} ${n}`}
-                value={c.stat_id}
-                onChange={(e) =>
-                  setEffect(c.key, {
-                    stat_id: e.target.value,
-                    kind: defaultKind(
-                      statOf(
-                        {
-                          scopes: [],
-                          stages: options.stages,
-                          stats: options.stats,
-                        },
-                        e.target.value,
-                      ),
-                    ),
-                  })
-                }
-              >
-                {stats.map((s) => (
-                  <option key={s.stat_id} value={s.stat_id}>
-                    {s.label}
-                  </option>
-                ))}
-              </select>
-              {stat && stat.kinds.length > 1 && (
+              <div className="effect-block-head">
                 <select
-                  className="criterion-wide"
-                  aria-label={`${t("nfKind")} ${n}`}
-                  value={c.kind ?? stat.kinds[0].id}
-                  onChange={(e) => setEffect(c.key, { kind: e.target.value })}
+                  aria-label={`${t("nfTarget")} ${b}`}
+                  value={block.family}
+                  onChange={(e) => {
+                    const family = e.target.value as Family;
+                    const targets = targetsOfFamily(options, family)
+                      .slice(0, 1)
+                      .map((x) => x.id);
+                    // A new family restarts the direction in its natural sense (enemies are
+                    // reduced, the rest increased); signed lines are the user's own and stay.
+                    setBlock(block.key, (x) =>
+                      reconcile(options, {
+                        ...x,
+                        family,
+                        targets,
+                        lines: x.lines.map((l) =>
+                          l.direction === "SIGNED"
+                            ? l
+                            : {
+                                ...l,
+                                direction: allowedDirection(options, {
+                                  ...l,
+                                  direction:
+                                    family === "ENEMY" ? "REDUCE" : "INCREASE",
+                                }),
+                              },
+                        ),
+                      }),
+                    );
+                  }}
                 >
-                  {stat.kinds.map((k) => (
-                    <option key={k.id} value={k.id}>
-                      {k.label}
+                  {FAMILIES.filter(
+                    (f) =>
+                      f === block.family || targetsOfFamily(options, f).length,
+                  ).map((f) => (
+                    <option key={f} value={f}>
+                      {t(FAMILY_LABEL[f])}
                     </option>
                   ))}
                 </select>
+                <button
+                  type="button"
+                  aria-label={tf("nfRemoveBlock", { n: b })}
+                  onClick={() =>
+                    change({
+                      blocks: draft.blocks.filter((x) => x.key !== block.key),
+                    })
+                  }
+                >
+                  ✕
+                </button>
+              </div>
+              {familyTargets.length > 1 && (
+                <fieldset className="effect-targets">
+                  <legend>{t(vs ? "nfOpponents" : "nfReceivers")}</legend>
+                  {familyTargets.map((x) => (
+                    <label key={x.id} className="check">
+                      <input
+                        type="checkbox"
+                        checked={block.targets.includes(x.id)}
+                        onChange={(e) =>
+                          setBlock(block.key, (cur) =>
+                            reconcile(options, {
+                              ...cur,
+                              targets: familyTargets
+                                .filter((y) =>
+                                  y.id === x.id
+                                    ? e.target.checked
+                                    : cur.targets.includes(y.id),
+                                )
+                                .map((y) => y.id),
+                            }),
+                          )
+                        }
+                      />
+                      {x.label}
+                    </label>
+                  ))}
+                </fieldset>
               )}
-              <ComparatorAndValue
-                n={n}
-                comparator={c.comparator}
-                value={c.value}
-                unit={kindFor(stat, c.kind)?.unit ?? ""}
-                onComparator={(comparator) => setEffect(c.key, { comparator })}
-                onValue={(value) => setEffect(c.key, { value })}
-              />
+              {!block.targets.length && (
+                <p className="muted" role="status">
+                  {t("nfNoTarget")}
+                </p>
+              )}
+              <ol className="criteria-list">
+                {block.lines.map((line) => {
+                  n += 1;
+                  const k = n;
+                  const stat = statOf(statsIn(options), line.stat_id);
+                  const kind = resolvedKind(stat, line.kind);
+                  const magnitude = isMagnitudeKind(kind?.id);
+                  const signed = line.direction === "SIGNED";
+                  return (
+                    <li
+                      key={line.key}
+                      className="criterion-row"
+                      role="group"
+                      aria-label={tf("nfEffectLine", { n: k })}
+                    >
+                      <select
+                        className="criterion-wide"
+                        aria-label={`${t("nfStat")} ${k}`}
+                        value={line.stat_id}
+                        onChange={(e) =>
+                          setLine(
+                            block,
+                            line.key,
+                            withStat(line, e.target.value),
+                          )
+                        }
+                      >
+                        {stats.map((s) => (
+                          <option key={s.stat_id} value={s.stat_id}>
+                            {s.label}
+                          </option>
+                        ))}
+                      </select>
+                      {stat && stat.kinds.length > 1 && (
+                        <select
+                          className="criterion-wide"
+                          aria-label={`${t("nfKind")} ${k}`}
+                          value={line.kind ?? stat.kinds[0].id}
+                          onChange={(e) =>
+                            setLine(block, line.key, {
+                              kind: e.target.value,
+                              direction: allowedDirection(options, {
+                                ...line,
+                                kind: e.target.value,
+                              }),
+                            })
+                          }
+                        >
+                          {stat.kinds.map((x) => (
+                            <option key={x.id} value={x.id}>
+                              {x.label}
+                            </option>
+                          ))}
+                        </select>
+                      )}
+                      <select
+                        aria-label={`${t("nfDirection")} ${k}`}
+                        value={line.direction}
+                        onChange={(e) =>
+                          setLine(block, line.key, {
+                            direction: e.target.value as Direction,
+                          })
+                        }
+                      >
+                        <option value="INCREASE" disabled={magnitude}>
+                          {t("nfIncrease")}
+                        </option>
+                        <option value="REDUCE">{t("nfReduce")}</option>
+                        <option value="SIGNED">{t("nfSigned")}</option>
+                      </select>
+                      {signed ? (
+                        <ComparatorAndValue
+                          n={k}
+                          comparator={line.comparator}
+                          value={line.value}
+                          unit={kind?.unit ?? ""}
+                          onComparator={(comparator) =>
+                            setLine(block, line.key, { comparator })
+                          }
+                          onValue={(value) =>
+                            setLine(block, line.key, { value })
+                          }
+                        />
+                      ) : (
+                        <>
+                          <select
+                            aria-label={`${t("nfAmount")} ${k}`}
+                            value={line.amount}
+                            onChange={(e) =>
+                              setLine(block, line.key, {
+                                amount: e.target.value as Amount,
+                              })
+                            }
+                          >
+                            <option value="ANY">{t("nfAnyAmount")}</option>
+                            <option value="AT_LEAST">
+                              {t("nfAtLeastOpt")}
+                            </option>
+                            <option
+                              value="AT_MOST"
+                              disabled={draft.match_mode === "ANY"}
+                              title={
+                                draft.match_mode === "ANY"
+                                  ? t("nfAtMostNeedsAll")
+                                  : undefined
+                              }
+                            >
+                              {t("nfAtMostOpt")}
+                            </option>
+                            <option value="EXACTLY">{t("nfExactlyOpt")}</option>
+                          </select>
+                          {line.amount !== "ANY" && (
+                            <>
+                              <input
+                                type="number"
+                                min="0"
+                                step="any"
+                                inputMode="decimal"
+                                aria-label={`${t("nfValue")} ${k}`}
+                                aria-invalid={
+                                  !lineValid(line, draft.match_mode)
+                                }
+                                value={line.value}
+                                onChange={(e) =>
+                                  setLine(block, line.key, {
+                                    value: e.target.value,
+                                  })
+                                }
+                              />
+                              <span
+                                className="criterion-unit"
+                                aria-hidden="true"
+                              >
+                                {kind?.unit ?? ""}
+                              </span>
+                            </>
+                          )}
+                        </>
+                      )}
+                      <button
+                        type="button"
+                        aria-label={tf("nfRemoveEffect", { n: k })}
+                        onClick={() =>
+                          change({
+                            blocks: draft.blocks
+                              .map((x) =>
+                                x.key === block.key
+                                  ? {
+                                      ...x,
+                                      lines: x.lines.filter(
+                                        (y) => y.key !== line.key,
+                                      ),
+                                    }
+                                  : x,
+                              )
+                              .filter((x) => x.lines.length > 0),
+                          })
+                        }
+                      >
+                        ✕
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
               <button
                 type="button"
-                aria-label={tf("nfRemoveEffect", { n })}
+                aria-label={tf("nfAddLine", { n: b })}
+                disabled={!stats.length}
                 onClick={() =>
-                  change({
-                    effects: draft.effects.filter((x) => x.key !== c.key),
-                  })
+                  setBlock(block.key, (x) => ({
+                    ...x,
+                    lines: [
+                      ...x.lines,
+                      blankLine(options, x.family, x.targets),
+                    ],
+                  }))
                 }
               >
-                ✕
+                {t("nfAddLineShort")}
               </button>
             </li>
           );
@@ -693,11 +1018,18 @@ function AdvancedForm({
         type="button"
         disabled={!options.targets.length}
         onClick={() =>
-          change({ effects: [...draft.effects, blankEffect(options)] })
+          change({ blocks: [...draft.blocks, blankBlock(options)] })
         }
       >
         {t("nfAddEffect")}
       </button>
+      {atomCount > 0 && (
+        <p className="muted" role="status">
+          {tf(atomCount === 1 ? "nfExpandsOne" : "nfExpands", {
+            count: atomCount,
+          })}
+        </p>
+      )}
 
       {!!options.immunities?.length && (
         <fieldset>
@@ -720,7 +1052,12 @@ function AdvancedForm({
           ))}
         </fieldset>
       )}
-      {rows > 0 && !valid && (
+      {anyAtMost && (
+        <p className="muted" role="status">
+          {t("nfAtMostNeedsAll")}
+        </p>
+      )}
+      {rows > 0 && !valid && !anyAtMost && (
         <p className="muted" role="status">
           {t("nfInvalid")}
         </p>
@@ -729,7 +1066,7 @@ function AdvancedForm({
         <button
           type="button"
           onClick={() => {
-            setDraft(initialDraft(undefined));
+            setDraft(initialDraft(options, undefined));
             onClear();
           }}
         >
@@ -748,6 +1085,13 @@ function AdvancedForm({
     </div>
   );
 }
+const FAMILY_LABEL = {
+  SELF: "nfFamilySelf",
+  ALLY: "nfFamilyAlly",
+  ENEMY: "nfFamilyEnemy",
+  SELF_VS: "nfFamilySelfVs",
+  ALLY_VS: "nfFamilyAllyVs",
+} as const;
 
 function ComparatorAndValue({
   n,

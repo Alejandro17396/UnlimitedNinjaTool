@@ -9,7 +9,16 @@ import {
   type CollectionMember,
 } from "./collectionsApi";
 import { t, tf } from "./i18n";
+import {
+  LibraryFilterBar,
+  ReasonLines,
+  facetChoices,
+  useFilterSession,
+  useLibraryFilter,
+  type FilterSession,
+} from "./libraryFilters";
 import { Media } from "./Media";
+import { Pager, usePaging } from "./Pager";
 import { ConfirmDialog, NameDialog } from "./SavedDialogs";
 
 const DOMAINS: CollectionDomain[] = ["NINJA", "EQUIPMENT", "ACCESSORY"];
@@ -21,6 +30,10 @@ const domainLabel = (d: CollectionDomain) =>
         ? "coDomainEQUIPMENT"
         : "coDomainACCESSORY",
   );
+/** Rows per page: the three lists keep their size however much they hold. */
+const COLLECTION_PAGE = 8;
+const MEMBER_PAGE = 8;
+const CANDIDATE_PAGE = 8;
 const usableText = (c: { usable_count: number; member_count: number }) =>
   tf("coUsable", { usable: c.usable_count, total: c.member_count });
 
@@ -31,7 +44,11 @@ const usableText = (c: { usable_count: number; member_count: number }) =>
  * a Saved Loadout and holds no pieces or quantities. Rust decides what the current catalogue can
  * use (`8/10`); nothing is derived here and nothing a Generator already started is touched.
  */
-export function Collections() {
+export function Collections({ filters }: { filters?: FilterSession } = {}) {
+  // The candidate filters live with the app when it passes them (they survive navigation); a
+  // Collections view mounted on its own keeps them for as long as it is mounted.
+  const ownFilters = useFilterSession();
+  const candidateFilters = filters ?? ownFilters;
   const [domain, setDomain] = useState<CollectionDomain>("NINJA");
   const [list, setList] = useState<Collection[]>();
   const [failed, setFailed] = useState("");
@@ -40,6 +57,7 @@ export function Collections() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const opener = useRef<HTMLButtonElement>(null);
+  const listPaging = usePaging(list ?? [], COLLECTION_PAGE, domain);
 
   useEffect(() => {
     let live = true;
@@ -84,14 +102,17 @@ export function Collections() {
 
   return (
     <section className="collections" aria-label={t("Collections")}>
-      <header className="builder-heading">
+      <header className="collections-head">
         <div>
           <span className="eyebrow">{t("coEyebrow")}</span>
           <h1>{t("Collections")}</h1>
-          <p className="muted">{t("coIntro")}</p>
         </div>
+        <details className="collections-about">
+          <summary>{t("coAbout")}</summary>
+          <p className="muted">{t("coIntro")}</p>
+          <p className="notice">{t("coNotice")}</p>
+        </details>
       </header>
-      <p className="notice">{t("coNotice")}</p>
       <div
         className="collection-domains"
         role="tablist"
@@ -118,7 +139,7 @@ export function Collections() {
       <div className="collections-layout">
         <section className="collection-list" aria-label={t("coListLabel")}>
           <div className="collection-list-top">
-            <h2>{t("coList")}</h2>
+            <h2>{tf("coListCount", { count: list?.length ?? 0 })}</h2>
             <button
               ref={opener}
               type="button"
@@ -136,8 +157,8 @@ export function Collections() {
               <p className="muted">{t("coListEmptyHint")}</p>
             </div>
           )}
-          <ul>
-            {(list ?? []).map((c) => (
+          <ul className="panel-list">
+            {listPaging.slice.map((c) => (
               <li key={c.id}>
                 <button
                   type="button"
@@ -150,6 +171,12 @@ export function Collections() {
               </li>
             ))}
           </ul>
+          <Pager
+            page={listPaging.page}
+            pages={listPaging.pages}
+            onPage={listPaging.setPage}
+            label={t("coListPages")}
+          />
         </section>
         <section
           className="collection-detail"
@@ -158,7 +185,7 @@ export function Collections() {
           {!current ? (
             <p className="muted">{t("coNoSelection")}</p>
           ) : (
-            <CollectionDetail
+            <MembersPanel
               key={current.id}
               collection={current}
               busy={busy}
@@ -170,6 +197,15 @@ export function Collections() {
             />
           )}
         </section>
+        <CataloguePanel
+          key={domain}
+          domain={domain}
+          collection={current}
+          busy={busy}
+          act={act}
+          onChange={replace}
+          filters={candidateFilters}
+        />
       </div>
       {dialog === "new" && (
         <NameDialog
@@ -186,6 +222,8 @@ export function Collections() {
               const created = await collectionsApi.create(domain, name);
               setList((rows) => [created, ...(rows ?? [])]);
               setSelected(created.id);
+              // New Collections are listed first: show the page that holds it.
+              listPaging.setPage(0);
             }).then((ok) => ok && close())
           }
         />
@@ -234,7 +272,8 @@ export function Collections() {
   );
 }
 
-function CollectionDetail({
+/** The Collection being built: its members, one page at a time. */
+function MembersPanel({
   collection,
   busy,
   error,
@@ -252,32 +291,7 @@ function CollectionDetail({
   act: (work: () => Promise<void>) => Promise<boolean>;
 }) {
   const sets = collection.domain !== "NINJA";
-  const [entities, setEntities] = useState<CandidateEntity[]>();
-  const [query, setQuery] = useState("");
-  useEffect(() => {
-    let live = true;
-    collectionsApi
-      .candidates(collection.domain)
-      .then((rows) => {
-        if (live) setEntities(rows);
-      })
-      .catch(() => {
-        if (live) setEntities([]);
-      });
-    return () => {
-      live = false;
-    };
-  }, [collection.domain]);
-  const stagesOf = (id: string) =>
-    entities?.find((e) => e.content_id === id)?.stages ?? [];
-  const inCollection = useMemo(
-    () => new Set(collection.members.map((m) => m.content_id)),
-    [collection.members],
-  );
-  const needle = query.trim().toLowerCase();
-  const matches = (entities ?? []).filter(
-    (e) => !needle || e.name.toLowerCase().includes(needle),
-  );
+  const paging = usePaging(collection.members, MEMBER_PAGE);
   return (
     <>
       <div className="collection-detail-top">
@@ -301,12 +315,12 @@ function CollectionDetail({
           {error}
         </p>
       )}
-      <h3>{t("coMembers")}</h3>
+      <h3>{tf("coMembersCount", { count: collection.members.length })}</h3>
       {collection.members.length === 0 && (
         <p className="muted">{t("coMembersEmpty")}</p>
       )}
-      <ul className="collection-members">
-        {collection.members.map((m) => (
+      <ul className="collection-members panel-list">
+        {paging.slice.map((m) => (
           <MemberRow
             key={m.content_id}
             member={m}
@@ -337,10 +351,118 @@ function CollectionDetail({
           />
         ))}
       </ul>
+      <Pager
+        page={paging.page}
+        pages={paging.pages}
+        onPage={paging.setPage}
+        label={t("coMemberPages")}
+      />
       {collection.members.some((m) => m.status !== "USABLE") && (
         <p className="muted">{t("coKeptNote")}</p>
       )}
-      <h3>{t("coAdd")}</h3>
+    </>
+  );
+}
+
+/**
+ * Everything of the domain that can be added, with the filters of this feature. It belongs to
+ * the domain, not to a Collection, so its search, filters and page survive switching Collections.
+ * Paging is presentation of the filtered list: membership comes from the Collection itself, so a
+ * candidate shows `Member` or `Add` correctly whichever page it or the member list is on.
+ */
+function CataloguePanel({
+  domain,
+  collection,
+  busy,
+  act,
+  onChange,
+  filters,
+}: {
+  domain: CollectionDomain;
+  collection: Collection | undefined;
+  busy: boolean;
+  act: (work: () => Promise<void>) => Promise<boolean>;
+  onChange: (updated: Collection) => void;
+  filters: FilterSession;
+}) {
+  const sets = domain !== "NINJA";
+  // Filters only decide which candidates are listed; members are never filtered and the
+  // Collection stores nothing about them.
+  const filter = useLibraryFilter(domain, filters);
+  const [entities, setEntities] = useState<CandidateEntity[]>();
+  const [query, setQuery] = useState("");
+  useEffect(() => {
+    let live = true;
+    collectionsApi
+      .candidates(domain)
+      .then((rows) => {
+        if (live) setEntities(rows);
+      })
+      .catch(() => {
+        if (live) setEntities([]);
+      });
+    return () => {
+      live = false;
+    };
+  }, [domain]);
+  const inCollection = useMemo(
+    () => new Set((collection?.members ?? []).map((m) => m.content_id)),
+    [collection?.members],
+  );
+  const needle = query.trim().toLowerCase();
+  const matches = (entities ?? []).filter(
+    (e) =>
+      (!needle || e.name.toLowerCase().includes(needle)) &&
+      filter.facetsAllow(e.role_code, e.combat_type_code) &&
+      filter.allows(e.content_id),
+  );
+  const facets = useMemo(
+    () => ({
+      roles: facetChoices(
+        (entities ?? []).map((e) => ({
+          code: e.role_code,
+          label: e.detail.split(" · ")[0],
+        })),
+      ),
+      combats: facetChoices(
+        (entities ?? []).map((e) => ({
+          code: e.combat_type_code,
+          label: e.detail.split(" · ")[1],
+        })),
+      ),
+    }),
+    [entities],
+  );
+  const listed = filter.ready && !filter.error;
+  const shown = listed ? matches : [];
+  // Search and filters decide the list; the page is only a window over it.
+  const paging = usePaging(
+    shown,
+    CANDIDATE_PAGE,
+    `${query}|${filter.signature}`,
+  );
+  const kind = t(
+    domain === "NINJA"
+      ? "coKindNinjas"
+      : domain === "EQUIPMENT"
+        ? "coKindEquipment"
+        : "coKindAccessories",
+  );
+  return (
+    <section
+      className="collection-catalogue"
+      aria-label={t("coCatalogueLabel")}
+    >
+      <h3>
+        {entities && listed && matches.length !== entities.length
+          ? tf("coAvailableOf", {
+              kind,
+              count: matches.length,
+              total: entities.length,
+            })
+          : tf("coAvailable", { kind, count: entities?.length ?? 0 })}
+      </h3>
+      {!collection && <p className="muted">{t("coPickToAdd")}</p>}
       {sets && <p className="muted">{t("coPolicyHint")}</p>}
       <label htmlFor="collection-add-search">{t("coAddSearch")}</label>
       <input
@@ -349,18 +471,28 @@ function CollectionDetail({
         value={query}
         onChange={(e) => setQuery(e.target.value)}
       />
-      {entities && matches.length === 0 && (
+      <LibraryFilterBar
+        filter={filter}
+        roles={facets.roles}
+        combats={facets.combats}
+      />
+      {filter.activeCount > 0 && (
+        <p className="muted">{t("lfCollectionNote")}</p>
+      )}
+      {entities && listed && matches.length === 0 && (
         <p className="muted">{t("coNoMatches")}</p>
       )}
-      <ul className="collection-candidates">
-        {matches.map((e) => (
+      <ul className="collection-candidates panel-list">
+        {paging.slice.map((e) => (
           <CandidateRow
             key={e.content_id}
             entity={e}
+            reasons={filter.reasons(e.content_id)}
             sets={sets}
             member={inCollection.has(e.content_id)}
-            busy={busy}
+            busy={busy || !collection}
             onAdd={(policy) =>
+              collection &&
               void act(async () =>
                 onChange(
                   await collectionsApi.addMember(collection.id, {
@@ -373,7 +505,13 @@ function CollectionDetail({
           />
         ))}
       </ul>
-    </>
+      <Pager
+        page={paging.page}
+        pages={paging.pages}
+        onPage={paging.setPage}
+        label={t("coCataloguePages")}
+      />
+    </section>
   );
 }
 
@@ -431,12 +569,15 @@ function MemberRow({
 
 function CandidateRow({
   entity,
+  reasons,
   sets,
   member,
   busy,
   onAdd,
 }: {
   entity: CandidateEntity;
+  /** Why the active filters list it; information only, never part of the membership. */
+  reasons: string[];
   sets: boolean;
   member: boolean;
   busy: boolean;
@@ -457,6 +598,7 @@ function CandidateRow({
       <div className="collection-member-name">
         <strong>{entity.name}</strong>
         <small className="muted">{entity.detail}</small>
+        <ReasonLines lines={reasons} />
       </div>
       {sets && !member && (
         <StagePolicySelect

@@ -1445,3 +1445,28 @@ fn a_ninja_side_with_no_usable_candidate_blocks_the_search() {
         "POOL_EMPTY"
     );
 }
+
+/// The candidate pickers filter Ninjas by Role and Combat Type through the typed codes (the same
+/// ones the Library lists), never through display text. Sets carry none.
+#[test]
+fn candidates_carry_the_typed_codes_the_pickers_filter_by() {
+    let snapshot = snapshot();
+    let ninjas = collections::catalogue_entities(&snapshot, CollectionDomain::Ninja).unwrap();
+    assert!(!ninjas.is_empty());
+    for n in &ninjas {
+        let role = n.role_code.as_deref().expect("every Ninja has a Role");
+        assert!(
+            n.detail.to_uppercase().starts_with(&role.replace('_', " ")),
+            "{} / {}",
+            n.detail,
+            role
+        );
+    }
+    for domain in [CollectionDomain::Equipment, CollectionDomain::Accessory] {
+        let sets = collections::catalogue_entities(&snapshot, domain).unwrap();
+        assert!(
+            sets.iter()
+                .all(|s| s.role_code.is_none() && s.combat_type_code.is_none())
+        );
+    }
+}

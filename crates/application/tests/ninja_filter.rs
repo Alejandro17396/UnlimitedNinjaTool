@@ -4,7 +4,10 @@
 use application::{
     catalogue::*,
     desktop::reference_catalogue,
-    ninja_filter::{NinjaSemanticQuery, ninja_filter_options, query_ninjas},
+    ninja_filter::{
+        NinjaSemanticQuery, ninja_filter_options, ninja_filter_options_in, query_ninjas,
+        query_ninjas_in,
+    },
 };
 use serde_json::{Value, json};
 
@@ -232,4 +235,30 @@ fn an_empty_catalogue_is_reported_not_guessed() {
         )
         .is_err()
     );
+}
+
+/// The Library and the Collection pickers evaluate on the shared snapshot. It must be the same
+/// answer, to the last field, as reading the repository for every query.
+#[test]
+fn the_shared_snapshot_answers_exactly_like_the_repository() {
+    let repo = repository();
+    let snapshot = repo.snapshot().unwrap().unwrap();
+    assert_eq!(
+        serde_json::to_value(ninja_filter_options_in(&snapshot).unwrap()).unwrap(),
+        serde_json::to_value(ninja_filter_options(&repo).unwrap()).unwrap()
+    );
+    for value in [
+        json!({"stage": null, "match_mode": "ANY",
+               "effects": [{"target": {"side": "SELF"}, "stat_id": "stat:control_resistance",
+                            "comparator": "GT", "value": 0}]}),
+        json!({"stage": "BASE", "match_mode": "ALL",
+               "effects": [{"target": {"side": "ALLY"}, "stat_id": "stat:control_resistance",
+                            "comparator": "GT", "value": 0}]}),
+    ] {
+        let q = query(value);
+        assert_eq!(
+            serde_json::to_value(query_ninjas_in(&snapshot, &q).unwrap()).unwrap(),
+            serde_json::to_value(query_ninjas(&repo, &q).unwrap()).unwrap()
+        );
+    }
 }

@@ -8,7 +8,9 @@ use application::{
     equipment_build as eq,
     semantic_filter::{
         AccessorySemanticQuery, AccessorySemanticResultDto, EquipmentSemanticQuery,
-        SemanticResultDto, query_accessory_sets, query_equipment_sets,
+        SemanticResultDto, accessory_semantic_options, equipment_semantic_options,
+        query_accessory_sets, query_accessory_sets_in, query_equipment_sets,
+        query_equipment_sets_in,
     },
 };
 use domain::*;
@@ -2188,5 +2190,43 @@ fn reference_projection_defaults_to_the_matching_pair_on_the_wire() {
         r.candidates
             .iter()
             .all(|c| c.piece_id.ends_with("_gloves") || c.piece_id.ends_with("_ring"))
+    );
+}
+
+/// The Library asks for the filter options alone, and queries the shared snapshot. Both must be
+/// the Builders' own answers, not a second implementation of them.
+#[test]
+fn standalone_options_and_snapshot_queries_are_the_builders_answers() {
+    let repo = repository();
+    let snapshot = repo.snapshot().unwrap().unwrap();
+    assert_eq!(
+        serde_json::to_value(equipment_semantic_options(&snapshot).unwrap()).unwrap(),
+        serde_json::to_value(eq::equipment_options(&repo).unwrap().semantic).unwrap()
+    );
+    assert_eq!(
+        serde_json::to_value(accessory_semantic_options(&snapshot).unwrap()).unwrap(),
+        serde_json::to_value(acc::accessory_options(&repo).unwrap().semantic).unwrap()
+    );
+    let equipment = eq_query(
+        6,
+        "CUMULATIVE",
+        None,
+        "ALL",
+        json!([{"stat_id": "stat:attack", "comparator": "GTE", "value": 40}]),
+    );
+    assert_eq!(
+        serde_json::to_value(query_equipment_sets_in(&snapshot, &equipment).unwrap()).unwrap(),
+        serde_json::to_value(query_equipment_sets(&repo, &equipment).unwrap()).unwrap()
+    );
+    let accessories = acc_query(
+        "POWER",
+        "BONUS_ONLY",
+        None,
+        "ALL",
+        json!([{"stat_id": "stat:hp", "comparator": "GTE", "value": 30}]),
+    );
+    assert_eq!(
+        serde_json::to_value(query_accessory_sets_in(&snapshot, &accessories).unwrap()).unwrap(),
+        serde_json::to_value(query_accessory_sets(&repo, &accessories).unwrap()).unwrap()
     );
 }

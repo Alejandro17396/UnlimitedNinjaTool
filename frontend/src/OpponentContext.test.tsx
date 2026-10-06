@@ -77,7 +77,7 @@ it("shows a scoped CC filter and categorical immunity without broadening the tar
       immunities: ["mechanic:charm"],
     }),
   ).toEqual([
-    "Self · CC vs enemy Support · stat:control_resistance >= 20",
+    "Self · CC vs enemy Support · Increase stat:control_resistance by at least 20",
     "Immune to Charm",
   ]);
 });
@@ -114,5 +114,5 @@ it("keeps a gender-qualified filter distinct from all allies", () => {
         },
       ],
     }),
-  ).toEqual(["Male allies · stat:attack >= 25"]);
+  ).toEqual(["Male allies · Increase stat:attack by at least 25"]);
 });

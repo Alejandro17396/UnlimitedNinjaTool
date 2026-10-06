@@ -1,5 +1,16 @@
 # Current state — start here
 
+**2026-10-06 — Library & Collections Advanced Filtering ACCEPTED AND CLOSED** after the user's manual test; closure commit `feat(library): add advanced filtering and collection editor` (resolve the hash with Git). No next work is started; fine spacing of the Collections panels is left for a future polish pass.
+Read [docs/38](38-library-collections-filters.md) and [ADR-040](adr/ADR-040-library-collections-filters.md).
+Based on HEAD `8b78268`. Summary:
+- The side Library (Ninjas, Equipment, Accessories) and the Collection member pickers reuse the Builders' semantic filters (no engine change); filters only decide which candidates are listed, never what a Collection is.
+- Ninja: Role and Combat Type facets; static effects with their target as blocks (several receiver Natures x several effects, expanded to the atomic criteria Rust evaluates, regrouped deterministically from the query); Increase/Reduce + any/at least/at most/exactly in words (translated to the signed comparison, `REDUCE_*` kinds keep their positive magnitude; "at most" refused under Match ANY); receiver Nature and enemy Nature are separate controls.
+- Equipment: scope/aggregation (bonus only or cumulative)/stage/criteria. Accessories: groups united, plus the full-set evaluation named *Specific bonus* or *Full set cumulative* (already in Rust).
+- Filters are application state kept while navigating (Library and Collection pickers separately, per domain), never saved; **Clear all filters** removes every criterion at once.
+- Collections is a three-zone editor `Collections | Members | Available catalogue`; the three lists are paged (shared `Pager`), the catalogue pages the filtered results.
+- Rust: filter commands in `src-tauri/src/library_filters.rs` over `SharedSnapshot`, option-only commands for Equipment/Accessories, `CandidateEntityDto` role/combat codes.
+Validation: Rust 775 passed / 20 ignored (no Rust change after that run), Clippy, frontend 508 passed, TypeScript, Prettier, build, DEBUG build and 21/21 real-IPC desktop smokes passed.
+
 **2026-10-06 — Ninja Order Results ACCEPTED AND CLOSED (identities and Build Families)** after the user's manual test; closure commit `feat(ninja): add result ordering` (resolve the hash with Git). No next work is started.
 Read [docs/37](37-ninja-order-results.md) and [ADR-039](adr/ADR-039-ninja-order-results.md). Based on HEAD
 `c125361` (after `3db73ff`). Generate decides which builds are valid; the order only decides how Ninja

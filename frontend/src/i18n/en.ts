@@ -1,9 +1,11 @@
 import { collections } from "./collections";
 import { formation } from "./formation";
+import { library } from "./library";
 
 export const en = {
   ...formation,
   ...collections,
+  ...library,
   nmNoBuild:
     "No complete build exists in this universe: some Equipment or Accessory side cannot be filled, or no Ninja context is eligible.",
   nmHint:
@@ -508,7 +510,7 @@ export const en = {
   nfOwnStatsNote: "Registered attributes of the Ninja itself, as recorded.",
   nfStaticEffects: "Static effects",
   nfStaticEffectsNote:
-    "What the talent always gives to a target. Contributions to different targets are never added together, and debuffs are negative values (for example All enemies · Attack <= -15%).",
+    "What the talent always gives to a target. Choose several targets and several effects in one block; every target × effect is searched on its own and contributions to different targets are never added together. Reductions are written as Reduce … by at least …; the signed value is only for advanced cases.",
   nfAddOwnStat: "Add own stat",
   nfAddEffect: "Add static effect",
   nfNoEffects: "No Ninja in the catalogue has a static effect to search.",

@@ -88,7 +88,11 @@ pub fn ninja_filter_options(
     let snapshot = repository
         .snapshot()?
         .ok_or("Catalogue has not been imported")?;
-    let catalogue = ninja_filter_catalogue(&ninjas(&snapshot));
+    ninja_filter_options_in(&snapshot)
+}
+/// The options over a snapshot the caller already holds (no catalogue read).
+pub fn ninja_filter_options_in(snapshot: &CatalogueSnapshot) -> AppResult<NinjaFilterOptionsDto> {
+    let catalogue = ninja_filter_catalogue(&ninjas(snapshot));
     let mut targets: Vec<FilterTargetDto> = catalogue
         .targets
         .iter()
@@ -115,7 +119,7 @@ pub fn ninja_filter_options(
         )
     });
     Ok(NinjaFilterOptionsDto {
-        immunities: ninjas(&snapshot)
+        immunities: ninjas(snapshot)
             .iter()
             .flat_map(|n| {
                 engine::available_awakening_stages(n)
@@ -260,7 +264,14 @@ pub fn query_ninjas(
     let snapshot = repository
         .snapshot()?
         .ok_or("Catalogue has not been imported")?;
-    let definitions = ninjas(&snapshot);
+    query_ninjas_in(&snapshot, query)
+}
+/// The same query over a snapshot the caller already holds (no catalogue read).
+pub fn query_ninjas_in(
+    snapshot: &CatalogueSnapshot,
+    query: &NinjaSemanticQuery,
+) -> AppResult<NinjaFilterResultDto> {
+    let definitions = ninjas(snapshot);
     let outcomes = core::semantic_filter_ninjas(query, &definitions, &snapshot.stats)?;
     let by_id = |id: &ContentId| definitions.iter().find(|n| n.id == *id).copied();
     let mut matches: Vec<NinjaMatchDto> = outcomes
