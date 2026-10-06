@@ -62,6 +62,7 @@ export const collections = {
   coMissingMember: "Not in the current catalogue",
   coStatusUSABLE: "Usable",
   coStatusMISSING: "Not in the catalogue",
+  coStatusARCHIVED: "Archived (not a candidate)",
   coStatusSTAGE_UNAVAILABLE: "Stage not registered",
   coStatusNO_CANDIDATES: "No usable piece",
   coKeptNote:

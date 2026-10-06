@@ -280,7 +280,10 @@ The stats/status registry is not editable; an unknown stat or status is an error
   the change (identities cannot change, so they do).
 - Media: shown and checked, never staged (no file picker, no copy, no hashing, no writes to `assets`).
 
-## 14. Deferred (next milestones, not started)
+## 14. Deferred (next milestones)
+
+*Item 1 (Apply, Backup/Restore, Archive, runtime write) and item 3 (asset staging) are implemented by
+[docs/41](41-game-data-manager-apply.md) (awaiting the user's manual test).*
 
 1. **Apply + Backup/Restore + Archive + runtime write** (next): optimistic lock on `base_revision`,
    `backup_with_reason("apply")`, one transaction through `write_catalogue` run by

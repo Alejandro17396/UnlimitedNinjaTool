@@ -24,7 +24,7 @@ async fn compute<T: Send + 'static>(
     + Send
     + 'static,
 ) -> Result<T, ApiError> {
-    let snapshot = snapshots.get(catalogue)?;
+    let snapshot = snapshots.get_active(catalogue)?;
     tauri::async_runtime::spawn_blocking(move || {
         work(snapshot.as_ref()).map_err(ApiError::from_read)
     })

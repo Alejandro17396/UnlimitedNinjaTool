@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { createServer } from "node:net";
-import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, writeFile } from "node:fs/promises";
 import { resolve, join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { chromium, expect } from "@playwright/test";
@@ -628,7 +628,7 @@ test(
   },
 );
 
-async function start(directory, name) {
+async function start(directory, name, extraEnv = {}) {
   const listener = createServer();
   listener.listen(0, "127.0.0.1");
   await once(listener, "listening");
@@ -642,6 +642,7 @@ async function start(directory, name) {
       UNLIMITED_NINJA_TEST_DATA_DIR: directory,
       WEBVIEW2_USER_DATA_FOLDER: join(suite, `webview-${name}`),
       WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${port} --remote-debugging-address=127.0.0.1`,
+      ...extraEnv,
     },
   });
   let output = "";
@@ -1347,11 +1348,11 @@ test(
       await expect(
         page.getByRole("complementary", { name: "Finding" }),
       ).toContainText("revision 1");
-      // Read-only: no action that could change game data exists in the view.
-      const labels = await page
-        .getByRole("main")
-        .getByRole("button")
-        .allTextContents();
+      // Read-only: data editing is off by default, so no action that could change game data
+      // exists in the view (only the switch that would enable it).
+      const labels = (
+        await page.getByRole("main").getByRole("button").allTextContents()
+      ).filter((label) => label !== "Enable data editing");
       for (const forbidden of [
         /fix/i,
         /edit/i,
@@ -1401,6 +1402,11 @@ test(
       const status = page.getByTestId("draft-status");
       await page
         .getByRole("button", { name: "Manage Game Data", exact: true })
+        .click();
+      // Data editing is off by default; turning it on is a preference, not a catalogue write.
+      await page.getByRole("button", { name: "Enable data editing" }).click();
+      await page
+        .getByRole("button", { name: "I understand, enable data editing" })
         .click();
 
       // 1. An AI produced a canonical Ninja document: import it as a Draft.
@@ -1517,6 +1523,339 @@ test(
         0,
       );
       assert.deepEqual(await files(), before);
+      assert.deepEqual(app.errors, []);
+    } finally {
+      await app.close();
+    }
+  },
+);
+
+test(
+  "real desktop: Game Data Manager applies, archives, restores and deletes with images, and every view sees it at once",
+  { timeout: 600_000 },
+  async () => {
+    const data = join(suite, "game-data-writes");
+    const pick = join(suite, "game-data-writes-pick.txt");
+    await writeFile(pick, "");
+    const app = await start(data, "game-data-writes", {
+      UNLIMITED_NINJA_TEST_PICK_FILE: pick,
+    });
+    try {
+      const page = app.page;
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      const userBefore = await readFile(join(data, "user-data.sqlite"));
+      const nav = page.locator("aside");
+      const goTo = (name) =>
+        nav.getByRole("button", { name, exact: true }).click();
+      const library = (category) =>
+        nav
+          .getByRole("navigation")
+          .getByRole("button", { name: new RegExp(`${category}$`) })
+          .click();
+      const tab = (name) =>
+        page
+          .getByRole("tablist", { name: "Game data" })
+          .getByRole("tab", { name, exact: true })
+          .click();
+      // The native picker cannot be driven by a test: the debug build reads its answer here.
+      const choose = async (slot, file) => {
+        await writeFile(pick, file);
+        await slot
+          .getByRole("button", { name: /Choose image|Replace/ })
+          .click();
+        await expect(
+          slot.getByText("New image (applied with the Draft)"),
+        ).toBeVisible();
+      };
+      const success = page.getByTestId("write-success");
+      const applyDraft = async (from, to) => {
+        await page.getByRole("tab", { name: "Preview" }).click();
+        await page.getByRole("button", { name: "Apply…" }).click();
+        const summary = page.getByRole("alertdialog", {
+          name: "Apply this Draft to the catalogue?",
+        });
+        await expect(summary).toContainText(`${from} → ${to}`);
+        const reviewed = summary.getByLabel("I have reviewed the warnings");
+        if (await reviewed.count()) await reviewed.check();
+        await summary
+          .getByRole("button", { name: "Apply", exact: true })
+          .click();
+        await expect(success).toContainText(
+          `from revision ${from} to revision ${to}`,
+        );
+      };
+      const images = join(root, "assets/images/ninjas");
+      // A PNG behind a .gif name: its type is read from its bytes, not its name.
+      const disguised = join(suite, "portrait-disguised.gif");
+      await writeFile(
+        disguised,
+        await readFile(join(images, "natsu-face.png")),
+      );
+
+      await goTo("Manage Game Data");
+      await page.getByRole("button", { name: "Enable data editing" }).click();
+      await expect(
+        page.getByRole("alertdialog", { name: "Enable data editing?" }),
+      ).toContainText("backup of the catalogue");
+      await page
+        .getByRole("button", { name: "I understand, enable data editing" })
+        .click();
+
+      // 1. Ninja: Import JSON -> Draft, a Portrait chosen and staged, Validate, Preview, Apply.
+      const natsu = JSON.parse(
+        await readFile(
+          join(root, "data/examples/ninjas/natsu_dragneel.json"),
+          "utf8",
+        ),
+      );
+      await tab("Ninjas");
+      await page.getByRole("button", { name: "Import JSON" }).click();
+      await page
+        .getByLabel("JSON to import")
+        .fill(
+          JSON.stringify(
+            { ...natsu, id: "ninja:custom:ai_natsu", name: "AI Natsu" },
+            null,
+            2,
+          ),
+        );
+      await page
+        .getByRole("button", { name: "Create Draft from JSON" })
+        .click();
+      await expect(page.getByText("Draft · New · Ninja")).toBeVisible();
+      await page.getByRole("tab", { name: "Images" }).click();
+      await choose(page.getByTestId("image-slot-PORTRAIT"), disguised);
+      await expect(page.getByTestId("image-slot-PORTRAIT")).toContainText(
+        "image/png",
+      );
+      // Staged, not an asset: nothing in the media folder before Apply.
+      await assert.rejects(readdir(join(data, "assets", "user")));
+      await page.getByRole("button", { name: "Validate", exact: true }).click();
+      await applyDraft(1, 2);
+      // The image is now a content-addressed asset of the profile.
+      const userImages = await readdir(join(data, "assets", "user"));
+      assert.equal(userImages.length, 1);
+      assert.match(userImages[0], /^[0-9a-f]{64}\.png$/);
+      // Library and Ninja Builder see it at once, with its portrait (no restart).
+      await library("Ninjas");
+      const listed = page.getByRole("button", { name: /AI Natsu/ });
+      await expect(listed).toBeVisible();
+      await expect
+        .poll(() =>
+          listed
+            .locator("img")
+            .evaluate((img) => img.complete && img.naturalWidth > 0),
+        )
+        .toBe(true);
+      await goTo("Ninja Builder");
+      await page
+        .getByRole("button", { name: "Select Ninja", exact: true })
+        .click();
+      const selector = page.getByRole("dialog", { name: "Select a Ninja" });
+      await expect(
+        selector.getByRole("button", { name: /^Select / }),
+      ).toHaveCount(5);
+      await selector
+        .getByRole("button", { name: "Select AI Natsu", exact: true })
+        .click();
+      await expect(
+        page
+          .getByRole("region", { name: "Selected Ninja", exact: true })
+          .getByRole("heading", { name: "AI Natsu" }),
+      ).toBeVisible();
+
+      // 2. Equipment: Duplicate a set, give a piece its ITEM_IMAGE, Apply; the Builder offers it.
+      const equipmentLibrary = async () => {
+        await goTo("Equipment Builder");
+        const region = page.getByRole("region", {
+          name: "Equipment Library",
+          exact: true,
+        });
+        await region.getByRole("searchbox").fill("Kunai");
+        return region.getByRole("button", { name: /^(Add|Replace) .*Kunai$/ });
+      };
+      const kunaisBefore = await (await equipmentLibrary()).count();
+      await goTo("Manage Game Data");
+      await tab("Equipment");
+      await page
+        .getByRole("button", { name: /Izanami/ })
+        .last()
+        .click();
+      await page.getByRole("button", { name: "Duplicate Draft" }).click();
+      await expect(
+        page.getByText("Draft · Duplicate · Equipment set"),
+      ).toBeVisible();
+      await page.getByRole("tab", { name: "Images" }).click();
+      await choose(
+        page.getByTestId("image-slot-ITEM_IMAGE").first(),
+        join(images, "natsu-face.png"),
+      );
+      await applyDraft(2, 3);
+      await expect(await equipmentLibrary()).toHaveCount(kunaisBefore + 1);
+
+      // 3. Accessory: the minimal equivalent.
+      const accessoryLibrary = async () => {
+        await goTo("Accessory Builder");
+        const region = page.getByRole("region", {
+          name: "Accessory Library",
+          exact: true,
+        });
+        await region.getByRole("searchbox").fill("Senju");
+        // The list is paged: its results counter says how many pieces match.
+        return region.getByText(/^\d+ results$/);
+      };
+      const accessoriesBefore = Number(
+        (await (await accessoryLibrary()).textContent()).split(" ")[0],
+      );
+      await goTo("Manage Game Data");
+      await tab("Accessories");
+      await page.getByRole("button", { name: /Senju/ }).last().click();
+      await page.getByRole("button", { name: "Duplicate Draft" }).click();
+      await page.getByRole("tab", { name: "Images" }).click();
+      await choose(
+        page.getByTestId("image-slot-ITEM_IMAGE").first(),
+        join(images, "natsu-face.png"),
+      );
+      await applyDraft(3, 4);
+      // The copy brings its eight pieces.
+      await expect(await accessoryLibrary()).toHaveText(
+        `${accessoriesBefore + 8} results`,
+      );
+
+      // 4. Edit an existing Ninja (a non-destructive field), Apply, then Restore the backup.
+      await goTo("Manage Game Data");
+      await tab("Ninjas");
+      await page
+        .getByRole("button", { name: /Natsu Dragneel/ })
+        .last()
+        .click();
+      await page.getByRole("button", { name: "Edit Draft" }).click();
+      const rating = page.getByLabel("Rating");
+      await expect(rating).toHaveValue("SSR");
+      await rating.fill("UR");
+      await applyDraft(4, 5);
+      const natsuCard = async () => {
+        await goTo("Ninja Builder");
+        const card = page.getByRole("region", {
+          name: "Selected Ninja",
+          exact: true,
+        });
+        await card
+          .getByRole("button", { name: "Change Ninja", exact: true })
+          .click();
+        await page
+          .getByRole("dialog", { name: "Select a Ninja" })
+          .getByRole("button", { name: "Select Natsu Dragneel", exact: true })
+          .click();
+        return card;
+      };
+      await expect(await natsuCard()).toContainText("Support · Genjutsu · UR");
+      await goTo("Manage Game Data");
+      await tab("Backups");
+      const backups = page.getByRole("table", { name: "Backups" });
+      const beforeEdit = backups.getByRole("row", { name: /EDIT/ });
+      await expect(beforeEdit).toContainText("Natsu Dragneel");
+      await beforeEdit.getByRole("button", { name: "Restore" }).click();
+      await page
+        .getByRole("alertdialog", { name: "Restore this backup?" })
+        .getByRole("button", { name: "Restore" })
+        .click();
+      await expect(success).toContainText("from revision 5 to revision 6");
+      await expect(await natsuCard()).toContainText("Support · Genjutsu · SSR");
+
+      // 5. Archive: out of the Library and the selectors; the Builder's Natsu keeps resolving.
+      await goTo("Manage Game Data");
+      await tab("Ninjas");
+      await page
+        .getByRole("button", { name: /Natsu Dragneel/ })
+        .last()
+        .click();
+      await page.getByRole("button", { name: "Archive", exact: true }).click();
+      await page
+        .getByRole("alertdialog")
+        .getByRole("button", { name: "Archive", exact: true })
+        .click();
+      await expect(success).toContainText("from revision 6 to revision 7");
+      await library("Ninjas");
+      await expect(
+        page.getByRole("button", { name: /AI Natsu/ }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toHaveCount(0);
+      await goTo("Ninja Builder");
+      const card = page.getByRole("region", {
+        name: "Selected Ninja",
+        exact: true,
+      });
+      await expect(
+        card.getByRole("heading", { name: "Natsu Dragneel" }),
+      ).toBeVisible();
+      await card
+        .getByRole("button", { name: "Change Ninja", exact: true })
+        .click();
+      const archivedSelector = page.getByRole("dialog", {
+        name: "Select a Ninja",
+      });
+      await expect(
+        archivedSelector.getByRole("button", { name: /^Select / }),
+      ).toHaveCount(4);
+      await page.keyboard.press("Escape");
+      // Unarchive: back everywhere.
+      await goTo("Manage Game Data");
+      await tab("Ninjas");
+      await page.getByLabel("Show").selectOption("ARCHIVED");
+      await page
+        .getByRole("button", { name: /Natsu Dragneel/ })
+        .last()
+        .click();
+      await page
+        .getByRole("button", { name: "Unarchive", exact: true })
+        .click();
+      await page
+        .getByRole("alertdialog")
+        .getByRole("button", { name: "Unarchive", exact: true })
+        .click();
+      await expect(success).toContainText("from revision 7 to revision 8");
+      await library("Ninjas");
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+
+      // 6. Delete the custom Ninja (nothing refers to it).
+      await goTo("Manage Game Data");
+      await tab("Ninjas");
+      await page
+        .getByRole("button", { name: /AI Natsu/ })
+        .last()
+        .click();
+      await page.getByRole("button", { name: "Delete", exact: true }).click();
+      const deleting = page.getByRole("alertdialog");
+      await expect(deleting).toContainText("Nothing refers to it.");
+      await deleting
+        .getByRole("button", { name: "Delete permanently" })
+        .click();
+      await expect(success).toContainText("from revision 8 to revision 9");
+      await library("Ninjas");
+      await expect(page.getByRole("button", { name: /AI Natsu/ })).toHaveCount(
+        0,
+      );
+
+      // The Audit sees the same catalogue; user data never changed; one backup per write.
+      await goTo("Manage Game Data");
+      await tab("Audit");
+      await expect(page.getByTestId("audit-catalogue")).toContainText(
+        "unlimited-ninja-reference@0.6.0+r9",
+      );
+      await expect(page.getByTestId("count-ERROR")).toHaveText("0");
+      assert.deepEqual(
+        await readFile(join(data, "user-data.sqlite")),
+        userBefore,
+      );
+      const files = await readdir(join(data, "backups"));
+      assert.equal(files.filter((f) => f.endsWith(".sqlite")).length, 8);
       assert.deepEqual(app.errors, []);
     } finally {
       await app.close();

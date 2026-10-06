@@ -14,7 +14,7 @@ pub async fn maximize_equipment_stat(
     user: tauri::State<'_, UserDataState>,
     request: EquipmentMaximumRequest,
 ) -> Result<EquipmentMaximumDto, ApiError> {
-    let snapshot = snapshots.get(&catalogue)?;
+    let snapshot = snapshots.get_active(&catalogue)?;
     let user = user.inner().clone();
     tauri::async_runtime::spawn_blocking(move || {
         let named = matches!(request.pool, MaximumPoolRequest::Collection { .. });
@@ -34,7 +34,7 @@ pub async fn maximize_accessory_stat(
     user: tauri::State<'_, UserDataState>,
     request: AccessoryMaximumRequest,
 ) -> Result<AccessoryMaximumDto, ApiError> {
-    let snapshot = snapshots.get(&catalogue)?;
+    let snapshot = snapshots.get_active(&catalogue)?;
     let user = user.inner().clone();
     tauri::async_runtime::spawn_blocking(move || {
         let named = matches!(request.pool, MaximumPoolRequest::Collection { .. });

@@ -128,7 +128,7 @@ interface AccessoryGeneratorUi {
     }
   >;
 }
-const emptyAccessoryGeneratorUi = (): AccessoryGeneratorUi => ({
+export const emptyAccessoryGeneratorUi = (): AccessoryGeneratorUi => ({
   combinations: {},
   profiles: {},
 });

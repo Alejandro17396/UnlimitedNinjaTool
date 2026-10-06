@@ -47,6 +47,17 @@ pub struct ValidationIssue {
     /// editorial note), one entry each; empty when the message says everything.
     #[serde(default)]
     pub details: Vec<String>,
+    /// The recorded entries the issue is about, exactly as the data holds them (each with its JSON
+    /// pointer), for a reader to see every field: for example each pending editorial note.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub records: Vec<RecordedEntry>,
+}
+/// One entry of the data, untouched: where it is and its value.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct RecordedEntry {
+    /// JSON pointer inside the definition.
+    pub path: String,
+    pub value: serde_json::Value,
 }
 impl ValidationIssue {
     pub fn new(
@@ -65,6 +76,7 @@ impl ValidationIssue {
             path: None,
             message: message.into(),
             details: Vec::new(),
+            records: Vec::new(),
         }
     }
     pub fn error(code: &str, scope: IssueScope, message: impl Into<String>) -> Self {
@@ -98,6 +110,10 @@ impl ValidationIssue {
     }
     pub fn with_details(mut self, details: impl IntoIterator<Item = String>) -> Self {
         self.details.extend(details);
+        self
+    }
+    pub fn with_records(mut self, records: impl IntoIterator<Item = RecordedEntry>) -> Self {
+        self.records.extend(records);
         self
     }
     pub fn blocking(&self) -> bool {

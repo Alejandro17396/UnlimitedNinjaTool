@@ -22,7 +22,7 @@ async fn with_user<T: Send + 'static>(
     user: &UserDataState,
     work: impl FnOnce(&CatalogueSnapshot, &mut SqliteUserData) -> AppResult<T> + Send + 'static,
 ) -> Result<T, ApiError> {
-    let snapshot: Arc<CatalogueSnapshot> = snapshots.get(catalogue)?;
+    let snapshot: Arc<CatalogueSnapshot> = snapshots.get_active(catalogue)?;
     let user = user.clone();
     tauri::async_runtime::spawn_blocking(move || {
         user.with(|u| work(snapshot.as_ref(), u).map_err(ApiError::from_generator))
@@ -142,7 +142,7 @@ pub async fn list_collection_candidates(
     snapshots: tauri::State<'_, SharedSnapshot>,
     domain: CollectionDomain,
 ) -> Result<Vec<CandidateEntityDto>, ApiError> {
-    let snapshot = snapshots.get(&catalogue)?;
+    let snapshot = snapshots.get_active(&catalogue)?;
     collections::catalogue_entities(&snapshot, domain).map_err(ApiError::from_generator)
 }
 /// What a Candidate Source resolves to (counts, usable and unusable members, the entities that
@@ -155,7 +155,7 @@ pub async fn describe_candidate_source(
     domain: CollectionDomain,
     source: CandidateSource,
 ) -> Result<SourceInfoDto, ApiError> {
-    let snapshot = snapshots.get(&catalogue)?;
+    let snapshot = snapshots.get_active(&catalogue)?;
     crate::generators::with_collections(&user, &source, |repository| {
         describe_source(&snapshot, repository, domain, &source)
     })

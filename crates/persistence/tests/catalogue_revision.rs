@@ -31,7 +31,8 @@ fn revision(path: &Path) -> i64 {
 fn digest(path: &Path) -> String {
     format!("{:x}", Sha256::digest(std::fs::read(path).unwrap()))
 }
-/// A database exactly as migrations 001 and 002 left it, with a catalogue stored in it.
+/// A database exactly as migrations 001 and 002 left it, with a catalogue stored in it (later
+/// migrations, 003 and 004, removed).
 fn legacy_database(path: &Path, catalogue: &ValidatedCatalogue) {
     {
         let mut repo = SqliteCatalogue::open(path).unwrap();
@@ -40,7 +41,7 @@ fn legacy_database(path: &Path, catalogue: &ValidatedCatalogue) {
     let connection = Connection::open(path).unwrap();
     connection
         .execute_batch(
-            "DROP TABLE catalogue_revision; DELETE FROM catalogue_migrations WHERE version = 3;",
+            "DROP TABLE catalogue_content_state; DROP TABLE catalogue_revision; DELETE FROM catalogue_migrations WHERE version >= 3;",
         )
         .unwrap();
 }
@@ -82,7 +83,7 @@ fn a_new_catalogue_starts_at_zero_and_each_change_is_the_next_revision() -> AppR
         [],
         |r| r.get(0),
     )?;
-    assert_eq!(migrations, 3);
+    assert_eq!(migrations, 4);
     Ok(())
 }
 
@@ -149,7 +150,7 @@ fn migrating_an_existing_catalogue_makes_it_revision_one_and_changes_nothing_els
         SqliteCatalogue::open(&empty)?;
     }
     Connection::open(&empty)?.execute_batch(
-        "DROP TABLE catalogue_revision; DELETE FROM catalogue_migrations WHERE version = 3;",
+        "DROP TABLE catalogue_content_state; DROP TABLE catalogue_revision; DELETE FROM catalogue_migrations WHERE version >= 3;",
     )?;
     assert_eq!(SqliteCatalogue::open(&empty)?.catalogue_revision()?, 0);
     Ok(())

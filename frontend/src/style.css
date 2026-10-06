@@ -4217,3 +4217,183 @@ button.primary:hover:not(:disabled) {
 .gdf-grid .gdf-check {
   align-self: center;
 }
+/* Game Data Manager, third milestone: data editing, states, writes, images, backups. */
+.gdm-editing {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin: 8px 0;
+}
+.gdm-editing .gdd-confirm {
+  flex-basis: 100%;
+}
+.gdm-success {
+  border: 1px solid #3f6b4c;
+  border-radius: 7px;
+  padding: 12px 16px;
+  margin: 10px 0;
+  display: grid;
+  gap: 4px;
+}
+.gdm-success p {
+  margin: 0;
+}
+.gdm-success button {
+  justify-self: start;
+}
+.gdm-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.gdm-badge.gdm-origin {
+  color: #a5aebc;
+}
+.gdm-badge.gdm-ok {
+  color: #9fd4a8;
+}
+.gdm-badge.gdm-archived {
+  color: #c3a5e8;
+}
+.gdm-entry-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.gdm-entry-head p {
+  margin: 2px 0 0;
+}
+.gdm-actions button.danger,
+.gdd-confirm button.danger {
+  border-color: #b8505a;
+  color: #ffb4bb;
+}
+.gdm-backup-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.gdm-backup-table th,
+.gdm-backup-table td {
+  border-bottom: 1px solid #303845;
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.gdd-images {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+.gdd-image-slots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.gdd-image-slots li {
+  display: flex;
+  gap: 12px;
+  border: 1px solid #303845;
+  border-radius: 7px;
+  padding: 10px;
+}
+.gdd-image-preview {
+  flex: 0 0 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+  background: #12161c;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.gdd-image-preview img {
+  max-width: 96px;
+  max-height: 96px;
+  object-fit: contain;
+}
+.gdd-image-info {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  min-width: 0;
+}
+.gdd-image-info small {
+  overflow-wrap: anywhere;
+}
+.gdd-image-info .gdm-badge {
+  justify-self: start;
+}
+.gdd-apply {
+  border-top: 1px solid #303845;
+  padding-top: 12px;
+  margin-top: 12px;
+}
+.gdd-apply-summary {
+  display: grid;
+  align-items: start;
+}
+.gdd-apply-summary dl,
+.gdd-apply-warnings {
+  margin: 0;
+}
+.gdd-apply-warnings ul,
+.gdd-apply-summary dd ul {
+  margin: 4px 0;
+  padding-left: 1.1rem;
+}
+.gdd-apply-summary button {
+  justify-self: start;
+}
+
+/* Recorded entries of a finding (e.g. pending editorial notes), field by field, as recorded. */
+.gdm-records {
+  margin: 8px 0 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 10px;
+}
+.gdm-record-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.gdm-record-fields {
+  margin: 6px 0 0;
+  display: grid;
+  gap: 4px;
+}
+.gdm-record-fields div {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 8px;
+}
+.gdm-record-fields dt {
+  color: #a5aebc;
+  font-size: 11px;
+}
+.gdm-record-fields dd,
+.gdm-record-value {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.gdd-issues .gdm-records {
+  margin-left: 12px;
+}
+.gdd-json-focus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.gdd-json-focus p {
+  margin: 0;
+  flex: 1 1 300px;
+  overflow-wrap: anywhere;
+}

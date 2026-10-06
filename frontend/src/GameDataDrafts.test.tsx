@@ -1,6 +1,7 @@
 /** Game Data Manager, second milestone: Drafts (New, Edit, Duplicate, Import JSON), the form as a
- * partial editor of the JSON, Validation, Preview, stale revisions and discarding. No command
- * that could write exists; these tests also check that only reading commands are sent. */
+ * partial editor of the JSON, Validation, Preview, stale revisions and discarding. Data editing is
+ * enabled here (the Drafts need it since the third milestone); these tests also check that only
+ * reading commands are sent: nothing writes until Apply is confirmed (see GameDataWrites.test). */
 import {
   fireEvent,
   render,
@@ -13,6 +14,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { beforeEach, expect, it, vi } from "vitest";
 import App from "./App";
 import type { Detail } from "./api";
+import { DATA_EDITING_KEY } from "./dataEditing";
 import { GameDataManager } from "./GameDataManager";
 import type {
   Draft,
@@ -43,6 +45,8 @@ const readingCommands = new Set([
   "rebase_game_data_draft",
   "evaluate_game_data_draft",
   "get_game_data_vocabulary",
+  "list_game_data_entries",
+  "get_catalogue_revision",
 ]);
 
 const staticEffect = {
@@ -316,9 +320,27 @@ const makeDraft = (over: Partial<Draft>): Draft => ({
   ...over,
 });
 
+const entry = (id: string, name: string, kind: Draft["kind"]) => ({
+  id,
+  kind,
+  name,
+  origin: "PACKAGE",
+  locally_modified: false,
+  media_modified: false,
+  archived: false,
+  archived_at: null,
+  modified_at: null,
+  restorable: false,
+  deletable: false,
+  portrait_id: null,
+});
 beforeEach(() => {
   revision = 3;
   evaluated.length = 0;
+  window.localStorage.setItem(
+    DATA_EDITING_KEY,
+    JSON.stringify({ enabled: true, acknowledged: true }),
+  );
   mockInvoke.mockReset();
   mockInvoke.mockImplementation(async (command, raw) => {
     const args = (raw ?? {}) as Record<string, unknown>;
@@ -349,6 +371,17 @@ beforeEach(() => {
         return [{ id: izanami.id, name: izanami.name }];
       case "list_accessory_sets":
         return [];
+      case "list_game_data_entries":
+        return args.kind === "ninja_definition"
+          ? [
+              entry(natsu.id, natsu.name, "ninja_definition"),
+              entry("ninja:kamado_nezuko", "Kamado Nezuko", "ninja_definition"),
+            ]
+          : args.kind === "equipment_set_definition"
+            ? [entry(izanami.id, izanami.name, "equipment_set_definition")]
+            : [];
+      case "get_catalogue_revision":
+        return { revision, identity: `test@1+r${revision}` };
       case "get_ninja":
       case "get_equipment_set":
         return detail(
@@ -802,20 +835,47 @@ it("edits static effects visually and keeps advanced effects read-only", async (
   expect(added.trigger).toBe("ALWAYS");
 });
 
-it("offers no Apply and no other way to write game data", async () => {
+it("offers Apply only in the Preview of a valid Draft that changes something; editing a Draft writes nothing", async () => {
   const user = await openTab("Ninjas");
   await user.click(await screen.findByText("Natsu Dragneel"));
   const names = () =>
     screen.getAllByRole("button").map((b) => b.textContent ?? "");
-  const forbidden = /apply|delete|archive|restore|save|export|update pack/i;
-  expect(names().filter((n) => forbidden.test(n))).toEqual([]);
   await user.click(screen.getByRole("button", { name: "Edit Draft" }));
   await screen.findByText("Draft · Edit · Ninja");
-  for (const tab of ["Form", "JSON", "Preview"]) {
+  for (const tab of ["Form", "Images", "JSON", "Validation"]) {
     await user.click(screen.getByRole("tab", { name: new RegExp(`^${tab}`) }));
-    expect(names().filter((n) => forbidden.test(n))).toEqual([]);
+    expect(names().filter((n) => /^apply/i.test(n))).toEqual([]);
   }
-  expect(screen.getByText(/A Draft is not applied/)).toBeVisible();
+  // Unchanged: nothing to apply.
+  await user.click(screen.getByRole("tab", { name: "Preview" }));
+  expect(await screen.findByTestId("apply-unavailable")).toHaveTextContent(
+    "Nothing to apply",
+  );
+  // Changed and valid: Apply is offered (it still asks for confirmation).
+  await user.click(screen.getByRole("tab", { name: "Form" }));
+  await user.type(screen.getByLabelText("Rating"), "UR");
+  await user.click(screen.getByRole("tab", { name: "Preview" }));
+  expect(await screen.findByRole("button", { name: "Apply…" })).toBeVisible();
+  expect(
+    screen.getByText(/A Draft changes nothing until you apply it/),
+  ).toBeVisible();
+  onlyReads();
+});
+
+it("with data editing off, entries can be audited and viewed but no Draft or write is offered", async () => {
+  window.localStorage.removeItem(DATA_EDITING_KEY);
+  const user = await openTab("Ninjas");
+  await user.click(await screen.findByText("Natsu Dragneel"));
+  expect(screen.getByRole("button", { name: "View" })).toBeVisible();
+  const forbidden =
+    /draft|import|apply|delete|archive|restore|save|export|update pack/i;
+  expect(
+    screen
+      .getAllByRole("button")
+      .map((b) => b.textContent ?? "")
+      .filter((n) => forbidden.test(n)),
+  ).toEqual([]);
+  expect(screen.getByText("Data editing: off")).toBeVisible();
   onlyReads();
 });
 

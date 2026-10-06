@@ -7,6 +7,7 @@ use rusqlite::{Connection, OptionalExtension, TransactionBehavior, params};
 use serde::{Serialize, de::DeserializeOwned};
 use sha2::{Digest, Sha256};
 use std::{
+    collections::BTreeMap,
     path::{Path, PathBuf},
     time::Duration,
 };
@@ -19,11 +20,36 @@ const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/001_catalogue.sql"),
     include_str!("../migrations/002_package_baselines.sql"),
     include_str!("../migrations/003_catalogue_revision.sql"),
+    include_str!("../migrations/004_content_state.sql"),
 ];
+
+pub mod backups;
+pub use backups::{BackupInfo, BackupLabel};
 
 pub struct SqliteCatalogue {
     connection: Connection,
 }
+/// Why a runtime write of the catalogue was refused; nothing was written.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum RuntimeWriteError {
+    /// The stored revision is not the one the change was prepared on (optimistic lock).
+    Stale { expected: u64, current: u64 },
+    /// The change would store exactly what is stored: not a new revision.
+    Unchanged,
+}
+impl std::fmt::Display for RuntimeWriteError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Stale { expected, current } => write!(
+                f,
+                "Catalogue changed since this change was prepared (revision {expected}, now {current}). Revalidate before applying."
+            ),
+            Self::Unchanged => write!(f, "Nothing would change in the catalogue"),
+        }
+    }
+}
+impl std::error::Error for RuntimeWriteError {}
+
 impl SqliteCatalogue {
     /// Consistent SQLite backup, including committed WAL pages; media remains external.
     pub fn backup_to(&self, path: &Path) -> AppResult<()> {
@@ -31,11 +57,22 @@ impl SqliteCatalogue {
         Ok(())
     }
     /// The backup a catalogue write takes before it writes: a consistent copy in `directory`,
-    /// named `catalogue-before-<reason>-r<revision>-<unique>.sqlite` after why it was taken and
-    /// the revision it preserves. The file is kept even if the write that follows fails; if the
-    /// backup itself fails nothing is kept and the caller must not write. Media and user data are
-    /// never part of it. `reason` is a short lowercase slug (`package`, `m4-1`, ...).
+    /// named `catalogue-before-<reason>-r<revision>-<UTC time>-<unique>.sqlite` after why it was
+    /// taken, the revision it preserves and when. The file is kept even if the write that follows
+    /// fails; if the backup itself fails nothing is kept and the caller must not write. Media and
+    /// user data are never part of it. `reason` is a short lowercase slug (`package`, `m4-1`, ...).
     pub fn backup_with_reason(&self, directory: &Path, reason: &str) -> AppResult<PathBuf> {
+        self.backup_labelled(directory, reason, None)
+    }
+    /// `backup_with_reason` plus a metadata sidecar (`<backup>.json`: reason, revision, time,
+    /// operation and the definition concerned) that the Backups list shows. If the sidecar cannot
+    /// be written the backup is removed and the call fails: the caller must not write.
+    pub fn backup_labelled(
+        &self,
+        directory: &Path,
+        reason: &str,
+        label: Option<&BackupLabel>,
+    ) -> AppResult<PathBuf> {
         if reason.is_empty()
             || !reason
                 .chars()
@@ -44,13 +81,126 @@ impl SqliteCatalogue {
             return Err(format!("Invalid backup reason {reason:?}").into());
         }
         let revision = self.catalogue_revision()?;
+        let created_at = application::user_data::now_utc();
+        let stamp: String = created_at
+            .chars()
+            .filter(|c| c.is_ascii_digit() || *c == 'T')
+            .collect();
         let file = tempfile::Builder::new()
-            .prefix(&format!("catalogue-before-{reason}-r{revision}-"))
+            .prefix(&format!("catalogue-before-{reason}-r{revision}-{stamp}-"))
             .suffix(".sqlite")
             .tempfile_in(directory)?;
         self.backup_to(file.path())?;
+        if let Some(label) = label {
+            let info = self.read_info()?;
+            let meta = backups::BackupMeta {
+                reason: reason.to_owned(),
+                revision,
+                created_at,
+                pack_id: info.as_ref().map(|i| i.id.clone()),
+                pack_version: info.map(|i| i.version),
+                operation: label.operation.clone(),
+                content_id: label.content_id.clone(),
+                content_name: label.content_name.clone(),
+            };
+            std::fs::write(
+                backups::sidecar(file.path()),
+                serde_json::to_vec_pretty(&meta)?,
+            )?;
+        }
         let (_, path) = file.keep()?;
         Ok(path)
+    }
+    fn read_info(&self) -> AppResult<Option<PackInfo>> {
+        Ok(self
+            .connection
+            .query_row(
+                "SELECT pack_id, pack_version FROM catalogue_info WHERE singleton = 1",
+                [],
+                |r| {
+                    Ok(PackInfo {
+                        id: r.get(0)?,
+                        version: r.get(1)?,
+                    })
+                },
+            )
+            .optional()?)
+    }
+    /// The one runtime write of the catalogue (Game Data Manager Apply, Archive, Delete): in ONE
+    /// immediate transaction it checks that the stored revision is still `expected_revision`
+    /// (optimistic lock), replaces the catalogue with `catalogue` (already validated as a whole) and
+    /// the definitions' local state with `states`, and makes it the next revision. Refused, with
+    /// nothing written, when the revision moved (`Stale`) or nothing would change (`Unchanged`);
+    /// any SQL failure rolls the whole transaction back. Returns the new revision.
+    pub fn write_runtime(
+        &mut self,
+        expected_revision: u64,
+        catalogue: &ValidatedCatalogue,
+        states: &BTreeMap<String, ContentState>,
+    ) -> AppResult<u64> {
+        let tx = self
+            .connection
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let current = read_revision(&tx)?
+            .ok_or("Catalogue revision unavailable: database predates migration 003")?;
+        if current != expected_revision {
+            return Err(Box::new(RuntimeWriteError::Stale {
+                expected: expected_revision,
+                current,
+            }));
+        }
+        if !write_catalogue(&tx, catalogue, Some(states))? {
+            return Err(Box::new(RuntimeWriteError::Unchanged));
+        }
+        let revision = read_revision(&tx)?.unwrap_or(current);
+        tx.commit()?;
+        Ok(revision)
+    }
+    /// Replaces the stored catalogue with the catalogue of the backup `source` (Restore backup).
+    /// The backup is never modified: it is copied to a temporary file next to the catalogue,
+    /// migrated there to the current schema, and its revision is raised past the current one (a
+    /// restored catalogue is a new state; the revision never goes back). Then the copy is read
+    /// and validated, and only then is it copied into this database with SQLite's backup API (all
+    /// pages, atomically). User data is a separate file and is never touched. Returns the new
+    /// revision.
+    pub fn restore_from(&mut self, source: &Path, scratch: &Path) -> AppResult<u64> {
+        let current = self.catalogue_revision()?;
+        let staged = tempfile::Builder::new()
+            .prefix("catalogue-restoring-")
+            .suffix(".sqlite")
+            .tempfile_in(scratch)?;
+        {
+            let original =
+                Connection::open_with_flags(source, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY)?;
+            original.backup(rusqlite::MAIN_DB, staged.path(), None)?;
+        }
+        {
+            let prepared = SqliteCatalogue::open(staged.path())?;
+            let stored = prepared
+                .stored_catalogue()?
+                .ok_or("The backup holds no catalogue")?;
+            stored
+                .validate()
+                .map_err(|e| format!("The backup's catalogue does not validate: {e}"))?;
+            let next = current.max(stored.revision) + 1;
+            prepared.connection.execute(
+                "UPDATE catalogue_revision SET revision = ?1 WHERE singleton = 1",
+                params![i64::try_from(next)?],
+            )?;
+        }
+        self.connection.restore(
+            rusqlite::MAIN_DB,
+            staged.path(),
+            None::<fn(rusqlite::backup::Progress)>,
+        )?;
+        // The restored pages may predate a migration of this version: bring them up to date.
+        migrate(
+            &mut self.connection,
+            "catalogue_migrations",
+            "catalogue",
+            MIGRATIONS,
+        )?;
+        self.catalogue_revision()
     }
     /// The stored catalogue's current revision (migration 003).
     pub fn catalogue_revision(&self) -> AppResult<u64> {
@@ -138,27 +288,44 @@ impl CatalogueWriter for SqliteCatalogue {
         let tx = self
             .connection
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        write_catalogue(&tx, catalogue)?;
+        write_catalogue(&tx, catalogue, None)?;
         tx.commit()?;
         Ok(())
     }
 }
-/// Every catalogue write goes through here: it replaces the stored catalogue and, when what is
-/// stored afterwards differs from what was stored before, makes it the next revision in the same
-/// transaction. Rewriting an identical catalogue keeps the revision.
+/// Every catalogue write goes through here: it replaces the stored catalogue (and, when `states`
+/// is given, the definitions' local state; otherwise the state of the IDs that remain is kept and
+/// the state of removed IDs is deleted) and, when what is stored afterwards differs from what was
+/// stored before, makes it the next revision in the same transaction. Rewriting an identical
+/// catalogue keeps the revision. Returns whether it changed.
 fn write_catalogue(
     tx: &rusqlite::Transaction<'_>,
     catalogue: &ValidatedCatalogue,
-) -> AppResult<()> {
+    states: Option<&BTreeMap<String, ContentState>>,
+) -> AppResult<bool> {
     let before = stored_fingerprint(tx)?;
     replace_rows(tx, catalogue)?;
-    if stored_fingerprint(tx)? != before {
+    if let Some(states) = states {
+        tx.execute("DELETE FROM catalogue_content_state", [])?;
+        for (id, state) in states.iter().filter(|(_, s)| !s.is_default()) {
+            tx.execute(
+                "INSERT INTO catalogue_content_state(content_id, archived, archived_at, modified_at) VALUES (?1, ?2, ?3, ?4)",
+                params![id, state.archived, state.archived_at, state.modified_at],
+            )?;
+        }
+    }
+    tx.execute(
+        "DELETE FROM catalogue_content_state WHERE content_id NOT IN (SELECT id FROM catalogue_content)",
+        [],
+    )?;
+    let changed = stored_fingerprint(tx)? != before;
+    if changed {
         tx.execute(
             "UPDATE catalogue_revision SET revision = revision + 1 WHERE singleton = 1",
             [],
         )?;
     }
-    Ok(())
+    Ok(changed)
 }
 /// A digest of every stored catalogue row, in storage order.
 fn stored_fingerprint(connection: &Connection) -> AppResult<Vec<u8>> {
@@ -168,6 +335,8 @@ fn stored_fingerprint(connection: &Connection) -> AppResult<Vec<u8>> {
         "SELECT position || char(31) || document FROM catalogue_content ORDER BY position",
         "SELECT position || char(31) || id || char(31) || relative_path || char(31) || media_type FROM catalogue_assets ORDER BY position",
         "SELECT position || char(31) || entity_id || char(31) || role || char(31) || asset_id FROM catalogue_entity_assets ORDER BY position",
+        // Archiving is a change of the effective catalogue; timestamps alone are not.
+        "SELECT content_id FROM catalogue_content_state WHERE archived = 1 ORDER BY content_id",
     ] {
         let mut stmt = connection.prepare(sql)?;
         let mut rows = stmt.query([])?;
@@ -343,7 +512,29 @@ fn read_stored(connection: &Connection) -> AppResult<Option<StoredCatalogue>> {
             assets,
             entity_assets,
         },
+        states: read_states(connection)?,
     }))
+}
+/// The definitions' local state (migration 004); empty for a database that predates it.
+fn read_states(connection: &Connection) -> AppResult<BTreeMap<String, ContentState>> {
+    let exists: bool = connection.query_row("SELECT EXISTS(SELECT 1 FROM sqlite_master WHERE type='table' AND name='catalogue_content_state')", [], |r| r.get(0))?;
+    if !exists {
+        return Ok(BTreeMap::new());
+    }
+    let mut stmt = connection.prepare(
+        "SELECT content_id, archived, archived_at, modified_at FROM catalogue_content_state ORDER BY content_id",
+    )?;
+    let rows = stmt.query_map([], |r| {
+        Ok((
+            r.get::<_, String>(0)?,
+            ContentState {
+                archived: r.get(1)?,
+                archived_at: r.get(2)?,
+                modified_at: r.get(3)?,
+            },
+        ))
+    })?;
+    Ok(rows.collect::<rusqlite::Result<BTreeMap<_, _>>>()?)
 }
 
 impl SqliteCatalogue {
@@ -388,7 +579,7 @@ impl SqliteCatalogue {
             incoming,
             baseline.as_ref(),
         )?;
-        write_catalogue(&tx, &merged)?;
+        write_catalogue(&tx, &merged, None)?;
         tx.execute("INSERT INTO catalogue_package_baselines(package_id,upstream_snapshot) VALUES (?1,?2) ON CONFLICT(package_id) DO UPDATE SET upstream_snapshot=excluded.upstream_snapshot", params![incoming.info().id, serde_json::to_string(incoming.snapshot())?])?;
         tx.commit()?;
         Ok(report)

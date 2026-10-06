@@ -16,6 +16,7 @@ use std::{
     sync::{Arc, Mutex},
 };
 use tauri::Manager;
+mod assets_staging;
 mod catalogue_install;
 mod collections;
 mod formation;
@@ -214,9 +215,7 @@ impl DesktopState {
         work(guard.as_ref().map_err(Clone::clone)?)
     }
     /// The catalogue connection for a write. Only `SharedSnapshot::write` may call it: a write
-    /// must invalidate the shared snapshot and the sessions built from it in the same step. No
-    /// command writes the catalogue yet.
-    #[cfg_attr(not(test), allow(dead_code))]
+    /// must invalidate the shared snapshot and the sessions built from it in the same step.
     fn with_mut<T>(
         &self,
         work: impl FnOnce(&mut SqliteCatalogue) -> Result<T, ApiError>,
@@ -235,8 +234,9 @@ async fn blocking<T: Send + 'static>(
         .await
         .map_err(ApiError::unavailable)?
 }
+/// The Library lists: archived definitions are not listed (they still open by ID: `detail`).
 fn list(repository: &SqliteCatalogue, kind: ContentKind) -> Result<Vec<SummaryDto>, ApiError> {
-    list_catalogue(repository, kind).map_err(ApiError::from_read)
+    list_catalogue(&ActiveCatalogue(repository), kind).map_err(ApiError::from_read)
 }
 fn detail(
     repository: &SqliteCatalogue,
@@ -292,7 +292,8 @@ async fn get_equipment_builder_options(
     state: tauri::State<'_, DesktopState>,
 ) -> Result<application::equipment_build::EquipmentOptionsDto, ApiError> {
     blocking(state.inner().clone(), |r| {
-        application::equipment_build::equipment_options(r).map_err(ApiError::from_read)
+        application::equipment_build::equipment_options(&ActiveCatalogue(r))
+            .map_err(ApiError::from_read)
     })
     .await
 }
@@ -311,7 +312,8 @@ async fn get_accessory_builder_options(
     state: tauri::State<'_, DesktopState>,
 ) -> Result<application::accessory_build::AccessoryOptionsDto, ApiError> {
     blocking(state.inner().clone(), |r| {
-        application::accessory_build::accessory_options(r).map_err(ApiError::from_read)
+        application::accessory_build::accessory_options(&ActiveCatalogue(r))
+            .map_err(ApiError::from_read)
     })
     .await
 }
@@ -645,23 +647,36 @@ pub fn run() {
     let install = catalogue_install::Request::from_args(std::env::args_os().skip(1))
         .expect("Invalid catalogue installation arguments");
     tauri::Builder::default()
+        // Native file picker, used from Rust only (`pick_game_data_image`): no dialog permission
+        // is granted to the webview, which never sees or sends a file path.
+        .plugin(tauri_plugin_dialog::init())
         .register_asynchronous_uri_scheme_protocol("catalogue-asset", |ctx, request, responder| {
             let state = ctx.app_handle().state::<DesktopState>().inner().clone();
             let root = ctx.app_handle().state::<media::MediaRoot>().0.clone();
+            let staging = ctx
+                .app_handle()
+                .state::<assets_staging::StagingArea>()
+                .inner()
+                .clone();
             let id =
                 percent_encoding::percent_decode_str(request.uri().path().trim_start_matches('/'))
                     .decode_utf8()
                     .map(|s| s.into_owned());
             tauri::async_runtime::spawn_blocking(move || {
-                let result = root.and_then(|root| {
-                    id.map_err(|e| e.to_string()).and_then(|id| {
-                        state
-                            .with(|repo| {
-                                media::read_from_roots(repo, &root, &id).map_err(ApiError::invalid)
-                            })
-                            .map_err(|e| e.message)
-                    })
-                });
+                let result = match id.as_deref().ok().and_then(|id| id.strip_prefix("staged/")) {
+                    // A file staged in this session (not a catalogue asset yet), by its hash name.
+                    Some(name) => staging.read_staged(name),
+                    None => root.and_then(|root| {
+                        id.map_err(|e| e.to_string()).and_then(|id| {
+                            state
+                                .with(|repo| {
+                                    media::read_from_roots(repo, &root, &id)
+                                        .map_err(ApiError::invalid)
+                                })
+                                .map_err(|e| e.message)
+                        })
+                    }),
+                };
                 let mut response = match result {
                     Ok((bytes, mime)) => {
                         let mut r = tauri::http::Response::new(bytes);
@@ -711,6 +726,10 @@ pub fn run() {
             });
             let installed_root = directory.as_ref().ok().map(|_| 0);
             app.manage(media::MediaRoot(media_roots, installed_root));
+            let staging = assets_staging::StagingArea::new(directory.as_ref().ok());
+            staging.clear();
+            app.manage(staging);
+            app.manage(game_data::DataPaths::new(directory.as_ref().ok()));
             let path = directory.clone().map(|p| p.join("catalogue.sqlite"));
             if let Some(request) = &install {
                 let database = path.as_ref().map_err(Clone::clone).map_err(|e| e.message)?;
@@ -780,6 +799,17 @@ pub fn run() {
             game_data::rebase_game_data_draft,
             game_data::get_game_data_vocabulary,
             game_data::evaluate_game_data_draft,
+            game_data::list_game_data_entries,
+            game_data::restore_original_game_data_draft,
+            game_data::apply_game_data_draft,
+            game_data::archive_game_data_entry,
+            game_data::game_data_delete_impact,
+            game_data::delete_game_data_entry,
+            game_data::list_catalogue_backups,
+            game_data::restore_catalogue_backup,
+            game_data::get_catalogue_revision,
+            game_data::pick_game_data_image,
+            game_data::discard_staged_images,
             generators::get_ninja_generator_options,
             generators::start_ninja_search,
             generators::apply_ninja_order,

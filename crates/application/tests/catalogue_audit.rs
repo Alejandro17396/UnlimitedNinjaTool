@@ -244,6 +244,15 @@ fn the_real_package_audits_without_errors_and_within_the_known_vocabulary() {
             );
             assert!(detail.contains(&format!("field: {}", note["field"].as_str().unwrap())));
         }
+        // And each note itself, untouched, with its pointer (what the UI shows field by field).
+        assert_eq!(finding.records.len(), count);
+        assert_eq!(
+            finding.path.as_deref(),
+            Some(finding.records[0].path.as_str())
+        );
+        for record in &finding.records {
+            assert_eq!(document.pointer(&record.path), Some(&record.value));
+        }
     }
 }
 

@@ -200,7 +200,7 @@ it("offers no action that could change game data", async () => {
   render(<GameDataManager onOpenInLibrary={() => {}} />);
   await screen.findByText("4 of 4 findings");
   const names = screen.getAllByRole("button").map((b) => b.textContent ?? "");
-  // Drafts can be made (Edit, Import), never applied: see GameDataDrafts.test.tsx.
+  // Data editing is off by default: no Draft and no write is offered (see GameDataWrites.test).
   for (const forbidden of [
     /fix/i,
     /delete/i,
@@ -212,7 +212,7 @@ it("offers no action that could change game data", async () => {
     /update pack/i,
   ])
     expect(names.filter((n) => forbidden.test(n))).toEqual([]);
-  expect(screen.getByText(/Nothing here changes the catalogue/)).toBeVisible();
+  expect(screen.getByText(/Data editing is off/)).toBeVisible();
   // Opening the tool only audits.
   expect(new Set(mockInvoke.mock.calls.map(([command]) => command))).toEqual(
     new Set(["audit_catalogue"]),
@@ -293,7 +293,7 @@ it("filters by issue type with counts taken from the report and shows the notes'
   ).toEqual([
     "All issue types",
     "TARGET_GROUP_UNKNOWN (1)",
-    "EDITORIAL_NOTES_PENDING (2)",
+    "Unmodeled mechanics pending review (2)",
   ]);
   await user.selectOptions(types, "TARGET_GROUP_UNKNOWN");
   expect(rows()).toHaveLength(1);

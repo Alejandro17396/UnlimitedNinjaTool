@@ -33,7 +33,7 @@ pub struct CollectionMemberDto {
     pub registered_stages: Vec<String>,
     /// Stages this membership resolves to today.
     pub usable_stages: Vec<String>,
-    /// `USABLE`, `MISSING`, `STAGE_UNAVAILABLE` or `NO_CANDIDATES`.
+    /// `USABLE`, `MISSING`, `ARCHIVED`, `STAGE_UNAVAILABLE` or `NO_CANDIDATES`.
     pub status: &'static str,
     pub issue: Option<String>,
     /// Explicit candidates it contributes to a pool (pieces x stages for a set).

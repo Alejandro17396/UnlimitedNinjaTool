@@ -16,11 +16,13 @@ import { Collections } from "./Collections";
 import {
   AccessoryGenerator,
   emptyAccessoryGeneratorSession,
+  emptyAccessoryGeneratorUi,
 } from "./AccessoryGenerator";
 import { EquipmentBuilder, emptyLoadout } from "./EquipmentBuilder";
 import {
   EquipmentGenerator,
   emptyGeneratorSession,
+  emptyGeneratorUi,
 } from "./EquipmentGenerator";
 import { useGeneratorSearch } from "./generatorSearch";
 import { t } from "./i18n";
@@ -35,6 +37,7 @@ import {
 } from "./libraryFilters";
 import { FormationBuilder } from "./FormationBuilder";
 import { GameDataManager, emptyGameDataSession } from "./GameDataManager";
+import type { WriteOutcome } from "./gameDataApi";
 import { emptyFormationSession } from "./formationSession";
 import { NinjaBuilder, emptyNinjaSession } from "./NinjaBuilder";
 import {
@@ -460,6 +463,48 @@ export default function App() {
     accessoryGeneratorApi,
     setAccessoryGeneratorSession,
   );
+  // The catalogue changed at runtime (Game Data Manager: Apply, Archive, Delete, Restore). Every
+  // list or result cached here was read from the previous revision: it is dropped and read again
+  // when shown. Inputs the user made (criteria, builder drafts, filters, selections) are kept.
+  // Views other than the Game Data Manager are not mounted while it writes, so they read the new
+  // catalogue when they are opened; Rust refuses any Generator session of an older revision.
+  const onCatalogueChanged = useCallback((_outcome: WriteOutcome) => {
+    setCatalogues((previous) => ({
+      Ninjas: { ...previous.Ninjas, rows: undefined },
+      Equipment: { ...previous.Equipment, rows: undefined },
+      Accessories: { ...previous.Accessories, rows: undefined },
+    }));
+    setGeneratorSession((s) => ({
+      ...s,
+      options: undefined,
+      search: undefined,
+      ui: emptyGeneratorUi(),
+    }));
+    setAccessoryGeneratorSession((s) => ({
+      ...s,
+      options: undefined,
+      search: undefined,
+      ui: emptyAccessoryGeneratorUi(),
+    }));
+    setNinjaGeneratorSession((s) => ({
+      ...s,
+      options: undefined,
+      applied: undefined,
+      result: undefined,
+      error: "",
+      level: "ninjas",
+      ninjaPage: 0,
+      ninja: undefined,
+      family: undefined,
+      familyPosition: undefined,
+      profile: undefined,
+      familyOffset: 0,
+      families: [],
+      profiles: undefined,
+      concrete: undefined,
+      inspected: undefined,
+    }));
+  }, []);
   return (
     <div className="app">
       <aside className="sidebar">
@@ -568,7 +613,9 @@ export default function App() {
             view === "NinjaBuilder" ||
             view === "FormationBuilder"
               ? t("temporaryBuild")
-              : t("readOnly")}
+              : view === "GameDataManager"
+                ? t("gdTopbarTag")
+                : t("readOnly")}
           </span>
         </header>
         {view === "NinjaGenerator" ? (
@@ -635,6 +682,7 @@ export default function App() {
               updateCatalogue(category, { selected: id, query: "", page: 0 });
               setView(category);
             }}
+            onCatalogueChanged={onCatalogueChanged}
             session={gameDataSession}
             setSession={setGameDataSession}
           />

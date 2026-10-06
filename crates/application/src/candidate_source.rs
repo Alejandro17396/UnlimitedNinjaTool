@@ -148,7 +148,7 @@ pub(crate) struct MemberResolution {
     /// Stages that give candidates (empty for Ninjas and for an unusable member).
     pub usable_stages: Vec<Stage>,
     pub candidates: usize,
-    /// `USABLE`, `MISSING`, `STAGE_UNAVAILABLE` or `NO_CANDIDATES`.
+    /// `USABLE`, `MISSING`, `ARCHIVED`, `STAGE_UNAVAILABLE` or `NO_CANDIDATES`.
     pub status: &'static str,
     pub issue: Option<String>,
 }
@@ -200,6 +200,14 @@ pub(crate) fn resolve_member(
     domain: CollectionDomain,
     member: &CollectionMember,
 ) -> MemberResolution {
+    // Archived content stays resolvable by ID for saved builds, but is never a candidate: the
+    // member is kept and reported, like a missing one.
+    if snapshot.is_archived(&member.content_id) {
+        return MemberResolution::unusable(
+            "ARCHIVED",
+            "Archived in Manage Game Data: it is not a candidate until it is unarchived",
+        );
+    }
     match domain {
         CollectionDomain::Ninja => match ninja_in(snapshot, &member.content_id) {
             Some(n) => MemberResolution {

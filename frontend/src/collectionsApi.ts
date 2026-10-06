@@ -23,7 +23,7 @@ export interface CollectionMemberInput {
 }
 /** `USABLE`, or why the current catalogue cannot use the saved member. */
 export type MemberStatus =
-  "USABLE" | "MISSING" | "STAGE_UNAVAILABLE" | "NO_CANDIDATES";
+  "USABLE" | "MISSING" | "ARCHIVED" | "STAGE_UNAVAILABLE" | "NO_CANDIDATES";
 export interface CollectionMember {
   content_id: string;
   /** The name the current catalogue gives it; null when it is not there. */

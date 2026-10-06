@@ -1144,7 +1144,15 @@ pub fn audit(input: &AuditInput) -> AuditReport {
                     content,
                 )
                 .at(path.clone())
-                .with_details(pending.iter().map(|(at, note)| note_text(at, note))),
+                .with_details(pending.iter().map(|(at, note)| note_text(at, note)))
+                .with_records(
+                    pending
+                        .iter()
+                        .map(|(at, note)| crate::issue::RecordedEntry {
+                            path: at.clone(),
+                            value: (*note).clone(),
+                        }),
+                ),
             );
         }
     }

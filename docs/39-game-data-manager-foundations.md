@@ -95,7 +95,7 @@ Derived, nothing new persisted (`application::provenance::content_provenance`):
 - `SEED`: only the embedded seed has it; `locally_modified` against the seed.
 - `LOCAL`: neither has it (custom content).
 
-**Archived is not represented yet.** It needs a stored marker that `write_catalogue` (which deletes and
+*(Implemented since by [docs/41](41-game-data-manager-apply.md): catalogue migration 004.)* **Archived is not represented yet.** It needs a stored marker that `write_catalogue` (which deletes and
 reinserts every row) and every listing/pool must respect; designing it without its writer and readers
 would be speculative. It arrives with its own catalogue migration (004) in the Archive milestone, under
 the fixed product decisions (section 9). No existing content is marked archived; Library and Generators

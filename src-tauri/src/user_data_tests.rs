@@ -576,10 +576,10 @@ fn the_catalogue_snapshot_is_read_once_and_shared() -> AppResult<()> {
     let first = snapshots.get(&catalogue).unwrap();
     let second = snapshots.get(&catalogue).unwrap();
     assert!(std::sync::Arc::ptr_eq(&first, &second));
-    // The Generators read the very same one.
+    // The Generators read the very same one (its active view: no archived definition).
     let generators = generators::GeneratorState::new(snapshots.clone());
     assert!(std::sync::Arc::ptr_eq(
-        &first,
+        &snapshots.get_active(&catalogue).unwrap(),
         &generators.snapshot(&catalogue).unwrap()
     ));
     // Evaluating a Formation uses it and never needs a Generator.

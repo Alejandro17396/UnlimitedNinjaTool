@@ -13,6 +13,9 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 tauri = { version = "2", features = [] }
+# Native file picker (Game Data Manager images), used from Rust only. Pinned to the release line
+# that keeps tauri 2.11 (matching @tauri-apps/api 2.11); newer ones require tauri 2.12.
+tauri-plugin-dialog = "=2.7.0"
 application.workspace = true
 domain.workspace = true
 percent-encoding = "2"

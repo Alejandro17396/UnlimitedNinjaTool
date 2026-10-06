@@ -39,25 +39,25 @@ impl GeneratorState {
             ninja: application::ninja_generator::NinjaSearches::new("ninja", gate),
         }))
     }
-    /// The catalogue as the Generators read it: the snapshot every read-only feature shares.
+    /// The catalogue as the Generators read it: the shared snapshot without archived definitions
+    /// (archived content is never a candidate; a Collection member that names one is reported).
     pub(crate) fn snapshot(
         &self,
         catalogue: &DesktopState,
     ) -> Result<Arc<CatalogueSnapshot>, ApiError> {
-        self.0.snapshot.get(catalogue)
+        self.0.snapshot.get_active(catalogue)
     }
     /// The catalogue is now at `revision`: every Generator drops its session, abandons the
     /// rankings still running and never serves a session of an older revision again.
-    #[cfg_attr(not(test), allow(dead_code))]
     pub(crate) fn invalidate(&self, revision: u64) {
         self.0.equipment.invalidate(revision);
         self.0.accessory.invalidate(revision);
         self.0.ninja.invalidate(revision);
     }
-    /// The one runtime write of the catalogue (none is exposed as a command yet): the write, the
-    /// shared snapshot and every search session are changed in one step, under the snapshot's
-    /// lock, so no feature works with a snapshot or a session of the previous revision afterwards.
-    #[cfg_attr(not(test), allow(dead_code))]
+    /// The one runtime write of the catalogue (the Game Data Manager's Apply, Archive, Delete and
+    /// Restore): the write, the shared snapshot and every search session are changed in one step,
+    /// under the snapshot's lock, so no feature works with a snapshot or a session of the previous
+    /// revision afterwards.
     pub(crate) fn write_catalogue<T>(
         &self,
         catalogue: &DesktopState,

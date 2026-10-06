@@ -62,17 +62,97 @@ pub enum DraftOrigin {
     ImportJson,
     /// Imported from the versioned envelope (`ENVELOPE_FORMAT`).
     ImportEnvelope,
+    /// The original version of a package or seed definition (`restore_original_draft`).
+    RestoreOriginal,
 }
 
-/// A change to the catalogue that is not applied. Lives in memory only (this milestone).
+/// The folder (under the installed media root) and the asset ID prefix of media added in the
+/// application. Content-addressed: `user/<sha256>.<ext>`, `asset:user:<sha256>`. The same bytes are
+/// always the same file and the same asset; a replaced image is a new asset, never overwritten.
+pub const USER_ASSET_DIR: &str = "user";
+pub const USER_ASSET_PREFIX: &str = "asset:user:";
+/// The media types an image can be staged as, with the one extension each is stored with.
+pub const STAGED_MEDIA_TYPES: &[(&str, &str)] = &[
+    ("image/png", "png"),
+    ("image/jpeg", "jpg"),
+    ("image/gif", "gif"),
+    ("image/webp", "webp"),
+];
+
+/// Where the file of a media change comes from.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum MediaSource {
+    /// A file the user chose and the application staged (checked by its signature, hashed): at
+    /// Apply it is copied to `user/<sha256>.<ext>` and registered as `asset:user:<sha256>`.
+    Staged {
+        sha256: String,
+        media_type: String,
+        extension: String,
+        size: u64,
+        /// The chosen file's name (shown only; never used to name anything).
+        #[serde(default)]
+        file_name: Option<String>,
+    },
+    /// An asset the catalogue, the package baseline or the seed already declares (Restore
+    /// original links the original images back).
+    Registered { asset: AssetDefinition },
+}
+impl MediaSource {
+    /// The asset definition this source is registered as (`None` for a malformed staged file).
+    pub fn definition(&self) -> Option<AssetDefinition> {
+        match self {
+            Self::Staged {
+                sha256,
+                media_type,
+                extension,
+                ..
+            } => Some(AssetDefinition {
+                id: format!("{USER_ASSET_PREFIX}{sha256}").try_into().ok()?,
+                relative_path: format!("{USER_ASSET_DIR}/{sha256}.{extension}")
+                    .try_into()
+                    .ok()?,
+                media_type: media_type.clone(),
+            }),
+            Self::Registered { asset } => Some(asset.clone()),
+        }
+    }
+}
+/// The staged file's problem, if any: a SHA-256 in lowercase hex and one of `STAGED_MEDIA_TYPES`
+/// with its own extension.
+pub fn staged_problem(sha256: &str, media_type: &str, extension: &str) -> Option<String> {
+    if sha256.len() != 64
+        || !sha256
+            .bytes()
+            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+    {
+        return Some(format!("{sha256:?} is not a SHA-256 digest"));
+    }
+    if !STAGED_MEDIA_TYPES.contains(&(media_type, extension)) {
+        return Some(format!(
+            "{media_type} (.{extension}) is not a supported image type"
+        ));
+    }
+    None
+}
+/// One image change of a Draft: the image of `role` for `entity_id` (the Ninja, or one piece of the
+/// set) becomes `source`, replacing any image it had for that role, or is removed (`None`).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct DraftMediaChange {
+    pub entity_id: String,
+    pub role: AssetRole,
+    pub source: Option<MediaSource>,
+}
+
+/// A change to the catalogue that is not applied yet. Lives in memory only.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Draft {
     pub kind: ContentKind,
     pub mode: DraftMode,
     /// EDIT: the definition this Draft replaces. DUPLICATE: the definition it was copied from.
     pub target_id: Option<String>,
-    /// The `catalogue_revision` the Draft was made on: a future Apply refuses it when the
-    /// catalogue has moved on (optimistic lock); today it only marks the Draft as stale.
+    /// The `catalogue_revision` the Draft was made on: Apply refuses it when the catalogue has
+    /// moved on (optimistic lock), and it is shown as stale.
     pub base_revision: u64,
     /// The complete JSON document, the Draft's only source of truth.
     pub document: String,
@@ -83,6 +163,10 @@ pub struct Draft {
     /// What the import itself found (unsupported envelope parts, an ID that already exists).
     #[serde(default)]
     pub import_issues: Vec<ValidationIssue>,
+    /// Image changes, applied with the document and never before it: a staged file is not an
+    /// asset until Apply registers it.
+    #[serde(default)]
+    pub media: Vec<DraftMediaChange>,
 }
 
 fn kind_code(kind: &ContentKind) -> &'static str {
@@ -384,6 +468,7 @@ pub fn new_draft(kind: ContentKind, stored: &StoredCatalogue) -> Draft {
         origin: DraftOrigin::Manual,
         origin_label: None,
         import_issues: Vec::new(),
+        media: Vec::new(),
     }
 }
 
@@ -410,6 +495,7 @@ pub fn edit_draft(id: &str, stored: &StoredCatalogue) -> AppResult<Draft> {
         origin: DraftOrigin::Manual,
         origin_label: None,
         import_issues: Vec::new(),
+        media: Vec::new(),
     })
 }
 
@@ -503,6 +589,7 @@ pub fn duplicate_draft(id: &str, stored: &StoredCatalogue) -> AppResult<Draft> {
         origin: DraftOrigin::Manual,
         origin_label: None,
         import_issues: Vec::new(),
+        media: Vec::new(),
     })
 }
 
@@ -677,6 +764,7 @@ pub fn import_draft(
         origin,
         origin_label: label,
         import_issues: notes,
+        media: Vec::new(),
     })
 }
 
@@ -736,6 +824,20 @@ pub struct DraftChange {
     pub after: Option<Value>,
     /// Exactly the text an Apply would store.
     pub stored_document: String,
+    /// The image links that would change (added, replaced, removed), by entity and role.
+    pub media: Vec<MediaChangeSummary>,
+}
+/// One image link an Apply would change.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct MediaChangeSummary {
+    pub entity_id: String,
+    pub role: String,
+    /// ADDED (no image before), CHANGED (replaced) or REMOVED.
+    pub change: DiffChange,
+    pub before: Option<String>,
+    pub after: Option<String>,
+    /// The new image is a file staged in this session (it becomes an asset at Apply).
+    pub staged: bool,
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
@@ -755,6 +857,9 @@ pub struct DraftMedia {
     pub relative_path: Option<String>,
     pub media_type: Option<String>,
     pub state: MediaState,
+    /// The staged file (`<sha256>.<ext>`) when the image was chosen in this Draft and is not an
+    /// asset of the catalogue yet (shown from the staging area).
+    pub staged_file: Option<String>,
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct ImpactRecord {
@@ -968,8 +1073,26 @@ fn without_nulls(value: &Value) -> Value {
         other => other.clone(),
     }
 }
+/// The other definitions whose documents name any of `ids` (effect targets, for example).
+pub fn definitions_referencing(stored: &StoredCatalogue, ids: &[String]) -> Vec<ImpactRecord> {
+    let wanted: BTreeSet<String> = ids.iter().cloned().collect();
+    stored_values(stored)
+        .iter()
+        .filter_map(|doc| {
+            let other = doc_id(doc)?;
+            (!wanted.contains(other) && mentions(doc, &wanted)).then(|| ImpactRecord {
+                id: other.to_owned(),
+                name: doc
+                    .get("name")
+                    .and_then(Value::as_str)
+                    .unwrap_or(other)
+                    .to_owned(),
+            })
+        })
+        .collect()
+}
 /// The canonical form of a document text, when it validates as a definition.
-fn canonical_of(text: &str) -> Option<Value> {
+pub(crate) fn canonical_of(text: &str) -> Option<Value> {
     content_issues(text)
         .ok()
         .and_then(|content| canonical_document(&content).ok())
@@ -1121,6 +1244,335 @@ fn order_issues(issues: &mut Vec<ValidationIssue>) {
         ))
     });
     issues.sort_by_key(|i| i.severity);
+}
+
+/// The entities a definition declares (the Ninja, or each piece) plus the definition's own ID.
+pub fn draft_entities(content: &Content) -> BTreeSet<String> {
+    let mut ids: BTreeSet<String> = crate::catalogue::content_entities(content)
+        .into_iter()
+        .map(|e| e.id.0)
+        .collect();
+    ids.insert(crate::catalogue::entry(content).id.0);
+    ids
+}
+fn role_fits(content: &Content, entity: &str, role: AssetRole) -> bool {
+    match content {
+        Content::NinjaDefinition(d) => d.id.0 == entity && role != AssetRole::ItemImage,
+        _ => role == AssetRole::ItemImage && entity != crate::catalogue::entry(content).id.0,
+    }
+}
+/// The last change of each (entity, role), in a stable order.
+fn latest_media(changes: &[DraftMediaChange]) -> BTreeMap<(String, AssetRole), &DraftMediaChange> {
+    changes
+        .iter()
+        .map(|c| ((c.entity_id.clone(), c.role), c))
+        .collect()
+}
+/// Applies image changes to a media manifest: each (entity, role) changed loses its links and,
+/// unless removed, links its new source (registered once; the same bytes are the same asset). An
+/// asset definition left without any link by the change is dropped from the manifest (its file
+/// stays on disk: nothing is ever deleted from the media folders). Changes for entities the
+/// definition does not declare, or for a role the entity cannot have, are ignored here (they are
+/// errors of the Draft).
+fn apply_media_changes(
+    assets: &mut AssetManifest,
+    content: &Content,
+    changes: &[DraftMediaChange],
+) {
+    let entities = draft_entities(content);
+    for ((entity, role), change) in latest_media(changes) {
+        if !entities.contains(&entity) || !role_fits(content, &entity, role) {
+            continue;
+        }
+        let new = change.source.as_ref().map(MediaSource::definition);
+        if matches!(new, Some(None)) {
+            continue;
+        }
+        let removed: Vec<AssetId> = assets
+            .entity_assets
+            .iter()
+            .filter(|l| l.entity_id.0 == entity && l.role == role)
+            .map(|l| l.asset_id.clone())
+            .collect();
+        assets
+            .entity_assets
+            .retain(|l| !(l.entity_id.0 == entity && l.role == role));
+        if let Some(Some(definition)) = new {
+            if !assets.assets.iter().any(|a| a.id == definition.id) {
+                assets.assets.push(definition.clone());
+            }
+            assets.entity_assets.push(EntityAssetRef {
+                entity_id: EntityId(entity.clone()),
+                role,
+                asset_id: definition.id,
+            });
+        }
+        for old in removed {
+            if !assets.entity_assets.iter().any(|l| l.asset_id == old) {
+                assets.assets.retain(|a| a.id != old);
+            }
+        }
+    }
+}
+/// The catalogue exactly as it would be stored with the Draft applied: the stored documents with
+/// the Draft's document substituted (an EDIT of a definition that exists, in its position) or
+/// appended at the end (a new definition; existing content is never reordered), and the Draft's
+/// image changes applied. A definition already holding a new Draft's ID is left out, so that the
+/// Draft's own findings are computed without it (such a Draft never applies: `DRAFT_ID_IN_USE`).
+pub fn draft_overlay(
+    draft: &Draft,
+    stored: &StoredCatalogue,
+    content: &Content,
+) -> StoredCatalogue {
+    let id = crate::catalogue::entry(content).id.0;
+    let mut overlay = stored.clone();
+    let replaced = match (draft.mode, &draft.target_id) {
+        (DraftMode::Edit, Some(target)) if stored_document(stored, target).is_some() => {
+            target.clone()
+        }
+        _ => id,
+    };
+    let position = overlay.documents.iter().position(|text| {
+        serde_json::from_str::<Value>(text)
+            .ok()
+            .is_some_and(|v| doc_id(&v) == Some(replaced.as_str()))
+    });
+    match (draft.mode, position) {
+        (DraftMode::Edit, Some(position)) => {
+            overlay.documents[position] = draft.document.clone();
+        }
+        (_, position) => {
+            if let Some(position) = position {
+                overlay.documents.remove(position);
+                overlay.states.remove(&replaced);
+            }
+            overlay.documents.push(draft.document.clone());
+        }
+    }
+    apply_media_changes(&mut overlay.assets, content, &draft.media);
+    overlay
+}
+/// What is wrong with the Draft's image changes.
+fn media_issues(draft: &Draft, content: &Content, env: &DraftEnvironment) -> Vec<ValidationIssue> {
+    let scope = IssueScope::Asset;
+    let entities = draft_entities(content);
+    let declared = |asset: &AssetDefinition| -> Option<AssetDefinition> {
+        let baseline = env
+            .baseline
+            .and_then(|b| b.get("assets"))
+            .and_then(|a| a.get("assets"))
+            .and_then(|a| serde_json::from_value::<Vec<AssetDefinition>>(a.clone()).ok())
+            .unwrap_or_default();
+        env.stored
+            .assets
+            .assets
+            .iter()
+            .chain(env.seed.map(|s| &s.assets.assets).into_iter().flatten())
+            .chain(baseline.iter())
+            .find(|a| a.id == asset.id)
+            .cloned()
+    };
+    let mut out = Vec::new();
+    for ((entity, role), change) in latest_media(&draft.media) {
+        let role_code = crate::equipment_build::enum_text(&role);
+        let at = |issue: ValidationIssue| {
+            issue
+                .entity(entity.clone())
+                .at(format!("media/{role_code}"))
+        };
+        if !entities.contains(&entity) {
+            out.push(at(ValidationIssue::error(
+                "DRAFT_MEDIA_ENTITY_UNKNOWN",
+                scope,
+                format!("{entity} is not this definition nor one of its pieces: its image cannot be changed here"),
+            )));
+            continue;
+        }
+        if !role_fits(content, &entity, role) {
+            out.push(at(ValidationIssue::error(
+                "DRAFT_MEDIA_ROLE_INCOMPATIBLE",
+                scope,
+                format!("{entity} cannot have a {role_code} image (a Ninja has PORTRAIT, STATS_CARD and SKILL_PREVIEW; a piece has ITEM_IMAGE)"),
+            )));
+            continue;
+        }
+        match &change.source {
+            None => {}
+            Some(MediaSource::Staged {
+                sha256,
+                media_type,
+                extension,
+                ..
+            }) => {
+                if let Some(problem) = staged_problem(sha256, media_type, extension) {
+                    out.push(at(ValidationIssue::error(
+                        "DRAFT_MEDIA_INVALID",
+                        scope,
+                        format!("The chosen image cannot be used: {problem}"),
+                    )));
+                }
+            }
+            Some(MediaSource::Registered { asset }) => match declared(asset) {
+                None => out.push(at(ValidationIssue::error(
+                    "DRAFT_MEDIA_ASSET_UNKNOWN",
+                    scope,
+                    format!("Asset {} is declared neither by the catalogue nor by its original package or seed", asset.id.as_str()),
+                ))),
+                Some(known) if known != *asset => out.push(at(ValidationIssue::error(
+                    "DRAFT_MEDIA_ASSET_CONFLICT",
+                    scope,
+                    format!("Asset {} is declared with another file or type", asset.id.as_str()),
+                ))),
+                Some(_) => {}
+            },
+        }
+    }
+    out
+}
+/// The image links of `entities` that differ between two manifests, by entity and role.
+fn media_summary(
+    stored: &StoredCatalogue,
+    overlay: &StoredCatalogue,
+    entities: &BTreeSet<String>,
+) -> Vec<MediaChangeSummary> {
+    let links = |manifest: &AssetManifest| -> BTreeMap<(String, AssetRole), Vec<String>> {
+        let mut map: BTreeMap<(String, AssetRole), Vec<String>> = BTreeMap::new();
+        for link in &manifest.entity_assets {
+            if entities.contains(&link.entity_id.0) {
+                map.entry((link.entity_id.0.clone(), link.role))
+                    .or_default()
+                    .push(link.asset_id.as_str().to_owned());
+            }
+        }
+        map
+    };
+    let (before, after) = (links(&stored.assets), links(&overlay.assets));
+    let keys: BTreeSet<_> = before.keys().chain(after.keys()).cloned().collect();
+    keys.into_iter()
+        .filter_map(|key| {
+            let (old, new) = (before.get(&key), after.get(&key));
+            if old == new {
+                return None;
+            }
+            let after_id = new.and_then(|v| v.first().cloned());
+            Some(MediaChangeSummary {
+                entity_id: key.0.clone(),
+                role: crate::equipment_build::enum_text(&key.1),
+                change: match (old, new) {
+                    (None, _) => DiffChange::Added,
+                    (_, None) => DiffChange::Removed,
+                    _ => DiffChange::Changed,
+                },
+                before: old.and_then(|v| v.first().cloned()),
+                staged: after_id.as_ref().is_some_and(|id| {
+                    id.starts_with(USER_ASSET_PREFIX)
+                        && !stored.assets.assets.iter().any(|a| a.id.as_str() == id)
+                }),
+                after: after_id,
+            })
+        })
+        .collect()
+}
+
+/// The original version of a package or seed definition, as an EDIT Draft to preview and apply:
+/// the document the installed package's baseline (or, for content only the seed has, the embedded
+/// seed) provides, and the image links it provides for the definition's entities. Fails when there
+/// is no original to restore (custom content); an original is never invented.
+pub fn restore_original_draft(
+    id: &str,
+    stored: &StoredCatalogue,
+    baseline: Option<&Value>,
+    seed: Option<&crate::catalogue::ValidatedCatalogue>,
+) -> AppResult<Draft> {
+    let (_, kind) =
+        stored_document(stored, id).ok_or_else(|| format!("Unknown definition {id}"))?;
+    let from_baseline = baseline
+        .and_then(|b| b.get("contents"))
+        .and_then(Value::as_array)
+        .and_then(|docs| docs.iter().find(|d| doc_id(d) == Some(id)))
+        .map(|doc| {
+            let mut doc = doc.clone();
+            crate::catalogue_update::canonical_value(&mut doc);
+            doc
+        });
+    let (document, manifest, label) = if let Some(doc) = from_baseline {
+        let manifest: AssetManifest = baseline
+            .and_then(|b| b.get("assets"))
+            .and_then(|a| serde_json::from_value(a.clone()).ok())
+            .unwrap_or_default();
+        let package = baseline
+            .and_then(|b| b.get("info"))
+            .map(|i| {
+                format!(
+                    "{}@{}",
+                    i.get("id").and_then(Value::as_str).unwrap_or("?"),
+                    i.get("version").and_then(Value::as_str).unwrap_or("?")
+                )
+            })
+            .unwrap_or_default();
+        (doc.to_string(), manifest, format!("package {package}"))
+    } else if let Some(seed) = seed
+        && let Some(text) = seed.documents().iter().find(|text| {
+            serde_json::from_str::<Value>(text)
+                .ok()
+                .is_some_and(|v| doc_id(&v) == Some(id))
+        })
+    {
+        (
+            text.clone(),
+            seed.snapshot().assets.clone(),
+            format!("seed {}@{}", seed.info().id, seed.info().version),
+        )
+    } else {
+        return Err(format!(
+            "{id} has no original version to restore: it was not installed by a package or the seed"
+        )
+        .into());
+    };
+    let content = content_issues(&document)
+        .map_err(|_| format!("The original version of {id} does not validate"))?;
+    let entities = draft_entities(&content);
+    let current = |manifest: &AssetManifest| -> BTreeMap<(String, AssetRole), AssetId> {
+        manifest
+            .entity_assets
+            .iter()
+            .filter(|l| entities.contains(&l.entity_id.0))
+            .map(|l| ((l.entity_id.0.clone(), l.role), l.asset_id.clone()))
+            .collect()
+    };
+    let (now, original) = (current(&stored.assets), current(&manifest));
+    let keys: BTreeSet<_> = now.keys().chain(original.keys()).cloned().collect();
+    let mut media = Vec::new();
+    for key in keys {
+        if now.get(&key) == original.get(&key) {
+            continue;
+        }
+        let source = original.get(&key).and_then(|asset_id| {
+            manifest
+                .assets
+                .iter()
+                .find(|a| &a.id == asset_id)
+                .map(|asset| MediaSource::Registered {
+                    asset: asset.clone(),
+                })
+        });
+        media.push(DraftMediaChange {
+            entity_id: key.0,
+            role: key.1,
+            source,
+        });
+    }
+    Ok(Draft {
+        kind,
+        mode: DraftMode::Edit,
+        target_id: Some(id.to_owned()),
+        base_revision: stored.revision,
+        document,
+        origin: DraftOrigin::RestoreOriginal,
+        origin_label: Some(label),
+        import_issues: Vec::new(),
+        media,
+    })
 }
 
 /// Validates and previews a Draft against the current catalogue. Pure: it reads `env` and writes
@@ -1373,35 +1825,12 @@ pub fn evaluate(draft: &Draft, env: &DraftEnvironment) -> DraftEvaluation {
     // Validation in context: the Audit's checks over the catalogue with the Draft in it.
     let mut preview = None;
     let mut media = Vec::new();
+    let mut media_changes = Vec::new();
     if let (Some(content), Some(id)) = (&content, &draft_id) {
-        let mut overlay = stored.clone();
-        let replaced = match (draft.mode, &target) {
-            (DraftMode::Edit, Some((target_id, _, _))) => Some(target_id.clone()),
-            // A new definition whose ID is taken is reported above; its own findings are
-            // computed without the definition that holds the ID.
-            _ => Some(id.clone()),
-        };
-        let position = overlay.documents.iter().position(|text| {
-            serde_json::from_str::<Value>(text)
-                .ok()
-                .is_some_and(|v| doc_id(&v).map(str::to_owned) == replaced)
-        });
-        match (draft.mode, position) {
-            (DraftMode::Edit, Some(position)) => {
-                overlay.documents[position] = draft.document.clone();
-            }
-            (_, position) => {
-                if let Some(position) = position {
-                    overlay.documents.remove(position);
-                }
-                overlay.documents.push(draft.document.clone());
-            }
-        }
-        let mut entity_ids: BTreeSet<String> = crate::catalogue::content_entities(content)
-            .into_iter()
-            .map(|e| e.id.0)
-            .collect();
-        entity_ids.insert(id.clone());
+        let entity_ids = draft_entities(content);
+        issues.extend(media_issues(draft, content, env).into_iter().map(&about));
+        let overlay = draft_overlay(draft, stored, content);
+        media_changes = media_summary(stored, &overlay, &entity_ids);
         let draft_paths: BTreeSet<String> = overlay
             .assets
             .entity_assets
@@ -1494,6 +1923,7 @@ pub fn evaluate(draft: &Draft, env: &DraftEnvironment) -> DraftEvaluation {
                     relative_path: None,
                     media_type: None,
                     state: MediaState::NotLinked,
+                    staged_file: None,
                 });
             }
             for link in links {
@@ -1502,6 +1932,18 @@ pub fn evaluate(draft: &Draft, env: &DraftEnvironment) -> DraftEvaluation {
                     Some(MediaProbe::Found { .. }) => MediaState::Present,
                     _ => MediaState::FileMissing,
                 };
+                // A file staged in this session: not an asset of the catalogue yet.
+                let staged_file = asset
+                    .filter(|a| {
+                        a.id.as_str().starts_with(USER_ASSET_PREFIX)
+                            && !stored.assets.assets.iter().any(|s| s.id == a.id)
+                    })
+                    .and_then(|a| {
+                        a.relative_path
+                            .as_str()
+                            .strip_prefix(&format!("{USER_ASSET_DIR}/"))
+                            .map(str::to_owned)
+                    });
                 media.push(DraftMedia {
                     entity_id: entity.clone(),
                     role: crate::equipment_build::enum_text(&link.role),
@@ -1509,6 +1951,7 @@ pub fn evaluate(draft: &Draft, env: &DraftEnvironment) -> DraftEvaluation {
                     relative_path: asset.map(|a| a.relative_path.as_str().to_owned()),
                     media_type: asset.map(|a| a.media_type.clone()),
                     state,
+                    staged_file,
                 });
             }
         }
@@ -1528,27 +1971,16 @@ pub fn evaluate(draft: &Draft, env: &DraftEnvironment) -> DraftEvaluation {
                 .and_then(|content| canonical_document(content).ok()),
         },
     };
-    let no_changes = comparison.no_changes;
+    // An EDIT changes nothing when its document means what is stored AND its images are those
+    // already linked.
+    let no_changes = comparison.no_changes && media_changes.is_empty();
     // Other definitions that refer to it (dangling-tolerant selectors; informative).
     let mut impact = env.impact.clone();
     if draft.mode == DraftMode::Edit && !impact.ids.is_empty() {
-        let wanted: BTreeSet<String> = impact.ids.iter().cloned().collect();
-        for doc in stored_values(stored) {
-            let Some(other) = doc_id(&doc) else { continue };
-            if wanted.contains(other) {
-                continue;
-            }
-            if mentions(&doc, &wanted) {
-                impact.definitions.push(ImpactRecord {
-                    id: other.to_owned(),
-                    name: doc
-                        .get("name")
-                        .and_then(Value::as_str)
-                        .unwrap_or(other)
-                        .to_owned(),
-                });
-            }
-        }
+        let ids = impact.ids.clone();
+        impact
+            .definitions
+            .extend(definitions_referencing(stored, &ids));
     }
     order_issues(&mut issues);
     let summary = IssueSummary {
@@ -1599,6 +2031,7 @@ pub fn evaluate(draft: &Draft, env: &DraftEnvironment) -> DraftEvaluation {
             before: comparison.before,
             after: comparison.after,
             stored_document: draft.document.clone(),
+            media: media_changes,
         },
         preview,
         media,

@@ -113,6 +113,11 @@ pub struct CatalogueSnapshot {
     /// compared with it), the revision is only where that content sits in the store's history.
     #[serde(skip)]
     pub revision: u64,
+    /// The content IDs archived in the store (migration 004). Archived definitions stay in
+    /// `contents` and keep resolving by ID (saved builds, loadouts, formations); listings and
+    /// candidate pools read `active()`, which leaves them out. Local state, never serialized.
+    #[serde(skip)]
+    pub archived: BTreeSet<String>,
 }
 impl CatalogueSnapshot {
     pub fn identity(&self) -> CatalogueIdentity {
@@ -121,6 +126,59 @@ impl CatalogueSnapshot {
             pack_version: self.info.version.clone(),
             revision: self.revision,
         }
+    }
+    pub fn is_archived(&self, id: &ContentId) -> bool {
+        self.archived.contains(&id.0)
+    }
+    /// The catalogue as listings and candidate pools see it: the same snapshot without its
+    /// archived definitions. It keeps `archived`, so a Collection member that names one is reported
+    /// as archived rather than missing.
+    pub fn active(&self) -> CatalogueSnapshot {
+        let mut active = self.clone();
+        if !self.archived.is_empty() {
+            active
+                .contents
+                .retain(|content| !self.archived.contains(&entry(content).id.0));
+        }
+        active
+    }
+}
+
+/// What the store keeps about one definition besides its document (migration 004).
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ContentState {
+    /// Archived: out of listings and candidate pools, still resolvable by ID.
+    pub archived: bool,
+    pub archived_at: Option<String>,
+    /// When the application last applied a change to the definition.
+    pub modified_at: Option<String>,
+}
+impl ContentState {
+    /// A state without anything to store (no row needed).
+    pub fn is_default(&self) -> bool {
+        self == &Self::default()
+    }
+}
+
+/// A repository seen as listings and candidate pools see it: archived definitions are absent.
+/// Resolution by ID (saved data, builders, details) uses the repository itself.
+pub struct ActiveCatalogue<'a, R: CatalogueRepository>(pub &'a R);
+impl<R: CatalogueRepository> CatalogueRepository for ActiveCatalogue<'_, R> {
+    fn list(&self) -> AppResult<Vec<CatalogueEntry>> {
+        let Some(snapshot) = self.snapshot()? else {
+            return Ok(Vec::new());
+        };
+        let mut entries: Vec<_> = snapshot.contents.iter().map(entry).collect();
+        entries.sort_by(|a, b| a.id.cmp(&b.id));
+        Ok(entries)
+    }
+    fn get_content(&self, id: &ContentId) -> AppResult<Option<Content>> {
+        Ok(self
+            .snapshot()?
+            .and_then(|s| s.contents.into_iter().find(|c| entry(c).id == *id)))
+    }
+    fn snapshot(&self) -> AppResult<Option<CatalogueSnapshot>> {
+        Ok(self.0.snapshot()?.map(|s| s.active()))
     }
 }
 
@@ -134,6 +192,8 @@ pub struct StoredCatalogue {
     pub documents: Vec<String>,
     pub stats_json: String,
     pub assets: AssetManifest,
+    /// The local state of each definition that has one (archived, modified), by content ID.
+    pub states: BTreeMap<String, ContentState>,
 }
 impl StoredCatalogue {
     pub fn validate(&self) -> AppResult<ValidatedCatalogue> {
@@ -143,7 +203,16 @@ impl StoredCatalogue {
             self.stats_json.clone(),
             self.assets.clone(),
         )?
-        .at_revision(self.revision))
+        .at_revision(self.revision)
+        .with_archived(self.archived()))
+    }
+    /// The archived content IDs.
+    pub fn archived(&self) -> BTreeSet<String> {
+        self.states
+            .iter()
+            .filter(|(_, state)| state.archived)
+            .map(|(id, _)| id.clone())
+            .collect()
     }
 }
 impl From<&ValidatedCatalogue> for StoredCatalogue {
@@ -154,6 +223,20 @@ impl From<&ValidatedCatalogue> for StoredCatalogue {
             documents: catalogue.documents.clone(),
             stats_json: catalogue.stats_json.clone(),
             assets: catalogue.snapshot.assets.clone(),
+            states: catalogue
+                .snapshot
+                .archived
+                .iter()
+                .map(|id| {
+                    (
+                        id.clone(),
+                        ContentState {
+                            archived: true,
+                            ..Default::default()
+                        },
+                    )
+                })
+                .collect(),
         }
     }
 }
@@ -294,6 +377,7 @@ impl ValidatedCatalogue {
             stats,
             assets,
             revision: 0,
+            archived: BTreeSet::new(),
         };
         Ok(Self {
             info,
@@ -306,6 +390,17 @@ impl ValidatedCatalogue {
     /// The same catalogue, as the store holds it at `revision`.
     pub fn at_revision(mut self, revision: u64) -> Self {
         self.snapshot.revision = revision;
+        self
+    }
+    /// The same catalogue with these content IDs archived (IDs it does not hold are ignored).
+    pub fn with_archived(mut self, archived: BTreeSet<String>) -> Self {
+        let present: BTreeSet<String> = self
+            .snapshot
+            .contents
+            .iter()
+            .map(|c| entry(c).id.0)
+            .collect();
+        self.snapshot.archived = archived.intersection(&present).cloned().collect();
         self
     }
     pub fn info(&self) -> &PackInfo {

@@ -7,6 +7,7 @@ pub mod accessory_build;
 pub mod accessory_generator;
 pub mod candidate_source;
 pub mod catalogue;
+pub mod catalogue_apply;
 pub mod catalogue_audit;
 pub mod catalogue_update;
 pub mod collections;
