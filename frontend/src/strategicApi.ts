@@ -16,6 +16,7 @@ export type Lens = "CARRIER" | "ENABLER" | "SUPPRESSOR";
 /** Which stage an entity is evaluated at (against the populations at MAX). */
 export type StageChoice = "BASE" | "CURRENT" | "MAX";
 export type EntityKind = "NINJA" | "EQUIPMENT" | "ACCESSORY";
+export type NinjaRoleFilter = "ALL" | "VANGUARD" | "ASSAULTER" | "SUPPORTER";
 export type ShapeKind = "SPECIALIST" | "DUAL" | "GENERALIST" | "PEAK";
 export type AvailabilityLevel =
   "STATIC" | "FORMATION" | "CONDITIONAL" | "EVENT" | "TEXT_ONLY";
@@ -48,6 +49,7 @@ export interface DiscoveryRequest {
   lens: Lens | null;
   stage: StageChoice;
   kind: EntityKind;
+  role?: NinjaRoleFilter;
 }
 export interface EntityRef {
   kind: EntityKind;
@@ -263,12 +265,140 @@ export interface Explanation {
   tempo: ContributionView[];
   not_evaluated: NotEvaluatedView[];
   outside_request: number;
+  mechanical_impact?: MechanicalImpactEvidence;
 }
 export interface ExplainRequest {
   id: string;
   stage: string | null;
   tier: Tier;
   lens: Lens | null;
+  reference_stage?: StageChoice;
+}
+
+export type ImpactMetric =
+  | "DR_AIR_DEFENSIVE"
+  | "DR_AIR_OFFENSIVE"
+  | "FINAL_DAMAGE_DEFENSIVE"
+  | "FINAL_DAMAGE_OFFENSIVE"
+  | "ANTI_CONTROL"
+  | "HP_SURVIVABILITY";
+export interface ImpactActor {
+  actor_id: string;
+  character_id: string;
+  team: string;
+  role: string;
+  nature: string;
+  gender?: string | null;
+  combat_type?: string | null;
+  character_group_ids: string[];
+  is_main_character: boolean;
+  active: boolean;
+  alive: boolean;
+}
+export interface EvidenceValue {
+  metric: ImpactMetric;
+  value: number;
+  basis: string;
+  channel: string | null;
+  state: EvidenceState;
+  reason: string;
+  parts: {
+    atom: number;
+    component: string;
+    signed_shift: number;
+    restrictions: Record<string, unknown>[];
+  }[];
+}
+export interface EvidenceWitness {
+  context: { recipient: ImpactActor; opponent: ImpactActor | null };
+  equivalent_recipients: ImpactActor[];
+  requirements: { atom: number; description: string }[];
+  metrics: EvidenceValue[];
+  attack_defense: { component: string; atom: number }[];
+  robustness: {
+    association: string;
+    atom: number;
+    coverage: { against: string; rule: string; entries: unknown[] } | null;
+  }[];
+  excluded: { atom: number; reason: string }[];
+}
+export interface EvidenceMaximum {
+  metric: ImpactMetric;
+  value: number;
+  witness_indices: number[];
+  natures: string[];
+  nature_independent_value: number | null;
+  within_role: {
+    value: number;
+    role: string;
+    rank_first: number;
+    rank_last: number;
+    total_candidates: number;
+  } | null;
+  rank_omission_reason: string | null;
+}
+export interface RecipientEvidence {
+  mode: EvidenceRecipientMode;
+  state: EvidenceState;
+  reason: string;
+  witnesses: EvidenceWitness[];
+  maxima: EvidenceMaximum[];
+}
+export type EvidenceRecipientMode = "SELF_ONLY" | "ALLIES" | "SELF_AND_ALLY";
+export type EvidenceState =
+  "NOMINAL" | "ZERO_COUNTED" | "NO_COMPATIBLE_RECIPIENT";
+export interface MechanicalImpactEvidence {
+  model_version: string;
+  catalogue: string;
+  source: EntityRef;
+  stage: string;
+  catalogue_names: Record<string, string>;
+  nature_policy: { mode: "BEST_COMPATIBLE" };
+  opponent_policy: "UNSPECIFIED";
+  opponent_policy_provisional: boolean;
+  contribution_tier: Tier;
+  counted_contribution: string;
+  scope_note: string;
+  atoms: {
+    atom: {
+      provenance: {
+        effect_id: string;
+        action_index: number;
+        source_text?: string;
+      };
+      recipients: unknown;
+      availability: unknown;
+      signal: unknown;
+    };
+    display: AtomView;
+  }[];
+  self_evidence: RecipientEvidence;
+  ally_evidence: RecipientEvidence;
+  pairs: {
+    mode: "SELF_AND_ALLY";
+    metric: ImpactMetric;
+    self_witness: number;
+    ally_witness: number;
+    reason: string;
+  }[];
+  opponent_scenarios: {
+    requirements: string[];
+    opponent: ImpactActor;
+    equivalent_opponents: ImpactActor[];
+    self_evidence: RecipientEvidence;
+  }[];
+  not_evaluated: NotEvaluatedView[];
+  diagnostics: {
+    elapsed_ms: number;
+    ally_resolution_ms: number;
+    catalogue_recipients: number;
+    compatible_recipients: number;
+    recipient_contexts_examined: number;
+    recipient_contexts_projected: number;
+    ally_context_groups: number;
+    opponent_contexts_examined: number;
+    opponent_scenario_groups: number;
+  };
 }
 
 export const strategicApi = {

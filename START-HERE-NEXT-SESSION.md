@@ -1,5 +1,21 @@
 # Start Here — Next Implementation Session
 
+## Strategic Impact Phase B — B1/B2 functionally accepted; checkpoint authorized (2026-10-07)
+
+The user authorized **B1+B2 only**. B1/B2 base `a0346ceb3755d3c6f22ef99f9fac195ce8085d95`,
+`feat/milestone-1-rust-core`. Read [docs/45](docs/45-strategic-impact-evidence.md), the
+[intermediate report](docs/reports/2026-10-07-fase-b-b1-b2-evidencia.md) and top of
+[CURRENT-STATE](docs/CURRENT-STATE.md). Ninja Why? now loads unbanded Mechanical Impact evidence;
+search/Contribution/bands/counts/lenses remain legacy. Real compatible catalogue receivers,
+explicit Nature hypothesis, signed provenance, separate HP/ATK-DEF/counters, provisional unspecified
+opponent with separate Self rival scenarios. Output-only Ninja Role filter is included.
+
+Manual review binary: `src-tauri\target\b1b2-debug\debug\unlimited-ninja-desktop.exe`.
+Tests/smokes and measurements: delivery report; automated smokes use isolated data.
+B1/B2 accepted after manual review; commit its isolated checkpoint. Continue only the separately authorized mechanical discovery milestone in [docs/46](docs/46-mechanical-impact-discovery.md), without its final commit before review.
+Before B5/B6, the user wants to revisit an explicit compatible-opponent policy; do not treat
+Unspecified as the definitive Phase B decision. No impact thresholds/queries or Library badges yet.
+
 ## Strategic impact projection — Phase A accepted, closed and committed (2026-10-07)
 
 Phase A is accepted and closed over `087135d04df4f88c4847a0525dfd3695603e3852`.
@@ -11,8 +27,8 @@ Self / one supplied Ally; coherent Nature/opponent; nominal composites; HP separ
 robustness, role filter/raw ranks and future Self AND Allies witnesses. Production Guided Discovery
 and thresholds are unchanged. The four historical diagnostic MD/JSON reports are versioned intact.
 
-**Do not start Phase B in this chat. Do not wire UI/Tauri, create Team queries, search formations
-or substitute scoring without a separate user instruction.**
+This Phase A handoff is historical; the later B1/B2 authorization and stopping boundary above apply.
+Do not create Team queries, search formations or substitute scoring.
 
 ## Guided Discovery UI — CLOSED AND COMMITTED (2026-10-06)
 

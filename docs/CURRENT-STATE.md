@@ -1,5 +1,24 @@
 # Current state — start here
 
+**2026-10-07 — Strategic Impact Phase B: B1/B2 evidence integration functionally accepted; checkpoint authorized.**
+B1/B2 base: `a0346ceb3755d3c6f22ef99f9fac195ce8085d95`, branch `feat/milestone-1-rust-core`.
+Read [docs/45](45-strategic-impact-evidence.md) and the [intermediate report](reports/2026-10-07-fase-b-b1-b2-evidencia.md).
+- Application evidence DTO v1; real compatible catalogue ally excluding source/receiver kit,
+  exact applicability groups, complete witnesses, requirements, provenance, signed components and exclusions.
+- Ninja Why? loads Mechanical Impact on demand: Self / compatible ally / per-metric Self + Ally.
+  Nominal metrics remain unbanded; HP separate; ATK/DEF vector; counters without points.
+- Search remains legacy: no threshold/band/breadth/hybrid/query/rank/count change. Contribution
+  controls and lenses stay legacy. Role filters only Ninja output, default All identical; ally pool unaffected.
+- Opponent Unspecified is **provisional for B1/B2**; qualified rival effects are separate Self scenarios.
+  Revisit explicit compatible-opponent policy before future B5/B6. No impact-based discovery enabled yet.
+- Current selects awakening only; saved Nature is never inferred. Gear and Library badges unchanged.
+Executable for manual review: `src-tauri\target\b1b2-debug\debug\unlimited-ninja-desktop.exe` (separate
+directory because the previous debug executable belongs to the user's open app). Isolated smokes only.
+Validation: **Rust 954 passed /26 ignored; frontend 565 passed; real Guided Discovery smokes 2/2**;
+TypeScript, Clippy, rustfmt, Prettier, diff-check and Tauri DEBUG pass. Warm Why? IPC/CDP roundtrip 130–265 ms;
+evidence 29–116 ms, payload 183–309 kB. Ten-case UI captures: `target/desktop-smoke-Hyb0sp/`.
+B1/B2 manual review passed. Commit its isolated checkpoint, then implement the separately authorized mechanical discovery milestone in [docs/46](46-mechanical-impact-discovery.md); no new milestone commit until manual review.
+
 **2026-10-07 — Strategic impact projection, Phase A: ACCEPTED, CLOSED AND COMMITTED.**
 Closure commit: `feat(strategy): add strategic impact projection` (resolve its hash with Git).
 Based on `087135d04df4f88c4847a0525dfd3695603e3852`; read [docs/44](44-strategic-impact-projection.md),
@@ -13,7 +32,7 @@ Based on `087135d04df4f88c4847a0525dfd3695603e3852`; read [docs/44](44-strategic
   compatible witness pairs, no union/band or formation search.
 - No UI/Tauri, thresholds, hybrid/breadth, catalogue, dependencies or persistence changes.
   Historical audits/simulation MD/JSON preserved and versioned as reproducible evidence.
-  Phase B is not started and is not authorized in this chat; wait for a separate instruction.
+  Phase B was not started at that closure; the subsequent authorized B1/B2 delivery is recorded above.
 Validation: Rust workspace **947 passed /0 failed /25 ignored**, 31 new active tests; Clippy
 `--workspace --all-targets -D warnings`, fmt and diff check clean. All 81 legacy profiles identical
 to the simulation JSON. Release: prepare81 3.48 ms; Self81 ×6 Natures 8.30 ms (0.102 ms/Ninja),

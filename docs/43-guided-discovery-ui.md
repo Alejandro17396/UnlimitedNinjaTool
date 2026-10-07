@@ -1,8 +1,9 @@
 # 43 — Guided Discovery UI (Strategic Profiles)
 
-2026-10-07 supplement: [Phase A projection](44-strategic-impact-projection.md) is an engine/application
-API beside the scorer. It is not wired into this UI; controls, current All semantics, bands and
-thresholds below still describe production Guided Discovery. No Self/Allies/Team control is added.
+2026-10-07 supplement: [B1/B2 evidence integration](45-strategic-impact-evidence.md) adds unbanded
+Ninja Mechanical Impact on demand inside Why?, plus an output-only Ninja Role filter. Search,
+current All semantics, Contribution, bands, thresholds and kind counts below remain legacy.
+There is no main Self/Allies/Any query selector or Team search. This intermediate delivery is functionally accepted; Phase B is not complete.
 
 Date: 2026-10-06. Status: **closed for this milestone and committed** (user decision; a more detailed
 manual test by the user follows later, corrections would be separate work). Decision

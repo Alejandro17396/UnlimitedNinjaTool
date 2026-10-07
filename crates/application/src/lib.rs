@@ -36,6 +36,7 @@ pub mod sort_options;
 pub mod stat_maximum;
 pub mod strategic_discovery;
 pub mod strategic_impact;
+pub mod strategic_impact_evidence;
 pub mod strategic_profiles;
 pub mod user_data;
 mod variants;

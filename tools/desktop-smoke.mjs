@@ -5214,6 +5214,16 @@ test(
         await expect(
           why.getByRole("heading", { name: first.entity.name }),
         ).toBeVisible();
+        await expect(
+          why.getByRole("region", { name: "Mechanical Impact" }),
+        ).toBeVisible();
+        await expect(
+          why.getByText(/impact-based discovery is not enabled yet/),
+        ).toBeVisible();
+        await page.screenshot({
+          path: join(suite, "guided-mechanical-impact.png"),
+          fullPage: false,
+        });
         await why.getByRole("button", { name: "Close" }).click();
         await expect(why).toHaveCount(0);
       } else {
@@ -5230,6 +5240,245 @@ test(
         userBefore,
       );
       assert.deepEqual(app.errors, []);
+    } finally {
+      await app.close().catch(() => undefined);
+    }
+  },
+);
+
+test(
+  "real desktop: B1 B2 mechanical evidence uses the real catalogue without changing discovery",
+  { timeout: 180_000 },
+  async () => {
+    const data = join(suite, "mechanical-impact");
+    await mkdir(data, { recursive: true });
+    const importer = spawn(
+      join(root, "target/debug/persistence.exe"),
+      [
+        "apply-package",
+        join(data, "catalogue.sqlite"),
+        "catalogue.json",
+        join(root, "data/intake/package"),
+      ],
+      { cwd: root, stdio: ["ignore", "pipe", "pipe"] },
+    );
+    let importOutput = "";
+    importer.stdout.on("data", (b) => {
+      importOutput += b;
+    });
+    importer.stderr.on("data", (b) => {
+      importOutput += b;
+    });
+    const [importCode] = await once(importer, "exit");
+    assert.equal(importCode, 0, importOutput);
+    const app = await start(data, "mechanical-impact");
+    try {
+      const page = app.page;
+      const ipc = (command, args) =>
+        page.evaluate(
+          ({ command, args }) =>
+            window.__TAURI_INTERNALS__.invoke(command, args),
+          { command, args },
+        );
+      const request = {
+        profiles: ["TANKING"],
+        min_band: "MODERATE",
+        tier: "BASE",
+        lens: null,
+        stage: "MAX",
+        kind: "NINJA",
+      };
+      const before = await ipc("discover_strategic_profiles", { request });
+      const all = await ipc("discover_strategic_profiles", {
+        request: { ...request, min_band: "MINOR" },
+      });
+      const databaseBefore = await readFile(join(data, "catalogue.sqlite"));
+      const userBefore = await readFile(join(data, "user-data.sqlite"));
+      const names = [
+        "Shodai Hokage",
+        "Uchiha Madara (Moon's Eye)",
+        "Orochimaru (Akatsuki)",
+        "Jugo Sage",
+        "Otsutsuki Jigen",
+        "Utakata",
+        "Hyūga Neji",
+        "Sakon Ukon",
+        "Kakashi (Kamui)",
+        "Karin (Guyver)",
+      ];
+      const cc = [70, 70, 25, 60, 80, 30, 30, 0, 80, 55];
+      const observations = [];
+      for (const [i, name] of names.entries()) {
+        const card = all.results.find((c) => c.entity.name === name);
+        assert.ok(card, `Tanking Minor reference for ${name}`);
+        const started = performance.now();
+        const explanation = await ipc("explain_strategic_profile", {
+          request: {
+            id: card.entity.id,
+            stage: card.stage,
+            reference_stage: "MAX",
+            tier: "BASE",
+            lens: null,
+          },
+        });
+        const elapsed = performance.now() - started;
+        const impact = explanation.mechanical_impact;
+        assert.equal(impact.opponent_policy, "UNSPECIFIED");
+        assert.equal(
+          impact.self_evidence.maxima.find((m) => m.metric === "ANTI_CONTROL")
+            .value,
+          cc[i],
+        );
+        assert.ok(
+          impact.ally_evidence.witnesses.every((w) =>
+            w.equivalent_recipients.every(
+              (a) => a.character_id !== card.entity.id,
+            ),
+          ),
+        );
+        observations.push({
+          name,
+          ipc_ms: elapsed,
+          payload_bytes: Buffer.byteLength(JSON.stringify(explanation)),
+          diagnostics: impact.diagnostics,
+          self_metrics: impact.self_evidence.maxima.map((m) => ({
+            metric: m.metric,
+            value: m.value,
+            natures: m.natures,
+            nature_independent_value: m.nature_independent_value,
+            breakdown: impact.self_evidence.witnesses[
+              m.witness_indices[0]
+            ].metrics
+              .find((v) => v.metric === m.metric)
+              .parts.map((p) => ({
+                shift: p.signed_shift,
+                source: impact.atoms[p.atom].display.signal,
+                source_value: impact.atoms[p.atom].display.value,
+              })),
+          })),
+          ally_metrics: impact.ally_evidence.maxima.map((m) => ({
+            metric: m.metric,
+            value: m.value,
+            natures: m.natures,
+          })),
+          opponent_scenarios: impact.opponent_scenarios.map((s) => ({
+            requirements: s.requirements,
+            cc: s.self_evidence.maxima.find((m) => m.metric === "ANTI_CONTROL")
+              .value,
+          })),
+        });
+      }
+      assert.deepEqual(
+        await ipc("discover_strategic_profiles", { request }),
+        before,
+      );
+      const role = await ipc("discover_strategic_profiles", {
+        request: { ...request, role: "SUPPORTER" },
+      });
+      assert.deepEqual(role.counts, before.counts);
+      for (const card of role.results)
+        assert.deepEqual(
+          card,
+          before.results.find((c) => c.entity.id === card.entity.id),
+        );
+      for (const kind of ["EQUIPMENT", "ACCESSORY"]) {
+        const result = await ipc("discover_strategic_profiles", {
+          request: { ...request, kind },
+        });
+        assert.deepEqual(
+          await ipc("discover_strategic_profiles", {
+            request: { ...request, kind, role: "VANGUARD" },
+          }),
+          result,
+        );
+        if (result.results.length) {
+          const card = result.results[0];
+          const e = await ipc("explain_strategic_profile", {
+            request: {
+              id: card.entity.id,
+              stage: card.stage,
+              tier: "BASE",
+              lens: null,
+            },
+          });
+          assert.equal(e.mechanical_impact, undefined);
+        }
+      }
+      await page
+        .getByRole("navigation", { name: "LIBRARY" })
+        .getByRole("button", { name: /Guided Discovery/ })
+        .click();
+      await page.getByRole("button", { name: /^Tanking$/ }).click();
+      await page.getByText("Refine", { exact: true }).click();
+      const why = page.getByRole("article", { name: "Why?" });
+      for (const name of names) {
+        const position = before.results.findIndex(
+          (c) => c.entity.name === name,
+        );
+        if (position < 0) continue;
+        const pager = page.getByRole("group", { name: "Result pages" });
+        if (before.results.length > 8) {
+          const previous = pager.getByRole("button", { name: "Previous" });
+          while (await previous.isEnabled()) await previous.click();
+          for (let p = 0; p < Math.floor(position / 8); p++) {
+            await pager.getByRole("button", { name: "Next" }).click();
+          }
+        }
+        await page
+          .getByRole("button", { name: `Why is ${name} listed?` })
+          .click();
+        const impact = why.getByRole("region", { name: "Mechanical Impact" });
+        await expect(impact).toBeVisible();
+        if (name.includes("Madara")) {
+          await page.screenshot({
+            path: join(suite, "mechanical-context.png"),
+            fullPage: false,
+          });
+        }
+        await impact
+          .getByRole("tabpanel", { name: "Self", exact: true })
+          .getByText(/^Defensive CC contribution/)
+          .click();
+        if (name.includes("Madara"))
+          await expect(
+            impact.getByText("Best with Fire / Earth / Thunder"),
+          ).toBeVisible();
+        if (name.includes("Neji"))
+          await expect(
+            impact.getByText(
+              "Enemy Control Rate -30 → certified defensive CC +30",
+            ),
+          ).toBeVisible();
+        await page.screenshot({
+          path: join(
+            suite,
+            `mechanical-${name.replaceAll(/[^a-zA-Z0-9]/g, "-")}.png`,
+          ),
+          fullPage: false,
+        });
+        await impact.getByRole("tab", { name: "Compatible ally" }).click();
+        await expect(
+          impact.getByText(/receiver's own kit is not added/),
+        ).toBeVisible();
+        await why.getByRole("button", { name: "Close" }).click();
+      }
+      await page.getByText("Refine", { exact: true }).click();
+      await page.getByRole("radio", { name: "Supporter", exact: true }).click();
+      await expect(page.getByText(/Role filter:/)).toBeVisible();
+      assert.deepEqual(
+        await readFile(join(data, "catalogue.sqlite")),
+        databaseBefore,
+      );
+      assert.deepEqual(
+        await readFile(join(data, "user-data.sqlite")),
+        userBefore,
+      );
+      assert.deepEqual(app.errors, []);
+      await writeFile(
+        join(suite, "mechanical-impact-observations.json"),
+        JSON.stringify(observations, null, 2),
+      );
+      console.log(`Mechanical impact observations and screenshots: ${suite}`);
     } finally {
       await app.close().catch(() => undefined);
     }

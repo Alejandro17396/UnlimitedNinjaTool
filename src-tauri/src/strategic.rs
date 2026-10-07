@@ -260,6 +260,7 @@ mod tests {
                     stage: Some(card.stage.clone()),
                     tier: Tier::Base,
                     lens: None,
+                    reference_stage: None,
                 })
                 .unwrap();
             assert_eq!(e.profiles.len(), 4);

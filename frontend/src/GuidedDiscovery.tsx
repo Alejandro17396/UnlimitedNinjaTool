@@ -3,6 +3,7 @@ import { errorMessage, type Category } from "./api";
 import { t, tf, type MessageKey } from "./i18n";
 import { Media } from "./Media";
 import { Pager } from "./Pager";
+import { MechanicalImpact } from "./MechanicalImpact";
 import {
   strategicApi,
   type AtomView,
@@ -19,6 +20,7 @@ import {
   type StageChoice,
   type StrategicProfile,
   type Tier,
+  type NinjaRoleFilter,
 } from "./strategicApi";
 
 /**
@@ -36,6 +38,7 @@ export interface DiscoverySession {
   /** Null = every point of view. */
   lens: Lens | null;
   kind: EntityKind;
+  role: NinjaRoleFilter;
   page: number;
   selected: { id: string; stage: string } | null;
   response?: DiscoveryResponse;
@@ -49,6 +52,7 @@ export const emptyDiscoverySession = (): DiscoverySession => ({
   stage: null,
   lens: null,
   kind: "NINJA",
+  role: "ALL",
   page: 0,
   selected: null,
 });
@@ -722,6 +726,12 @@ function WhyPanel({
         </div>
       </header>
       {!inResults && <p className="notice">{t("dscNotInResults")}</p>}
+      {e.mechanical_impact && (
+        <MechanicalImpact
+          key={`${e.entity.id}:${e.stage}:${e.tier}`}
+          evidence={e.mechanical_impact}
+        />
+      )}
       {e.hybrid && (
         <p>
           <span
@@ -823,7 +833,7 @@ export function GuidedDiscovery({
     };
   }, [update, attempt]);
 
-  const { profiles, minBand, tier, stage, lens, kind } = session;
+  const { profiles, minBand, tier, stage, lens, kind, role } = session;
   const ready = minBand !== null && tier !== null && stage !== null;
   const request = ready
     ? {
@@ -833,6 +843,7 @@ export function GuidedDiscovery({
         lens,
         stage,
         kind,
+        ...(kind === "NINJA" && role !== "ALL" ? { role } : {}),
       }
     : undefined;
   const requestKey = request ? JSON.stringify(request) : "";
@@ -877,7 +888,7 @@ export function GuidedDiscovery({
   const selected = session.selected;
   const explainKey =
     selected && tier !== null
-      ? JSON.stringify([selected.id, selected.stage, tier, lens])
+      ? JSON.stringify([selected.id, selected.stage, tier, lens, stage])
       : "";
   useEffect(() => {
     if (!selected || tier === null) {
@@ -886,8 +897,15 @@ export function GuidedDiscovery({
     }
     let live = true;
     setExplainError("");
+    setExplanation(undefined);
     strategicApi
-      .explain({ id: selected.id, stage: selected.stage, tier, lens })
+      .explain({
+        id: selected.id,
+        stage: selected.stage,
+        tier,
+        lens,
+        ...(stage ? { reference_stage: stage } : {}),
+      })
       .then((e) => live && setExplanation(e))
       .catch((e) => live && setExplainError(errorMessage(e)));
     return () => {
@@ -1028,6 +1046,23 @@ export function GuidedDiscovery({
             onChange={(l) => change({ lens: l === "ALL" ? null : l })}
           />
         </div>
+        <div className="dsc-role-filter">
+          {kind === "NINJA" && (
+            <Choice
+              label="Role of result"
+              help="Restricts result Ninjas only. Legacy bands, order, populations and kind counts stay unchanged; compatible ally candidates are not restricted."
+              value={role}
+              options={(
+                ["ALL", "VANGUARD", "ASSAULTER", "SUPPORTER"] as const
+              ).map((r) => ({
+                value: r,
+                label: r === "ALL" ? "All" : r[0] + r.slice(1).toLowerCase(),
+                help: "Output filter only. No role-specific band or benchmark.",
+              }))}
+              onChange={(r) => change({ role: r })}
+            />
+          )}
+        </div>
       </details>
     </div>
   );
@@ -1089,6 +1124,12 @@ export function GuidedDiscovery({
           ) : (
             <>
               <CurrentNotice response={response} />
+              {kind === "NINJA" && role !== "ALL" && (
+                <p className="notice">
+                  Role filter: {results.length} visible. Kind counts above
+                  remain the full legacy query counts.
+                </p>
+              )}
               {results.length > 0 ? (
                 <p className="count" role="status">
                   {tf("dscResultsHeadline", {

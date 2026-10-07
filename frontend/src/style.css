@@ -4447,6 +4447,16 @@ button.primary:hover:not(:disabled) {
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 4px 20px;
 }
+.dsc-role-filter .gd-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 6px 0;
+}
+.dsc-role-filter .gd-choice-help {
+  margin: 0;
+}
 .dsc-body {
   display: grid;
   grid-template-columns: minmax(340px, 0.85fr) minmax(0, 1.4fr);
@@ -4875,4 +4885,62 @@ button.primary:hover:not(:disabled) {
   .dsc-body {
     grid-template-columns: minmax(300px, 1fr) minmax(0, 1.2fr);
   }
+}
+
+/* B1/B2: evidence is visually separate from legacy banded profiles. */
+.mi-panel {
+  border: 1px solid var(--border, #65563d);
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+.mi-panel h3 {
+  margin-top: 0;
+}
+.mi-panel .gd-segmented {
+  margin: 1rem 0;
+}
+.mi-section {
+  margin: 1rem 0;
+}
+.mi-section h4 {
+  margin: 0.6rem 0;
+}
+.mi-metric {
+  border-top: 1px solid var(--border, #65563d);
+  padding: 0.6rem 0;
+}
+.mi-condition {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted, #b7ad98);
+  font-weight: normal;
+  margin-top: 0.2rem;
+}
+.mi-context,
+.mi-excluded {
+  padding: 0.65rem;
+  margin: 0.5rem 0;
+  background: var(--surface, #242219);
+  border-radius: 6px;
+}
+.mi-panel p,
+.mi-panel li {
+  overflow-wrap: anywhere;
+}
+.mi-panel pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+}
+.mi-panel select {
+  display: block;
+  max-width: 100%;
+  margin: 0.4rem 0;
+}
+.mi-breakdown {
+  font-weight: bold;
+}
+.mi-rank {
+  font-size: 0.85rem;
 }

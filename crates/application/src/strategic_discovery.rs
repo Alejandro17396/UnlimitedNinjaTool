@@ -16,6 +16,8 @@ use crate::{
     AppResult,
     catalogue::{CatalogueIdentity, CatalogueSnapshot},
     presentation::{immunity_label, label, stat_label, target},
+    strategic_impact::NinjaRoleFilter,
+    strategic_impact_evidence::{MechanicalImpactEvidence, mechanical_evidence},
 };
 use domain::*;
 use engine::NinjaAbility;
@@ -91,6 +93,9 @@ pub struct DiscoveryRequest {
     #[serde(default)]
     pub stage: StageChoice,
     pub kind: EntityKind,
+    /// Output restriction only. Counts and evaluation stay on the legacy query.
+    #[serde(default)]
+    pub role: NinjaRoleFilter,
 }
 impl DiscoveryRequest {
     fn profile_request(&self) -> ProfileRequest {
@@ -444,6 +449,8 @@ pub struct Explanation {
     pub not_evaluated: Vec<NotEvaluatedView>,
     /// Atoms outside the requested tier or lens.
     pub outside_request: usize,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mechanical_impact: Option<MechanicalImpactEvidence>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -456,6 +463,9 @@ pub struct ExplainRequest {
     pub tier: Tier,
     #[serde(default)]
     pub lens: Option<Lens>,
+    /// Current still selects awakening only, never a saved Nature.
+    #[serde(default)]
+    pub reference_stage: Option<StageChoice>,
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -724,6 +734,8 @@ impl DiscoveryIndex {
             .collect();
         let results = ranked
             .into_iter()
+            .filter(|m| request.kind != EntityKind::Ninja || request.role.role().is_none_or(|role|
+                self.snapshot.contents.iter().any(|c| matches!(c, Content::NinjaDefinition(n) if n.id == m.entity.id && n.role == role))))
             .filter_map(|m| {
                 let (profile, source) = by_id.remove(&m.entity.id)?;
                 Some(self.card(&m, &profile, source, &request.profiles))
@@ -869,13 +881,25 @@ impl DiscoveryIndex {
                 })
                 .collect(),
             outside_request: profile.outside_request,
+            mechanical_impact: if signals.entity.kind == EntityKind::Ninja {
+                Some(mechanical_evidence(
+                    &self.snapshot,
+                    &self.index,
+                    &signals,
+                    request.tier,
+                    request.reference_stage == Some(StageChoice::Max)
+                        || (request.reference_stage.is_none() && request.stage.is_none()),
+                )?)
+            } else {
+                None
+            },
         })
     }
 }
 
 /// Labels and words for engine values; never a number of its own.
-struct Presenter<'a> {
-    stats: &'a StatCatalogue,
+pub(crate) struct Presenter<'a> {
+    pub(crate) stats: &'a StatCatalogue,
 }
 fn enum_code<T: Serialize>(value: &T) -> String {
     serde_json::to_value(value)
@@ -1070,7 +1094,7 @@ impl Presenter<'_> {
             alternatives: c.variants.len() - 1,
         }
     }
-    fn atom(&self, a: &SignalAtom) -> AtomView {
+    pub(crate) fn atom(&self, a: &SignalAtom) -> AtomView {
         AtomView {
             axis: a.axis,
             axis_label: a.axis.label().into(),

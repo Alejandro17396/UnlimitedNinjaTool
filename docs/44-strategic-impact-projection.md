@@ -1,6 +1,9 @@
 # 44 — Strategic impact projection, Phase A
 
 Date: 2026-10-07. Status: **accepted by the user, closed and committed**.
+Subsequent integration: [Phase B B1/B2](45-strategic-impact-evidence.md) uses this unchanged
+projection for Why? evidence only; search remains legacy. That delivery is intermediate and
+is functionally accepted, not Phase B completion.
 Closure commit: `feat(strategy): add strategic impact projection` (resolve its hash with Git).
 Base: `087135d04df4f88c4847a0525dfd3695603e3852`. Decision:
 [ADR-046](adr/ADR-046-strategic-impact-projection.md). Evidence:

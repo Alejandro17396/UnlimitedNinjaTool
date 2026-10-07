@@ -4,6 +4,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { useCallback, useState } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
+import { mechanicalFixture } from "./mechanicalImpactFixtures";
 import {
   GuidedDiscovery,
   emptyDiscoverySession,
@@ -291,9 +292,11 @@ type Handler = (request: DiscoveryRequest) => DiscoveryResponse;
 let discover: Handler;
 let requests: DiscoveryRequest[];
 let explains: unknown[];
+let includeMechanical = false;
 beforeEach(() => {
   requests = [];
   explains = [];
+  includeMechanical = false;
   discover = (r) => response(r, [card()]);
   mockInvoke.mockReset();
   mockInvoke.mockImplementation(async (command, args) => {
@@ -306,7 +309,9 @@ beforeEach(() => {
     }
     if (command === "explain_strategic_profile") {
       explains.push(a!.request);
-      return explanation;
+      return includeMechanical
+        ? { ...explanation, mechanical_impact: mechanicalFixture }
+        : explanation;
     }
     if (command === "list_ninjas") return [];
     if (command === "list_equipment_sets") return [];
@@ -355,6 +360,44 @@ async function start() {
 }
 
 describe("Guided Discovery", () => {
+  it("loads mechanical evidence only after Why is opened", async () => {
+    includeMechanical = true;
+    const user = await start();
+    await user.click(chip(/Tanking/));
+    await screen.findByText("Hashirama-Madara");
+    expect(explains).toHaveLength(0);
+    expect(
+      screen.queryByRole("region", { name: "Mechanical Impact" }),
+    ).toBeNull();
+    await user.click(
+      screen.getByRole("button", { name: "Why is Hashirama-Madara listed?" }),
+    );
+    expect(
+      await screen.findByRole("region", { name: "Mechanical Impact" }),
+    ).toBeVisible();
+    expect(explains).toHaveLength(1);
+  });
+
+  it("sends a source role restriction only for Ninja and preserves legacy Contribution names", async () => {
+    const user = await start();
+    await user.click(chip(/Tanking/));
+    await screen.findByText("Hashirama-Madara");
+    await user.click(
+      within(
+        screen.getByRole("radiogroup", { name: "Role of result" }),
+      ).getByRole("radio", { name: "Supporter" }),
+    );
+    await waitFor(() => expect(last().role).toBe("SUPPORTER"));
+    expect(
+      screen.getByRole("radio", { name: "Formation-aware" }),
+    ).toBeVisible();
+    await user.click(screen.getByRole("radio", { name: /Equipment · 7/ }));
+    await waitFor(() => expect(last().kind).toBe("EQUIPMENT"));
+    expect(last().role).toBeUndefined();
+    expect(
+      screen.queryByRole("radiogroup", { name: "Role of result" }),
+    ).toBeNull();
+  });
   it("asks for a profile before querying", async () => {
     await start();
     expect(
@@ -423,7 +466,11 @@ describe("Guided Discovery", () => {
     ).toBeVisible();
     await user.click(screen.getByRole("radio", { name: "Carrier" }));
     await waitFor(() => expect(last().lens).toBe("CARRIER"));
-    await user.click(screen.getByRole("radio", { name: "All" }));
+    await user.click(
+      within(
+        screen.getByRole("radiogroup", { name: "Point of view" }),
+      ).getByRole("radio", { name: "All" }),
+    );
     await waitFor(() => expect(last().lens).toBeNull());
     await user.click(screen.getByRole("radio", { name: /Equipment · 7/ }));
     await waitFor(() => expect(last().kind).toBe("EQUIPMENT"));
@@ -518,6 +565,7 @@ describe("Guided Discovery", () => {
       stage: "AW1",
       tier: "BASE",
       lens: null,
+      reference_stage: "MAX",
     });
     const p = within(panel);
     expect(p.getByRole("heading", { name: "Hashirama-Madara" })).toBeVisible();

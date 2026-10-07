@@ -40,6 +40,7 @@ fn request(profiles: &[StrategicProfile]) -> DiscoveryRequest {
         lens: None,
         stage: StageChoice::Max,
         kind: EntityKind::Ninja,
+        role: Default::default(),
     }
 }
 fn discover(r: &DiscoveryRequest) -> DiscoveryResponse {
@@ -55,6 +56,7 @@ fn explain(name: &str, tier: Tier, lens: Option<Lens>) -> Explanation {
             stage: None,
             tier,
             lens,
+            reference_stage: None,
         })
         .unwrap()
 }
@@ -237,6 +239,7 @@ fn base_and_max_stages_use_the_same_populations() {
                 stage: Some(Stage(stage.into())),
                 tier: Tier::Base,
                 lens: None,
+                reference_stage: None,
             })
             .unwrap();
         assert_eq!(e.stage.0, stage);
@@ -264,6 +267,7 @@ fn base_and_max_stages_use_the_same_populations() {
                 stage: Some(Stage("AW9".into())),
                 tier: Tier::Base,
                 lens: None,
+                reference_stage: None,
             })
             .is_err()
     );
@@ -583,6 +587,7 @@ fn gear_explanations_keep_their_units_and_benchmarks() {
                 stage: Some(card.stage.clone()),
                 tier: Tier::Base,
                 lens: None,
+                reference_stage: None,
             })
             .unwrap();
         assert_eq!(e.stage, card.stage);
@@ -637,7 +642,8 @@ fn archived_entities_are_not_discovered() {
                 id: hashirama,
                 stage: None,
                 tier: Tier::Base,
-                lens: None
+                lens: None,
+                reference_stage: None,
             })
             .is_err()
     );
@@ -686,6 +692,7 @@ fn timing() {
             stage: None,
             tier: Tier::Potential,
             lens: None,
+            reference_stage: None,
         })
         .unwrap();
     println!(
