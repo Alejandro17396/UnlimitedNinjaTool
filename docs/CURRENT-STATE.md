@@ -1,5 +1,26 @@
 # Current state — start here
 
+**2026-10-07 — Strategic impact projection, Phase A: ACCEPTED, CLOSED AND COMMITTED.**
+Closure commit: `feat(strategy): add strategic impact projection` (resolve its hash with Git).
+Based on `087135d04df4f88c4847a0525dfd3695603e3852`; read [docs/44](44-strategic-impact-projection.md),
+[ADR-046](adr/ADR-046-strategic-impact-projection.md) and the [closure report](reports/2026-10-07-fase-a-proyeccion-estrategica.md).
+- `engine::strategic::impact`: prepared Ninja projectors reuse SignalAtoms; Self / one actual Ally,
+  Fixed or BestCompatible Nature, fixed/unknown opponent, coherent contexts and exclusion evidence.
+  Nominal Direct DR/AIR and Final Damage, certified defensive CC; HP separate Survivability;
+  ATK/DEF vector and associated robustness with existing certified counter coverage, no new bands.
+- `application::strategic_impact`: active snapshot/Arc scorer cache, raw within-role ranks incl. zeros,
+  role filter without re-normalization; legacy Ninja query preserved. Self AND Allies returns
+  compatible witness pairs, no union/band or formation search.
+- No UI/Tauri, thresholds, hybrid/breadth, catalogue, dependencies or persistence changes.
+  Historical audits/simulation MD/JSON preserved and versioned as reproducible evidence.
+  Phase B is not started and is not authorized in this chat; wait for a separate instruction.
+Validation: Rust workspace **947 passed /0 failed /25 ignored**, 31 new active tests; Clippy
+`--workspace --all-targets -D warnings`, fmt and diff check clean. All 81 legacy profiles identical
+to the simulation JSON. Release: prepare81 3.48 ms; Self81 ×6 Natures 8.30 ms (0.102 ms/Ninja),
+Allies80 ×6 Natures 6.92 ms. See the closure report for scope, exclusions and real cases.
+
+The following blocks document the previously committed milestones.
+
 **2026-10-06 — Guided Discovery UI (Strategic Profiles): CLOSED AND COMMITTED** (closure commit
 `feat(strategy): add guided discovery UI`; resolve the hash with Git; the user will run a more detailed manual test later). Read [docs/43](43-guided-discovery-ui.md) and [ADR-045](adr/ADR-045-guided-discovery-ui.md). Based on HEAD
 `a15bf54` (Strategic Signals Engine closure, tree was clean). No engine, catalogue, persistence or Collections change.

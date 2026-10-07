@@ -16,11 +16,14 @@
 //! * [`carrier`]: what the unit itself receives from its own simultaneous signals, totalled per
 //!   stat after normalization (the Carrier lens as effective values; populations untouched).
 //! * [`query`]: multi-profile AND queries.
+//! * [`impact`]: parallel, unbanded mechanical impact on a concrete recipient/context; no change
+//!   to the profiles above (Phase A, docs/44).
 //!
 //! Nothing here simulates combat or applies open mechanical questions (docs/42 §Limits).
 pub mod carrier;
 pub mod classify;
 pub mod extract;
+pub mod impact;
 pub mod model;
 pub mod normalize;
 pub mod profile;
@@ -28,6 +31,7 @@ pub mod query;
 pub use carrier::*;
 pub use classify::*;
 pub use extract::*;
+pub use impact::*;
 pub use model::*;
 pub use normalize::*;
 pub use profile::*;

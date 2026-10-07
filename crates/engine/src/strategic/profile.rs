@@ -806,9 +806,15 @@ impl StrategicIndex {
     }
 
     fn coverage(&self, counter: &ScoredContribution) -> Option<CounterCoverage> {
+        self.counter_coverage(counter.key.axis, counter.value)
+    }
+
+    /// Confirmed point-for-point coverage against the existing catalogue populations. This is
+    /// evidence, not a band or a battle guarantee; it also serves the parallel impact projection.
+    pub fn counter_coverage(&self, axis: Axis, value: f64) -> Option<CounterCoverage> {
         let (_, against, rule) = COVERAGE_RULES
             .iter()
-            .find(|(axis, _, _)| *axis == counter.key.axis)?;
+            .find(|(counter_axis, _, _)| *counter_axis == axis)?;
         let entries = self
             .populations
             .values()
@@ -818,7 +824,7 @@ impl StrategicIndex {
                     .stats
                     .values
                     .iter()
-                    .filter(|v| **v <= counter.value + 1e-9)
+                    .filter(|v| **v <= value + 1e-9)
                     .count();
                 CoverageEntry {
                     population: p.key.clone(),

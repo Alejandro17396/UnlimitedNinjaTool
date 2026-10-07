@@ -1,2 +1,8 @@
 # Migration history compares the embedded SQL text across checkouts/platforms.
 *.sql text eol=lf
+
+# Frozen diagnostic evidence: preserve exact bytes and recorded SHA-256 across platforms.
+docs/reports/2026-10-06-auditoria-discovery-adicional.md -text whitespace=cr-at-eol,-blank-at-eof
+docs/reports/2026-10-06-auditoria-discovery-adicional.json -text
+docs/reports/2026-10-07-simulacion-capas-mecanicas.md -text whitespace=cr-at-eol
+docs/reports/2026-10-07-simulacion-capas-mecanicas.json -text

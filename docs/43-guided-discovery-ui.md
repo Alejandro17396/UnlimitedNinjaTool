@@ -1,5 +1,9 @@
 # 43 — Guided Discovery UI (Strategic Profiles)
 
+2026-10-07 supplement: [Phase A projection](44-strategic-impact-projection.md) is an engine/application
+API beside the scorer. It is not wired into this UI; controls, current All semantics, bands and
+thresholds below still describe production Guided Discovery. No Self/Allies/Team control is added.
+
 Date: 2026-10-06. Status: **closed for this milestone and committed** (user decision; a more detailed
 manual test by the user follows later, corrections would be separate work). Decision
 record: [ADR-045](adr/ADR-045-guided-discovery-ui.md). Based on HEAD `a15bf54` (Strategic Signals

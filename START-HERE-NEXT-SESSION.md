@@ -1,5 +1,19 @@
 # Start Here — Next Implementation Session
 
+## Strategic impact projection — Phase A accepted, closed and committed (2026-10-07)
+
+Phase A is accepted and closed over `087135d04df4f88c4847a0525dfd3695603e3852`.
+Closure commit: `feat(strategy): add strategic impact projection` (resolve its hash with Git).
+Read [docs/44](docs/44-strategic-impact-projection.md), [ADR-046](docs/adr/ADR-046-strategic-impact-projection.md),
+the [closure report](docs/reports/2026-10-07-fase-a-proyeccion-estrategica.md), and the top of
+[CURRENT-STATE](docs/CURRENT-STATE.md). This parallel receiver/context projection has no new bands:
+Self / one supplied Ally; coherent Nature/opponent; nominal composites; HP separate; ATK/DEF vector;
+robustness, role filter/raw ranks and future Self AND Allies witnesses. Production Guided Discovery
+and thresholds are unchanged. The four historical diagnostic MD/JSON reports are versioned intact.
+
+**Do not start Phase B in this chat. Do not wire UI/Tauri, create Team queries, search formations
+or substitute scoring without a separate user instruction.**
+
 ## Guided Discovery UI — CLOSED AND COMMITTED (2026-10-06)
 
 The current handoff is the top block of [docs/CURRENT-STATE.md](docs/CURRENT-STATE.md) (this file is older). Read

@@ -1,5 +1,9 @@
 # 42 — Strategic Signals Engine (Strategic Profiles v1)
 
+2026-10-07 supplement: [docs/44](44-strategic-impact-projection.md) / [ADR-046](adr/ADR-046-strategic-impact-projection.md)
+add an unbanded receiver/context projection in parallel. The scoring rules documented here remain
+the production rules; Phase A does not replace them or change thresholds.
+
 Date: 2026-10-06. Status: **accepted after the user's review and committed** (see CURRENT-STATE). Decision
 record: [ADR-044](adr/ADR-044-strategic-signals-engine.md). Specification/handoff it implements:
 `C:\IA\STRATEGIC-PROFILES-ANALYSIS.md` (regenerated on catalogue revision 9; kept unchanged, it
