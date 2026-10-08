@@ -74,9 +74,10 @@ fn disk_import_reopen_and_repeat_preserve_all_five_documents() -> AppResult<()> 
 fn every_case_has_exact_result_and_ordered_ledger_parity_after_reopening() -> AppResult<()> {
     let dir = tempfile::tempdir()?;
     let path = dir.path().join("catalogue.sqlite");
+    let seed = pack();
     {
         let mut repo = SqliteCatalogue::open(&path)?;
-        import_catalogue(&mut repo, &pack())?;
+        import_catalogue(&mut repo, &seed)?;
     }
     let repo = SqliteCatalogue::open(&path)?;
     for path in [
@@ -87,8 +88,28 @@ fn every_case_has_exact_result_and_ordered_ledger_parity_after_reopening() -> Ap
         "resolution/shodai_aw3_cancels_aw2.json",
     ] {
         let mut case = load_case(&root().join("data/tests").join(path))?;
-        let json_result = evaluate_case(&root(), &case)?;
+        let legacy_result = evaluate_case(&root(), &case)?;
         let id = entry(&load_content(&root().join(&case.definition))?).id;
+        let content = seed
+            .snapshot()
+            .contents
+            .iter()
+            .find(|c| entry(c).id == id)
+            .unwrap();
+        let json_result =
+            application::evaluate_content_case(content, &seed.snapshot().stats, &case)?;
+        // The legacy fixture keeps its old CC descriptors/IDs, while the runtime seed uses
+        // the generated contract. Neither may change static totals or the ordered ledger.
+        assert_eq!(
+            serde_json::to_value(&legacy_result.totals)?,
+            serde_json::to_value(&json_result.totals)?,
+            "{path}"
+        );
+        assert_eq!(
+            serde_json::to_string(&legacy_result.ledger)?,
+            serde_json::to_string(&json_result.ledger)?,
+            "{path}"
+        );
         case.definition = "this/file/does/not/exist.json".into();
         let stored_result = evaluate_repository_case(&repo, &id, &case)?;
         assert!(case.failures(&stored_result).is_empty());

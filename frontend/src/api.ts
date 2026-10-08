@@ -1,4 +1,5 @@
 import { invoke, convertFileSrc } from "@tauri-apps/api/core";
+import type { CcAttempt } from "./ccTypes";
 import type {
   CandidateSource,
   FrozenPool,
@@ -162,6 +163,7 @@ export interface Prose {
   note: string | null;
 }
 export interface EffectRow {
+  cc_attempt?: CcAttempt;
   status_help?: {
     status_id: string;
     magnitude: number | null;

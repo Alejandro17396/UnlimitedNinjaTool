@@ -379,9 +379,219 @@
         "language": "en",
         "provenance": "https://discord.com/channels/606786856411201566/1351947392764743731/1356308761064771685"
       },
-      "effects": [],
+      "effects": [
+        {
+          "id": "effect:cc:b019493483aba57aeac9:wind_bound:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:wind_bound",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "90% rate to wind bound enemies for 2 rounds, and 90% chance to imprison OR seal enemies for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 90.0
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "PUBLISHED_UNSPECIFIED",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351947392764743731.json",
+                "locator": "skill=skill:ninja_source_1351947392764743731:1;text_offset=102",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351947392764743731.json",
+                "locator": "/normalized_notes/6",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ]
+          }
+        },
+        {
+          "id": "effect:cc:b019493483aba57aeac9:imprison:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:imprison",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "90% rate to wind bound enemies for 2 rounds, and 90% chance to imprison OR seal enemies for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 90.0
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "PUBLISHED_UNSPECIFIED",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351947392764743731.json",
+                "locator": "skill=skill:ninja_source_1351947392764743731:1;text_offset=102",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351947392764743731.json",
+                "locator": "/normalized_notes/6",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ],
+            "choice": {
+              "group_id": "cc-choice:b019493483aba57aeac9:2",
+              "alternative_id": "b019493483aba57aeac9:imprison:1"
+            }
+          }
+        },
+        {
+          "id": "effect:cc:b019493483aba57aeac9:seal:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:seal",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "90% rate to wind bound enemies for 2 rounds, and 90% chance to imprison OR seal enemies for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 90.0
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "PUBLISHED_UNSPECIFIED",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351947392764743731.json",
+                "locator": "skill=skill:ninja_source_1351947392764743731:1;text_offset=102",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351947392764743731.json",
+                "locator": "/normalized_notes/6",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ],
+            "choice": {
+              "group_id": "cc-choice:b019493483aba57aeac9:2",
+              "alternative_id": "b019493483aba57aeac9:seal:1"
+            }
+          }
+        }
+      ],
       "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
-      "id": "skill:ninja_source_1351947392764743731:1"
+      "id": "skill:ninja_source_1351947392764743731:1",
+      "cc_choice_groups": [
+        {
+          "id": "cc-choice:b019493483aba57aeac9:2",
+          "scope": "PER_ACTIVATION",
+          "relation": "INDEPENDENT",
+          "alternatives": [
+            {
+              "id": "b019493483aba57aeac9:imprison:1",
+              "weight": 50
+            },
+            {
+              "id": "b019493483aba57aeac9:seal:1",
+              "weight": 50
+            }
+          ],
+          "evidence": [
+            {
+              "source": "content/ninja_source_1351947392764743731.json",
+              "locator": "skill=skill:ninja_source_1351947392764743731:1;text_offset=102",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "evidence/ninjas/ninja_source_1351947392764743731.json",
+              "locator": "/normalized_notes/6",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "data/intake/cc-semantic-decisions.json",
+              "locator": "/rules/U-CC-02",
+              "knowledge": "USER_CONFIRMED"
+            },
+            {
+              "source": "data/intake/cc-semantic-decisions.json",
+              "locator": "/rules/U-CC-07",
+              "knowledge": "USER_CONFIRMED"
+            }
+          ]
+        }
+      ]
     }
   ],
   "talent_awakenings": [

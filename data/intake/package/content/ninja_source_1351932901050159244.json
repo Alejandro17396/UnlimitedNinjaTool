@@ -351,6 +351,134 @@
           ],
           "calculation_support": "FULL",
           "source_text": "Increases all allies' attack by 30%, and aid rate by 40%."
+        },
+        {
+          "id": "effect:cc:ad0c4cbda90930d4e19d:wind_bound:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:wind_bound",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "80% rate to wind bound and paralyze enemies for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 80.0
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "PUBLISHED_UNSPECIFIED",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351932901050159244.json",
+                "locator": "skill=skill:ninja_source_1351932901050159244:1;text_offset=95",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932901050159244.json",
+                "locator": "/normalized_notes/15",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932901050159244.json",
+                "locator": "/normalized_notes/25",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932901050159244.json",
+                "locator": "/normalized_notes/26",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ]
+          }
+        },
+        {
+          "id": "effect:cc:ad0c4cbda90930d4e19d:paralysis:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:paralysis",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "80% rate to wind bound and paralyze enemies for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 80.0
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "PUBLISHED_UNSPECIFIED",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351932901050159244.json",
+                "locator": "skill=skill:ninja_source_1351932901050159244:1;text_offset=95",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932901050159244.json",
+                "locator": "/normalized_notes/15",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932901050159244.json",
+                "locator": "/normalized_notes/25",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932901050159244.json",
+                "locator": "/normalized_notes/26",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ]
+          }
         }
       ],
       "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",

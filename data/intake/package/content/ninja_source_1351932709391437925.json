@@ -394,9 +394,540 @@
         "language": "en",
         "provenance": "Intake 1351932709391437925"
       },
-      "effects": [],
+      "effects": [
+        {
+          "id": "effect:cc:d6975839fdedead19975:blind:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL",
+            "genders": [
+              "MALE"
+            ]
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:blind",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "100% rate to blind or imprison and expel or paralyze enemy male ninjas for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 100.0
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "PUBLISHED_UNSPECIFIED",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351932709391437925.json",
+                "locator": "skill=skill:ninja_source_1351932709391437925:1;text_offset=109",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/14",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/15",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/30",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/32",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/34",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/36",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/37",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/39",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ],
+            "choice": {
+              "group_id": "cc-choice:d6975839fdedead19975:1",
+              "alternative_id": "d6975839fdedead19975:blind:1"
+            }
+          }
+        },
+        {
+          "id": "effect:cc:d6975839fdedead19975:imprison:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL",
+            "genders": [
+              "MALE"
+            ]
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:imprison",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "100% rate to blind or imprison and expel or paralyze enemy male ninjas for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 100.0
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "PUBLISHED_UNSPECIFIED",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351932709391437925.json",
+                "locator": "skill=skill:ninja_source_1351932709391437925:1;text_offset=109",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/14",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/15",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/30",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/32",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/34",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/36",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/37",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/39",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ],
+            "choice": {
+              "group_id": "cc-choice:d6975839fdedead19975:1",
+              "alternative_id": "d6975839fdedead19975:imprison:1"
+            }
+          }
+        },
+        {
+          "id": "effect:cc:d6975839fdedead19975:expel:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL",
+            "genders": [
+              "MALE"
+            ]
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:expel",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "100% rate to blind or imprison and expel or paralyze enemy male ninjas for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 100.0
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "PUBLISHED_UNSPECIFIED",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351932709391437925.json",
+                "locator": "skill=skill:ninja_source_1351932709391437925:1;text_offset=109",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/14",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/15",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/30",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/32",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/34",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/36",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/37",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/39",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ],
+            "choice": {
+              "group_id": "cc-choice:d6975839fdedead19975:3",
+              "alternative_id": "d6975839fdedead19975:expel:1"
+            }
+          }
+        },
+        {
+          "id": "effect:cc:d6975839fdedead19975:paralysis:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL",
+            "genders": [
+              "MALE"
+            ]
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:paralysis",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "100% rate to blind or imprison and expel or paralyze enemy male ninjas for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 100.0
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "PUBLISHED_UNSPECIFIED",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351932709391437925.json",
+                "locator": "skill=skill:ninja_source_1351932709391437925:1;text_offset=109",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/14",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/15",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/30",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/32",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/34",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/36",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/37",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+                "locator": "/normalized_notes/39",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ],
+            "choice": {
+              "group_id": "cc-choice:d6975839fdedead19975:3",
+              "alternative_id": "d6975839fdedead19975:paralysis:1"
+            }
+          }
+        }
+      ],
       "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
-      "id": "skill:ninja_source_1351932709391437925:1"
+      "id": "skill:ninja_source_1351932709391437925:1",
+      "cc_choice_groups": [
+        {
+          "id": "cc-choice:d6975839fdedead19975:1",
+          "scope": "PER_ACTIVATION",
+          "relation": "INDEPENDENT",
+          "alternatives": [
+            {
+              "id": "d6975839fdedead19975:blind:1",
+              "weight": 50
+            },
+            {
+              "id": "d6975839fdedead19975:imprison:1",
+              "weight": 50
+            }
+          ],
+          "evidence": [
+            {
+              "source": "content/ninja_source_1351932709391437925.json",
+              "locator": "skill=skill:ninja_source_1351932709391437925:1;text_offset=109",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+              "locator": "/normalized_notes/14",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+              "locator": "/normalized_notes/15",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+              "locator": "/normalized_notes/30",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+              "locator": "/normalized_notes/32",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+              "locator": "/normalized_notes/34",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+              "locator": "/normalized_notes/36",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+              "locator": "/normalized_notes/37",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+              "locator": "/normalized_notes/39",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "data/intake/cc-semantic-decisions.json",
+              "locator": "/rules/U-CC-02",
+              "knowledge": "USER_CONFIRMED"
+            },
+            {
+              "source": "data/intake/cc-semantic-decisions.json",
+              "locator": "/rules/U-CC-07",
+              "knowledge": "USER_CONFIRMED"
+            }
+          ]
+        },
+        {
+          "id": "cc-choice:d6975839fdedead19975:3",
+          "scope": "PER_ACTIVATION",
+          "relation": "INDEPENDENT",
+          "alternatives": [
+            {
+              "id": "d6975839fdedead19975:expel:1",
+              "weight": 50
+            },
+            {
+              "id": "d6975839fdedead19975:paralysis:1",
+              "weight": 50
+            }
+          ],
+          "evidence": [
+            {
+              "source": "content/ninja_source_1351932709391437925.json",
+              "locator": "skill=skill:ninja_source_1351932709391437925:1;text_offset=109",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+              "locator": "/normalized_notes/14",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+              "locator": "/normalized_notes/15",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+              "locator": "/normalized_notes/30",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+              "locator": "/normalized_notes/32",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+              "locator": "/normalized_notes/34",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+              "locator": "/normalized_notes/36",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+              "locator": "/normalized_notes/37",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+              "locator": "/normalized_notes/39",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "data/intake/cc-semantic-decisions.json",
+              "locator": "/rules/U-CC-02",
+              "knowledge": "USER_CONFIRMED"
+            },
+            {
+              "source": "data/intake/cc-semantic-decisions.json",
+              "locator": "/rules/U-CC-07",
+              "knowledge": "USER_CONFIRMED"
+            }
+          ]
+        }
+      ]
     }
   ],
   "talent_awakenings": [

@@ -487,7 +487,14 @@ impl StrategicIndex {
         let mut universe: BTreeMap<(EntityKind, UnitClass), usize> = BTreeMap::new();
         let mut members: BTreeMap<PopulationKey, Vec<(ContentId, f64)>> = BTreeMap::new();
         for entity in &entities {
-            let units: BTreeSet<UnitClass> = entity.atoms.iter().map(|a| a.unit.class()).collect();
+            // Declarative CC coverage must not enlarge the reference population of existing
+            // numeric skill metrics. CC applications are capabilities, never scored members.
+            let units: BTreeSet<UnitClass> = entity
+                .atoms
+                .iter()
+                .filter(|a| a.axis != Axis::CcApplication)
+                .map(|a| a.unit.class())
+                .collect();
             for unit in units {
                 *universe.entry((entity.entity.kind, unit)).or_default() += 1;
             }

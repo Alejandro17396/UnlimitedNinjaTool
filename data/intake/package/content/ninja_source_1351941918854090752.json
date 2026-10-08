@@ -381,6 +381,75 @@
           ],
           "calculation_support": "FULL",
           "source_text": "Deals 50% physical penetration damage to the highest hp enemy."
+        },
+        {
+          "id": "effect:cc:64d7014ae56b9294ee46:imprison:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "LOWEST",
+            "quantity": 1,
+            "ranking_key": "CURRENT_HP"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:imprison",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "Imprisons the lowest hp enemy for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "DIRECT"
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "NORMAL",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351941918854090752.json",
+                "locator": "skill=skill:ninja_source_1351941918854090752:1;text_offset=120",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351941918854090752.json",
+                "locator": "/normalized_notes/8",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-01",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-05",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ],
+            "target_context": {
+              "selection_timing": "AFTER_SKILL_DAMAGE",
+              "tie_policy": "UNKNOWN"
+            }
+          }
         }
       ],
       "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
@@ -393,7 +462,77 @@
         "language": "en",
         "provenance": "https://discord.com/channels/606786856411201566/1351941918854090752/1354145417633206404"
       },
-      "effects": [],
+      "effects": [
+        {
+          "id": "effect:cc:b7da726e92f43c974d90:blind:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "LOWEST",
+            "quantity": 1,
+            "ranking_key": "CURRENT_HP"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:blind",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "Blinds the lowest hp enemy for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "DIRECT"
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "SPECIAL",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351941918854090752.json",
+                "locator": "skill=skill:ninja_source_1351941918854090752:2;text_offset=132",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351941918854090752.json",
+                "locator": "/normalized_notes/13",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-01",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-05",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ],
+            "target_context": {
+              "selection_timing": "AFTER_SKILL_DAMAGE",
+              "tie_policy": "UNKNOWN"
+            }
+          }
+        }
+      ],
       "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
       "id": "skill:ninja_source_1351941918854090752:2"
     }

@@ -17,6 +17,8 @@ mod assets;
 pub use assets::*;
 mod mechanics;
 pub use mechanics::*;
+mod cc;
+pub use cc::*;
 
 /// Preserve schema extensions and scenario payloads without interpreting them.
 pub type Extensions = BTreeMap<String, Value>;
@@ -265,6 +267,8 @@ pub struct Effect {
     pub chance: Option<f64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub chance_scope: Option<ChanceScope>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cc_attempt: Option<CcAttempt>,
     pub actions: Vec<EffectAction>,
     pub calculation_support: CalculationSupport,
     pub source_text: Option<String>,
@@ -290,6 +294,8 @@ pub struct Skill {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub awakenings: Vec<Awakening>,
     pub effects: Vec<Effect>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub cc_choice_groups: Vec<CcChoiceGroup>,
     #[serde(flatten)]
     pub extra: Extensions,
 }

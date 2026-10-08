@@ -243,7 +243,8 @@ pub fn reference_catalogue() -> AppResult<ValidatedCatalogue> {
         },
         [
             include_str!("../../../data/examples/ninjas/natsu_dragneel.json"),
-            include_str!("../../../data/examples/ninjas/kamado_nezuko.json"),
+            // Curated CC uses the same generated definition as Intake, not a legacy fork.
+            include_str!("../../../data/intake/package/content/ninja_kamado_nezuko.json"),
             include_str!("../../../data/examples/ninjas/shodai_hokage.json"),
             include_str!("../../../data/examples/equipment/yin_yang.json"),
             include_str!("../../../data/examples/accessories/senju.json"),

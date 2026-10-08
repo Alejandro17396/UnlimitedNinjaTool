@@ -385,7 +385,134 @@
         "language": "en",
         "provenance": "https://discord.com/channels/606786856411201566/1351940933733715979/1354160221924364420"
       },
-      "effects": [],
+      "effects": [
+        {
+          "id": "effect:cc:18a04ae5536225866c14:chaos:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:chaos",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "90% rate to chaos enemies for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 90.0
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "PUBLISHED_UNSPECIFIED",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351940933733715979.json",
+                "locator": "skill=skill:ninja_source_1351940933733715979:1;text_offset=65",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351940933733715979.json",
+                "locator": "/normalized_notes/9",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ]
+          }
+        },
+        {
+          "id": "effect:cc:543bf4223a169ab4fb52:charm:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL",
+            "roles": [
+              "ASSAULTER"
+            ]
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:charm",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "100% rate to charm enemy assaulters for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 100.0
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "PUBLISHED_UNSPECIFIED",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351940933733715979.json",
+                "locator": "skill=skill:ninja_source_1351940933733715979:1;text_offset=105",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351940933733715979.json",
+                "locator": "/normalized_notes/10",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "content/ninja_source_1351940933733715979.json",
+                "locator": "skill=skill:ninja_source_1351940933733715979:1;status_detail=Charm",
+                "knowledge": "SOURCE_DOCUMENTED"
+              }
+            ],
+            "source_properties": [
+              {
+                "stat_id": "stat:final_damage",
+                "value": 120.0
+              },
+              {
+                "stat_id": "stat:damage_rate",
+                "value": 120.0
+              }
+            ]
+          }
+        }
+      ],
       "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
       "id": "skill:ninja_source_1351940933733715979:1"
     }

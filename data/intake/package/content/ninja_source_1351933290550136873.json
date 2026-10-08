@@ -271,9 +271,482 @@
         "language": "en",
         "provenance": "Intake 1351933290550136873"
       },
-      "effects": [],
+      "effects": [
+        {
+          "id": "effect:cc:0fc9b9349b3132652262:collapse:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:collapse",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "80% rate to collapse or stun enemies for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 80.0
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "PUBLISHED_UNSPECIFIED",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351933290550136873.json",
+                "locator": "skill=skill:ninja_source_1351933290550136873:1;text_offset=58",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+                "locator": "/normalized_notes/22",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+                "locator": "/normalized_notes/23",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+                "locator": "/normalized_notes/26",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+                "locator": "/normalized_notes/29",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+                "locator": "/normalized_notes/30",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ],
+            "choice": {
+              "group_id": "cc-choice:0fc9b9349b3132652262:1",
+              "alternative_id": "0fc9b9349b3132652262:collapse:1"
+            }
+          }
+        },
+        {
+          "id": "effect:cc:0fc9b9349b3132652262:stun:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:stun",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "80% rate to collapse or stun enemies for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 80.0
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "PUBLISHED_UNSPECIFIED",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351933290550136873.json",
+                "locator": "skill=skill:ninja_source_1351933290550136873:1;text_offset=58",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+                "locator": "/normalized_notes/22",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+                "locator": "/normalized_notes/23",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+                "locator": "/normalized_notes/26",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+                "locator": "/normalized_notes/29",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+                "locator": "/normalized_notes/30",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ],
+            "choice": {
+              "group_id": "cc-choice:0fc9b9349b3132652262:1",
+              "alternative_id": "0fc9b9349b3132652262:stun:1"
+            }
+          }
+        },
+        {
+          "id": "effect:cc:f1417d7090518442283c:imprison:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:imprison",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "90% rate to imprison or blind enemies for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 90.0
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "PUBLISHED_UNSPECIFIED",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351933290550136873.json",
+                "locator": "skill=skill:ninja_source_1351933290550136873:1;text_offset=109",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+                "locator": "/normalized_notes/14",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+                "locator": "/normalized_notes/16",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+                "locator": "/normalized_notes/27",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+                "locator": "/normalized_notes/31",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ],
+            "choice": {
+              "group_id": "cc-choice:f1417d7090518442283c:1",
+              "alternative_id": "f1417d7090518442283c:imprison:1"
+            }
+          }
+        },
+        {
+          "id": "effect:cc:f1417d7090518442283c:blind:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:blind",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "90% rate to imprison or blind enemies for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 90.0
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "PUBLISHED_UNSPECIFIED",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351933290550136873.json",
+                "locator": "skill=skill:ninja_source_1351933290550136873:1;text_offset=109",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+                "locator": "/normalized_notes/14",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+                "locator": "/normalized_notes/16",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+                "locator": "/normalized_notes/27",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+                "locator": "/normalized_notes/31",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ],
+            "choice": {
+              "group_id": "cc-choice:f1417d7090518442283c:1",
+              "alternative_id": "f1417d7090518442283c:blind:1"
+            }
+          }
+        },
+        {
+          "id": "effect:cc:56c2e1f11697803081a0:seal:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:seal",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "100% rate to seal enemies for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 100.0
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "PUBLISHED_UNSPECIFIED",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351933290550136873.json",
+                "locator": "skill=skill:ninja_source_1351933290550136873:1;text_offset=161",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+                "locator": "/normalized_notes/12",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+                "locator": "/normalized_notes/28",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ]
+          }
+        }
+      ],
       "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
-      "id": "skill:ninja_source_1351933290550136873:1"
+      "id": "skill:ninja_source_1351933290550136873:1",
+      "cc_choice_groups": [
+        {
+          "id": "cc-choice:0fc9b9349b3132652262:1",
+          "scope": "PER_ACTIVATION",
+          "relation": "INDEPENDENT",
+          "alternatives": [
+            {
+              "id": "0fc9b9349b3132652262:collapse:1",
+              "weight": 50
+            },
+            {
+              "id": "0fc9b9349b3132652262:stun:1",
+              "weight": 50
+            }
+          ],
+          "evidence": [
+            {
+              "source": "content/ninja_source_1351933290550136873.json",
+              "locator": "skill=skill:ninja_source_1351933290550136873:1;text_offset=58",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+              "locator": "/normalized_notes/22",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+              "locator": "/normalized_notes/23",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+              "locator": "/normalized_notes/26",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+              "locator": "/normalized_notes/29",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+              "locator": "/normalized_notes/30",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "data/intake/cc-semantic-decisions.json",
+              "locator": "/rules/U-CC-02",
+              "knowledge": "USER_CONFIRMED"
+            },
+            {
+              "source": "data/intake/cc-semantic-decisions.json",
+              "locator": "/rules/U-CC-07",
+              "knowledge": "USER_CONFIRMED"
+            }
+          ]
+        },
+        {
+          "id": "cc-choice:f1417d7090518442283c:1",
+          "scope": "PER_ACTIVATION",
+          "relation": "INDEPENDENT",
+          "alternatives": [
+            {
+              "id": "f1417d7090518442283c:imprison:1",
+              "weight": 50
+            },
+            {
+              "id": "f1417d7090518442283c:blind:1",
+              "weight": 50
+            }
+          ],
+          "evidence": [
+            {
+              "source": "content/ninja_source_1351933290550136873.json",
+              "locator": "skill=skill:ninja_source_1351933290550136873:1;text_offset=109",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+              "locator": "/normalized_notes/14",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+              "locator": "/normalized_notes/16",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+              "locator": "/normalized_notes/27",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+              "locator": "/normalized_notes/31",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "data/intake/cc-semantic-decisions.json",
+              "locator": "/rules/U-CC-02",
+              "knowledge": "USER_CONFIRMED"
+            },
+            {
+              "source": "data/intake/cc-semantic-decisions.json",
+              "locator": "/rules/U-CC-07",
+              "knowledge": "USER_CONFIRMED"
+            }
+          ]
+        }
+      ]
     }
   ],
   "talent_awakenings": [

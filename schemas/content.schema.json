@@ -281,6 +281,9 @@
             "PER_ATTACK_ACTION",
             "PER_HIT"
           ]
+        },
+        "cc_attempt": {
+          "$ref": "#/$defs/cc_attempt"
         }
       },
       "additionalProperties": true,
@@ -343,6 +346,60 @@
             "required": [
               "chance"
             ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "cc_attempt"
+            ]
+          },
+          "then": {
+            "properties": {
+              "actions": {
+                "minItems": 1,
+                "maxItems": 1,
+                "items": {
+                  "required": [
+                    "type",
+                    "status_id",
+                    "duration_rounds"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "APPLY_STATUS"
+                    },
+                    "status_id": {
+                      "type": "string",
+                      "pattern": "^status:[a-z0-9_]+$"
+                    },
+                    "duration_rounds": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  }
+                }
+              },
+              "target": {
+                "properties": {
+                  "side": {
+                    "const": "ENEMY"
+                  }
+                }
+              },
+              "trigger": {
+                "not": {
+                  "const": "ALWAYS"
+                }
+              },
+              "lifetime": {
+                "properties": {
+                  "type": {
+                    "const": "TIMED"
+                  }
+                }
+              }
+            }
           }
         }
       ]
@@ -768,6 +825,222 @@
         }
       },
       "additionalProperties": false
+    },
+    "cc_evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "knowledge": {
+            "enum": [
+              "SOURCE_DOCUMENTED",
+              "USER_CONFIRMED",
+              "LEGACY_UNKNOWN"
+            ]
+          }
+        },
+        "required": [
+          "source",
+          "locator",
+          "knowledge"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cc_attempt": {
+      "type": "object",
+      "properties": {
+        "application": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "RATE_BASED"
+                },
+                "base_points": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "type",
+                "base_points"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "DIRECT"
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "UNKNOWN"
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "type",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "attempt_scope": {
+          "const": "PER_TARGET_PER_STATUS_INDEPENDENT"
+        },
+        "variant": {
+          "enum": [
+            "NORMAL",
+            "SPECIAL",
+            "PUBLISHED_UNSPECIFIED"
+          ]
+        },
+        "stage_origin": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_context": {
+          "type": "object",
+          "properties": {
+            "selection_timing": {
+              "enum": [
+                "AFTER_SKILL_DAMAGE",
+                "UNKNOWN"
+              ]
+            },
+            "tie_policy": {
+              "const": "UNKNOWN"
+            },
+            "exclude_selected_by": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "choice": {
+          "type": "object",
+          "properties": {
+            "group_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "alternative_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "group_id",
+            "alternative_id"
+          ],
+          "additionalProperties": false
+        },
+        "source_properties": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "stat_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "stat_id",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "evidence": {
+          "$ref": "#/$defs/cc_evidence"
+        }
+      },
+      "required": [
+        "application",
+        "attempt_scope",
+        "variant",
+        "stage_origin",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "cc_choice_group": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "const": "PER_ACTIVATION"
+        },
+        "relation": {
+          "const": "INDEPENDENT"
+        },
+        "alternatives": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "weight": {
+                "const": 50
+              }
+            },
+            "required": [
+              "id",
+              "weight"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "evidence": {
+          "$ref": "#/$defs/cc_evidence"
+        }
+      },
+      "required": [
+        "id",
+        "scope",
+        "relation",
+        "alternatives",
+        "evidence"
+      ],
+      "additionalProperties": false
     }
   },
   "allOf": [
@@ -854,6 +1127,12 @@
                 "items": {
                   "$ref": "#/$defs/awakening_presentation"
                 }
+              },
+              "cc_choice_groups": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/cc_choice_group"
+                }
               }
             }
           },
@@ -870,8 +1149,33 @@
                   "items": {
                     "$ref": "#/$defs/awakening_presentation"
                   }
+                },
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "effects": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/effect"
+                  }
+                },
+                "cc_choice_groups": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/cc_choice_group"
+                  }
                 }
-              }
+              },
+              "required": [
+                "id",
+                "name",
+                "effects"
+              ]
             }
           },
           "base_attributes": {

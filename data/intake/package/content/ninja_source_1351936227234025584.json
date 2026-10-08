@@ -327,6 +327,75 @@
           ],
           "calculation_support": "FULL",
           "source_text": "Deals 60% penetration damage to male enemies."
+        },
+        {
+          "id": "effect:cc:915f0250ba3d2981ccf5:charm:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:charm",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "95% rate to charm all enemies for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 95.0
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "PUBLISHED_UNSPECIFIED",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351936227234025584.json",
+                "locator": "skill=skill:ninja_source_1351936227234025584:1;text_offset=98",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351936227234025584.json",
+                "locator": "/normalized_notes/7",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "content/ninja_source_1351936227234025584.json",
+                "locator": "skill=skill:ninja_source_1351936227234025584:1;status_detail=Charm",
+                "knowledge": "SOURCE_DOCUMENTED"
+              }
+            ],
+            "source_properties": [
+              {
+                "stat_id": "stat:final_damage",
+                "value": 220.0
+              },
+              {
+                "stat_id": "stat:damage_rate",
+                "value": 220.0
+              }
+            ]
+          }
         }
       ],
       "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",

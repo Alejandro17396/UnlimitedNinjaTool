@@ -4,7 +4,7 @@
   "pack_version": "0.6.0",
   "content_files": [
     "data/examples/ninjas/natsu_dragneel.json",
-    "data/examples/ninjas/kamado_nezuko.json",
+    "data/intake/package/content/ninja_kamado_nezuko.json",
     "data/examples/ninjas/shodai_hokage.json",
     "data/examples/equipment/yin_yang.json",
     "data/examples/accessories/senju.json",

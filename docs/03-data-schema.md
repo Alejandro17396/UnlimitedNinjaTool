@@ -31,6 +31,12 @@ GLOVES + RING         -> POWER
 Cada `AccessoryPiece` tiene `name`, `slot`, `attribute_family` y `stats`. Los pair bonuses guardan `required_slots` en vez de depender de posiciones genéricas `FORCE_1/FORCE_2`.
 
 ## Effect mínimo
+
+Declarative CC adds optional `Effect.cc_attempt` and `Skill.cc_choice_groups`, reusing
+`APPLY_STATUS` rather than introducing a second application list. The new descriptor
+separates RATE_BASED points, DIRECT and UNKNOWN from the existing activation proc;
+choice pairs are independent 50/50 selections per activation. Legacy packs remain
+readable. See [Hito A contract and regeneration](reports/2026-10-09-cc-hito-a-implementacion.md).
 ```json
 {
   "id": "effect:example",

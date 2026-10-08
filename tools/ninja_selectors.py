@@ -46,8 +46,8 @@ def sync_seed_metadata():
     original_text/source_text or Intake evidence is changed by this operation.
     """
     root=Path(__file__).resolve().parents[1]
-    manifest=json.loads((root/'data/catalogue.json').read_text(encoding='utf-8'))
-    for filename in manifest['content_files']:
+    import cc_catalogue
+    for filename in cc_catalogue.authored_seed_files():
         path=root/filename
         original=path.read_text(encoding='utf-8')
         doc=json.loads(original)

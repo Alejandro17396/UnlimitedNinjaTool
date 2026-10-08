@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1",
   "pack_id": "unlimited-ninja-intake",
-  "pack_version": "2026.10.06-catalogue-fixes-batch-4",
+  "pack_version": "2026.10.08-cc-declarative-batch-4",
   "content_files": [
     "content/accessory_set_amegakure.json",
     "content/accessory_set_amenonuhoko.json",

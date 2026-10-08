@@ -528,10 +528,228 @@
           ],
           "calculation_support": "FULL",
           "source_text": "Decreases male enemies' defenses by 30%, and damage rate by 40% for 2 rounds."
+        },
+        {
+          "id": "effect:cc:3a035628bf66b8057b1c:petrification:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL",
+            "genders": [
+              "FEMALE"
+            ]
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:petrification",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "90% rate to disable or stun female enemies for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 90.0
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "PUBLISHED_UNSPECIFIED",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351933968085418096.json",
+                "locator": "skill=skill:ninja_source_1351933968085418096:1;text_offset=55",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351933968085418096.json",
+                "locator": "/normalized_notes/7",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ],
+            "choice": {
+              "group_id": "cc-choice:3a035628bf66b8057b1c:1",
+              "alternative_id": "3a035628bf66b8057b1c:petrification:1"
+            }
+          }
+        },
+        {
+          "id": "effect:cc:3a035628bf66b8057b1c:stun:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL",
+            "genders": [
+              "FEMALE"
+            ]
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:stun",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "90% rate to disable or stun female enemies for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 90.0
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "PUBLISHED_UNSPECIFIED",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351933968085418096.json",
+                "locator": "skill=skill:ninja_source_1351933968085418096:1;text_offset=55",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351933968085418096.json",
+                "locator": "/normalized_notes/7",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ],
+            "choice": {
+              "group_id": "cc-choice:3a035628bf66b8057b1c:1",
+              "alternative_id": "3a035628bf66b8057b1c:stun:1"
+            }
+          }
+        },
+        {
+          "id": "effect:cc:311236b5802bda4036d5:chaos:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL",
+            "genders": [
+              "MALE"
+            ]
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:chaos",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "110% rate to chaos male enemies for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 110.0
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "PUBLISHED_UNSPECIFIED",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351933968085418096.json",
+                "locator": "skill=skill:ninja_source_1351933968085418096:1;text_offset=112",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351933968085418096.json",
+                "locator": "/normalized_notes/8",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ]
+          }
         }
       ],
       "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
-      "id": "skill:ninja_source_1351933968085418096:1"
+      "id": "skill:ninja_source_1351933968085418096:1",
+      "cc_choice_groups": [
+        {
+          "id": "cc-choice:3a035628bf66b8057b1c:1",
+          "scope": "PER_ACTIVATION",
+          "relation": "INDEPENDENT",
+          "alternatives": [
+            {
+              "id": "3a035628bf66b8057b1c:petrification:1",
+              "weight": 50
+            },
+            {
+              "id": "3a035628bf66b8057b1c:stun:1",
+              "weight": 50
+            }
+          ],
+          "evidence": [
+            {
+              "source": "content/ninja_source_1351933968085418096.json",
+              "locator": "skill=skill:ninja_source_1351933968085418096:1;text_offset=55",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "evidence/ninjas/ninja_source_1351933968085418096.json",
+              "locator": "/normalized_notes/7",
+              "knowledge": "SOURCE_DOCUMENTED"
+            },
+            {
+              "source": "data/intake/cc-semantic-decisions.json",
+              "locator": "/rules/U-CC-02",
+              "knowledge": "USER_CONFIRMED"
+            },
+            {
+              "source": "data/intake/cc-semantic-decisions.json",
+              "locator": "/rules/U-CC-07",
+              "knowledge": "USER_CONFIRMED"
+            }
+          ]
+        }
+      ]
     }
   ],
   "talent_awakenings": [

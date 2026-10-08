@@ -399,7 +399,126 @@
         "language": "en",
         "provenance": "https://discord.com/channels/606786856411201566/1351952318282731550/1351971227966771261"
       },
-      "effects": [],
+      "effects": [
+        {
+          "id": "effect:cc:8199cb87cb6124f5d66a:curse_fixation:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:curse_fixation",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "90% rate to curse fixation and freeze enemies for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 90
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "SPECIAL",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351952318282731550.json",
+                "locator": "skill=skill:ninja_source_1351952318282731550:1;text_offset=83",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351952318282731550.json",
+                "locator": "/structured_extraction/12",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "content/ninja_source_1351952318282731550.json",
+                "locator": "skill=skill:ninja_source_1351952318282731550:1;documented_mechanics_json/1",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ]
+          }
+        },
+        {
+          "id": "effect:cc:8199cb87cb6124f5d66a:freeze:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:freeze",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "90% rate to curse fixation and freeze enemies for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 90
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "SPECIAL",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351952318282731550.json",
+                "locator": "skill=skill:ninja_source_1351952318282731550:1;text_offset=83",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351952318282731550.json",
+                "locator": "/structured_extraction/12",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "content/ninja_source_1351952318282731550.json",
+                "locator": "skill=skill:ninja_source_1351952318282731550:1;documented_mechanics_json/1",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ]
+          }
+        }
+      ],
       "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
       "documented_mechanics_json": "[{\"ninja\": \"Indra&Ashura\", \"release_year\": 2024, \"release_month\": 5, \"role\": \"Supporter\", \"line\": 17, \"raw_English\": \"Attacks 1 random enemy with 420% growth rate.\", \"message_id\": \"1351971227966771261\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351952318282731550/1351971227966771261\", \"raw_English_file\": \"Supporter\\\\Indra&Ashura\\\\sources\\\\1351971227966771261-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Sage Art: Susanoo Dashing Wind Slash\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Attacks 1 random enemy with 420% growth rate.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 1, \"side\": \"ENEMY\", \"raw\": \"1 random enemy\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [420.0], \"growth_coefficients\": [420.0]}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"DIRECT_DAMAGE\", \"coefficient_percent\": 420.0, \"basis\": \"PRIMARY_ATTACK\", \"targets\": {\"raw_wording\": \"Attacks 1 random enemy with 420% growth rate.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 1, \"side\": \"ENEMY\", \"raw\": \"1 random enemy\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"coefficient_not_stat\": \"Skill Growth Rate\"}], \"domain_gaps\": []}, {\"ninja\": \"Indra&Ashura\", \"release_year\": 2024, \"release_month\": 5, \"role\": \"Supporter\", \"line\": 18, \"raw_English\": \"90% rate to curse fixation and freeze enemies for 2 rounds.\", \"message_id\": \"1351971227966771261\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351952318282731550/1351971227966771261\", \"raw_English_file\": \"Supporter\\\\Indra&Ashura\\\\sources\\\\1351971227966771261-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Sage Art: Susanoo Dashing Wind Slash\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"2024_user_confirmation\": {\"knowledge_status\": \"USER_CONFIRMED_CURRENT\", \"source\": \"Direct user clarification in this conversation\", \"phase\": \"2024 RECONCILIATION\", \"date\": \"2026-10-02\", \"message_id\": null, \"message_id_note\": \"Conversation message has no externally supplied persistent message ID; do not invent a Discord source.\", \"evidence_file\": \"batches/2024/reconciliation/USER-CLARIFICATIONS.md\", \"scope_policy\": \"Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.\", \"application_changes_authorized\": false}}, \"recognized_terms\": [{\"raw_term\": \"curse fixation\", \"source_span\": [12, 26], \"canonical_concept\": \"Curse Fixation\", \"category\": \"STATUS\", \"current_application_identity\": \"status:curse_fixation\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": true}, {\"raw_term\": \"freeze\", \"source_span\": [31, 37], \"canonical_concept\": \"Freeze\", \"category\": \"STATUS\", \"current_application_identity\": \"status:freeze\", \"classification\": \"KNOWN_CANONICAL\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": true}], \"targets\": {\"raw_wording\": \"90% rate to curse fixation and freeze enemies for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\", \"selector\": \"ALL_ENEMIES\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [90.0], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Curse Fixation\", \"application_identity\": \"status:curse_fixation\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"90% rate to curse fixation and freeze enemies for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\", \"selector\": \"ALL_ENEMIES\"}, \"duration_rounds\": 2, \"base_application_chance_percent\": 90, \"roll_scope\": \"PER_TARGET_PER_STATUS_INDEPENDENT\", \"chance_before_Control_Rate_CC_Resistance\": true, \"eligible_selection\": \"ALL_ENEMIES\", \"target\": \"ALL_ENEMIES\", \"target_evidence\": {\"knowledge_status\": \"USER_CONFIRMED_CURRENT\", \"source\": \"Direct user clarification in this conversation\", \"phase\": \"2024 RECONCILIATION\", \"date\": \"2026-10-02\", \"message_id\": null, \"message_id_note\": \"Conversation message has no externally supplied persistent message ID; do not invent a Discord source.\", \"evidence_file\": \"batches/2024/reconciliation/USER-CLARIFICATIONS.md\", \"scope_policy\": \"Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.\", \"application_changes_authorized\": false}}, {\"kind\": \"APPLY_STATUS\", \"identity\": \"Freeze\", \"application_identity\": \"status:freeze\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"90% rate to curse fixation and freeze enemies for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\", \"selector\": \"ALL_ENEMIES\"}, \"duration_rounds\": 2, \"base_application_chance_percent\": 90, \"roll_scope\": \"PER_TARGET_PER_STATUS_INDEPENDENT\", \"chance_before_Control_Rate_CC_Resistance\": true, \"eligible_selection\": \"ALL_ENEMIES\", \"target\": \"ALL_ENEMIES\", \"target_evidence\": {\"knowledge_status\": \"USER_CONFIRMED_CURRENT\", \"source\": \"Direct user clarification in this conversation\", \"phase\": \"2024 RECONCILIATION\", \"date\": \"2026-10-02\", \"message_id\": null, \"message_id_note\": \"Conversation message has no externally supplied persistent message ID; do not invent a Discord source.\", \"evidence_file\": \"batches/2024/reconciliation/USER-CLARIFICATIONS.md\", \"scope_policy\": \"Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.\", \"application_changes_authorized\": false}}], \"domain_gaps\": [], \"resolved_review_items\": [\"R2024-07\"], \"user_clarifications\": [{\"review_item\": \"R2024-07\", \"knowledge_status\": \"USER_CONFIRMED_CURRENT\", \"provenance\": {\"knowledge_status\": \"USER_CONFIRMED_CURRENT\", \"source\": \"Direct user clarification in this conversation\", \"phase\": \"2024 RECONCILIATION\", \"date\": \"2026-10-02\", \"message_id\": null, \"message_id_note\": \"Conversation message has no externally supplied persistent message ID; do not invent a Discord source.\", \"evidence_file\": \"batches/2024/reconciliation/USER-CLARIFICATIONS.md\", \"scope_policy\": \"Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.\", \"application_changes_authorized\": false}}], \"sequential_targeting\": {\"primary_direct_hit\": \"ONE_RANDOM_ENEMY\", \"subsequent_CC\": \"ALL_ENEMIES\", \"primary_selector_does_not_restrict_CC\": true, \"provenance\": {\"knowledge_status\": \"USER_CONFIRMED_CURRENT\", \"source\": \"Direct user clarification in this conversation\", \"phase\": \"2024 RECONCILIATION\", \"date\": \"2026-10-02\", \"message_id\": null, \"message_id_note\": \"Conversation message has no externally supplied persistent message ID; do not invent a Discord source.\", \"evidence_file\": \"batches/2024/reconciliation/USER-CLARIFICATIONS.md\", \"scope_policy\": \"Case-specific decisions only; no plural wording universal rule. Prior residuals remain unchanged.\", \"application_changes_authorized\": false}}}, {\"ninja\": \"Indra&Ashura\", \"release_year\": 2024, \"release_month\": 5, \"role\": \"Supporter\", \"line\": 19, \"raw_English\": \"Makes ally vanguard and assaulters enter pyroblast state for 2 rounds.\", \"message_id\": \"1351971227966771261\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351952318282731550/1351971227966771261\", \"raw_English_file\": \"Supporter\\\\Indra&Ashura\\\\sources\\\\1351971227966771261-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Sage Art: Susanoo Dashing Wind Slash\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [{\"raw_term\": \"pyroblast\", \"source_span\": [41, 50], \"canonical_concept\": \"Pyroblast State\", \"category\": \"STATUS\", \"current_application_identity\": \"status:pyroblast\", \"classification\": \"KNOWN_ALIAS\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}], \"targets\": {\"raw_wording\": \"Makes ally vanguard and assaulters enter pyroblast state for 2 rounds.\", \"roles\": [\"Vanguard\", \"Assaulter\"], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Pyroblast State\", \"application_identity\": \"status:pyroblast\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"Makes ally vanguard and assaulters enter pyroblast state for 2 rounds.\", \"roles\": [\"Vanguard\", \"Assaulter\"], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ALLY\"}, \"duration_rounds\": 2}], \"domain_gaps\": []}, {\"ninja\": \"Indra&Ashura\", \"release_year\": 2024, \"release_month\": 5, \"role\": \"Supporter\", \"line\": 20, \"raw_English\": \"Makes 2 random enemies enter corrosion state for 2 rounds.\", \"message_id\": \"1351971227966771261\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351952318282731550/1351971227966771261\", \"raw_English_file\": \"Supporter\\\\Indra&Ashura\\\\sources\\\\1351971227966771261-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Sage Art: Susanoo Dashing Wind Slash\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [{\"raw_term\": \"corrosion\", \"source_span\": [29, 38], \"canonical_concept\": \"Corrosion State\", \"category\": \"STATUS\", \"current_application_identity\": \"status:corrosion\", \"classification\": \"KNOWN_ALIAS\", \"removal_policy\": \"UNCLEANSABLE\", \"evidence\": \"VOCABULARY.md; Guide/user provenance retained\", \"is_CC\": false}], \"targets\": {\"raw_wording\": \"Makes 2 random enemies enter corrosion state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ENEMY\", \"raw\": \"2 random enemies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [{\"rounds\": 2, \"origin\": \"SOURCE_EXPLICIT\"}], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"APPLY_STATUS\", \"identity\": \"Corrosion State\", \"application_identity\": \"status:corrosion\", \"removal_policy\": \"UNCLEANSABLE\", \"targets\": {\"raw_wording\": \"Makes 2 random enemies enter corrosion state for 2 rounds.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [{\"quantity\": 2, \"side\": \"ENEMY\", \"raw\": \"2 random enemies\"}], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"duration_rounds\": 2}], \"domain_gaps\": []}, {\"ninja\": \"Indra&Ashura\", \"release_year\": 2024, \"release_month\": 5, \"role\": \"Supporter\", \"line\": 21, \"raw_English\": \"Dispels enemies' buffs.\", \"message_id\": \"1351971227966771261\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351952318282731550/1351971227966771261\", \"raw_English_file\": \"Supporter\\\\Indra&Ashura\\\\sources\\\\1351971227966771261-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Sage Art: Susanoo Dashing Wind Slash\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Dispels enemies' buffs.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"DISPEL_BUFFS\", \"targets\": {\"raw_wording\": \"Dispels enemies' buffs.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"ENEMY\"}, \"chance_scope\": \"DETERMINISTIC\", \"not_Expel_CC\": true}], \"domain_gaps\": []}, {\"ninja\": \"Indra&Ashura\", \"release_year\": 2024, \"release_month\": 5, \"role\": \"Supporter\", \"line\": 22, \"raw_English\": \"Restores 68 self fury, 30 for allies.\", \"message_id\": \"1351971227966771261\", \"message_link\": \"https://discord.com/channels/606786856411201566/1351952318282731550/1351971227966771261\", \"raw_English_file\": \"Supporter\\\\Indra&Ashura\\\\sources\\\\1351971227966771261-raw-English.txt\", \"section\": \"SPECIAL_SKILL\", \"section_title\": \"Sage Art: Susanoo Dashing Wind Slash\", \"clause_type\": \"SOURCE_CLAUSE\", \"review_items\": [], \"carried_residual_items\": [], \"normalized_evidence\": {\"knowledge\": \"ACCUMULATED_CONFIRMED\", \"vocabulary\": \"VOCABULARY.md\", \"accepted_rules\": \"batches/2023/reconciliation/confirmed-rules.json\", \"guide\": {\"source\": \"Guide\", \"message_id\": \"1294542897466835035\", \"message_link\": \"https://discord.com/channels/606786856411201566/1068576616122429610/1294542897466835035\", \"raw_file\": \"batches/2022/research/sources/Guide/1294542897466835035-raw-English.txt\", \"reverified\": \"2026-10-02\"}, \"resources\": {\"source\": \"Resources\", \"message_id\": \"1120391770983911542\", \"message_link\": \"https://discord.com/channels/606786856411201566/1033302730200059935/1120391770983911542\", \"raw_file\": \"batches/2022/research/sources/Resources/1120391770983911542-raw-English.txt\", \"reverified\": \"2026-10-02\"}}, \"recognized_terms\": [], \"targets\": {\"raw_wording\": \"Restores 68 self fury, 30 for allies.\", \"roles\": [], \"nature_union\": [], \"random_selectors\": [], \"ranked_selectors\": [], \"self_excluded_explicit\": false, \"source_target_side\": \"SELF_AND_ALLY\"}, \"durations\": [], \"quantities\": {\"percent_literals\": [], \"growth_coefficients\": []}, \"conditions\": [], \"trigger\": \"SKILL_ACTIVATION\", \"probabilities\": [], \"normalized_mechanics\": [{\"kind\": \"FURY_RESTORATION\", \"raw_targets_and_amounts\": \"Restores 68 self fury, 30 for allies.\", \"amounts\": [68, 30], \"avoid_double_counting_self\": \"Separate self and allies portions retained; no new reset/consumption rule.\"}], \"domain_gaps\": [\"DG-26\"]}]",
       "id": "skill:ninja_source_1351952318282731550:1"

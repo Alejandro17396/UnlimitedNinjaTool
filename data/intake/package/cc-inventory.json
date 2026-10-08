@@ -1,0 +1,5207 @@
+{
+  "ninjas": 81,
+  "source_skills": 89,
+  "legacy_normal_attacks": 1,
+  "skills_with_cc": 51,
+  "applications": 93,
+  "modes": {
+    "RATE_BASED": 72,
+    "DIRECT": 21
+  },
+  "choice_groups": 9,
+  "cc_identities": 18,
+  "records": [
+    {
+      "ninja_id": "ninja:kamado_nezuko",
+      "ninja": "Kamado Nezuko",
+      "skill_id": "skill:nezuko_bloodghost_bloodburst",
+      "skill": "Bloodghost. Bloodburst",
+      "effect_id": "effect:cc:5f6310d6f2175f1851ea:seal:1",
+      "status_id": "status:seal",
+      "control_function": "FORCE_NORMAL",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_kamado_nezuko.json",
+          "locator": "skill=skill:nezuko_bloodghost_bloodburst;text_offset=50",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_kamado_nezuko.json",
+          "locator": "/structured_extraction/15",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:kamado_nezuko",
+      "ninja": "Kamado Nezuko",
+      "skill_id": "skill:nezuko_bloodghost_bloodburst",
+      "skill": "Bloodghost. Bloodburst",
+      "effect_id": "effect:cc:5f6310d6f2175f1851ea:freeze:1",
+      "status_id": "status:freeze",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_kamado_nezuko.json",
+          "locator": "skill=skill:nezuko_bloodghost_bloodburst;text_offset=50",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_kamado_nezuko.json",
+          "locator": "/structured_extraction/15",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:kamado_nezuko",
+      "ninja": "Kamado Nezuko",
+      "skill_id": "skill:nezuko_bloodghost_bloodburst",
+      "skill": "Bloodghost. Bloodburst",
+      "effect_id": "effect:cc:791f1a43ca976ddac0a7:poisonous_wind:1",
+      "status_id": "status:poisonous_wind",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "RANDOM",
+        "quantity": 1
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "DIRECT"
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_kamado_nezuko.json",
+          "locator": "skill=skill:nezuko_bloodghost_bloodburst;text_offset=100",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_kamado_nezuko.json",
+          "locator": "/structured_extraction/16",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-01",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351924134757535806",
+      "ninja": "Naraka Path Pain",
+      "skill_id": "skill:ninja_source_1351924134757535806:1",
+      "skill": "King of Hell",
+      "effect_id": "effect:cc:ee15acd034c0212d9da7:chaos:1",
+      "status_id": "status:chaos",
+      "control_function": "SELF_ATTACK",
+      "removal_policy": "CLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 100.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351924134757535806.json",
+          "locator": "skill=skill:ninja_source_1351924134757535806:1;text_offset=45",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351924134757535806.json",
+          "locator": "/normalized_notes/13",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351924134757535806.json",
+          "locator": "/normalized_notes/22",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351924134757535806.json",
+          "locator": "/normalized_notes/23",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351924134757535806.json",
+          "locator": "/normalized_notes/27",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351924134757535806.json",
+          "locator": "/normalized_notes/29",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351924134757535806.json",
+          "locator": "/normalized_notes/30",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351924134757535806",
+      "ninja": "Naraka Path Pain",
+      "skill_id": "skill:ninja_source_1351924134757535806:1",
+      "skill": "King of Hell",
+      "effect_id": "effect:cc:ee15acd034c0212d9da7:silence:1",
+      "status_id": "status:silence",
+      "control_function": "FORCE_NORMAL",
+      "removal_policy": "CLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 100.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351924134757535806.json",
+          "locator": "skill=skill:ninja_source_1351924134757535806:1;text_offset=45",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351924134757535806.json",
+          "locator": "/normalized_notes/13",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351924134757535806.json",
+          "locator": "/normalized_notes/22",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351924134757535806.json",
+          "locator": "/normalized_notes/23",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351924134757535806.json",
+          "locator": "/normalized_notes/27",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351924134757535806.json",
+          "locator": "/normalized_notes/29",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351924134757535806.json",
+          "locator": "/normalized_notes/30",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351924134757535806",
+      "ninja": "Naraka Path Pain",
+      "skill_id": "skill:ninja_source_1351924134757535806:1",
+      "skill": "King of Hell",
+      "effect_id": "effect:cc:ee15acd034c0212d9da7:blind:1",
+      "status_id": "status:blind",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 100.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351924134757535806.json",
+          "locator": "skill=skill:ninja_source_1351924134757535806:1;text_offset=45",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351924134757535806.json",
+          "locator": "/normalized_notes/13",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351924134757535806.json",
+          "locator": "/normalized_notes/22",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351924134757535806.json",
+          "locator": "/normalized_notes/23",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351924134757535806.json",
+          "locator": "/normalized_notes/27",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351924134757535806.json",
+          "locator": "/normalized_notes/29",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351924134757535806.json",
+          "locator": "/normalized_notes/30",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351924604968501370",
+      "ninja": "1-Tail Gaara",
+      "skill_id": "skill:ninja_source_1351924604968501370:1",
+      "skill": "Sand Funeral",
+      "effect_id": "effect:cc:06af0e0d9f384c50384a:wind_bound:1",
+      "status_id": "status:wind_bound",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351924604968501370.json",
+          "locator": "skill=skill:ninja_source_1351924604968501370:1;text_offset=110",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351924604968501370.json",
+          "locator": "/normalized_notes/12",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351924604968501370.json",
+          "locator": "/normalized_notes/27",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351925123506241647",
+      "ninja": "Cursed Tayuya",
+      "skill_id": "skill:ninja_source_1351925123506241647:1",
+      "skill": "Final Chapter 9: Chaotic Demon",
+      "effect_id": "effect:cc:fb523802037f2220f166:seal:1",
+      "status_id": "status:seal",
+      "control_function": "FORCE_NORMAL",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 80.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351925123506241647.json",
+          "locator": "skill=skill:ninja_source_1351925123506241647:1;text_offset=107",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351925123506241647.json",
+          "locator": "/normalized_notes/19",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351925123506241647.json",
+          "locator": "/normalized_notes/31",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351930912606261249",
+      "ninja": "4-Tail Roshi",
+      "skill_id": "skill:ninja_source_1351930912606261249:1",
+      "skill": "Mountain of Flower",
+      "effect_id": "effect:cc:2ac4ecf4f51eb9c4b46c:petrochemical:1",
+      "status_id": "status:petrochemical",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "CLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL",
+        "roles": [
+          "SUPPORT"
+        ]
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 100.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "NORMAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351930912606261249.json",
+          "locator": "skill=skill:ninja_source_1351930912606261249:1;text_offset=80",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351930912606261249.json",
+          "locator": "/normalized_notes/38",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351930912606261249.json",
+          "locator": "/normalized_notes/39",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351931160669720666",
+      "ninja": "Sage Dragon Kabuto",
+      "skill_id": "skill:ninja_source_1351931160669720666:1",
+      "skill": "Senpo White Rage",
+      "effect_id": "effect:cc:31339e48a336fe8cb544:chaos:1",
+      "status_id": "status:chaos",
+      "control_function": "SELF_ATTACK",
+      "removal_policy": "CLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 100.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351931160669720666.json",
+          "locator": "skill=skill:ninja_source_1351931160669720666:1;text_offset=56",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351931160669720666.json",
+          "locator": "/normalized_notes/16",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351931160669720666.json",
+          "locator": "/normalized_notes/25",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351931160669720666.json",
+          "locator": "/normalized_notes/28",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351931160669720666.json",
+          "locator": "/normalized_notes/29",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351931160669720666",
+      "ninja": "Sage Dragon Kabuto",
+      "skill_id": "skill:ninja_source_1351931160669720666:1",
+      "skill": "Senpo White Rage",
+      "effect_id": "effect:cc:31339e48a336fe8cb544:blind:1",
+      "status_id": "status:blind",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 80.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351931160669720666.json",
+          "locator": "skill=skill:ninja_source_1351931160669720666:1;text_offset=56",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351931160669720666.json",
+          "locator": "/normalized_notes/16",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351931160669720666.json",
+          "locator": "/normalized_notes/25",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351931160669720666.json",
+          "locator": "/normalized_notes/28",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351931160669720666.json",
+          "locator": "/normalized_notes/29",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351932159199547463",
+      "ninja": "Miko Shion",
+      "skill_id": "skill:ninja_source_1351932159199547463:1",
+      "skill": "Seal of the Miko",
+      "effect_id": "effect:cc:c58165a9247c258a6ba2:wind_bound:1",
+      "status_id": "status:wind_bound",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 100.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351932159199547463.json",
+          "locator": "skill=skill:ninja_source_1351932159199547463:1;text_offset=56",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932159199547463.json",
+          "locator": "/normalized_notes/13",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932159199547463.json",
+          "locator": "/normalized_notes/25",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351932391379439738",
+      "ninja": "Armored Jiraiya",
+      "skill_id": "skill:ninja_source_1351932391379439738:1",
+      "skill": "Summoning: Toad Shop",
+      "effect_id": "effect:cc:8a7e2cb7e9659a429f15:collapse:1",
+      "status_id": "status:collapse",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "CLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351932391379439738.json",
+          "locator": "skill=skill:ninja_source_1351932391379439738:1;text_offset=103",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932391379439738.json",
+          "locator": "/normalized_notes/16",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932391379439738.json",
+          "locator": "/normalized_notes/32",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932391379439738.json",
+          "locator": "/normalized_notes/34",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351932709391437925",
+      "ninja": "Shizuka",
+      "skill_id": "skill:ninja_source_1351932709391437925:1",
+      "skill": "Deep Crimson Dance",
+      "effect_id": "effect:cc:d6975839fdedead19975:blind:1",
+      "status_id": "status:blind",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL",
+        "genders": [
+          "MALE"
+        ]
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 100.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351932709391437925.json",
+          "locator": "skill=skill:ninja_source_1351932709391437925:1;text_offset=109",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/14",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/15",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/30",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/32",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/34",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/36",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/37",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/39",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ],
+      "choice": {
+        "group_id": "cc-choice:d6975839fdedead19975:1",
+        "alternative_id": "d6975839fdedead19975:blind:1"
+      }
+    },
+    {
+      "ninja_id": "ninja:source_1351932709391437925",
+      "ninja": "Shizuka",
+      "skill_id": "skill:ninja_source_1351932709391437925:1",
+      "skill": "Deep Crimson Dance",
+      "effect_id": "effect:cc:d6975839fdedead19975:imprison:1",
+      "status_id": "status:imprison",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL",
+        "genders": [
+          "MALE"
+        ]
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 100.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351932709391437925.json",
+          "locator": "skill=skill:ninja_source_1351932709391437925:1;text_offset=109",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/14",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/15",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/30",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/32",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/34",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/36",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/37",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/39",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ],
+      "choice": {
+        "group_id": "cc-choice:d6975839fdedead19975:1",
+        "alternative_id": "d6975839fdedead19975:imprison:1"
+      }
+    },
+    {
+      "ninja_id": "ninja:source_1351932709391437925",
+      "ninja": "Shizuka",
+      "skill_id": "skill:ninja_source_1351932709391437925:1",
+      "skill": "Deep Crimson Dance",
+      "effect_id": "effect:cc:d6975839fdedead19975:expel:1",
+      "status_id": "status:expel",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "CLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL",
+        "genders": [
+          "MALE"
+        ]
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 100.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351932709391437925.json",
+          "locator": "skill=skill:ninja_source_1351932709391437925:1;text_offset=109",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/14",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/15",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/30",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/32",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/34",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/36",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/37",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/39",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ],
+      "choice": {
+        "group_id": "cc-choice:d6975839fdedead19975:3",
+        "alternative_id": "d6975839fdedead19975:expel:1"
+      }
+    },
+    {
+      "ninja_id": "ninja:source_1351932709391437925",
+      "ninja": "Shizuka",
+      "skill_id": "skill:ninja_source_1351932709391437925:1",
+      "skill": "Deep Crimson Dance",
+      "effect_id": "effect:cc:d6975839fdedead19975:paralysis:1",
+      "status_id": "status:paralysis",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "CLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL",
+        "genders": [
+          "MALE"
+        ]
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 100.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351932709391437925.json",
+          "locator": "skill=skill:ninja_source_1351932709391437925:1;text_offset=109",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/14",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/15",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/30",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/32",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/34",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/36",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/37",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932709391437925.json",
+          "locator": "/normalized_notes/39",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ],
+      "choice": {
+        "group_id": "cc-choice:d6975839fdedead19975:3",
+        "alternative_id": "d6975839fdedead19975:paralysis:1"
+      }
+    },
+    {
+      "ninja_id": "ninja:source_1351932901050159244",
+      "ninja": "Mitsuki",
+      "skill_id": "skill:ninja_source_1351932901050159244:1",
+      "skill": "Sage Art: Great Snake",
+      "effect_id": "effect:cc:ad0c4cbda90930d4e19d:wind_bound:1",
+      "status_id": "status:wind_bound",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 80.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351932901050159244.json",
+          "locator": "skill=skill:ninja_source_1351932901050159244:1;text_offset=95",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932901050159244.json",
+          "locator": "/normalized_notes/15",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932901050159244.json",
+          "locator": "/normalized_notes/25",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932901050159244.json",
+          "locator": "/normalized_notes/26",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351932901050159244",
+      "ninja": "Mitsuki",
+      "skill_id": "skill:ninja_source_1351932901050159244:1",
+      "skill": "Sage Art: Great Snake",
+      "effect_id": "effect:cc:ad0c4cbda90930d4e19d:paralysis:1",
+      "status_id": "status:paralysis",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "CLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 80.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351932901050159244.json",
+          "locator": "skill=skill:ninja_source_1351932901050159244:1;text_offset=95",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932901050159244.json",
+          "locator": "/normalized_notes/15",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932901050159244.json",
+          "locator": "/normalized_notes/25",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351932901050159244.json",
+          "locator": "/normalized_notes/26",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351933290550136873",
+      "ninja": "Kimono Kurenai",
+      "skill_id": "skill:ninja_source_1351933290550136873:1",
+      "skill": "Magic Bondage Kill",
+      "effect_id": "effect:cc:0fc9b9349b3132652262:collapse:1",
+      "status_id": "status:collapse",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "CLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 80.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351933290550136873.json",
+          "locator": "skill=skill:ninja_source_1351933290550136873:1;text_offset=58",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+          "locator": "/normalized_notes/22",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+          "locator": "/normalized_notes/23",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+          "locator": "/normalized_notes/26",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+          "locator": "/normalized_notes/29",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+          "locator": "/normalized_notes/30",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ],
+      "choice": {
+        "group_id": "cc-choice:0fc9b9349b3132652262:1",
+        "alternative_id": "0fc9b9349b3132652262:collapse:1"
+      }
+    },
+    {
+      "ninja_id": "ninja:source_1351933290550136873",
+      "ninja": "Kimono Kurenai",
+      "skill_id": "skill:ninja_source_1351933290550136873:1",
+      "skill": "Magic Bondage Kill",
+      "effect_id": "effect:cc:0fc9b9349b3132652262:stun:1",
+      "status_id": "status:stun",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "CLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 80.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351933290550136873.json",
+          "locator": "skill=skill:ninja_source_1351933290550136873:1;text_offset=58",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+          "locator": "/normalized_notes/22",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+          "locator": "/normalized_notes/23",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+          "locator": "/normalized_notes/26",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+          "locator": "/normalized_notes/29",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+          "locator": "/normalized_notes/30",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ],
+      "choice": {
+        "group_id": "cc-choice:0fc9b9349b3132652262:1",
+        "alternative_id": "0fc9b9349b3132652262:stun:1"
+      }
+    },
+    {
+      "ninja_id": "ninja:source_1351933290550136873",
+      "ninja": "Kimono Kurenai",
+      "skill_id": "skill:ninja_source_1351933290550136873:1",
+      "skill": "Magic Bondage Kill",
+      "effect_id": "effect:cc:f1417d7090518442283c:imprison:1",
+      "status_id": "status:imprison",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351933290550136873.json",
+          "locator": "skill=skill:ninja_source_1351933290550136873:1;text_offset=109",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+          "locator": "/normalized_notes/14",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+          "locator": "/normalized_notes/16",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+          "locator": "/normalized_notes/27",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+          "locator": "/normalized_notes/31",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ],
+      "choice": {
+        "group_id": "cc-choice:f1417d7090518442283c:1",
+        "alternative_id": "f1417d7090518442283c:imprison:1"
+      }
+    },
+    {
+      "ninja_id": "ninja:source_1351933290550136873",
+      "ninja": "Kimono Kurenai",
+      "skill_id": "skill:ninja_source_1351933290550136873:1",
+      "skill": "Magic Bondage Kill",
+      "effect_id": "effect:cc:f1417d7090518442283c:blind:1",
+      "status_id": "status:blind",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351933290550136873.json",
+          "locator": "skill=skill:ninja_source_1351933290550136873:1;text_offset=109",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+          "locator": "/normalized_notes/14",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+          "locator": "/normalized_notes/16",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+          "locator": "/normalized_notes/27",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+          "locator": "/normalized_notes/31",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ],
+      "choice": {
+        "group_id": "cc-choice:f1417d7090518442283c:1",
+        "alternative_id": "f1417d7090518442283c:blind:1"
+      }
+    },
+    {
+      "ninja_id": "ninja:source_1351933290550136873",
+      "ninja": "Kimono Kurenai",
+      "skill_id": "skill:ninja_source_1351933290550136873:1",
+      "skill": "Magic Bondage Kill",
+      "effect_id": "effect:cc:56c2e1f11697803081a0:seal:1",
+      "status_id": "status:seal",
+      "control_function": "FORCE_NORMAL",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 100.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351933290550136873.json",
+          "locator": "skill=skill:ninja_source_1351933290550136873:1;text_offset=161",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+          "locator": "/normalized_notes/12",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351933290550136873.json",
+          "locator": "/normalized_notes/28",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351933968085418096",
+      "ninja": "Uzumaki Naruko",
+      "skill_id": "skill:ninja_source_1351933968085418096:1",
+      "skill": "Harem Technique",
+      "effect_id": "effect:cc:3a035628bf66b8057b1c:petrification:1",
+      "status_id": "status:petrification",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "CLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL",
+        "genders": [
+          "FEMALE"
+        ]
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351933968085418096.json",
+          "locator": "skill=skill:ninja_source_1351933968085418096:1;text_offset=55",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351933968085418096.json",
+          "locator": "/normalized_notes/7",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ],
+      "choice": {
+        "group_id": "cc-choice:3a035628bf66b8057b1c:1",
+        "alternative_id": "3a035628bf66b8057b1c:petrification:1"
+      }
+    },
+    {
+      "ninja_id": "ninja:source_1351933968085418096",
+      "ninja": "Uzumaki Naruko",
+      "skill_id": "skill:ninja_source_1351933968085418096:1",
+      "skill": "Harem Technique",
+      "effect_id": "effect:cc:3a035628bf66b8057b1c:stun:1",
+      "status_id": "status:stun",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "CLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL",
+        "genders": [
+          "FEMALE"
+        ]
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351933968085418096.json",
+          "locator": "skill=skill:ninja_source_1351933968085418096:1;text_offset=55",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351933968085418096.json",
+          "locator": "/normalized_notes/7",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ],
+      "choice": {
+        "group_id": "cc-choice:3a035628bf66b8057b1c:1",
+        "alternative_id": "3a035628bf66b8057b1c:stun:1"
+      }
+    },
+    {
+      "ninja_id": "ninja:source_1351933968085418096",
+      "ninja": "Uzumaki Naruko",
+      "skill_id": "skill:ninja_source_1351933968085418096:1",
+      "skill": "Harem Technique",
+      "effect_id": "effect:cc:311236b5802bda4036d5:chaos:1",
+      "status_id": "status:chaos",
+      "control_function": "SELF_ATTACK",
+      "removal_policy": "CLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL",
+        "genders": [
+          "MALE"
+        ]
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 110.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351933968085418096.json",
+          "locator": "skill=skill:ninja_source_1351933968085418096:1;text_offset=112",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351933968085418096.json",
+          "locator": "/normalized_notes/8",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351934881961082971",
+      "ninja": "Uchiha Mikoto",
+      "skill_id": "skill:ninja_source_1351934881961082971:1",
+      "skill": "Magic Mirror",
+      "effect_id": "effect:cc:122b62fce52a6c307729:seal:1",
+      "status_id": "status:seal",
+      "control_function": "FORCE_NORMAL",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351934881961082971.json",
+          "locator": "skill=skill:ninja_source_1351934881961082971:1;text_offset=95",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351934881961082971.json",
+          "locator": "/normalized_notes/8",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351934881961082971",
+      "ninja": "Uchiha Mikoto",
+      "skill_id": "skill:ninja_source_1351934881961082971:1",
+      "skill": "Magic Mirror",
+      "effect_id": "effect:cc:122b62fce52a6c307729:chaos:1",
+      "status_id": "status:chaos",
+      "control_function": "SELF_ATTACK",
+      "removal_policy": "CLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351934881961082971.json",
+          "locator": "skill=skill:ninja_source_1351934881961082971:1;text_offset=95",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351934881961082971.json",
+          "locator": "/normalized_notes/8",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351935068695826466",
+      "ninja": "Yugao Uzuki",
+      "skill_id": "skill:ninja_source_1351935068695826466:1",
+      "skill": "Skill",
+      "effect_id": "effect:cc:2dcc1f01ffb4e7cbb569:expel:1",
+      "status_id": "status:expel",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "CLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351935068695826466.json",
+          "locator": "skill=skill:ninja_source_1351935068695826466:1;text_offset=79",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351935068695826466.json",
+          "locator": "/normalized_notes/5",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351935529788379219",
+      "ninja": "Sakon Ukon",
+      "skill_id": "skill:ninja_source_1351935529788379219:1",
+      "skill": "Attack of the Twin Demons",
+      "effect_id": "effect:cc:7e56ac09cb20b657ddb1:seal:1",
+      "status_id": "status:seal",
+      "control_function": "FORCE_NORMAL",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL",
+        "natures": [
+          "FIRE",
+          "WIND"
+        ]
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 100.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351935529788379219.json",
+          "locator": "skill=skill:ninja_source_1351935529788379219:1;text_offset=65",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351935529788379219.json",
+          "locator": "/normalized_notes/10",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351936227234025584",
+      "ninja": "Daiguren Toshiro",
+      "skill_id": "skill:ninja_source_1351936227234025584:1",
+      "skill": "Sennen Hyoro",
+      "effect_id": "effect:cc:915f0250ba3d2981ccf5:charm:1",
+      "status_id": "status:charm",
+      "control_function": "SELF_ATTACK",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 95.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351936227234025584.json",
+          "locator": "skill=skill:ninja_source_1351936227234025584:1;text_offset=98",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351936227234025584.json",
+          "locator": "/normalized_notes/7",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "content/ninja_source_1351936227234025584.json",
+          "locator": "skill=skill:ninja_source_1351936227234025584:1;status_detail=Charm",
+          "knowledge": "SOURCE_DOCUMENTED"
+        }
+      ],
+      "source_properties": [
+        {
+          "stat_id": "stat:final_damage",
+          "value": 220.0
+        },
+        {
+          "stat_id": "stat:damage_rate",
+          "value": 220.0
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351936885945012224",
+      "ninja": "Hotaru",
+      "skill_id": "skill:ninja_source_1351936885945012224:1",
+      "skill": "Normal Skill",
+      "effect_id": "effect:cc:c1c5ccf9736b2e4b6444:charm:1",
+      "status_id": "status:charm",
+      "control_function": "SELF_ATTACK",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "RANDOM",
+        "quantity": 1
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "DIRECT"
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "NORMAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351936885945012224.json",
+          "locator": "skill=skill:ninja_source_1351936885945012224:1;text_offset=85",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351936885945012224.json",
+          "locator": "/normalized_notes/10",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-03",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-01",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "content/ninja_source_1351936885945012224.json",
+          "locator": "skill=skill:ninja_source_1351936885945012224:1;status_detail=Charm",
+          "knowledge": "SOURCE_DOCUMENTED"
+        }
+      ],
+      "source_properties": [
+        {
+          "stat_id": "stat:final_damage",
+          "value": 160.0
+        },
+        {
+          "stat_id": "stat:damage_rate",
+          "value": 160.0
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351936885945012224",
+      "ninja": "Hotaru",
+      "skill_id": "skill:ninja_source_1351936885945012224:1",
+      "skill": "Normal Skill",
+      "effect_id": "effect:cc:c1c5ccf9736b2e4b6444:charm:2",
+      "status_id": "status:charm",
+      "control_function": "SELF_ATTACK",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "RANDOM",
+        "quantity": 1
+      },
+      "conditions": [],
+      "proc": 35,
+      "proc_scope": "PER_ACTIVATION",
+      "application": {
+        "type": "DIRECT"
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "NORMAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351936885945012224.json",
+          "locator": "skill=skill:ninja_source_1351936885945012224:1;text_offset=85",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351936885945012224.json",
+          "locator": "/normalized_notes/10",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-03",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "content/ninja_source_1351936885945012224.json",
+          "locator": "skill=skill:ninja_source_1351936885945012224:1;status_detail=Charm",
+          "knowledge": "SOURCE_DOCUMENTED"
+        }
+      ],
+      "source_properties": [
+        {
+          "stat_id": "stat:final_damage",
+          "value": 160.0
+        },
+        {
+          "stat_id": "stat:damage_rate",
+          "value": 160.0
+        }
+      ],
+      "target_context": {
+        "exclude_selected_by": "effect:cc:c1c5ccf9736b2e4b6444:charm:1"
+      }
+    },
+    {
+      "ninja_id": "ninja:source_1351937620304728124",
+      "ninja": "Christmas Mito",
+      "skill_id": "skill:ninja_source_1351937620304728124:1",
+      "skill": "Normal Skill",
+      "effect_id": "effect:cc:3930da1e1c71bbdaf5c1:imprison:1",
+      "status_id": "status:imprison",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "RANDOM",
+        "quantity": 1
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "DIRECT"
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "NORMAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351937620304728124.json",
+          "locator": "skill=skill:ninja_source_1351937620304728124:1;text_offset=196",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351937620304728124.json",
+          "locator": "/normalized_notes/9",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-01",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351937620304728124",
+      "ninja": "Christmas Mito",
+      "skill_id": "skill:ninja_source_1351937620304728124:1",
+      "skill": "Normal Skill",
+      "effect_id": "effect:cc:3eed1ecfbd6264ca593c:chaos:1",
+      "status_id": "status:chaos",
+      "control_function": "SELF_ATTACK",
+      "removal_policy": "CLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL",
+        "roles": [
+          "VANGUARD"
+        ]
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 110.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "NORMAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351937620304728124.json",
+          "locator": "skill=skill:ninja_source_1351937620304728124:1;text_offset=334",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351937620304728124.json",
+          "locator": "/normalized_notes/11",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351937905966448660",
+      "ninja": "Reanimated Hidan",
+      "skill_id": "skill:ninja_source_1351937905966448660:1",
+      "skill": "Jujutsu: Shiji Hyketsu",
+      "effect_id": "effect:cc:8047d0749911425ef27d:chaos:1",
+      "status_id": "status:chaos",
+      "control_function": "SELF_ATTACK",
+      "removal_policy": "CLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351937905966448660.json",
+          "locator": "skill=skill:ninja_source_1351937905966448660:1;text_offset=100",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351937905966448660.json",
+          "locator": "/normalized_notes/8",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351937905966448660",
+      "ninja": "Reanimated Hidan",
+      "skill_id": "skill:ninja_source_1351937905966448660:1",
+      "skill": "Jujutsu: Shiji Hyketsu",
+      "effect_id": "effect:cc:8047d0749911425ef27d:petrification:1",
+      "status_id": "status:petrification",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "CLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 100.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351937905966448660.json",
+          "locator": "skill=skill:ninja_source_1351937905966448660:1;text_offset=100",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351937905966448660.json",
+          "locator": "/normalized_notes/8",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351938243528232992",
+      "ninja": "Urashiki Ōtsutsuki",
+      "skill_id": "skill:ninja_source_1351938243528232992:1",
+      "skill": "Normal Skill",
+      "effect_id": "effect:cc:1371e2e910c0e9aa0e8b:poisonous_wind:1",
+      "status_id": "status:poisonous_wind",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "RANDOM",
+        "quantity": 1
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 95.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "NORMAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351938243528232992.json",
+          "locator": "skill=skill:ninja_source_1351938243528232992:1;text_offset=183",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351938243528232992.json",
+          "locator": "/normalized_notes/10",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351938243528232992",
+      "ninja": "Urashiki Ōtsutsuki",
+      "skill_id": "skill:ninja_source_1351938243528232992:2",
+      "skill": "Special Skill",
+      "effect_id": "effect:cc:6cb9b52b2b054203aa23:curse:1",
+      "status_id": "status:curse",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "CLEANSABLE",
+      "duration_rounds": 3,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 100.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351938243528232992.json",
+          "locator": "skill=skill:ninja_source_1351938243528232992:2;text_offset=57",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351938243528232992.json",
+          "locator": "/normalized_notes/14",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351938243528232992",
+      "ninja": "Urashiki Ōtsutsuki",
+      "skill_id": "skill:ninja_source_1351938243528232992:2",
+      "skill": "Special Skill",
+      "effect_id": "effect:cc:6cb9b52b2b054203aa23:acupoint:1",
+      "status_id": "status:acupoint",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "CLEANSABLE",
+      "duration_rounds": 3,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 100.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351938243528232992.json",
+          "locator": "skill=skill:ninja_source_1351938243528232992:2;text_offset=57",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351938243528232992.json",
+          "locator": "/normalized_notes/14",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351939089397710938",
+      "ninja": "Pain Animal Path",
+      "skill_id": "skill:ninja_source_1351939089397710938:1",
+      "skill": "Normal Skill",
+      "effect_id": "effect:cc:852552686f4a74e59f1b:seal:1",
+      "status_id": "status:seal",
+      "control_function": "FORCE_NORMAL",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL",
+        "natures": [
+          "EARTH"
+        ]
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "DIRECT"
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "NORMAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351939089397710938.json",
+          "locator": "skill=skill:ninja_source_1351939089397710938:1;text_offset=117",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351939089397710938.json",
+          "locator": "/normalized_notes/8",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-01",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351939089397710938",
+      "ninja": "Pain Animal Path",
+      "skill_id": "skill:ninja_source_1351939089397710938:1",
+      "skill": "Normal Skill",
+      "effect_id": "effect:cc:62a2b62ea0d27ce21062:wind_bound:1",
+      "status_id": "status:wind_bound",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL",
+        "natures": [
+          "FIRE"
+        ]
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "DIRECT"
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "NORMAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351939089397710938.json",
+          "locator": "skill=skill:ninja_source_1351939089397710938:1;text_offset=205",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351939089397710938.json",
+          "locator": "/normalized_notes/9",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-01",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351939089397710938",
+      "ninja": "Pain Animal Path",
+      "skill_id": "skill:ninja_source_1351939089397710938:1",
+      "skill": "Normal Skill",
+      "effect_id": "effect:cc:1014b9d0a489c7f8d091:freeze:1",
+      "status_id": "status:freeze",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL",
+        "natures": [
+          "WIND"
+        ]
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "DIRECT"
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "NORMAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351939089397710938.json",
+          "locator": "skill=skill:ninja_source_1351939089397710938:1;text_offset=372",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351939089397710938.json",
+          "locator": "/normalized_notes/10",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-01",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351939089397710938",
+      "ninja": "Pain Animal Path",
+      "skill_id": "skill:ninja_source_1351939089397710938:1",
+      "skill": "Normal Skill",
+      "effect_id": "effect:cc:648655649cb7b2dae01b:blind:1",
+      "status_id": "status:blind",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL",
+        "natures": [
+          "WATER",
+          "THUNDER",
+          "NONE"
+        ]
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "DIRECT"
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "NORMAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351939089397710938.json",
+          "locator": "skill=skill:ninja_source_1351939089397710938:1;text_offset=523",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351939089397710938.json",
+          "locator": "/normalized_notes/11",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-01",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351939668798734396",
+      "ninja": "Uzumaki Boruto",
+      "skill_id": "skill:ninja_source_1351939668798734396:1",
+      "skill": "SPECIAL_SKILL",
+      "effect_id": "effect:cc:c74ce6923b26499b332a:wind_bound:1",
+      "status_id": "status:wind_bound",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "HIGHEST",
+        "quantity": 1,
+        "ranking_key": "CURRENT_HP"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "DIRECT"
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351939668798734396.json",
+          "locator": "skill=skill:ninja_source_1351939668798734396:1;text_offset=72",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351939668798734396.json",
+          "locator": "/structured_extraction/15",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-01",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-05",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ],
+      "target_context": {
+        "selection_timing": "AFTER_SKILL_DAMAGE",
+        "tie_policy": "UNKNOWN"
+      }
+    },
+    {
+      "ninja_id": "ninja:source_1351940289958383636",
+      "ninja": "Warrior Sakura",
+      "skill_id": "skill:ninja_source_1351940289958383636:1",
+      "skill": "Sakura·Storm",
+      "effect_id": "effect:cc:d448816dec3abafbfe04:poisonous_wind:1",
+      "status_id": "status:poisonous_wind",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "RANDOM",
+        "quantity": 1
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "DIRECT"
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351940289958383636.json",
+          "locator": "skill=skill:ninja_source_1351940289958383636:1;text_offset=131",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351940289958383636.json",
+          "locator": "/structured_extraction/16",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "content/ninja_source_1351940289958383636.json",
+          "locator": "skill=skill:ninja_source_1351940289958383636:1;documented_mechanics_json/1",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-01",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351940546137948191",
+      "ninja": "Kashin Koji",
+      "skill_id": "skill:ninja_source_1351940546137948191:1",
+      "skill": "Spiritual Communication: Fire of Flame Mountain",
+      "effect_id": "effect:cc:da1f02588d2b5495ff98:poisonous_wind:1",
+      "status_id": "status:poisonous_wind",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "RANDOM",
+        "quantity": 1
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "DIRECT"
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351940546137948191.json",
+          "locator": "skill=skill:ninja_source_1351940546137948191:1;text_offset=87",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351940546137948191.json",
+          "locator": "/structured_extraction/13",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "content/ninja_source_1351940546137948191.json",
+          "locator": "skill=skill:ninja_source_1351940546137948191:1;documented_mechanics_json/1",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-01",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351940933733715979",
+      "ninja": "Warlord Sakura",
+      "skill_id": "skill:ninja_source_1351940933733715979:1",
+      "skill": "Sakura Illusion-Slash",
+      "effect_id": "effect:cc:18a04ae5536225866c14:chaos:1",
+      "status_id": "status:chaos",
+      "control_function": "SELF_ATTACK",
+      "removal_policy": "CLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351940933733715979.json",
+          "locator": "skill=skill:ninja_source_1351940933733715979:1;text_offset=65",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351940933733715979.json",
+          "locator": "/normalized_notes/9",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351940933733715979",
+      "ninja": "Warlord Sakura",
+      "skill_id": "skill:ninja_source_1351940933733715979:1",
+      "skill": "Sakura Illusion-Slash",
+      "effect_id": "effect:cc:543bf4223a169ab4fb52:charm:1",
+      "status_id": "status:charm",
+      "control_function": "SELF_ATTACK",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL",
+        "roles": [
+          "ASSAULTER"
+        ]
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 100.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351940933733715979.json",
+          "locator": "skill=skill:ninja_source_1351940933733715979:1;text_offset=105",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351940933733715979.json",
+          "locator": "/normalized_notes/10",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "content/ninja_source_1351940933733715979.json",
+          "locator": "skill=skill:ninja_source_1351940933733715979:1;status_detail=Charm",
+          "knowledge": "SOURCE_DOCUMENTED"
+        }
+      ],
+      "source_properties": [
+        {
+          "stat_id": "stat:final_damage",
+          "value": 120.0
+        },
+        {
+          "stat_id": "stat:damage_rate",
+          "value": 120.0
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351941695708594207",
+      "ninja": "6th Mizukage Chojuro",
+      "skill_id": "skill:ninja_source_1351941695708594207:1",
+      "skill": "Hiramekarei Twinsword",
+      "effect_id": "effect:cc:ea6ef8d7ea87eb3f6b7b:freeze:1",
+      "status_id": "status:freeze",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "HIGHEST",
+        "quantity": 1,
+        "ranking_key": "CURRENT_HP"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "DIRECT"
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351941695708594207.json",
+          "locator": "skill=skill:ninja_source_1351941695708594207:1;text_offset=100",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351941695708594207.json",
+          "locator": "/normalized_notes/11",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351941695708594207.json",
+          "locator": "/normalized_notes/27",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-01",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-05",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ],
+      "target_context": {
+        "selection_timing": "AFTER_SKILL_DAMAGE",
+        "tie_policy": "UNKNOWN"
+      }
+    },
+    {
+      "ninja_id": "ninja:source_1351941695708594207",
+      "ninja": "6th Mizukage Chojuro",
+      "skill_id": "skill:ninja_source_1351941695708594207:1",
+      "skill": "Hiramekarei Twinsword",
+      "effect_id": "effect:cc:6234d3b3ba94f23b5da9:blind:1",
+      "status_id": "status:blind",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351941695708594207.json",
+          "locator": "skill=skill:ninja_source_1351941695708594207:1;text_offset=143",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351941695708594207.json",
+          "locator": "/normalized_notes/12",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351941695708594207.json",
+          "locator": "/normalized_notes/28",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351941918854090752",
+      "ninja": "Hades",
+      "skill_id": "skill:ninja_source_1351941918854090752:1",
+      "skill": "Sword of Hell",
+      "effect_id": "effect:cc:64d7014ae56b9294ee46:imprison:1",
+      "status_id": "status:imprison",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "LOWEST",
+        "quantity": 1,
+        "ranking_key": "CURRENT_HP"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "DIRECT"
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "NORMAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351941918854090752.json",
+          "locator": "skill=skill:ninja_source_1351941918854090752:1;text_offset=120",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351941918854090752.json",
+          "locator": "/normalized_notes/8",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-01",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-05",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ],
+      "target_context": {
+        "selection_timing": "AFTER_SKILL_DAMAGE",
+        "tie_policy": "UNKNOWN"
+      }
+    },
+    {
+      "ninja_id": "ninja:source_1351941918854090752",
+      "ninja": "Hades",
+      "skill_id": "skill:ninja_source_1351941918854090752:2",
+      "skill": "Great Eclipse of the Sun",
+      "effect_id": "effect:cc:b7da726e92f43c974d90:blind:1",
+      "status_id": "status:blind",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "LOWEST",
+        "quantity": 1,
+        "ranking_key": "CURRENT_HP"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "DIRECT"
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351941918854090752.json",
+          "locator": "skill=skill:ninja_source_1351941918854090752:2;text_offset=132",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351941918854090752.json",
+          "locator": "/normalized_notes/13",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-01",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-05",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ],
+      "target_context": {
+        "selection_timing": "AFTER_SKILL_DAMAGE",
+        "tie_policy": "UNKNOWN"
+      }
+    },
+    {
+      "ninja_id": "ninja:source_1351943094152597567",
+      "ninja": "Uzumaki Kushina (Summer)",
+      "skill_id": "skill:ninja_source_1351943094152597567:1",
+      "skill": "NORMAL_SKILL",
+      "effect_id": "effect:cc:9519361d234dc1ed84a2:seal:1",
+      "status_id": "status:seal",
+      "control_function": "FORCE_NORMAL",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "RANDOM",
+        "quantity": 1
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "DIRECT"
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "NORMAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351943094152597567.json",
+          "locator": "skill=skill:ninja_source_1351943094152597567:1;text_offset=52",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351943094152597567.json",
+          "locator": "/structured_extraction/12",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-01",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351943094152597567",
+      "ninja": "Uzumaki Kushina (Summer)",
+      "skill_id": "skill:ninja_source_1351943094152597567:2",
+      "skill": "SPECIAL_SKILL",
+      "effect_id": "effect:cc:03c6bb9bea69f71eee89:charm:1",
+      "status_id": "status:charm",
+      "control_function": "SELF_ATTACK",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "RANDOM",
+        "quantity": 2
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351943094152597567.json",
+          "locator": "skill=skill:ninja_source_1351943094152597567:2;text_offset=64",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351943094152597567.json",
+          "locator": "/structured_extraction/21",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351943486869344297",
+      "ninja": "Hashirama-Madara",
+      "skill_id": "skill:ninja_source_1351943486869344297:1",
+      "skill": "SPECIAL_SKILL",
+      "effect_id": "effect:cc:b416a760db215e3e335f:imprison:1",
+      "status_id": "status:imprison",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 80
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351943486869344297.json",
+          "locator": "skill=skill:ninja_source_1351943486869344297:1;text_offset=108",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351943486869344297.json",
+          "locator": "/structured_extraction/13",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351943486869344297",
+      "ninja": "Hashirama-Madara",
+      "skill_id": "skill:ninja_source_1351943486869344297:1",
+      "skill": "SPECIAL_SKILL",
+      "effect_id": "effect:cc:c695453fc7187a04ea77:freeze:1",
+      "status_id": "status:freeze",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "RANDOM",
+        "quantity": 1
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351943486869344297.json",
+          "locator": "skill=skill:ninja_source_1351943486869344297:1;text_offset=138",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351943486869344297.json",
+          "locator": "/structured_extraction/14",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351946562183364729",
+      "ninja": "Hyakki Sasori",
+      "skill_id": "skill:ninja_source_1351946562183364729:1",
+      "skill": "Normal Skill",
+      "effect_id": "effect:cc:745baee00193117126cf:wind_bound:1",
+      "status_id": "status:wind_bound",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "NORMAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351946562183364729.json",
+          "locator": "skill=skill:ninja_source_1351946562183364729:1;text_offset=178",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351946562183364729.json",
+          "locator": "/normalized_notes/7",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351946562183364729",
+      "ninja": "Hyakki Sasori",
+      "skill_id": "skill:ninja_source_1351946562183364729:2",
+      "skill": "Special Skill",
+      "effect_id": "effect:cc:501b3ffeafe04030578d:imprison:1",
+      "status_id": "status:imprison",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351946562183364729.json",
+          "locator": "skill=skill:ninja_source_1351946562183364729:2;text_offset=53",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351946562183364729.json",
+          "locator": "/normalized_notes/11",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351946726608736328",
+      "ninja": "Kurotsuchi",
+      "skill_id": "skill:ninja_source_1351946726608736328:1",
+      "skill": "Skill",
+      "effect_id": "effect:cc:572c90f435a8618af917:imprison:1",
+      "status_id": "status:imprison",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351946726608736328.json",
+          "locator": "skill=skill:ninja_source_1351946726608736328:1;text_offset=45",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351946726608736328.json",
+          "locator": "/normalized_notes/7",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ],
+      "choice": {
+        "group_id": "cc-choice:572c90f435a8618af917:1",
+        "alternative_id": "572c90f435a8618af917:imprison:1"
+      }
+    },
+    {
+      "ninja_id": "ninja:source_1351946726608736328",
+      "ninja": "Kurotsuchi",
+      "skill_id": "skill:ninja_source_1351946726608736328:1",
+      "skill": "Skill",
+      "effect_id": "effect:cc:572c90f435a8618af917:freeze:1",
+      "status_id": "status:freeze",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351946726608736328.json",
+          "locator": "skill=skill:ninja_source_1351946726608736328:1;text_offset=45",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351946726608736328.json",
+          "locator": "/normalized_notes/7",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ],
+      "choice": {
+        "group_id": "cc-choice:572c90f435a8618af917:1",
+        "alternative_id": "572c90f435a8618af917:freeze:1"
+      }
+    },
+    {
+      "ninja_id": "ninja:source_1351946726608736328",
+      "ninja": "Kurotsuchi",
+      "skill_id": "skill:ninja_source_1351946726608736328:1",
+      "skill": "Skill",
+      "effect_id": "effect:cc:572c90f435a8618af917:petrification:1",
+      "status_id": "status:petrification",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "CLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351946726608736328.json",
+          "locator": "skill=skill:ninja_source_1351946726608736328:1;text_offset=45",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351946726608736328.json",
+          "locator": "/normalized_notes/7",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ],
+      "choice": {
+        "group_id": "cc-choice:572c90f435a8618af917:3",
+        "alternative_id": "572c90f435a8618af917:petrification:1"
+      }
+    },
+    {
+      "ninja_id": "ninja:source_1351946726608736328",
+      "ninja": "Kurotsuchi",
+      "skill_id": "skill:ninja_source_1351946726608736328:1",
+      "skill": "Skill",
+      "effect_id": "effect:cc:572c90f435a8618af917:collapse:1",
+      "status_id": "status:collapse",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "CLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351946726608736328.json",
+          "locator": "skill=skill:ninja_source_1351946726608736328:1;text_offset=45",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351946726608736328.json",
+          "locator": "/normalized_notes/7",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ],
+      "choice": {
+        "group_id": "cc-choice:572c90f435a8618af917:3",
+        "alternative_id": "572c90f435a8618af917:collapse:1"
+      }
+    },
+    {
+      "ninja_id": "ninja:source_1351946999146217552",
+      "ninja": "Utakata",
+      "skill_id": "skill:ninja_source_1351946999146217552:1",
+      "skill": "Shabondama",
+      "effect_id": "effect:cc:83f748e88f849c8b41b1:poisonous_wind:1",
+      "status_id": "status:poisonous_wind",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "LOWEST",
+        "quantity": 1,
+        "ranking_key": "CURRENT_HP"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "DIRECT"
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351946999146217552.json",
+          "locator": "skill=skill:ninja_source_1351946999146217552:1;text_offset=161",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351946999146217552.json",
+          "locator": "/normalized_notes/8",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-01",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-05",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ],
+      "target_context": {
+        "selection_timing": "AFTER_SKILL_DAMAGE",
+        "tie_policy": "UNKNOWN"
+      }
+    },
+    {
+      "ninja_id": "ninja:source_1351947244949078026",
+      "ninja": "Terumi Mei",
+      "skill_id": "skill:ninja_source_1351947244949078026:1",
+      "skill": "Water Release: Water Dragon",
+      "effect_id": "effect:cc:8c6a4c8ff65dc0748981:charm:1",
+      "status_id": "status:charm",
+      "control_function": "SELF_ATTACK",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "RANDOM",
+        "quantity": 1
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "DIRECT"
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351947244949078026.json",
+          "locator": "skill=skill:ninja_source_1351947244949078026:1;text_offset=209",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351947244949078026.json",
+          "locator": "/normalized_notes/8",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-04",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-01",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351947244949078026",
+      "ninja": "Terumi Mei",
+      "skill_id": "skill:ninja_source_1351947244949078026:1",
+      "skill": "Water Release: Water Dragon",
+      "effect_id": "effect:cc:8c6a4c8ff65dc0748981:freeze:1",
+      "status_id": "status:freeze",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351947244949078026.json",
+          "locator": "skill=skill:ninja_source_1351947244949078026:1;text_offset=209",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351947244949078026.json",
+          "locator": "/normalized_notes/8",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-04",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ],
+      "choice": {
+        "group_id": "cc-choice:8c6a4c8ff65dc0748981:2",
+        "alternative_id": "8c6a4c8ff65dc0748981:freeze:1"
+      }
+    },
+    {
+      "ninja_id": "ninja:source_1351947244949078026",
+      "ninja": "Terumi Mei",
+      "skill_id": "skill:ninja_source_1351947244949078026:1",
+      "skill": "Water Release: Water Dragon",
+      "effect_id": "effect:cc:8c6a4c8ff65dc0748981:imprison:1",
+      "status_id": "status:imprison",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351947244949078026.json",
+          "locator": "skill=skill:ninja_source_1351947244949078026:1;text_offset=209",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351947244949078026.json",
+          "locator": "/normalized_notes/8",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-04",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ],
+      "choice": {
+        "group_id": "cc-choice:8c6a4c8ff65dc0748981:2",
+        "alternative_id": "8c6a4c8ff65dc0748981:imprison:1"
+      }
+    },
+    {
+      "ninja_id": "ninja:source_1351947392764743731",
+      "ninja": "Baryon Naruto",
+      "skill_id": "skill:ninja_source_1351947392764743731:1",
+      "skill": "Ultra-Big Ball Rasengan",
+      "effect_id": "effect:cc:b019493483aba57aeac9:wind_bound:1",
+      "status_id": "status:wind_bound",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351947392764743731.json",
+          "locator": "skill=skill:ninja_source_1351947392764743731:1;text_offset=102",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351947392764743731.json",
+          "locator": "/normalized_notes/6",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351947392764743731",
+      "ninja": "Baryon Naruto",
+      "skill_id": "skill:ninja_source_1351947392764743731:1",
+      "skill": "Ultra-Big Ball Rasengan",
+      "effect_id": "effect:cc:b019493483aba57aeac9:imprison:1",
+      "status_id": "status:imprison",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351947392764743731.json",
+          "locator": "skill=skill:ninja_source_1351947392764743731:1;text_offset=102",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351947392764743731.json",
+          "locator": "/normalized_notes/6",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ],
+      "choice": {
+        "group_id": "cc-choice:b019493483aba57aeac9:2",
+        "alternative_id": "b019493483aba57aeac9:imprison:1"
+      }
+    },
+    {
+      "ninja_id": "ninja:source_1351947392764743731",
+      "ninja": "Baryon Naruto",
+      "skill_id": "skill:ninja_source_1351947392764743731:1",
+      "skill": "Ultra-Big Ball Rasengan",
+      "effect_id": "effect:cc:b019493483aba57aeac9:seal:1",
+      "status_id": "status:seal",
+      "control_function": "FORCE_NORMAL",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351947392764743731.json",
+          "locator": "skill=skill:ninja_source_1351947392764743731:1;text_offset=102",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351947392764743731.json",
+          "locator": "/normalized_notes/6",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ],
+      "choice": {
+        "group_id": "cc-choice:b019493483aba57aeac9:2",
+        "alternative_id": "b019493483aba57aeac9:seal:1"
+      }
+    },
+    {
+      "ninja_id": "ninja:source_1351947548633333840",
+      "ninja": "Snow Sakura",
+      "skill_id": "skill:ninja_source_1351947548633333840:1",
+      "skill": "Cherry Blossom Array",
+      "effect_id": "effect:cc:00fdb4768194b5594170:charm:1",
+      "status_id": "status:charm",
+      "control_function": "SELF_ATTACK",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "RANDOM",
+        "quantity": 1
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 150.0
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "PUBLISHED_UNSPECIFIED",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351947548633333840.json",
+          "locator": "skill=skill:ninja_source_1351947548633333840:1;text_offset=97",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351947548633333840.json",
+          "locator": "/normalized_notes/7",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351947773494296671",
+      "ninja": "Hyūga Neji",
+      "skill_id": "skill:ninja_source_1351947773494296671:1",
+      "skill": "SPECIAL_SKILL",
+      "effect_id": "effect:cc:6611cf5cabd22a2eefef:chaos:1",
+      "status_id": "status:chaos",
+      "control_function": "SELF_ATTACK",
+      "removal_policy": "CLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351947773494296671.json",
+          "locator": "skill=skill:ninja_source_1351947773494296671:1;text_offset=70",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351947773494296671.json",
+          "locator": "/structured_extraction/10",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351947773494296671",
+      "ninja": "Hyūga Neji",
+      "skill_id": "skill:ninja_source_1351947773494296671:1",
+      "skill": "SPECIAL_SKILL",
+      "effect_id": "effect:cc:6611cf5cabd22a2eefef:seal:1",
+      "status_id": "status:seal",
+      "control_function": "FORCE_NORMAL",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "RANDOM",
+        "quantity": 2
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351947773494296671.json",
+          "locator": "skill=skill:ninja_source_1351947773494296671:1;text_offset=70",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351947773494296671.json",
+          "locator": "/structured_extraction/10",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351948016864722954",
+      "ninja": "Uzumaki Menma",
+      "skill_id": "skill:ninja_source_1351948016864722954:1",
+      "skill": "SPECIAL_SKILL",
+      "effect_id": "effect:cc:73843b34b7c0be3d5adb:imprison:1",
+      "status_id": "status:imprison",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351948016864722954.json",
+          "locator": "skill=skill:ninja_source_1351948016864722954:1;text_offset=61",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351948016864722954.json",
+          "locator": "/structured_extraction/12",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351948016864722954",
+      "ninja": "Uzumaki Menma",
+      "skill_id": "skill:ninja_source_1351948016864722954:1",
+      "skill": "SPECIAL_SKILL",
+      "effect_id": "effect:cc:e39cceb5a53aa6a32fd1:poisonous_wind:1",
+      "status_id": "status:poisonous_wind",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "RANDOM",
+        "quantity": 1
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "DIRECT"
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351948016864722954.json",
+          "locator": "skill=skill:ninja_source_1351948016864722954:1;text_offset=104",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351948016864722954.json",
+          "locator": "/structured_extraction/13",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-01",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351948300554735719",
+      "ninja": "Summer Pain",
+      "skill_id": "skill:ninja_source_1351948300554735719:1",
+      "skill": "SPECIAL_SKILL",
+      "effect_id": "effect:cc:4acfabfc8e7f0480e41d:freeze:1",
+      "status_id": "status:freeze",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351948300554735719.json",
+          "locator": "skill=skill:ninja_source_1351948300554735719:1;text_offset=55",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351948300554735719.json",
+          "locator": "/structured_extraction/12",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351950523980316724",
+      "ninja": "Orochimaru from Boruto",
+      "skill_id": "skill:ninja_source_1351950523980316724:1",
+      "skill": "SPECIAL_SKILL",
+      "effect_id": "effect:cc:80bff3b0b72e96fe1ff9:wind_bound:1",
+      "status_id": "status:wind_bound",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351950523980316724.json",
+          "locator": "skill=skill:ninja_source_1351950523980316724:1;text_offset=59",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351950523980316724.json",
+          "locator": "/structured_extraction/10",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351950523980316724",
+      "ninja": "Orochimaru from Boruto",
+      "skill_id": "skill:ninja_source_1351950523980316724:1",
+      "skill": "SPECIAL_SKILL",
+      "effect_id": "effect:cc:80bff3b0b72e96fe1ff9:curse_fixation:1",
+      "status_id": "status:curse_fixation",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351950523980316724.json",
+          "locator": "skill=skill:ninja_source_1351950523980316724:1;text_offset=59",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351950523980316724.json",
+          "locator": "/structured_extraction/10",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351950523980316724",
+      "ninja": "Orochimaru from Boruto",
+      "skill_id": "skill:ninja_source_1351950523980316724:1",
+      "skill": "SPECIAL_SKILL",
+      "effect_id": "effect:cc:80bff3b0b72e96fe1ff9:seal:1",
+      "status_id": "status:seal",
+      "control_function": "FORCE_NORMAL",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351950523980316724.json",
+          "locator": "skill=skill:ninja_source_1351950523980316724:1;text_offset=59",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351950523980316724.json",
+          "locator": "/structured_extraction/10",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351950523980316724",
+      "ninja": "Orochimaru from Boruto",
+      "skill_id": "skill:ninja_source_1351950523980316724:1",
+      "skill": "SPECIAL_SKILL",
+      "effect_id": "effect:cc:4e444ebd59d2a91f5578:poisonous_wind:1",
+      "status_id": "status:poisonous_wind",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "LOWEST",
+        "quantity": 1,
+        "ranking_key": "CURRENT_HP"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "DIRECT"
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351950523980316724.json",
+          "locator": "skill=skill:ninja_source_1351950523980316724:1;text_offset=132",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351950523980316724.json",
+          "locator": "/structured_extraction/11",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-01",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-05",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ],
+      "target_context": {
+        "selection_timing": "AFTER_SKILL_DAMAGE",
+        "tie_policy": "UNKNOWN"
+      }
+    },
+    {
+      "ninja_id": "ninja:source_1351950795557568573",
+      "ninja": "Uchiha Hikari",
+      "skill_id": "skill:ninja_source_1351950795557568573:1",
+      "skill": "Unlimited Engraving Tsukuyomi",
+      "effect_id": "effect:cc:a4fece21b709a8e43c0b:curse_fixation:1",
+      "status_id": "status:curse_fixation",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351950795557568573.json",
+          "locator": "skill=skill:ninja_source_1351950795557568573:1;text_offset=69",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351950795557568573.json",
+          "locator": "/structured_extraction/10",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "content/ninja_source_1351950795557568573.json",
+          "locator": "skill=skill:ninja_source_1351950795557568573:1;documented_mechanics_json/1",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351952318282731550",
+      "ninja": "Indra&Ashura",
+      "skill_id": "skill:ninja_source_1351952318282731550:1",
+      "skill": "Sage Art: Susanoo Dashing Wind Slash",
+      "effect_id": "effect:cc:8199cb87cb6124f5d66a:curse_fixation:1",
+      "status_id": "status:curse_fixation",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351952318282731550.json",
+          "locator": "skill=skill:ninja_source_1351952318282731550:1;text_offset=83",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351952318282731550.json",
+          "locator": "/structured_extraction/12",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "content/ninja_source_1351952318282731550.json",
+          "locator": "skill=skill:ninja_source_1351952318282731550:1;documented_mechanics_json/1",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351952318282731550",
+      "ninja": "Indra&Ashura",
+      "skill_id": "skill:ninja_source_1351952318282731550:1",
+      "skill": "Sage Art: Susanoo Dashing Wind Slash",
+      "effect_id": "effect:cc:8199cb87cb6124f5d66a:freeze:1",
+      "status_id": "status:freeze",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351952318282731550.json",
+          "locator": "skill=skill:ninja_source_1351952318282731550:1;text_offset=83",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351952318282731550.json",
+          "locator": "/structured_extraction/12",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "content/ninja_source_1351952318282731550.json",
+          "locator": "skill=skill:ninja_source_1351952318282731550:1;documented_mechanics_json/1",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351953362115100805",
+      "ninja": "Mitarashi Anko",
+      "skill_id": "skill:ninja_source_1351953362115100805:1",
+      "skill": "Fierce Snake Ravage",
+      "effect_id": "effect:cc:5bdea81f465656b0f5bb:curse_fixation:1",
+      "status_id": "status:curse_fixation",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351953362115100805.json",
+          "locator": "skill=skill:ninja_source_1351953362115100805:1;text_offset=66",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351953362115100805.json",
+          "locator": "/structured_extraction/10",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "content/ninja_source_1351953362115100805.json",
+          "locator": "skill=skill:ninja_source_1351953362115100805:1;documented_mechanics_json/1",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351953362115100805",
+      "ninja": "Mitarashi Anko",
+      "skill_id": "skill:ninja_source_1351953362115100805:1",
+      "skill": "Fierce Snake Ravage",
+      "effect_id": "effect:cc:5bdea81f465656b0f5bb:imprison:1",
+      "status_id": "status:imprison",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351953362115100805.json",
+          "locator": "skill=skill:ninja_source_1351953362115100805:1;text_offset=66",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351953362115100805.json",
+          "locator": "/structured_extraction/10",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "content/ninja_source_1351953362115100805.json",
+          "locator": "skill=skill:ninja_source_1351953362115100805:1;documented_mechanics_json/1",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1351953526049472674",
+      "ninja": "Uchiha Sarada",
+      "skill_id": "skill:ninja_source_1351953526049472674:1",
+      "skill": "Thuderbolt",
+      "effect_id": "effect:cc:706fab7696b0c2b11129:curse_fixation:1",
+      "status_id": "status:curse_fixation",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1351953526049472674.json",
+          "locator": "skill=skill:ninja_source_1351953526049472674:1;text_offset=49",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1351953526049472674.json",
+          "locator": "/structured_extraction/11",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "content/ninja_source_1351953526049472674.json",
+          "locator": "skill=skill:ninja_source_1351953526049472674:1;documented_mechanics_json/1",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1450502498853851228",
+      "ninja": "Xmas Temari",
+      "skill_id": "skill:ninja_source_1450502498853851228:1",
+      "skill": "Ice Dragon Tornado",
+      "effect_id": "effect:cc:85080601285ac76213d0:curse_fixation:1",
+      "status_id": "status:curse_fixation",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1450502498853851228.json",
+          "locator": "skill=skill:ninja_source_1450502498853851228:1;text_offset=62",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1450502498853851228.json",
+          "locator": "/structured_extraction/15",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "content/ninja_source_1450502498853851228.json",
+          "locator": "skill=skill:ninja_source_1450502498853851228:1;documented_mechanics_json/1",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1459202198096580812",
+      "ninja": "Shikamaru Nara",
+      "skill_id": "skill:ninja_source_1459202198096580812:1",
+      "skill": "Shadow Fang",
+      "effect_id": "effect:cc:07fdb946de80752796e9:curse_fixation:1",
+      "status_id": "status:curse_fixation",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1459202198096580812.json",
+          "locator": "skill=skill:ninja_source_1459202198096580812:1;text_offset=58",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1459202198096580812.json",
+          "locator": "/structured_extraction/12",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "content/ninja_source_1459202198096580812.json",
+          "locator": "skill=skill:ninja_source_1459202198096580812:1;documented_mechanics_json/1",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1459202198096580812",
+      "ninja": "Shikamaru Nara",
+      "skill_id": "skill:ninja_source_1459202198096580812:1",
+      "skill": "Shadow Fang",
+      "effect_id": "effect:cc:07fdb946de80752796e9:wind_bound:1",
+      "status_id": "status:wind_bound",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1459202198096580812.json",
+          "locator": "skill=skill:ninja_source_1459202198096580812:1;text_offset=58",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1459202198096580812.json",
+          "locator": "/structured_extraction/12",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "content/ninja_source_1459202198096580812.json",
+          "locator": "skill=skill:ninja_source_1459202198096580812:1;documented_mechanics_json/1",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1535242673688944792",
+      "ninja": "Orochimaru (Akatsuki)",
+      "skill_id": "skill:ninja_source_1535242673688944792:1",
+      "skill": "Summoning: Manda",
+      "effect_id": "effect:cc:83459b225e7e952a5edd:charm:1",
+      "status_id": "status:charm",
+      "control_function": "SELF_ATTACK",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "RANDOM",
+        "quantity": 1
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "DIRECT"
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1535242673688944792.json",
+          "locator": "skill=skill:ninja_source_1535242673688944792:1;text_offset=63",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1535242673688944792.json",
+          "locator": "/structured_extraction/11",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "content/ninja_source_1535242673688944792.json",
+          "locator": "skill=skill:ninja_source_1535242673688944792:1;documented_mechanics_json/1",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-01",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1535242673688944792",
+      "ninja": "Orochimaru (Akatsuki)",
+      "skill_id": "skill:ninja_source_1535242673688944792:1",
+      "skill": "Summoning: Manda",
+      "effect_id": "effect:cc:e2e1f66b95944c06fc20:curse_fixation:1",
+      "status_id": "status:curse_fixation",
+      "control_function": "TURN_LOSS",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL"
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "RATE_BASED",
+        "base_points": 90
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1535242673688944792.json",
+          "locator": "skill=skill:ninja_source_1535242673688944792:1;text_offset=116",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1535242673688944792.json",
+          "locator": "/structured_extraction/12",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "content/ninja_source_1535242673688944792.json",
+          "locator": "skill=skill:ninja_source_1535242673688944792:1;documented_mechanics_json/2",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    },
+    {
+      "ninja_id": "ninja:source_1546481101789208637",
+      "ninja": "Sasuke (Taka)",
+      "skill_id": "skill:ninja_source_1546481101789208637:1",
+      "skill": "Susanoo Arrow",
+      "effect_id": "effect:cc:2a4b6c918cb4b8bc1933:seal:1",
+      "status_id": "status:seal",
+      "control_function": "FORCE_NORMAL",
+      "removal_policy": "UNCLEANSABLE",
+      "duration_rounds": 2,
+      "target": {
+        "side": "ENEMY",
+        "selection": "ALL",
+        "roles": [
+          "VANGUARD"
+        ]
+      },
+      "conditions": [],
+      "proc": null,
+      "proc_scope": null,
+      "application": {
+        "type": "DIRECT"
+      },
+      "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+      "variant": "SPECIAL",
+      "stage_origin": "BASE",
+      "evidence": [
+        {
+          "source": "content/ninja_source_1546481101789208637.json",
+          "locator": "skill=skill:ninja_source_1546481101789208637:1;text_offset=134",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "evidence/ninjas/ninja_source_1546481101789208637.json",
+          "locator": "/structured_extraction/11",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "content/ninja_source_1546481101789208637.json",
+          "locator": "skill=skill:ninja_source_1546481101789208637:1;documented_mechanics_json/3",
+          "knowledge": "SOURCE_DOCUMENTED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-02",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-07",
+          "knowledge": "USER_CONFIRMED"
+        },
+        {
+          "source": "data/intake/cc-semantic-decisions.json",
+          "locator": "/rules/U-CC-01",
+          "knowledge": "USER_CONFIRMED"
+        }
+      ]
+    }
+  ]
+}

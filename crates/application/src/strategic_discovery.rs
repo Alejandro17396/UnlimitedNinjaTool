@@ -312,6 +312,9 @@ pub struct ContributionView {
 }
 #[derive(Debug, Clone, Serialize)]
 pub struct AtomView {
+    /// Consultable declarative capability; does not enable a Control ranking/profile.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cc: Option<CcCapabilityView>,
     pub axis: Axis,
     pub axis_label: String,
     pub signal: String,
@@ -326,6 +329,29 @@ pub struct AtomView {
     pub source: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub reason: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct CcCapabilityView {
+    pub entity_id: domain::ContentId,
+    pub unit: SignalUnit,
+    pub trigger: String,
+    pub conditions: Vec<domain::Condition>,
+    pub status_id: String,
+    pub control_function: Option<domain::CcFunction>,
+    pub removal_policy: Option<domain::RemovalPolicy>,
+    pub attempt: domain::CcAttempt,
+    pub choice_group: Option<domain::CcChoiceGroup>,
+    pub target: domain::TargetSelector,
+    pub stage: domain::Stage,
+    pub effect_id: domain::EffectId,
+    pub action_index: usize,
+    pub proc: Option<f64>,
+    pub proc_scope: Option<domain::ChanceScope>,
+    /// Preserved legacy chance, whose meaning is not confirmed as a CC base or a proc.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub legacy_chance: Option<f64>,
+    pub duration_rounds: u32,
 }
 #[derive(Debug, Clone, Serialize)]
 pub struct AxisView {
@@ -1102,6 +1128,42 @@ impl Presenter<'_> {
     }
     pub(crate) fn atom(&self, a: &SignalAtom) -> AtomView {
         AtomView {
+            cc: match &a.signal {
+                Signal::Status {
+                    status_id,
+                    control_function,
+                    removal_policy,
+                    cc_attempt: Some(attempt),
+                    cc_choice_group,
+                    duration_rounds,
+                    ..
+                } => {
+                    let legacy = attempt
+                        .evidence
+                        .iter()
+                        .any(|e| e.knowledge == domain::CcKnowledge::LegacyUnknown);
+                    Some(CcCapabilityView {
+                        entity_id: a.entity_id.clone(),
+                        unit: a.unit.clone(),
+                        trigger: a.availability.trigger.clone(),
+                        conditions: a.availability.conditions.clone(),
+                        status_id: status_id.clone(),
+                        control_function: *control_function,
+                        removal_policy: *removal_policy,
+                        attempt: attempt.as_ref().clone(),
+                        choice_group: cc_choice_group.clone(),
+                        target: a.recipients.selector.clone(),
+                        stage: a.stage.clone(),
+                        effect_id: a.provenance.effect_id.clone(),
+                        action_index: a.provenance.action_index,
+                        proc: a.availability.chance.filter(|_| !legacy),
+                        proc_scope: a.availability.chance_scope.filter(|_| !legacy),
+                        legacy_chance: a.availability.chance.filter(|_| legacy),
+                        duration_rounds: *duration_rounds,
+                    })
+                }
+                _ => None,
+            },
             axis: a.axis,
             axis_label: a.axis.label().into(),
             signal: self.signal(&a.signal),

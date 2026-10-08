@@ -5,6 +5,7 @@ import { Media, Modal } from "./Media";
 import { ItemDetailsPopover, BonusText } from "./ItemDetailsPopover";
 import { t } from "./i18n";
 import { StatusText } from "./StatusHelp";
+import { ccChanceText } from "./ccPresentation";
 export const effectColumns: Column<EffectRow>[] = (
   [
     "effect",
@@ -32,7 +33,9 @@ export const effectColumns: Column<EffectRow>[] = (
             effectRowId={row.id}
           />
         )
-      : undefined,
+      : id === "chance"
+        ? (row: EffectRow) => ccChanceText(row.chance)
+        : undefined,
   visible: ["effect", "value", "target", "trigger", "source"].includes(id),
 }));
 export function EffectTable({ rows }: { rows: EffectRow[] }) {

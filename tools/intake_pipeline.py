@@ -15,6 +15,8 @@ from pathlib import Path
 import display_text
 import ninja_semantics
 import ninja_selectors
+import cc_semantics
+import cc_catalogue
 
 REPO = Path(__file__).resolve().parents[1]
 PAIRS = {'FORCE':['HEADBAND','NECKLACE'], 'CHAKRA':['PENDANT','AMULET'],
@@ -25,7 +27,10 @@ def read(path):
 
 def write(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+    text = json.dumps(value, ensure_ascii=False, indent=2)+'\n'
+    if path.exists() and path.read_text(encoding='utf-8') == text:
+        return
+    path.write_text(text, encoding='utf-8')
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -64,6 +69,10 @@ class Pipeline:
         if self.output.is_relative_to(self.intake):
             raise ValueError('Output must be outside Intake')
         self.stats = read(REPO/'data/reference/stats.json')
+        # Verify shared CC semantics before conversion; never silently diverge from help.
+        self.cc_help_projection = cc_catalogue.project(
+            self.stats, read(REPO/'frontend/src/status-help/catalogue.json'),
+            read(REPO/'data/reference/cc-help-bindings.json'))
         self.aliases = self.build_aliases(self.stats)
         self.display_evidence = None
         self.decisions = None
@@ -74,13 +83,14 @@ class Pipeline:
         self.curated_display = []
         self.assets = read(REPO/'data/assets.json')
         ninja_selectors.sync_seed_metadata()
-        self.docs = {read(REPO/p)['id']:read(REPO/p) for p in read(REPO/'data/catalogue.json')['content_files']}
+        self.docs = {read(REPO/p)['id']:read(REPO/p) for p in cc_catalogue.authored_seed_files()}
         self.identities = read(REPO/'data/intake/identity-map.json')
         self.overrides = read(REPO/'data/intake/conversion-overrides.json')
         self.entries, self.coverage, self.sources = [], [], {}
         self.seq = 0
         self.effect_occurrences=collections.Counter()
         self.semantic_issues = []
+        self.ninja_evidence = {}
         for asset in self.assets['assets']:
             self.copy_media(REPO/'assets'/asset['relative_path'], asset['relative_path'])
 
@@ -376,6 +386,8 @@ class Pipeline:
     def register(self, row, manifest_path, d, doc, area):
         manifest = manifest_path.relative_to(self.intake).as_posix()
         evidence = 'evidence/'+area+'/'+slug(doc['id'])+'.json'
+        if area == 'ninjas':
+            self.ninja_evidence[doc['id']] = (d, evidence)
         write(self.output/evidence,redact_local_paths(d))
         self.sources[manifest]=digest(manifest_path)
         self.entries.append({'area':area,'source_identity':str(d.get('thread_id',d.get('entry_id',d.get('slug')))),
@@ -665,6 +677,13 @@ class Pipeline:
                 if missing:
                     doc['talent']['effects'].append(self.effect(doc['id'], missing, line))
                     present.update(a['mechanic_id'] for a in missing)
+        for doc in self.docs.values():
+            if doc.get('kind') != 'ninja_definition': continue
+            manifest, evidence_path = self.ninja_evidence.get(doc['id'], ({}, 'content/'+slug(doc['id'])+'.json'))
+            cc_semantics.migrate_ninja(doc, manifest, self.stats, evidence_path)
+        write(self.output/'cc-inventory.json', cc_semantics.inventory(
+            [d for d in self.docs.values() if d.get('kind') == 'ninja_definition'], self.stats))
+        write(self.output/'cc-semantic-decisions.json', read(REPO/'data/intake/cc-semantic-decisions.json'))
         files=[]
         for ident,doc in sorted(self.docs.items()):
             relative='content/'+slug(ident)+'.json';write(self.output/relative,doc);files.append(relative)
@@ -711,6 +730,9 @@ class Pipeline:
             if digest(self.intake/file)!=sha:raise ValueError('Intake changed during conversion: '+file)
         write(self.output/'integrity.json',{'files':{p.relative_to(self.output).as_posix():digest(p)
               for p in sorted(self.output.rglob('*')) if p.is_file() and p.name!='integrity.json'}})
+        if self.output == (REPO/'data/intake/package').resolve():
+            cc_catalogue.write(REPO/'frontend/src/status-help/cc-mechanics.json', self.cc_help_projection)
+            cc_catalogue.refresh_help_inventory(self.output)
         print(json.dumps({'definitions':len(self.docs),'assets':len(self.assets['assets']),
                           'batches':[dict(collections.Counter(e['area'] for e in b['entries'])) for b in batches]}))
 

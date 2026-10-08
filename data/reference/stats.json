@@ -701,7 +701,8 @@
           "basis": "CURRENT_HP",
           "percent": 30
         }
-      ]
+      ],
+      "control_function": "TURN_LOSS"
     },
     {
       "id": "status:seal",
@@ -714,7 +715,8 @@
           "type": "CLASSIFICATION",
           "category": "CC"
         }
-      ]
+      ],
+      "control_function": "FORCE_NORMAL"
     },
     {
       "id": "status:freeze",
@@ -727,7 +729,8 @@
           "type": "CLASSIFICATION",
           "category": "CC"
         }
-      ]
+      ],
+      "control_function": "TURN_LOSS"
     },
     {
       "id": "status:blind",
@@ -740,7 +743,8 @@
           "type": "CLASSIFICATION",
           "category": "CC"
         }
-      ]
+      ],
+      "control_function": "TURN_LOSS"
     },
     {
       "id": "status:imprison",
@@ -753,7 +757,8 @@
           "type": "CLASSIFICATION",
           "category": "CC"
         }
-      ]
+      ],
+      "control_function": "TURN_LOSS"
     },
     {
       "id": "status:wind_bound",
@@ -766,7 +771,8 @@
           "type": "CLASSIFICATION",
           "category": "CC"
         }
-      ]
+      ],
+      "control_function": "TURN_LOSS"
     },
     {
       "id": "status:super_dodge",
@@ -972,7 +978,8 @@
           "scale": -1,
           "cap_policy": null
         }
-      ]
+      ],
+      "control_function": "TURN_LOSS"
     },
     {
       "id": "status:poison",
@@ -1172,7 +1179,161 @@
           "type": "CLASSIFICATION",
           "category": "SOURCE_DEPENDENT_CHAOS"
         }
-      ]
+      ],
+      "control_function": "SELF_ATTACK"
+    },
+    {
+      "id": "status:chaos",
+      "display_name": "Chaos",
+      "aliases": [],
+      "removal_policy": "CLEANSABLE",
+      "default_magnitude": null,
+      "mechanics": [
+        {
+          "type": "CLASSIFICATION",
+          "category": "CC"
+        }
+      ],
+      "control_function": "SELF_ATTACK"
+    },
+    {
+      "id": "status:silence",
+      "display_name": "Silence",
+      "aliases": [],
+      "removal_policy": "CLEANSABLE",
+      "default_magnitude": null,
+      "mechanics": [
+        {
+          "type": "CLASSIFICATION",
+          "category": "CC"
+        }
+      ],
+      "control_function": "FORCE_NORMAL"
+    },
+    {
+      "id": "status:petrochemical",
+      "display_name": "Petrochemical",
+      "aliases": [],
+      "removal_policy": "CLEANSABLE",
+      "default_magnitude": null,
+      "mechanics": [
+        {
+          "type": "CLASSIFICATION",
+          "category": "CC"
+        }
+      ],
+      "control_function": "TURN_LOSS"
+    },
+    {
+      "id": "status:collapse",
+      "display_name": "Collapse",
+      "aliases": [],
+      "removal_policy": "CLEANSABLE",
+      "default_magnitude": null,
+      "mechanics": [
+        {
+          "type": "CLASSIFICATION",
+          "category": "CC"
+        }
+      ],
+      "control_function": "TURN_LOSS"
+    },
+    {
+      "id": "status:expel",
+      "display_name": "Expel",
+      "aliases": [
+        "Expel/Dispel",
+        "Expel / Dispel CC",
+        "Expel State",
+        "Dispel State"
+      ],
+      "removal_policy": "CLEANSABLE",
+      "default_magnitude": null,
+      "mechanics": [
+        {
+          "type": "CLASSIFICATION",
+          "category": "CC"
+        }
+      ],
+      "control_function": "TURN_LOSS"
+    },
+    {
+      "id": "status:paralysis",
+      "display_name": "Paralysis",
+      "aliases": [
+        "paralyze"
+      ],
+      "removal_policy": "CLEANSABLE",
+      "default_magnitude": null,
+      "mechanics": [
+        {
+          "type": "CLASSIFICATION",
+          "category": "CC"
+        }
+      ],
+      "control_function": "TURN_LOSS"
+    },
+    {
+      "id": "status:stun",
+      "display_name": "Stun",
+      "aliases": [],
+      "removal_policy": "CLEANSABLE",
+      "default_magnitude": null,
+      "mechanics": [
+        {
+          "type": "CLASSIFICATION",
+          "category": "CC"
+        }
+      ],
+      "control_function": "TURN_LOSS"
+    },
+    {
+      "id": "status:petrification",
+      "display_name": "Petrification",
+      "aliases": [
+        "Disable/Petrification",
+        "Disable",
+        "Petrify"
+      ],
+      "removal_policy": "CLEANSABLE",
+      "default_magnitude": null,
+      "mechanics": [
+        {
+          "type": "CLASSIFICATION",
+          "category": "CC"
+        }
+      ],
+      "control_function": "TURN_LOSS"
+    },
+    {
+      "id": "status:curse",
+      "display_name": "Curse",
+      "aliases": [],
+      "removal_policy": "CLEANSABLE",
+      "default_magnitude": null,
+      "mechanics": [
+        {
+          "type": "CLASSIFICATION",
+          "category": "CC"
+        }
+      ],
+      "control_function": "TURN_LOSS"
+    },
+    {
+      "id": "status:acupoint",
+      "display_name": "Acupoint",
+      "aliases": [
+        "Acupuncture"
+      ],
+      "removal_policy": "CLEANSABLE",
+      "default_magnitude": null,
+      "mechanics": [
+        {
+          "type": "CLASSIFICATION",
+          "category": "CC"
+        }
+      ],
+      "control_function": "TURN_LOSS"
     }
   ],
   "combat_rules": [

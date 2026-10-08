@@ -1,0 +1,20 @@
+{
+  "status:poisonous_wind": "status:poisonous_wind",
+  "status:seal": "status:seal",
+  "status:freeze": "status:freeze",
+  "status:blind": "status:blind",
+  "status:imprison": "status:imprison",
+  "status:wind_bound": "status:wind_bound",
+  "status:curse_fixation": "status:curse_fixation",
+  "status:charm": "guide:charm",
+  "status:chaos": "guide:chaos",
+  "status:silence": "guide:silence",
+  "status:petrochemical": "help:petrochemical",
+  "status:collapse": "guide:collapse",
+  "status:expel": "guide:expel-dispel",
+  "status:paralysis": "guide:paralysis",
+  "status:stun": "guide:stun",
+  "status:petrification": "guide:disable-petrification",
+  "status:curse": "guide:curse",
+  "status:acupoint": "guide:acupoint"
+}

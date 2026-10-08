@@ -33,6 +33,14 @@ pub enum RemovalPolicy {
     Special,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum CcFunction {
+    TurnLoss,
+    ForceNormal,
+    SelfAttack,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct StatusDefinition {
@@ -42,6 +50,8 @@ pub struct StatusDefinition {
     pub removal_policy: Option<RemovalPolicy>,
     pub default_magnitude: Option<f64>,
     pub mechanics: Vec<StatusMechanic>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub control_function: Option<CcFunction>,
 }
 
 /// Composition separates status identity from reusable mechanics. A missing magnitude
@@ -89,6 +99,13 @@ pub enum StatusMechanic {
     },
 }
 impl StatusDefinition {
+    pub fn is_cc(&self) -> bool {
+        self.mechanics.iter().any(|m| {
+            matches!(m,
+            StatusMechanic::Classification { category } if category == "CC")
+        })
+    }
+
     pub fn magnitude(&self, explicit: Option<f64>) -> Option<f64> {
         explicit.or(self.default_magnitude)
     }

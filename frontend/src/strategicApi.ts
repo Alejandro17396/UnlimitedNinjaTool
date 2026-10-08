@@ -1,4 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
+import type { CcCapability } from "./ccTypes";
 
 /**
  * Guided Discovery (Strategic Profiles). Rust's Strategic Signals Engine decides everything:
@@ -158,6 +159,7 @@ export interface ContributionView {
   alternatives: number;
 }
 export interface AtomView {
+  cc?: CcCapability;
   axis: string;
   axis_label: string;
   signal: string;

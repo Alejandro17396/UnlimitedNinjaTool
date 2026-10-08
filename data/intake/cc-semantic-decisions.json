@@ -1,0 +1,26 @@
+{
+  "version": "2026-10-08",
+  "source": "User clarifications in this conversation, 2026-10-08; approved Hito A",
+  "rules": {
+    "U-CC-01": "Affirmative CC application without published numeric base is DIRECT, subject to applicable immunity/protection. Never infer base 100.",
+    "U-CC-02": "AND checks are independent per target and status. Each OR pair selects 50/50 per activation; different pairs are independent.",
+    "U-CC-03": "Hotaru first Charm is DIRECT to random 1 from all enemies. A single 35% proc enables a second DIRECT Charm to a different selected enemy, independent of first success. No immune reroll.",
+    "U-CC-04": "Terumi Charm is DIRECT random 1. Freeze OR Imprison target all enemies, base 90, duration 2; damage selector does not constrain CC.",
+    "U-CC-05": "HP ranking uses current absolute HP after skill damage; ties UNKNOWN.",
+    "U-CC-07": "Applicable immunity/protection can originate in talents, equipment, accessories or other sources. No automatic reselection of immune targets."
+  },
+  "clause_decisions": [
+    {
+      "clause": "Charms 1 random enemy for 2 rounds, and 35% chance to charm another enemy for 2 rounds.",
+      "rule": "U-CC-03",
+      "second_direct_proc": 35,
+      "global_random_pool": true,
+      "exclude_first_selected": true
+    },
+    {
+      "clause": "Charms a random enemy for 2 rounds, and 90% rate to freeze or imprison enemies for 2 rounds.",
+      "rule": "U-CC-04",
+      "alternatives_target": "ALL_ENEMIES"
+    }
+  ]
+}

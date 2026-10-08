@@ -1,5 +1,23 @@
 # Start Here — Next Implementation Session
 
+**2026-10-09: declarative CC Hito A closed after manual approval.**
+Read [delivery and contract](docs/reports/2026-10-09-cc-hito-a-implementacion.md).
+Read [closure and final validation](docs/reports/2026-10-09-cc-hito-a-cierre.md).
+Complete coverage: 81 ninjas / 89 source skills, 51 with CC, 93 applications (72 RATE_BASED,
+21 DIRECT), 9 independent OR groups and 18 CC identities. The Intake package regenerates
+idempotently. User accepted the isolated manual review and authorized the Hito A commit.
+No personal database update or Hito B authorization. Keep the separate
+EN/ES work. Control ranking and tactical speed assessment remain future work.
+Final validation: 996 workspace Rust + 4 diagnostic, 97 Python, 601 workspace frontend;
+28 existing ignored. Exported commit: TypeScript, 16 frontend tests and core Rust all-targets
+pass without the pending EN/ES. Final desktop queries and Hotaru EN/ES presentation pass.
+Runtime seed and Intake share
+generated Nezuko without a source/output cycle. Review executable:
+`src-tauri/target/mechanical-review/debug/unlimited-ninja-desktop.exe`.
+Hotaru's single 35% additional-attempt proc is explained in EN/ES without changing data.
+Diagnostic explanations follow each actual skill variant. Commit title:
+`feat(cc): structure and validate declarative ninja control capabilities` (resolve with Git).
+
 **2026-10-08: exact Ninja Generator fix manually accepted and closed.**
 Read [implementation, validation and reproduction](docs/reports/2026-10-08-ninja-generator-progressive-search.md).
 The user authorized the full fix after the diagnosis: equivalent calculation reuse,

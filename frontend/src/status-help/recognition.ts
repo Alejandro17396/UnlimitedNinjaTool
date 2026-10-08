@@ -1,8 +1,10 @@
 import catalogue from "./catalogue.json";
 import sourceBindings from "./source-bindings.json";
 import passiveExclusions from "./passive-stat-exclusions.json";
+import ccMechanics from "./cc-mechanics.json";
 
 export interface HelpDefinition {
+  controlFunction?: "TURN_LOSS" | "FORCE_NORMAL" | "SELF_ATTACK";
   id: string;
   name: string;
   category: string;
@@ -32,6 +34,20 @@ export interface StatusMention {
 }
 export const helpDefinitions: HelpDefinition[] = catalogue.definitions;
 const byId = new Map(helpDefinitions.map((d) => [d.id, d]));
+// Generated from the Rust mechanical catalogue. Descriptions/icons keep their help identity.
+for (const [canonicalId, binding] of Object.entries(ccMechanics)) {
+  const definition = byId.get(binding.help_id);
+  if (definition)
+    byId.set(canonicalId, {
+      ...definition,
+      controlFunction:
+        binding.control_function as HelpDefinition["controlFunction"],
+      removal:
+        binding.removal_policy === "CLEANSABLE"
+          ? "Can be cleansed."
+          : "Cannot be cleansed.",
+    });
+}
 // Explicit source evidence; a stat's name alone does not establish an applied state.
 const passiveTexts = new Set(passiveExclusions.records.flatMap((r) => r.texts));
 const passiveActions = new Set(

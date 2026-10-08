@@ -524,57 +524,6 @@
           "calculation_support": "PARTIAL"
         },
         {
-          "id": "effect:nezuko:skill:seal_freeze",
-          "trigger": "ON_SKILL",
-          "resolution_timing": "IMMEDIATE",
-          "lifetime": {
-            "type": "TIMED",
-            "duration_rounds": 2
-          },
-          "target": {
-            "side": "ENEMY",
-            "selection": "ALL"
-          },
-          "conditions": [],
-          "actions": [
-            {
-              "type": "APPLY_STATUS",
-              "status_id": "status:seal",
-              "duration_rounds": 2
-            },
-            {
-              "type": "APPLY_STATUS",
-              "status_id": "status:freeze",
-              "duration_rounds": 2
-            }
-          ],
-          "calculation_support": "FULL",
-          "chance": 90
-        },
-        {
-          "id": "effect:nezuko:skill:poison",
-          "trigger": "ON_SKILL",
-          "resolution_timing": "IMMEDIATE",
-          "lifetime": {
-            "type": "TIMED",
-            "duration_rounds": 2
-          },
-          "target": {
-            "side": "ENEMY",
-            "selection": "RANDOM",
-            "quantity": 1
-          },
-          "conditions": [],
-          "actions": [
-            {
-              "type": "APPLY_STATUS",
-              "status_id": "status:poisonous_wind",
-              "duration_rounds": 2
-            }
-          ],
-          "calculation_support": "FULL"
-        },
-        {
           "id": "effect:nezuko:skill:highest_speed",
           "trigger": "ON_SKILL",
           "resolution_timing": "IMMEDIATE",
@@ -762,6 +711,173 @@
             }
           ],
           "calculation_support": "FULL"
+        },
+        {
+          "id": "effect:cc:5f6310d6f2175f1851ea:seal:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:seal",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "90% rate to seal and freeze enemies for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 90
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "SPECIAL",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_kamado_nezuko.json",
+                "locator": "skill=skill:nezuko_bloodghost_bloodburst;text_offset=50",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_kamado_nezuko.json",
+                "locator": "/structured_extraction/15",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ]
+          }
+        },
+        {
+          "id": "effect:cc:5f6310d6f2175f1851ea:freeze:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:freeze",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "90% rate to seal and freeze enemies for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "RATE_BASED",
+              "base_points": 90
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "SPECIAL",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_kamado_nezuko.json",
+                "locator": "skill=skill:nezuko_bloodghost_bloodburst;text_offset=50",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_kamado_nezuko.json",
+                "locator": "/structured_extraction/15",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ]
+          }
+        },
+        {
+          "id": "effect:cc:791f1a43ca976ddac0a7:poisonous_wind:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "RANDOM",
+            "quantity": 1
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:poisonous_wind",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "Makes 1 random enemy enter poisonous wind state for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "DIRECT"
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "SPECIAL",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_kamado_nezuko.json",
+                "locator": "skill=skill:nezuko_bloodghost_bloodburst;text_offset=100",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_kamado_nezuko.json",
+                "locator": "/structured_extraction/16",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-01",
+                "knowledge": "USER_CONFIRMED"
+              }
+            ]
+          }
         }
       ],
       "original_text": {

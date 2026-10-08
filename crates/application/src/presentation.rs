@@ -61,6 +61,8 @@ pub struct StatusHelpReferenceDto {
 #[derive(Debug, Clone, Serialize)]
 pub struct EffectRowDto {
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub cc_attempt: Option<CcAttempt>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub status_help: Option<StatusHelpReferenceDto>,
     pub id: String,
     pub effect: String,
@@ -283,19 +285,34 @@ pub(crate) fn rows(
                 }
             };
             rows.push(EffectRowDto {
+                cc_attempt: e.cc_attempt.clone().or_else(|| match action {
+                    EffectAction::ApplyStatus { payload }
+                        if stats.status(&payload.status_id).is_some_and(|s| s.is_cc()) =>
+                    {
+                        Some(CcAttempt::legacy_unknown())
+                    }
+                    _ => None,
+                }),
                 status_help: match action {
                     EffectAction::ApplyStatus { payload } => Some(StatusHelpReferenceDto {
                         status_id: payload.status_id.clone(),
                         magnitude: payload.magnitude,
-                        removal_policy: payload.removal_policy.map(|policy| {
-                            match policy {
-                                RemovalPolicy::Cleansable => "CLEANSABLE",
-                                RemovalPolicy::Uncleansable => "UNCLEANSABLE",
-                                RemovalPolicy::Undispellable => "UNDISPELLABLE",
-                                RemovalPolicy::Special => "SPECIAL",
-                            }
-                            .to_owned()
-                        }),
+                        removal_policy: payload
+                            .removal_policy
+                            .or_else(|| {
+                                stats
+                                    .status(&payload.status_id)
+                                    .and_then(|s| s.removal_policy)
+                            })
+                            .map(|policy| {
+                                match policy {
+                                    RemovalPolicy::Cleansable => "CLEANSABLE",
+                                    RemovalPolicy::Uncleansable => "UNCLEANSABLE",
+                                    RemovalPolicy::Undispellable => "UNDISPELLABLE",
+                                    RemovalPolicy::Special => "SPECIAL",
+                                }
+                                .to_owned()
+                            }),
                     }),
                     _ => None,
                 },
@@ -307,13 +324,46 @@ pub(crate) fn rows(
                 operation,
                 stacking,
                 cap,
-                chance: match (e.chance, e.chance_scope) {
-                    (Some(c), Some(ChanceScope::PerTarget)) => format!("{c}% · per target"),
-                    (Some(c), Some(ChanceScope::PerActivation)) => {
-                        format!("{c}% · per activation")
+                chance: if let Some(cc) = &e.cc_attempt {
+                    let application = match &cc.application {
+                        CcApplicationMode::RateBased { base_points } => {
+                            format!("Base CC: {base_points} points")
+                        }
+                        CcApplicationMode::Direct => "Direct application".into(),
+                        CcApplicationMode::Unknown { .. } => {
+                            "CC application mechanism unknown".into()
+                        }
+                    };
+                    match e.chance {
+                        Some(c)
+                            if matches!(cc.application, CcApplicationMode::Direct)
+                                && e.chance_scope == Some(ChanceScope::PerActivation)
+                                && e.trigger == "ON_SKILL"
+                                && cc.target_context.as_ref().is_some_and(|context| {
+                                    context.exclude_selected_by.is_some()
+                                }) =>
+                        {
+                            format!(
+                                "{application} · {c}% chance of additional attempt per skill use"
+                            )
+                        }
+                        Some(c) => format!(
+                            "{application}; {c}% proc · {}",
+                            e.chance_scope
+                                .map(|s| enum_label(&s).to_lowercase())
+                                .unwrap_or_else(|| "scope unknown".into())
+                        ),
+                        None => application,
                     }
-                    (Some(c), None) => format!("{c}%"),
-                    (None, _) => "Not specified".into(),
+                } else {
+                    match (e.chance, e.chance_scope) {
+                        (Some(c), Some(ChanceScope::PerTarget)) => format!("{c}% · per target"),
+                        (Some(c), Some(ChanceScope::PerActivation)) => {
+                            format!("{c}% · per activation")
+                        }
+                        (Some(c), None) => format!("{c}%"),
+                        (None, _) => "Not specified".into(),
+                    }
                 },
                 duration: match e.lifetime {
                     Lifetime::Instant => "Instant".into(),
@@ -377,6 +427,7 @@ fn awakenings(
                     rows(effects, &format!("{source} · Replacement group"), stats)?,
                 ),
                 _ => result.effects.push(EffectRowDto {
+                    cc_attempt: None,
                     status_help: None,
                     id: format!("{source}/{index}"),
                     effect: match op {

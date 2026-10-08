@@ -157,6 +157,7 @@ struct Emitter<'a> {
     stats: &'a StatCatalogue,
     carrier: Carrier<'a>,
     atoms: Vec<SignalAtom>,
+    choice_groups: Vec<CcChoiceGroup>,
 }
 impl Emitter<'_> {
     fn effect(&mut self, effect: &Effect, unit: &SignalUnit) {
@@ -271,6 +272,27 @@ impl Emitter<'_> {
                             status_id: payload.status_id.clone(),
                             duration_rounds: payload.duration_rounds,
                             magnitude: payload.magnitude,
+                            removal_policy: payload
+                                .removal_policy
+                                .or_else(|| status.and_then(|s| s.removal_policy)),
+                            control_function: status.and_then(|s| s.control_function),
+                            cc_attempt: effect
+                                .cc_attempt
+                                .clone()
+                                .or_else(|| {
+                                    status
+                                        .filter(|s| s.is_cc())
+                                        .map(|_| CcAttempt::legacy_unknown())
+                                })
+                                .map(Box::new),
+                            cc_choice_group: effect
+                                .cc_attempt
+                                .as_ref()
+                                .and_then(|c| c.choice.as_ref())
+                                .and_then(|c| {
+                                    self.choice_groups.iter().find(|g| g.id == c.group_id)
+                                })
+                                .cloned(),
                         },
                         classify_status(status, enemy),
                         None,
@@ -571,6 +593,7 @@ pub fn ninja_signals(
         stats,
         carrier: Carrier::Ninja(definition),
         atoms: vec![],
+        choice_groups: vec![],
     };
     for (effect, ability) in resolved.effects.iter().zip(&resolved.effect_origins) {
         emitter.effect(
@@ -581,6 +604,7 @@ pub fn ninja_signals(
         );
     }
     if let Some(attack) = &resolved.normal_attack {
+        emitter.choice_groups = attack.cc_choice_groups.clone();
         let unit = SignalUnit::Ninja {
             ability: NinjaAbility::NormalAttack {
                 skill_id: attack.id.clone(),
@@ -591,6 +615,7 @@ pub fn ninja_signals(
         }
     }
     for skill in &resolved.skills {
+        emitter.choice_groups = skill.cc_choice_groups.clone();
         let unit = SignalUnit::Ninja {
             ability: NinjaAbility::Skill {
                 skill_id: skill.id.clone(),
@@ -663,6 +688,7 @@ pub fn equipment_signals(
         stats,
         carrier: Carrier::Wearer,
         atoms: vec![],
+        choice_groups: vec![],
     };
     let mut not_evaluated = vec![];
     let bonuses = || {
@@ -728,6 +754,7 @@ pub fn accessory_signals(
         stats,
         carrier: Carrier::Wearer,
         atoms: vec![],
+        choice_groups: vec![],
     };
     let mut not_evaluated = vec![];
     for (family, slots) in ACCESSORY_PAIRS {

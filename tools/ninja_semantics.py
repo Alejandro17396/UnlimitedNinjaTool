@@ -170,6 +170,9 @@ def immunity(text, stats):
     body = re.sub(r'^immune\s+(?:to\s+)?', '', text, flags=re.I).rstrip('.')
     aliases = dict(IMMUNITY_ALIASES)
     for status in stats.get('statuses', []):
+        # Adding a CC help alias must not rewrite previously recorded immunity IDs.
+        # Their normalization/coverage is separate from the CC application import.
+        if status.get('control_function'): continue
         for name in [status['display_name'], *status.get('aliases', [])]:
             aliases.setdefault(name.lower(), status['id'].split(':')[1])
     actions, pending, shared_cc_percentage = [], [], None

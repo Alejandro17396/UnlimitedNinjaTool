@@ -1,0 +1,92 @@
+{
+  "status:poisonous_wind": {
+    "help_id": "status:poisonous_wind",
+    "removal_policy": "UNCLEANSABLE",
+    "control_function": "TURN_LOSS"
+  },
+  "status:seal": {
+    "help_id": "status:seal",
+    "removal_policy": "UNCLEANSABLE",
+    "control_function": "FORCE_NORMAL"
+  },
+  "status:freeze": {
+    "help_id": "status:freeze",
+    "removal_policy": "UNCLEANSABLE",
+    "control_function": "TURN_LOSS"
+  },
+  "status:blind": {
+    "help_id": "status:blind",
+    "removal_policy": "UNCLEANSABLE",
+    "control_function": "TURN_LOSS"
+  },
+  "status:imprison": {
+    "help_id": "status:imprison",
+    "removal_policy": "UNCLEANSABLE",
+    "control_function": "TURN_LOSS"
+  },
+  "status:wind_bound": {
+    "help_id": "status:wind_bound",
+    "removal_policy": "UNCLEANSABLE",
+    "control_function": "TURN_LOSS"
+  },
+  "status:curse_fixation": {
+    "help_id": "status:curse_fixation",
+    "removal_policy": "UNCLEANSABLE",
+    "control_function": "TURN_LOSS"
+  },
+  "status:charm": {
+    "help_id": "guide:charm",
+    "removal_policy": "UNCLEANSABLE",
+    "control_function": "SELF_ATTACK"
+  },
+  "status:chaos": {
+    "help_id": "guide:chaos",
+    "removal_policy": "CLEANSABLE",
+    "control_function": "SELF_ATTACK"
+  },
+  "status:silence": {
+    "help_id": "guide:silence",
+    "removal_policy": "CLEANSABLE",
+    "control_function": "FORCE_NORMAL"
+  },
+  "status:petrochemical": {
+    "help_id": "help:petrochemical",
+    "removal_policy": "CLEANSABLE",
+    "control_function": "TURN_LOSS"
+  },
+  "status:collapse": {
+    "help_id": "guide:collapse",
+    "removal_policy": "CLEANSABLE",
+    "control_function": "TURN_LOSS"
+  },
+  "status:expel": {
+    "help_id": "guide:expel-dispel",
+    "removal_policy": "CLEANSABLE",
+    "control_function": "TURN_LOSS"
+  },
+  "status:paralysis": {
+    "help_id": "guide:paralysis",
+    "removal_policy": "CLEANSABLE",
+    "control_function": "TURN_LOSS"
+  },
+  "status:stun": {
+    "help_id": "guide:stun",
+    "removal_policy": "CLEANSABLE",
+    "control_function": "TURN_LOSS"
+  },
+  "status:petrification": {
+    "help_id": "guide:disable-petrification",
+    "removal_policy": "CLEANSABLE",
+    "control_function": "TURN_LOSS"
+  },
+  "status:curse": {
+    "help_id": "guide:curse",
+    "removal_policy": "CLEANSABLE",
+    "control_function": "TURN_LOSS"
+  },
+  "status:acupoint": {
+    "help_id": "guide:acupoint",
+    "removal_policy": "CLEANSABLE",
+    "control_function": "TURN_LOSS"
+  }
+}

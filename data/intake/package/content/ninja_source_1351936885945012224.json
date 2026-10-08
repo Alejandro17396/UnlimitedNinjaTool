@@ -465,7 +465,166 @@
         "language": "en",
         "provenance": "https://discord.com/channels/606786856411201566/1351936885945012224/1356203604566085756"
       },
-      "effects": [],
+      "effects": [
+        {
+          "id": "effect:cc:c1c5ccf9736b2e4b6444:charm:1",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "RANDOM",
+            "quantity": 1
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:charm",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "Charms 1 random enemy for 2 rounds, and 35% chance to charm another enemy for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "DIRECT"
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "NORMAL",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351936885945012224.json",
+                "locator": "skill=skill:ninja_source_1351936885945012224:1;text_offset=85",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351936885945012224.json",
+                "locator": "/normalized_notes/10",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-03",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-01",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "content/ninja_source_1351936885945012224.json",
+                "locator": "skill=skill:ninja_source_1351936885945012224:1;status_detail=Charm",
+                "knowledge": "SOURCE_DOCUMENTED"
+              }
+            ],
+            "source_properties": [
+              {
+                "stat_id": "stat:final_damage",
+                "value": 160.0
+              },
+              {
+                "stat_id": "stat:damage_rate",
+                "value": 160.0
+              }
+            ]
+          }
+        },
+        {
+          "id": "effect:cc:c1c5ccf9736b2e4b6444:charm:2",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ENEMY",
+            "selection": "RANDOM",
+            "quantity": 1
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:charm",
+              "duration_rounds": 2
+            }
+          ],
+          "calculation_support": "PARTIAL",
+          "source_text": "Charms 1 random enemy for 2 rounds, and 35% chance to charm another enemy for 2 rounds.",
+          "cc_attempt": {
+            "application": {
+              "type": "DIRECT"
+            },
+            "attempt_scope": "PER_TARGET_PER_STATUS_INDEPENDENT",
+            "variant": "NORMAL",
+            "stage_origin": "BASE",
+            "evidence": [
+              {
+                "source": "content/ninja_source_1351936885945012224.json",
+                "locator": "skill=skill:ninja_source_1351936885945012224:1;text_offset=85",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "evidence/ninjas/ninja_source_1351936885945012224.json",
+                "locator": "/normalized_notes/10",
+                "knowledge": "SOURCE_DOCUMENTED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-02",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-07",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "data/intake/cc-semantic-decisions.json",
+                "locator": "/rules/U-CC-03",
+                "knowledge": "USER_CONFIRMED"
+              },
+              {
+                "source": "content/ninja_source_1351936885945012224.json",
+                "locator": "skill=skill:ninja_source_1351936885945012224:1;status_detail=Charm",
+                "knowledge": "SOURCE_DOCUMENTED"
+              }
+            ],
+            "source_properties": [
+              {
+                "stat_id": "stat:final_damage",
+                "value": 160.0
+              },
+              {
+                "stat_id": "stat:damage_rate",
+                "value": 160.0
+              }
+            ],
+            "target_context": {
+              "exclude_selected_by": "effect:cc:c1c5ccf9736b2e4b6444:charm:1"
+            }
+          },
+          "chance": 35,
+          "chance_scope": "PER_ACTIVATION"
+        }
+      ],
       "source_text": "Known permanent stat contributions are structured. Combat mechanics remain documented in the original text and are not simulated.",
       "id": "skill:ninja_source_1351936885945012224:1"
     },

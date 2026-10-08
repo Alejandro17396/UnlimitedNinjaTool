@@ -104,6 +104,24 @@ fn six_mixed_batches_are_valid_repeatable_and_resolve_every_awakening() -> AppRe
             }
         }
     }
+    let stored = repo.snapshot()?.unwrap();
+    assert_eq!(
+        stored
+            .contents
+            .iter()
+            .filter_map(|c| match c {
+                Content::NinjaDefinition(n) => Some(
+                    n.skills
+                        .iter()
+                        .flat_map(|s| &s.effects)
+                        .filter(|e| e.cc_attempt.is_some())
+                        .count()
+                ),
+                _ => None,
+            })
+            .sum::<usize>(),
+        93
+    );
     // Options use the entire updated catalogue, with typed stats and variant snapshots.
     assert_eq!(
         application::equipment_generator::generator_options(&repo)?.pool_size,
@@ -112,6 +130,74 @@ fn six_mixed_batches_are_valid_repeatable_and_resolve_every_awakening() -> AppRe
     assert_eq!(
         application::accessory_generator::generator_options(&repo)?.set_count,
         49
+    );
+    Ok(())
+}
+
+#[test]
+fn a_tracked_legacy_cc_baseline_upgrades_completely_and_idempotently() -> AppResult<()> {
+    let incoming = pack()?;
+    let docs = incoming
+        .documents()
+        .iter()
+        .map(|text| {
+            let mut doc: Value = serde_json::from_str(text).unwrap();
+            if doc["id"] == "ninja:kamado_nezuko" {
+                return include_str!("../../../data/examples/ninjas/kamado_nezuko.json").to_owned();
+            }
+            if let Some(skills) = doc["skills"].as_array_mut() {
+                for skill in skills {
+                    skill.as_object_mut().unwrap().remove("cc_choice_groups");
+                    skill["effects"]
+                        .as_array_mut()
+                        .unwrap()
+                        .retain(|e| e.get("cc_attempt").is_none());
+                }
+            }
+            doc.to_string()
+        })
+        .collect();
+    let legacy = ValidatedCatalogue::new(
+        PackInfo {
+            id: incoming.info().id.clone(),
+            version: "before-declarative-cc".into(),
+        },
+        docs,
+        incoming.stats_json().into(),
+        incoming.snapshot().assets.clone(),
+    )?;
+    let mut repo = SqliteCatalogue::in_memory()?;
+    repo.apply_package(&legacy)?;
+    let report = repo.apply_package(&incoming)?;
+    assert!(report.conflicts.is_empty(), "{:?}", report.conflicts);
+    assert!(
+        report
+            .updated
+            .contains(&"content:ninja:kamado_nezuko".to_owned())
+    );
+    let before = serde_json::to_value(repo.snapshot()?)?;
+    let repeated = repo.apply_package(&incoming)?;
+    assert!(
+        repeated.added.is_empty() && repeated.updated.is_empty() && repeated.conflicts.is_empty()
+    );
+    assert_eq!(before, serde_json::to_value(repo.snapshot()?)?);
+    assert_eq!(
+        repo.snapshot()?
+            .unwrap()
+            .contents
+            .iter()
+            .filter_map(|c| match c {
+                Content::NinjaDefinition(n) => Some(
+                    n.skills
+                        .iter()
+                        .flat_map(|s| &s.effects)
+                        .filter(|e| e.cc_attempt.is_some())
+                        .count()
+                ),
+                _ => None,
+            })
+            .sum::<usize>(),
+        93
     );
     Ok(())
 }

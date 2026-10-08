@@ -1,5 +1,26 @@
 # Current state — start here
 
+**2026-10-09 — Declarative CC Hito A closed after manual approval.**
+User authorized the complete approved Hito A. Intake now generates 93 nominal CC applications
+in 51 of 89 source skills / 81 ninjas: 72 RATE_BASED, 21 DIRECT, 9 independent OR groups,
+18 canonical CC identities. Rust/schema/query DTOs and typed help share the declarative contract.
+Read [implementation and validation](reports/2026-10-09-cc-hito-a-implementacion.md) and
+[closure, final checks and scope of the commit](reports/2026-10-09-cc-hito-a-cierre.md).
+Final closure: 996 workspace Rust + 4 diagnostic tests pass (28 existing ignored),
+97 Python and 601 workspace frontend tests pass; the exported commit passes TypeScript,
+16 presentation/catalogue tests and core Rust all-target checks independently of EN/ES.
+Final desktop queries and Hotaru EN/ES presentation pass; no review SQLite changes.
+Runtime seed shares generated
+Nezuko; authored seed inputs remain separate. Six batches and tracked legacy updates
+retain all 93 applications and are idempotent. Review binary:
+`src-tauri/target/mechanical-review/debug/unlimited-ninja-desktop.exe`.
+Do not activate Hito B, Control dealer rankings, speed formulas or combat simulation.
+Manual isolated-profile review passed, including Hotaru and immunity help. Final presentation
+clarifies its single 35% additional-attempt proc in EN/ES; diagnostic variant explanations
+match NORMAL/SPECIAL/PUBLISHED_UNSPECIFIED. Commit title:
+`feat(cc): structure and validate declarative ninja control capabilities` (resolve with Git).
+Preserve the separate pending EN/ES changes. No personal database was modified.
+
 **2026-10-08 — Ninja Generator exact progressive search accepted and closed.**
 User authorized safe equivalent-context reuse, resumable batches and explicit completeness.
 The original CC250/Attack50/Weaken40 query now certifies all 490 contexts and finds 15 ninjas;

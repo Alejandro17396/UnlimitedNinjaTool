@@ -114,6 +114,14 @@ pub enum Signal {
         duration_rounds: u32,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         magnitude: Option<f64>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        removal_policy: Option<RemovalPolicy>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        control_function: Option<CcFunction>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        cc_attempt: Option<Box<CcAttempt>>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        cc_choice_group: Option<CcChoiceGroup>,
     },
     /// A stat modifier carried by an applied status, at the application's magnitude (explicit or
     /// the status default) times the recorded scale. No operation is claimed for it.
