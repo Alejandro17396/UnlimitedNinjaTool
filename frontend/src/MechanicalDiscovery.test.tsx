@@ -1,0 +1,523 @@
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, expect, it, vi } from "vitest";
+import { MechanicalDiscovery, MechanicalWhy } from "./MechanicalDiscovery";
+import { DiscoveryEvaluation } from "./DiscoveryEvaluation";
+import {
+  mechanicalApi,
+  type MechanicalExplanation,
+  type MechanicalResponse,
+  type MechanicalWitness,
+  type Envelope,
+} from "./mechanicalApi";
+import type { DiscoverySession } from "./GuidedDiscovery";
+import { useState } from "react";
+
+vi.mock("./mechanicalApi", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./mechanicalApi")>()),
+  mechanicalApi: { discover: vi.fn(), explain: vi.fn() },
+}));
+vi.mock("./GuidedDiscovery", () => ({
+  GuidedDiscovery: () => <div>Legacy discovery model</div>,
+}));
+vi.mock("./Media", () => ({ Media: () => null }));
+const actor = {
+  actor_id: "source",
+  character_id: "ninja:shodai",
+  team: "player",
+  role: "SUPPORT",
+  nature: "FIRE",
+  gender: "MALE",
+  combat_type: "NINJUTSU",
+  character_group_ids: [],
+  is_main_character: false,
+  active: true,
+  alive: true,
+};
+const witness: MechanicalWitness = {
+  side: "SELF_ONLY",
+  recipient: actor,
+  recipient_name: "Shodai Hokage",
+  equivalent_recipients: [],
+  natures: ["FIRE", "EARTH", "THUNDER"],
+  values: [
+    {
+      metric: "DEFENSIVE_DR_AIR",
+      general_floor: 140,
+      matchup_max: 140,
+      band: "EXCEPTIONAL",
+      normalization: null,
+      state: "Scored",
+    },
+    {
+      metric: "ANTI_CONTROL",
+      general_floor: 70,
+      matchup_max: 70,
+      band: "HIGH",
+      normalization: null,
+      state: "Scored",
+    },
+  ],
+  profiles: [
+    {
+      profile: "TANKING",
+      band: "EXCEPTIONAL",
+      primary_layer: "DR_AIR",
+      breadth: "Specialist",
+      layers: [
+        {
+          layer: "DR_AIR",
+          band: "EXCEPTIONAL",
+          components: ["DEFENSIVE_DR_AIR"],
+          independent_strong_components: 1,
+        },
+      ],
+    },
+    {
+      profile: "ANTI_CONTROL",
+      band: "HIGH",
+      primary_layer: "ANTI_CONTROL",
+      breadth: "Specialist",
+      layers: [
+        {
+          layer: "ANTI_CONTROL",
+          band: "HIGH",
+          components: ["ANTI_CONTROL"],
+          independent_strong_components: 1,
+        },
+      ],
+    },
+  ],
+  hp_survivability: 100,
+  robustness: [],
+  requirements: [],
+};
+const scope = {
+  release_period: null,
+  eligible_ninjas: 81,
+  unknown_dates_excluded: 0,
+  benchmark: "FULL_CATALOGUE" as const,
+  reference_ninjas: 81,
+  reference_period: null,
+  reference_build_ms: 0,
+};
+const fulfillment = {
+  minimum: "MODERATE" as const,
+  required: 1,
+  total: 1,
+  present: 1,
+  met: 1,
+  requirements: [
+    {
+      side: "SELF_ONLY" as const,
+      profile: "TANKING" as const,
+      layer: null,
+      band: "EXCEPTIONAL" as const,
+      present: true,
+      meets_minimum: true,
+    },
+  ],
+};
+const response: MechanicalResponse = {
+  scope,
+  release_years: [2023, 2025, 2026],
+  model_version: "ninja-mechanical-discovery-v1",
+  catalogue: "test",
+  opponent_policy: "General",
+  cards: [
+    {
+      entity: { id: "ninja:shodai", name: "Shodai Hokage" },
+      role: "SUPPORT",
+      stage: "AW2",
+      portrait_id: null,
+      witnesses: [witness],
+      coherent_alternatives: 3,
+      fulfillment,
+      role_positions: [],
+    },
+  ],
+  total: 1,
+  evaluated: 81,
+  omitted_current: [],
+  reference_stage: "MAX",
+  counted_contribution: "Static + Compatible setup",
+  order_note: "Stable order",
+  index_build_ms: 100,
+  query_ms: 1,
+};
+const empty = { value: 0, parts: [] };
+const selector = {
+  side: "ENEMY",
+  roles: [],
+  natures: ["FIRE"],
+  genders: [],
+  combat_types: [],
+  character_ids: [],
+  character_group_ids: [],
+};
+const envelope: Envelope = {
+  universe: {
+    dimensions: ["All Natures"],
+    logical_contexts: 6,
+    equivalence_classes: 2,
+    note: "Not probabilities",
+  },
+  recipient: actor,
+  values: [
+    {
+      metric: "ANTI_CONTROL",
+      general_floor: 0,
+      matchup_max: 30,
+      floor_scenarios: [0],
+      maximum_scenarios: [1],
+      positive_classes: 1,
+    },
+  ],
+  scenarios: [
+    {
+      selectors_matched: [selector],
+      members: 1,
+      impact: {
+        context: { recipient: actor, opponent: actor },
+        mitigation: { dr_air: empty, final_damage: empty },
+        amplification: { dr_air: empty, final_damage: empty },
+        anti_control: empty,
+        survivability: { hp: { value: 100, parts: [] } },
+        attack_defense: { components: [] },
+        excluded: [],
+        robustness: [],
+      },
+    },
+  ],
+};
+const explanation: MechanicalExplanation = {
+  fulfillment,
+  role_positions: [],
+  scope,
+  model_version: response.model_version,
+  entity: response.cards[0].entity,
+  stage: "AW2",
+  witnesses: [witness],
+  envelopes: [envelope],
+  witness_indices: [0],
+  matching_witness_indices: [0],
+  populations: [],
+  elapsed_ms: 1,
+  projection_ms: 1,
+  ally_resolution_ms: 1,
+  real_recipient_contexts_examined: 480,
+  contexts_projected: 12,
+  scope_note: "No cross-layer sum",
+  not_evaluated: [],
+};
+const session: DiscoverySession = {
+  profiles: [],
+  minBand: null,
+  tier: null,
+  stage: null,
+  lens: null,
+  kind: "NINJA",
+  role: "ALL",
+  page: 0,
+  selected: null,
+};
+const props = {
+  session,
+  update: vi.fn(),
+  onOpenInLibrary: vi.fn(),
+  onAdvancedFilters: vi.fn(),
+};
+beforeEach(() => {
+  vi.clearAllMocks();
+  vi.mocked(mechanicalApi.discover).mockResolvedValue(response);
+  vi.mocked(mechanicalApi.explain).mockResolvedValue(explanation);
+});
+it("loads the mechanical model and waits for Why to request heavy evidence", async () => {
+  const user = userEvent.setup();
+  render(<MechanicalDiscovery {...props} />);
+  await screen.findByRole("heading", { name: "Shodai Hokage" });
+  expect(mechanicalApi.explain).not.toHaveBeenCalled();
+  expect(screen.getByText(/Primary: DR\/AIR/)).toBeVisible();
+  expect(screen.getByText("Self Tanking — Exceptional")).toBeVisible();
+  expect(screen.getByText(/Best with Fire \/ Earth \/ Thunder/)).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Why? Shodai Hokage" }));
+  expect(
+    await screen.findByRole("article", {
+      name: "Mechanical Why Shodai Hokage",
+    }),
+  ).toBeVisible();
+  expect(mechanicalApi.explain).toHaveBeenCalledWith(
+    "ninja:shodai",
+    "AW2",
+    expect.objectContaining({ profiles: ["TANKING"], impact: "ANY" }),
+  );
+  expect(screen.getByText(/Survivability: HP \+100/)).toBeVisible();
+  expect(screen.getAllByText("Self Tanking — Exceptional")).toHaveLength(2);
+});
+it("sends role, Current awakening, full AND and Self + Allies as explicit contracts", async () => {
+  const user = userEvent.setup();
+  render(<MechanicalDiscovery {...props} />);
+  await screen.findByRole("heading", { name: "Shodai Hokage" });
+  await user.click(screen.getByRole("checkbox", { name: "Anti-Control" }));
+  await user.click(screen.getByRole("button", { name: "Self + Allies" }));
+  await user.selectOptions(screen.getByLabelText("Role"), "SUPPORTER");
+  await user.selectOptions(screen.getByLabelText("Stage"), "CURRENT");
+  await user.click(screen.getByRole("button", { name: "High or better" }));
+  await waitFor(() =>
+    expect(mechanicalApi.discover).toHaveBeenLastCalledWith({
+      profiles: ["TANKING", "ANTI_CONTROL"],
+      impact: "SELF_AND_ALLIES",
+      role: "SUPPORTER",
+      stage: "CURRENT",
+      min_band: "HIGH",
+      layer: null,
+      release_period: null,
+      benchmark: "FULL_CATALOGUE",
+      match_count: null,
+    }),
+  );
+});
+it("drops late lazy explanation after changing the query", async () => {
+  let resolve!: (e: MechanicalExplanation) => void;
+  vi.mocked(mechanicalApi.explain).mockImplementation(
+    () =>
+      new Promise((r) => {
+        resolve = r;
+      }),
+  );
+  const user = userEvent.setup();
+  render(<MechanicalDiscovery {...props} />);
+  await screen.findByRole("heading", { name: "Shodai Hokage" });
+  await user.click(screen.getByRole("button", { name: "Why? Shodai Hokage" }));
+  await user.click(screen.getByRole("button", { name: "High or better" }));
+  resolve(explanation);
+  await waitFor(() =>
+    expect(
+      screen.queryByRole("article", { name: "Mechanical Why Shodai Hokage" }),
+    ).not.toBeInTheDocument(),
+  );
+});
+it("offers Mechanical by default and keeps gear on Current Profiles only", async () => {
+  const user = userEvent.setup();
+  const { unmount } = render(<DiscoveryEvaluation {...props} />);
+  await screen.findByRole("heading", { name: "Shodai Hokage" });
+  expect(
+    screen.getByRole("button", { name: "Mechanical Impact" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await user.click(screen.getByRole("button", { name: "Current Profiles" }));
+  expect(screen.getByText("Legacy discovery model")).toBeVisible();
+  unmount();
+  vi.clearAllMocks();
+  render(
+    <DiscoveryEvaluation
+      {...props}
+      session={{ ...session, kind: "EQUIPMENT" }}
+    />,
+  );
+  expect(
+    screen.getByRole("button", { name: "Mechanical Impact" }),
+  ).toBeDisabled();
+  expect(mechanicalApi.discover).not.toHaveBeenCalled();
+  expect(screen.getByText("Legacy discovery model")).toBeVisible();
+});
+it("shows opponent alternatives and floors separately with provenance, not a probability", async () => {
+  render(
+    <MechanicalWhy e={explanation} profiles={["TANKING"]} onClose={vi.fn()} />,
+  );
+  expect(screen.getByText(/Coverage is not a probability/)).toBeVisible();
+  expect(screen.getByText(/Scenario 1: Nature Fire/)).toBeVisible();
+  const user = userEvent.setup();
+  await user.click(screen.getByText("Floor / maximum / coverage proof"));
+  expect(screen.getByText(/general 0 · matchup \+30/)).toBeVisible();
+});
+
+it("retains Ninja mechanical filters across gear navigation with a persistent kind selector", async () => {
+  function Harness() {
+    const [value, setValue] = useState(session);
+    return (
+      <DiscoveryEvaluation
+        {...props}
+        session={value}
+        update={(patch) => setValue((prev) => ({ ...prev, ...patch }))}
+      />
+    );
+  }
+  const user = userEvent.setup();
+  render(<Harness />);
+  await screen.findByRole("heading", { name: "Shodai Hokage" });
+  await user.selectOptions(screen.getByLabelText("Layer"), "DR_AIR");
+  await user.click(screen.getByRole("button", { name: "High or better" }));
+  const calls = vi.mocked(mechanicalApi.discover).mock.calls.length;
+  await user.click(screen.getByRole("radio", { name: "Equipment" }));
+  expect(screen.getByText("Legacy discovery model")).toBeVisible();
+  expect(screen.getByRole("radio", { name: "Ninjas" })).toBeVisible();
+  expect(
+    screen.getByRole("button", { name: "Mechanical Impact" }),
+  ).toBeDisabled();
+  await user.click(screen.getByRole("radio", { name: "Accessories" }));
+  await user.click(screen.getByRole("radio", { name: "Ninjas" }));
+  expect(screen.getByLabelText("Layer")).toHaveValue("DR_AIR");
+  expect(
+    screen.getByRole("button", { name: "High or better" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  expect(mechanicalApi.discover).toHaveBeenCalledTimes(calls);
+  expect(
+    screen.getByLabelText("Band order, lowest to highest"),
+  ).toHaveTextContent("5 · Exceptional");
+});
+
+it("sends an explicit month period and benchmark and resets reference when choosing All time", async () => {
+  const user = userEvent.setup();
+  render(<MechanicalDiscovery {...props} />);
+  await screen.findByRole("heading", { name: "Shodai Hokage" });
+  await user.selectOptions(screen.getByLabelText("Release year"), "2025");
+  await user.selectOptions(screen.getByLabelText("Release month"), "12");
+  await user.selectOptions(
+    screen.getByLabelText("Benchmark"),
+    "SELECTED_PERIOD",
+  );
+  const now = new Date();
+  await waitFor(() =>
+    expect(mechanicalApi.discover).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        benchmark: "SELECTED_PERIOD",
+        release_period: {
+          from: { year: 2025, month: 12 },
+          through: { year: now.getFullYear(), month: now.getMonth() + 1 },
+        },
+      }),
+    ),
+  );
+  await user.selectOptions(screen.getByLabelText("Release year"), "ALL");
+  await waitFor(() =>
+    expect(mechanicalApi.discover).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        benchmark: "FULL_CATALOGUE",
+        match_count: null,
+        release_period: null,
+      }),
+    ),
+  );
+  expect(screen.getByLabelText("Release month")).toBeDisabled();
+});
+
+it("keeps both pages of thirteen results available in the separate list pane", async () => {
+  vi.mocked(mechanicalApi.discover).mockResolvedValue({
+    ...response,
+    total: 13,
+    cards: Array.from({ length: 13 }, (_, i) => ({
+      ...response.cards[0],
+      entity: { id: `ninja:${i}`, name: `Ninja ${i}` },
+    })),
+  });
+  const user = userEvent.setup();
+  render(<MechanicalDiscovery {...props} />);
+  await screen.findByRole("heading", { name: "Ninja 0" });
+  await user.click(screen.getByRole("button", { name: "Next" }));
+  expect(screen.getByText("Page 2 / 2")).toBeVisible();
+  expect(screen.getByRole("heading", { name: "Ninja 12" })).toBeVisible();
+  expect(
+    screen.queryByRole("heading", { name: "Ninja 0" }),
+  ).not.toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Previous" }));
+  expect(screen.getByRole("heading", { name: "Ninja 0" })).toBeVisible();
+});
+
+it("offers dynamic match counts down to one, preserves All and resets impossible counts", async () => {
+  const user = userEvent.setup();
+  render(<MechanicalDiscovery {...props} />);
+  await screen.findByRole("heading", { name: "Shodai Hokage" });
+  expect(screen.getByLabelText("Match")).toBeDisabled();
+  await user.click(screen.getByRole("checkbox", { name: "Anti-Control" }));
+  await user.click(screen.getByRole("button", { name: "Self + Allies" }));
+  expect(screen.getByRole("option", { name: "All (4)" })).toBeInTheDocument();
+  await user.selectOptions(screen.getByLabelText("Match"), "3");
+  await waitFor(() =>
+    expect(mechanicalApi.discover).toHaveBeenLastCalledWith(
+      expect.objectContaining({ match_count: 3 }),
+    ),
+  );
+  await user.selectOptions(screen.getByLabelText("Match"), "2");
+  await user.selectOptions(screen.getByLabelText("Match"), "1");
+  expect(
+    screen.getByText(/All 4 contributions must exist; 1 must reach Moderate\+/),
+  ).toBeVisible();
+  await user.selectOptions(screen.getByLabelText("Match"), "3");
+  await user.click(screen.getByRole("button", { name: "Self" }));
+  expect(screen.getByLabelText("Match")).toHaveValue("ALL");
+  await user.click(screen.getByRole("checkbox", { name: "Damage" }));
+  await user.click(screen.getByRole("button", { name: "Self + Allies" }));
+  expect(screen.getByRole("option", { name: "All (6)" })).toBeInTheDocument();
+  await waitFor(() =>
+    expect(mechanicalApi.discover).toHaveBeenLastCalledWith(
+      expect.objectContaining({ match_count: null }),
+    ),
+  );
+  await user.click(screen.getByRole("button", { name: "Very high or better" }));
+  await waitFor(() =>
+    expect(mechanicalApi.discover).toHaveBeenLastCalledWith(
+      expect.objectContaining({ min_band: "VERY_HIGH" }),
+    ),
+  );
+});
+
+it("shows fulfillment, below-minimum contributions and comparable role context in cards and Why", async () => {
+  const f = {
+    ...fulfillment,
+    minimum: "HIGH" as const,
+    required: 1,
+    total: 2,
+    present: 2,
+    met: 1,
+    requirements: [
+      fulfillment.requirements[0],
+      {
+        side: "SELF_ONLY" as const,
+        profile: "ANTI_CONTROL" as const,
+        layer: null,
+        band: "MODERATE" as const,
+        present: true,
+        meets_minimum: false,
+      },
+    ],
+  };
+  const position = {
+    side: "SELF_ONLY" as const,
+    metric: "ANTI_CONTROL" as const,
+    role: "SUPPORT",
+    value: 70,
+    rank_first: 1,
+    rank_last: 1,
+    total_candidates: 38,
+  };
+  vi.mocked(mechanicalApi.discover).mockResolvedValue({
+    ...response,
+    cards: [
+      { ...response.cards[0], fulfillment: f, role_positions: [position] },
+    ],
+  });
+  vi.mocked(mechanicalApi.explain).mockResolvedValue({
+    ...explanation,
+    fulfillment: f,
+    role_positions: [position],
+  });
+  const user = userEvent.setup();
+  render(<MechanicalDiscovery {...props} />);
+  await screen.findByRole("heading", { name: "Shodai Hokage" });
+  expect(
+    screen.getByText("1/2 at High+ · 2/2 contributions present"),
+  ).toBeVisible();
+  expect(
+    screen.getByText(/Below minimum: Self Anti-Control \(Moderate\)/),
+  ).toBeVisible();
+  await user.click(screen.getByRole("checkbox", { name: "Anti-Control" }));
+  expect(
+    await screen.findByText(/#1 \/ 38 Supports · Self Anti-Control/),
+  ).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Why? Shodai Hokage" }));
+  await screen.findByRole("article", { name: "Mechanical Why Shodai Hokage" });
+  expect(
+    screen.getAllByText("1/2 at High+ · 2/2 contributions present"),
+  ).toHaveLength(2);
+  expect(screen.getAllByText(/#1 \/ 38 Supports/)).toHaveLength(2);
+});

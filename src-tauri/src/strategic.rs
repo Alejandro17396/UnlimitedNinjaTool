@@ -122,6 +122,75 @@ pub async fn explain_strategic_profile(
     .map_err(ApiError::unavailable)?
 }
 
+#[tauri::command]
+pub async fn discover_mechanical_impact(
+    catalogue: tauri::State<'_, DesktopState>,
+    snapshots: tauri::State<'_, SharedSnapshot>,
+    user: tauri::State<'_, UserDataState>,
+    strategic: tauri::State<'_, StrategicState>,
+    request: application::mechanical_discovery::MechanicalRequest,
+) -> Result<application::mechanical_discovery::MechanicalResponse, ApiError> {
+    let snapshot = snapshots.get_active(&catalogue)?;
+    let state = strategic.inner().clone();
+    let user = user.inner().clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        let current = if request.stage == StageChoice::Current {
+            current_stages(&user)?
+        } else {
+            CurrentStages::default()
+        };
+        state
+            .index_for(snapshot)
+            .discover_mechanical(&request, &current)
+            .map_err(|e| ApiError::invalid(e.to_string()))
+    })
+    .await
+    .map_err(ApiError::unavailable)?
+}
+#[tauri::command]
+pub async fn explain_mechanical_impact(
+    catalogue: tauri::State<'_, DesktopState>,
+    snapshots: tauri::State<'_, SharedSnapshot>,
+    strategic: tauri::State<'_, StrategicState>,
+    id: domain::ContentId,
+    stage: domain::Stage,
+    request: application::mechanical_discovery::MechanicalRequest,
+) -> Result<serde_json::Value, ApiError> {
+    let snapshot = snapshots.get_active(&catalogue)?;
+    let state = strategic.inner().clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        state
+            .index_for(snapshot)
+            .explain_mechanical(&id, &stage, &request)
+            .and_then(|e| application::mechanical_discovery::compact_explanation(&e))
+            .map_err(|e| ApiError::invalid(e.to_string()))
+    })
+    .await
+    .map_err(ApiError::unavailable)?
+}
+#[tauri::command]
+pub async fn get_mechanical_populations(
+    catalogue: tauri::State<'_, DesktopState>,
+    snapshots: tauri::State<'_, SharedSnapshot>,
+    strategic: tauri::State<'_, StrategicState>,
+    request: Option<application::mechanical_discovery::MechanicalRequest>,
+) -> Result<Vec<application::mechanical_discovery::MechanicalPopulation>, ApiError> {
+    let snapshot = snapshots.get_active(&catalogue)?;
+    let state = strategic.inner().clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        let index = state.index_for(snapshot);
+        request
+            .as_ref()
+            .map_or_else(
+                || index.mechanical_populations(),
+                |q| index.mechanical_populations_for(q),
+            )
+            .map_err(|e| ApiError::invalid(e.to_string()))
+    })
+    .await
+    .map_err(ApiError::unavailable)?
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

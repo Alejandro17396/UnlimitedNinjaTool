@@ -115,7 +115,7 @@ export const mechanicalFixture: MechanicalImpactEvidence = {
   counted_contribution:
     "Only simultaneous STATIC/FORMATION atoms. Conditional/Event excluded even in Potential.",
   scope_note:
-    "Mechanical evidence is now correct, but impact-based discovery is not enabled yet.",
+    "Current Profiles still uses legacy search; choose Mechanical Impact for recipient-based discovery with general opponent coverage.",
   atoms: [45, 25, 50].map((value, i) => ({
     atom: {
       provenance: {

@@ -1,5 +1,73 @@
 # Current state — start here
 
+**2026-10-08 — Ninja Mechanical Impact v4 accepted and closed by explicit user authorization.**
+Closure commit: `feat(strategy): close Ninja mechanical impact discovery`, above independent
+B1/B2 checkpoint `8f611c9`. No functional changes during closure. See
+[closure, acceptance and explicit backlog](reports/2026-10-08-mechanical-discovery-closure.md).
+977 Rust and 576 frontend tests, Clippy/TypeScript/formats/DEBUG build/real smoke pass.
+Han's specialized compatible contribution remains valid High; no coverage penalty added.
+Next work is NOT started: offensive Control, Equipment/Accessories mechanical migration,
+and the reported confusing Kind/Evaluation transition (gear forces Current Profiles while
+Mechanical Impact remains visible/disabled). Gear retains its legacy behavior.
+User will authorize the next scope separately; do not open another chat or remove legacy automatically.
+
+## Historical progress notes — closure above supersedes pending-review/commit states
+
+**2026-10-08 — ATK/DEF Tanking ordinal balance/combination, model v4; review pending, no commit.**
+User approved counterpart penalty (absence or gap>2), two Moderate+ → at least High, two High+
+→ at least Very High. DEF channels form one mechanism. Applies to coherent Tanking witnesses
+and real filtering/sorting; no component population/threshold or Damage/legacy/gear change.
+Read [policy and delivery](reports/2026-10-08-defensive-vector-bands.md).
+Validation v4: Rust 977 passed / 0 failed / 26 ignored; frontend 576 passed; Clippy,
+TypeScript, formats, bundled DEBUG build and real Mechanical discovery smoke pass.
+Review executable at the established path rebuilt 2026-10-08 04:21:21 Europe/Madrid.
+Historical v3 counts/checks below predate this new defensive classification.
+
+Latest manual feedback accepts the model; final display correction labels every Mechanical profile badge
+with Self or Ally in cards and Why so recipient remains explicit while scrolling. Frontend-only;
+no mechanical/query/band/order change. No final commit.
+
+**2026-10-08 — flexible match and ordinal ordering implemented; manual review pending, no final commit.**
+Read [flexible matching delivery](reports/2026-10-08-mechanical-flexible-match.md).
+Ninja model v3: All or At least K of N; every selected contribution must remain positive in one coherent
+context/pair. Cards/Why expose fulfillment and below-minimum requirements. Very High+ minimum added;
+ordering uses met count then counts of ordinal bands, no weighted sums. Comparable Anti-Control role
+positions are secondary, never a role band or a rank of a lower joint value. Legacy/gear/populations unchanged.
+Validation: 973 Rust tests, 576 frontend tests, Clippy/TypeScript/formats/DEBUG build and three real
+desktop smokes pass. Same manual executable rebuilt at 2026-10-08 01:46:00 Europe/Madrid.
+
+**2026-10-08 — UX + release cohorts implemented for manual review; no final commit.**
+User authorized finishing the current Ninja milestone with these two steps; offensive Control and gear
+mechanical migration remain deferred to a later chat. Growth is explicitly outside the comparison model.
+- Common Kind/Evaluation navigation; Ninja model/filters retained when visiting gear; old compact split-panel layout restored.
+- Ordered band legend: Minor gray, Moderate blue, High turquoise, Very High violet, Exceptional gold.
+- Ninja release year/month filter plus Full catalogue / Selected period benchmark; dated references use MAX and all original normalization defaults.
+- Release/role filters never restrict compatible allies. Unknown dates are explicit; all81 current Ninja dates are complete.
+Read [UX/cohort delivery](reports/2026-10-08-mechanical-impact-ux-cohorts.md) and
+[period population report](reports/2026-10-08-mechanical-cohorts.md). Model `ninja-mechanical-discovery-v2`.
+Use the same manual DEBUG: `src-tauri\target\mechanical-review\debug\unlimited-ninja-desktop.exe`.
+HEAD remains checkpoint **`8f611c9f7923f6659be0d882d091be8e106ff361`**. Await manual review before committing or opening future migration work.
+
+## Initial mechanical review delivery (2026-10-07)
+
+**2026-10-07 — Mechanical Impact discovery: review milestone implemented; manual review pending, no final commit.**
+Checkpoint B1/B2 is **`8f611c9f7923f6659be0d882d091be8e106ff361`** (`feat(strategy): expose mechanical impact evidence`).
+New work stays above that checkpoint on `feat/milestone-1-rust-core`. Do not commit it before the user's UI review.
+Read [docs/46](46-mechanical-impact-discovery.md), the [mechanical population report](reports/2026-10-07-mechanical-impact-populations.md)
+and the [review delivery report](reports/2026-10-07-mechanical-impact-discovery.md).
+- Ninja review evaluation: Mechanical Impact / Current Profiles. Gear and offensive Control remain legacy.
+- New general opponent floor over exact selector classes, with separate matchup maxima/scenarios. No enemy meta weights or best-opponent assumption.
+- Self/real compatible Ally/whole-query Any/coexisting Self+Allies; context-coherent AND. Nature remains a controlled discovery hypothesis.
+- MAX effective populations separated by side/metric. Tanking/Damage best independent layer; no breadth lift, HP points or vector sum.
+- New Why? is lazy, with registry-shared atoms, exact equivalent Nature grouping, provenance/debits and alternatives that are explicitly distinguished from query matches.
+- Manual-review correction: Mechanical Impact has a viewport-bounded vertical scroll area; the existing8-card pagination is reachable in short windows. Evaluation remains above the scrolling content.
+- Role output filter does not change populations/bands or ally candidates. No role power bands or misleading ranks.
+- Template/None policy remains conservative and explicitly documented; no tuning by Ninja or result count.
+**Manual executable:** `src-tauri\target\mechanical-review\debug\unlimited-ninja-desktop.exe`.
+The delivery report records final checks, smokes, screenshots and performance. Phase B is not declared complete.
+
+## Historical B1/B2 checkpoint
+
 **2026-10-07 — Strategic Impact Phase B: B1/B2 evidence integration functionally accepted; checkpoint authorized.**
 B1/B2 base: `a0346ceb3755d3c6f22ef99f9fac195ce8085d95`, branch `feat/milestone-1-rust-core`.
 Read [docs/45](45-strategic-impact-evidence.md) and the [intermediate report](reports/2026-10-07-fase-b-b1-b2-evidencia.md).
@@ -17,7 +85,7 @@ directory because the previous debug executable belongs to the user's open app).
 Validation: **Rust 954 passed /26 ignored; frontend 565 passed; real Guided Discovery smokes 2/2**;
 TypeScript, Clippy, rustfmt, Prettier, diff-check and Tauri DEBUG pass. Warm Why? IPC/CDP roundtrip 130–265 ms;
 evidence 29–116 ms, payload 183–309 kB. Ten-case UI captures: `target/desktop-smoke-Hyb0sp/`.
-B1/B2 manual review passed. Commit its isolated checkpoint, then implement the separately authorized mechanical discovery milestone in [docs/46](46-mechanical-impact-discovery.md); no new milestone commit until manual review.
+B1/B2 manual review passed and checkpoint was committed as `8f611c9`; current authorized work is the separate review milestone above.
 
 **2026-10-07 — Strategic impact projection, Phase A: ACCEPTED, CLOSED AND COMMITTED.**
 Closure commit: `feat(strategy): add strategic impact projection` (resolve its hash with Git).

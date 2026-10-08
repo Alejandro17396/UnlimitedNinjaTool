@@ -630,7 +630,7 @@ pub fn mechanical_evidence(
         source: signals.entity.clone(), catalogue_names: ninjas.iter().map(|n| (n.id.0.clone(), n.name.clone())).collect(), stage: signals.stage.clone(), nature_policy: ImpactNaturePolicy::BestCompatible,
         opponent_policy: EvidenceOpponentPolicy::Unspecified, opponent_policy_provisional: true, contribution_tier: tier,
         counted_contribution: "Only admitted simultaneous STATIC/FORMATION Ninja talent atoms; Conditional/Event are excluded even in Potential.".into(),
-        scope_note: "Kit only, independent of legacy lenses. A compatible ally is one real catalogue recipient, not whole-team coverage. Mechanical evidence is now correct, but impact-based discovery is not enabled yet.".into(),
+        scope_note: "Kit only, independent of legacy lenses. A compatible ally is one real catalogue recipient, not whole-team coverage. Current Profiles still uses legacy search; choose Mechanical Impact for recipient-based discovery with general opponent coverage. This evidence block retains the B1/B2 unspecified-opponent projection.".into(),
         atoms: registry.atoms, self_evidence, ally_evidence, pairs: pair_views, opponent_scenarios,
         not_evaluated: signals.not_evaluated.clone(), diagnostics })
 }

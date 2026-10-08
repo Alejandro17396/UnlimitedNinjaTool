@@ -47,7 +47,7 @@ describe("Mechanical Impact evidence", () => {
     ).toBeVisible();
     expect(screen.getByText(/#1 \/ 38 Supports/)).toBeVisible();
     expect(
-      screen.getByText(/impact-based discovery is not enabled yet/),
+      screen.getByText(/Current Profiles still uses legacy search/),
     ).toBeVisible();
     expect(
       screen.getByText(/nominal points of the differential/),

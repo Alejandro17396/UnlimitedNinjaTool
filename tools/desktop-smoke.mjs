@@ -5164,6 +5164,9 @@ test(
         .getByRole("navigation", { name: "LIBRARY" })
         .getByRole("button", { name: /Guided Discovery/ })
         .click();
+      await page
+        .getByRole("button", { name: "Current Profiles", exact: true })
+        .click();
       await expect(
         page.getByRole("heading", { name: "Guided Discovery" }),
       ).toBeVisible();
@@ -5218,7 +5221,7 @@ test(
           why.getByRole("region", { name: "Mechanical Impact" }),
         ).toBeVisible();
         await expect(
-          why.getByText(/impact-based discovery is not enabled yet/),
+          why.getByText(/Current Profiles still uses legacy search/),
         ).toBeVisible();
         await page.screenshot({
           path: join(suite, "guided-mechanical-impact.png"),
@@ -5408,8 +5411,14 @@ test(
         .getByRole("navigation", { name: "LIBRARY" })
         .getByRole("button", { name: /Guided Discovery/ })
         .click();
+      await page
+        .getByRole("button", { name: "Current Profiles", exact: true })
+        .click();
       await page.getByRole("button", { name: /^Tanking$/ }).click();
-      await page.getByText("Refine", { exact: true }).click();
+      await page
+        .locator(".discovery:not(.guided-discovery)")
+        .getByText("Refine", { exact: true })
+        .click();
       const why = page.getByRole("article", { name: "Why?" });
       for (const name of names) {
         const position = before.results.findIndex(
@@ -5462,7 +5471,10 @@ test(
         ).toBeVisible();
         await why.getByRole("button", { name: "Close" }).click();
       }
-      await page.getByText("Refine", { exact: true }).click();
+      await page
+        .locator(".discovery:not(.guided-discovery)")
+        .getByText("Refine", { exact: true })
+        .click();
       await page.getByRole("radio", { name: "Supporter", exact: true }).click();
       await expect(page.getByText(/Role filter:/)).toBeVisible();
       assert.deepEqual(
@@ -5479,6 +5491,637 @@ test(
         JSON.stringify(observations, null, 2),
       );
       console.log(`Mechanical impact observations and screenshots: ${suite}`);
+    } finally {
+      await app.close().catch(() => undefined);
+    }
+  },
+);
+
+test(
+  "real desktop: Mechanical discovery uses general envelope and preserves Current Profiles",
+  { timeout: 180_000 },
+  async () => {
+    const data = join(suite, "mechanical-discovery");
+    await mkdir(data, { recursive: true });
+    const importer = spawn(
+      join(root, "target/debug/persistence.exe"),
+      [
+        "apply-package",
+        join(data, "catalogue.sqlite"),
+        "catalogue.json",
+        join(root, "data/intake/package"),
+      ],
+      { cwd: root, stdio: ["ignore", "pipe", "pipe"] },
+    );
+    let output = "";
+    importer.stdout.on("data", (b) => {
+      output += b;
+    });
+    importer.stderr.on("data", (b) => {
+      output += b;
+    });
+    const [code] = await once(importer, "exit");
+    assert.equal(code, 0, output);
+    const app = await start(data, "mechanical-discovery");
+    try {
+      const page = app.page;
+      const ipc = (command, args) =>
+        page.evaluate(
+          ({ command, args }) =>
+            window.__TAURI_INTERNALS__.invoke(command, args),
+          { command, args },
+        );
+      const dbBefore = await readFile(join(data, "catalogue.sqlite"));
+      const userBefore = await readFile(join(data, "user-data.sqlite"));
+      const legacyRequest = {
+        profiles: ["TANKING"],
+        min_band: "MINOR",
+        tier: "BASE",
+        lens: null,
+        stage: "MAX",
+        kind: "NINJA",
+      };
+      const before = await ipc("discover_strategic_profiles", {
+        request: legacyRequest,
+      });
+      const request = {
+        profiles: ["TANKING"],
+        min_band: "HIGH",
+        impact: "SELF_ONLY",
+        role: "ALL",
+        stage: "MAX",
+        layer: null,
+      };
+      const coldStart = performance.now();
+      const tank = await ipc("discover_mechanical_impact", { request });
+      const coldMs = performance.now() - coldStart;
+      assert.ok(tank.cards.some((c) => c.entity.name === "Shodai Hokage"));
+      assert.ok(!tank.cards.some((c) => c.entity.name === "Jugo Sage"));
+      const cc = await ipc("discover_mechanical_impact", {
+        request: {
+          ...request,
+          profiles: ["ANTI_CONTROL"],
+          impact: "ANY",
+          min_band: "MODERATE",
+        },
+      });
+      assert.ok(cc.cards.some((c) => c.entity.name === "Hyūga Neji"));
+      const and = await ipc("discover_mechanical_impact", {
+        request: {
+          ...request,
+          profiles: ["TANKING", "ANTI_CONTROL"],
+          impact: "ANY",
+        },
+      });
+      assert.ok(!and.cards.some((c) => c.entity.name === "Jugo Sage"));
+      const observations = [];
+      for (const name of [
+        "Shodai Hokage",
+        "Uchiha Madara (Moon's Eye)",
+        "Orochimaru (Akatsuki)",
+        "Awakened Mitsuki",
+        "Sakon Ukon",
+        "Utakata",
+        "Jugo Sage",
+        "Hyūga Neji",
+        "Otsutsuki Jigen",
+        "Kakashi (Kamui)",
+        "Karin (Guyver)",
+      ]) {
+        const card = before.results.find((c) => c.entity.name === name);
+        assert.ok(card, name);
+        const started = performance.now();
+        const e = await ipc("explain_mechanical_impact", {
+          id: card.entity.id,
+          stage: card.stage,
+          request,
+        });
+        const ms = performance.now() - started;
+        const best = (side, metric) =>
+          Math.max(
+            ...e.witnesses
+              .filter((w) => w.side === side)
+              .flatMap((w) =>
+                w.values
+                  .filter((v) => v.metric === metric)
+                  .map((v) => v.general_floor),
+              ),
+          );
+        if (name === "Shodai Hokage") {
+          assert.equal(best("SELF_ONLY", "DEFENSIVE_DR_AIR"), 140);
+          assert.equal(best("ALLIES", "DEFENSIVE_DR_AIR"), 70);
+        }
+        if (name === "Uchiha Madara (Moon's Eye)")
+          assert.equal(best("SELF_ONLY", "ANTI_CONTROL"), 70);
+        if (name === "Awakened Mitsuki") {
+          assert.equal(best("SELF_ONLY", "ENEMY_ATTACK"), 30);
+          assert.ok(
+            e.witnesses.some((w) =>
+              w.values.some(
+                (v) => v.metric === "ENEMY_ATTACK" && v.matchup_max === 40,
+              ),
+            ),
+          );
+        }
+        if (name === "Sakon Ukon") {
+          assert.equal(best("SELF_ONLY", "ENEMY_ATTACK"), 0);
+          assert.equal(best("SELF_ONLY", "ANTI_CONTROL"), 0);
+          for (const env of e.envelopes)
+            for (const s of env.scenarios)
+              assert.ok(
+                !(
+                  s.impact.anti_control.value > 0 &&
+                  s.impact.attack_defense.components.some(
+                    (p) => e.atoms[p.atom].value === -50,
+                  )
+                ),
+              );
+        }
+        if (name === "Utakata") {
+          assert.equal(best("SELF_ONLY", "ANTI_CONTROL"), 30);
+          assert.equal(best("ALLIES", "ANTI_CONTROL"), 30);
+        }
+        observations.push({
+          name,
+          ipc_ms: ms,
+          payload_bytes: Buffer.byteLength(JSON.stringify(e)),
+          projection_ms: e.projection_ms,
+          ally_ms: e.ally_resolution_ms,
+          examined: e.real_recipient_contexts_examined,
+          projected: e.contexts_projected,
+          payload_groups: e.witnesses.length,
+          opponent_classes: e.envelopes.map((env) => env.universe),
+          witnesses: e.witnesses,
+        });
+      }
+      const populations = await ipc("get_mechanical_populations");
+      assert.equal(populations.length, 22);
+      assert.ok(populations.every((p) => p.stats.universe === 81));
+      const counts = [];
+      for (const profile of ["TANKING", "DAMAGE", "ANTI_CONTROL"])
+        for (const impact of ["ANY", "SELF_ONLY", "ALLIES", "SELF_AND_ALLIES"])
+          for (const minimum of ["MODERATE", "HIGH"]) {
+            const r = await ipc("discover_mechanical_impact", {
+              request: {
+                ...request,
+                profiles: [profile],
+                impact,
+                min_band: minimum,
+              },
+            });
+            counts.push({
+              profile,
+              impact,
+              minimum,
+              count: r.total,
+              query_ms: r.query_ms,
+              payload_bytes: Buffer.byteLength(JSON.stringify(r)),
+            });
+          }
+      assert.deepEqual(
+        await ipc("discover_strategic_profiles", { request: legacyRequest }),
+        before,
+      );
+      await page
+        .getByRole("navigation", { name: "LIBRARY" })
+        .getByRole("button", { name: /Guided Discovery/ })
+        .click();
+      await expect(
+        page.getByRole("button", { name: "Mechanical Impact", exact: true }),
+      ).toHaveAttribute("aria-pressed", "true");
+      // Native wheel scrolling, not scrollIntoView alone: clipped overflow can still
+      // pass programmatic locator scrolling while users cannot reach the pager.
+      await page.setViewportSize({ width: 1280, height: 640 });
+      await page
+        .getByRole("button", { name: "Self + Allies", exact: true })
+        .click();
+      await page.getByRole("checkbox", { name: "Damage", exact: true }).check();
+      await page
+        .getByRole("checkbox", { name: "Tanking", exact: true })
+        .uncheck();
+      await page
+        .getByRole("button", { name: "High or better", exact: true })
+        .click();
+      const scrollArea = page.getByRole("region", {
+        name: "Mechanical discovery scroll area",
+      });
+      await expect(scrollArea).toContainText("13 matches");
+      await scrollArea.focus();
+      await scrollArea.press("Control+Home");
+      await expect.poll(() => scrollArea.evaluate((e) => e.scrollTop)).toBe(0);
+      const scrollBox = await scrollArea.boundingBox();
+      assert.ok(scrollBox);
+      assert.ok(scrollBox.height < 640);
+      await page.mouse.move(
+        scrollBox.x + 8,
+        scrollBox.y + scrollBox.height - 40,
+      );
+      // WebView2 may clamp a single giant wheel delta to one native notch.
+      // Send ordinary notches until the real scroll container reaches its end.
+      for (let notch = 0; notch < 100; notch++) {
+        const position = await scrollArea.evaluate((e) => ({
+          top: e.scrollTop,
+          maximum: e.scrollHeight - e.clientHeight,
+        }));
+        assert.ok(position.maximum > 0);
+        if (position.top >= position.maximum - 2) break;
+        await page.mouse.wheel(0, 120);
+        await expect
+          .poll(() => scrollArea.evaluate((e) => e.scrollTop))
+          .toBeGreaterThan(position.top);
+      }
+      const shortPager = page.getByRole("navigation", {
+        name: "Mechanical result pages",
+      });
+      await expect(shortPager).toBeInViewport();
+      await expect(shortPager).toContainText("Page 1 / 2");
+      await shortPager.getByRole("button", { name: "Next" }).click();
+      await expect(shortPager).toContainText("Page 2 / 2");
+      await expect(scrollArea.locator(".gd-card")).toHaveCount(5);
+      await page.screenshot({
+        path: join(suite, "mechanical-scroll-page-two.png"),
+        fullPage: false,
+      });
+      await shortPager.getByRole("button", { name: "Previous" }).click();
+      await expect(scrollArea.locator(".gd-card")).toHaveCount(8);
+      await scrollArea.focus();
+      await scrollArea.press("Control+Home");
+      await page.setViewportSize({ width: 1280, height: 850 });
+      await page
+        .getByRole("checkbox", { name: "Tanking", exact: true })
+        .check();
+      await page
+        .getByRole("checkbox", { name: "Damage", exact: true })
+        .uncheck();
+      await page.getByRole("button", { name: "Self", exact: true }).click();
+      await page
+        .getByRole("button", { name: "High or better", exact: true })
+        .click();
+      await expect(
+        page.getByRole("region", { name: "Mechanical Impact discovery" }),
+      ).toContainText("25 matches");
+      await page.screenshot({
+        path: join(suite, "mechanical-discovery-search.png"),
+        fullPage: false,
+      });
+      const position = tank.cards.findIndex(
+        (c) => c.entity.name === "Shodai Hokage",
+      );
+      const pager = page.getByRole("navigation", {
+        name: "Mechanical result pages",
+      });
+      for (let p = 0; p < Math.floor(position / 8); p++)
+        await pager.getByRole("button", { name: "Next" }).click();
+      await page
+        .getByRole("button", { name: "Why? Shodai Hokage", exact: true })
+        .click();
+      const why = page.getByRole("article", {
+        name: "Mechanical Why Shodai Hokage",
+      });
+      await expect(why).toContainText("General floor");
+      await expect(why).toContainText("+140");
+      await page.screenshot({
+        path: join(suite, "mechanical-discovery-shodai-why.png"),
+        fullPage: false,
+      });
+      await why.getByRole("button", { name: "Close Why?" }).click();
+      await page.getByLabel("Role", { exact: true }).selectOption("SUPPORTER");
+      await expect(
+        page.getByRole("region", { name: "Mechanical Impact discovery" }),
+      ).toContainText("evaluated Ninjas");
+      await page.getByLabel("Role", { exact: true }).selectOption("ALL");
+      await page.getByRole("button", { name: "Any", exact: true }).click();
+      await page
+        .getByRole("checkbox", { name: "Anti-Control", exact: true })
+        .check();
+      const mechanicalResults = page.getByRole("region", {
+        name: "Mechanical Impact discovery",
+      });
+      await expect(mechanicalResults).toContainText("8 matches");
+      const period = {
+        from: { year: 2025, month: 1 },
+        through: { year: 2026, month: 10 },
+      };
+      const cohortRequest = {
+        ...request,
+        profiles: ["TANKING"],
+        impact: "ANY",
+        release_period: period,
+        benchmark: "SELECTED_PERIOD",
+      };
+      const cohortStart = performance.now();
+      const cohort = await ipc("discover_mechanical_impact", {
+        request: cohortRequest,
+      });
+      const cohortMs = performance.now() - cohortStart;
+      const cohortAgain = await ipc("discover_mechanical_impact", {
+        request: cohortRequest,
+      });
+      assert.equal(
+        cohort.scope.reference_build_ms,
+        cohortAgain.scope.reference_build_ms,
+      );
+      assert.equal(cohort.scope.reference_ninjas, cohort.scope.eligible_ninjas);
+      const periodPopulations = await ipc("get_mechanical_populations", {
+        request: cohortRequest,
+      });
+      assert.equal(periodPopulations.length, 22);
+      assert.ok(
+        periodPopulations.every(
+          (p) => p.rows.length === cohort.scope.reference_ninjas,
+        ),
+      );
+      await page
+        .getByRole("checkbox", { name: "Anti-Control", exact: true })
+        .uncheck();
+      await page
+        .getByLabel("Release year", { exact: true })
+        .selectOption("2025");
+      await expect(mechanicalResults.getByRole("note")).toContainText(
+        "Benchmark: Full catalogue",
+      );
+      await page
+        .getByLabel("Benchmark", { exact: true })
+        .selectOption("SELECTED_PERIOD");
+      await expect(mechanicalResults.getByRole("note")).toContainText(
+        `· ${cohort.scope.reference_ninjas} Ninjas · MAX reference`,
+      );
+      await expect(mechanicalResults.getByRole("status")).toContainText(
+        `${cohort.total} matches`,
+      );
+      if (cohort.total > 0) {
+        await mechanicalResults
+          .getByRole("button", { name: /^Why\?/ })
+          .first()
+          .click();
+        const datedWhy = page
+          .getByRole("region", { name: "Mechanical explanation" })
+          .getByRole("article");
+        await expect(datedWhy.getByRole("note")).toContainText(
+          "Selected period",
+        );
+        await page.screenshot({
+          path: join(suite, "mechanical-period-benchmark.png"),
+          fullPage: false,
+        });
+        await datedWhy.getByRole("button", { name: "Close Why?" }).click();
+      }
+      await page
+        .getByLabel("Release year", { exact: true })
+        .selectOption("ALL");
+      await page
+        .getByRole("checkbox", { name: "Anti-Control", exact: true })
+        .check();
+      await expect(mechanicalResults.getByRole("status")).toContainText(
+        "8 matches",
+      );
+      await mechanicalResults.getByRole("status").scrollIntoViewIfNeeded();
+      await page.screenshot({
+        path: join(suite, "mechanical-impact-comparison.png"),
+        fullPage: false,
+      });
+      await mechanicalResults
+        .locator(".gd-card")
+        .first()
+        .scrollIntoViewIfNeeded();
+      await page.screenshot({
+        path: join(suite, "mechanical-impact-result-cards.png"),
+        fullPage: false,
+      });
+      await page
+        .getByRole("button", { name: "Current Profiles", exact: true })
+        .click();
+      await page.getByRole("button", { name: "Tanking", exact: true }).click();
+      await page
+        .getByRole("button", { name: "Anti-Control", exact: true })
+        .click();
+      await page
+        .getByRole("radio", { name: "High or better", exact: true })
+        .click();
+      const legacyPane = page.getByRole("region", {
+        name: "Guided Discovery",
+        exact: true,
+      });
+      await expect(legacyPane.locator(".gd-card").first()).toBeVisible();
+      await expect(legacyPane).not.toContainText(
+        "Comparing with the catalogue",
+      );
+      await page.screenshot({
+        path: join(suite, "current-profiles-comparison.png"),
+        fullPage: false,
+      });
+      const legacyResultNames = await legacyPane
+        .locator(".gd-card-title strong")
+        .allTextContents();
+      assert.deepEqual(legacyResultNames.sort(), ["Jugo Sage", "Utakata"]);
+      await legacyPane.locator(".gd-card").first().scrollIntoViewIfNeeded();
+      await page.screenshot({
+        path: join(suite, "current-profiles-result-cards.png"),
+        fullPage: false,
+      });
+      await page
+        .getByRole("button", { name: "Mechanical Impact", exact: true })
+        .click();
+      await expect(page.getByLabel("Role", { exact: true })).toHaveValue("ALL");
+      await page.getByRole("radio", { name: "Equipment", exact: true }).click();
+      await expect(
+        page.getByRole("button", { name: "Mechanical Impact", exact: true }),
+      ).toBeDisabled();
+      await page
+        .getByRole("radio", { name: "Accessories", exact: true })
+        .click();
+      await expect(
+        page.getByRole("button", { name: "Mechanical Impact", exact: true }),
+      ).toBeDisabled();
+      await page.getByRole("radio", { name: "Ninjas", exact: true }).click();
+      await expect(
+        page.getByRole("button", { name: "Mechanical Impact", exact: true }),
+      ).toHaveAttribute("aria-pressed", "true");
+      await expect(mechanicalResults.getByRole("status")).toContainText(
+        "8 matches",
+      );
+      const flexibleRequest = {
+        ...request,
+        profiles: ["TANKING", "ANTI_CONTROL"],
+        impact: "SELF_AND_ALLIES",
+        layer: "ATTACK_DEFENSE",
+        match_count: null,
+      };
+      const flexible = [];
+      for (const k of [null, 3, 2, 1]) {
+        const r = await ipc("discover_mechanical_impact", {
+          request: { ...flexibleRequest, match_count: k },
+        });
+        assert.ok(
+          r.cards.every(
+            (c) =>
+              c.fulfillment.present === 4 &&
+              c.fulfillment.met >= c.fulfillment.required,
+          ),
+        );
+        flexible.push({
+          match_count: k,
+          total: r.total,
+          query_ms: r.query_ms,
+          cards: r.cards,
+        });
+      }
+      assert.deepEqual(
+        flexible.map((r) => r.total),
+        [0, 2, 10, 20],
+      );
+      await page
+        .getByLabel("Layer", { exact: true })
+        .selectOption("ATTACK_DEFENSE");
+      await page
+        .getByRole("button", { name: "Self + Allies", exact: true })
+        .click();
+      await expect(scrollArea.getByRole("status")).toContainText("0 matches");
+      await expect(page.getByLabel("Match", { exact: true })).toHaveValue(
+        "ALL",
+      );
+      await page.getByLabel("Match", { exact: true }).selectOption("3");
+      await expect(scrollArea.getByRole("status")).toContainText("2 matches");
+      const madaraCard = scrollArea.locator(".gd-card").filter({
+        has: page.getByRole("heading", {
+          name: "Uchiha Madara (Moon's Eye)",
+          exact: true,
+        }),
+      });
+      await expect(madaraCard).toContainText(
+        "3/4 at High+ · 4/4 contributions present",
+      );
+      await expect(madaraCard).toContainText(
+        "Below minimum: Ally Anti-Control (Moderate)",
+      );
+      await expect(madaraCard).toContainText("Self Tanking — High");
+      await expect(madaraCard).toContainText("Self Anti-Control — High");
+      await expect(madaraCard).toContainText("Ally Tanking — High");
+      await expect(madaraCard).toContainText("Ally Anti-Control — Moderate");
+      await expect(madaraCard).toContainText("#1 / 38 Supports");
+      await madaraCard.getByRole("button", { name: /Why\?/ }).click();
+      const flexibleWhy = page.getByRole("article", {
+        name: "Mechanical Why Uchiha Madara (Moon's Eye)",
+        exact: true,
+      });
+      await expect(flexibleWhy).toContainText(
+        "3/4 at High+ · 4/4 contributions present",
+      );
+      await page.screenshot({
+        path: join(suite, "mechanical-match-three-madara.png"),
+        fullPage: false,
+      });
+      await flexibleWhy.getByRole("button", { name: "Close Why?" }).click();
+      await page.getByLabel("Match", { exact: true }).selectOption("2");
+      await expect(scrollArea.getByRole("status")).toContainText("10 matches");
+      await page.getByLabel("Match", { exact: true }).selectOption("1");
+      await expect(scrollArea.getByRole("status")).toContainText("20 matches");
+      await page.getByLabel("Match", { exact: true }).selectOption("ALL");
+      await page
+        .getByRole("button", { name: "Moderate or better", exact: true })
+        .click();
+      await expect(scrollArea.getByRole("status")).toContainText("5 matches");
+      const moderateOrder = await scrollArea
+        .locator(".gd-card-title h3")
+        .allTextContents();
+      assert.deepEqual(moderateOrder.slice(0, 4), [
+        "Hashirama-Madara",
+        "Kakashi (Kamui)",
+        "Hinata (Soccer Star)",
+        "Sasuke (Taka)",
+      ]);
+      await scrollArea.focus();
+      await scrollArea.press("Control+Home");
+      await page.screenshot({
+        path: join(suite, "mechanical-match-moderate-order.png"),
+        fullPage: false,
+      });
+      await page.getByRole("checkbox", { name: "Damage", exact: true }).check();
+      await expect(
+        page
+          .getByLabel("Match", { exact: true })
+          .getByRole("option", { name: "All (6)", exact: true }),
+      ).toHaveCount(1);
+      await page.getByLabel("Match", { exact: true }).selectOption("5");
+      await page.getByRole("button", { name: "Self", exact: true }).click();
+      await expect(page.getByLabel("Match", { exact: true })).toHaveValue(
+        "ALL",
+      );
+      await page
+        .getByRole("checkbox", { name: "Damage", exact: true })
+        .uncheck();
+      await page
+        .getByRole("button", { name: "Very high or better", exact: true })
+        .click();
+      await expect(scrollArea.getByRole("status")).toContainText("1 matches");
+      await page
+        .getByRole("checkbox", { name: "Anti-Control", exact: true })
+        .uncheck();
+      await page.getByRole("button", { name: "Allies", exact: true }).click();
+      await expect(scrollArea.getByRole("status")).toContainText("2 matches");
+      const orochimaruCard = scrollArea.locator(".gd-card").filter({
+        has: page.getByRole("heading", {
+          name: "Orochimaru (Akatsuki)",
+          exact: true,
+        }),
+      });
+      await expect(orochimaruCard).toContainText("Ally Tanking — Very high");
+      await expect(orochimaruCard).toContainText("Physical DEF +50");
+      await expect(orochimaruCard).toContainText("Enemy ATK suppression +35");
+      await expect(scrollArea).not.toContainText("Sakon Ukon");
+      await orochimaruCard.getByRole("button", { name: /Why\?/ }).click();
+      const vectorWhy = page.getByRole("article", {
+        name: "Mechanical Why Orochimaru (Akatsuki)",
+        exact: true,
+      });
+      await expect(vectorWhy).toContainText(
+        "both High+ give at least Very High",
+      );
+      await expect(vectorWhy).toContainText("Physical DEF +50 nominal (High)");
+      await expect(vectorWhy).toContainText(
+        "Enemy ATK suppression +35 nominal (High)",
+      );
+      await page.screenshot({
+        path: join(suite, "mechanical-vector-orochimaru.png"),
+        fullPage: false,
+      });
+      await writeFile(
+        join(suite, "mechanical-match-observations.json"),
+        JSON.stringify({ flexible, moderate_order: moderateOrder }, null, 2),
+      );
+      assert.deepEqual(
+        await readFile(join(data, "catalogue.sqlite")),
+        dbBefore,
+      );
+      assert.deepEqual(
+        await readFile(join(data, "user-data.sqlite")),
+        userBefore,
+      );
+      assert.deepEqual(app.errors, []);
+      await writeFile(
+        join(suite, "mechanical-discovery-observations.json"),
+        JSON.stringify(
+          {
+            cold_ipc_ms: coldMs,
+            cold_index_ms: tank.index_build_ms,
+            cold_query_ms: tank.query_ms,
+            legacy_visible_result_names: legacyResultNames,
+            cohort: {
+              scope: cohort.scope,
+              ipc_ms: cohortMs,
+              query_ms: cohort.query_ms,
+              warm_query_ms: cohortAgain.query_ms,
+              total: cohort.total,
+            },
+            counts,
+            populations,
+            observations,
+          },
+          null,
+          2,
+        ),
+      );
+      console.log(`Mechanical discovery observations: ${suite}`);
     } finally {
       await app.close().catch(() => undefined);
     }

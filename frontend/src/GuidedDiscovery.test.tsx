@@ -647,6 +647,7 @@ describe("Guided Discovery in the application", () => {
     await user.click(
       await screen.findByRole("button", { name: /Try Guided Discovery/ }),
     );
+    await user.click(screen.getByRole("button", { name: "Current Profiles" }));
     expect(
       await screen.findByRole("heading", { name: "Guided Discovery" }),
     ).toBeVisible();
@@ -663,6 +664,7 @@ describe("Guided Discovery in the application", () => {
     await user.click(
       within(library).getByRole("button", { name: /Guided Discovery/ }),
     );
+    await user.click(screen.getByRole("button", { name: "Current Profiles" }));
     expect(await screen.findByText("Hashirama-Madara")).toBeVisible();
     expect(requests.length).toBe(before);
     expect(

@@ -75,6 +75,154 @@ fn run(p: &NinjaImpactProjector, r: &ImpactRequest) -> ContextImpact {
     p.project(r).unwrap().contexts.remove(0)
 }
 
+fn envelope(effects: Vec<Value>) -> GeneralOpponentEnvelope {
+    projector(effects)
+        .general_envelope(&request(fixed(Nature::None), None))
+        .unwrap()
+}
+fn envelope_value(e: &GeneralOpponentEnvelope) -> &EnvelopeValue {
+    e.values
+        .iter()
+        .find(|v| v.metric == ImpactMetric::DrAirDefensive)
+        .unwrap()
+}
+#[test]
+fn opponent_universal_and_exhaustive_role_partition_have_exact_floors() {
+    let universal = envelope(vec![effect("all", enemy(), "stat:damage_rate", -35.)]);
+    assert_eq!(envelope_value(&universal).general_floor, 35.);
+    let effects = [("VANGUARD", 30.), ("ASSAULTER", 30.), ("SUPPORT", 40.)]
+        .into_iter()
+        .map(|(r, n)| {
+            effect(
+                r,
+                json!({"side":"ENEMY","selection":"ALL","roles":[r]}),
+                "stat:damage_rate",
+                -n,
+            )
+        })
+        .collect();
+    let e = envelope(effects);
+    let v = envelope_value(&e);
+    assert_eq!((v.general_floor, v.matchup_max), (30., 40.));
+    assert_eq!(e.universe.logical_contexts, 3);
+    assert_eq!(
+        e.scenarios[v.maximum_scenarios[0]]
+            .impact
+            .context
+            .opponent
+            .as_ref()
+            .unwrap()
+            .role,
+        NinjaRole::Support
+    );
+}
+#[test]
+fn opponent_partial_nature_never_becomes_general_or_combines_incompatible_natures() {
+    let fire = json!({"side":"ENEMY","selection":"ALL","natures":["FIRE"]});
+    let wind = json!({"side":"ENEMY","selection":"ALL","natures":["WIND"]});
+    let e = envelope(vec![
+        effect("fire", fire.clone(), "stat:damage_rate", -50.),
+        effect("wind", wind, "stat:damage_rate", -30.),
+    ]);
+    assert_eq!(
+        (
+            envelope_value(&e).general_floor,
+            envelope_value(&e).matchup_max
+        ),
+        (0., 50.)
+    );
+    assert!(
+        e.scenarios
+            .iter()
+            .all(|s| s.impact.mitigation.dr_air.value <= 50.)
+    );
+    let e = envelope(vec![
+        effect("all", enemy(), "stat:damage_rate", -20.),
+        effect("fire", fire, "stat:damage_rate", -30.),
+    ]);
+    assert_eq!(
+        (
+            envelope_value(&e).general_floor,
+            envelope_value(&e).matchup_max
+        ),
+        (20., 50.)
+    );
+}
+#[test]
+fn opponent_gender_groups_identity_main_and_coverage_gaps_are_not_universal() {
+    for selector in [
+        json!({"genders":["MALE"]}),
+        json!({"character_group_ids":["group:a"]}),
+        json!({"character_ids":["ninja:only"]}),
+        json!({"is_main_character":true}),
+        json!({"roles":["VANGUARD","ASSAULTER"]}),
+    ] {
+        let mut target = enemy();
+        for (k, v) in selector.as_object().unwrap() {
+            target[k] = v.clone();
+        }
+        let e = envelope(vec![effect("limited", target, "stat:damage_rate", -30.)]);
+        assert_eq!(
+            (
+                envelope_value(&e).general_floor,
+                envelope_value(&e).matchup_max
+            ),
+            (0., 30.)
+        );
+    }
+    let e = envelope(vec![
+        effect(
+            "male",
+            json!({"side":"ENEMY","selection":"ALL","genders":["MALE"]}),
+            "stat:damage_rate",
+            -30.,
+        ),
+        effect(
+            "female",
+            json!({"side":"ENEMY","selection":"ALL","genders":["FEMALE"]}),
+            "stat:damage_rate",
+            -30.,
+        ),
+    ]);
+    // Unspecified gender is allowed by Actor. Two named genders alone do not certify all Actors.
+    assert_eq!(envelope_value(&e).general_floor, 0.);
+}
+#[test]
+fn opponent_envelope_keeps_debits_operations_and_full_provenance() {
+    let e = envelope(vec![
+        effect("all", enemy(), "stat:damage_rate", -35.),
+        effect(
+            "fire-debit",
+            json!({"side":"ENEMY","selection":"ALL","natures":["FIRE"]}),
+            "stat:damage_rate",
+            15.,
+        ),
+    ]);
+    let v = envelope_value(&e);
+    assert_eq!((v.general_floor, v.matchup_max), (20., 35.));
+    let c = &e.scenarios[v.floor_scenarios[0]].impact;
+    assert!(
+        c.mitigation
+            .dr_air
+            .parts
+            .iter()
+            .any(|p| p.signed_shift == -15. && p.atom.provenance.effect_id.0 == "fire-debit")
+    );
+    let mut unsupported = effect("multiply", enemy(), "stat:damage_rate", -50.);
+    unsupported["actions"][0]["operation"] = json!("MULTIPLY_CURRENT");
+    let e = envelope(vec![unsupported]);
+    assert_eq!(envelope_value(&e).general_floor, 0.);
+    assert!(!e.scenarios[0].impact.excluded.is_empty());
+}
+#[test]
+fn general_envelope_refuses_optimizing_nature_inside_enemy_minimum() {
+    assert!(
+        projector(vec![])
+            .general_envelope(&request(ImpactNaturePolicy::BestCompatible, None))
+            .is_err()
+    );
+}
+
 #[test]
 fn dr_air_and_final_damage_keep_signed_breakdown_in_one_context() {
     let p = projector(vec![

@@ -82,6 +82,31 @@ impl NinjaImpactProjector {
     pub fn source_role(&self) -> NinjaRole {
         self.source.role
     }
+    pub(super) fn source_actor(&self) -> Actor {
+        self.source.clone()
+    }
+    pub(super) fn enemy_selectors(&self, tier: super::super::Tier) -> Vec<TargetSelector> {
+        self.atoms
+            .iter()
+            .filter(|a| {
+                tier.admits(a.availability.level)
+                    && matches!(
+                        a.availability.level,
+                        AvailabilityLevel::Static | AvailabilityLevel::Formation
+                    )
+                    && a.unit.class() == UnitClass::NinjaTalent
+            })
+            .map(|a| &a.recipients.selector)
+            .filter(|s| {
+                s.side == Side::Enemy
+                    && s.extra.is_empty()
+                    && s.selection == Selection::All
+                    && s.quantity.is_none()
+                    && s.ranking_key.is_none()
+            })
+            .cloned()
+            .collect()
+    }
 
     pub fn project(&self, request: &ImpactRequest) -> Result<StrategicImpactProjection> {
         self.project_inner(request, None)

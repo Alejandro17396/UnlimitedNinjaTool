@@ -46,7 +46,8 @@ import {
   useNinjaGenerator,
 } from "./NinjaGenerator";
 import { EntityDetailView, Sections } from "./EntityDetailView";
-import { GuidedDiscovery, emptyDiscoverySession } from "./GuidedDiscovery";
+import { emptyDiscoverySession } from "./GuidedDiscovery";
+import { DiscoveryEvaluation as GuidedDiscovery } from "./DiscoveryEvaluation";
 import { Media } from "./Media";
 
 const categories: Category[] = ["Ninjas", "Equipment", "Accessories"];

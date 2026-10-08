@@ -17,6 +17,7 @@ pub mod equipment_build;
 pub mod equipment_generator;
 pub mod formation;
 pub mod issue;
+pub mod mechanical_discovery;
 pub mod mechanics;
 pub mod ninja_build;
 pub mod ninja_filter;

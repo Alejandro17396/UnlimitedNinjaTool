@@ -795,7 +795,9 @@ export function GuidedDiscovery({
   update,
   onOpenInLibrary,
   onAdvancedFilters,
+  hideKind = false,
 }: {
+  hideKind?: boolean;
   session: DiscoverySession;
   update: (patch: Partial<DiscoverySession>) => void;
   onOpenInLibrary: (category: Category, id: string) => void;
@@ -966,34 +968,38 @@ export function GuidedDiscovery({
             </span>
           ))}
         </fieldset>
-        <div className="gd-choice">
-          <span className="gd-choice-label">{t("dscKind")}</span>
-          <div
-            role="radiogroup"
-            aria-label={t("dscKind")}
-            className="gd-kinds gd-segmented"
-          >
-            {options.kinds.map((k) => {
-              const count = response?.counts.find((c) => c.kind === k)?.matches;
-              return (
-                <button
-                  key={k}
-                  type="button"
-                  role="radio"
-                  aria-checked={kind === k}
-                  onClick={() =>
-                    // Another kind is another list: its "Why?" starts closed.
-                    change(kind === k ? {} : { kind: k, selected: null })
-                  }
-                >
-                  {count === undefined
-                    ? kindLabel(k)
-                    : tf("dscKindCount", { label: kindLabel(k), count })}
-                </button>
-              );
-            })}
+        {!hideKind && (
+          <div className="gd-choice">
+            <span className="gd-choice-label">{t("dscKind")}</span>
+            <div
+              role="radiogroup"
+              aria-label={t("dscKind")}
+              className="gd-kinds gd-segmented"
+            >
+              {options.kinds.map((k) => {
+                const count = response?.counts.find(
+                  (c) => c.kind === k,
+                )?.matches;
+                return (
+                  <button
+                    key={k}
+                    type="button"
+                    role="radio"
+                    aria-checked={kind === k}
+                    onClick={() =>
+                      // Another kind is another list: its "Why?" starts closed.
+                      change(kind === k ? {} : { kind: k, selected: null })
+                    }
+                  >
+                    {count === undefined
+                      ? kindLabel(k)
+                      : tf("dscKindCount", { label: kindLabel(k), count })}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        )}
       </div>
       {profiles.includes("CONTROL") && (
         <small className="gd-choice-help">{t("dscProfileHelp_CONTROL")}</small>

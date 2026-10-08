@@ -481,11 +481,12 @@ struct EntityMeta {
 /// extracted on demand and kept (Current).
 pub struct DiscoveryIndex {
     identity: CatalogueIdentity,
-    snapshot: Arc<CatalogueSnapshot>,
+    pub(crate) snapshot: Arc<CatalogueSnapshot>,
     index: StrategicIndex,
     base: HashMap<ContentId, EntitySignals>,
     meta: HashMap<ContentId, EntityMeta>,
     at_stage: Mutex<HashMap<(String, String), Arc<EntitySignals>>>,
+    pub(crate) mechanical: Mutex<Option<Arc<crate::mechanical_discovery::MechanicalIndex>>>,
 }
 impl std::fmt::Debug for DiscoveryIndex {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -576,6 +577,7 @@ impl DiscoveryIndex {
             base,
             meta,
             at_stage: Mutex::new(HashMap::new()),
+            mechanical: Mutex::new(None),
         }
     }
     pub fn identity(&self) -> &CatalogueIdentity {
@@ -592,7 +594,11 @@ impl DiscoveryIndex {
         self.base.get(&max.entity.id).unwrap_or(max)
     }
     /// The signals of `id` at an exact stage (cached).
-    fn signals_at(&self, id: &ContentId, stage: &Stage) -> AppResult<Arc<EntitySignals>> {
+    pub(crate) fn signals_at(
+        &self,
+        id: &ContentId,
+        stage: &Stage,
+    ) -> AppResult<Arc<EntitySignals>> {
         let max = self
             .max_signals(id)
             .ok_or_else(|| format!("{id} is not in the strategic index"))?;
