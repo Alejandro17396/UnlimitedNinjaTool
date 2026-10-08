@@ -47,6 +47,8 @@ vi.mock("./ninjaGeneratorApi", async (original) => ({
   ninjaGeneratorApi: {
     options: vi.fn(),
     start: vi.fn(),
+    advance: vi.fn(),
+    cancel: vi.fn(async () => response),
     applyOrder: vi.fn(),
     families: vi.fn(),
     profiles: vi.fn(),
@@ -64,6 +66,22 @@ vi.mock("./NinjaResults", () => ({
 }));
 const exact = (value: string) => ({ status: "EXACT" as const, value });
 const work = { preparation: 0, states: 0, transitions: 0 };
+const runningProgress: NonNullable<NinjaSearch["progress"]> = {
+  status: "RUNNING",
+  total_contexts: 2,
+  pending_contexts: 1,
+  partial_contexts: 1,
+  completed_contexts: 0,
+  solved_contexts: 0,
+  unresolved_contexts: 0,
+  batches: 1,
+  statistics: {
+    relation_evaluations: 0,
+    relation_cache_hits: 0,
+    avoided_transitions: 0,
+    peak_live_units: 0,
+  },
+};
 const o: NinjaGeneratorOptions = {
   ninjas: [
     {
@@ -213,6 +231,8 @@ beforeEach(() => {
   vi.mocked(invoke).mockReset().mockResolvedValue([]);
   vi.mocked(ninjaGeneratorApi.options).mockResolvedValue(o);
   vi.mocked(ninjaGeneratorApi.start).mockResolvedValue(response);
+  vi.mocked(ninjaGeneratorApi.advance).mockReset();
+  vi.mocked(ninjaGeneratorApi.cancel).mockReset().mockResolvedValue(response);
   vi.mocked(ninjaGeneratorApi.families).mockResolvedValue([family]);
   vi.mocked(ninjaGeneratorApi.profiles).mockResolvedValue(profiles);
   vi.mocked(ninjaGeneratorApi.concrete).mockResolvedValue(concrete);
@@ -1655,4 +1675,277 @@ it("limits an order to four keys", async () => {
   for (let i = 0; i < 4; i++)
     await user.click(panel.getByRole("button", { name: "Add sort" }));
   expect(panel.getByRole("button", { name: "Add sort" })).toBeDisabled();
+});
+
+it("automatically advances exact batches and distinguishes pending contexts from no solutions", async () => {
+  let finish: (value: NinjaSearch) => void = () => {};
+  vi.mocked(ninjaGeneratorApi.start).mockResolvedValue({
+    ...response,
+    ninjas: [],
+    progress: runningProgress,
+  });
+  vi.mocked(ninjaGeneratorApi.advance).mockImplementation(
+    () =>
+      new Promise((resolve) => {
+        finish = resolve;
+      }),
+  );
+  render(<Harness />);
+  const user = userEvent.setup();
+  await user.click(
+    await screen.findByRole("button", { name: "Generate complete builds" }),
+  );
+  expect(await screen.findByText("Search in progress")).toBeVisible();
+  expect(
+    screen.getByText("No builds found yet. The search has not finished."),
+  ).toBeVisible();
+  expect(
+    screen.queryByText("No Ninjas with valid builds found for this query."),
+  ).not.toBeInTheDocument();
+  await waitFor(() =>
+    expect(ninjaGeneratorApi.advance).toHaveBeenCalledWith("s1"),
+  );
+  await act(async () =>
+    finish({
+      ...response,
+      progress: {
+        ...runningProgress,
+        status: "COMPLETE",
+        pending_contexts: 0,
+        partial_contexts: 0,
+        completed_contexts: 2,
+        solved_contexts: 2,
+      },
+    }),
+  );
+  expect(await screen.findByText("Search complete")).toBeVisible();
+  expect(
+    screen.queryByRole("button", { name: "Cancel search" }),
+  ).not.toBeInTheDocument();
+});
+
+it("cancel preserves certified families without declaring the identity complete and resume keeps the session", async () => {
+  let late: (value: NinjaSearch) => void = () => {};
+  const partial = {
+    ...response,
+    progress: {
+      ...runningProgress,
+      completed_contexts: 1,
+      solved_contexts: 1,
+      partial_contexts: 0,
+    },
+    ninjas: [
+      {
+        ...response.ninjas[0],
+        families: { status: "PENDING" as const, value: null },
+        concrete_builds: { status: "PENDING" as const, value: null },
+        found_families: "1",
+        found_concrete_builds: "42",
+      },
+    ],
+  };
+  vi.mocked(ninjaGeneratorApi.start).mockResolvedValue(partial);
+  vi.mocked(ninjaGeneratorApi.advance).mockImplementationOnce(
+    () =>
+      new Promise((resolve) => {
+        late = resolve;
+      }),
+  );
+  vi.mocked(ninjaGeneratorApi.cancel).mockResolvedValue({
+    ...partial,
+    progress: { ...partial.progress, status: "CANCELLED" },
+  });
+  render(<Harness />);
+  const user = userEvent.setup();
+  await user.click(
+    await screen.findByRole("button", { name: "Generate complete builds" }),
+  );
+  await waitFor(() => expect(ninjaGeneratorApi.advance).toHaveBeenCalled());
+  expect(
+    screen.getByText(
+      "Found so far: 1 families · 42 builds. Final counts are pending.",
+    ),
+  ).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Cancel search" }));
+  expect(
+    await screen.findByText("Search cancelled · partial results"),
+  ).toBeVisible();
+  await act(async () =>
+    late({ ...response, progress: { ...runningProgress, status: "COMPLETE" } }),
+  );
+  expect(screen.queryByText("Search complete")).not.toBeInTheDocument();
+  vi.mocked(ninjaGeneratorApi.advance).mockResolvedValueOnce({
+    ...response,
+    progress: {
+      ...runningProgress,
+      status: "COMPLETE",
+      pending_contexts: 0,
+      partial_contexts: 0,
+      completed_contexts: 2,
+      solved_contexts: 2,
+    },
+  });
+  await user.click(screen.getByRole("button", { name: "Resume search" }));
+  expect(await screen.findByText("Search complete")).toBeVisible();
+  expect(ninjaGeneratorApi.advance).toHaveBeenLastCalledWith("s1", true);
+  expect(ninjaGeneratorApi.start).toHaveBeenCalledTimes(1);
+});
+
+it("shows resource-limited results as incomplete with the specific reason", async () => {
+  vi.mocked(ninjaGeneratorApi.start).mockResolvedValue({
+    ...response,
+    reason: "Retained-state memory limit reached",
+    progress: {
+      ...runningProgress,
+      status: "INCOMPLETE",
+      pending_contexts: 0,
+      partial_contexts: 0,
+      completed_contexts: 1,
+      solved_contexts: 1,
+      unresolved_contexts: 1,
+    },
+  });
+  render(<Harness />);
+  const user = userEvent.setup();
+  await user.click(
+    await screen.findByRole("button", { name: "Generate complete builds" }),
+  );
+  expect(await screen.findByText("Search incomplete")).toBeVisible();
+  expect(screen.getByRole("alert")).toHaveTextContent(
+    "Retained-state memory limit reached",
+  );
+  expect(ninjaGeneratorApi.advance).not.toHaveBeenCalled();
+});
+
+it("a newer search rejects late batch responses from an older session", async () => {
+  let late: (value: NinjaSearch) => void = () => {};
+  vi.mocked(ninjaGeneratorApi.start)
+    .mockResolvedValueOnce({ ...response, progress: runningProgress })
+    .mockResolvedValueOnce({
+      ...response,
+      session_id: "s2",
+      progress: { ...runningProgress, status: "COMPLETE" },
+    });
+  vi.mocked(ninjaGeneratorApi.advance).mockImplementationOnce(
+    () =>
+      new Promise((resolve) => {
+        late = resolve;
+      }),
+  );
+  render(<Harness />);
+  const user = userEvent.setup();
+  await user.click(
+    await screen.findByRole("button", { name: "Generate complete builds" }),
+  );
+  await waitFor(() => expect(ninjaGeneratorApi.advance).toHaveBeenCalled());
+  await user.click(
+    screen.getByRole("button", { name: "Generate complete builds" }),
+  );
+  expect(await screen.findByText("Search complete")).toBeVisible();
+  await act(async () =>
+    late({ ...response, session_id: "s1", progress: runningProgress }),
+  );
+  expect(screen.queryByText("Search in progress")).not.toBeInTheDocument();
+  expect(ninjaGeneratorApi.advance).toHaveBeenCalledTimes(1);
+});
+
+it("an interrupted IPC batch parks the worker and exposes resume instead of a running label", async () => {
+  vi.mocked(ninjaGeneratorApi.start).mockResolvedValue({
+    ...response,
+    progress: runningProgress,
+  });
+  vi.mocked(ninjaGeneratorApi.advance).mockRejectedValue({
+    code: "IPC_INTERRUPTED",
+    message: "IPC interrupted",
+  });
+  vi.mocked(ninjaGeneratorApi.cancel).mockResolvedValue({
+    ...response,
+    progress: { ...runningProgress, status: "CANCELLED" },
+  });
+  render(<Harness />);
+  const user = userEvent.setup();
+  await user.click(
+    await screen.findByRole("button", { name: "Generate complete builds" }),
+  );
+  expect(
+    await screen.findByText("Search cancelled · partial results"),
+  ).toBeVisible();
+  expect(screen.getByRole("button", { name: "Resume search" })).toBeEnabled();
+  expect(screen.getByRole("alert")).toHaveTextContent("IPC interrupted");
+});
+
+it("a lost cancellation response leaves the search incomplete instead of falsely running", async () => {
+  vi.mocked(ninjaGeneratorApi.start).mockResolvedValue({
+    ...response,
+    progress: runningProgress,
+  });
+  vi.mocked(ninjaGeneratorApi.advance).mockImplementation(
+    () => new Promise(() => {}),
+  );
+  vi.mocked(ninjaGeneratorApi.cancel).mockRejectedValue({
+    code: "SESSION_EXPIRED",
+    message: "Session replaced",
+  });
+  render(<Harness />);
+  const user = userEvent.setup();
+  await user.click(
+    await screen.findByRole("button", { name: "Generate complete builds" }),
+  );
+  await user.click(
+    await screen.findByRole("button", { name: "Cancel search" }),
+  );
+  expect(await screen.findByText("Search incomplete")).toBeVisible();
+  expect(screen.queryByText("Search in progress")).not.toBeInTheDocument();
+  expect(
+    screen
+      .getAllByRole("alert")
+      .some((el) => el.textContent?.includes("Session replaced")),
+  ).toBe(true);
+});
+
+it("exposes context failure reasons for a ninja that has no certified families to navigate", async () => {
+  const issue =
+    "This Ninja has no registered combat type; weapon compatibility cannot be certified";
+  vi.mocked(ninjaGeneratorApi.start).mockResolvedValue({
+    ...response,
+    ninjas: [
+      {
+        ...response.ninjas[0],
+        families: { status: "NOT_CERTIFIED", value: null },
+        concrete_builds: { status: "NOT_CERTIFIED", value: null },
+        found_families: "0",
+        found_concrete_builds: "0",
+      },
+    ],
+    preflight: [
+      {
+        context,
+        baseline: [],
+        baseline_satisfies: false,
+        residuals: [],
+        status: "NOT_CERTIFIED",
+        equipment_states: null,
+        accessory_states: null,
+        issue,
+      },
+    ],
+    progress: {
+      ...runningProgress,
+      status: "INCOMPLETE",
+      pending_contexts: 0,
+      partial_contexts: 0,
+      completed_contexts: 0,
+      unresolved_contexts: 1,
+    },
+  });
+  render(<Harness />);
+  const user = userEvent.setup();
+  await user.click(
+    await screen.findByRole("button", { name: "Generate complete builds" }),
+  );
+  await user.click(await screen.findByText("Ninjas with unresolved contexts"));
+  expect(screen.getByText(new RegExp(issue))).toBeVisible();
+  expect(
+    screen.queryByRole("button", { name: "View families" }),
+  ).not.toBeInTheDocument();
 });

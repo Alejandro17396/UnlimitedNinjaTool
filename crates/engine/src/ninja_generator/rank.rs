@@ -107,6 +107,7 @@ pub struct SortWork {
 pub(crate) struct SortBudget {
     limits: SortLimits,
     pub work: SortWork,
+    pub(super) execution: Option<Execution>,
 }
 impl SortBudget {
     fn exhausted() -> NinjaGeneratorError {
@@ -124,6 +125,9 @@ impl SortBudget {
         Ok(())
     }
     fn state(&mut self) -> Result<()> {
+        if let Some(e) = &self.execution {
+            e.step(None)?;
+        }
         self.work.states += 1;
         if self.work.states > self.limits.states {
             return Err(Self::exhausted());
@@ -131,6 +135,9 @@ impl SortBudget {
         Ok(())
     }
     fn transition(&mut self) -> Result<()> {
+        if let Some(e) = &self.execution {
+            e.step(None)?;
+        }
         self.work.transitions += 1;
         if self.work.transitions > self.limits.transitions {
             return Err(Self::exhausted());
@@ -138,6 +145,9 @@ impl SortBudget {
         Ok(())
     }
     fn candidate(&mut self, plan: &RankPlan) -> Result<()> {
+        if let Some(e) = &self.execution {
+            e.step(None)?;
+        }
         self.work.candidates += 1;
         if self.work.candidates > self.limits.candidates {
             return Err(Self::exhausted());
@@ -446,6 +456,7 @@ impl SortRun {
             budget: SortBudget {
                 limits,
                 work: SortWork::default(),
+                execution: None,
             },
             failed: None,
             keyed: BTreeMap::new(),

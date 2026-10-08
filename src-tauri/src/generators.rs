@@ -138,7 +138,7 @@ pub async fn start_ninja_search(
         let resolved = with_collections_if(&u, needs_collections, |repository| {
             application::ninja_generator::resolve_query(&snapshot, repository, q)
         })?;
-        application::ninja_generator::start_resolved_sorted(
+        application::ninja_generator::start_progressive(
             &g.0.ninja,
             snapshot,
             resolved,
@@ -158,8 +158,31 @@ pub async fn apply_ninja_order(
 ) -> Result<application::ninja_generator::SearchDto, ApiError> {
     let g = generators.inner().clone();
     heavy(move || {
-        application::ninja_generator::apply_order(&g.0.ninja, request)
+        application::ninja_generator::apply_order_progressive(&g.0.ninja, request)
             .map_err(ApiError::from_generator)
+    })
+    .await
+}
+/// Continue a frozen search for one bounded batch on the shared compute gate.
+#[tauri::command]
+pub async fn advance_ninja_search(
+    generators: tauri::State<'_, GeneratorState>,
+    request: application::ninja_generator::BatchRequest,
+) -> Result<application::ninja_generator::SearchDto, ApiError> {
+    let g = generators.inner().clone();
+    heavy(move || {
+        application::ninja_generator::advance(&g.0.ninja, request).map_err(ApiError::from_generator)
+    })
+    .await
+}
+#[tauri::command]
+pub async fn cancel_ninja_search(
+    generators: tauri::State<'_, GeneratorState>,
+    request: application::ninja_generator::CancelRequest,
+) -> Result<application::ninja_generator::SearchDto, ApiError> {
+    let g = generators.inner().clone();
+    heavy(move || {
+        application::ninja_generator::cancel(&g.0.ninja, request).map_err(ApiError::from_generator)
     })
     .await
 }

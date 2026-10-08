@@ -152,6 +152,8 @@ export interface NinjaResult {
   concrete_builds: CertifiedCount;
   eligible_contexts: number;
   baseline_satisfied_contexts: number;
+  found_families?: string;
+  found_concrete_builds?: string;
 }
 export interface Work {
   preparation: number;
@@ -194,6 +196,23 @@ export interface NinjaSearch {
   order?: NinjaOrder;
   /** With an applied order: what each identity is ordered by. */
   ranks?: Record<string, NinjaRank>;
+  progress?: {
+    status: "RUNNING" | "CANCELLED" | "COMPLETE" | "INCOMPLETE";
+    total_contexts: number;
+    pending_contexts: number;
+    partial_contexts: number;
+    completed_contexts: number;
+    solved_contexts: number;
+    unresolved_contexts: number;
+    batches: number;
+    statistics: {
+      relation_evaluations: number;
+      relation_cache_hits: number;
+      avoided_transitions: number;
+      peak_live_units: number;
+    };
+  };
+  reason?: string | null;
 }
 export interface BuildFamily {
   id: number;
@@ -259,6 +278,12 @@ export const ninjaGeneratorApi = {
   options: () => invoke<NinjaGeneratorOptions>("get_ninja_generator_options"),
   start: (query: NinjaQuery, sort: SortKey[] = []) =>
     invoke<NinjaSearch>("start_ninja_search", { request: { query, sort } }),
+  advance: (session_id: string, resume = false) =>
+    invoke<NinjaSearch>("advance_ninja_search", {
+      request: { session_id, resume },
+    }),
+  cancel: (session_id: string) =>
+    invoke<NinjaSearch>("cancel_ninja_search", { request: { session_id } }),
   /** The results of the current search in another order: it searches again over its frozen query. */
   applyOrder: (session_id: string, sort: SortKey[]) =>
     invoke<NinjaSearch>("apply_ninja_order", {

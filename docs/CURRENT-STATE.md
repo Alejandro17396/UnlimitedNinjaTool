@@ -1,5 +1,16 @@
 # Current state — start here
 
+**2026-10-08 — Ninja Generator exact progressive search accepted and closed.**
+User authorized safe equivalent-context reuse, resumable batches and explicit completeness.
+The original CC250/Attack50/Weaken40 query now certifies all 490 contexts and finds 15 ninjas;
+Jigen and Danzo each retain 18 families / 30,061,878 concrete builds. All 81 individual queries
+match All. No exceptions, approximation or changes to canonical acceptance rules.
+See [architecture, validation, performance and remaining limits](reports/2026-10-08-ninja-generator-progressive-search.md).
+User validated the manual test and authorized closure:
+`fix(generator): complete exact ninja searches in resumable batches` (resolve its hash with Git).
+Review executable: `target/debug/unlimited-ninja-desktop.exe`. Preserve the separate
+uncommitted EN/ES implementation; no unrelated backlog work is authorized.
+
 **2026-10-08 — ATK/DEF reference Current / Adjusted 25%, model v5, manually accepted.**
 User authorizes closure above v4 `9aebada`: `feat(strategy): add selectable ATK/DEF reference calibration`.
 Current remains default; accepting the selector does not make Adjusted the default calibration.

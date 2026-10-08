@@ -2,6 +2,7 @@
 //! visible structural refinement; all recovery uses counts, never a concrete Cartesian product.
 mod count;
 mod domain;
+mod execution;
 mod index;
 mod maximum;
 mod projection;
@@ -10,6 +11,7 @@ mod rank;
 mod search;
 pub use self::domain::{DomainProfile, EffectiveBonus, LocalMechanical, ProfileSignature};
 pub use count::*;
+pub use execution::*;
 pub use index::{CombinedProfile, ConcretePage, ProfilePage};
 pub use maximum::*;
 pub use projection::Dimension;
@@ -66,6 +68,8 @@ pub(crate) struct Budget {
     limits: SearchLimits,
     pub work: Work,
     exhausted: bool,
+    execution: Option<Execution>,
+    retained: usize,
 }
 impl Budget {
     fn new(limits: SearchLimits) -> Self {
@@ -73,9 +77,20 @@ impl Budget {
             limits,
             work: Work::default(),
             exhausted: false,
+            execution: None,
+            retained: 0,
         }
     }
     fn step(&mut self, kind: u8) -> Result<()> {
+        if let Some(execution) = &self.execution {
+            execution.step(Some(&self.work))?;
+            match kind {
+                0 => self.work.preparation += 1,
+                1 => self.work.states += 1,
+                _ => self.work.transitions += 1,
+            }
+            return Ok(());
+        }
         if self.exhausted {
             return Err(error(
                 "WORK_LIMIT_EXCEEDED",
@@ -95,6 +110,12 @@ impl Budget {
             ));
         }
         *n += 1;
+        Ok(())
+    }
+    fn memory(&self, temporary: usize) -> Result<()> {
+        if let Some(execution) = &self.execution {
+            execution.memory(self.retained.saturating_add(temporary))?;
+        }
         Ok(())
     }
 }

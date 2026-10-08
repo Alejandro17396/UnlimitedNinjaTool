@@ -1314,3 +1314,430 @@ fn mixed_weapon_siblings_are_filtered_before_compression_and_unranking() {
         }
     }
 }
+
+fn progressive_search(
+    n: &[NinjaDefinition],
+    e: &[EquipmentSetDefinition],
+    a: &[AccessorySetDefinition],
+    q: NinjaGeneratorQuery,
+    operations: u64,
+) -> (NinjaSearch, usize) {
+    let (n, e, a) = (n.to_vec(), e.to_vec(), a.to_vec());
+    let mut task = SearchTask::spawn(move |execution| {
+        NinjaSearch::build_progressive(
+            &SearchCatalogue {
+                ninjas: &n.iter().collect::<Vec<_>>(),
+                equipment: &eq::refs_of(&e),
+                accessories: &acc::refs_of(&a),
+                stats: &eq::stats(),
+            },
+            q,
+            &[],
+            SortLimits::default(),
+            execution,
+        )
+    });
+    let first = task.receive().unwrap();
+    assert!(matches!(first, BatchEvent::Progress { .. }));
+    let mut batches = 0;
+    loop {
+        batches += 1;
+        match task.advance(operations).unwrap() {
+            BatchEvent::Finished(result) => return (*result.unwrap(), batches),
+            BatchEvent::Progress { .. } => {}
+        }
+        assert!(batches < 100_000);
+    }
+}
+
+#[test]
+fn progressive_small_batches_equal_complete_canonical_oracle_and_individual_searches() {
+    let (n, e, a) = fixtures();
+    let mut sibling = n.clone();
+    sibling.id = "ninja:sibling".into();
+    let mut support = n.clone();
+    support.id = "ninja:support".into();
+    support.combat_type = Some(CombatType::Genjutsu);
+    support.role = NinjaRole::Support;
+    let ninjas = vec![n, sibling, support];
+    for (mode, criteria) in [
+        (
+            MatchMode::All,
+            vec![
+                criterion("stat:damage_rate", eq::PERCENT, Comparator::Gte, 100.0),
+                criterion("stat:attack", eq::PERCENT, Comparator::Gte, 7.0),
+            ],
+        ),
+        (
+            MatchMode::Any,
+            vec![
+                criterion("stat:damage_rate", eq::PERCENT, Comparator::Gte, 100.0),
+                criterion("stat:attack", eq::PERCENT, Comparator::Lt, 8.0),
+            ],
+        ),
+    ] {
+        let mut q = query(&ninjas[0], &e, &a, criteria);
+        q.ninjas.ninja_ids = ninjas.iter().map(|n| n.id.clone()).collect();
+        q.ninjas.awakenings = vec![Stage("BASE".into()), Stage("AW1".into())];
+        q.ninjas.natures = vec![Nature::Earth, Nature::Water];
+        q.match_mode = mode;
+        let one_pass = run(&ninjas, &e, &a, q.clone());
+        for operations in [7, 100_000] {
+            let (mut batched, batches) = progressive_search(&ninjas, &e, &a, q.clone(), operations);
+            assert_eq!(
+                serde_json::to_value(&batched.ninjas).unwrap(),
+                serde_json::to_value(&one_pass.ninjas).unwrap()
+            );
+            assert_eq!(
+                serde_json::to_value(&batched.work).unwrap(),
+                serde_json::to_value(&one_pass.work).unwrap()
+            );
+            assert!(batched.preflight.iter().all(|p| p.issue.is_none()));
+            assert!(batched.statistics.relation_cache_hits > 0);
+            if operations == 7 {
+                assert!(batches > 1);
+            }
+            for ninja in &ninjas {
+                let expected = oracle(ninja, &e, &a, &q);
+                let actual = enumerate(&mut batched, ninja);
+                assert_eq!(actual, expected, "{} batch {}", ninja.id, operations);
+                let mut individual = q.clone();
+                individual.ninjas.ninja_ids = vec![ninja.id.clone()];
+                let (mut alone, _) = progressive_search(&ninjas, &e, &a, individual, operations);
+                assert_eq!(enumerate(&mut alone, ninja), actual);
+                let group_count = batched
+                    .ninjas
+                    .iter()
+                    .find(|n| n.ninja_id == ninja.id)
+                    .unwrap();
+                assert_eq!(
+                    serde_json::to_value(&group_count.families).unwrap(),
+                    serde_json::to_value(&alone.ninjas[0].families).unwrap()
+                );
+                assert_eq!(
+                    serde_json::to_value(&group_count.concrete_builds).unwrap(),
+                    serde_json::to_value(&alone.ninjas[0].concrete_builds).unwrap()
+                );
+            }
+        }
+        let mut reversed = q.clone();
+        reversed.ninjas.ninja_ids.reverse();
+        reversed.ninjas.natures.reverse();
+        reversed.ninjas.awakenings.reverse();
+        let (reverse, _) = progressive_search(
+            &ninjas.iter().cloned().rev().collect::<Vec<_>>(),
+            &e,
+            &a,
+            reversed,
+            7,
+        );
+        assert_eq!(
+            serde_json::to_value(&reverse.ninjas).unwrap(),
+            serde_json::to_value(&one_pass.ninjas).unwrap()
+        );
+        for ninja in &ninjas {
+            let original: Vec<_> = one_pass.families(&ninja.id, 0, 25).unwrap();
+            assert_eq!(
+                serde_json::to_value(original).unwrap(),
+                serde_json::to_value(reverse.families(&ninja.id, 0, 25).unwrap()).unwrap()
+            );
+        }
+    }
+}
+
+#[test]
+fn progressive_cancellation_keeps_stack_and_unfinished_counts_unknown() {
+    let (n, e, a) = fixtures();
+    let q = query(&n, &e, &a, vec![]);
+    let expected = run(std::slice::from_ref(&n), &e, &a, q.clone());
+    let mut partial = NinjaSearch::pending(q.clone(), &[]);
+    let mut task = SearchTask::spawn(move |execution| {
+        NinjaSearch::build_progressive(
+            &SearchCatalogue {
+                ninjas: &[&n],
+                equipment: &eq::refs_of(&e),
+                accessories: &acc::refs_of(&a),
+                stats: &eq::stats(),
+            },
+            q,
+            &[],
+            SortLimits::default(),
+            execution,
+        )
+    });
+    if let BatchEvent::Progress {
+        update: Some(update),
+        work,
+        peak_live_units,
+        ..
+    } = task.receive().unwrap()
+    {
+        partial.apply_update(update, work, peak_live_units);
+    }
+    assert_eq!(partial.ninjas[0].families.status, CountStatus::Pending);
+    if let BatchEvent::Progress {
+        update,
+        work,
+        peak_live_units,
+        ..
+    } = task.advance(1).unwrap()
+    {
+        if let Some(update) = update {
+            partial.apply_update(update, work, peak_live_units);
+        }
+    } else {
+        panic!("one operation must leave work pending");
+    }
+    assert_eq!(
+        partial
+            .progress(ExecutionStatus::Running, 1)
+            .partial_contexts,
+        1
+    );
+    let cancellation = task.cancellation();
+    cancellation.cancel();
+    assert!(cancellation.is_cancelled());
+    task.resume();
+    loop {
+        match task.advance(13).unwrap() {
+            BatchEvent::Progress { .. } => {}
+            BatchEvent::Finished(result) => {
+                let completed = result.unwrap();
+                assert_eq!(
+                    serde_json::to_value(&completed.work).unwrap(),
+                    serde_json::to_value(&expected.work).unwrap()
+                );
+                assert_eq!(
+                    serde_json::to_value(&completed.ninjas).unwrap(),
+                    serde_json::to_value(&expected.ninjas).unwrap()
+                );
+                break;
+            }
+        }
+    }
+}
+
+#[test]
+fn progressive_memory_failure_is_incomplete_and_never_a_certified_zero() {
+    let (n, e, a) = fixtures();
+    let q = query(&n, &e, &a, vec![]);
+    let mut task = SearchTask::with_memory_limit(0, move |execution| {
+        NinjaSearch::build_progressive(
+            &SearchCatalogue {
+                ninjas: &[&n],
+                equipment: &eq::refs_of(&e),
+                accessories: &acc::refs_of(&a),
+                stats: &eq::stats(),
+            },
+            q,
+            &[],
+            SortLimits::default(),
+            execution,
+        )
+    });
+    task.receive().unwrap();
+    loop {
+        if let BatchEvent::Finished(result) = task.advance(100_000).unwrap() {
+            let search = result.unwrap();
+            assert_eq!(search.ninjas[0].families.status, CountStatus::NotCertified);
+            assert!(search.ninjas[0].families.value.is_none());
+            assert_eq!(
+                search
+                    .progress(ExecutionStatus::Incomplete, 1)
+                    .unresolved_contexts,
+                1
+            );
+            assert!(
+                search.preflight[0]
+                    .issue
+                    .as_ref()
+                    .unwrap()
+                    .contains("memory")
+            );
+            break;
+        }
+    }
+}
+
+#[test]
+fn cache_respects_gender_group_and_nature_selectors_in_compatible_gear() {
+    let (n, mut e, a) = fixtures();
+    let effect = &mut e[0].set_bonuses[0].effects[0];
+    effect.target.genders = vec![Gender::Female];
+    effect.target.character_group_ids = vec![GroupId("group:chosen".into())];
+    effect.target.natures = vec![Nature::Earth];
+    let mut ninjas = vec![];
+    for (index, gender, groups) in [
+        (0, Gender::Female, vec![GroupId("group:chosen".into())]),
+        (1, Gender::Male, vec![GroupId("group:chosen".into())]),
+        (2, Gender::Female, vec![]),
+    ] {
+        let mut ninja = n.clone();
+        ninja.id = format!("ninja:selector-{index}").as_str().into();
+        ninja.gender = Some(gender);
+        ninja.character_group_ids = groups;
+        ninjas.push(ninja);
+    }
+    let mut q = query(
+        &ninjas[0],
+        &e,
+        &a,
+        vec![criterion(
+            "stat:damage_rate",
+            eq::PERCENT,
+            Comparator::Gte,
+            100.0,
+        )],
+    );
+    q.ninjas.ninja_ids = ninjas.iter().map(|n| n.id.clone()).collect();
+    q.ninjas.natures = vec![Nature::Earth, Nature::Water];
+    let (mut search, _) = progressive_search(&ninjas, &e, &a, q.clone(), 11);
+    let mut actual = vec![];
+    for ninja in &ninjas {
+        let builds = enumerate(&mut search, ninja);
+        assert_eq!(builds, oracle(ninja, &e, &a, &q));
+        actual.push(builds.len());
+    }
+    assert!(actual[0] > actual[1]);
+    assert_eq!(actual[1], actual[2]);
+}
+
+#[test]
+fn terminal_precision_error_preserves_previously_certified_family_deltas() {
+    let (mut valid, e, a) = fixtures();
+    valid.id = "ninja:a-valid".into();
+    let mut unsupported = valid.clone();
+    unsupported.id = "ninja:z-unsupported".into();
+    unsupported.talent.effects = serde_json::from_value(json!([eq::own(
+        "effect:fraction",
+        &[("stat:damage_rate", eq::PCT, 0.1)]
+    )]))
+    .unwrap();
+    let mut q = query(
+        &valid,
+        &e,
+        &a,
+        vec![criterion(
+            "stat:damage_rate",
+            eq::PERCENT,
+            Comparator::Gte,
+            100.0,
+        )],
+    );
+    q.ninjas.ninja_ids = vec![valid.id.clone(), unsupported.id.clone()];
+    let expected = run(
+        std::slice::from_ref(&valid),
+        &e,
+        &a,
+        query(&valid, &e, &a, q.criteria.clone()),
+    );
+    assert!(!expected.ninjas[0].found_families.is_zero());
+    let mut partial = NinjaSearch::pending(q.clone(), &[]);
+    let mut task = SearchTask::spawn(move |execution| {
+        NinjaSearch::build_progressive(
+            &SearchCatalogue {
+                ninjas: &[&valid, &unsupported],
+                equipment: &eq::refs_of(&e),
+                accessories: &acc::refs_of(&a),
+                stats: &eq::stats(),
+            },
+            q,
+            &[],
+            SortLimits::default(),
+            execution,
+        )
+    });
+    let mut event = task.receive().unwrap();
+    loop {
+        match event {
+            BatchEvent::Progress {
+                update,
+                work,
+                peak_live_units,
+                ..
+            } => {
+                if let Some(update) = update {
+                    partial.apply_update(update, work, peak_live_units);
+                }
+            }
+            BatchEvent::Finished(result) => {
+                let error = result
+                    .err()
+                    .expect("unsupported baseline must remain uncertified");
+                assert_eq!(error.code, "UNSUPPORTED_PRECISION");
+                partial.fail_remaining(&error.message);
+                break;
+            }
+        }
+        event = task.advance(100_000).unwrap();
+    }
+    assert_eq!(
+        serde_json::to_value(&partial.ninjas[0]).unwrap(),
+        serde_json::to_value(&expected.ninjas[0]).unwrap()
+    );
+    assert_eq!(partial.ninjas[1].families.status, CountStatus::NotCertified);
+    assert!(partial.ninjas[1].families.value.is_none());
+    assert_eq!(
+        partial
+            .families(&partial.ninjas[0].ninja_id, 0, 25)
+            .unwrap()
+            .len(),
+        expected
+            .families(&expected.ninjas[0].ninja_id, 0, 25)
+            .unwrap()
+            .len()
+    );
+}
+
+#[test]
+fn changing_actual_identity_traversal_preserves_complete_membership_and_family_partitions() {
+    let (n, e, a) = fixtures();
+    let mut sibling = n.clone();
+    sibling.id = "ninja:z".into();
+    let ninjas = vec![n, sibling];
+    let mut q = query(
+        &ninjas[0],
+        &e,
+        &a,
+        vec![criterion(
+            "stat:damage_rate",
+            eq::PERCENT,
+            Comparator::Gte,
+            100.0,
+        )],
+    );
+    q.ninjas.ninja_ids = ninjas.iter().map(|n| n.id.clone()).collect();
+    let (mut original, _) = progressive_search(&ninjas, &e, &a, q.clone(), 5);
+    // Changing the identities changes the actual BTreeSet traversal, not just input ordering.
+    let mut renamed = ninjas.clone();
+    renamed[0].id = "ninja:zz".into();
+    renamed[1].id = "ninja:aa".into();
+    q.ninjas.ninja_ids = renamed.iter().map(|n| n.id.clone()).collect();
+    let (mut reversed, _) = progressive_search(&renamed, &e, &a, q, 19);
+    for (old, new) in ninjas.iter().zip(&renamed) {
+        let expected = enumerate(&mut original, old);
+        let remapped: BTreeSet<String> = enumerate(&mut reversed, new)
+            .into_iter()
+            .map(|text| {
+                let mut build: ManualNinjaBuild = serde_json::from_str(&text).unwrap();
+                build.profile.character_id = old.id.clone();
+                key(&build)
+            })
+            .collect();
+        assert_eq!(remapped, expected);
+        let normalize = |families: Vec<BuildFamily>| {
+            families
+                .into_iter()
+                .map(|mut f| {
+                    f.id = 0;
+                    f.context.character_id = old.id.clone();
+                    serde_json::to_string(&f).unwrap()
+                })
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(
+            normalize(original.families(&old.id, 0, 25).unwrap()),
+            normalize(reversed.families(&new.id, 0, 25).unwrap())
+        );
+    }
+}

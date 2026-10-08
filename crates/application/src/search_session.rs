@@ -107,6 +107,11 @@ pub struct SearchSlot<S> {
     builds: AtomicU64,
 }
 impl<S: CatalogueBound> SearchSlot<S> {
+    /// One cooperative batch, sharing the same gate as other Generator work.
+    pub fn compute_batch<T>(&self, work: impl FnOnce() -> T) -> T {
+        let _gate = self.gate.acquire();
+        work()
+    }
     pub fn new(kind: &'static str, gate: Arc<ComputeGate>) -> Self {
         let nonce = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)

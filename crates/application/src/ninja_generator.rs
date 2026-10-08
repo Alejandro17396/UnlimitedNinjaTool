@@ -19,7 +19,10 @@ use engine::sort_order::SortKey;
 use serde::{Deserialize, Serialize};
 use std::{
     collections::BTreeMap,
-    sync::{Arc, Mutex},
+    sync::{
+        Arc, Mutex,
+        atomic::{AtomicU64, Ordering},
+    },
 };
 
 pub(crate) fn catalogue(
@@ -249,6 +252,11 @@ pub struct Session {
     search: Mutex<NinjaSearch>,
     profiles: Mutex<BTreeMap<(usize, usize, usize), ProfilePage>>,
     concrete: Mutex<BTreeMap<(usize, usize, String, usize), ConcretePageDto>>,
+    task: Mutex<Option<SearchTask>>,
+    cancellation: SearchCancellation,
+    status: Mutex<ExecutionStatus>,
+    batches: AtomicU64,
+    reason: Mutex<Option<String>>,
 }
 pub type NinjaSearches = SearchSlot<Session>;
 impl crate::search_session::CatalogueBound for Session {
@@ -267,6 +275,8 @@ pub struct SearchDto {
     pub preflight: Vec<PreflightContext>,
     pub dimensions: Vec<Dimension>,
     pub work: Work,
+    pub progress: SearchProgress,
+    pub reason: Option<String>,
     /// How the requested order was applied (Order Results).
     pub order: NinjaOrderDto,
     /// What each identity is ordered by, with an applied order; an identity without an entry is
@@ -484,6 +494,11 @@ fn start_with(
         // to is enforced by the slot (`CatalogueBound`), so the key keeps its ADR-039 contract.
         let key = session_key(&query, applied)?;
         let labels = sort_labels(&search.order.keys, &s.stats);
+        let status = if search.preflight.iter().any(|p| p.issue.is_some()) {
+            ExecutionStatus::Incomplete
+        } else {
+            ExecutionStatus::Complete
+        };
         Ok((
             key,
             Session {
@@ -493,12 +508,216 @@ fn start_with(
                 search: Mutex::new(search),
                 profiles: Mutex::new(BTreeMap::new()),
                 concrete: Mutex::new(BTreeMap::new()),
+                task: Mutex::new(None),
+                cancellation: SearchCancellation::default(),
+                status: Mutex::new(status),
+                batches: AtomicU64::new(0),
+                reason: Mutex::new(None),
             },
         ))
     })?;
     let search = entry.value.search.lock().unwrap();
     Ok(search_dto(&entry.id, &entry.value, &search))
 }
+/// Publish the frozen session immediately. Its worker stays parked between explicit batch requests.
+pub fn start_progressive(
+    slot: &NinjaSearches,
+    snapshot: Arc<CatalogueSnapshot>,
+    resolved: ResolvedQuery,
+    sort: Vec<SortKey>,
+) -> AppResult<SearchDto> {
+    start_progressive_with(slot, snapshot, resolved.query, Some(resolved.sources), sort)
+}
+pub fn start_progressive_explicit(
+    slot: &NinjaSearches,
+    snapshot: Arc<CatalogueSnapshot>,
+    query: NinjaGeneratorQuery,
+    sort: Vec<SortKey>,
+) -> AppResult<SearchDto> {
+    start_progressive_with(slot, snapshot, query, None, sort)
+}
+fn start_progressive_with(
+    slot: &NinjaSearches,
+    snapshot: Arc<CatalogueSnapshot>,
+    query: NinjaGeneratorQuery,
+    sources: Option<SourcesDto>,
+    sort: Vec<SortKey>,
+) -> AppResult<SearchDto> {
+    let entry = slot.start_keyed(move || {
+        let worker_snapshot = snapshot.clone();
+        let worker_query = query.clone();
+        let worker_sort = sort.clone();
+        let mut task = SearchTask::spawn(move |execution| {
+            let (n, e, a) = catalogue(&worker_snapshot);
+            NinjaSearch::build_progressive(
+                &SearchCatalogue {
+                    ninjas: &n,
+                    equipment: &e,
+                    accessories: &a,
+                    stats: &worker_snapshot.stats,
+                },
+                worker_query,
+                &worker_sort,
+                SortLimits::default(),
+                execution,
+            )
+        });
+        let cancellation = task.cancellation();
+        let mut search = NinjaSearch::pending(query.clone(), &sort);
+        let initial = task.receive()?;
+        // A failure before preflight flushes no metadata, then its terminal error. Preserve
+        // immediate request validation rather than publishing an empty running session.
+        let initial = match initial {
+            BatchEvent::Progress { update: None, .. } => task.receive()?,
+            event => event,
+        };
+        match initial {
+            BatchEvent::Progress {
+                update,
+                work,
+                peak_live_units,
+                ..
+            } => {
+                if let Some(update) = update {
+                    search.apply_update(update, work, peak_live_units);
+                }
+            }
+            BatchEvent::Finished(result) => {
+                search = *result?;
+            }
+        }
+        let labels = sort_labels(&sort, &snapshot.stats);
+        Ok((
+            session_key(&query, &sort)?,
+            Session {
+                snapshot,
+                sources,
+                labels,
+                search: Mutex::new(search),
+                profiles: Mutex::new(BTreeMap::new()),
+                concrete: Mutex::new(BTreeMap::new()),
+                task: Mutex::new(Some(task)),
+                cancellation,
+                status: Mutex::new(ExecutionStatus::Running),
+                batches: AtomicU64::new(0),
+                reason: Mutex::new(None),
+            },
+        ))
+    })?;
+    let search = entry.value.search.lock().unwrap();
+    Ok(search_dto(&entry.id, &entry.value, &search))
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct BatchRequest {
+    pub session_id: String,
+    #[serde(default)]
+    pub resume: bool,
+    #[serde(default = "default_batch")]
+    pub operations: u64,
+}
+fn default_batch() -> u64 {
+    DEFAULT_BATCH_OPERATIONS
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CancelRequest {
+    pub session_id: String,
+}
+
+pub fn advance(slot: &NinjaSearches, r: BatchRequest) -> AppResult<SearchDto> {
+    if r.operations == 0 || r.operations > 2_000_000 {
+        return Err(NinjaGeneratorError {
+            code: "INVALID_BATCH",
+            message: "A batch must grant 1..2000000 operations".into(),
+        }
+        .into());
+    }
+    let s = session(slot, &r.session_id)?;
+    slot.compute_batch(|| -> AppResult<()> {
+        let mut task = s.value.task.lock().unwrap();
+        let mut status = s.value.status.lock().unwrap();
+        if matches!(*status, ExecutionStatus::Cancelled) && !r.resume {
+            return Ok(());
+        }
+        let Some(worker) = task.as_mut() else {
+            return Ok(());
+        };
+        if r.resume {
+            worker.resume();
+            *status = ExecutionStatus::Running;
+        }
+        drop(status);
+        let event = worker.advance(r.operations);
+        let mut search = s.value.search.lock().unwrap();
+        match event {
+            Ok(BatchEvent::Progress {
+                update,
+                work,
+                batches,
+                peak_live_units,
+            }) => {
+                if let Some(update) = update {
+                    search.apply_update(update, work, peak_live_units);
+                } else {
+                    search.work = work;
+                    search.statistics.peak_live_units = peak_live_units;
+                }
+                s.value.batches.store(batches, Ordering::Relaxed);
+            }
+            Ok(BatchEvent::Finished(Ok(completed))) => {
+                search.adopt_completed(*completed);
+                let reason = search.preflight.iter().find_map(|p| p.issue.clone());
+                *s.value.status.lock().unwrap() = if reason.is_some() {
+                    ExecutionStatus::Incomplete
+                } else {
+                    ExecutionStatus::Complete
+                };
+                *s.value.reason.lock().unwrap() = reason;
+                s.value.batches.fetch_add(1, Ordering::Relaxed);
+                *task = None;
+            }
+            Ok(BatchEvent::Finished(Err(error))) | Err(error) => {
+                search.fail_remaining(&error.message);
+                *s.value.reason.lock().unwrap() = Some(error.message);
+                *s.value.status.lock().unwrap() = ExecutionStatus::Incomplete;
+                *task = None;
+            }
+        }
+        Ok(())
+    })?;
+    // Replacement or catalogue invalidation during a batch may never publish its answer.
+    session(slot, &r.session_id)?;
+    let search = s.value.search.lock().unwrap();
+    Ok(search_dto(&s.id, &s.value, &search))
+}
+pub fn cancel(slot: &NinjaSearches, r: CancelRequest) -> AppResult<SearchDto> {
+    let s = session(slot, &r.session_id)?;
+    {
+        let mut status = s.value.status.lock().unwrap();
+        if matches!(*status, ExecutionStatus::Running) {
+            *status = ExecutionStatus::Cancelled;
+            s.value.cancellation.cancel();
+        }
+    }
+    // The cancellation token is set before waiting for the current batch's acknowledgement.
+    let _task = s.value.task.lock().unwrap();
+    session(slot, &r.session_id)?;
+    let search = s.value.search.lock().unwrap();
+    Ok(search_dto(&s.id, &s.value, &search))
+}
+pub fn apply_order_progressive(slot: &NinjaSearches, r: ApplyOrderRequest) -> AppResult<SearchDto> {
+    let s = session(slot, &r.session_id)?;
+    let query = s.value.search.lock().unwrap().query.clone();
+    start_progressive_with(
+        slot,
+        s.value.snapshot.clone(),
+        query,
+        s.value.sources.clone(),
+        r.sort,
+    )
+}
+
 fn rank_dto(rank: &Rank, order: &OrderOutcome, labels: &[String]) -> RankDto {
     RankDto {
         exact: rank.exact,
@@ -548,6 +767,11 @@ fn search_dto(id: &str, session: &Session, search: &NinjaSearch) -> SearchDto {
         preflight: search.preflight.clone(),
         dimensions: search.dimensions.clone(),
         work: search.work.clone(),
+        progress: search.progress(
+            session.status.lock().unwrap().clone(),
+            session.batches.load(Ordering::Relaxed),
+        ),
+        reason: session.reason.lock().unwrap().clone(),
         order: order_dto(search, &session.labels),
         ranks: search
             .ninjas

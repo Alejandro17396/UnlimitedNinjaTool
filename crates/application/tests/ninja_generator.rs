@@ -3,6 +3,68 @@ use application::{
 };
 use domain::*;
 use std::sync::Arc;
+
+#[test]
+fn uncertified_context_exposes_its_reason_without_any_certified_families() {
+    let mut repo = InMemoryCatalogue::default();
+    import_catalogue(&mut repo, &reference_catalogue().unwrap()).unwrap();
+    let mut snapshot = repo.snapshot().unwrap().unwrap();
+    let ninja = snapshot
+        .contents
+        .iter_mut()
+        .find_map(|c| match c {
+            Content::NinjaDefinition(n) => Some(n),
+            _ => None,
+        })
+        .unwrap();
+    ninja.combat_type = None;
+    let ninja_id = ninja.id.clone();
+    let options = options(&snapshot).unwrap();
+    let query = NinjaGeneratorQuery {
+        opponent: None,
+        ninjas: NinjaPool {
+            ninja_ids: vec![ninja_id],
+            awakenings: vec![Stage::default()],
+            natures: vec![Nature::Water],
+        },
+        equipment: options.equipment,
+        accessories: options.accessories,
+        compositions: vec![vec![6]],
+        accessory_scope: AccessorySearchScope::ActivePairs,
+        accessory_source: engine::accessory_generator::ContributionSource::TotalAccessory,
+        accessory_relevance: engine::accessory_generator::Relevance::AnyValid,
+        match_mode: engine::semantic_filter::MatchMode::All,
+        criteria: vec![],
+    };
+    let slot = NinjaSearches::new("ninja", Arc::new(ComputeGate::default()));
+    let snapshot = Arc::new(snapshot);
+    let mut result =
+        start_progressive_explicit(&slot, snapshot.clone(), query.clone(), vec![]).unwrap();
+    while matches!(result.progress.status, ExecutionStatus::Running) {
+        result = advance(
+            &slot,
+            BatchRequest {
+                session_id: result.session_id,
+                resume: false,
+                operations: 100_000,
+            },
+        )
+        .unwrap();
+    }
+    assert!(matches!(
+        result.progress.status,
+        ExecutionStatus::Incomplete
+    ));
+    assert!(result.reason.unwrap().contains("combat type"));
+    assert_eq!(result.progress.unresolved_contexts, 1);
+    assert_eq!(result.ninjas[0].families.status, CountStatus::NotCertified);
+    assert!(result.ninjas[0].families.value.is_none());
+    let mut invalid = query;
+    invalid.compositions.clear();
+    assert!(start_progressive_explicit(&slot, snapshot, invalid, vec![]).is_err());
+    assert_eq!(slot.current().unwrap().id, result.session_id);
+}
+
 #[test]
 fn own_session_reuses_indices_and_inspection_is_read_only_with_exact_build() {
     let mut repo = InMemoryCatalogue::default();
@@ -416,4 +478,167 @@ fn own_session_reuses_indices_and_inspection_is_read_only_with_exact_build() {
     assert!(!pair.active);
     assert_eq!(pair.state, "DIFFERENT_SETS");
     assert_eq!(mixed_page.presentation[0].accessories.slots.len(), 8);
+}
+
+#[test]
+fn progressive_session_cancel_resume_and_replacement_preserve_exact_counts_and_indices() {
+    let mut repo = InMemoryCatalogue::default();
+    import_catalogue(&mut repo, &reference_catalogue().unwrap()).unwrap();
+    let snapshot = Arc::new(repo.snapshot().unwrap().unwrap());
+    let before = serde_json::to_value(snapshot.as_ref()).unwrap();
+    let options = options(&snapshot).unwrap();
+    let ninja = options
+        .ninjas
+        .iter()
+        .find(|n| n.combat_type == Some(CombatType::Taijutsu))
+        .unwrap();
+    let query = NinjaGeneratorQuery {
+        opponent: None,
+        ninjas: NinjaPool {
+            ninja_ids: vec![ninja.id.clone()],
+            awakenings: vec![Stage::default()],
+            natures: vec![Nature::Earth, Nature::Water],
+        },
+        equipment: options.equipment,
+        accessories: options.accessories,
+        compositions: vec![vec![6]],
+        accessory_scope: AccessorySearchScope::ActivePairs,
+        accessory_source: engine::accessory_generator::ContributionSource::TotalAccessory,
+        accessory_relevance: engine::accessory_generator::Relevance::AnyValid,
+        match_mode: engine::semantic_filter::MatchMode::All,
+        criteria: vec![],
+    };
+    let gate = Arc::new(ComputeGate::default());
+    let slot = NinjaSearches::new("ninja", gate.clone());
+    let expected = start(
+        &slot,
+        snapshot.clone(),
+        StartRequest {
+            query: query.clone(),
+        },
+    )
+    .unwrap();
+    let mut result =
+        start_progressive_explicit(&slot, snapshot.clone(), query.clone(), vec![]).unwrap();
+    assert!(matches!(result.progress.status, ExecutionStatus::Running));
+    assert_eq!(result.progress.pending_contexts, 2);
+    let id = result.session_id.clone();
+    result = advance(
+        &slot,
+        BatchRequest {
+            session_id: id.clone(),
+            resume: false,
+            operations: 1,
+        },
+    )
+    .unwrap();
+    assert_eq!(result.progress.partial_contexts, 1);
+    assert!(result.ninjas[0].families.value.is_none());
+    let work = serde_json::to_value(&result.work).unwrap();
+    result = cancel(
+        &slot,
+        CancelRequest {
+            session_id: id.clone(),
+        },
+    )
+    .unwrap();
+    assert!(matches!(result.progress.status, ExecutionStatus::Cancelled));
+    let parked = advance(
+        &slot,
+        BatchRequest {
+            session_id: id.clone(),
+            resume: false,
+            operations: 100_000,
+        },
+    )
+    .unwrap();
+    assert_eq!(serde_json::to_value(&parked.work).unwrap(), work);
+    // Pausing releases the shared compute gate, so other generators and lazy requests can run.
+    drop(gate.acquire());
+    let mut cached_family = None;
+    loop {
+        result = advance(
+            &slot,
+            BatchRequest {
+                session_id: id.clone(),
+                resume: true,
+                operations: 10_000,
+            },
+        )
+        .unwrap();
+        if cached_family.is_none() && !result.ninjas[0].found_families.is_zero() {
+            let family = families(
+                &slot,
+                PageRequest {
+                    session_id: id.clone(),
+                    ninja_id: ninja.id.clone(),
+                    offset: 0,
+                    limit: 1,
+                },
+            )
+            .unwrap()[0]
+                .clone();
+            let page = profiles(
+                &slot,
+                ProfileRequest {
+                    session_id: id.clone(),
+                    family_id: family.id,
+                    offset: 0,
+                    limit: 1,
+                },
+            )
+            .unwrap();
+            assert!(!page.items.is_empty());
+            cached_family = Some((family.id, serde_json::to_value(&page.items).unwrap()));
+        }
+        if !matches!(result.progress.status, ExecutionStatus::Running) {
+            break;
+        }
+    }
+    assert!(matches!(result.progress.status, ExecutionStatus::Complete));
+    assert_eq!(result.progress.completed_contexts, 2);
+    assert_eq!(
+        serde_json::to_value(&result.ninjas).unwrap(),
+        serde_json::to_value(&expected.ninjas).unwrap()
+    );
+    if let Some((family_id, items)) = cached_family {
+        let page = profiles(
+            &slot,
+            ProfileRequest {
+                session_id: id.clone(),
+                family_id,
+                offset: 0,
+                limit: 1,
+            },
+        )
+        .unwrap();
+        assert_eq!(serde_json::to_value(&page.items).unwrap(), items);
+    }
+    let replaced =
+        start_progressive_explicit(&slot, snapshot.clone(), query.clone(), vec![]).unwrap();
+    assert!(
+        advance(
+            &slot,
+            BatchRequest {
+                session_id: id.clone(),
+                resume: true,
+                operations: 1
+            }
+        )
+        .is_err()
+    );
+    assert!(cancel(&slot, CancelRequest { session_id: id }).is_err());
+    slot.invalidate(snapshot.revision + 1);
+    assert!(
+        advance(
+            &slot,
+            BatchRequest {
+                session_id: replaced.session_id,
+                resume: true,
+                operations: 1
+            }
+        )
+        .is_err()
+    );
+    assert_eq!(serde_json::to_value(snapshot.as_ref()).unwrap(), before);
 }

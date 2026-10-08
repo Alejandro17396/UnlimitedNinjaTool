@@ -527,6 +527,62 @@ fn cc_at_least(v: f64) -> Vec<Criterion> {
 
 // ---- Tests ----------------------------------------------------------------------------------
 #[test]
+fn progressive_order_across_tiny_batches_matches_canonical_ranked_search() {
+    let w = world();
+    let q = query(&w, &ids(), cc_at_least(10.0));
+    let keys = vec![
+        stat("stat:physical_defense", PERCENT, true),
+        stat("stat:speed", FLAT, false),
+    ];
+    let mut expected = check(&w, &q, &keys);
+    let mut task = SearchTask::spawn(move |execution| {
+        NinjaSearch::build_progressive(
+            &SearchCatalogue {
+                ninjas: &w.ninjas.iter().collect::<Vec<_>>(),
+                equipment: &eq::refs_of(&w.equipment),
+                accessories: &acc::refs_of(&w.accessories),
+                stats: &w.stats,
+            },
+            q,
+            &keys,
+            SortLimits::default(),
+            execution,
+        )
+    });
+    task.receive().unwrap();
+    let mut result = loop {
+        if let BatchEvent::Finished(result) = task.advance(23).unwrap() {
+            break result.unwrap();
+        }
+    };
+    assert!(same_json(&result.ninjas, &expected.ninjas));
+    assert!(same_json(&result.preflight, &expected.preflight));
+    assert_eq!(result.order.applied, expected.order.applied);
+    assert_eq!(result.order.code, expected.order.code);
+    assert!(same_json(&result.order.keys, &expected.order.keys));
+    assert_eq!(result.order.work.states, expected.order.work.states);
+    assert_eq!(
+        result.order.work.transitions,
+        expected.order.work.transitions
+    );
+    assert_eq!(result.order.work.candidates, expected.order.work.candidates);
+    // Hash-map insertion order can change dominance comparison counts; membership and ranks
+    // must still be identical, and no states or candidates may be replayed between batches.
+    for id in ids() {
+        for family in all_families(&result, &id.into()) {
+            assert!(same_json(
+                &family_builds(&mut result, family.id),
+                &family_builds(&mut expected, family.id)
+            ));
+        }
+        assert!(same_json(
+            &all_families(&result, &id.into()),
+            &all_families(&expected, &id.into())
+        ));
+    }
+}
+
+#[test]
 fn zero_keys_is_exactly_the_default_search() {
     let w = world();
     let q = query(&w, &ids(), cc_at_least(10.0));

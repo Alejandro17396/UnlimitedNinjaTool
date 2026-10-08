@@ -821,4 +821,29 @@ export const en = {
   agPieceLabel: "Variant {n}: {title} — contextual preview",
   agPairActive: "Active · {set} {stage}",
   agStage: "Stage",
+  ngProgressLabel: "Ninja search progress",
+  ngRunning: "Search in progress",
+  ngCancelled: "Search cancelled · partial results",
+  ngComplete: "Search complete",
+  ngIncomplete: "Search incomplete",
+  ngContextProgress: "{complete} of {total} contexts certified",
+  ngContextStates:
+    "Pending: {pending} · Partially resolved: {partial} · Complete with builds: {solved} · Complete without builds: {empty} · Uncertified: {unresolved}",
+  ngCancelSearch: "Cancel search",
+  ngResumeSearch: "Resume search",
+  ngResumeNote:
+    "Your progress is preserved. Resume continues from the same calculation.",
+  ngResourceLimit:
+    "Some contexts could not be certified. Inspect their reasons; these counts are unknown.",
+  ngPartialResults:
+    "These are the builds found so far. Other Ninjas and builds may still be missing; pending counts are not final.",
+  ngUnresolvedNinjas: "Ninjas with unresolved contexts",
+  ngPendingNinja: "Pending or partially resolved",
+  ngUncertifiedNinja: "Not certified · see context reasons",
+  ngFoundResults: "Ninjas found so far",
+  ngNoFoundYet: "No builds found yet. The search has not finished.",
+  ngFoundCounts:
+    "Found so far: {families} families · {builds} builds. Final counts are pending.",
+  ngAwaitingOrder:
+    "The requested order will be applied when the search finishes. Family navigation waits for that order.",
 } as const;

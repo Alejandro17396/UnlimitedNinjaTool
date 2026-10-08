@@ -37,7 +37,7 @@ import {
   toSortKeys,
   type DraftSort,
 } from "./SortOrder";
-import { t } from "./i18n";
+import { t, tf, resolveUiText, type UiText } from "./i18n";
 import {
   CriteriaEditor,
   validNumber,
@@ -86,7 +86,8 @@ export interface NinjaGeneratorSession {
   applied?: NinjaQuery;
   result?: NinjaSearch;
   pending: boolean;
-  error: string;
+  searching?: boolean;
+  error: UiText;
   level: Level;
   ninjaPage: number;
   ninja?: string;
@@ -128,6 +129,79 @@ type Update = Dispatch<SetStateAction<NinjaGeneratorSession>>;
 /** Mounted in App: navigation never disposes the session or loses an outstanding response. */
 export function useNinjaGenerator(update: Update) {
   const serial = useRef(0);
+  const searchSerial = useRef(0);
+  const activeSearch = useRef<string | undefined>(undefined);
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      searchSerial.current++;
+      if (activeSearch.current)
+        void ninjaGeneratorApi.cancel(activeSearch.current).catch(() => {});
+    };
+  }, []);
+  async function searchRun(job: () => Promise<NinjaSearch>) {
+    const generation = ++searchSerial.current;
+    let sessionId: string | undefined;
+    serial.current++;
+    update((s) => ({ ...s, pending: true, searching: true, error: "" }));
+    try {
+      let result = await job();
+      if (generation !== searchSerial.current || !mounted.current) return;
+      activeSearch.current = result.session_id;
+      sessionId = result.session_id;
+      update((s) => ({
+        ...s,
+        result,
+        pending: false,
+        searching: result.progress?.status === "RUNNING",
+        error: "",
+      }));
+      while (
+        result.progress?.status === "RUNNING" &&
+        generation === searchSerial.current &&
+        mounted.current
+      ) {
+        const next = await ninjaGeneratorApi.advance(result.session_id);
+        if (generation !== searchSerial.current || !mounted.current) return;
+        result = next;
+        update((s) =>
+          s.result?.session_id === result.session_id
+            ? { ...s, result, searching: result.progress?.status === "RUNNING" }
+            : s,
+        );
+        // Let navigation and cancellation handlers run between IPC batches.
+        await new Promise<void>((resolve) => setTimeout(resolve, 0));
+      }
+    } catch (e) {
+      if (generation !== searchSerial.current || !mounted.current) return;
+      let stopped: NinjaSearch | undefined;
+      if (sessionId) {
+        try {
+          stopped = await ninjaGeneratorApi.cancel(sessionId);
+        } catch {
+          /* The session may have expired. */
+        }
+      }
+      if (generation === searchSerial.current && mounted.current)
+        update((s) => ({
+          ...s,
+          result:
+            stopped ??
+            (s.result?.progress
+              ? {
+                  ...s.result,
+                  progress: { ...s.result.progress, status: "INCOMPLETE" },
+                  reason: errorMessage(e),
+                }
+              : s.result),
+          pending: false,
+          searching: false,
+          error: () => errorMessage(e),
+        }));
+    }
+  }
   async function run<T>(
     job: () => Promise<T>,
     apply: (s: NinjaGeneratorSession, r: T) => NinjaGeneratorSession,
@@ -140,7 +214,7 @@ export function useNinjaGenerator(update: Update) {
         update((s) => ({ ...apply(s, r), pending: false, error: "" }));
     } catch (e) {
       if (id === serial.current)
-        update((s) => ({ ...s, pending: false, error: errorMessage(e) }));
+        update((s) => ({ ...s, pending: false, error: () => errorMessage(e) }));
     }
   }
   return {
@@ -163,13 +237,12 @@ export function useNinjaGenerator(update: Update) {
         inspected: undefined,
         concreteScrollTop: undefined,
       }));
-      return run(
+      return searchRun(
         // Without keys the request is exactly the one a search always had.
         () =>
           sort.length
             ? ninjaGeneratorApi.start(query, sort)
             : ninjaGeneratorApi.start(query),
-        (s, result) => ({ ...s, result }),
       );
     },
     /**
@@ -193,11 +266,38 @@ export function useNinjaGenerator(update: Update) {
         inspected: undefined,
         concreteScrollTop: undefined,
       }));
-      return run(
-        () => ninjaGeneratorApi.applyOrder(id, sort),
-        (s, result) => ({ ...s, result }),
-      );
+      return searchRun(() => ninjaGeneratorApi.applyOrder(id, sort));
     },
+    cancel: async (id: string) => {
+      const generation = ++searchSerial.current;
+      try {
+        const result = await ninjaGeneratorApi.cancel(id);
+        if (generation === searchSerial.current && mounted.current)
+          update((s) =>
+            s.result?.session_id === id
+              ? { ...s, result, searching: false }
+              : s,
+          );
+      } catch (e) {
+        if (generation === searchSerial.current && mounted.current)
+          update((s) => ({
+            ...s,
+            result:
+              s.result?.session_id === id && s.result.progress
+                ? {
+                    ...s.result,
+                    progress: { ...s.result.progress, status: "INCOMPLETE" },
+                    reason: errorMessage(e),
+                  }
+                : s.result,
+            pending: false,
+            searching: false,
+            error: () => errorMessage(e),
+          }));
+      }
+    },
+    resume: (id: string) =>
+      searchRun(() => ninjaGeneratorApi.advance(id, true)),
     families: (id: string, ninja: string, offset: number) => {
       update((s) => ({
         ...s,
@@ -456,7 +556,7 @@ export function NinjaGenerator({
         <h2>Ninja Generator</h2>
         {s.error ? (
           <p role="alert">
-            {s.error}
+            {resolveUiText(s.error)}
             <button onClick={() => void c.options()}>Retry</button>
           </p>
         ) : (
@@ -576,9 +676,11 @@ export function NinjaGenerator({
   );
   const validNinjas =
     s.result?.ninjas.filter((n) =>
-      n.families.value !== null
-        ? BigInt(n.families.value) > 0n
-        : ninjasWithCertifiedContexts.has(n.ninja_id),
+      n.found_families !== undefined
+        ? BigInt(n.found_families) > 0n
+        : n.families.value !== null
+          ? BigInt(n.families.value) > 0n
+          : ninjasWithCertifiedContexts.has(n.ninja_id),
     ) ?? [];
   const ninjaPageCount = Math.ceil(validNinjas.length / 10);
   const pageNinjas = validNinjas.slice(
@@ -587,6 +689,10 @@ export function NinjaGenerator({
   );
   // Order Results: the order the results on screen really have (empty: the default one).
   const order = s.result?.order;
+  const orderPending =
+    !!order?.requested &&
+    (s.result?.progress?.status === "RUNNING" ||
+      s.result?.progress?.status === "CANCELLED");
   // Rust echoes the keys in its own field order; the panel compares them with the draft as the
   // frontend writes them, so they are normalized through the draft rows.
   const orderApplied = toSortKeys(draftFromKeys(order?.applied_sort ?? []));
@@ -869,7 +975,7 @@ export function NinjaGenerator({
           onChange={(sort) => patch({ sort })}
           applied={orderApplied}
           hasResults={!!s.result}
-          busy={s.pending}
+          busy={s.pending || !!s.searching}
           onApply={() => void c.applyOrder(id!, toSortKeys(s.sort))}
           onReset={() => {
             patch({ sort: [] });
@@ -881,11 +987,105 @@ export function NinjaGenerator({
       {s.pending && <p role="status">Computing the requested page…</p>}
       {s.error && (
         <p role="alert" className="error">
-          {s.error}
+          {resolveUiText(s.error)}
         </p>
       )}
       {s.result && (
         <>
+          {s.result.progress && (
+            <section
+              className="ng-search-progress"
+              aria-label={t("ngProgressLabel")}
+            >
+              <p role="status">
+                <strong>
+                  {t(
+                    s.result.progress.status === "RUNNING"
+                      ? "ngRunning"
+                      : s.result.progress.status === "CANCELLED"
+                        ? "ngCancelled"
+                        : s.result.progress.status === "COMPLETE"
+                          ? "ngComplete"
+                          : "ngIncomplete",
+                  )}
+                </strong>
+                {" · "}
+                {tf("ngContextProgress", {
+                  complete: s.result.progress.completed_contexts,
+                  total: s.result.progress.total_contexts,
+                })}
+              </p>
+              <progress
+                value={s.result.progress.completed_contexts}
+                max={Math.max(1, s.result.progress.total_contexts)}
+              />
+              <p>
+                {tf("ngContextStates", {
+                  pending: s.result.progress.pending_contexts,
+                  partial: s.result.progress.partial_contexts,
+                  solved: s.result.progress.solved_contexts,
+                  empty:
+                    s.result.progress.completed_contexts -
+                    s.result.progress.solved_contexts,
+                  unresolved: s.result.progress.unresolved_contexts,
+                })}
+              </p>
+              {s.result.progress.status === "RUNNING" && (
+                <button onClick={() => void c.cancel(id!)}>
+                  {t("ngCancelSearch")}
+                </button>
+              )}
+              {s.result.progress.status === "CANCELLED" && (
+                <>
+                  <p>{t("ngResumeNote")}</p>
+                  <button onClick={() => void c.resume(id!)}>
+                    {t("ngResumeSearch")}
+                  </button>
+                </>
+              )}
+              {s.result.progress.status === "INCOMPLETE" && (
+                <p role="alert">{s.result.reason || t("ngResourceLimit")}</p>
+              )}
+              {s.result.progress.status !== "COMPLETE" && (
+                <p>{t("ngPartialResults")}</p>
+              )}
+              {s.result.ninjas.some((n) => n.families.status !== "EXACT") && (
+                <details>
+                  <summary>{t("ngUnresolvedNinjas")}</summary>
+                  <ul>
+                    {s.result.ninjas
+                      .filter((n) => n.families.status !== "EXACT")
+                      .map((n) => (
+                        <li key={n.ninja_id}>
+                          {o.ninjas.find((option) => option.id === n.ninja_id)
+                            ?.name ?? n.ninja_id}
+                          {" · "}
+                          {t(
+                            n.families.status === "PENDING"
+                              ? "ngPendingNinja"
+                              : "ngUncertifiedNinja",
+                          )}
+                          {s
+                            .result!.preflight.filter(
+                              (p) =>
+                                p.context.character_id === n.ninja_id &&
+                                p.issue,
+                            )
+                            .map((p) => (
+                              <p
+                                key={`${p.context.awakening_stage}/${p.context.nature}`}
+                              >
+                                {p.context.awakening_stage} / {p.context.nature}
+                                : {p.issue}
+                              </p>
+                            ))}
+                        </li>
+                      ))}
+                  </ul>
+                </details>
+              )}
+            </section>
+          )}
           {changed && (
             <p role="status">
               Form changed. These results still use the previous query.
@@ -922,16 +1122,27 @@ export function NinjaGenerator({
               families remain available.
             </p>
           )}
-          {order?.requested && !order.applied && (
-            <p
-              role="status"
-              className="muted"
-              data-testid="ng-order-not-applied"
-            >
-              The requested order could not be applied: {order.reason} The
-              results are listed in the default order.
-            </p>
-          )}
+          {order?.requested &&
+            !order.applied &&
+            s.result.progress &&
+            (s.result.progress.status === "RUNNING" ||
+              s.result.progress.status === "CANCELLED") && (
+              <p>{t("ngAwaitingOrder")}</p>
+            )}
+          {order?.requested &&
+            !order.applied &&
+            (!s.result.progress ||
+              (s.result.progress.status !== "RUNNING" &&
+                s.result.progress.status !== "CANCELLED")) && (
+              <p
+                role="status"
+                className="muted"
+                data-testid="ng-order-not-applied"
+              >
+                The requested order could not be applied: {order.reason} The
+                results are listed in the default order.
+              </p>
+            )}
           {ranked && (
             <p className="muted" data-testid="ng-order-note">
               Ordered by {orderText(order!.labels, orderApplied)}. Ninja Results
@@ -987,7 +1198,10 @@ export function NinjaGenerator({
             <>
               <div className="ng-results-heading">
                 <h3>
-                  Ninja Results {"\u00b7"} {validNinjas.length}{" "}
+                  {s.result.progress && s.result.progress.status !== "COMPLETE"
+                    ? t("ngFoundResults")
+                    : "Ninja Results"}{" "}
+                  {"\u00b7"} {validNinjas.length}{" "}
                   {validNinjas.length === 1 ? "Ninja" : "Ninjas"} with valid
                   builds
                 </h3>
@@ -1015,9 +1229,12 @@ export function NinjaGenerator({
               </div>
               {ninjaPageCount === 0 && (
                 <p>
-                  {s.result.ninjas.some((n) => n.families.status !== "EXACT")
-                    ? "No certified Build Families found. Some counts remain uncertified."
-                    : "No Ninjas with valid builds found for this query."}
+                  {s.result.progress?.status === "RUNNING" ||
+                  s.result.progress?.status === "CANCELLED"
+                    ? t("ngNoFoundYet")
+                    : s.result.ninjas.some((n) => n.families.status !== "EXACT")
+                      ? "No certified Build Families found. Some counts remain uncertified."
+                      : "No Ninjas with valid builds found for this query."}
                 </p>
               )}
               <div className="ng-ninjas">
@@ -1039,6 +1256,15 @@ export function NinjaGenerator({
                           {countText(r.families)} Build Families ·{" "}
                           {countText(r.concrete_builds)} Concrete Builds
                         </p>
+                        {r.families.status !== "EXACT" &&
+                          r.found_families !== undefined && (
+                            <p>
+                              {tf("ngFoundCounts", {
+                                families: r.found_families,
+                                builds: r.found_concrete_builds ?? "0",
+                              })}
+                            </p>
+                          )}
                         <p className="muted">
                           {r.baseline_satisfied_contexts}/{r.eligible_contexts}{" "}
                           eligible baselines satisfy
@@ -1050,7 +1276,11 @@ export function NinjaGenerator({
                           />
                         )}
                         <button
-                          disabled={s.pending || r.families.value === "0"}
+                          disabled={
+                            s.pending ||
+                            r.families.value === "0" ||
+                            orderPending
+                          }
                           onClick={() => void c.families(id!, n.id, 0)}
                         >
                           View families

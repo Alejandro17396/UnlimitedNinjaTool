@@ -1,5 +1,14 @@
 # Start Here — Next Implementation Session
 
+**2026-10-08: exact Ninja Generator fix manually accepted and closed.**
+Read [implementation, validation and reproduction](docs/reports/2026-10-08-ninja-generator-progressive-search.md).
+The user authorized the full fix after the diagnosis: equivalent calculation reuse,
+continuation in batches, cancellation/resume and honest completion. The original query
+certifies 490/490 contexts and finds 15 ninjas; all 81 individual queries match All.
+Review binary: `target/debug/unlimited-ninja-desktop.exe`. Preserve the separate pending EN/ES changes.
+User authorizes closure: `fix(generator): complete exact ninja searches in resumable batches`
+(resolve its hash with Git). No further work is started. EN/ES remains pending separately.
+
 **2026-10-08: user accepted ATK/DEF calibration selector v5 and authorized its commit.**
 Closure title: `feat(strategy): add selectable ATK/DEF reference calibration`.
 Above accepted checkpoint `9aebada`, Current (default) / Adjusted 25% zeros for defensive

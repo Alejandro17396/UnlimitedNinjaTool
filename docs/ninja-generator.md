@@ -1,5 +1,12 @@
 # Ninja Generator: final closure report
 
+**2026-10-08 update, manually accepted and closed:** Ninja searches in the
+desktop now run cooperatively in resumable batches, with exact relation reuse and explicit
+completion/cancellation. The historical closure below describes the original bounded route.
+See [the current implementation report](reports/2026-10-08-ninja-generator-progressive-search.md)
+for status/count contracts, validation and resource limits. Legacy synchronous engine APIs,
+Maximum and lazy refinement retain their existing bounded contracts.
+
 **ACCEPTED AND CLOSED (2026-10-05).** The user accepted the final manual test and authorized
 `feat(generator): add ninja generator` (resolve its full hash with Git). No milestone number is
 assigned. Implemented against `dea36cb445087897e0083689daad3f99f8cc0865`.

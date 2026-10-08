@@ -815,6 +815,8 @@ pub fn run() {
             game_data::discard_staged_images,
             generators::get_ninja_generator_options,
             generators::start_ninja_search,
+            generators::advance_ninja_search,
+            generators::cancel_ninja_search,
             generators::apply_ninja_order,
             generators::get_ninja_families,
             generators::get_ninja_profiles,

@@ -16,7 +16,7 @@ test(
   "Ninja Generator scrolls every level, keeps fixed shell and pages session results",
   {
     skip: process.platform !== "win32",
-    timeout: 240_000,
+    timeout: 420_000,
   },
   async () => {
     await mkdir(join(root, "target"), { recursive: true });
@@ -28,7 +28,8 @@ test(
     await new Promise((r) => listener.close(r));
     const data = join(suite, "profile");
     const child = spawn(
-      join(root, "target/debug/unlimited-ninja-desktop.exe"),
+      process.env.UNLIMITED_NINJA_TEST_EXE ??
+        join(root, "target/debug/unlimited-ninja-desktop.exe"),
       [
         "--catalogue-package",
         join(root, "data/intake/package"),
@@ -141,6 +142,10 @@ test(
       await page
         .getByRole("button", { name: "Generate complete builds" })
         .click();
+      await expect(page.locator(".ng-search-progress")).toContainText(
+        "Search complete",
+        { timeout: 120_000 },
+      );
       const pager = page.getByRole("navigation", {
         name: "Ninja Results pages",
       });
@@ -321,6 +326,133 @@ test(
       await page.getByText("Query and scopes", { exact: true }).click();
       await page.locator(".ng-query").scrollIntoViewIfNeeded();
       await page.screenshot({ path: join(suite, "query-layout.png") });
+
+      // Original CC 250 / Attack 50 / Weaken 40 reproduction through the real form and IPC.
+      await page.setViewportSize({ width: 1920, height: 1100 });
+      const awakening = page.getByRole("group", {
+        name: "Awakening",
+        exact: true,
+      });
+      await awakening.getByRole("button", { name: "Select all" }).click();
+      await awakening
+        .getByRole("checkbox", { name: "BASE", exact: true })
+        .uncheck();
+      const nature = page.getByRole("group", { name: "Nature", exact: true });
+      await nature.getByRole("button", { name: "Select all" }).click();
+      await nature
+        .getByRole("checkbox", { name: "NONE", exact: true })
+        .uncheck();
+      for (const [index, stat, value] of [
+        [1, "stat:control_resistance", "250"],
+        [2, "stat:attack", "50"],
+        [3, "stat:weaken_enemy_attack", "40"],
+      ]) {
+        await page
+          .getByRole("button", { name: "Add criterion", exact: true })
+          .click();
+        await page
+          .getByRole("combobox", { name: `Stat ${index}`, exact: true })
+          .selectOption(stat);
+        const kind = page.getByRole("combobox", {
+          name: `Contribution type ${index}`,
+          exact: true,
+        });
+        if (await kind.count())
+          await kind.selectOption("ADD_PERCENT_POINTS|ADDITIVE");
+        await page
+          .getByRole("spinbutton", { name: `Value ${index}`, exact: true })
+          .fill(value);
+      }
+      await page
+        .getByRole("button", { name: "Generate complete builds" })
+        .click();
+      const progress = page.locator(".ng-search-progress");
+      await expect(progress).toContainText("Search in progress");
+      await progress.getByRole("button", { name: "Cancel search" }).click();
+      await expect(progress).toContainText("Search cancelled");
+      await page.screenshot({ path: join(suite, "search-cancelled.png") });
+      await progress.getByRole("button", { name: "Resume search" }).click();
+      await expect(progress).toContainText("Search complete", {
+        timeout: 180_000,
+      });
+      await expect(progress).toContainText("490 of 490 contexts certified");
+      await page.screenshot({ path: join(suite, "search-complete.png") });
+      // Read exact DTOs through real IPC as well. Tauri's invoke binding is immutable, so this
+      // uses an additional isolated session instead of attempting to intercept the UI's calls.
+      const { cancelled, completed, options } = await page.evaluate(
+        async () => {
+          const invoke = window.__TAURI_INTERNALS__.invoke;
+          const query = {
+            ninjas: {
+              source: { type: "ALL" },
+              roles: [],
+              manual: null,
+              awakenings: ["AW1", "AW2", "AW3"],
+              natures: ["FIRE", "WATER", "EARTH", "WIND", "THUNDER"],
+            },
+            equipment_candidates: { type: "ALL" },
+            accessory_candidates: { type: "ALL" },
+            compositions: [[6], [4, 2], [2, 2, 2]],
+            accessory_scope: "ACTIVE_PAIRS",
+            accessory_source: "TOTAL_ACCESSORY",
+            accessory_relevance: "ANY_VALID",
+            match_mode: "ALL",
+            criteria: [
+              ["stat:control_resistance", 250],
+              ["stat:attack", 50],
+              ["stat:weaken_enemy_attack", 40],
+            ].map(([stat_id, value]) => ({
+              stat_id,
+              value,
+              comparator: "GTE",
+              kind: "ADD_PERCENT_POINTS|ADDITIVE",
+            })),
+          };
+          const initial = await invoke("start_ninja_search", {
+            request: { query },
+          });
+          const cancelled = await invoke("cancel_ninja_search", {
+            request: { session_id: initial.session_id },
+          });
+          let completed = await invoke("advance_ninja_search", {
+            request: { session_id: initial.session_id, resume: true },
+          });
+          while (completed.progress.status === "RUNNING")
+            completed = await invoke("advance_ninja_search", {
+              request: { session_id: initial.session_id },
+            });
+          return {
+            cancelled,
+            completed,
+            options: await invoke("get_ninja_generator_options"),
+          };
+        },
+      );
+      assert.equal(cancelled.progress.status, "CANCELLED");
+      assert.ok(
+        cancelled.progress.pending_contexts +
+          cancelled.progress.partial_contexts >
+          0,
+      );
+      assert.equal(completed.session_id, cancelled.session_id);
+      assert.equal(completed.progress.total_contexts, 490);
+      assert.equal(completed.progress.completed_contexts, 490);
+      assert.equal(completed.progress.unresolved_contexts, 0);
+      assert.equal(
+        completed.ninjas.filter((n) => BigInt(n.families.value ?? 0) > 0n)
+          .length,
+        15,
+      );
+      for (const name of ["Otsutsuki Jigen", "Hokage Candidate Danzo"]) {
+        const ninja = options.ninjas.find((n) => n.name === name);
+        const result = completed.ninjas.find((n) => n.ninja_id === ninja.id);
+        assert.equal(result.families.value, "18");
+        assert.equal(result.concrete_builds.value, "30061878");
+      }
+      await writeFile(
+        join(suite, "progressive-result.json"),
+        JSON.stringify(completed, null, 2),
+      );
       assert.deepEqual(errors, []);
       assert.ok(
         catalogueBefore.equals(await readFile(join(data, "catalogue.sqlite"))),

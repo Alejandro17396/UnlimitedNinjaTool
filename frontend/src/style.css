@@ -5224,6 +5224,34 @@ button.primary:hover:not(:disabled) {
 .mechanical-card-profile {
   margin: 6px 0;
 }
+.ng-search-progress {
+  margin: 16px 0;
+  padding: 14px 16px;
+  border: 1px solid #303845;
+  border-radius: 6px;
+  background: #151a22;
+}
+.ng-search-progress p {
+  margin: 6px 0;
+}
+.ng-search-progress progress {
+  display: block;
+  width: 100%;
+  height: 12px;
+  margin: 12px 0;
+  accent-color: #e9a269;
+}
+.ng-search-progress button {
+  width: auto;
+  margin: 8px 0;
+}
+.ng-search-progress details {
+  margin-top: 10px;
+}
+.ng-search-progress ul {
+  max-height: 180px;
+  overflow-y: auto;
+}
 .mechanical-card-profile small {
   margin-top: 3px;
 }

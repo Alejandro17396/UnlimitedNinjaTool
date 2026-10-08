@@ -3,6 +3,10 @@ export type Locale = "en";
 export type MessageKey = keyof typeof en;
 const resources: Record<Locale, Record<MessageKey, string>> = { en };
 export const locale: Locale = "en";
+/** A stored UI message can keep its key/values in a closure instead of freezing its language. */
+export type UiText = string | (() => string);
+export const resolveUiText = (message: UiText): string =>
+  typeof message === "function" ? message() : message;
 export function t(key: MessageKey, language: Locale = locale): string {
   return resources[language][key];
 }

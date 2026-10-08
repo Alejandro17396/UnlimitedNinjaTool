@@ -39,6 +39,9 @@ pub struct NinjaResult {
     pub concrete_builds: CertifiedCount,
     pub eligible_contexts: usize,
     pub baseline_satisfied_contexts: usize,
+    /// Certified lower bounds, even while other contexts of this identity are still pending.
+    pub found_families: BigCount,
+    pub found_concrete_builds: BigCount,
     /// The value the identity is ordered by (Order Results only; the application presents it).
     #[serde(skip)]
     pub rank: Option<Rank>,
@@ -56,7 +59,8 @@ pub struct BuildFamily {
     #[serde(skip)]
     pub rank: Option<Rank>,
 }
-struct Family {
+#[derive(Clone)]
+pub(super) struct Family {
     dto: BuildFamily,
     baseline: ContributionVector,
     index: CombinedIndex,
@@ -67,9 +71,10 @@ pub struct NinjaSearch {
     pub ninjas: Vec<NinjaResult>,
     pub preflight: Vec<PreflightContext>,
     pub work: Work,
+    pub statistics: SearchStatistics,
     /// How the requested order (if any) was applied. Never changes what is valid.
     pub order: OrderOutcome,
-    families: Vec<Family>,
+    pub(super) families: Vec<Family>,
     /// With an applied order: the Families of each identity, best first. Their ids are unchanged.
     family_order: Option<BTreeMap<ContentId, Vec<usize>>>,
 }
@@ -218,14 +223,18 @@ pub(super) fn fingerprint(c: &SearchCatalogue<'_>, owner: &Actor) -> String {
     let mut nature = false;
     let mut identity = false;
     let mut combat = false;
+    let mut gender = false;
+    let mut groups = false;
     for e in effects {
         role |= !e.target.roles.is_empty();
         nature |= !e.target.natures.is_empty();
         combat |= !e.target.combat_types.is_empty();
         identity |= !e.target.character_ids.is_empty() || !e.target.extra.is_empty();
+        gender |= !e.target.genders.is_empty();
+        groups |= !e.target.character_group_ids.is_empty();
     }
     format!(
-        "{:?}/{:?}/{:?}/{:?}/{:?}",
+        "{:?}/{:?}/{:?}/{:?}/{:?}/{:?}/{:?}",
         if owner.combat_type == Some(CombatType::Genjutsu) {
             2
         } else if owner.combat_type.is_some() {
@@ -236,7 +245,9 @@ pub(super) fn fingerprint(c: &SearchCatalogue<'_>, owner: &Actor) -> String {
         role.then_some(owner.role),
         nature.then_some(owner.nature),
         identity.then_some(&owner.character_id),
-        combat.then_some(owner.combat_type)
+        combat.then_some(owner.combat_type),
+        gender.then_some(owner.gender),
+        groups.then_some(&owner.character_group_ids)
     )
 }
 type Distribution = BTreeMap<ContributionVector, DistributionEntry>;
@@ -247,6 +258,93 @@ struct Prepared {
     ac: BigCount,
     ed: Option<Distribution>,
     ad: Option<Distribution>,
+    relations: BTreeMap<ContributionVector, Arc<Vec<RelationGroup>>>,
+    envelopes: Option<(ContributionEnvelope, ContributionEnvelope)>,
+}
+impl Prepared {
+    fn retained_units(&self) -> usize {
+        self.e.retained_units()
+            + self.a.retained_units()
+            + self.ed.as_ref().map_or(0, BTreeMap::len)
+            + self.ad.as_ref().map_or(0, BTreeMap::len)
+            + self
+                .relations
+                .values()
+                .flat_map(|r| r.iter())
+                .map(|g| 2 * (g.av.len() + g.ev.len()))
+                .sum::<usize>()
+    }
+}
+struct RelationGroup {
+    av: Vec<ContributionVector>,
+    ev: Vec<ContributionVector>,
+    equipment_count: BigCount,
+    accessory_count: BigCount,
+    ev_set: Arc<BTreeSet<ContributionVector>>,
+    av_set: Arc<BTreeSet<ContributionVector>>,
+}
+struct ContributionEnvelope {
+    low: Vec<i64>,
+    high: Vec<i64>,
+    present: Vec<bool>,
+}
+impl ContributionEnvelope {
+    fn of(distribution: &Distribution, width: usize, budget: &mut Budget) -> Result<Self> {
+        let mut out = Self {
+            low: vec![i64::MAX; width],
+            high: vec![i64::MIN; width],
+            present: vec![false; width],
+        };
+        for vector in distribution.keys() {
+            budget.step(2)?;
+            for (i, v) in vector.iter().enumerate() {
+                out.low[i] = out.low[i].min(v.units);
+                out.high[i] = out.high[i].max(v.units);
+                out.present[i] |= v.present;
+            }
+        }
+        Ok(out)
+    }
+}
+/// Exact complete-loadout extrema are used only to prove impossibility, never feasibility.
+fn impossible_projected(
+    dimensions: &[Dimension],
+    mode: crate::semantic_filter::MatchMode,
+    baseline: &ContributionVector,
+    e: &ContributionEnvelope,
+    a: &ContributionEnvelope,
+) -> Result<bool> {
+    use crate::semantic_filter::{Comparator, MatchMode};
+    let mut failed = Vec::with_capacity(dimensions.len());
+    for (i, d) in dimensions.iter().enumerate() {
+        let low = baseline[i]
+            .units
+            .checked_add(e.low[i])
+            .and_then(|n| n.checked_add(a.low[i]))
+            .ok_or_else(|| error("UNSUPPORTED_PRECISION", "Combined envelope overflow"))?;
+        let high = baseline[i]
+            .units
+            .checked_add(e.high[i])
+            .and_then(|n| n.checked_add(a.high[i]))
+            .ok_or_else(|| error("UNSUPPORTED_PRECISION", "Combined envelope overflow"))?;
+        let absent = !baseline[i].present && !e.present[i] && !a.present[i];
+        let lo = super::projection::amount(low);
+        let hi = super::projection::amount(high);
+        let c = &d.criterion;
+        let impossible = match c.comparator {
+            Comparator::Gte | Comparator::Gt => !c.comparator.holds(hi, c.value),
+            Comparator::Lte | Comparator::Lt => !c.comparator.holds(lo, c.value),
+            Comparator::Eq => {
+                !Comparator::Gte.holds(hi, c.value) || !Comparator::Lte.holds(lo, c.value)
+            }
+        };
+        failed.push(absent || impossible);
+    }
+    Ok(!dimensions.is_empty()
+        && match mode {
+            MatchMode::All => failed.iter().any(|f| *f),
+            MatchMode::Any => failed.iter().all(|f| *f),
+        })
 }
 fn universal(
     dims: &[Dimension],
@@ -307,6 +405,7 @@ fn coverage_count(data: &DomainData, budget: &mut Budget) -> Result<BigCount> {
                     continue;
                 };
                 budget.step(2)?;
+                budget.memory(dp.len().saturating_add(next.len() + 1))?;
                 let key = (s.mask, s.signature);
                 if !next.contains_key(&key) {
                     budget.step(1)?
@@ -392,6 +491,33 @@ impl NinjaSearch {
         limits: SearchLimits,
         sort_limits: SortLimits,
     ) -> Result<Self> {
+        Self::build_inner(c, query, sort, limits, sort_limits, None)
+    }
+    /// Exact execution which parks at batch boundaries, retaining every in-flight calculation.
+    pub fn build_progressive(
+        c: &SearchCatalogue<'_>,
+        query: NinjaGeneratorQuery,
+        sort: &[SortKey],
+        sort_limits: SortLimits,
+        execution: Execution,
+    ) -> Result<Self> {
+        Self::build_inner(
+            c,
+            query,
+            sort,
+            SearchLimits::default(),
+            sort_limits,
+            Some(execution),
+        )
+    }
+    fn build_inner(
+        c: &SearchCatalogue<'_>,
+        query: NinjaGeneratorQuery,
+        sort: &[SortKey],
+        limits: SearchLimits,
+        sort_limits: SortLimits,
+        execution: Option<Execution>,
+    ) -> Result<Self> {
         let kinds = contribution_kinds(c);
         let dimensions = super::projection::resolve(&query.criteria, &kinds, c.stats)?;
         let mut run = if sort.is_empty() {
@@ -402,6 +528,9 @@ impl NinjaSearch {
                 sort_limits,
             ))
         };
+        if let Some(run) = &mut run {
+            run.budget.execution = execution.clone();
+        }
         crate::stat_maximum::normalize_compositions(&query.compositions)
             .map_err(|e| error("INVALID_SCOPE", e.to_string()))?;
         if query.compositions.is_empty() {
@@ -416,10 +545,11 @@ impl NinjaSearch {
             ninjas: vec![],
             preflight: vec![],
             work: Work::default(),
+            statistics: SearchStatistics::default(),
             order: OrderOutcome {
-                keys: vec![],
+                keys: sort.to_vec(),
                 kinds: vec![],
-                applied: true,
+                applied: sort.is_empty(),
                 code: None,
                 message: None,
                 work: SortWork::default(),
@@ -428,10 +558,63 @@ impl NinjaSearch {
             family_order: None,
         };
         let mut budget = Budget::new(limits);
+        budget.execution = execution.clone();
         let mut cached = BTreeMap::<String, Prepared>::new();
         let ids: BTreeSet<_> = search.query.ninjas.ninja_ids.iter().cloned().collect();
         let natures: BTreeSet<_> = search.query.ninjas.natures.iter().copied().collect();
         let stages: BTreeSet<_> = search.query.ninjas.awakenings.iter().cloned().collect();
+        for id in &ids {
+            let ninja = c
+                .ninjas
+                .iter()
+                .find(|n| n.id == *id)
+                .ok_or_else(|| error("INVALID_POOL", "Unknown Ninja identity"))?;
+            let first = search.preflight.len();
+            for stage in crate::available_awakening_stages(ninja)?
+                .into_iter()
+                .filter(|s| stages.contains(s))
+            {
+                for nature in &natures {
+                    search.preflight.push(PreflightContext {
+                        context: ProfileNinja {
+                            opponent: search.query.opponent,
+                            character_id: id.clone(),
+                            awakening_stage: stage.clone(),
+                            nature: *nature,
+                        },
+                        baseline: zero(search.dimensions.len()),
+                        baseline_satisfies: false,
+                        residuals: search
+                            .dimensions
+                            .iter()
+                            .map(|d| d.criterion.value)
+                            .collect(),
+                        status: "PENDING".into(),
+                        equipment_states: None,
+                        accessory_states: None,
+                        issue: None,
+                    });
+                }
+            }
+            search.ninjas.push(NinjaResult {
+                ninja_id: id.clone(),
+                role: ninja.role,
+                combat_type: ninja.combat_type,
+                families: CertifiedCount::pending(),
+                concrete_builds: CertifiedCount::pending(),
+                eligible_contexts: search.preflight.len() - first,
+                baseline_satisfied_contexts: 0,
+                found_families: BigCount::zero(),
+                found_concrete_builds: BigCount::zero(),
+                rank: None,
+            });
+        }
+        search.refresh_counts();
+        if let Some(execution) = &execution {
+            execution.record(&search);
+            execution.step(Some(&budget.work))?;
+        }
+        let mut context_index = 0;
         for id in ids {
             let ninja = c
                 .ninjas
@@ -477,11 +660,18 @@ impl NinjaSearch {
                             .zip(&baseline)
                             .map(|(d, n)| d.criterion.value - super::projection::amount(n.units))
                             .collect(),
-                        status: "PENDING".into(),
+                        status: "PARTIAL".into(),
                         equipment_states: None,
                         accessory_states: None,
                         issue: None,
                     };
+                    search.preflight[context_index] = preflight.clone();
+                    search.refresh_counts();
+                    if let Some(execution) = &execution {
+                        execution.record(&search);
+                        // Cached and proven-impossible contexts still yield and accept cancellation.
+                        execution.step(Some(&budget.work))?;
+                    }
                     let attempt = (|| -> Result<()> {
                         let owner = crate::ninja_build::ninja_actor(ninja, &context);
                         if owner.combat_type.is_none()
@@ -542,9 +732,13 @@ impl NinjaSearch {
                                     ac,
                                     ed: None,
                                     ad: None,
+                                    relations: BTreeMap::new(),
+                                    envelopes: None,
                                 },
                             );
                         }
+                        budget.retained = cached.values().map(Prepared::retained_units).sum();
+                        budget.memory(search.preflight.len() + search.families.len())?;
                         let p = cached.get_mut(&key).unwrap();
                         for (i, n) in baseline_magnitude.iter().enumerate() {
                             n.checked_add(p.e.magnitude[i]).and_then(|n|n.checked_add(p.a.magnitude[i])).ok_or_else(||error("UNSUPPORTED_PRECISION","Canonical accumulation cannot be certified within its exact magnitude envelope"))?;
@@ -598,62 +792,115 @@ impl NinjaSearch {
                             return Ok(());
                         }
                         if p.ed.is_none() {
-                            p.ed = Some(distribution(&p.e, &mut budget)?)
+                            p.ed = Some(distribution(&p.e, &mut budget)?);
+                            budget.retained += p.ed.as_ref().unwrap().len();
                         }
                         if p.ad.is_none() {
-                            p.ad = Some(distribution(&p.a, &mut budget)?)
+                            p.ad = Some(distribution(&p.a, &mut budget)?);
+                            budget.retained += p.ad.as_ref().unwrap().len();
                         }
                         let ed = p.ed.as_ref().unwrap();
                         let ad = p.ad.as_ref().unwrap();
                         preflight.equipment_states = Some(ed.len());
                         preflight.accessory_states = Some(ad.len());
-                        let mut rectangles =
-                            BTreeMap::<Vec<ContributionVector>, Vec<ContributionVector>>::new();
-                        for ev in ed.keys() {
-                            let mut allowed = vec![];
-                            for av in ad.keys() {
-                                budget.step(2)?;
-                                if matches(
-                                    &search.dimensions,
-                                    search.query.match_mode,
-                                    &add(&add(&baseline, ev)?, av)?,
-                                ) {
-                                    allowed.push(av.clone())
+                        if p.envelopes.is_none() {
+                            p.envelopes = Some((
+                                ContributionEnvelope::of(ed, search.dimensions.len(), &mut budget)?,
+                                ContributionEnvelope::of(ad, search.dimensions.len(), &mut budget)?,
+                            ));
+                        }
+                        let (ee, ae) = p.envelopes.as_ref().unwrap();
+                        if impossible_projected(
+                            &search.dimensions,
+                            search.query.match_mode,
+                            &baseline,
+                            ee,
+                            ae,
+                        )? {
+                            preflight.status = "IMPOSSIBLE_BOUNDS".into();
+                            search.statistics.projected_bound_rejections += 1;
+                            search.statistics.avoided_bound_transitions +=
+                                (ed.len() as u64).saturating_mul(ad.len() as u64);
+                            return Ok(());
+                        }
+                        let groups = if let Some(groups) = p.relations.get(&baseline) {
+                            search.statistics.relation_cache_hits += 1;
+                            search.statistics.avoided_transitions +=
+                                (ed.len() as u64).saturating_mul(ad.len() as u64);
+                            groups.clone()
+                        } else {
+                            search.statistics.relation_evaluations += 1;
+                            let mut rectangles =
+                                BTreeMap::<Vec<ContributionVector>, Vec<ContributionVector>>::new();
+                            let mut relation_units = 0usize;
+                            for ev in ed.keys() {
+                                let mut allowed = vec![];
+                                for av in ad.keys() {
+                                    budget.step(2)?;
+                                    if matches(
+                                        &search.dimensions,
+                                        search.query.match_mode,
+                                        &add(&add(&baseline, ev)?, av)?,
+                                    ) {
+                                        allowed.push(av.clone());
+                                        relation_units += 1;
+                                        budget.memory(relation_units)?;
+                                    }
+                                }
+                                if !allowed.is_empty() {
+                                    rectangles.entry(allowed).or_default().push(ev.clone())
                                 }
                             }
-                            if !allowed.is_empty() {
-                                rectangles.entry(allowed).or_default().push(ev.clone())
-                            }
-                        }
-                        let mut groups: Vec<_> = rectangles.into_iter().collect();
-                        groups.sort_by_key(|(a, e)| {
-                            (
-                                e.iter().map(|v| ed[v].first.clone()).min(),
-                                a.iter().map(|v| ad[v].first.clone()).min(),
-                            )
-                        });
+                            let mut groups: Vec<_> = rectangles.into_iter().collect();
+                            groups.sort_by_key(|(a, e)| {
+                                (
+                                    e.iter().map(|v| ed[v].first.clone()).min(),
+                                    a.iter().map(|v| ad[v].first.clone()).min(),
+                                )
+                            });
+                            let groups = Arc::new(
+                                groups
+                                    .into_iter()
+                                    .map(|(av, ev)| {
+                                        let mut equipment_count = BigCount::zero();
+                                        for v in &ev {
+                                            equipment_count.add(&ed[v].count);
+                                        }
+                                        let mut accessory_count = BigCount::zero();
+                                        for v in &av {
+                                            accessory_count.add(&ad[v].count);
+                                        }
+                                        let ev_set = Arc::new(ev.iter().cloned().collect());
+                                        let av_set = Arc::new(av.iter().cloned().collect());
+                                        RelationGroup {
+                                            av,
+                                            ev,
+                                            equipment_count,
+                                            accessory_count,
+                                            ev_set,
+                                            av_set,
+                                        }
+                                    })
+                                    .collect::<Vec<_>>(),
+                            );
+                            p.relations.insert(baseline.clone(), groups.clone());
+                            groups
+                        };
                         preflight.status = if groups.is_empty() {
                             "IMPOSSIBLE"
                         } else {
                             "EXACT"
                         }
                         .into();
-                        for (av, ev) in groups {
-                            let mut en = BigCount::zero();
-                            for v in &ev {
-                                en.add(&ed[v].count)
-                            }
-                            let mut an = BigCount::zero();
-                            for v in &av {
-                                an.add(&ad[v].count)
-                            }
+                        for group in groups.iter() {
+                            let (av, ev) = (&group.av, &group.ev);
                             let rank = run.as_mut().map(|r| {
                                 r.family(
                                     &key,
                                     &p.e,
                                     &p.a,
                                     base_sort.as_ref(),
-                                    FamilyKeys::Sets(&ev, &av),
+                                    FamilyKeys::Sets(ev, av),
                                 )
                             });
                             let dto = BuildFamily {
@@ -671,7 +918,9 @@ impl NinjaSearch {
                                     "Valid accessory family; refine to view structures"
                                 }
                                 .into(),
-                                concrete_builds: CertifiedCount::exact(en.product(&an)),
+                                concrete_builds: CertifiedCount::exact(
+                                    group.equipment_count.product(&group.accessory_count),
+                                ),
                                 combined_profiles: CertifiedCount::pending(),
                                 universal: false,
                                 rank,
@@ -679,11 +928,11 @@ impl NinjaSearch {
                             search.families.push(Family {
                                 dto,
                                 baseline: baseline.clone(),
-                                index: CombinedIndex::new(
+                                index: CombinedIndex::new_shared(
                                     p.e.clone(),
                                     p.a.clone(),
-                                    Some(ev.into_iter().collect()),
-                                    Some(av.into_iter().collect()),
+                                    Some(group.ev_set.clone()),
+                                    Some(group.av_set.clone()),
                                 ),
                             });
                         }
@@ -693,6 +942,7 @@ impl NinjaSearch {
                         if e.code == "WORK_LIMIT_EXCEEDED"
                             || e.code == "UNSUPPORTED_PRECISION"
                             || e.code == "COMPATIBILITY_NOT_CERTIFIED"
+                            || e.code == "MEMORY_LIMIT"
                         {
                             certified = false;
                             preflight.status = "NOT_CERTIFIED".into();
@@ -701,7 +951,12 @@ impl NinjaSearch {
                             return Err(e);
                         }
                     }
-                    search.preflight.push(preflight);
+                    search.preflight[context_index] = preflight;
+                    context_index += 1;
+                    search.refresh_counts();
+                    if let Some(execution) = &execution {
+                        execution.record(&search);
+                    }
                 }
             }
             let mut concrete = BigCount::zero();
@@ -730,7 +985,8 @@ impl NinjaSearch {
                     Some(Rank::uncertified())
                 }
             });
-            search.ninjas.push(NinjaResult {
+            let result_index = search.ninjas.iter().position(|n| n.ninja_id == id).unwrap();
+            search.ninjas[result_index] = NinjaResult {
                 ninja_id: id,
                 role: ninja.role,
                 combat_type: ninja.combat_type,
@@ -740,20 +996,111 @@ impl NinjaSearch {
                     CertifiedCount::uncertified()
                 },
                 concrete_builds: if certified {
-                    CertifiedCount::exact(concrete)
+                    CertifiedCount::exact(concrete.clone())
                 } else {
                     CertifiedCount::uncertified()
                 },
                 eligible_contexts: eligible,
                 baseline_satisfied_contexts: satisfied,
+                found_families: BigCount::from_usize(search.families.len() - first),
+                found_concrete_builds: concrete.clone(),
                 rank,
-            });
+            };
         }
         search.work = budget.work;
+        if let Some(execution) = &execution {
+            search.statistics.peak_live_units = execution.peak();
+        }
         if let Some(run) = run {
             search.apply_order(sort, run);
         }
         Ok(search)
+    }
+    fn refresh_counts(&mut self) {
+        for n in &mut self.ninjas {
+            let contexts: Vec<_> = self
+                .preflight
+                .iter()
+                .filter(|p| p.context.character_id == n.ninja_id)
+                .collect();
+            n.baseline_satisfied_contexts =
+                contexts.iter().filter(|p| p.baseline_satisfies).count();
+            let ongoing = contexts
+                .iter()
+                .any(|p| p.status == "PENDING" || p.status == "PARTIAL");
+            let uncertified = contexts.iter().any(|p| p.status == "NOT_CERTIFIED");
+            let families: Vec<_> = self
+                .families
+                .iter()
+                .filter(|f| f.dto.context.character_id == n.ninja_id)
+                .collect();
+            n.found_families = BigCount::from_usize(families.len());
+            n.found_concrete_builds = BigCount::zero();
+            for f in families {
+                n.found_concrete_builds
+                    .add(f.dto.concrete_builds.value.as_ref().unwrap());
+            }
+            n.families = if ongoing {
+                CertifiedCount::pending()
+            } else if uncertified {
+                CertifiedCount::uncertified()
+            } else {
+                CertifiedCount::exact(n.found_families.clone())
+            };
+            n.concrete_builds = if ongoing {
+                CertifiedCount::pending()
+            } else if uncertified {
+                CertifiedCount::uncertified()
+            } else {
+                CertifiedCount::exact(n.found_concrete_builds.clone())
+            };
+        }
+    }
+    /// Apply a worker delta without discarding indices already expanded by the consumer.
+    pub fn apply_update(&mut self, update: SearchUpdate, work: Work, peak_live_units: usize) {
+        self.ninjas = update.ninjas;
+        self.preflight = update.preflight;
+        self.dimensions = update.dimensions;
+        self.families.extend(update.families);
+        self.statistics = update.statistics;
+        self.statistics.peak_live_units = peak_live_units;
+        self.work = work;
+    }
+    pub fn adopt_completed(&mut self, mut completed: Self) {
+        for (old, new) in std::mem::take(&mut self.families)
+            .into_iter()
+            .zip(&mut completed.families)
+        {
+            new.index = old.index;
+            new.dto.combined_profiles = old.dto.combined_profiles;
+        }
+        *self = completed;
+    }
+    pub fn pending(query: NinjaGeneratorQuery, sort: &[SortKey]) -> Self {
+        Self {
+            query,
+            dimensions: vec![],
+            ninjas: vec![],
+            preflight: vec![],
+            work: Work::default(),
+            statistics: SearchStatistics::default(),
+            order: OrderOutcome {
+                keys: sort.to_vec(),
+                applied: sort.is_empty(),
+                ..OrderOutcome::default()
+            },
+            families: vec![],
+            family_order: None,
+        }
+    }
+    pub fn fail_remaining(&mut self, reason: &str) {
+        for p in &mut self.preflight {
+            if p.status == "PENDING" || p.status == "PARTIAL" {
+                p.status = "NOT_CERTIFIED".into();
+                p.issue = Some(reason.to_string());
+            }
+        }
+        self.refresh_counts();
     }
     /// Orders the identities and the Families of each identity by their rank, or leaves every
     /// listing in the default order when the ranking failed. Exact ranks first (best first, ties

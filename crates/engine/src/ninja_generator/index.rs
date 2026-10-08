@@ -7,16 +7,17 @@ use std::{
 };
 
 /// A recoverable coverage graph. Counts skip whole branches, including astronomical ones.
+#[derive(Clone)]
 pub(crate) struct DomainIndex {
     data: Arc<DomainData>,
-    allowed: Option<BTreeSet<ContributionVector>>,
+    allowed: Option<Arc<BTreeSet<ContributionVector>>>,
     signature: Option<ProfileSignature>,
     memo: HashMap<(usize, State), BigCount>,
 }
 impl DomainIndex {
     pub fn new(
         data: Arc<DomainData>,
-        allowed: Option<BTreeSet<ContributionVector>>,
+        allowed: Option<Arc<BTreeSet<ContributionVector>>>,
         signature: Option<ProfileSignature>,
     ) -> Self {
         Self {
@@ -159,6 +160,7 @@ impl DomainIndex {
         Ok(choices)
     }
 }
+#[derive(Clone)]
 pub(crate) struct ProfileIndex {
     original: DomainIndex,
     known: Vec<(DomainProfile, DomainIndex)>,
@@ -166,7 +168,7 @@ pub(crate) struct ProfileIndex {
     finished: bool,
 }
 impl ProfileIndex {
-    fn new(data: Arc<DomainData>, allowed: Option<BTreeSet<ContributionVector>>) -> Self {
+    fn new(data: Arc<DomainData>, allowed: Option<Arc<BTreeSet<ContributionVector>>>) -> Self {
         Self {
             original: DomainIndex::new(data, allowed, None),
             known: vec![],
@@ -248,7 +250,7 @@ impl ProfileIndex {
         let signature = data.profile(&choices)?;
         let mut index = DomainIndex::new(
             data,
-            Some(BTreeSet::from([state.vector.clone()])),
+            Some(Arc::new(BTreeSet::from([state.vector.clone()]))),
             Some(signature.clone()),
         );
         let concrete_count = index.count(budget)?;
@@ -309,6 +311,7 @@ pub struct ConcretePage {
     pub has_more: bool,
     pub work: Work,
 }
+#[derive(Clone)]
 pub(crate) struct CombinedIndex {
     equipment: ProfileIndex,
     accessories: ProfileIndex,
@@ -333,6 +336,14 @@ impl CombinedIndex {
         a: Arc<DomainData>,
         ev: Option<BTreeSet<ContributionVector>>,
         av: Option<BTreeSet<ContributionVector>>,
+    ) -> Self {
+        Self::new_shared(e, a, ev.map(Arc::new), av.map(Arc::new))
+    }
+    pub fn new_shared(
+        e: Arc<DomainData>,
+        a: Arc<DomainData>,
+        ev: Option<Arc<BTreeSet<ContributionVector>>>,
+        av: Option<Arc<BTreeSet<ContributionVector>>>,
     ) -> Self {
         Self {
             equipment: ProfileIndex::new(e, ev),

@@ -97,6 +97,13 @@ pub(crate) struct State {
     pub vector: ContributionVector,
 }
 impl DomainData {
+    pub(crate) fn retained_units(&self) -> usize {
+        self.sets
+            .iter()
+            .flatten()
+            .map(|a| 1 + a.vector.len() + a.members.iter().map(Vec::len).sum::<usize>())
+            .sum()
+    }
     pub fn initial(&self) -> State {
         State {
             mask: 0,
@@ -552,6 +559,8 @@ pub(crate) fn prepare_equipment(
                             }
                         }],
                     };
+                    self.budget
+                        .memory((self.atoms.len() + 1).saturating_mul(self.dims.len() + 9))?;
                     self.budget.step(1)?;
                     self.atoms.push(Atom {
                         mask,
@@ -775,6 +784,8 @@ pub(crate) fn prepare_accessories(
                             }
                         }],
                     };
+                    self.budget
+                        .memory((self.atoms.len() + 1).saturating_mul(self.dims.len() + 9))?;
                     self.budget.step(1)?;
                     self.atoms.push(Atom {
                         mask,
@@ -849,6 +860,7 @@ pub(crate) fn distribution(
             e.2 = e.2.min(i + 1);
         }
         let mut next = HashMap::<State, DistributionEntry>::new();
+        let previous_units = dp.len();
         for (s, p) in dp {
             let mut first = p.first.clone();
             first.push(0);
@@ -861,6 +873,7 @@ pub(crate) fn distribution(
                 let mut first = p.first.clone();
                 first.push(*index);
                 merge(&mut next, after, p.count.product(n), first, budget)?;
+                budget.memory(previous_units.saturating_add(next.len()))?;
             }
         }
         dp = next;
@@ -892,6 +905,7 @@ fn merge(
             old.first = first
         }
     } else {
+        budget.memory(dp.len() + 1)?;
         budget.step(1)?;
         dp.insert(key, DistributionEntry { count, first });
     }

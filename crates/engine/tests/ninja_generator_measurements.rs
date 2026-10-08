@@ -105,6 +105,331 @@ fn req(stat: &str, value: f64) -> Criterion {
     }
 }
 #[test]
+#[ignore = "reported CC250/Attack50/Weaken40 query; run with --release --ignored --nocapture"]
+fn reported_cc250_attack50_weaken40() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data");
+    let n: Vec<NinjaDefinition> = read(&root.join("examples/ninjas"));
+    let e: Vec<EquipmentSetDefinition> = read(&root.join("examples/equipment"));
+    let a: Vec<AccessorySetDefinition> = read(&root.join("examples/accessories"));
+    let nr: Vec<_> = n.iter().collect();
+    let er: Vec<_> = e.iter().collect();
+    let ar: Vec<_> = a.iter().collect();
+    let stats: StatCatalogue = serde_json::from_str(
+        &std::fs::read_to_string(root.join("intake/package/stats.json")).unwrap(),
+    )
+    .unwrap();
+    let c = SearchCatalogue {
+        ninjas: &nr,
+        equipment: &er,
+        accessories: &ar,
+        stats: &stats,
+    };
+    let q = NinjaGeneratorQuery {
+        opponent: None,
+        ninjas: NinjaPool {
+            ninja_ids: n.iter().map(|n| n.id.clone()).collect(),
+            awakenings: ["AW1", "AW2", "AW3"].map(|s| Stage(s.into())).to_vec(),
+            natures: vec![
+                Nature::Fire,
+                Nature::Water,
+                Nature::Earth,
+                Nature::Wind,
+                Nature::Thunder,
+            ],
+        },
+        equipment: EquipmentPool {
+            candidates: engine::equipment_pool::catalogue_pool(&er).unwrap(),
+        },
+        accessories: AccessoryPool {
+            candidates: engine::accessory_pool::catalogue_pool(&ar).unwrap(),
+        },
+        compositions: vec![vec![6], vec![4, 2], vec![2, 2, 2]],
+        accessory_scope: AccessorySearchScope::ActivePairs,
+        accessory_source: ContributionSource::TotalAccessory,
+        accessory_relevance: Relevance::AnyValid,
+        match_mode: MatchMode::All,
+        criteria: vec![
+            req("stat:control_resistance", 250.0),
+            req("stat:attack", 50.0),
+            req("stat:weaken_enemy_attack", 40.0),
+        ],
+    };
+    for label in [
+        "all-default",
+        "danzo-default",
+        "jigen-default",
+        "all-progressive",
+    ] {
+        if std::env::var("NINJA_SEARCH_MEASUREMENT_LABEL").is_ok_and(|selected| selected != label) {
+            continue;
+        }
+        let mut query = q.clone();
+        if label != "all-default" && label != "all-progressive" {
+            query.ninjas.ninja_ids = n
+                .iter()
+                .filter(|n| {
+                    if label == "danzo-default" {
+                        n.name.contains("Danzo")
+                    } else {
+                        n.name == "Otsutsuki Jigen"
+                    }
+                })
+                .map(|n| n.id.clone())
+                .collect();
+            assert_eq!(query.ninjas.ninja_ids.len(), 1);
+        }
+        let start = Instant::now();
+        let mut batch_count = 0;
+        let mut s = if label == "all-progressive" {
+            let (n, e, a, stats) = (n.clone(), e.clone(), a.clone(), stats.clone());
+            let mut task = SearchTask::spawn(move |execution| {
+                NinjaSearch::build_progressive(
+                    &SearchCatalogue {
+                        ninjas: &n.iter().collect::<Vec<_>>(),
+                        equipment: &e.iter().collect::<Vec<_>>(),
+                        accessories: &a.iter().collect::<Vec<_>>(),
+                        stats: &stats,
+                    },
+                    query,
+                    &[],
+                    SortLimits::default(),
+                    execution,
+                )
+            });
+            task.receive().unwrap();
+            loop {
+                batch_count += 1;
+                if let BatchEvent::Finished(result) =
+                    task.advance(DEFAULT_BATCH_OPERATIONS).unwrap()
+                {
+                    break *result.unwrap();
+                }
+            }
+        } else {
+            NinjaSearch::build(&c, query, SearchLimits::default()).unwrap()
+        };
+        if label == "all-progressive" {
+            assert!(s.preflight.iter().all(|p| p.issue.is_none()));
+        }
+        println!(
+            "MEASUREMENT {}",
+            serde_json::json!({"label":label,"batch_count":batch_count,"statistics":s.statistics,"process_peak_bytes":process_peak_bytes()})
+        );
+        println!(
+            "AUDIT {}",
+            serde_json::json!({"label":label,"ms":start.elapsed().as_millis(),"work":s.work,"contexts":s.preflight.len(),"uncertified":s.preflight.iter().filter(|p|p.status=="NOT_CERTIFIED").count(),"first_issue":s.preflight.iter().find(|p|p.issue.is_some()),"ninjas":s.ninjas.iter().map(|r|serde_json::json!({"name":n.iter().find(|n|n.id==r.ninja_id).unwrap().name,"result":r})).collect::<Vec<_>>()})
+        );
+        for ninja in &n {
+            if !["Otsutsuki Jigen", "Hokage Candidate Danzo"].contains(&ninja.name.as_str()) {
+                continue;
+            }
+            println!(
+                "CONTEXTS {}",
+                serde_json::json!({"label":label,"name":ninja.name,"contexts":s.preflight.iter().filter(|p|p.context.character_id==ninja.id).collect::<Vec<_>>()})
+            );
+            if let Some(f) = s.families(&ninja.id, 0, 1).unwrap().first().cloned() {
+                let p = s.profiles(f.id, 0, 1, SearchLimits::default()).unwrap();
+                if let Some(p) = p.items.first() {
+                    let builds = s
+                        .concrete(f.id, p.id, BigCount::zero(), 1, SearchLimits::default())
+                        .unwrap();
+                    println!(
+                        "WITNESS {}",
+                        serde_json::json!({"label":label,"name":ninja.name,"profile":p,"build":builds.items.first()})
+                    );
+                    let mut witness = builds.items.first().unwrap().clone();
+                    if ninja.name.contains("Danzo") {
+                        witness.profile.nature = Nature::Earth;
+                    }
+                    let evaluated = engine::ninja_build::evaluate_ninja_build(
+                        &engine::ninja_build::NinjaBuildInput {
+                            ninja,
+                            profile: &witness.profile,
+                            equipment: Some(&witness.equipment),
+                            accessories: Some(&witness.accessories),
+                            equipment_sets: &er,
+                            accessory_sets: &ar,
+                            stats: &stats,
+                        },
+                    )
+                    .unwrap();
+                    assert!(evaluated.issues.is_empty());
+                    let values: Vec<f64> = q
+                        .criteria
+                        .iter()
+                        .map(|criterion| {
+                            evaluated
+                                .ledger
+                                .iter()
+                                .map(|b| &b.entry)
+                                .filter(|entry| {
+                                    engine::semantic_filter::ContributionKind {
+                                        operation: entry.operation,
+                                        stacking_rule: entry.stacking_rule.clone(),
+                                        cap_policy: entry.cap_policy,
+                                    }
+                                    .id()
+                                        == criterion.kind.as_ref().unwrap().as_str()
+                                        && domain::contribution_applies_to_requirement(
+                                            &entry.stat_id.0,
+                                            &criterion.stat_id.0,
+                                        )
+                                })
+                                .map(|entry| entry.value)
+                                .sum()
+                        })
+                        .collect();
+                    assert_eq!(values, vec![251.0, 55.0, 50.0]);
+                    let count = &s
+                        .ninjas
+                        .iter()
+                        .find(|r| r.ninja_id == ninja.id)
+                        .unwrap()
+                        .concrete_builds;
+                    if let Some(value) = &count.value {
+                        assert_eq!(value.decimal(), "30061878");
+                    } else {
+                        assert_eq!(
+                            label, "all-default",
+                            "individual and progressive results must be certified"
+                        );
+                    }
+                    println!(
+                        "CANONICAL {}",
+                        serde_json::json!({"label":label,"name":ninja.name,"context":witness.profile,"values":values,"issues":evaluated.issues})
+                    );
+                }
+            }
+        }
+    }
+}
+
+fn complete_reported_search(
+    n: &[NinjaDefinition],
+    e: &[EquipmentSetDefinition],
+    a: &[AccessorySetDefinition],
+    stats: &StatCatalogue,
+    query: NinjaGeneratorQuery,
+) -> NinjaSearch {
+    let (n, e, a, stats) = (n.to_vec(), e.to_vec(), a.to_vec(), stats.clone());
+    let mut task = SearchTask::spawn(move |execution| {
+        NinjaSearch::build_progressive(
+            &SearchCatalogue {
+                ninjas: &n.iter().collect::<Vec<_>>(),
+                equipment: &e.iter().collect::<Vec<_>>(),
+                accessories: &a.iter().collect::<Vec<_>>(),
+                stats: &stats,
+            },
+            query,
+            &[],
+            SortLimits::default(),
+            execution,
+        )
+    });
+    task.receive().unwrap();
+    loop {
+        if let BatchEvent::Finished(result) = task.advance(DEFAULT_BATCH_OPERATIONS).unwrap() {
+            return *result.unwrap();
+        }
+    }
+}
+
+#[test]
+#[ignore = "full 81-identity consistency audit; run with --release --ignored --nocapture"]
+fn reported_all_individual_consistency() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data");
+    let n: Vec<NinjaDefinition> = read(&root.join("examples/ninjas"));
+    let e: Vec<EquipmentSetDefinition> = read(&root.join("examples/equipment"));
+    let a: Vec<AccessorySetDefinition> = read(&root.join("examples/accessories"));
+    let stats: StatCatalogue = serde_json::from_str(
+        &std::fs::read_to_string(root.join("intake/package/stats.json")).unwrap(),
+    )
+    .unwrap();
+    let q = NinjaGeneratorQuery {
+        opponent: None,
+        ninjas: NinjaPool {
+            ninja_ids: n.iter().map(|n| n.id.clone()).collect(),
+            awakenings: ["AW1", "AW2", "AW3"].map(|s| Stage(s.into())).to_vec(),
+            natures: vec![
+                Nature::Fire,
+                Nature::Water,
+                Nature::Earth,
+                Nature::Wind,
+                Nature::Thunder,
+            ],
+        },
+        equipment: EquipmentPool {
+            candidates: engine::equipment_pool::catalogue_pool(&e.iter().collect::<Vec<_>>())
+                .unwrap(),
+        },
+        accessories: AccessoryPool {
+            candidates: engine::accessory_pool::catalogue_pool(&a.iter().collect::<Vec<_>>())
+                .unwrap(),
+        },
+        compositions: vec![vec![6], vec![4, 2], vec![2, 2, 2]],
+        accessory_scope: AccessorySearchScope::ActivePairs,
+        accessory_source: ContributionSource::TotalAccessory,
+        accessory_relevance: Relevance::AnyValid,
+        match_mode: MatchMode::All,
+        criteria: vec![
+            req("stat:control_resistance", 250.0),
+            req("stat:attack", 50.0),
+            req("stat:weaken_enemy_attack", 40.0),
+        ],
+    };
+    let all = complete_reported_search(&n, &e, &a, &stats, q.clone());
+    assert!(all.preflight.iter().all(|p| p.issue.is_none()));
+    let normalize = |search: &NinjaSearch, id: &ContentId| {
+        let mut offset = 0;
+        let mut out = vec![];
+        loop {
+            let families = search.families(id, offset, 25).unwrap();
+            let more = families.len() == 25;
+            for mut family in families {
+                family.id = 0;
+                out.push(serde_json::to_value(family).unwrap());
+            }
+            if !more {
+                break;
+            }
+            offset += 25;
+        }
+        out
+    };
+    for ninja in &n {
+        let mut query = q.clone();
+        query.ninjas.ninja_ids = vec![ninja.id.clone()];
+        let start = Instant::now();
+        let alone = complete_reported_search(&n, &e, &a, &stats, query);
+        assert!(
+            alone.preflight.iter().all(|p| p.issue.is_none()),
+            "{}",
+            ninja.name
+        );
+        let expected = all.ninjas.iter().find(|r| r.ninja_id == ninja.id).unwrap();
+        assert_eq!(
+            serde_json::to_value(expected).unwrap(),
+            serde_json::to_value(&alone.ninjas[0]).unwrap(),
+            "{}",
+            ninja.name
+        );
+        assert_eq!(
+            normalize(&all, &ninja.id),
+            normalize(&alone, &ninja.id),
+            "{}",
+            ninja.name
+        );
+        println!(
+            "INDIVIDUAL {}",
+            serde_json::json!({"name":ninja.name,"ms":start.elapsed().as_millis(),"families":expected.families,"builds":expected.concrete_builds})
+        );
+    }
+    println!(
+        "ALL_INDIVIDUAL_CONSISTENCY {}",
+        serde_json::json!({"identities":n.len(),"contexts":all.preflight.len(),"matched":true})
+    );
+}
+#[test]
 #[ignore = "real-catalogue benchmark; run with --release --ignored --nocapture"]
 fn catalogue_search_and_lazy_recovery() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data");
