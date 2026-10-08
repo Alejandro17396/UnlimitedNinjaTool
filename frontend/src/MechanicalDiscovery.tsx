@@ -545,7 +545,11 @@ function ScopeNote({ scope }: { scope: MechanicalScope }) {
         ? "Full catalogue"
         : `Selected period (${periodLabel(scope.reference_period)})`}{" "}
       · {scope.reference_ninjas} Ninjas · MAX reference · allies from full
-      catalogue.
+      catalogue. ATK/DEF reference:{" "}
+      {scope.atk_def_reference === "ADJUSTED_25"
+        ? "Adjusted · 25% zeros (review calibration)"
+        : "Current"}
+      .
       {scope.unknown_dates_excluded > 0 &&
         ` ${scope.unknown_dates_excluded} Ninjas with unknown dates excluded from the period.`}
       {scope.reference_ninjas <= 3 &&
@@ -665,6 +669,7 @@ export function MechanicalDiscovery(
     layer: null,
     release_period: null,
     benchmark: "FULL_CATALOGUE",
+    atk_def_reference: "CURRENT",
     match_count: null,
   });
   const [response, setResponse] = useState<MechanicalResponse>();
@@ -973,6 +978,29 @@ export function MechanicalDiscovery(
             <p className="muted">
               Opponent: <strong>General</strong> · matchups in Why?
             </p>
+            <label>
+              ATK/DEF reference{" "}
+              <select
+                aria-label="ATK/DEF reference"
+                aria-describedby="atk-def-reference-note"
+                value={q.atk_def_reference ?? "CURRENT"}
+                onChange={(e) =>
+                  update({
+                    atk_def_reference: e.target
+                      .value as MechanicalRequest["atk_def_reference"],
+                  })
+                }
+              >
+                <option value="CURRENT">Current</option>
+                <option value="ADJUSTED_25">Adjusted · 25% zeros</option>
+              </select>
+            </label>
+            <p className="muted" id="atk-def-reference-note">
+              Review calibration for defensive ATK/DEF only. Adjusted uses 75%
+              real contribution weight and 25% zero reference weight. Kit values
+              and requirements stay the same; bands, matches and order can
+              change.
+            </p>
           </div>
           <details className="mechanical-policy">
             <summary>How this query is evaluated</summary>
@@ -995,14 +1023,15 @@ export function MechanicalDiscovery(
               suppression together: both Moderate+ give at least High; both
               High+ give at least Very High. The stronger band drops one level
               if the other mechanism is absent or more than two levels below.
-              Component bands stay unchanged; positive Minor stays Minor. Damage
-              keeps its existing vector evaluation.
+              Component bands use the selected reference; positive Minor stays
+              Minor. Damage keeps its existing vector evaluation.
             </p>
             <p>
               Release dates filter source Ninjas through the current month. Full
-              catalogue keeps existing bands; Selected period rebuilds MAX
-              populations using that period. Role does not change benchmarks.
-              Neither setting restricts compatible allies or adds growth stats.
+              catalogue uses the full MAX reference; Selected period rebuilds
+              MAX populations using that period. Role does not change
+              benchmarks. Neither setting restricts compatible allies or adds
+              growth stats.
             </p>
           </details>
         </details>

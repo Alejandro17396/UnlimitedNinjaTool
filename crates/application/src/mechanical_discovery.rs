@@ -15,7 +15,7 @@ use std::{
     time::Instant,
 };
 
-pub const MODEL: &str = "ninja-mechanical-discovery-v4";
+pub const MODEL: &str = "ninja-mechanical-discovery-v5";
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ReleaseMonth {
@@ -55,8 +55,18 @@ pub enum BenchmarkMode {
     FullCatalogue,
     SelectedPeriod,
 }
+/// Review calibration for defensive ATK/DEF only; never a catalogue/prevalence change.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, Default)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum AtkDefReference {
+    #[default]
+    Current,
+    #[serde(rename = "ADJUSTED_25")]
+    Adjusted25,
+}
 #[derive(Debug, Clone, Serialize)]
 pub struct MechanicalScope {
+    pub atk_def_reference: AtkDefReference,
     pub release_period: Option<ReleasePeriod>,
     pub eligible_ninjas: usize,
     pub unknown_dates_excluded: usize,
@@ -106,6 +116,8 @@ pub struct MechanicalRequest {
     pub release_period: Option<ReleasePeriod>,
     #[serde(default)]
     pub benchmark: BenchmarkMode,
+    #[serde(default)]
+    pub atk_def_reference: AtkDefReference,
     /// None tracks all selected requirements. Some(k) relaxes intensity, never presence.
     #[serde(default)]
     pub match_count: Option<usize>,
@@ -302,9 +314,10 @@ pub struct MechanicalPopulation {
     pub percentiles: [f64; 5],
     pub rows: Vec<PopulationRow>,
 }
+type ReferenceCache = BTreeMap<(Option<ReleasePeriod>, AtkDefReference), Arc<MechanicalReference>>;
 pub struct MechanicalIndex {
     reference: Arc<MechanicalReference>,
-    cohorts: Mutex<BTreeMap<ReleasePeriod, Arc<MechanicalReference>>>,
+    cohorts: Mutex<ReferenceCache>,
     max: BTreeMap<ContentId, Arc<SourceRows>>,
     stages: Mutex<BTreeMap<(ContentId, String), Arc<SourceRows>>>,
     build_ms: f64,
@@ -785,7 +798,10 @@ fn assessment(w: &MechanicalWitness, p: MechanicalProfile) -> ProfileAssessment 
         .into(),
     }
 }
-fn build_populations(max: &BTreeMap<ContentId, Arc<SourceRows>>) -> Vec<MechanicalPopulation> {
+fn build_populations(
+    max: &BTreeMap<ContentId, Arc<SourceRows>>,
+    calibration: AtkDefReference,
+) -> Vec<MechanicalPopulation> {
     let mut populations = vec![];
     for side in [Side::SelfOnly, Side::Allies] {
         for metric in MechanicalMetric::ALL {
@@ -817,6 +833,17 @@ fn build_populations(max: &BTreeMap<ContentId, Arc<SourceRows>>) -> Vec<Mechanic
                 max.len(),
                 &NormalizationConfig::default(),
             );
+            let stats = if calibration == AtkDefReference::Adjusted25
+                && matches!(
+                    metric,
+                    MechanicalMetric::DefensePhysical
+                        | MechanicalMetric::DefenseStrategy
+                        | MechanicalMetric::EnemyAttack
+                ) {
+                stats.with_quarter_zero_reference()
+            } else {
+                stats
+            };
             for r in &mut rows {
                 (r.band, r.normalization, _) = band_value(r.value, &stats);
             }
@@ -854,14 +881,22 @@ impl MechanicalIndex {
         if let Some(period) = q.release_period {
             period.validate()?;
         }
-        if q.benchmark == BenchmarkMode::FullCatalogue {
+        if q.benchmark == BenchmarkMode::FullCatalogue
+            && q.atk_def_reference == AtkDefReference::Current
+        {
             return Ok(self.reference.clone());
         }
-        let period = q
-            .release_period
-            .ok_or("Selected period benchmark requires a release period")?;
+        let period = if q.benchmark == BenchmarkMode::SelectedPeriod {
+            Some(
+                q.release_period
+                    .ok_or("Selected period benchmark requires a release period")?,
+            )
+        } else {
+            None
+        };
+        let key = (period, q.atk_def_reference);
         let mut cached = self.cohorts.lock().unwrap_or_else(|p| p.into_inner());
-        if let Some(reference) = cached.get(&period) {
+        if let Some(reference) = cached.get(&key) {
             return Ok(reference.clone());
         }
         let started = Instant::now();
@@ -869,22 +904,23 @@ impl MechanicalIndex {
         let sources: BTreeMap<_, _> = self
             .max
             .iter()
-            .filter(|(_, s)| period.contains(s))
+            .filter(|(_, s)| period.is_none_or(|p| p.contains(s)))
             .map(|(id, s)| (id.clone(), s.clone()))
             .collect();
         let reference = Arc::new(MechanicalReference {
-            populations: build_populations(&sources),
+            populations: build_populations(&sources, q.atk_def_reference),
             ninjas: sources.len(),
             build_ms: started.elapsed().as_secs_f64() * 1000.,
         });
         if cached.len() >= 4 {
             cached.pop_first();
         }
-        cached.insert(period, reference.clone());
+        cached.insert(key, reference.clone());
         Ok(reference)
     }
     fn scope(&self, q: &MechanicalRequest, reference: &MechanicalReference) -> MechanicalScope {
         MechanicalScope {
+            atk_def_reference: q.atk_def_reference,
             release_period: q.release_period,
             eligible_ninjas: self
                 .max
@@ -918,7 +954,9 @@ impl MechanicalIndex {
         reference: &MechanicalReference,
     ) -> AppResult<Arc<SourceRows>> {
         let source = self.at(index, id, stage)?;
-        if q.benchmark == BenchmarkMode::FullCatalogue {
+        if q.benchmark == BenchmarkMode::FullCatalogue
+            && q.atk_def_reference == AtkDefReference::Current
+        {
             return Ok(source);
         }
         let mut source = source.as_ref().clone();
@@ -955,7 +993,7 @@ impl MechanicalIndex {
             max.insert(s.entity.id.clone(), Arc::new(source_rows(index, s)?));
         }
         let reference_started = Instant::now();
-        let populations = build_populations(&max);
+        let populations = build_populations(&max, AtkDefReference::Current);
         let reference_ms = reference_started.elapsed().as_secs_f64() * 1000.;
         let mut result = Self {
             reference: Arc::new(MechanicalReference {
@@ -1845,6 +1883,7 @@ mod tests {
             layer: None,
             release_period: None,
             benchmark: BenchmarkMode::FullCatalogue,
+            atk_def_reference: AtkDefReference::Current,
             match_count: None,
         }
     }

@@ -93,6 +93,7 @@ const witness: MechanicalWitness = {
   requirements: [],
 };
 const scope = {
+  atk_def_reference: "CURRENT" as const,
   release_period: null,
   eligible_ninjas: 81,
   unknown_dates_excluded: 0,
@@ -232,6 +233,62 @@ beforeEach(() => {
   vi.mocked(mechanicalApi.discover).mockResolvedValue(response);
   vi.mocked(mechanicalApi.explain).mockResolvedValue(explanation);
 });
+it("uses Current by default and carries Adjusted into results and lazy Why", async () => {
+  const user = userEvent.setup();
+  render(<MechanicalDiscovery {...props} />);
+  await screen.findByRole("heading", { name: "Shodai Hokage" });
+  expect(screen.getByLabelText("ATK/DEF reference")).toHaveValue("CURRENT");
+  expect(mechanicalApi.discover).toHaveBeenLastCalledWith(
+    expect.objectContaining({ atk_def_reference: "CURRENT" }),
+  );
+  await user.click(screen.getByRole("button", { name: "Why? Shodai Hokage" }));
+  await screen.findByRole("article", { name: "Mechanical Why Shodai Hokage" });
+  const adjustedScope = { ...scope, atk_def_reference: "ADJUSTED_25" as const };
+  vi.mocked(mechanicalApi.discover).mockResolvedValue({
+    ...response,
+    scope: adjustedScope,
+  });
+  vi.mocked(mechanicalApi.explain).mockResolvedValue({
+    ...explanation,
+    scope: adjustedScope,
+  });
+  await user.selectOptions(
+    screen.getByLabelText("ATK/DEF reference"),
+    "ADJUSTED_25",
+  );
+  await waitFor(() =>
+    expect(mechanicalApi.discover).toHaveBeenLastCalledWith(
+      expect.objectContaining({ atk_def_reference: "ADJUSTED_25" }),
+    ),
+  );
+  expect(
+    screen.queryByRole("article", { name: "Mechanical Why Shodai Hokage" }),
+  ).not.toBeInTheDocument();
+  await screen.findByText(/ATK\/DEF reference: Adjusted/);
+  await user.click(screen.getByRole("button", { name: "Why? Shodai Hokage" }));
+  await screen.findByRole("article", { name: "Mechanical Why Shodai Hokage" });
+  expect(mechanicalApi.explain).toHaveBeenLastCalledWith(
+    "ninja:shodai",
+    "AW2",
+    expect.objectContaining({ atk_def_reference: "ADJUSTED_25" }),
+  );
+  expect(screen.getAllByText(/ATK\/DEF reference: Adjusted/)).toHaveLength(2);
+  vi.mocked(mechanicalApi.discover).mockResolvedValue(response);
+  await user.selectOptions(
+    screen.getByLabelText("ATK/DEF reference"),
+    "CURRENT",
+  );
+  await waitFor(() =>
+    expect(mechanicalApi.discover).toHaveBeenLastCalledWith(
+      expect.objectContaining({ atk_def_reference: "CURRENT" }),
+    ),
+  );
+  await waitFor(() =>
+    expect(
+      screen.queryByText(/ATK\/DEF reference: Adjusted/),
+    ).not.toBeInTheDocument(),
+  );
+});
 it("loads the mechanical model and waits for Why to request heavy evidence", async () => {
   const user = userEvent.setup();
   render(<MechanicalDiscovery {...props} />);
@@ -273,6 +330,7 @@ it("sends role, Current awakening, full AND and Self + Allies as explicit contra
       layer: null,
       release_period: null,
       benchmark: "FULL_CATALOGUE",
+      atk_def_reference: "CURRENT",
       match_count: null,
     }),
   );

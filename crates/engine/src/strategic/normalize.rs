@@ -169,6 +169,9 @@ const EPS: f64 = 1e-9;
 /// The statistics of one population, computed once.
 #[derive(Debug, Clone, Serialize)]
 pub struct PopulationStats {
+    /// Optional hypothetical zero mass; real contributors/templates remain unchanged.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub zero_reference_share: f64,
     /// Contributing entities.
     pub n: usize,
     /// Entities of the kind that have this unit at all (denominator of template shares).
@@ -233,6 +236,7 @@ impl PopulationStats {
             None => values.clone(),
         };
         Self {
+            zero_reference_share: 0.0,
             n,
             universe,
             median,
@@ -243,6 +247,35 @@ impl PopulationStats {
             values,
         }
     }
+
+    /// 75% observed contribution / 25% zero reference. Exact rational frequency weights
+    /// (three copies per observed value, n zeros) preserve type-7 quantiles. Replicas are
+    /// weights, never additional contributors or shrinkage evidence. Real templates survive.
+    pub fn with_quarter_zero_reference(mut self) -> Self {
+        fn mixture(values: &[f64]) -> Vec<f64> {
+            let mut weighted = vec![0.0; values.len()];
+            for value in values {
+                weighted.extend([*value; 3]);
+            }
+            sorted(weighted)
+        }
+        self.zero_reference_share = 0.25;
+        self.median = quantile(&mixture(&self.values), 0.5);
+        let scored = mixture(&self.scored);
+        self.scored_q1 = quantile(&scored, 0.25);
+        self.scored_q3 = quantile(&scored, 0.75);
+        self
+    }
+
+    fn reference_rank(&self, value: f64, values: &[f64]) -> f64 {
+        let zero_rank = mid_rank(value, &[0.0]);
+        self.zero_reference_share * zero_rank
+            + (1.0 - self.zero_reference_share) * mid_rank(value, values)
+    }
+}
+
+fn is_zero(value: &f64) -> bool {
+    *value == 0.0
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -273,7 +306,7 @@ pub struct Normalization {
     pub n: usize,
     pub universe: usize,
     pub population_median: f64,
-    /// Mid-rank of the recorded value among the recorded values (detail only).
+    /// Mid-rank of the recorded value in the selected reference (detail only).
     pub raw_percentile: f64,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub template: Option<Template>,
@@ -307,7 +340,7 @@ pub fn normalize(
         n: population.n,
         universe: population.universe,
         population_median: population.median,
-        raw_percentile: mid_rank(value, &population.values),
+        raw_percentile: population.reference_rank(value, &population.values),
         template: population.template,
         outcome,
         band,
@@ -334,7 +367,7 @@ pub fn normalize(
     } else {
         &population.scored
     };
-    let percentile = mid_rank(scored_value, scored);
+    let percentile = population.reference_rank(scored_value, scored);
     let shrunk_percentile = shrink(percentile, scored.len(), config.shrinkage_n0);
     let ratio_to_median = if population.median > 0.0 {
         value / population.median
@@ -372,6 +405,41 @@ pub fn normalize(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn quarter_zero_reference_preserves_real_counts_templates_and_confidence() {
+        let p = pop(&[20., 30., 40., 50., 60.], 81);
+        let adjusted = p.clone().with_quarter_zero_reference();
+        assert_eq!(adjusted.n, p.n);
+        assert_eq!(adjusted.universe, p.universe);
+        assert_eq!(adjusted.values, p.values);
+        assert_eq!(adjusted.scored, p.scored);
+        assert_eq!(adjusted.template, p.template);
+        assert_eq!(adjusted.median, 30.);
+        let n = norm(30., &adjusted);
+        let (percentile, shrunk, ratio) = scored(&n);
+        assert!((percentile - (0.25 + 0.75 * 0.3)).abs() < EPS);
+        assert!((shrunk - shrink(percentile, 5, 3.)).abs() < EPS);
+        assert_eq!(ratio, 1.);
+        // Quarter zeros are frequency weights, not rounded synthetic entities.
+        let mut literal = vec![0.; 5];
+        for v in &p.values {
+            literal.extend([*v; 3]);
+        }
+        literal.sort_by(f64::total_cmp);
+        assert_eq!(adjusted.scored_q1, quantile(&literal, 0.25));
+        assert_eq!(adjusted.scored_q3, quantile(&literal, 0.75));
+
+        let rare = pop(&[20., 30., 40.], 81).with_quarter_zero_reference();
+        assert!(norm(40., &rare).is_rare());
+        let template = pop(&[40.; 8], 10);
+        let adjusted_template = template.clone().with_quarter_zero_reference();
+        assert_eq!(template.template, adjusted_template.template);
+        assert_eq!(norm(40., &adjusted_template).band, Band::None);
+        let empty = pop(&[], 0).with_quarter_zero_reference();
+        assert_eq!(empty.median, 0.);
+        assert!(norm(40., &empty).is_rare());
+    }
+
     fn pop(values: &[f64], universe: usize) -> PopulationStats {
         PopulationStats::new(values.to_vec(), universe, &NormalizationConfig::default())
     }

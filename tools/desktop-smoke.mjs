@@ -6085,6 +6085,96 @@ test(
         path: join(suite, "mechanical-vector-orochimaru.png"),
         fullPage: false,
       });
+      await vectorWhy.getByRole("button", { name: "Close Why?" }).click();
+      await page.getByLabel("Role", { exact: true }).selectOption("ALL");
+      await page
+        .getByRole("button", { name: "High or better", exact: true })
+        .click();
+      await expect(
+        page.getByLabel("ATK/DEF reference", { exact: true }),
+      ).toHaveValue("CURRENT");
+      await expect(scrollArea.getByRole("status")).toContainText("12 matches");
+      await page.screenshot({
+        path: join(suite, "atk-def-reference-current.png"),
+        fullPage: false,
+      });
+      const calibrationQuery = {
+        ...request,
+        profiles: ["TANKING"],
+        layer: "ATTACK_DEFENSE",
+        impact: "ALLIES",
+        min_band: "HIGH",
+        role: "ALL",
+        atk_def_reference: "ADJUSTED_25",
+      };
+      await page
+        .getByLabel("ATK/DEF reference", { exact: true })
+        .selectOption("ADJUSTED_25");
+      await expect(scrollArea.getByRole("status")).toContainText("16 matches");
+      await expect(
+        page.getByRole("region", { name: "Mechanical Impact discovery" }),
+      ).toContainText("ATK/DEF reference: Adjusted");
+      const adjusted = await ipc("discover_mechanical_impact", {
+        request: calibrationQuery,
+      });
+      assert.equal(adjusted.total, 16);
+      const kamui = adjusted.cards.find(
+        (c) => c.entity.name === "Kakashi (Kamui)",
+      );
+      assert.ok(kamui);
+      assert.equal(kamui.fulfillment.requirements[0].band, "HIGH");
+      await page.getByLabel("Role", { exact: true }).selectOption("ASSAULTER");
+      const kamuiCard = scrollArea.locator(".gd-card").filter({
+        has: page.getByRole("heading", {
+          name: "Kakashi (Kamui)",
+          exact: true,
+        }),
+      });
+      await expect(kamuiCard).toContainText("Ally Tanking — High");
+      await kamuiCard.getByRole("button", { name: /Why\?/ }).click();
+      const adjustedWhy = page.getByRole("article", {
+        name: "Mechanical Why Kakashi (Kamui)",
+        exact: true,
+      });
+      await expect(adjustedWhy).toContainText("ATK/DEF reference: Adjusted");
+      await expect(adjustedWhy).toContainText("Ally Tanking — High");
+      await page.screenshot({
+        path: join(suite, "atk-def-reference-adjusted-kamui.png"),
+        fullPage: false,
+      });
+      const adjustedEvidence = await ipc("explain_mechanical_impact", {
+        id: kamui.entity.id,
+        stage: kamui.stage,
+        request: calibrationQuery,
+      });
+      assert.equal(adjustedEvidence.scope.atk_def_reference, "ADJUSTED_25");
+      await adjustedWhy.getByRole("button", { name: "Close Why?" }).click();
+      await page.getByLabel("Role", { exact: true }).selectOption("ALL");
+      await page
+        .getByLabel("ATK/DEF reference", { exact: true })
+        .selectOption("CURRENT");
+      await expect(scrollArea.getByRole("status")).toContainText("12 matches");
+      await writeFile(
+        join(suite, "atk-def-reference-observations.json"),
+        JSON.stringify(
+          {
+            current_count: 12,
+            adjusted_count: adjusted.total,
+            adjusted_query_ms: adjusted.query_ms,
+            reference_build_ms: adjusted.scope.reference_build_ms,
+            why_ms: adjustedEvidence.elapsed_ms,
+            payload_bytes: Buffer.byteLength(
+              JSON.stringify(adjustedEvidence),
+              "utf8",
+            ),
+            source_contexts: adjustedEvidence.contexts_projected,
+            recipient_contexts:
+              adjustedEvidence.real_recipient_contexts_examined,
+          },
+          null,
+          2,
+        ),
+      );
       await writeFile(
         join(suite, "mechanical-match-observations.json"),
         JSON.stringify({ flexible, moderate_order: moderateOrder }, null, 2),

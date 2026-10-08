@@ -22,6 +22,7 @@ export type MechanicalMetric =
   | "ATTACK"
   | "ENEMY_DEFENSE_PHYSICAL"
   | "ENEMY_DEFENSE_STRATEGY";
+export type AtkDefReference = "CURRENT" | "ADJUSTED_25";
 export interface MechanicalRequest {
   profiles: MechanicalProfile[];
   min_band: Band;
@@ -31,6 +32,7 @@ export interface MechanicalRequest {
   layer: MechanicalLayer | null;
   release_period?: ReleasePeriod | null;
   benchmark?: "FULL_CATALOGUE" | "SELECTED_PERIOD";
+  atk_def_reference?: AtkDefReference;
   match_count?: number | null;
 }
 export function mechanicalRequirementCount(q: MechanicalRequest) {
@@ -69,6 +71,7 @@ export interface ReleasePeriod {
   through: ReleaseMonth;
 }
 export interface MechanicalScope {
+  atk_def_reference: AtkDefReference;
   release_period: ReleasePeriod | null;
   eligible_ninjas: number;
   unknown_dates_excluded: number;

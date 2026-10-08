@@ -36,8 +36,251 @@ fn query(
         layer: None,
         release_period: None,
         benchmark: BenchmarkMode::FullCatalogue,
+        atk_def_reference: AtkDefReference::Current,
         match_count: None,
     }
+}
+
+#[test]
+fn atk_def_calibration_matches_all_48_diagnostic_query_sets_and_defaults_to_current() {
+    let fixture: serde_json::Value =
+        serde_json::from_str(include_str!("fixtures/atk-def-reference-queries.json")).unwrap();
+    let current = CurrentStages::default();
+    let base = query(
+        vec![MechanicalProfile::Tanking],
+        RecipientMode::Any,
+        Band::Moderate,
+    );
+    let mut wire = serde_json::to_value(&base).unwrap();
+    wire.as_object_mut().unwrap().remove("atk_def_reference");
+    let default: MechanicalRequest = serde_json::from_value(wire).unwrap();
+    assert_eq!(default.atk_def_reference, AtkDefReference::Current);
+    let mut timings = vec![];
+    for expected in fixture["queries"].as_array().unwrap() {
+        let q: MechanicalRequest = serde_json::from_value(json!({
+            "profiles": expected["profiles"], "impact": expected["impact"],
+            "min_band": expected["minimum"], "stage": "MAX", "layer": "ATTACK_DEFENSE",
+            "atk_def_reference": expected["reference"]
+        }))
+        .unwrap();
+        let response = index().discover_mechanical(&q, &current).unwrap();
+        let mut names: Vec<_> = response
+            .cards
+            .iter()
+            .map(|c| c.entity.name.clone())
+            .collect();
+        names.sort();
+        assert_eq!(json!(names), expected["names"], "{q:?}");
+        assert_eq!(response.scope.atk_def_reference, q.atk_def_reference);
+        assert!(
+            response
+                .cards
+                .iter()
+                .all(|c| c.fulfillment.present == c.fulfillment.total
+                    && c.fulfillment.met == c.fulfillment.total)
+        );
+        timings.push(
+            json!({"query":q,"count":response.total,"query_ms":response.query_ms,
+            "reference_build_ms":response.scope.reference_build_ms}),
+        );
+    }
+    let mut bad = serde_json::to_value(&base).unwrap();
+    bad["atk_def_reference"] = json!("ADJUSTED_40");
+    assert!(serde_json::from_value::<MechanicalRequest>(bad).is_err());
+    std::fs::write(
+        Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../target/atk-def-calibration-validation.json"),
+        serde_json::to_vec_pretty(&timings).unwrap(),
+    )
+    .unwrap();
+}
+
+#[test]
+fn calibration_changes_only_defensive_references_and_keeps_evidence_coherent() {
+    let current = CurrentStages::default();
+    let base = query(
+        vec![MechanicalProfile::Tanking],
+        RecipientMode::Any,
+        Band::Moderate,
+    );
+    let mut snapshots = vec![];
+    for period in [
+        None,
+        Some(ReleasePeriod {
+            from: ReleaseMonth {
+                year: 2026,
+                month: 1,
+            },
+            through: ReleaseMonth {
+                year: 2026,
+                month: 10,
+            },
+        }),
+    ] {
+        let q = MechanicalRequest {
+            release_period: period,
+            benchmark: if period.is_some() {
+                BenchmarkMode::SelectedPeriod
+            } else {
+                BenchmarkMode::FullCatalogue
+            },
+            ..base.clone()
+        };
+        let adjusted = MechanicalRequest {
+            atk_def_reference: AtkDefReference::Adjusted25,
+            ..q.clone()
+        };
+        let original = index().mechanical_populations_for(&q).unwrap();
+        let alternate = index().mechanical_populations_for(&adjusted).unwrap();
+        for (a, b) in original.iter().zip(&alternate) {
+            let defensive = matches!(
+                a.metric,
+                MechanicalMetric::DefensePhysical
+                    | MechanicalMetric::DefenseStrategy
+                    | MechanicalMetric::EnemyAttack
+            );
+            if defensive {
+                assert_eq!(b.stats.zero_reference_share, 0.25);
+                assert_eq!(a.stats.n, b.stats.n);
+                assert_eq!(a.stats.universe, b.stats.universe);
+                assert_eq!(a.stats.values, b.stats.values);
+                assert_eq!(a.stats.template, b.stats.template);
+                assert_eq!(a.prevalence, b.prevalence);
+                assert_eq!(a.all_values, b.all_values);
+                assert!(
+                    a.rows
+                        .iter()
+                        .zip(&b.rows)
+                        .all(|(x, y)| x.id == y.id && x.value == y.value)
+                );
+            } else {
+                assert_eq!(
+                    serde_json::to_value(a).unwrap(),
+                    serde_json::to_value(b).unwrap()
+                );
+            }
+        }
+        let r = index().discover_mechanical(&adjusted, &current).unwrap();
+        let role = index()
+            .discover_mechanical(
+                &MechanicalRequest {
+                    role: NinjaRoleFilter::Supporter,
+                    ..adjusted.clone()
+                },
+                &current,
+            )
+            .unwrap();
+        assert_eq!(role.scope.reference_ninjas, r.scope.reference_ninjas);
+        assert!(
+            role.cards
+                .iter()
+                .all(|c| c.role == domain::NinjaRole::Support)
+        );
+        let card = r
+            .cards
+            .iter()
+            .find(|c| c.entity.name == "Kakashi (Kamui)")
+            .unwrap();
+        let a = index()
+            .explain_mechanical(&card.entity.id, &card.stage, &q)
+            .unwrap();
+        let b = index()
+            .explain_mechanical(&card.entity.id, &card.stage, &adjusted)
+            .unwrap();
+        assert_eq!(b.scope.atk_def_reference, AtkDefReference::Adjusted25);
+        assert_eq!(
+            serde_json::to_value(&a.envelopes).unwrap(),
+            serde_json::to_value(&b.envelopes).unwrap()
+        );
+        for (x, y) in a.witnesses.iter().zip(&b.witnesses) {
+            assert_eq!(x.natures, y.natures);
+            assert_eq!(
+                serde_json::to_value(&x.recipient).unwrap(),
+                serde_json::to_value(&y.recipient).unwrap()
+            );
+            assert_eq!(
+                serde_json::to_value(&x.requirements).unwrap(),
+                serde_json::to_value(&y.requirements).unwrap()
+            );
+            assert_eq!(x.hp_survivability, y.hp_survivability);
+            for profile in [MechanicalProfile::Damage, MechanicalProfile::AntiControl] {
+                assert_eq!(
+                    serde_json::to_value(x.profiles.iter().find(|p| p.profile == profile)).unwrap(),
+                    serde_json::to_value(y.profiles.iter().find(|p| p.profile == profile)).unwrap()
+                );
+            }
+        }
+        for profile in [MechanicalProfile::Damage, MechanicalProfile::AntiControl] {
+            let original = index()
+                .discover_mechanical(
+                    &MechanicalRequest {
+                        profiles: vec![profile],
+                        ..q.clone()
+                    },
+                    &current,
+                )
+                .unwrap();
+            let adjusted = index()
+                .discover_mechanical(
+                    &MechanicalRequest {
+                        profiles: vec![profile],
+                        ..adjusted.clone()
+                    },
+                    &current,
+                )
+                .unwrap();
+            assert_eq!(
+                original
+                    .cards
+                    .iter()
+                    .map(|c| &c.entity.id)
+                    .collect::<Vec<_>>(),
+                adjusted
+                    .cards
+                    .iter()
+                    .map(|c| &c.entity.id)
+                    .collect::<Vec<_>>()
+            );
+        }
+        let again = index().mechanical_populations_for(&q).unwrap();
+        assert_eq!(
+            serde_json::to_value(&original).unwrap(),
+            serde_json::to_value(again).unwrap()
+        );
+        snapshots.push(json!({"period":period,"scope":r.scope,"explanation_bytes":serde_json::to_vec(&b).unwrap().len(),
+            "explanation_ms":b.elapsed_ms,"contexts":b.contexts_projected,"recipient_contexts":b.real_recipient_contexts_examined}));
+    }
+    for stage in [StageChoice::Base, StageChoice::Current] {
+        let q = MechanicalRequest {
+            stage,
+            atk_def_reference: AtkDefReference::Adjusted25,
+            ..base.clone()
+        };
+        let r = index().discover_mechanical(&q, &current).unwrap();
+        assert_eq!(r.scope.atk_def_reference, AtkDefReference::Adjusted25);
+    }
+    let flexible = MechanicalRequest {
+        profiles: vec![MechanicalProfile::Tanking, MechanicalProfile::AntiControl],
+        impact: RecipientMode::SelfAndAllies,
+        layer: Some(MechanicalLayer::AttackDefense),
+        min_band: Band::High,
+        match_count: Some(3),
+        atk_def_reference: AtkDefReference::Adjusted25,
+        ..base
+    };
+    let r = index().discover_mechanical(&flexible, &current).unwrap();
+    assert!(r.total > 0);
+    assert!(
+        r.cards.iter().all(|c| c.fulfillment.present == 4
+            && c.fulfillment.met >= 3
+            && c.witnesses.len() == 2)
+    );
+    std::fs::write(
+        Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../target/atk-def-calibration-evidence.json"),
+        serde_json::to_vec_pretty(&snapshots).unwrap(),
+    )
+    .unwrap();
 }
 #[test]
 fn defensive_vector_catalogue_queries_use_balanced_bands_not_component_maxima() {

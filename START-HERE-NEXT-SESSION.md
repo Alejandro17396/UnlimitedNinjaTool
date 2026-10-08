@@ -1,5 +1,14 @@
 # Start Here — Next Implementation Session
 
+**2026-10-08: user accepted ATK/DEF calibration selector v5 and authorized its commit.**
+Closure title: `feat(strategy): add selectable ATK/DEF reference calibration`.
+Above accepted checkpoint `9aebada`, Current (default) / Adjusted 25% zeros for defensive
+ATK/DEF only. Read [review delivery](docs/reports/2026-10-08-atk-def-reference-calibration.md).
+Preserve reference compatibility, real templates/confidence, legacy and all scalar layers.
+Validation: 980 Rust, 577 frontend verified (isolated retry for a prior timeout), Clippy,
+TypeScript/formats/DEBUG build/real smoke pass. No functional changes during this closure.
+Do not start other backlog items without a new scope from the user.
+
 **2026-10-08: user accepted and authorized closing Ninja Mechanical Impact v4.**
 Closure commit title: `feat(strategy): close Ninja mechanical impact discovery`; B1/B2 remains
 the separate checkpoint `8f611c9`. Read

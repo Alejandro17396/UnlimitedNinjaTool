@@ -1,5 +1,14 @@
 # Current state — start here
 
+**2026-10-08 — ATK/DEF reference Current / Adjusted 25%, model v5, manually accepted.**
+User authorizes closure above v4 `9aebada`: `feat(strategy): add selectable ATK/DEF reference calibration`.
+Current remains default; accepting the selector does not make Adjusted the default calibration.
+Only six defensive vector reference populations change; scalar layers, Damage, legacy and gear
+keep their calculations. Full catalogue/Selected period, Match, cards and lazy Why use the same policy.
+See [contract, results and review instructions](reports/2026-10-08-atk-def-reference-calibration.md).
+980 Rust tests, 577 frontend tests validated (one prior timeout passed on isolated retry),
+Clippy/TypeScript/formats/DEBUG build/real smoke pass. The accepted v4 checkpoint below remains historical truth.
+
 **2026-10-08 — Ninja Mechanical Impact v4 accepted and closed by explicit user authorization.**
 Closure commit: `feat(strategy): close Ninja mechanical impact discovery`, above independent
 B1/B2 checkpoint `8f611c9`. No functional changes during closure. See
