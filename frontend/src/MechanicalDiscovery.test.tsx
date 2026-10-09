@@ -5,6 +5,7 @@ import { MechanicalDiscovery, MechanicalWhy } from "./MechanicalDiscovery";
 import { DiscoveryEvaluation } from "./DiscoveryEvaluation";
 import {
   mechanicalApi,
+  decodeMechanicalExplanation,
   type MechanicalExplanation,
   type MechanicalResponse,
   type MechanicalWitness,
@@ -12,6 +13,31 @@ import {
 } from "./mechanicalApi";
 import type { DiscoverySession } from "./GuidedDiscovery";
 import { useState } from "react";
+
+it("restores shared CC references and atoms losslessly while retaining legacy responses", () => {
+  const evidence = {
+    policy: "cc-boost-unified-B-v8-20261009",
+    score: 60,
+    source: { atom: 0 },
+  };
+  const wire = {
+    ...explanation,
+    atoms: [{ entity_id: "ninja:test" }],
+    cc_evidence: [evidence],
+    witnesses: [{ ...witness, cc: { $cc_evidence: 0 } }],
+  };
+  const decoded = decodeMechanicalExplanation(
+    wire as unknown as Parameters<typeof decodeMechanicalExplanation>[0],
+  );
+  expect(decoded.witnesses[0].cc).toEqual({
+    ...evidence,
+    source: { atom: { entity_id: "ninja:test" } },
+  });
+  expect(decoded).not.toHaveProperty("cc_evidence");
+  expect(decodeMechanicalExplanation({ ...explanation, atoms: [] })).toEqual(
+    explanation,
+  );
+});
 
 vi.mock("./mechanicalApi", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./mechanicalApi")>()),
@@ -296,6 +322,10 @@ it("loads the mechanical model and waits for Why to request heavy evidence", asy
   expect(mechanicalApi.explain).not.toHaveBeenCalled();
   expect(screen.getByText(/Primary: DR\/AIR/)).toBeVisible();
   expect(screen.getByText("Self Tanking — Exceptional")).toBeVisible();
+  expect(screen.getByText("Self Tanking — Exceptional")).toHaveClass(
+    "gd-band",
+    "gd-band-exceptional",
+  );
   expect(screen.getByText(/Best with Fire \/ Earth \/ Thunder/)).toBeVisible();
   await user.click(screen.getByRole("button", { name: "Why? Shodai Hokage" }));
   expect(
@@ -311,6 +341,108 @@ it("loads the mechanical model and waits for Why to request heavy evidence", asy
   expect(screen.getByText(/Survivability: HP \+100/)).toBeVisible();
   expect(screen.getAllByText("Self Tanking — Exceptional")).toHaveLength(2);
 });
+
+it("shares the original minimum across profiles and retains Layer and Impact selections", async () => {
+  const user = userEvent.setup();
+  render(<MechanicalDiscovery {...props} />);
+  await screen.findByRole("heading", { name: "Shodai Hokage" });
+  await user.selectOptions(screen.getByLabelText("Layer"), "ATTACK_DEFENSE");
+  await user.click(screen.getByRole("button", { name: "Very high or better" }));
+  await user.click(screen.getByRole("button", { name: "Self + Allies" }));
+  await user.click(screen.getByRole("checkbox", { name: "CC Application" }));
+  await user.click(screen.getByRole("checkbox", { name: "Tanking" }));
+  expect(screen.getByLabelText("Layer")).toBeDisabled();
+  expect(screen.getByLabelText("Layer")).toHaveValue("ATTACK_DEFENSE");
+  expect(screen.getByRole("button", { name: "Self + Allies" })).toBeEnabled();
+  expect(screen.queryByText("Minimums by profile")).not.toBeInTheDocument();
+  expect(
+    screen.queryByLabelText("Minimum CC_APPLICATION"),
+  ).not.toBeInTheDocument();
+  await waitFor(() =>
+    expect(mechanicalApi.discover).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        profiles: ["CC_APPLICATION"],
+        min_band: "VERY_HIGH",
+        impact: "SELF_AND_ALLIES",
+        layer: "ATTACK_DEFENSE",
+      }),
+    ),
+  );
+  await user.click(screen.getByRole("checkbox", { name: "CC Boost" }));
+  await user.click(screen.getByRole("checkbox", { name: "Damage" }));
+  expect(screen.getByLabelText("Layer")).toBeEnabled();
+  expect(screen.getByLabelText("Layer")).toHaveValue("ATTACK_DEFENSE");
+  expect(screen.getByRole("combobox", { name: "Match" })).toHaveTextContent(
+    "All (4)",
+  );
+  await user.click(screen.getByRole("button", { name: "High or better" }));
+  await waitFor(() =>
+    expect(mechanicalApi.discover).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        profiles: ["CC_APPLICATION", "CC_BOOST", "DAMAGE"],
+        min_band: "HIGH",
+      }),
+    ),
+  );
+  for (const [request] of vi.mocked(mechanicalApi.discover).mock.calls)
+    expect(request).not.toHaveProperty("profile_minimums");
+  await user.click(screen.getByRole("button", { name: "Why? Shodai Hokage" }));
+  await screen.findByRole("article", { name: "Mechanical Why Shodai Hokage" });
+  expect(
+    vi.mocked(mechanicalApi.explain).mock.lastCall?.[2],
+  ).not.toHaveProperty("profile_minimums");
+});
+
+it("makes Layer irrelevant to Anti-Control without disabling its Impact", async () => {
+  const user = userEvent.setup();
+  render(<MechanicalDiscovery {...props} />);
+  await screen.findByRole("heading", { name: "Shodai Hokage" });
+  await user.click(screen.getByRole("checkbox", { name: "Anti-Control" }));
+  await user.click(screen.getByRole("checkbox", { name: "Tanking" }));
+  expect(screen.getByLabelText("Layer")).toBeDisabled();
+  expect(screen.getByRole("button", { name: "Self + Allies" })).toBeEnabled();
+});
+it("offers Minor in the original common selector without hidden overrides when switching profiles", async () => {
+  const user = userEvent.setup();
+  render(<MechanicalDiscovery {...props} />);
+  await screen.findByRole("heading", { name: "Shodai Hokage" });
+  await user.click(screen.getByRole("button", { name: "Minor or better" }));
+  await user.click(screen.getByRole("checkbox", { name: "CC Application" }));
+  await user.click(screen.getByRole("checkbox", { name: "CC Boost" }));
+  await user.click(
+    screen.getByRole("checkbox", {
+      name: "Include conditional CC Boost candidates (minimum not confirmed)",
+    }),
+  );
+  await waitFor(() =>
+    expect(mechanicalApi.discover).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        profiles: ["TANKING", "CC_APPLICATION", "CC_BOOST"],
+        min_band: "MINOR",
+        include_conditional_cc: true,
+      }),
+    ),
+  );
+  await user.click(screen.getByRole("button", { name: "Very high or better" }));
+  await user.click(screen.getByRole("checkbox", { name: "CC Boost" }));
+  await user.click(screen.getByRole("checkbox", { name: "Tanking" }));
+  await user.click(screen.getByRole("checkbox", { name: "CC Boost" }));
+  await user.click(screen.getByRole("checkbox", { name: "CC Application" }));
+  expect(
+    screen.getByRole("button", { name: "Very high or better" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await waitFor(() =>
+    expect(mechanicalApi.discover).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        profiles: ["CC_BOOST"],
+        min_band: "VERY_HIGH",
+      }),
+    ),
+  );
+  for (const [request] of vi.mocked(mechanicalApi.discover).mock.calls)
+    expect(request).not.toHaveProperty("profile_minimums");
+});
+
 it("sends role, Current awakening, full AND and Self + Allies as explicit contracts", async () => {
   const user = userEvent.setup();
   render(<MechanicalDiscovery {...props} />);
@@ -362,6 +494,10 @@ it("offers Mechanical by default and keeps gear on Current Profiles only", async
   expect(
     screen.getByRole("button", { name: "Mechanical Impact" }),
   ).toHaveAttribute("aria-pressed", "true");
+  expect(
+    screen.getByText(/CC bands use adaptive MAX catalogue references/),
+  ).toBeVisible();
+  expect(screen.queryByText(/calibration is pending/)).not.toBeInTheDocument();
   await user.click(screen.getByRole("button", { name: "Current Profiles" }));
   expect(screen.getByText("Legacy discovery model")).toBeVisible();
   unmount();

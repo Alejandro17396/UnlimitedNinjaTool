@@ -275,6 +275,7 @@ fn potential_is_evidence_only_and_vector_never_becomes_a_total() {
 #[test]
 fn role_filters_only_output_and_gear_and_search_remain_legacy() {
     let q = DiscoveryRequest {
+        control: None,
         profiles: vec![StrategicProfile::Tanking, StrategicProfile::AntiControl],
         min_band: Band::High,
         tier: Tier::Base,

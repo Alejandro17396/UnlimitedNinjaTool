@@ -1,5 +1,9 @@
 # 43 — Guided Discovery UI (Strategic Profiles)
 
+2026-10-09: [Control declarative discovery (Hito B)](47-control-guided-discovery.md) extends the same
+Ninja screen with dealers/supports, topology, compatibility and opening evidence. The optional
+Control request uses explicit components, not v1 numeric bands; other profile/gear results stay unchanged.
+
 2026-10-07 supplement: [B1/B2 evidence integration](45-strategic-impact-evidence.md) adds unbanded
 Ninja Mechanical Impact on demand inside Why?, plus an output-only Ninja Role filter. Search,
 current All semantics, Contribution, bands, thresholds and kind counts below remain legacy.
@@ -267,3 +271,18 @@ writes nothing). Sidebar → LIBRARY → **Guided Discovery**.
   (for example the main profile bands, the hybrid label and a few counters), reusing the current
   engine and the existing `explain`/card projection, never duplicating Guided Discovery (a link to
   its Why? for the full explanation). Recorded at the user's request on 2026-10-06; not started.
+
+## 18. Mechanical Impact CC integration (closed 2026-10-10)
+
+The Ninja Mechanical Impact contract includes CC Application and CC Boost beside Tanking,
+Damage and Anti-Control. Production Rust implements the approved adaptive Application B v6
+and unified Boost B v8 policies. One original minimum selector (Minor/Moderate/High/Very High)
+controls all five profiles; cards and Why reuse the original band labels, badges and colors.
+There is no per-profile minimum UI or automatic CC override. Match All/K-of-N and mixed
+queries retain independent requirements and coherent witnesses. Layer applies only to Tanking/
+Damage; CC scopes remain Self/other compatible ally independently of numeric Impact.
+Declarative application, support, counter and opening evidence is reused in cards and Why;
+Current Profiles remains legacy. User accepted the final isolated manual review.
+See [the production contract](48-mechanical-cc-components.md) and
+[closure and validation](reports/2026-10-10-control-hito-b-cierre.md).
+Older smoke instructions and incomplete-Control wording above describe historical revisions.

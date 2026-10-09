@@ -38,6 +38,9 @@ fn query(
         benchmark: BenchmarkMode::FullCatalogue,
         atk_def_reference: AtkDefReference::Current,
         match_count: None,
+        profile_minimums: Default::default(),
+        include_unclassified: false,
+        include_conditional_cc: false,
     }
 }
 

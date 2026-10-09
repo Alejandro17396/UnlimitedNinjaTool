@@ -82,6 +82,9 @@ fn default_min_band() -> Band {
 }
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 pub struct DiscoveryRequest {
+    /// Opt-in declarative Control view. Absent keeps legacy profile requests unchanged.
+    #[serde(default)]
+    pub control: Option<ControlQuery>,
     pub profiles: Vec<StrategicProfile>,
     #[serde(default = "default_min_band")]
     pub min_band: Band,
@@ -217,6 +220,8 @@ pub struct CardHighlight {
 }
 #[derive(Debug, Clone, Serialize)]
 pub struct DiscoveryCard {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub control: Option<ControlReport>,
     pub entity: EntityRef,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub portrait_id: Option<String>,
@@ -242,6 +247,8 @@ pub struct KindCount {
 }
 #[derive(Debug, Clone, Serialize)]
 pub struct DiscoveryResponse {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub control_dealers: Option<Vec<EntityName>>,
     /// `pack@version+rN` the results were computed from.
     pub catalogue: String,
     pub kind: EntityKind,
@@ -455,6 +462,8 @@ pub struct NotEvaluatedView {
 }
 #[derive(Debug, Clone, Serialize)]
 pub struct Explanation {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub control: Option<ControlReport>,
     pub catalogue: String,
     pub entity: EntityRef,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -672,6 +681,55 @@ impl DiscoveryIndex {
             request: profile_request.clone(),
             kinds: vec![],
         };
+        let control_query = request
+            .control
+            .as_ref()
+            .filter(|_| request.profiles.contains(&StrategicProfile::Control));
+        let other_query = ProfileQuery {
+            profiles: request
+                .profiles
+                .iter()
+                .copied()
+                .filter(|p| *p != StrategicProfile::Control)
+                .collect(),
+            ..query.clone()
+        };
+        let paired = if let Some(id) = control_query.and_then(|q| q.dealer_id.as_ref()) {
+            let n = self
+                .ninja_definition(id)
+                .ok_or_else(|| format!("Unknown Control dealer {id}"))?;
+            let stage = match request.stage {
+                StageChoice::Base => self
+                    .base_signals(self.max_signals(id).ok_or("Dealer absent from index")?)
+                    .stage
+                    .clone(),
+                StageChoice::Max => self
+                    .max_signals(id)
+                    .ok_or("Dealer absent from index")?
+                    .stage
+                    .clone(),
+                StageChoice::Current => match current.get(id) {
+                    Some(CurrentStage::Saved { stage, .. }) => stage.clone(),
+                    _ => {
+                        return Err(
+                            "Control pairing needs an unambiguous saved dealer stage".into()
+                        );
+                    }
+                },
+            };
+            let signals = self.signals_at(id, &stage)?;
+            if !control_report(&signals, Some(n), &self.snapshot.stats, None, None).dealer {
+                return Err(
+                    "Control pairing requires a Ninja with an actual CC application".into(),
+                );
+            }
+            Some((n, signals))
+        } else {
+            None
+        };
+        let mut control_reports = HashMap::new();
+        let mut control_dealers = Vec::new();
+        let mut control_sources = Vec::new();
         let mut counts: BTreeMap<EntityKind, usize> = options()
             .kinds
             .into_iter()
@@ -749,8 +807,51 @@ impl DiscoveryIndex {
             if kind == request.kind {
                 evaluated += 1;
             }
+            if control_query.is_some() {
+                control_sources.push(signals.clone());
+            }
             let profile = self.index.evaluate(signals, &profile_request);
-            if let Some(m) = match_profile(&profile, &query)? {
+            let matched = if let Some(q) = control_query {
+                let report = control_report(
+                    signals,
+                    self.ninja_definition(&signals.entity.id),
+                    &self.snapshot.stats,
+                    paired.as_ref().map(|(n, s)| (*n, s.as_ref())),
+                    q.nature,
+                );
+                if report.dealer && kind == EntityKind::Ninja {
+                    control_dealers.push(EntityName {
+                        id: signals.entity.id.clone(),
+                        name: signals.entity.name.clone(),
+                    });
+                }
+                if !report.matches_query(q)
+                    || !signals
+                        .entity
+                        .name
+                        .to_lowercase()
+                        .contains(&q.search.trim().to_lowercase())
+                {
+                    None
+                } else {
+                    control_reports.insert(signals.entity.id.clone(), report);
+                    if other_query.profiles.is_empty() {
+                        Some(QueryMatch {
+                            entity: signals.entity.clone(),
+                            stage: signals.stage.clone(),
+                            bands: vec![],
+                            bottleneck: Band::None,
+                            band_sum: 0,
+                            peak: Band::None,
+                        })
+                    } else {
+                        match_profile(&profile, &other_query)?
+                    }
+                }
+            } else {
+                match_profile(&profile, &query)?
+            };
+            if let Some(m) = matched {
                 *counts.entry(kind).or_default() += 1;
                 if kind == request.kind {
                     matches.push((m, profile, source));
@@ -764,16 +865,39 @@ impl DiscoveryIndex {
             .into_iter()
             .map(|(m, p, s)| (m.entity.id, (p, s)))
             .collect();
-        let results = ranked
+        let mut results: Vec<DiscoveryCard> = ranked
             .into_iter()
             .filter(|m| request.kind != EntityKind::Ninja || request.role.role().is_none_or(|role|
                 self.snapshot.contents.iter().any(|c| matches!(c, Content::NinjaDefinition(n) if n.id == m.entity.id && n.role == role))))
             .filter_map(|m| {
                 let (profile, source) = by_id.remove(&m.entity.id)?;
-                Some(self.card(&m, &profile, source, &request.profiles))
+                let mut card = self.card(&m, &profile, source, &request.profiles);
+                card.control = control_reports.remove(&m.entity.id);
+                if let Some(c) = &mut card.control { control_counters(c, &control_sources, &self.snapshot.stats); }
+                Some(card)
             })
             .collect();
+        if let Some(q) = control_query {
+            results.sort_by(|a, b| {
+                b.control
+                    .as_ref()
+                    .map(|c| c.order_component(q.order))
+                    .unwrap_or(0)
+                    .cmp(
+                        &a.control
+                            .as_ref()
+                            .map(|c| c.order_component(q.order))
+                            .unwrap_or(0),
+                    )
+                    .then(a.entity.name.cmp(&b.entity.name))
+                    .then(a.entity.id.cmp(&b.entity.id))
+            });
+        }
         Ok(DiscoveryResponse {
+            control_dealers: control_query.map(|_| {
+                control_dealers.sort_by(|a, b| a.name.cmp(&b.name));
+                control_dealers
+            }),
             catalogue: self.identity.to_string(),
             kind: request.kind,
             stage: request.stage,
@@ -847,6 +971,7 @@ impl DiscoveryIndex {
         });
         highlights.dedup_by(|a, b| a.kind == b.kind && a.label == b.label);
         DiscoveryCard {
+            control: None,
             entity: m.entity.clone(),
             portrait_id: meta.portrait_id,
             subtitle: meta.subtitle,
@@ -882,7 +1007,16 @@ impl DiscoveryIndex {
         let present = Presenter {
             stats: &self.snapshot.stats,
         };
+        let mut control = control_report(
+            &signals,
+            self.ninja_definition(&request.id),
+            &self.snapshot.stats,
+            None,
+            None,
+        );
+        control_counters(&mut control, self.index.entities(), &self.snapshot.stats);
         Ok(Explanation {
+            control: Some(control),
             catalogue: self.identity.to_string(),
             entity: profile.entity.clone(),
             portrait_id: meta.portrait_id,
@@ -925,6 +1059,13 @@ impl DiscoveryIndex {
             } else {
                 None
             },
+        })
+    }
+
+    fn ninja_definition(&self, id: &ContentId) -> Option<&NinjaDefinition> {
+        self.snapshot.contents.iter().find_map(|c| match c {
+            Content::NinjaDefinition(n) if n.id == *id => Some(n),
+            _ => None,
         })
     }
 }

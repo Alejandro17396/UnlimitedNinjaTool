@@ -151,6 +151,7 @@ pub async fn discover_mechanical_impact(
 pub async fn explain_mechanical_impact(
     catalogue: tauri::State<'_, DesktopState>,
     snapshots: tauri::State<'_, SharedSnapshot>,
+    user: tauri::State<'_, UserDataState>,
     strategic: tauri::State<'_, StrategicState>,
     id: domain::ContentId,
     stage: domain::Stage,
@@ -158,10 +159,16 @@ pub async fn explain_mechanical_impact(
 ) -> Result<serde_json::Value, ApiError> {
     let snapshot = snapshots.get_active(&catalogue)?;
     let state = strategic.inner().clone();
+    let user = user.inner().clone();
     tauri::async_runtime::spawn_blocking(move || {
+        let current = if request.stage == StageChoice::Current {
+            current_stages(&user)?
+        } else {
+            CurrentStages::default()
+        };
         state
             .index_for(snapshot)
-            .explain_mechanical(&id, &stage, &request)
+            .explain_mechanical_with_current(&id, &stage, &request, &current)
             .and_then(|e| application::mechanical_discovery::compact_explanation(&e))
             .map_err(|e| ApiError::invalid(e.to_string()))
     })

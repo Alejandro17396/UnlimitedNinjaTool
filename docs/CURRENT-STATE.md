@@ -1,5 +1,101 @@
 # Current state — start here
 
+**2026-10-10: Hito B manually accepted and closed; commit authorized.**
+Application B v6 and unified Boost B v8 are integrated in the original Mechanical Impact.
+One original minimum (Minor/Moderate/High/Very High) controls all five profiles;
+original badges, Match and mixed-query semantics are shared. No hidden CC overrides.
+The final isolated review was accepted by the user. See [closure and validation](reports/2026-10-10-control-hito-b-cierre.md).
+Unrelated EN/ES work stays uncommitted; executables, profiles and generated diagnostics are excluded.
+Earlier pending-review/calibration/per-profile UI entries below are historical and superseded.
+
+**2026-10-09: Mechanical Impact original minimum corrected; manual review pending, no commit.**
+One visible minimum controls all five profiles; no per-profile UI or automatic CC overrides.
+Minor is in the original selector. Original badges/colors are shared by cards and Why.
+Application B v6 / Boost B v8 and Current Profiles are unchanged. Use the updated
+`Revisar-Control-Hito-B.cmd` (`-CommonMinimum`) for a fresh isolated build; leave the old window intact.
+Final focused validation passed on 2026-10-10: 20 frontend tests, one real-package Rust test,
+Clippy/application, TypeScript/Vite and WebView2 EN/ES. Application 32/18/7, Boost Very High 0;
+Damage + Application Very High Match All 0, K=1 16. No commit.
+Read [focused correction](reports/2026-10-09-mechanical-impact-minimo-comun-correccion.md). Earlier per-profile UI instructions below are superseded.
+
+**2026-10-09 — Final CC policies approved and integrated; manual review pending, no commit.**
+Application B v6 and unified Boost B v8 run in production Rust/Tauri/Mechanical Impact.
+Five independent profiles now have actual CC bands and per-profile minima down to Minor.
+Boost has one MAX reference and separate CONFIRMED/CONDITIONAL/NO/UNKNOWN contextual proof;
+conditional admission is explicit and never certifies the minimum. Python remains a test oracle.
+Read [final integration](reports/2026-10-09-cc-mechanical-impact-integracion-definitiva.md)
+and [technical contract](48-mechanical-cc-components.md). MAX/BASE/CURRENT
+parity and synthetic evolution are verified; final delivery records desktop and suite results.
+Use `Revisar-Control-Hito-B.cmd` for the new `control-adaptive-review` DEBUG build with a
+fresh isolated profile. Final real desktop EN/ES verification passed (47 Application / 34 Boost,
+28 confirmed / 6 conditional). All catalogue hashes preserved; index empty. Await the user's manual approval before commit or closure. Hito A,
+personal profiles and unrelated EN/ES work remain unchanged. All earlier “not authorized” /
+“calibration pending” sections below are historical and superseded by this authorization.
+
+
+**2026-10-09 — CC Boost common-reference experiment delivered; not integrated.**
+See [proposal](reports/2026-10-09-cc-boost-referencia-comun-propuesta.md) and
+[generated 34-source inventory](reports/2026-10-09-cc-boost-referencia-comun-resultados.md).
+Separate AVAILABLE/POTENTIAL band populations below are historical and superseded for Boost.
+Application B v6 stays provisionally approved and untouched. All Boost sources share MAX
+references; conditions decide contextual feasibility, never a second statistical band.
+MAX yields 16 High / 9 Moderate / 9 Minor. Assaulter/Supporter targets are structurally
+guaranteed, Vanguard optional; Jigen remains event-gated. Coverage subweights, Boost-only
+Score smoothing and confirmed-minimum semantics need approval. 18 new + 16 frozen tests
+pass; reproduction is byte-identical. No definitive integration, catalogue edits or commit.
+
+**2026-10-09 — B weights approved; focused v6 adjustments proposed outside the application.**
+Read [focused verification](reports/2026-10-09-cc-B-comprobaciones-focalizadas.md).
+DIRECT may be the primary focus in a mixed skill, whole OR groups remain intact, balanced
+synthetics reach Exceptional, and potential Boost cannot certify an available minimum or
+alter available references. Local numeric smoothing addresses tiny tie-breaking jumps.
+Actual before/after bands, 32 passing experiment tests and deterministic reproduction are documented.
+Await approval of adjustments before
+integrating definitive CC bands. Hito A, prior Hito B and pending EN/ES changes are preserved.
+
+**2026-10-09 — Five-profile structure approved; adaptive CC scoring explored outside the app.**
+The user requires statistical composite bands, not fixed CC-count/rate/boost gates. Read
+[the mathematical proposal](reports/2026-10-09-cc-adaptativo-propuesta-simulacion.md) and
+[all-source experimental scores](reports/2026-10-09-cc-adaptativo-inventario-experimental.md).
+Tools-only v4 compares three weight scenarios over actual Rust data, with adaptive references,
+synthetic evolution, period tests, ties, small cohorts and contrast/stability sensitivity.
+The capacity frontier keeps OR groups intact and all original effects visible, avoiding
+non-monotonic dilution from additional CC and overcounting global coverage. 16 tests pass.
+No definitive bands are integrated; existing CC diagnostics and numeric profiles remain intact.
+Hito A, personal data, pending EN/ES work and HEAD `5442c532700a3c3d359fc352236b6be895eec205`
+are unchanged. No commit. Review policy choices before implementing final classification.
+Earlier mechanical threshold drafts are historical and superseded by this adaptive proposal.
+
+**2026-10-09 — Mechanical Impact structural CC adaptation implemented; calibration awaiting approval.**
+Five independent profiles now share Mechanical Impact: Tanking, Damage, Anti-Control,
+CC Application and CC Boost. Natural Self/other-ally scopes, optional per-profile minima,
+coherent mixed contexts, explanations and statistical component diagnostics are implemented.
+CC bands are explicitly pending, never invented or certified by diagnostic preview. Layer only
+affects Tanking/Damage; the Anti-Control Attack/Defense panic is corrected. Current Profiles
+remains legacy and the separate Control evaluator is no longer a main navigation choice.
+See [implementation, distributions and draft bands](reports/2026-10-09-mechanical-cc-componentes-calibracion.md),
+[complete real diagnostic](reports/2026-10-09-mechanical-cc-diagnostico-catalogo.md) and
+[technical contract, tests and safe review](48-mechanical-cc-components.md).
+47 dealers / 34 Max boost sources (25 positive pre-skill, nine contextual); Hinata variants are
+confirmed separately, with Soccer Star's documented −5 enemy-ranked reduction recognized as
+restricted potential. No catalogue correction. 93 applications / 18 states / nine OR groups intact.
+Final 614 frontend and 34 affected Rust tests, checks/build and isolated real desktop pass;
+document 48 distinguishes the earlier full 1,018-test Rust run from final targeted verification.
+Review the proposed calibration before implementing definitive bands or closing Hito B.
+HEAD remains `5442c532700a3c3d359fc352236b6be895eec205`; no commit or personal database change.
+Preserve unrelated EN/ES work. The separate-view Hito B status below is historical.
+
+**2026-10-09 — Control Guided Discovery Hito B implemented; manual review pending, no commit.**
+Hito A remains closed at `5442c532700a3c3d359fc352236b6be895eec205`. The authorized Hito B
+reuses DiscoveryIndex/signals/stages and Guided Discovery for CC dealers and compatible supports.
+AND/OR/procs stay declarative; Control orders explicit components, without a fused score.
+Opening separates role, Agility and Speed; no combat simulation or invented Speed formula.
+See [technical contract and isolated review](47-control-guided-discovery.md).
+See [delivery, coverage and validation](reports/2026-10-09-control-hito-b-implementacion.md).
+Review launcher: `Revisar-Control-Hito-B.cmd`; DEBUG binary in `src-tauri/target/control-review`.
+Preserve unrelated pending EN/ES work. Do not commit until the user's manual review/approval.
+The earlier “Do not activate Hito B” below is historical, superseded by this authorization.
+
 **2026-10-09 — Declarative CC Hito A closed after manual approval.**
 User authorized the complete approved Hito A. Intake now generates 93 nominal CC applications
 in 51 of 89 source skills / 81 ninjas: 72 RATE_BASED, 21 DIRECT, 9 independent OR groups,

@@ -22,6 +22,7 @@
 //! Nothing here simulates combat or applies open mechanical questions (docs/42 §Limits).
 pub mod carrier;
 pub mod classify;
+pub mod control;
 pub mod extract;
 pub mod impact;
 pub mod model;
@@ -30,6 +31,7 @@ pub mod profile;
 pub mod query;
 pub use carrier::*;
 pub use classify::*;
+pub use control::*;
 pub use extract::*;
 pub use impact::*;
 pub use model::*;

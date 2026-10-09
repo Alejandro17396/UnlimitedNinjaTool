@@ -1,10 +1,15 @@
 import { useEffect, useRef, useState, type ComponentProps } from "react";
 import { GuidedDiscovery } from "./GuidedDiscovery";
 import { Media } from "./Media";
+import { MechanicalBand, mechanicalBandLabel as band } from "./MechanicalBand";
+import { MechanicalCcEvidence, ccProfileLabel } from "./MechanicalCcEvidence";
+import { controlText as x } from "./ControlDiscovery";
 import { errorMessage } from "./api";
 import {
   mechanicalApi,
   mechanicalRequirementCount,
+  isCcProfile,
+  usesMechanicalLayer,
   type MechanicalFulfillment,
   type MechanicalRolePosition,
   type MechanicalProfile,
@@ -37,15 +42,47 @@ const profileLabels = {
   TANKING: "Tanking",
   DAMAGE: "Damage",
   ANTI_CONTROL: "Anti-Control",
+  get CC_APPLICATION() {
+    return ccProfileLabel("CC_APPLICATION");
+  },
+  get CC_BOOST() {
+    return ccProfileLabel("CC_BOOST");
+  },
 };
 function Fulfillment({ f }: { f: MechanicalFulfillment }) {
-  const below = f.requirements.filter((r) => !r.meets_minimum);
+  const below = f.requirements.filter(
+    (r) =>
+      !r.meets_minimum &&
+      r.evidence_state !== "CONDITIONAL" &&
+      !r.calibration_pending,
+  );
   return (
     <section className="mechanical-fulfillment" aria-label="Query fulfillment">
       <strong>
-        {f.met}/{f.total} at {band(f.minimum)}+ · {f.present}/{f.total}{" "}
-        contributions present
+        {f.met}/{f.total}{" "}
+        {f.requirements.some((r) => r.minimum && r.minimum !== f.minimum)
+          ? x("meet their respective minima", "cumplen sus mínimos respectivos")
+          : `at ${band(f.minimum)}+`}{" "}
+        · {f.present}/{f.total} contributions present
       </strong>
+      {f.requirements.some((r) => r.evidence_state === "CONDITIONAL") && (
+        <p>
+          {x(
+            "Conditional CC Boost: comparative band available, but the contextual minimum is not confirmed.",
+            "Potenciación CC condicionada: tiene banda comparativa, pero el mínimo contextual no está confirmado.",
+          )}
+        </p>
+      )}
+      {f.requirements.some((r) => r.minimum && r.minimum !== f.minimum) && (
+        <p>
+          {f.requirements
+            .map(
+              (r) =>
+                `${profileLabels[r.profile]}: ${band(r.minimum ?? f.minimum)}+`,
+            )
+            .join(" · ")}
+        </p>
+      )}
       {below.length > 0 && (
         <p>
           Below minimum:{" "}
@@ -94,7 +131,6 @@ const label = (s: string) =>
           .replaceAll("_", " ")
           .replace(/^./, (c) => c.toUpperCase());
 const signed = (n: number) => `${n > 0 ? "+" : ""}${n}`;
-const band = (s: string) => (s === "NONE" ? "Baseline / unbanded" : label(s));
 function selector(s: Selector) {
   const parts = [
     s.roles?.length ? `role ${s.roles.map(label).join(" / ")}` : "",
@@ -160,10 +196,9 @@ function Witness({
       {w.profiles
         .filter((p) => profiles.includes(p.profile))
         .map((original) => {
-          const selectedLayer =
-            original.profile !== "ANTI_CONTROL"
-              ? original.layers.find((l) => l.layer === layer)
-              : undefined;
+          const selectedLayer = usesMechanicalLayer(original.profile)
+            ? original.layers.find((l) => l.layer === layer)
+            : undefined;
           const p = selectedLayer
             ? {
                 ...original,
@@ -173,10 +208,10 @@ function Witness({
             : original;
           return (
             <div key={p.profile}>
-              <span className={`gd-band gd-band-${p.band.toLowerCase()}`}>
+              <MechanicalBand band={p.band}>
                 {w.side === "SELF_ONLY" ? "Self" : "Ally"}{" "}
                 {profileLabels[p.profile]} — {band(p.band)}
-              </span>
+              </MechanicalBand>
               <p>
                 <strong>
                   {selectedLayer ? "Selected layer" : "Primary"}:{" "}
@@ -402,6 +437,14 @@ export function MechanicalWhy({
       <button onClick={onClose}>Close Why?</button>
       <h3>{e.entity.name} · Mechanical Impact</h3>
       <p>{e.scope_note}</p>
+      {e.cc_source_nature && (
+        <p>
+          {x(
+            `CC explanation fixes the candidate's build Nature to ${e.cc_source_nature}, chosen by the query. Recipient/Nature alternatives below share that build; the query evaluated the other source builds separately.`,
+            `La explicación CC fija la naturaleza de build del candidato en ${e.cc_source_nature}, elegida por la consulta. Las alternativas de destinatario/naturaleza comparten esa build; la consulta evaluó las otras builds propias por separado.`,
+          )}
+        </p>
+      )}
       <Fulfillment f={e.fulfillment} />
       <ScopeNote scope={e.scope} />
       <p>
@@ -435,6 +478,16 @@ export function MechanicalWhy({
         </select>
       </label>
       <Witness w={w} profiles={profiles} layer={layer} />
+      {w.cc && (
+        <MechanicalCcEvidence
+          cc={{
+            ...w.cc,
+            application: { ...w.cc.application, counters: e.cc_counters ?? {} },
+          }}
+          profiles={profiles}
+          details
+        />
+      )}
       {e.role_positions
         .filter(
           (p) =>
@@ -597,13 +650,22 @@ function CardWitness({
               (p.profile === "ANTI_CONTROL"
                 ? p.primary_layer
                 : (layer ?? p.primary_layer)),
-          )!;
+          );
+          if (!primary)
+            return (
+              <p key={p.profile} role="status">
+                {x(
+                  "Re-evaluating the selected layer…",
+                  "Reevaluando la capa seleccionada…",
+                )}
+              </p>
+            );
           return (
             <div key={p.profile} className="mechanical-card-profile">
-              <span className={`gd-band gd-band-${primary.band.toLowerCase()}`}>
+              <MechanicalBand band={primary.band}>
                 {w.side === "SELF_ONLY" ? "Self" : "Ally"}{" "}
                 {profileLabels[p.profile]} — {band(primary.band)}
-              </span>
+              </MechanicalBand>
               <small>
                 Primary: {layerLabels[primary.layer]} · {p.breadth}
               </small>
@@ -642,6 +704,7 @@ function CardWitness({
           .map((p) => (
             <RolePosition key={`${p.side}-${p.metric}`} position={p} />
           ))}
+      {w.cc && <MechanicalCcEvidence cc={w.cc} profiles={profiles} />}
       {w.robustness
         .filter(
           (r) => r.atom.signal.stat_id === "stat:resistance_to_ignore_defense",
@@ -722,6 +785,9 @@ export function MechanicalDiscovery(
   function update(patch: Partial<MechanicalRequest>) {
     setQ((prev) => {
       const next = { ...prev, ...patch };
+      // Mechanical Impact has one visible minimum for every selected profile.
+      delete next.profile_minimums;
+      if (patch.profiles) delete next.include_unclassified;
       const count = mechanicalRequirementCount(next);
       if (next.match_count != null && next.match_count >= count)
         next.match_count = null;
@@ -767,7 +833,15 @@ export function MechanicalDiscovery(
           <fieldset className="gd-profiles">
             <legend>Profiles · all contributions required</legend>
             <div className="gd-chips">
-              {(["TANKING", "DAMAGE", "ANTI_CONTROL"] as const).map((p) => (
+              {(
+                [
+                  "TANKING",
+                  "DAMAGE",
+                  "ANTI_CONTROL",
+                  "CC_APPLICATION",
+                  "CC_BOOST",
+                ] as const
+              ).map((p) => (
                 <label
                   key={p}
                   className="gd-chip mechanical-profile-chip"
@@ -791,6 +865,14 @@ export function MechanicalDiscovery(
           </fieldset>
           <fieldset className="gd-choice">
             <legend>Impact</legend>
+            {q.profiles.length > 0 && q.profiles.every(isCcProfile) && (
+              <small>
+                {x(
+                  "Fixed CC scopes: Application owns its ability; Boost reaches another ally.",
+                  "Ámbitos CC fijos: Aplicación propia; Potenciación a otro aliado.",
+                )}
+              </small>
+            )}
             <div className="gd-segmented">
               {(["ANY", "SELF_ONLY", "ALLIES", "SELF_AND_ALLIES"] as const).map(
                 (m) => (
@@ -849,17 +931,19 @@ export function MechanicalDiscovery(
             <fieldset className="gd-choice mechanical-minimum">
               <legend>Minimum</legend>
               <div className="gd-segmented">
-                {(["MODERATE", "HIGH", "VERY_HIGH"] as const).map((m) => (
-                  <button
-                    key={m}
-                    type="button"
-                    aria-label={`${label(m)} or better`}
-                    aria-pressed={q.min_band === m}
-                    onClick={() => update({ min_band: m })}
-                  >
-                    {band(m)}+
-                  </button>
-                ))}
+                {(["MINOR", "MODERATE", "HIGH", "VERY_HIGH"] as const).map(
+                  (m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      aria-label={`${label(m)} or better`}
+                      aria-pressed={q.min_band === m}
+                      onClick={() => update({ min_band: m })}
+                    >
+                      {band(m)}+
+                    </button>
+                  ),
+                )}
               </div>
             </fieldset>
             <label>
@@ -884,6 +968,7 @@ export function MechanicalDiscovery(
               Layer{" "}
               <select
                 aria-label="Layer"
+                disabled={!q.profiles.some(usesMechanicalLayer)}
                 value={q.layer ?? "ALL"}
                 onChange={(e) =>
                   update({
@@ -1002,6 +1087,21 @@ export function MechanicalDiscovery(
               change.
             </p>
           </div>
+          {q.profiles.includes("CC_BOOST") && (
+            <label>
+              <input
+                type="checkbox"
+                checked={q.include_conditional_cc ?? false}
+                onChange={(e) =>
+                  update({ include_conditional_cc: e.target.checked })
+                }
+              />
+              {x(
+                "Include conditional CC Boost candidates (minimum not confirmed)",
+                "Incluir potenciadores CC condicionados (mínimo sin confirmar)",
+              )}
+            </label>
+          )}
           <details className="mechanical-policy">
             <summary>How this query is evaluated</summary>
             <p>
@@ -1013,10 +1113,11 @@ export function MechanicalDiscovery(
               hypothesis; no values are added.
             </p>
             <p>
-              Static + Compatible setup counted. Conditional/Event are evidence
-              only. Control remains in Current Profiles. Individual component
-              bands compare percentile and magnitude; baseline can remain
-              unbanded.
+              Static + Compatible setup counted for numerical profiles. CC uses
+              declarative skill capabilities with fixed scopes and adaptive
+              bands. Conditional CC Boost candidates never certify confirmed
+              minima. Individual component bands compare percentile and
+              magnitude; baseline can remain unbanded.
             </p>
             <p>
               Tanking ATK/DEF evaluates DEF reinforcement and general Enemy ATK
@@ -1051,8 +1152,12 @@ export function MechanicalDiscovery(
             response && (
               <>
                 <p className="count" role="status">
-                  {response.total} matches / {response.evaluated} evaluated
-                  Ninjas
+                  {q.profiles.some(isCcProfile)
+                    ? x(
+                        `${response.total} matches / ${response.evaluated} evaluated Ninjas`,
+                        `${response.total} resultados / ${response.evaluated} ninjas evaluados`,
+                      )
+                    : `${response.total} matches / ${response.evaluated} evaluated Ninjas`}
                 </p>
                 <ScopeNote scope={response.scope} />
                 <p className="muted mechanical-order">{response.order_note}</p>

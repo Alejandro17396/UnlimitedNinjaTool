@@ -319,7 +319,7 @@ pub const NON_STATUS_CC_STATES: &[&str] = &[
 /// Immunities that protect the bearer's fury (tempo), not its HP.
 pub const TEMPO_IMMUNITIES: &[&str] = &["fury_reduction"];
 
-fn status_of<'a>(stats: &'a StatCatalogue, mechanic_id: &str) -> Option<&'a StatusDefinition> {
+pub fn status_of<'a>(stats: &'a StatCatalogue, mechanic_id: &str) -> Option<&'a StatusDefinition> {
     let name = mechanic_id.strip_prefix("mechanic:")?;
     let id = format!("status:{name}");
     stats.statuses.iter().find(|s| s.id == id)

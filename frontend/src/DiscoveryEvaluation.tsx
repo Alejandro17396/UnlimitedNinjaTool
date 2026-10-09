@@ -1,6 +1,7 @@
 import { useEffect, useState, type ComponentProps } from "react";
 import { GuidedDiscovery } from "./GuidedDiscovery";
 import { MechanicalDiscovery } from "./MechanicalDiscovery";
+import { controlText } from "./ControlDiscovery";
 
 export function DiscoveryEvaluation(
   props: ComponentProps<typeof GuidedDiscovery>,
@@ -62,7 +63,10 @@ export function DiscoveryEvaluation(
         </fieldset>
         <p className="muted discovery-model-note">
           {ninja
-            ? "Mechanical Impact: Ninja kit / General opponent. Control remains in Current Profiles."
+            ? controlText(
+                "Mechanical Impact: five independent profiles. CC bands use adaptive MAX catalogue references.",
+                "Mechanical Impact: cinco perfiles independientes. Las bandas de CC utilizan referencias adaptativas del catálogo MAX.",
+              )
             : "Equipment and Accessories use Current Profiles. Your Ninja evaluation and filters are retained."}
         </p>
       </div>

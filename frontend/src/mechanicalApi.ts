@@ -6,7 +6,12 @@ import type {
   StageChoice,
 } from "./strategicApi";
 
-export type MechanicalProfile = "TANKING" | "DAMAGE" | "ANTI_CONTROL";
+export type MechanicalProfile =
+  "TANKING" | "DAMAGE" | "ANTI_CONTROL" | "CC_APPLICATION" | "CC_BOOST";
+export const isCcProfile = (p: MechanicalProfile) =>
+  p === "CC_APPLICATION" || p === "CC_BOOST";
+export const usesMechanicalLayer = (p: MechanicalProfile) =>
+  p === "TANKING" || p === "DAMAGE";
 export type RecipientMode = "ANY" | "SELF_ONLY" | "ALLIES" | "SELF_AND_ALLIES";
 export type MechanicalLayer =
   "DR_AIR" | "FINAL_DAMAGE" | "ATTACK_DEFENSE" | "ANTI_CONTROL";
@@ -34,9 +39,15 @@ export interface MechanicalRequest {
   benchmark?: "FULL_CATALOGUE" | "SELECTED_PERIOD";
   atk_def_reference?: AtkDefReference;
   match_count?: number | null;
+  profile_minimums?: Partial<Record<MechanicalProfile, Band>>;
+  include_unclassified?: boolean;
+  include_conditional_cc?: boolean;
 }
 export function mechanicalRequirementCount(q: MechanicalRequest) {
-  return q.profiles.length * (q.impact === "SELF_AND_ALLIES" ? 2 : 1);
+  return q.profiles.reduce(
+    (n, p) => n + (!isCcProfile(p) && q.impact === "SELF_AND_ALLIES" ? 2 : 1),
+    0,
+  );
 }
 export interface MechanicalFulfillment {
   minimum: Band;
@@ -44,6 +55,7 @@ export interface MechanicalFulfillment {
   total: number;
   present: number;
   met: number;
+  pending?: number;
   requirements: {
     side: "SELF_ONLY" | "ALLIES";
     profile: MechanicalProfile;
@@ -51,6 +63,10 @@ export interface MechanicalFulfillment {
     band: Band;
     present: boolean;
     meets_minimum: boolean;
+    minimum?: Band;
+    calibration_pending?: boolean;
+    evidence_state?: CcEvidenceState | null;
+    evidence_reason?: string | null;
   }[];
 }
 export interface MechanicalRolePosition {
@@ -129,7 +145,96 @@ export interface MechanicalWitness {
   profiles: Assessment[];
   hp_survivability: number;
   requirements: Selector[];
+  cc?: MechanicalCcContext | null;
   robustness: { association: string; atom: Atom }[];
+}
+export type CcEvidenceState = "CONFIRMED" | "CONDITIONAL" | "NO" | "UNKNOWN";
+export interface CcAssessment {
+  policy: string;
+  score: number;
+  band: Band;
+  confidence: string;
+  percentile: number;
+  tail_percentile: number;
+  boundary_distance: number;
+  stability_percentile: number;
+  components: Record<string, number>;
+  contributions: Record<string, number>;
+  effective_weights: Record<string, number>;
+  reference_n: number;
+  reference_stage: string;
+  reference_scores: {
+    n: number;
+    median: number;
+    q1: number;
+    q3: number;
+    iqr: number;
+  };
+  reference_components: Record<
+    string,
+    { n: number; median: number; q1: number; q3: number; iqr: number }
+  >;
+  witness: {
+    source_nature: string;
+    role: string;
+    values: Record<string, number | null>;
+    evidence: {
+      ability?: string;
+      variant?: string;
+      stage?: string;
+      mode?: string;
+      mechanism?: string;
+      primary?: Omit<import("./controlTypes").ControlApplication, "atom">[];
+      complements?: Omit<import("./controlTypes").ControlApplication, "atom">[];
+      targets?: import("./controlTypes").ControlApplication["target"][];
+    };
+  };
+}
+export interface MechanicalCcContext {
+  application_assessment?: CcAssessment | null;
+  boost_assessment?: CcAssessment | null;
+  boost_feasibility?: { state: CcEvidenceState; reason: string } | null;
+  policy: string;
+  source_nature: string;
+  receiver_stage?: string | null;
+  documented_boosts?: {
+    stat_id: string;
+    points: number;
+    target: import("./ccTypes").CcCapability["target"];
+    source_text: string;
+    source_locator: string;
+    message_link: string | null;
+    stage_origin: string;
+    tie_policy: string;
+  }[];
+  application: import("./controlTypes").ControlReport;
+  own_rates: {
+    effect_id: string;
+    action_index: number;
+    status_id: string;
+    base_points: number;
+    own_points: number;
+    nominal_points: number;
+    contributions: import("./controlTypes").ControlContribution[];
+  }[];
+  boost: import("./controlTypes").ControlReport | null;
+  recipient_applications: import("./controlTypes").ControlApplication[];
+  boost_points: number | null;
+  boost_present: boolean;
+  opening_comparison?: {
+    reference: string;
+    agility: RelativeCcAttribute;
+    growth: RelativeCcAttribute;
+  } | null;
+}
+export interface RelativeCcAttribute {
+  value: number;
+  dealer_peers: number;
+  dealer_median: number;
+  dealer_percentile: number;
+  role_peers: number;
+  role_median: number;
+  role_percentile: number;
 }
 export interface Atom {
   value?: number;
@@ -208,6 +313,8 @@ export interface MechanicalResponse {
   query_ms: number;
 }
 export interface MechanicalExplanation {
+  cc_source_nature?: string | null;
+  cc_counters?: import("./controlTypes").ControlReport["counters"] | null;
   fulfillment: MechanicalFulfillment;
   role_positions: MechanicalRolePosition[];
   scope: MechanicalScope;
@@ -241,12 +348,24 @@ export const mechanicalApi = {
 export type MechanicalExplanationWire = Omit<
   MechanicalExplanation,
   "witnesses" | "envelopes"
-> & { atoms: Atom[]; witnesses: unknown[]; envelopes: unknown[] };
+> & {
+  atoms: Atom[];
+  cc_evidence?: unknown[];
+  witnesses: unknown[];
+  envelopes: unknown[];
+};
 export function decodeMechanicalExplanation(
   wire: MechanicalExplanationWire,
 ): MechanicalExplanation {
   function restore(node: unknown): unknown {
     if (Array.isArray(node)) return node.map(restore);
+    if (
+      node &&
+      typeof node === "object" &&
+      "$cc_evidence" in node &&
+      typeof node.$cc_evidence === "number"
+    )
+      return restore(wire.cc_evidence?.[node.$cc_evidence]);
     if (node && typeof node === "object")
       return Object.fromEntries(
         Object.entries(node).map(([key, value]) => [
@@ -258,6 +377,6 @@ export function decodeMechanicalExplanation(
       );
     return node;
   }
-  const { atoms: _atoms, ...evidence } = wire;
+  const { atoms: _atoms, cc_evidence: _ccEvidence, ...evidence } = wire;
   return restore(evidence) as MechanicalExplanation;
 }

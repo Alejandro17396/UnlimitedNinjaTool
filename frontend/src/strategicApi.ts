@@ -1,5 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import type { CcCapability } from "./ccTypes";
+import type { ControlQuery, ControlReport } from "./controlTypes";
 
 /**
  * Guided Discovery (Strategic Profiles). Rust's Strategic Signals Engine decides everything:
@@ -44,6 +45,7 @@ export interface DiscoveryOptions {
   kinds: EntityKind[];
 }
 export interface DiscoveryRequest {
+  control?: ControlQuery;
   profiles: StrategicProfile[];
   min_band: Band;
   tier: Tier;
@@ -82,6 +84,7 @@ export interface CardHighlight {
   band: Band;
 }
 export interface DiscoveryCard {
+  control?: ControlReport;
   entity: EntityRef;
   portrait_id?: string;
   subtitle?: string;
@@ -109,6 +112,7 @@ export interface CurrentReport {
   unavailable: StagedName[];
 }
 export interface DiscoveryResponse {
+  control_dealers?: { id: string; name: string }[];
   catalogue: string;
   kind: EntityKind;
   stage: StageChoice;
@@ -253,6 +257,7 @@ export interface NotEvaluatedView {
   text: string;
 }
 export interface Explanation {
+  control?: ControlReport;
   catalogue: string;
   entity: EntityRef;
   portrait_id?: string;

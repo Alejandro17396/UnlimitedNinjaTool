@@ -34,6 +34,7 @@ fn id_of(name: &str) -> ContentId {
 }
 fn request(profiles: &[StrategicProfile]) -> DiscoveryRequest {
     DiscoveryRequest {
+        control: None,
         profiles: profiles.to_vec(),
         min_band: options().default_min_band,
         tier: Tier::Base,

@@ -1,0 +1,76 @@
+/* Control only: existing profile/gear layout and pending shared CSS stay unchanged. */
+.control-discovery .dsc-toolbar {
+  max-height: 42vh;
+  overflow-y: auto;
+}
+.control-filters {
+  padding: 8px 12px;
+  margin: 8px 0;
+  font:
+    12px/1.5 "Segoe UI",
+    system-ui,
+    sans-serif;
+}
+.control-primary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px 16px;
+}
+.control-filters label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+}
+.control-filters input,
+.control-filters select {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+}
+.control-filters label:has(input[type="checkbox"]) {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.control-filters input[type="checkbox"] {
+  width: auto;
+}
+.control-advanced > summary {
+  cursor: pointer;
+  padding: 7px 0;
+}
+.control-advanced .dsc-refine-grid {
+  gap: 8px 16px;
+}
+.control-advanced > small {
+  display: block;
+  margin-top: 8px;
+}
+.control-stage .gd-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 4px 0;
+}
+.control-stage .gd-choice-help {
+  margin: 0;
+}
+.control-summary {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.control-summary p {
+  margin: 6px 0;
+}
+.control-summary h3 {
+  margin: 16px 0 8px;
+}
+.control-summary details {
+  margin: 8px 0;
+}
+.control-summary details > summary {
+  cursor: pointer;
+  color: #d7b499;
+}

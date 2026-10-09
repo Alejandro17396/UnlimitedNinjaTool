@@ -15,7 +15,7 @@ use std::{
     time::Instant,
 };
 
-pub const MODEL: &str = "ninja-mechanical-discovery-v5";
+pub const MODEL: &str = "ninja-mechanical-discovery-v7-cc-B-v6-B-v8";
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ReleaseMonth {
@@ -81,6 +81,16 @@ pub enum MechanicalProfile {
     Tanking,
     Damage,
     AntiControl,
+    CcApplication,
+    CcBoost,
+}
+impl MechanicalProfile {
+    pub fn uses_layer(self) -> bool {
+        matches!(self, Self::Tanking | Self::Damage)
+    }
+    pub fn is_cc(self) -> bool {
+        matches!(self, Self::CcApplication | Self::CcBoost)
+    }
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
@@ -121,15 +131,36 @@ pub struct MechanicalRequest {
     /// None tracks all selected requirements. Some(k) relaxes intensity, never presence.
     #[serde(default)]
     pub match_count: Option<usize>,
+    #[serde(default)]
+    pub profile_minimums: BTreeMap<MechanicalProfile, Band>,
+    /// Explicit diagnostic preview: unclassified CC requirements never count as meeting a band.
+    #[serde(default)]
+    pub include_unclassified: bool,
+    /// Include contextual candidates without certifying their minimum as confirmed.
+    #[serde(default)]
+    pub include_conditional_cc: bool,
 }
 impl MechanicalRequest {
     fn requirement_count(&self) -> usize {
-        self.profiles.len()
-            * if self.impact == RecipientMode::SelfAndAllies {
-                2
-            } else {
-                1
-            }
+        self.profiles
+            .iter()
+            .map(|p| {
+                if !p.is_cc() && self.impact == RecipientMode::SelfAndAllies {
+                    2
+                } else {
+                    1
+                }
+            })
+            .sum()
+    }
+    fn minimum(&self, profile: MechanicalProfile) -> Band {
+        self.profile_minimums
+            .get(&profile)
+            .copied()
+            .unwrap_or(self.min_band)
+    }
+    fn has_cc(&self) -> bool {
+        self.profiles.iter().any(|p| p.is_cc())
     }
     fn validate(&self) -> AppResult<()> {
         if self.profiles.is_empty() {
@@ -144,8 +175,20 @@ impl MechanicalRequest {
         {
             return Err("Mechanical profiles must be distinct".into());
         }
-        if !matches!(self.min_band, Band::Moderate | Band::High | Band::VeryHigh) {
-            return Err("Mechanical minimum must be Moderate, High or Very High".into());
+        if !matches!(
+            self.min_band,
+            Band::Minor | Band::Moderate | Band::High | Band::VeryHigh
+        ) && !(self.profiles.iter().all(|p| p.is_cc())
+            && matches!(self.min_band, Band::Minor | Band::Exceptional))
+        {
+            return Err("Shared minimum must be Minor, Moderate, High or Very High; CC also permits Exceptional".into());
+        }
+        if self.profile_minimums.iter().any(|(p, b)| {
+            !self.profiles.contains(p)
+                || !(matches!(b, Band::Moderate | Band::High | Band::VeryHigh)
+                    || p.is_cc() && matches!(b, Band::Minor | Band::Exceptional))
+        }) {
+            return Err("Profile minimums must belong to selected profiles and use Moderate, High or Very High".into());
         }
         if self
             .match_count
@@ -163,12 +206,16 @@ impl MechanicalRequest {
 }
 #[derive(Debug, Clone, Serialize)]
 pub struct RequirementResult {
+    pub evidence_state: Option<crate::mechanical_cc_policy::CcEvidenceState>,
+    pub evidence_reason: Option<String>,
     pub side: Side,
     pub profile: MechanicalProfile,
     pub layer: Option<MechanicalLayer>,
     pub band: Band,
     pub present: bool,
     pub meets_minimum: bool,
+    pub minimum: Band,
+    pub calibration_pending: bool,
 }
 #[derive(Debug, Clone, Serialize)]
 pub struct MechanicalFulfillment {
@@ -177,6 +224,7 @@ pub struct MechanicalFulfillment {
     pub total: usize,
     pub present: usize,
     pub met: usize,
+    pub pending: usize,
     pub requirements: Vec<RequirementResult>,
 }
 #[derive(Debug, Clone, Serialize)]
@@ -272,6 +320,7 @@ pub struct MechanicalWitness {
     pub hp_survivability: f64,
     pub robustness: Vec<RobustnessPart>,
     pub requirements: Vec<TargetSelector>,
+    pub cc: Option<crate::mechanical_cc::MechanicalCcContext>,
 }
 #[derive(Debug, Clone)]
 struct ContextRow {
@@ -316,11 +365,22 @@ pub struct MechanicalPopulation {
 }
 type ReferenceCache = BTreeMap<(Option<ReleasePeriod>, AtkDefReference), Arc<MechanicalReference>>;
 pub struct MechanicalIndex {
+    cc_sources: Mutex<BTreeMap<(ContentId, String, String), Arc<CcSource>>>,
+    cc_references: Mutex<BTreeMap<Option<ReleasePeriod>, Arc<CcCalibration>>>,
     reference: Arc<MechanicalReference>,
     cohorts: Mutex<ReferenceCache>,
     max: BTreeMap<ContentId, Arc<SourceRows>>,
     stages: Mutex<BTreeMap<(ContentId, String), Arc<SourceRows>>>,
     build_ms: f64,
+}
+#[derive(Clone)]
+struct CcSource {
+    application: Vec<crate::mechanical_cc_policy::CcFeature>,
+    boost: Vec<crate::mechanical_cc_policy::CcFeature>,
+}
+struct CcCalibration {
+    application: crate::mechanical_cc_policy::CcReference,
+    boost: crate::mechanical_cc_policy::CcReference,
 }
 struct MechanicalReference {
     populations: Vec<MechanicalPopulation>,
@@ -359,6 +419,9 @@ pub struct MechanicalResponse {
 }
 #[derive(Debug, Clone, Serialize)]
 pub struct MechanicalExplanation {
+    /// CC detail fixes the source build chosen by this query; receiver alternatives remain real.
+    pub cc_source_nature: Option<Nature>,
+    pub cc_counters: Option<BTreeMap<String, Vec<ControlCounter>>>,
     pub scope: MechanicalScope,
     pub model_version: String,
     pub entity: EntityRef,
@@ -417,6 +480,55 @@ pub fn compact_explanation(e: &MechanicalExplanation) -> AppResult<serde_json::V
     let mut atoms = vec![];
     intern(&mut value, &mut BTreeMap::new(), &mut atoms);
     value["atoms"] = serde_json::json!(atoms);
+    // Identical declarative reports and statistical references repeat across real receivers.
+    // Share them losslessly on the wire; this changes neither witnesses nor evaluations.
+    fn share_cc(
+        node: &mut serde_json::Value,
+        indices: &mut BTreeMap<String, usize>,
+        evidence: &mut Vec<serde_json::Value>,
+    ) {
+        match node {
+            serde_json::Value::Object(fields) => {
+                for (key, value) in fields {
+                    share_cc(value, indices, evidence);
+                    let report = matches!(key.as_str(), "application" | "boost")
+                        && value.get("dealer").is_some();
+                    let assessment =
+                        matches!(key.as_str(), "application_assessment" | "boost_assessment")
+                            && value.get("policy").is_some();
+                    let reference =
+                        matches!(key.as_str(), "reference_components" | "reference_scores")
+                            && value.is_object();
+                    let applications = matches!(
+                        key.as_str(),
+                        "own_rates" | "recipient_applications" | "applications"
+                    ) && value.as_array().is_some_and(|a| !a.is_empty());
+                    let counters =
+                        key == "counters" && value.as_object().is_some_and(|m| !m.is_empty());
+                    if report || assessment || reference || applications || counters {
+                        let encoded = serde_json::to_string(value).unwrap();
+                        let i = *indices.entry(encoded).or_insert_with(|| {
+                            let i = evidence.len();
+                            evidence.push(value.clone());
+                            i
+                        });
+                        *value = serde_json::json!({"$cc_evidence":i});
+                    }
+                }
+            }
+            serde_json::Value::Array(items) => {
+                for item in items {
+                    share_cc(item, indices, evidence);
+                }
+            }
+            _ => {}
+        }
+    }
+    let mut evidence = vec![];
+    share_cc(&mut value, &mut BTreeMap::new(), &mut evidence);
+    if !evidence.is_empty() {
+        value["cc_evidence"] = serde_json::json!(evidence);
+    }
     Ok(value)
 }
 
@@ -571,6 +683,7 @@ fn source_rows(index: &DiscoveryIndex, signals: &EntitySignals) -> AppResult<Sou
                         .cloned()
                         .collect(),
                     requirements,
+                    cc: None,
                 };
                 rows.push(ContextRow {
                     summary,
@@ -673,6 +786,110 @@ fn band_value(value: f64, p: &PopulationStats) -> (Band, Option<Normalization>, 
     .into();
     (n.band, Some(n), state)
 }
+fn cc_rows(
+    index: &DiscoveryIndex,
+    s: Arc<SourceRows>,
+    q: &MechanicalRequest,
+    current: &CurrentStages,
+) -> AppResult<Arc<SourceRows>> {
+    if !q.has_cc() {
+        return Ok(s);
+    }
+    let mut result = s.as_ref().clone();
+    result.rows.clear();
+    let boost = q.profiles.contains(&MechanicalProfile::CcBoost);
+    let mut own = BTreeMap::new();
+    for nature in Nature::ALL {
+        own.insert(
+            *nature,
+            crate::mechanical_cc::context(index, &s.entity.id, &s.stage, *nature, None)?,
+        );
+    }
+    for row in &s.rows {
+        if row.summary.side == Side::SelfOnly {
+            let mut row = row.clone();
+            row.summary.natures = vec![row.summary.recipient.nature];
+            row.summary.cc = own.get(&row.summary.recipient.nature).cloned();
+            result.rows.push(row);
+        } else {
+            if !boost && q.profiles.iter().all(|p| p.is_cc()) {
+                continue;
+            }
+            if boost
+                && own.values().all(|c| {
+                    c.documented_boosts.is_empty()
+                        && c.application
+                            .contributions
+                            .iter()
+                            .all(|a| a.atom.recipients.selector.side == domain::Side::Self_)
+                })
+            {
+                continue;
+            }
+            let mut receivers: Vec<_> = std::iter::once(row.summary.recipient.clone())
+                .chain(row.summary.equivalent_recipients.iter().cloned())
+                .collect();
+            receivers.sort_by(|a, b| a.character_id.cmp(&b.character_id));
+            receivers.dedup_by(|a, b| a.character_id == b.character_id);
+            for mut recipient in receivers {
+                recipient.nature = row.summary.recipient.nature;
+                let receiver_stage = crate::mechanical_cc::receiver_stage(
+                    index,
+                    &recipient.character_id,
+                    q.stage,
+                    current,
+                );
+                if boost && receiver_stage.is_none() {
+                    continue;
+                }
+                if boost && !index.signals_at(&recipient.character_id, receiver_stage.as_ref().unwrap())?.atoms.iter().any(|a| matches!(&a.signal, Signal::Status {cc_attempt: Some(attempt), ..} if matches!(attempt.application,CcApplicationMode::RateBased { .. }))) { continue; }
+                let source_natures = if q.profiles == [MechanicalProfile::CcBoost] {
+                    vec![Nature::None]
+                } else {
+                    Nature::ALL.to_vec()
+                };
+                // The paired report uses the receiver's Nature. Evaluate it once; emitter
+                // application/own-rate evidence is still evaluated independently for each build.
+                let paired = if boost {
+                    Some(crate::mechanical_cc::context(
+                        index,
+                        &s.entity.id,
+                        &s.stage,
+                        Nature::None,
+                        receiver_stage.as_ref().map(|stage| (&recipient, stage)),
+                    )?)
+                } else {
+                    None
+                };
+                for nature in &source_natures {
+                    let mut copy = row.clone();
+                    copy.summary.recipient = recipient.clone();
+                    copy.summary.recipient_name = index
+                        .engine()
+                        .signals(&recipient.character_id)
+                        .map(|s| s.entity.name.clone())
+                        .unwrap_or_default();
+                    copy.summary.equivalent_recipients.clear();
+                    copy.summary.natures = vec![recipient.nature];
+                    copy.summary.cc = Some(if let Some(pair) = &paired {
+                        let mut c = pair.clone();
+                        let own = &own[nature];
+                        c.source_nature = *nature;
+                        c.application = own.application.clone();
+                        c.own_rates = own.own_rates.clone();
+                        c.opening_comparison = own.opening_comparison.clone();
+                        c.documented_boosts = own.documented_boosts.clone();
+                        c
+                    } else {
+                        own[nature].clone()
+                    });
+                    result.rows.push(copy);
+                }
+            }
+        }
+    }
+    Ok(Arc::new(result))
+}
 /// Ordinal Tanking vector policy; component normalization and nominal values stay independent.
 /// Positive baseline/unbanded evidence is not absence and cannot earn a combination promotion.
 fn defensive_vector_band(defense: (Band, bool), suppression: (Band, bool)) -> Band {
@@ -718,6 +935,9 @@ fn assessment(w: &MechanicalWitness, p: MechanicalProfile) -> ProfileAssessment 
             ),
         ],
         MechanicalProfile::AntiControl => vec![(MechanicalLayer::AntiControl, vec![AntiControl])],
+        MechanicalProfile::CcApplication | MechanicalProfile::CcBoost => {
+            unreachable!("CC uses declarative assessment, not numeric layers")
+        }
     };
     let mut layers: Vec<_> = components
         .into_iter()
@@ -877,6 +1097,185 @@ fn build_populations(
     populations
 }
 impl MechanicalIndex {
+    fn cc_source(
+        &self,
+        index: &DiscoveryIndex,
+        id: &ContentId,
+        stage: &Stage,
+        choice: StageChoice,
+        current: &CurrentStages,
+    ) -> AppResult<Arc<CcSource>> {
+        use crate::mechanical_cc_policy as policy;
+        let choice_key = if choice == StageChoice::Current {
+            format!("{current:?}")
+        } else {
+            format!("{choice:?}")
+        };
+        let key = (id.clone(), stage.0.clone(), choice_key);
+        let mut cached = self.cc_sources.lock().unwrap_or_else(|p| p.into_inner());
+        if let Some(c) = cached.get(&key) {
+            return Ok(c.clone());
+        }
+        let source = self.at(index, id, stage)?;
+        let entity = serde_json::to_value(&source.entity)?;
+        let mut application = vec![];
+        for nature in Nature::ALL {
+            let context = crate::mechanical_cc::context(index, id, stage, *nature, None)?;
+            let mut features =
+                policy::application_features(&entity, &serde_json::to_value(context)?);
+            for f in &mut features {
+                f.evidence["stage"] = serde_json::json!(stage);
+            }
+            application.extend(features);
+        }
+        let query: MechanicalRequest = serde_json::from_value(
+            serde_json::json!({"profiles":["CC_BOOST"],"min_band":"MODERATE","stage":choice,"include_conditional_cc":true}),
+        )?;
+        let raw = cc_rows(index, source, &query, current)?;
+        let mut rate_ids = std::collections::BTreeSet::new();
+        for s in index
+            .engine()
+            .entities()
+            .iter()
+            .filter(|s| s.entity.kind == EntityKind::Ninja)
+        {
+            if let Some(stage) = crate::mechanical_cc::receiver_stage(index, &s.entity.id, choice, current)
+                && index.signals_at(&s.entity.id,&stage)?.atoms.iter().any(|a|matches!(&a.signal,Signal::Status{cc_attempt:Some(t),..} if matches!(t.application,CcApplicationMode::RateBased{..}))){
+                rate_ids.insert(s.entity.id.clone());
+            }
+        }
+        let denominator = rate_ids.len() - usize::from(rate_ids.contains(id));
+        let eligible: std::collections::BTreeSet<_> = raw
+            .rows
+            .iter()
+            .filter(|r| r.summary.cc.as_ref().is_some_and(|c| c.boost_present))
+            .map(|r| r.summary.recipient.character_id.clone())
+            .collect();
+        let representative = raw
+            .rows
+            .iter()
+            .filter_map(|r| r.summary.cc.as_ref())
+            .filter(|c| c.boost_present)
+            .max_by(|a, b| {
+                a.boost_points
+                    .unwrap_or(0.)
+                    .total_cmp(&b.boost_points.unwrap_or(0.))
+            });
+        let boost = if let Some(c) = representative.filter(|_| denominator > 0) {
+            policy::boost_feature(
+                &entity,
+                &serde_json::to_value(c)?,
+                eligible.len() as f64 / denominator as f64,
+            )
+            .into_iter()
+            .map(|mut f| {
+                f.evidence["stage"] = serde_json::json!(stage);
+                f
+            })
+            .collect()
+        } else {
+            vec![]
+        };
+        let result = Arc::new(CcSource { application, boost });
+        if choice == StageChoice::Current && cached.len() > 400 {
+            cached.retain(|(_, _, mode), _| !mode.starts_with("CurrentStages"));
+        }
+        cached.insert(key, result.clone());
+        Ok(result)
+    }
+    fn cc_reference(
+        &self,
+        index: &DiscoveryIndex,
+        q: &MechanicalRequest,
+    ) -> AppResult<Arc<CcCalibration>> {
+        let period = if q.benchmark == BenchmarkMode::SelectedPeriod {
+            q.release_period
+        } else {
+            None
+        };
+        let mut cached = self.cc_references.lock().unwrap_or_else(|p| p.into_inner());
+        if let Some(r) = cached.get(&period) {
+            return Ok(r.clone());
+        }
+        let mut app = vec![];
+        let mut boost = vec![];
+        for (id, s) in &self.max {
+            if period.is_some_and(|p| !p.contains(s)) {
+                continue;
+            }
+            let c = self.cc_source(
+                index,
+                id,
+                &s.stage,
+                StageChoice::Max,
+                &CurrentStages::default(),
+            )?;
+            app.extend(c.application.clone());
+            boost.extend(c.boost.clone());
+        }
+        let result = Arc::new(CcCalibration {
+            application: crate::mechanical_cc_policy::CcReference::new(&app, false),
+            boost: crate::mechanical_cc_policy::CcReference::new(&boost, true),
+        });
+        cached.insert(period, result.clone());
+        Ok(result)
+    }
+    fn grade_cc(
+        &self,
+        index: &DiscoveryIndex,
+        s: Arc<SourceRows>,
+        q: &MechanicalRequest,
+        current: &CurrentStages,
+    ) -> AppResult<Arc<SourceRows>> {
+        if !q.has_cc() {
+            return Ok(s);
+        }
+        let reference = self.cc_reference(index, q)?;
+        let source = self.cc_source(index, &s.entity.id, &s.stage, q.stage, current)?;
+        let mut result = s.as_ref().clone();
+        let mut own_assessments = BTreeMap::new();
+        if q.profiles.contains(&MechanicalProfile::CcApplication) {
+            for nature in Nature::ALL {
+                let name = serde_json::to_value(nature)?.as_str().unwrap().to_string();
+                let features: Vec<_> = source
+                    .application
+                    .iter()
+                    .filter(|f| f.source_nature == name)
+                    .cloned()
+                    .collect();
+                own_assessments.insert(*nature, reference.application.assess(&features));
+            }
+        }
+        let boost_assessment = if q.profiles.contains(&MechanicalProfile::CcBoost) {
+            reference.boost.assess(&source.boost)
+        } else {
+            None
+        };
+        for row in &mut result.rows {
+            let Some(cc) = &mut row.summary.cc else {
+                continue;
+            };
+            let boost_assessment = boost_assessment.clone().map(|mut a| {
+                // Support's recipient selectors use the receiver Nature. Its nominal features
+                // are independent of the emitter's own build Nature; keep the joint witness.
+                a.witness.source_nature = serde_json::to_value(cc.source_nature)
+                    .unwrap()
+                    .as_str()
+                    .unwrap()
+                    .into();
+                a
+            });
+            if let Some(a) = &boost_assessment {
+                cc.boost_feasibility = Some(crate::mechanical_cc_policy::feasibility(
+                    &serde_json::to_value(&*cc)?,
+                    &a.witness,
+                ));
+            }
+            cc.application_assessment = own_assessments.get(&cc.source_nature).cloned().flatten();
+            cc.boost_assessment = boost_assessment;
+        }
+        Ok(Arc::new(result))
+    }
     fn reference_for(&self, q: &MechanicalRequest) -> AppResult<Arc<MechanicalReference>> {
         if let Some(period) = q.release_period {
             period.validate()?;
@@ -996,6 +1395,8 @@ impl MechanicalIndex {
         let populations = build_populations(&max, AtkDefReference::Current);
         let reference_ms = reference_started.elapsed().as_secs_f64() * 1000.;
         let mut result = Self {
+            cc_sources: Mutex::new(BTreeMap::new()),
+            cc_references: Mutex::new(BTreeMap::new()),
             reference: Arc::new(MechanicalReference {
                 populations,
                 ninjas: max.len(),
@@ -1065,13 +1466,65 @@ impl MechanicalIndex {
 fn requirements(w: &MechanicalWitness, q: &MechanicalRequest) -> Vec<RequirementResult> {
     q.profiles
         .iter()
-        .map(|profile| {
+        .filter_map(|profile| {
+            let minimum = q.minimum(*profile);
+            if profile.is_cc() {
+                if *profile == MechanicalProfile::CcBoost && w.side != Side::Allies {
+                    return None;
+                }
+                let present = w.cc.as_ref().is_some_and(|c| match profile {
+                    MechanicalProfile::CcApplication => c.application.dealer,
+                    MechanicalProfile::CcBoost => c.boost_present,
+                    _ => false,
+                });
+                let assessment = w.cc.as_ref().and_then(|c| {
+                    if *profile == MechanicalProfile::CcApplication {
+                        c.application_assessment.as_ref()
+                    } else {
+                        c.boost_assessment.as_ref()
+                    }
+                });
+                let band = assessment.map_or(Band::None, |a| a.band);
+                let evidence = w.cc.as_ref().and_then(|c| c.boost_feasibility.as_ref());
+                let confirmed = *profile == MechanicalProfile::CcApplication
+                    || evidence.is_some_and(|e| {
+                        e.state == crate::mechanical_cc_policy::CcEvidenceState::Confirmed
+                    });
+                return Some(RequirementResult {
+                    evidence_state: Some(if *profile == MechanicalProfile::CcApplication {
+                        if assessment.is_some() {
+                            crate::mechanical_cc_policy::CcEvidenceState::Confirmed
+                        } else {
+                            crate::mechanical_cc_policy::CcEvidenceState::Unknown
+                        }
+                    } else {
+                        evidence
+                            .map_or(crate::mechanical_cc_policy::CcEvidenceState::Unknown, |e| {
+                                e.state
+                            })
+                    }),
+                    evidence_reason: evidence.map(|e| e.reason.clone()),
+                    side: if *profile == MechanicalProfile::CcApplication {
+                        Side::SelfOnly
+                    } else {
+                        Side::Allies
+                    },
+                    profile: *profile,
+                    layer: None,
+                    band,
+                    present,
+                    meets_minimum: present && band >= minimum && confirmed,
+                    minimum,
+                    calibration_pending: false,
+                });
+            }
+            if q.impact == RecipientMode::SelfOnly && w.side == Side::Allies
+                || q.impact == RecipientMode::Allies && w.side == Side::SelfOnly
+            {
+                return None;
+            }
             let a = w.profiles.iter().find(|a| a.profile == *profile).unwrap();
-            let layer = if *profile == MechanicalProfile::AntiControl {
-                None
-            } else {
-                q.layer
-            };
+            let layer = if profile.uses_layer() { q.layer } else { None };
             let band = layer.map_or(a.band, |layer| {
                 a.layers
                     .iter()
@@ -1094,14 +1547,18 @@ fn requirements(w: &MechanicalWitness, q: &MechanicalRequest) -> Vec<Requirement
                         })
                     })
             };
-            RequirementResult {
+            Some(RequirementResult {
+                evidence_state: None,
+                evidence_reason: None,
                 side: w.side,
                 profile: *profile,
                 layer,
                 band,
                 present,
-                meets_minimum: present && band >= q.min_band,
-            }
+                meets_minimum: present && band >= minimum,
+                minimum,
+                calibration_pending: false,
+            })
         })
         .collect()
 }
@@ -1109,9 +1566,18 @@ fn fulfillment<'a>(
     witnesses: impl IntoIterator<Item = &'a MechanicalWitness>,
     q: &MechanicalRequest,
 ) -> MechanicalFulfillment {
+    let witnesses: Vec<_> = witnesses.into_iter().collect();
+    let numeric_side = if q.impact == RecipientMode::Any && witnesses.len() > 1 {
+        Some(Side::SelfOnly)
+    } else {
+        None
+    };
+    let mut seen = std::collections::BTreeSet::new();
     let requirements: Vec<_> = witnesses
         .into_iter()
         .flat_map(|w| requirements(w, q))
+        .filter(|r| r.profile.is_cc() || numeric_side.is_none_or(|s| r.side == s))
+        .filter(|r| seen.insert((r.side, r.profile)))
         .collect();
     MechanicalFulfillment {
         minimum: q.min_band,
@@ -1119,6 +1585,10 @@ fn fulfillment<'a>(
         total: q.requirement_count(),
         present: requirements.iter().filter(|r| r.present).count(),
         met: requirements.iter().filter(|r| r.meets_minimum).count(),
+        pending: requirements
+            .iter()
+            .filter(|r| r.present && r.calibration_pending)
+            .count(),
         requirements,
     }
 }
@@ -1140,37 +1610,85 @@ fn choices(s: &SourceRows, q: &MechanicalRequest) -> Vec<Vec<usize>> {
             .iter()
             .enumerate()
             .filter(|(_, r)| {
-                r.summary.side == side && requirements(&r.summary, q).iter().all(|r| r.present)
+                r.summary.side == side
+                    && requirements(&r.summary, q)
+                        .iter()
+                        .filter(|r| {
+                            !(q.impact == RecipientMode::Any
+                                && q.profiles.contains(&MechanicalProfile::CcBoost)
+                                && side == Side::Allies
+                                && !r.profile.is_cc())
+                        })
+                        .all(|r| r.present)
             })
             .map(|(i, _)| i)
             .collect::<Vec<_>>()
     };
     let own = candidates(Side::SelfOnly);
     let allies = candidates(Side::Allies);
-    let choices: Vec<_> = match q.impact {
-        RecipientMode::Any => own.into_iter().chain(allies).map(|i| vec![i]).collect(),
-        RecipientMode::SelfOnly => own.into_iter().map(|i| vec![i]).collect(),
-        RecipientMode::Allies => allies.into_iter().map(|i| vec![i]).collect(),
-        RecipientMode::SelfAndAllies => own
-            .into_iter()
+    let pairs = || {
+        own.iter()
             .flat_map(|i| {
                 allies
                     .iter()
                     .filter(move |j| {
                         compatible_pair(
-                            &s.rows[i].summary.recipient,
+                            &s.rows[*i].summary.recipient,
                             &s.rows[**j].summary.recipient,
-                        )
+                        ) && s.rows[*i]
+                            .summary
+                            .cc
+                            .as_ref()
+                            .zip(s.rows[**j].summary.cc.as_ref())
+                            .is_none_or(|(a, b)| a.source_nature == b.source_nature)
                     })
-                    .map(move |j| vec![i, *j])
+                    .map(move |j| vec![*i, *j])
             })
-            .collect(),
+            .collect::<Vec<_>>()
+    };
+    let boost = q.profiles.contains(&MechanicalProfile::CcBoost);
+    let has_numeric = q.profiles.iter().any(|p| !p.is_cc());
+    let choices: Vec<_> = if !has_numeric {
+        if boost {
+            allies.into_iter().map(|i| vec![i]).collect()
+        } else {
+            own.into_iter().map(|i| vec![i]).collect()
+        }
+    } else {
+        match q.impact {
+            RecipientMode::Any if boost => pairs()
+                .into_iter()
+                .chain(allies.into_iter().map(|i| vec![i]))
+                .collect(),
+            RecipientMode::SelfOnly if boost => pairs(),
+            RecipientMode::Any => own.into_iter().chain(allies).map(|i| vec![i]).collect(),
+            RecipientMode::SelfOnly => own.into_iter().map(|i| vec![i]).collect(),
+            RecipientMode::Allies => allies.into_iter().map(|i| vec![i]).collect(),
+            RecipientMode::SelfAndAllies => pairs(),
+        }
     };
     choices
         .into_iter()
         .filter(|indices| {
             let f = fulfillment(indices.iter().map(|i| &s.rows[*i].summary), q);
-            f.present == f.total && f.met >= f.required
+            let conditional = f
+                .requirements
+                .iter()
+                .filter(|r| {
+                    r.profile.is_cc()
+                        && r.band >= r.minimum
+                        && r.evidence_state
+                            == Some(crate::mechanical_cc_policy::CcEvidenceState::Conditional)
+                })
+                .count();
+            f.present == f.total
+                && f.met
+                    + if q.include_conditional_cc {
+                        conditional
+                    } else {
+                        0
+                    }
+                    >= f.required
         })
         .collect()
 }
@@ -1184,7 +1702,40 @@ fn selected(s: &SourceRows, q: &MechanicalRequest) -> Vec<usize> {
             quality(s, a, q)
                 .cmp(&quality(s, b, q))
                 .then_with(|| comparable_context(a, b, s, q))
-                .then_with(|| context_pareto(a, b, s))
+                .then_with(|| {
+                    if q.profiles.iter().all(|p| p.is_cc()) {
+                        std::cmp::Ordering::Equal
+                    } else {
+                        context_pareto(a, b, s)
+                    }
+                })
+                .then_with(|| {
+                    // Coherent controllable context choice only, never a cross-Ninja band or combined score.
+                    let values = |indices: &[usize]| {
+                        let application = indices
+                            .iter()
+                            .filter_map(|i| s.rows[*i].summary.cc.as_ref())
+                            .flat_map(|c| &c.own_rates)
+                            .map(|r| r.own_points)
+                            .max_by(f64::total_cmp)
+                            .unwrap_or(0.);
+                        let boost = indices
+                            .iter()
+                            .filter_map(|i| {
+                                s.rows[*i].summary.cc.as_ref().and_then(|c| c.boost_points)
+                            })
+                            .max_by(f64::total_cmp)
+                            .unwrap_or(0.);
+                        (application, boost)
+                    };
+                    if q.has_cc() {
+                        let a = values(a);
+                        let b = values(b);
+                        a.0.total_cmp(&b.0).then_with(|| a.1.total_cmp(&b.1))
+                    } else {
+                        std::cmp::Ordering::Equal
+                    }
+                })
                 .then_with(|| b.cmp(a))
         })
         .unwrap_or_default()
@@ -1303,10 +1854,25 @@ fn comparable_context(
         return std::cmp::Ordering::Equal;
     }
     let p = q.profiles[0];
+    if p.is_cc() {
+        let score = |w: &MechanicalWitness| {
+            w.cc.as_ref()
+                .and_then(|c| {
+                    if p == MechanicalProfile::CcApplication {
+                        c.application_assessment.as_ref()
+                    } else {
+                        c.boost_assessment.as_ref()
+                    }
+                })
+                .map_or(0., |a| a.score)
+        };
+        return score(a).total_cmp(&score(b));
+    }
     let pa = a.profiles.iter().find(|x| x.profile == p).unwrap();
     let pb = b.profiles.iter().find(|x| x.profile == p).unwrap();
-    let layer = q.layer.unwrap_or(pa.primary_layer);
-    if q.layer.is_none() && pa.primary_layer != pb.primary_layer {
+    let selected_layer = if p.uses_layer() { q.layer } else { None };
+    let layer = selected_layer.unwrap_or(pa.primary_layer);
+    if selected_layer.is_none() && pa.primary_layer != pb.primary_layer {
         return std::cmp::Ordering::Equal;
     }
     if layer == MechanicalLayer::AttackDefense {
@@ -1387,7 +1953,7 @@ fn card_quality(c: &MechanicalCard) -> [usize; 6] {
 }
 fn vector_dominates(a: &MechanicalCard, b: &MechanicalCard, q: &MechanicalRequest) -> bool {
     if q.profiles.len() != 1
-        || q.profiles[0] == MechanicalProfile::AntiControl
+        || !q.profiles[0].uses_layer()
         || a.witnesses.len() != 1
         || b.witnesses.len() != 1
     {
@@ -1442,6 +2008,7 @@ fn sort_cards(cards: &mut Vec<MechanicalCard>, q: &MechanicalRequest) {
                     q.layer,
                     Some(MechanicalLayer::DrAir | MechanicalLayer::FinalDamage)
                 ) && q.profiles.len() == 1
+                    && q.profiles[0].uses_layer()
                     && a.witnesses.len() == 1
                     && b.witnesses.len() == 1
                 {
@@ -1548,7 +2115,33 @@ impl DiscoveryIndex {
                     }
                 },
             };
-            let s = index.graded_at(self, &max.entity.id, &stage, q, &reference)?;
+            // Presence is mandatory even for K-of-N. Skip expensive receiver expansion only
+            // when the declarative signals prove that an own CC capability cannot exist.
+            let no_application = q.profiles.contains(&MechanicalProfile::CcApplication)
+                && !self
+                    .signals_at(&max.entity.id, &stage)?
+                    .atoms
+                    .iter()
+                    .any(|a| {
+                        matches!(
+                            &a.signal,
+                            Signal::Status {
+                                cc_attempt: Some(_),
+                                ..
+                            }
+                        )
+                    });
+            if no_application || q.role.role().is_some_and(|r| r != max.role) {
+                evaluated += 1;
+                continue;
+            }
+            let s = cc_rows(
+                self,
+                index.graded_at(self, &max.entity.id, &stage, q, &reference)?,
+                q,
+                current,
+            )?;
+            let s = index.grade_cc(self, s, q, current)?;
             evaluated += 1;
             if q.role.role().is_some_and(|r| r != s.role) {
                 continue;
@@ -1572,7 +2165,7 @@ impl DiscoveryIndex {
         }
         // No cross-layer sum or normalization tie-break: equal bands use a stable name/ID order.
         sort_cards(&mut cards, q);
-        Ok(MechanicalResponse { scope, release_years:index.max.values().filter_map(|s|s.release_year).collect::<std::collections::BTreeSet<_>>().into_iter().collect(), model_version:MODEL.into(),catalogue:self.identity().to_string(),opponent_policy:"General — exact minimum over enemy selector classes".into(),total:cards.len(),cards,evaluated,omitted_current,reference_stage:"MAX; independent populations for Self / Allies and each effective metric".into(),counted_contribution:"Simultaneous Static + Compatible setup; Conditional/Event evidence excluded. No uptime assumption.".into(),order_note:"Requirements meeting the minimum first; then counts in Exceptional, Very High, High, Moderate and Minor, in that order. Stable order for remaining incomparable ties; no sum of magnitudes.".into(),index_build_ms:index.build_ms,query_ms:started.elapsed().as_secs_f64()*1000. })
+        Ok(MechanicalResponse { scope, release_years:index.max.values().filter_map(|s|s.release_year).collect::<std::collections::BTreeSet<_>>().into_iter().collect(), model_version:MODEL.into(),catalogue:self.identity().to_string(),opponent_policy:"General — exact minimum over enemy selector classes".into(),total:cards.len(),cards,evaluated,omitted_current,reference_stage:"MAX; independent populations for Self / Allies and each effective metric".into(),counted_contribution:if q.has_cc(){"Numeric profiles count simultaneous Static + Compatible setup. CC bands use versioned adaptive MAX references; conditional Boost candidates are opt-in and never certify a confirmed minimum. No uptime or final CC probability assumption.".into()}else{"Simultaneous Static + Compatible setup; Conditional/Event evidence excluded. No uptime assumption.".into()},order_note:"Requirements meeting the minimum first; then counts in Exceptional, Very High, High, Moderate and Minor, in that order. Stable order for remaining incomparable ties; no sum of magnitudes.".into(),index_build_ms:index.build_ms,query_ms:started.elapsed().as_secs_f64()*1000. })
     }
     pub fn explain_mechanical(
         &self,
@@ -1580,34 +2173,71 @@ impl DiscoveryIndex {
         stage: &Stage,
         q: &MechanicalRequest,
     ) -> AppResult<MechanicalExplanation> {
+        self.explain_mechanical_with_current(id, stage, q, &CurrentStages::default())
+    }
+    pub fn explain_mechanical_with_current(
+        &self,
+        id: &ContentId,
+        stage: &Stage,
+        q: &MechanicalRequest,
+        current: &CurrentStages,
+    ) -> AppResult<MechanicalExplanation> {
         q.validate()?;
         let started = Instant::now();
         let index = self.mechanical_index()?;
         let reference = index.reference_for(q)?;
         let scope = index.scope(q, &reference);
-        let s = index.graded_at(self, id, stage, q, &reference)?;
+        let s = cc_rows(
+            self,
+            index.graded_at(self, id, stage, q, &reference)?,
+            q,
+            current,
+        )?;
+        let s = index.grade_cc(self, s, q, current)?;
         let selected_indices = selected(&s, q);
+        let cc_source_nature = if q.has_cc() {
+            selected_indices
+                .first()
+                .or(Some(&0))
+                .and_then(|i| s.rows.get(*i))
+                .and_then(|r| r.summary.cc.as_ref())
+                .map(|c| c.source_nature)
+        } else {
+            None
+        };
         let mut representatives = vec![];
         let mut groups = BTreeMap::new();
         let mut mapping = vec![];
         for (i, r) in s.rows.iter().enumerate() {
+            if cc_source_nature.is_some_and(|nature| {
+                r.summary
+                    .cc
+                    .as_ref()
+                    .is_some_and(|c| c.source_nature != nature)
+            }) {
+                mapping.push(None);
+                continue;
+            }
             let key = (
                 r.summary.side,
                 r.summary.recipient.character_id.clone(),
-                serde_json::to_string(&r.summary.natures).unwrap(),
+                serde_json::to_string(&(&r.summary.natures, &r.summary.cc)).unwrap(),
             );
             let group = *groups.entry(key).or_insert_with(|| {
                 let group = representatives.len();
                 representatives.push(i);
                 group
             });
-            mapping.push(group);
+            mapping.push(Some(group));
         }
-        let indices = selected_indices.iter().map(|i| mapping[*i]).collect();
+        let indices = selected_indices
+            .iter()
+            .filter_map(|i| mapping[*i])
+            .collect();
         let mut matching_witness_indices: Vec<_> = choices(&s, q)
             .into_iter()
             .flatten()
-            .map(|i| mapping[i])
+            .filter_map(|i| mapping[i])
             .collect();
         matching_witness_indices.sort();
         matching_witness_indices.dedup();
@@ -1621,7 +2251,47 @@ impl DiscoveryIndex {
                 p
             })
             .collect();
-        Ok(MechanicalExplanation { scope, model_version:MODEL.into(),entity:s.entity.clone(),stage:s.stage.clone(),witnesses:representatives.iter().map(|i|summary(&s,*i)).collect(),envelopes:representatives.iter().map(|i|s.rows[*i].envelope.as_ref().clone()).collect(),witness_indices:indices,matching_witness_indices,populations,elapsed_ms:started.elapsed().as_secs_f64()*1000.,projection_ms:s.elapsed_ms,ally_resolution_ms:s.ally_ms,real_recipient_contexts_examined:s.logical_recipients,contexts_projected:s.rows.len(),scope_note:"General floors are guaranteed nominal shifts in the applicable segment, not damage avoided. Nature is a controllable discovery hypothesis. Allies is one real compatible recipient, not team coverage. HP and counters do not raise Mitigation. Control remains legacy. Role positions are shown only for scalar values equal to this source\'s MAX benchmark value; never for lower joint witnesses or whole vectors.".into(),not_evaluated:s.not_evaluated.clone(),fulfillment:fulfillment(selected_indices.iter().map(|i| &s.rows[*i].summary),q),role_positions:role_positions(&index,&reference,&s,&selected_indices) })
+        let cc_counters = if q.has_cc() {
+            let sources: Vec<_> = self
+                .engine()
+                .entities()
+                .iter()
+                .filter_map(|signals| {
+                    if signals.entity.kind != EntityKind::Ninja {
+                        return Some(signals.clone());
+                    }
+                    crate::mechanical_cc::receiver_stage(self, &signals.entity.id, q.stage, current)
+                        .and_then(|stage| self.signals_at(&signals.entity.id, &stage).ok())
+                        .map(|s| s.as_ref().clone())
+                })
+                .collect();
+            let mut report =
+                crate::mechanical_cc::context(self, &s.entity.id, &s.stage, Nature::None, None)?
+                    .application;
+            control_counters(&mut report, &sources, &self.snapshot.stats);
+            Some(report.counters)
+        } else {
+            None
+        };
+        let envelopes = representatives
+            .iter()
+            .map(|i| {
+                let row = &s.rows[*i];
+                let mut envelope = row.envelope.as_ref().clone();
+                // cc_rows expands the certified numeric selector-equivalence class into real dealers.
+                // The source-only numeric projection is identical; its proof must name the actual
+                // selected actor, not the cached equivalence representative. No recipient kit enters
+                // these numeric values; that kit is consulted separately by the CC adapter.
+                if row.summary.cc.is_some() {
+                    envelope.recipient = row.summary.recipient.clone();
+                    for scenario in &mut envelope.scenarios {
+                        scenario.impact.context.recipient = row.summary.recipient.clone();
+                    }
+                }
+                envelope
+            })
+            .collect();
+        Ok(MechanicalExplanation { cc_source_nature, cc_counters, scope, model_version:MODEL.into(),entity:s.entity.clone(),stage:s.stage.clone(),witnesses:representatives.iter().map(|i|summary(&s,*i)).collect(),envelopes,witness_indices:indices,matching_witness_indices,populations,elapsed_ms:started.elapsed().as_secs_f64()*1000.,projection_ms:s.elapsed_ms,ally_resolution_ms:s.ally_ms,real_recipient_contexts_examined:s.logical_recipients,contexts_projected:s.rows.len(),scope_note:"General floors are guaranteed nominal shifts in the applicable segment, not damage avoided. Nature is a controllable discovery hypothesis. Allies is one real compatible recipient, not team coverage. HP and counters do not raise Mitigation. CC Application/Boost use fixed scopes, versioned adaptive MAX references and coherent declarative witnesses. CC Boost bands describe comparative capacity; a confirmed minimum additionally requires compatible demonstrated conditions. Role positions are shown only for scalar values equal to this source\'s MAX benchmark value; never for lower joint witnesses or whole vectors.".into(),not_evaluated:s.not_evaluated.clone(),fulfillment:fulfillment(selected_indices.iter().map(|i| &s.rows[*i].summary),q),role_positions:role_positions(&index,&reference,&s,&selected_indices) })
     }
 }
 
@@ -1839,6 +2509,7 @@ mod tests {
                 hp_survivability: 1000.,
                 robustness: vec![],
                 requirements: vec![],
+                cc: None,
             },
             envelope: Arc::new(GeneralOpponentEnvelope {
                 universe: OpponentUniverse {
@@ -1885,6 +2556,9 @@ mod tests {
             benchmark: BenchmarkMode::FullCatalogue,
             atk_def_reference: AtkDefReference::Current,
             match_count: None,
+            profile_minimums: BTreeMap::new(),
+            include_unclassified: false,
+            include_conditional_cc: false,
         }
     }
     #[test]
@@ -2140,6 +2814,8 @@ mod tests {
             }],
         };
         let index = MechanicalIndex {
+            cc_sources: Mutex::new(BTreeMap::new()),
+            cc_references: Mutex::new(BTreeMap::new()),
             max: BTreeMap::from([
                 (s.entity.id.clone(), Arc::new(s.clone())),
                 (other.entity.id.clone(), Arc::new(other)),
