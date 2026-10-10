@@ -22,6 +22,45 @@ habitual está actualizado en `target/release/unlimited-ninja-desktop.exe`.
 El informe original siguiente documenta la primera entrega y sus limitaciones
 históricas; sus instrucciones de no hacer commit quedan sustituidas por este cierre.
 
+## Pendientes actuales y punto de continuación
+
+La implementación de interfaz está cerrada en el commit `32f4c1a`
+(`feat(i18n): complete Spanish interface and discovery translations`). El usuario
+solicita conservar este registro para retomar las traducciones cuando lo decida;
+no se inicia ninguna de las fases pendientes.
+
+| Área | Qué falta traducir | Prioridad y dificultad |
+| --- | --- | --- |
+| Contenido de ninjas | Descripciones originales de talentos, pasivas, habilidades, ataques normales y despertares; notas editoriales o de interpretación almacenadas en el catálogo. | Próxima fase principal. Más volumen de redacción y revisión que la interfaz; requiere guardar y vincular versiones españolas. |
+| Equipamiento y accesorios | Descripciones originales de efectos, bonificaciones de parejas y conjuntos, restricciones y notas del catálogo. | Misma fase de contenido, después de acordar el sistema de traducciones. Trabajo de volumen y coherencia terminológica. |
+| Estados y ayuda de estados | Descripciones y explicaciones originales de sus efectos, magnitudes, eliminación, inmunidades y notas de ayuda. | Incluido en el contenido del juego, aplazado expresamente. Revisar la traducción contra la descripción original sin inferir reglas nuevas. |
+| Game Data Manager | Traducción adicional de su interfaz y de los textos que permanezcan en inglés. Ya existen recursos de la primera capa, pero no se amplía esta zona ahora. | Aplazado expresamente; no es la prioridad del usuario. |
+| Mensajes residuales | Algún diagnóstico no cubierto por la presentación y pequeños ajustes de terminología o plurales que aparezcan al usar ES. | Correcciones puntuales cuando se localicen. No hay una nueva auditoría exhaustiva que certifique ausencia total de inglés. |
+
+Los nombres propios de personajes y los títulos originales no tienen que traducirse
+automáticamente. Decidir su tratamiento al iniciar la fase de contenido. Los IDs,
+códigos del motor, datos de consultas y valores numéricos se conservan; no forman
+parte de una lista de textos que deban sustituirse. Las citas originales y los
+diagnósticos desconocidos siguen mostrando el texto disponible. Los formatos y
+términos compartidos de `i18n/preserved.ts` tampoco equivalen a contenido pendiente.
+
+Orden sugerido para retomar:
+
+1. Inventariar los campos de contenido y acordar cómo guardar traducciones ligadas
+   a cada entidad y a su texto original. Mantener inglés como respaldo si falta ES;
+   no sobrescribir el texto canónico ni alterar mecánicas.
+2. Traducir una ficha de ninja completa como muestra, validar sus descripciones en
+   biblioteca, constructor, generador y descubrimiento, y comprobar el cambio EN/ES.
+3. Ampliar a ninjas y a las bonificaciones de equipamiento y accesorios, con un
+   glosario común y revisión de condiciones, destinatarios y magnitudes.
+4. Traducir estados y su ayuda; abordar el Game Data Manager solo si el usuario
+   decide incluirlo. Corregir los mensajes residuales que se identifiquen.
+
+Las tablas de pendientes de la entrega original que aparecen más abajo son
+históricas. Las estadísticas de filtros, los controles del generador de ninjas,
+las tarjetas de descubrimiento, Afinar, Por qué y los mensajes conocidos de
+fuentes, ámbitos, máximos y aportaciones ya están cubiertos por `32f4c1a`.
+
 ## Entrega original del 2026-10-08
 
 Implementación autorizada por el usuario el 2026-10-08. Se traduce lo que ya estaba

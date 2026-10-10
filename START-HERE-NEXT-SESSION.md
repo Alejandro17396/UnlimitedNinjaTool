@@ -1,5 +1,15 @@
 # Start Here — Next Implementation Session
 
+**2026-10-10: Spanish interface translation closed; game-content translations deferred.**
+Implementation is committed as `32f4c1a`: interface, filter statistics, generators,
+Ninja discovery cards, Refine/Why and known engine presentation messages; TANKING is
+Tanqueo. See [current pending translations and resumption order](docs/reports/2026-10-08-ui-language-first-layer.md#pendientes-actuales-y-punto-de-continuaci%C3%B3n).
+Next work, only when the user resumes it: translated game descriptions for ninja
+talents/passives/skills/awakenings, equipment/accessory bonuses and status help.
+Further Game Data Manager translation remains deferred. Preserve canonical English
+content and engine identifiers; establish linked Spanish content with English fallback
+before translating at scale. Earlier pending-interface entries below are historical.
+
 **2026-10-10: unified Guided Discovery for complete sets manually accepted and closed.**
 Ninjas retain their existing evaluation; Equipment and Accessories use complete sets
 at maximum recorded refinement, state-application filters and the shared band legend.
