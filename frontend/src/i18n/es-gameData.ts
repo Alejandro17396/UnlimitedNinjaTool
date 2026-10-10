@@ -37,6 +37,8 @@ export const gameData = {
   gdOperationUNARCHIVE: "Desarchivado",
   gdOperationDELETE: "Eliminado",
   gdOperationRESTORE_BACKUP: "Copia de seguridad restaurada",
+  gdOperationIMPORT_PACKAGE: "Catálogo actualizado",
+  gdTabUpdates: "Actualizaciones",
   gdOrigin: "Origen",
   gdOriginPACKAGE: "Paquete",
   gdOriginSEED: "Inicial",

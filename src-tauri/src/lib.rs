@@ -17,6 +17,7 @@ use std::{
 };
 use tauri::Manager;
 mod assets_staging;
+mod catalogue_exchange;
 mod catalogue_install;
 mod collections;
 mod formation;
@@ -144,7 +145,15 @@ fn open_user_data(path: &Path) -> Result<SqliteUserData, ApiError> {
 }
 
 /// Publish a complete first-run catalogue atomically; never overwrite existing data.
+#[cfg(test)]
 fn open_catalogue(path: &Path) -> Result<SqliteCatalogue, ApiError> {
+    open_catalogue_with_bundle(path, None)
+}
+
+fn open_catalogue_with_bundle(
+    path: &Path,
+    bundle: Option<&Path>,
+) -> Result<SqliteCatalogue, ApiError> {
     if !path.exists() {
         let parent = path
             .parent()
@@ -154,8 +163,19 @@ fn open_catalogue(path: &Path) -> Result<SqliteCatalogue, ApiError> {
         {
             let mut repository =
                 SqliteCatalogue::open(temporary.path()).map_err(ApiError::from_read)?;
-            let seed = reference_catalogue().map_err(ApiError::from_read)?;
-            import_catalogue(&mut repository, &seed).map_err(ApiError::from_read)?;
+            if let Some(root) = bundle.filter(|root| root.join("bundled-catalogue.json").exists()) {
+                let catalogue =
+                    persistence::package::load(root, &root.join("bundled-catalogue.json"))
+                        .map_err(ApiError::from_read)?;
+                // A clean catalogue and upstream baseline are committed together. No local archive
+                // decisions, user database or preferences are distributed.
+                repository
+                    .apply_package(&catalogue)
+                    .map_err(ApiError::from_read)?;
+            } else {
+                let seed = reference_catalogue().map_err(ApiError::from_read)?;
+                import_catalogue(&mut repository, &seed).map_err(ApiError::from_read)?;
+            }
         }
         if let Err(error) = temporary.persist_noclobber(path) {
             // Another instance may have won first-run initialization.
@@ -703,6 +723,7 @@ pub fn run() {
             });
         })
         .setup(move |app| {
+            let bundled_root = app.path().resource_dir().ok();
             let asset_root = app
                 .path()
                 .resource_dir()
@@ -717,33 +738,46 @@ pub fn run() {
             let directory = std::env::var_os("UNLIMITED_NINJA_TEST_DATA_DIR")
                 .map(|path| Ok(std::path::PathBuf::from(path)))
                 .unwrap_or(directory);
-            let media_roots = asset_root.clone().map(|bundled| {
-                let mut roots = Vec::new();
-                if let Ok(directory) = &directory {
-                    roots.push(directory.join("assets"));
-                }
-                roots.push(bundled);
-                roots
-            });
-            let installed_root = directory.as_ref().ok().map(|_| 0);
-            app.manage(media::MediaRoot(media_roots, installed_root));
-            let staging = assets_staging::StagingArea::new(directory.as_ref().ok());
-            staging.clear();
-            app.manage(staging);
-            app.manage(game_data::DataPaths::new(directory.as_ref().ok()));
             let path = directory.clone().map(|p| p.join("catalogue.sqlite"));
             if let Some(request) = &install {
                 let database = path.as_ref().map_err(Clone::clone).map_err(|e| e.message)?;
                 // Resolve the target in this application's launch context, not in a parent CLI
                 // that Windows may redirect into a packaged application's private AppData.
-                let _ = open_catalogue(database).map_err(|e| e.message)?;
+                let _ = open_catalogue_with_bundle(database, bundled_root.as_deref())
+                    .map_err(|e| e.message)?;
                 catalogue_install::apply(request, database).map_err(|e| e.to_string())?;
             }
-            let user_path = directory.map(|p| p.join("user-data.sqlite"));
+            let user_path = directory.clone().map(|p| p.join("user-data.sqlite"));
             let repository = path
                 .as_ref()
                 .map_err(Clone::clone)
-                .and_then(|p| open_catalogue(p));
+                .and_then(|p| open_catalogue_with_bundle(p, bundled_root.as_deref()));
+            // A packaged launcher can redirect individual AppData files while the nominal parent
+            // directory still resolves outside its cache. Media and backups belong to the same
+            // physical profile as the opened catalogue, never a different nominal parent.
+            let data_directory = path
+                .as_ref()
+                .ok()
+                .and_then(|p| p.canonicalize().ok())
+                .and_then(|p| p.parent().map(Path::to_path_buf))
+                .or_else(|| directory.as_ref().ok().cloned());
+            let media_roots = asset_root.clone().map(|bundled| {
+                let mut roots = Vec::new();
+                if let Some(directory) = &data_directory {
+                    roots.push(directory.join("assets"));
+                }
+                roots.push(bundled);
+                roots
+            });
+            app.manage(media::MediaRoot(
+                media_roots,
+                data_directory.as_ref().map(|_| 0),
+            ));
+            let staging = assets_staging::StagingArea::new(data_directory.as_ref());
+            staging.clear();
+            app.manage(staging);
+            app.manage(game_data::DataPaths::new(data_directory.as_ref()));
+            app.manage(catalogue_exchange::ExchangeState::default());
             let user_data = user_path
                 .as_ref()
                 .map_err(Clone::clone)
@@ -795,6 +829,11 @@ pub fn run() {
             collections::list_collection_candidates,
             collections::describe_candidate_source,
             game_data::audit_catalogue,
+            catalogue_exchange::export_catalogue_package,
+            catalogue_exchange::preview_catalogue_package,
+            catalogue_exchange::apply_catalogue_package,
+            catalogue_exchange::discard_catalogue_package,
+            catalogue_exchange::export_catalogue_ai_guide,
             game_data::new_game_data_draft,
             game_data::edit_game_data_draft,
             game_data::duplicate_game_data_draft,
@@ -904,6 +943,62 @@ pub fn run() {
 mod tests {
     use super::*;
     use application::AppResult;
+    #[test]
+    fn bundled_catalogue_seeds_only_new_profiles_and_fails_closed() -> AppResult<()> {
+        let dir = tempfile::tempdir()?;
+        let bundle = dir.path().join("bundle");
+        let seed = reference_catalogue()?;
+        let mut source = StoredCatalogue::from(&seed);
+        let mut value: serde_json::Value = serde_json::from_str(&source.documents[0])?;
+        value["name"] = serde_json::json!("Distributed Natsu");
+        source.documents[0] = value.to_string();
+        source.states.insert(
+            "ninja:natsu_dragneel".into(),
+            ContentState {
+                archived: true,
+                ..Default::default()
+            },
+        );
+        persistence::catalogue_transfer::export_distribution(
+            &source,
+            &[Path::new(env!("CARGO_MANIFEST_DIR")).join("../assets")],
+            &bundle,
+        )?;
+        let data = dir.path().join("fresh");
+        let path = data.join("catalogue.sqlite");
+        let repo = open_catalogue_with_bundle(&path, Some(&bundle)).unwrap();
+        assert_eq!(repo.list()?.len(), 11);
+        assert!(repo.snapshot()?.unwrap().archived.is_empty());
+        let content = repo
+            .get_content(&domain::ContentId("ninja:natsu_dragneel".into()))?
+            .unwrap();
+        assert_eq!(
+            application::catalogue::entry(&content).name,
+            "Distributed Natsu"
+        );
+        let pack = persistence::package::load(&bundle, &bundle.join("bundled-catalogue.json"))?;
+        assert!(repo.package_is_current(&pack)?);
+        assert!(!data.join("user-data.sqlite").exists());
+        drop(repo);
+        let existing = dir.path().join("existing/catalogue.sqlite");
+        drop(open_catalogue(&existing).unwrap());
+        let before = std::fs::read(&existing)?;
+        let personal = existing.with_file_name("user-data.sqlite");
+        std::fs::write(&personal, b"personal data")?;
+        // Even a broken distribution must never replace or block an existing profile.
+        std::fs::write(bundle.join("catalogue-content/0000.json"), "damaged")?;
+        drop(open_catalogue_with_bundle(&existing, Some(&bundle)).unwrap());
+        assert_eq!(std::fs::read(&existing)?, before);
+        assert_eq!(std::fs::read(personal)?, b"personal data");
+        let invalid = dir.path().join("invalid/catalogue.sqlite");
+        assert!(open_catalogue_with_bundle(&invalid, Some(&bundle)).is_err());
+        assert!(
+            !invalid.exists(),
+            "Failed initialization must not publish a partial profile"
+        );
+        drop(open_catalogue_with_bundle(&path, Some(&bundle)).unwrap());
+        Ok(())
+    }
     #[test]
     fn first_run_and_reopen_preserve_catalogue_and_ledger() -> AppResult<()> {
         let dir = tempfile::tempdir()?;

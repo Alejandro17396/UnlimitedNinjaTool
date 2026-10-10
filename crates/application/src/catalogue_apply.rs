@@ -33,6 +33,7 @@ pub enum Operation {
     Unarchive,
     Delete,
     RestoreBackup,
+    ImportPackage,
 }
 impl Operation {
     /// The backup reason slug of the operation.
@@ -46,6 +47,7 @@ impl Operation {
             Self::Unarchive => "unarchive",
             Self::Delete => "delete",
             Self::RestoreBackup => "pre-restore",
+            Self::ImportPackage => "package",
         }
     }
     pub fn code(self) -> &'static str {
@@ -58,6 +60,7 @@ impl Operation {
             Self::Unarchive => "UNARCHIVE",
             Self::Delete => "DELETE",
             Self::RestoreBackup => "RESTORE_BACKUP",
+            Self::ImportPackage => "IMPORT_PACKAGE",
         }
     }
 }

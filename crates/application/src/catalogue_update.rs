@@ -125,7 +125,7 @@ pub fn plan_update(
         &mut report,
     );
     let mut stats = incoming["stats"].clone();
-    for field in ["stats", "statuses"] {
+    for field in ["stats", "statuses", "combat_rules", "display_groups"] {
         stats[field] = merge_rows(
             field,
             &current["stats"][field],

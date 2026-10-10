@@ -1,5 +1,19 @@
 # Start Here — Next Implementation Session
 
+**2026-10-10: catalogue exchange, AI guide and Windows distribution accepted for closure.**
+Full-catalogue Windows ZIP now prepared for distribution: 185 definitions / 1075 media records,
+automatic first-run initialization, existing profiles preserved. Original 11-definition trial ZIP
+retained byte for byte. See [new delivery](docs/reports/2026-10-10-full-catalogue-distribution.md).
+An application ZIP with the reference catalogue was prepared for the user's laptop trial;
+see [delivery and steps](docs/reports/2026-10-10-laptop-catalogue-trial.md). Full-catalogue
+first-run distribution is now available in the separate full ZIP above.
+The usual release executable provides Manage Game Data → Updates: full catalogue export,
+verified import/preview/confirmation, conservative local conflict handling and AI guide export.
+The guide follows EN/ES, with English as the base. Choose a destination folder; no entry selection.
+See [usage and verification](docs/reports/2026-10-10-catalogue-exchange.md).
+The user authorized the closing commit. Technical verification is complete; further tests
+on friends' computers remain field feedback. No online publication is requested.
+
 **2026-10-10: Spanish interface translation closed; game-content translations deferred.**
 Implementation is committed as `32f4c1a`: interface, filter statistics, generators,
 Ninja discovery cards, Refine/Why and known engine presentation messages; TANKING is

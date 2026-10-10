@@ -5347,6 +5347,33 @@ button.primary:hover:not(:disabled) {
   margin: 0;
   font-size: 24px;
 }
+.catalogue-updates {
+  max-width: 1080px;
+}
+.catalogue-updates > p {
+  line-height: 1.55;
+}
+.catalogue-package-preview {
+  margin-top: 24px;
+  padding: 20px;
+  background: #151921;
+  border: 1px solid #303745;
+  border-radius: 8px;
+}
+.catalogue-change-list {
+  margin: 14px 0;
+}
+.catalogue-change-list summary {
+  cursor: pointer;
+}
+.catalogue-change-list ul {
+  max-height: 300px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+.catalogue-export-path {
+  overflow-wrap: anywhere;
+}
 .mechanical-body .dsc-detail {
   overflow-x: auto;
 }

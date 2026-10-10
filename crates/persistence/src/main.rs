@@ -13,8 +13,31 @@ fn main() {
 }
 fn run() -> AppResult<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    let usage = "Usage: cargo run -p persistence -- check-package <manifest> <root> | plan-package <db> <manifest> <root> | apply-package <db> <manifest> <root> | import <db> <manifest> [root] | list <db> | evaluate <db> <content-id> <case.json>";
+    let usage = "Usage: cargo run -p persistence -- export-distribution <db> <new-directory> <bundled-media-root> | check-package <manifest> <root> | plan-package <db> <manifest> <root> | apply-package <db> <manifest> <root> | import <db> <manifest> [root] | list <db> | evaluate <db> <content-id> <case.json>";
     match args.first().map(String::as_str) {
+        Some("export-distribution") if args.len() == 4 => {
+            let database = std::fs::canonicalize(&args[1])?;
+            let source = SqliteCatalogue::open_readonly(&database)?
+                .stored_catalogue()?
+                .ok_or("No catalogue")?;
+            let roots = [
+                database
+                    .parent()
+                    .ok_or("Missing database parent")?
+                    .join("assets"),
+                Path::new(&args[3]).to_path_buf(),
+            ];
+            persistence::catalogue_transfer::export_distribution(
+                &source,
+                &roots,
+                Path::new(&args[2]),
+            )?;
+            println!(
+                "Exported {} definitions, {} assets; no personal data",
+                source.documents.len(),
+                source.assets.assets.len()
+            );
+        }
         Some("check-package") if args.len() == 3 => {
             let root = Path::new(&args[2]);
             let pack = persistence::package::load(root, &root.join(&args[1]))?;

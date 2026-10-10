@@ -1,0 +1,613 @@
+{
+  "schema_version": "0.4",
+  "kind": "equipment_set_definition",
+  "id": "equipment_set:iron_will",
+  "name": "Iron Will",
+  "progression_stage_of_source": "BASE",
+  "pieces": [
+    {
+      "id": "equipment_piece:iron_will_kunai",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 75500
+        }
+      ],
+      "weapon_kind": "KUNAI"
+    },
+    {
+      "id": "equipment_piece:iron_will_shuriken",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:physical_attack",
+          "value": 75500
+        }
+      ],
+      "weapon_kind": "SHURIKEN"
+    },
+    {
+      "id": "equipment_piece:iron_will_scroll",
+      "slot": "WEAPON",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_attack",
+          "value": 75500
+        }
+      ],
+      "weapon_kind": "SCROLL"
+    },
+    {
+      "id": "equipment_piece:iron_will_armor",
+      "slot": "ARMOR",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 75500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:iron_will_headband",
+      "slot": "HEADBAND",
+      "stats": [
+        {
+          "stat_id": "stat:physical_defense",
+          "value": 75500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:iron_will_cloak",
+      "slot": "CLOAK",
+      "stats": [
+        {
+          "stat_id": "stat:strategy_defense",
+          "value": 75500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:iron_will_boots",
+      "slot": "BOOTS",
+      "stats": [
+        {
+          "stat_id": "stat:speed",
+          "value": 75500
+        }
+      ]
+    },
+    {
+      "id": "equipment_piece:iron_will_belt",
+      "slot": "BELT",
+      "stats": [
+        {
+          "stat_id": "stat:power",
+          "value": 755000
+        }
+      ]
+    }
+  ],
+  "set_bonuses": [
+    {
+      "required_pieces": 2,
+      "stage": "BASE",
+      "source_text": "Agility +25000, Force +25000, HP +30%, Attack +10%, Crit DMG +15%",
+      "display_text": "Agility +25000, Force +25000, HP +30%, Attack +10%, Crit Damage +15%.",
+      "effects": [
+        {
+          "id": "effect:seed:13",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 25000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:force",
+              "operation": "ADD_FLAT",
+              "value": 25000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:hp",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 10,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:crit_damage",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 15,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL"
+        }
+      ],
+      "editorial_notes": [
+        {
+          "field": "source_text",
+          "source": "Iron Will BASE user-supplied screenshot",
+          "validation": "User confirmed extraction, 2026-09-28",
+          "note": "Literal source retained independently from normalized display and mechanics."
+        }
+      ]
+    },
+    {
+      "required_pieces": 4,
+      "stage": "BASE",
+      "source_text": "Agility +35000, Force +35000, Damage rate +23%, Weaken enemy’s ATK +30%, Crit +20%",
+      "display_text": "Agility +35000, Force +35000, Damage Rate +23%, Weaken Enemy Attack +30%, Crit Rate +20%.",
+      "effects": [
+        {
+          "id": "effect:seed:14",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:agility",
+              "operation": "ADD_FLAT",
+              "value": 35000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:force",
+              "operation": "ADD_FLAT",
+              "value": 35000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:damage_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 23,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:weaken_enemy_attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:crit_rate",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 20,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL"
+        }
+      ],
+      "editorial_notes": [
+        {
+          "field": "source_text",
+          "source": "Iron Will BASE user-supplied screenshot",
+          "validation": "User confirmed extraction, 2026-09-28",
+          "note": "Literal source retained independently from normalized display and mechanics."
+        }
+      ]
+    },
+    {
+      "required_pieces": 6,
+      "stage": "BASE",
+      "source_text": "Power +60000, Attack +18%, Avoid injury rate +30%, Decrease CC rate +25%\nAfter release a skill, puts 1 random ally into Strong State(20%) for 2 rounds\n\nStrong State: increases avoid injury rate and final damage reduction.",
+      "display_text": "Power +60000, Attack +18%, Avoid Injury Rate +30%, CC Resistance +25%.\nAfter using a skill, grants Strong State (20%) to 1 random ally, including self, for 2 rounds.\nStrong State: Avoid Injury Rate +20% and Final Damage Reduction +20%.",
+      "effects": [
+        {
+          "id": "effect:seed:16",
+          "trigger": "ALWAYS",
+          "resolution_timing": "IMMEDIATE",
+          "lifetime": {
+            "type": "WHILE_SOURCE_ACTIVE"
+          },
+          "target": {
+            "side": "SELF",
+            "selection": "ALL"
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:power",
+              "operation": "ADD_FLAT",
+              "value": 60000,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:attack",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 18,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:avoid_injury",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 30,
+              "stacking_rule": "ADDITIVE"
+            },
+            {
+              "type": "MODIFY_STAT",
+              "stat_id": "stat:control_resistance",
+              "operation": "ADD_PERCENT_POINTS",
+              "value": 25,
+              "stacking_rule": "ADDITIVE"
+            }
+          ],
+          "calculation_support": "FULL"
+        },
+        {
+          "id": "effect:seed:15",
+          "trigger": "ON_SKILL",
+          "resolution_timing": "AFTER_SKILL",
+          "lifetime": {
+            "type": "TIMED",
+            "duration_rounds": 2
+          },
+          "target": {
+            "side": "ALLY",
+            "selection": "RANDOM",
+            "quantity": 1,
+            "include_self": true
+          },
+          "conditions": [],
+          "actions": [
+            {
+              "type": "APPLY_STATUS",
+              "status_id": "status:strong",
+              "duration_rounds": 2,
+              "magnitude": 20
+            }
+          ],
+          "calculation_support": "PARTIAL"
+        }
+      ],
+      "editorial_notes": [
+        {
+          "field": "source_text",
+          "source": "Iron Will BASE user-supplied screenshot",
+          "validation": "User confirmed extraction, 2026-09-28",
+          "note": "Literal source retained independently from normalized display and mechanics."
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "stage": "R2",
+      "piece_stats": [
+        {
+          "piece_id": "equipment_piece:iron_will_kunai",
+          "stats": [
+            {
+              "stat_id": "stat:physical_attack",
+              "value": 83500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:iron_will_shuriken",
+          "stats": [
+            {
+              "stat_id": "stat:physical_attack",
+              "value": 83500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:iron_will_scroll",
+          "stats": [
+            {
+              "stat_id": "stat:strategy_attack",
+              "value": 83500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:iron_will_armor",
+          "stats": [
+            {
+              "stat_id": "stat:physical_defense",
+              "value": 83500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:iron_will_headband",
+          "stats": [
+            {
+              "stat_id": "stat:physical_defense",
+              "value": 83500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:iron_will_cloak",
+          "stats": [
+            {
+              "stat_id": "stat:strategy_defense",
+              "value": 83500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:iron_will_boots",
+          "stats": [
+            {
+              "stat_id": "stat:speed",
+              "value": 83500
+            }
+          ]
+        },
+        {
+          "piece_id": "equipment_piece:iron_will_belt",
+          "stats": [
+            {
+              "stat_id": "stat:power",
+              "value": 835000
+            }
+          ]
+        }
+      ],
+      "set_bonuses": [
+        {
+          "required_pieces": 2,
+          "stage": "R2",
+          "source_text": "Agility +25000, Force +25000, HP +35%, Attack +10%, Crit DMG +20%",
+          "display_text": "Agility +25000, Force +25000, HP +35%, Attack +10%, Crit Damage +20%.",
+          "effects": [
+            {
+              "id": "effect:seed:17",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:agility",
+                  "operation": "ADD_FLAT",
+                  "value": 25000,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:force",
+                  "operation": "ADD_FLAT",
+                  "value": 25000,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:hp",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 35,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 10,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:crit_damage",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 20,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL"
+            }
+          ],
+          "editorial_notes": [
+            {
+              "field": "source_text",
+              "source": "Iron Will R2 user-supplied screenshot",
+              "validation": "User confirmed extraction, 2026-09-28",
+              "note": "Literal source retained independently from normalized display and mechanics."
+            }
+          ]
+        },
+        {
+          "required_pieces": 4,
+          "stage": "R2",
+          "source_text": "Agility +35000, Force +35000, Damage rate +27%, Weaken enemy’s ATK +33%, Crit +20%",
+          "display_text": "Agility +35000, Force +35000, Damage Rate +27%, Weaken Enemy Attack +33%, Crit Rate +20%.",
+          "effects": [
+            {
+              "id": "effect:seed:18",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:agility",
+                  "operation": "ADD_FLAT",
+                  "value": 35000,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:force",
+                  "operation": "ADD_FLAT",
+                  "value": 35000,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:damage_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 27,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:weaken_enemy_attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 33,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:crit_rate",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 20,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL"
+            }
+          ],
+          "editorial_notes": [
+            {
+              "field": "source_text",
+              "source": "Iron Will R2 user-supplied screenshot",
+              "validation": "User confirmed extraction, 2026-09-28",
+              "note": "Literal source retained independently from normalized display and mechanics."
+            }
+          ]
+        },
+        {
+          "required_pieces": 6,
+          "stage": "R2",
+          "source_text": "Power +60000, Attack +23%, Avoid injury rate +40%, Decrease CC rate +25%\nAfter release a skill, puts 1 random ally into Strong State(20%) for 2 rounds\n\nStrong State: increases avoid injury rate and final damage reduction.",
+          "display_text": "Power +60000, Attack +23%, Avoid Injury Rate +40%, CC Resistance +25%.\nAfter using a skill, grants Strong State (20%) to 1 random ally, including self, for 2 rounds.\nStrong State: Avoid Injury Rate +20% and Final Damage Reduction +20%.",
+          "effects": [
+            {
+              "id": "effect:seed:20",
+              "trigger": "ALWAYS",
+              "resolution_timing": "IMMEDIATE",
+              "lifetime": {
+                "type": "WHILE_SOURCE_ACTIVE"
+              },
+              "target": {
+                "side": "SELF",
+                "selection": "ALL"
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:power",
+                  "operation": "ADD_FLAT",
+                  "value": 60000,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:attack",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 23,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:avoid_injury",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 40,
+                  "stacking_rule": "ADDITIVE"
+                },
+                {
+                  "type": "MODIFY_STAT",
+                  "stat_id": "stat:control_resistance",
+                  "operation": "ADD_PERCENT_POINTS",
+                  "value": 25,
+                  "stacking_rule": "ADDITIVE"
+                }
+              ],
+              "calculation_support": "FULL"
+            },
+            {
+              "id": "effect:seed:19",
+              "trigger": "ON_SKILL",
+              "resolution_timing": "AFTER_SKILL",
+              "lifetime": {
+                "type": "TIMED",
+                "duration_rounds": 2
+              },
+              "target": {
+                "side": "ALLY",
+                "selection": "RANDOM",
+                "quantity": 1,
+                "include_self": true
+              },
+              "conditions": [],
+              "actions": [
+                {
+                  "type": "APPLY_STATUS",
+                  "status_id": "status:strong",
+                  "duration_rounds": 2,
+                  "magnitude": 20
+                }
+              ],
+              "calculation_support": "PARTIAL"
+            }
+          ],
+          "editorial_notes": [
+            {
+              "field": "source_text",
+              "source": "Iron Will R2 user-supplied screenshot",
+              "validation": "User confirmed extraction, 2026-09-28",
+              "note": "Literal source retained independently from normalized display and mechanics."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -41,7 +41,7 @@ fn legacy_database(path: &Path, catalogue: &ValidatedCatalogue) {
     let connection = Connection::open(path).unwrap();
     connection
         .execute_batch(
-            "DROP TABLE catalogue_content_state; DROP TABLE catalogue_revision; DELETE FROM catalogue_migrations WHERE version >= 3;",
+            "DROP TABLE catalogue_package_receipts; DROP TABLE catalogue_content_state; DROP TABLE catalogue_revision; DELETE FROM catalogue_migrations WHERE version >= 3;",
         )
         .unwrap();
 }
@@ -83,7 +83,7 @@ fn a_new_catalogue_starts_at_zero_and_each_change_is_the_next_revision() -> AppR
         [],
         |r| r.get(0),
     )?;
-    assert_eq!(migrations, 4);
+    assert_eq!(migrations, 5);
     Ok(())
 }
 
@@ -150,7 +150,7 @@ fn migrating_an_existing_catalogue_makes_it_revision_one_and_changes_nothing_els
         SqliteCatalogue::open(&empty)?;
     }
     Connection::open(&empty)?.execute_batch(
-        "DROP TABLE catalogue_content_state; DROP TABLE catalogue_revision; DELETE FROM catalogue_migrations WHERE version >= 3;",
+        "DROP TABLE catalogue_package_receipts; DROP TABLE catalogue_content_state; DROP TABLE catalogue_revision; DELETE FROM catalogue_migrations WHERE version >= 3;",
     )?;
     assert_eq!(SqliteCatalogue::open(&empty)?.catalogue_revision()?, 0);
     Ok(())

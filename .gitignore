@@ -13,6 +13,9 @@ __pycache__/
 *.sqlite3-*
 *.db-*
 
+# Exported catalogue packages are generated media-bearing artifacts.
+*.uncatalogue
+
 # Scratch files/directories (source fixtures remain tracked).
 /tmp/
 /temp/

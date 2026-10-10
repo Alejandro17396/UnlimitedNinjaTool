@@ -74,7 +74,7 @@ fn migration_004_adds_the_state_table_and_changes_nothing_else() -> AppResult<()
     // A profile as the previous version left it: migrations 001-003, revision 1.
     let connection = Connection::open(&path)?;
     connection.execute_batch(
-        "DROP TABLE catalogue_content_state; DELETE FROM catalogue_migrations WHERE version = 4;",
+        "DROP TABLE catalogue_package_receipts; DROP TABLE catalogue_content_state; DELETE FROM catalogue_migrations WHERE version >= 4;",
     )?;
     let documents: Vec<String> = {
         let mut stmt =
@@ -98,7 +98,7 @@ fn migration_004_adds_the_state_table_and_changes_nothing_else() -> AppResult<()
         [],
         |r| r.get(0),
     )?;
-    assert_eq!(versions, 4);
+    assert_eq!(versions, 5);
     Ok(())
 }
 
@@ -327,7 +327,7 @@ fn restore_brings_back_a_backup_as_the_next_revision_and_leaves_the_backup_and_u
         import_catalogue(&mut legacy, &renamed("Legacy"))?;
     }
     Connection::open(&old)?.execute_batch(
-        "DROP TABLE catalogue_content_state; DROP TABLE catalogue_revision; DELETE FROM catalogue_migrations WHERE version >= 3;",
+        "DROP TABLE catalogue_package_receipts; DROP TABLE catalogue_content_state; DROP TABLE catalogue_revision; DELETE FROM catalogue_migrations WHERE version >= 3;",
     )?;
     assert_eq!(repo.restore_from(&old, dir.path())?, 4);
     assert_eq!(natsu_name(&repo), "Legacy");

@@ -1,5 +1,29 @@
 # Current state — start here
 
+**2026-10-10: full-catalogue Windows x64 distribution accepted for closure.**
+The CATALOGO-COMPLETO ZIP contains the current 185 definitions and 1075 media records and
+initializes a new profile automatically. Existing profiles and personal data remain intact.
+The original 11-definition trial ZIP is preserved unchanged; its laptop/PC test was accepted.
+Shared image destinations are now installed once. See [delivery and verification](reports/2026-10-10-full-catalogue-distribution.md).
+
+**2026-10-10: Windows x64 trial ZIP prepared for the user's laptop.**
+The current release executable and its 68 reference media files are packaged without personal
+data or the full exported catalogue. A new profile starts from 11 definitions; the user imports
+their `.uncatalogue`, applies and reopens. The later full-catalogue ZIP is documented above.
+See [delivery and validation](reports/2026-10-10-laptop-catalogue-trial.md).
+
+**2026-10-10: offline catalogue exchange and AI guide accepted for closure.**
+Manage Game Data → Updates exports the full catalogue and images to a selected `.uncatalogue`
+file, previews imports, preserves local conflicts and personal data, and applies compatible
+changes with confirmation and backup. Received packages are remembered. The guide export
+includes examples, schema and current vocabulary. Instructions and filenames follow the
+interface language: English by default, Spanish for ES. The picker selects the output folder;
+no catalogue entry selection is needed. The later full-catalogue ZIP is documented above.
+See [implementation and validation](reports/2026-10-10-catalogue-exchange.md) and
+[ADR-047](adr/ADR-047-offline-catalogue-exchange.md). The user authorized the closing commit;
+technical verification is complete and further tests on friends' computers remain field feedback.
+No online publication is requested.
+
 **2026-10-10: unified Guided Discovery for complete sets manually accepted and closed.**
 Ninjas retain their existing evaluation; Equipment and Accessories use complete sets
 at maximum recorded refinement, state-application filters and the shared band legend.

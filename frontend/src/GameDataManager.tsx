@@ -33,6 +33,7 @@ import { issueHelp, issueLabel } from "./issueLabels";
 import { RecordedEntries } from "./RecordedEntries";
 import { RefusalBox } from "./RefusalBox";
 import { StatusesPanel } from "./StatusesPanel";
+import { CatalogueUpdates } from "./CatalogueUpdates";
 import { st } from "./statusManagementText";
 import type { StatusDraft } from "./statusManagementApi";
 
@@ -387,13 +388,15 @@ function FindingDetail({
   );
 }
 
-export type GameDataTab = "AUDIT" | Category | "BACKUPS" | "STATUSES";
+export type GameDataTab =
+  "AUDIT" | Category | "BACKUPS" | "STATUSES" | "UPDATES";
 const tabs: GameDataTab[] = [
   "AUDIT",
   "Ninjas",
   "Equipment",
   "Accessories",
   "STATUSES",
+  "UPDATES",
   "BACKUPS",
 ];
 const tabLabel = (tab: GameDataTab): MessageKey =>
@@ -1295,7 +1298,11 @@ export function GameDataManager({
                 disabled={session.statusDraft != null}
                 onClick={() => setSession((s) => ({ ...s, tab }))}
               >
-                {tab === "STATUSES" ? st("stTitle") : t(tabLabel(tab))}
+                {tab === "STATUSES"
+                  ? st("stTitle")
+                  : tab === "UPDATES"
+                    ? t("gdTabUpdates")
+                    : t(tabLabel(tab))}
               </button>
             ))}
           </div>
@@ -1316,6 +1323,8 @@ export function GameDataManager({
             />
           ) : session.tab === "BACKUPS" ? (
             <BackupsTab editing={editing.enabled} onWritten={written} />
+          ) : session.tab === "UPDATES" ? (
+            <CatalogueUpdates editing={editing.enabled} onWritten={written} />
           ) : session.tab === "STATUSES" ? (
             <StatusesPanel
               editing={editing.enabled}
@@ -1336,7 +1345,8 @@ export function GameDataManager({
                 setSession((s) =>
                   s.tab === "AUDIT" ||
                   s.tab === "BACKUPS" ||
-                  s.tab === "STATUSES"
+                  s.tab === "STATUSES" ||
+                  s.tab === "UPDATES"
                     ? s
                     : { ...s, query: { ...s.query, [s.tab]: query } },
                 )
@@ -1345,7 +1355,8 @@ export function GameDataManager({
                 setSession((s) =>
                   s.tab === "AUDIT" ||
                   s.tab === "BACKUPS" ||
-                  s.tab === "STATUSES"
+                  s.tab === "STATUSES" ||
+                  s.tab === "UPDATES"
                     ? s
                     : { ...s, selected: { ...s.selected, [s.tab]: id } },
                 )

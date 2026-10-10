@@ -53,12 +53,12 @@ impl DataPaths {
             data: data.cloned(),
         }
     }
-    fn data(&self) -> Result<PathBuf, ApiError> {
+    pub(crate) fn data(&self) -> Result<PathBuf, ApiError> {
         self.data
             .clone()
             .ok_or_else(|| ApiError::unavailable("The data folder is unavailable"))
     }
-    fn backups(&self) -> Result<PathBuf, ApiError> {
+    pub(crate) fn backups(&self) -> Result<PathBuf, ApiError> {
         let backups = self.data()?.join("backups");
         std::fs::create_dir_all(&backups).map_err(ApiError::unavailable)?;
         Ok(backups)

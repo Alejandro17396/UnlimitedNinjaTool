@@ -12,6 +12,7 @@ use std::{
     time::Duration,
 };
 
+pub mod catalogue_transfer;
 pub mod package;
 pub mod user_data;
 pub use user_data::SqliteUserData;
@@ -21,6 +22,7 @@ const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/002_package_baselines.sql"),
     include_str!("../migrations/003_catalogue_revision.sql"),
     include_str!("../migrations/004_content_state.sql"),
+    include_str!("../migrations/005_package_receipts.sql"),
 ];
 
 pub mod backups;
@@ -569,18 +571,76 @@ impl SqliteCatalogue {
         &mut self,
         incoming: &ValidatedCatalogue,
     ) -> AppResult<application::catalogue_update::UpdateReport> {
+        self.apply_package_checked(incoming, None, None)
+    }
+    /// Runtime package writes check the preview revision inside the same SQL transaction.
+    /// A fallback is used only before a package has an installed upstream baseline (the seed).
+    pub fn apply_package_checked(
+        &mut self,
+        incoming: &ValidatedCatalogue,
+        expected_revision: Option<u64>,
+        fallback: Option<&serde_json::Value>,
+    ) -> AppResult<application::catalogue_update::UpdateReport> {
+        self.apply_package_transaction(incoming, expected_revision, fallback, None)
+    }
+    pub fn package_received(&self, token: &str) -> AppResult<bool> {
+        let exists: bool = self.connection.query_row("SELECT EXISTS(SELECT 1 FROM sqlite_master WHERE type='table' AND name='catalogue_package_receipts')", [], |r| r.get(0))?;
+        if !exists {
+            return Ok(false);
+        }
+        Ok(self.connection.query_row(
+            "SELECT EXISTS(SELECT 1 FROM catalogue_package_receipts WHERE token=?1)",
+            [token],
+            |r| r.get(0),
+        )?)
+    }
+    pub fn apply_shared_package(
+        &mut self,
+        incoming: &ValidatedCatalogue,
+        expected_revision: u64,
+        fallback: Option<&serde_json::Value>,
+        token: &str,
+    ) -> AppResult<application::catalogue_update::UpdateReport> {
+        self.apply_package_transaction(incoming, Some(expected_revision), fallback, Some(token))
+    }
+    fn apply_package_transaction(
+        &mut self,
+        incoming: &ValidatedCatalogue,
+        expected_revision: Option<u64>,
+        fallback: Option<&serde_json::Value>,
+        receipt: Option<&str>,
+    ) -> AppResult<application::catalogue_update::UpdateReport> {
         let tx = self
             .connection
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        if let Some(expected) = expected_revision {
+            let current = read_revision(&tx)?.ok_or("Catalogue revision unavailable")?;
+            if expected != current {
+                return Err(Box::new(RuntimeWriteError::Stale { expected, current }));
+            }
+        }
         let current = read_catalogue(&tx)?;
+        if let Some(token) = receipt {
+            let received: bool = tx.query_row(
+                "SELECT EXISTS(SELECT 1 FROM catalogue_package_receipts WHERE token=?1)",
+                [token],
+                |r| r.get(0),
+            )?;
+            if received {
+                return Err(Box::new(RuntimeWriteError::Unchanged));
+            }
+        }
         let baseline = read_baseline(&tx, &incoming.info().id)?;
         let (merged, report) = application::catalogue_update::plan_update(
             current.as_ref().map(|p| p.snapshot()),
             incoming,
-            baseline.as_ref(),
+            baseline.as_ref().or(fallback),
         )?;
         write_catalogue(&tx, &merged, None)?;
         tx.execute("INSERT INTO catalogue_package_baselines(package_id,upstream_snapshot) VALUES (?1,?2) ON CONFLICT(package_id) DO UPDATE SET upstream_snapshot=excluded.upstream_snapshot", params![incoming.info().id, serde_json::to_string(incoming.snapshot())?])?;
+        if let Some(token) = receipt {
+            tx.execute("INSERT INTO catalogue_package_receipts(token,package_id,package_version) VALUES (?1,?2,?3)", params![token, incoming.info().id, incoming.info().version])?;
+        }
         tx.commit()?;
         Ok(report)
     }

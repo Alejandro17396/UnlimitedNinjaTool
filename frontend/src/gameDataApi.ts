@@ -219,7 +219,8 @@ export type Operation =
   | "ARCHIVE"
   | "UNARCHIVE"
   | "DELETE"
-  | "RESTORE_BACKUP";
+  | "RESTORE_BACKUP"
+  | "IMPORT_PACKAGE";
 export interface WriteOutcome {
   operation: Operation;
   content_id: string | null;
