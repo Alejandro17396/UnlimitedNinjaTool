@@ -37,4 +37,4 @@ was corrected before its passing rerun.
 
 Personal user data is excluded from tests; use the isolated debug profile in
 `node --test tools/statuses-desktop-smoke.mjs`. The ordinary release executable is
-rebuilt with `--features custom-protocol` for delivery. Manual user review is pending.
+rebuilt with `--features custom-protocol` for delivery. Manual user review passed on 2026-10-10; the user requested closure. Implementation commit: `dc34bc2`.

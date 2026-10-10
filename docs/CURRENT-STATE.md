@@ -1,17 +1,17 @@
 # Current state — start here
 
-**2026-10-10: all 104 status/help entries are searchable and editable.**
+**2026-10-10: all 104 status/help entries are searchable and editable; manually accepted and closed.**
 Help-only originals such as Attack Reduction now appear in GDM; edits keep their
 existing identity and image without inferred mechanics. Native search/edit/restart
 verification passed. See the help-only status editing report for validation.
 
-**2026-10-10: editing original statuses enabled; manual user review pending.**
+**2026-10-10: editing original statuses enabled; manually accepted and closed.**
 Existing GDM states can now be edited with their current description/image preloaded.
 Status IDs remain immutable and original mechanics/control functions are preserved.
 Original deletion and removal-policy unification are deferred at the user's request.
 See [original editing and validation](reports/2026-10-10-original-status-editing.md). Earlier unrelated EN/ES changes stay outside this commit.
 
-**2026-10-10: custom status registration implemented; manual user review pending.**
+**2026-10-10: custom status registration implemented; manually accepted and closed.**
 Game Data Manager has a Statuses tab for descriptive custom states: name, aliases,
 description, icon, default percentage and removal policy. Ninja/Equipment/Accessories
 drafts can reference them; library help uses explicit source strength or the default.

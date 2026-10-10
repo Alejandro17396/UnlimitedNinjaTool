@@ -27,7 +27,7 @@ mechanics registry has no numeric default (Strong State and Untreatment State), 
 silently changing their mechanical defaults on a description/image edit. Unedited
 original help is left intact. Catalogue backups,
 revision checks, package merge behaviour and user-data isolation use the existing GDM
-transaction path. Manual user acceptance is pending.
+transaction path. Manually accepted by the user on 2026-10-10; this follow-up is closed.
 
 Validation covers all 56 original registrations, preservation of mechanics/control,
 immutable IDs, name conflicts, icon retention/removal and stale revisions; persistence
