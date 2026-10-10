@@ -23,6 +23,7 @@ fn draft() -> StatusDraft {
         default_magnitude: Some(30.0),
         removal_policy: Some(RemovalPolicy::Cleansable),
         icon: None,
+        builtin_icon: None,
     }
 }
 fn apply(d: &StatusDraft, s: &StoredCatalogue) -> StoredCatalogue {
@@ -78,7 +79,7 @@ fn creates_descriptive_status_with_default_and_explicit_override() {
 }
 
 #[test]
-fn edits_and_deletes_only_custom_states_with_revision_lock() {
+fn edits_custom_states_with_revision_lock_and_keeps_original_deletion_blocked() {
     let s = with_status();
     let mut d = draft();
     d.base_revision = s.revision;
@@ -108,10 +109,87 @@ fn edits_and_deletes_only_custom_states_with_revision_lock() {
             .code,
         "STATUS_READ_ONLY"
     );
-    d.base_revision = s.revision;
-    d.target_id = Some("status:seal".into());
-    d.id = "status:seal".into();
-    assert_eq!(plan_save(&d, &s).unwrap_err().code, "STATUS_READ_ONLY");
+}
+fn original_draft(s: &StoredCatalogue, id: &str) -> StatusDraft {
+    let e = list(s).unwrap().into_iter().find(|e| e.id == id).unwrap();
+    StatusDraft {
+        base_revision: s.revision,
+        target_id: Some(e.id.clone()),
+        id: e.id,
+        name: e.name,
+        description: e.description,
+        category: e.category,
+        aliases: e.aliases,
+        default_magnitude: e.default_magnitude,
+        removal_policy: e.removal_policy,
+        icon: e.icon.map(|asset| MediaSource::Registered { asset }),
+        builtin_icon: e.builtin_icon,
+    }
+}
+
+#[test]
+fn every_original_can_be_edited_without_losing_its_rules_or_original_image() {
+    let s = stored();
+    let before = mechanics::parse_stats(&s.stats_json).unwrap();
+    for original in &before.statuses {
+        let d = original_draft(&s, &original.id);
+        assert!(!d.description.is_empty(), "{}", d.id);
+        let p = plan_save(&d, &s).unwrap_or_else(|e| panic!("{}: {e:?}", d.id));
+        let after = p.catalogue.snapshot().stats.status(&d.id).unwrap();
+        assert_eq!(
+            serde_json::to_value(&after.mechanics).unwrap(),
+            serde_json::to_value(&original.mechanics).unwrap()
+        );
+        assert_eq!(after.control_function, original.control_function);
+        assert_eq!(after.default_magnitude, original.default_magnitude);
+        assert_eq!(after.removal_policy, original.removal_policy);
+        assert_eq!(after.help.as_ref().unwrap().builtin_icon, d.builtin_icon);
+        let saved = StoredCatalogue::from(&p.catalogue);
+        let e = list(&saved)
+            .unwrap()
+            .into_iter()
+            .find(|e| e.id == d.id)
+            .unwrap();
+        assert!(!e.custom && e.edited);
+    }
+}
+
+#[test]
+fn original_edits_enforce_identity_conflicts_revisions_and_icon_validation() {
+    let s = stored();
+    let mut d = original_draft(&s, "status:seal");
+    d.default_magnitude = Some(45.0);
+    d.description = "Edited original: {value}%.".into();
+    let saved = apply(&d, &s);
+    assert_eq!(
+        mechanics::parse_stats(&saved.stats_json)
+            .unwrap()
+            .status(&d.id)
+            .unwrap()
+            .default_magnitude,
+        Some(45.0)
+    );
+    assert_eq!(plan_save(&d, &saved).unwrap_err().code, "STALE_REVISION");
+    d.id = "status:freeze".into();
+    assert_eq!(plan_save(&d, &s).unwrap_err().code, "INVALID");
+    d = original_draft(&s, "status:seal");
+    d.name = "Stun".into();
+    assert_eq!(plan_save(&d, &s).unwrap_err().code, "STATUS_NAME_CONFLICT");
+    d = original_draft(&s, "status:seal");
+    d.builtin_icon = Some("arbitrary.png".into());
+    assert_eq!(plan_save(&d, &s).unwrap_err().code, "INVALID");
+    d = original_draft(&s, "status:seal");
+    d.builtin_icon = None;
+    let saved = apply(&d, &s);
+    assert!(
+        list(&saved)
+            .unwrap()
+            .into_iter()
+            .find(|e| e.id == d.id)
+            .unwrap()
+            .builtin_icon
+            .is_none()
+    );
 }
 
 #[test]

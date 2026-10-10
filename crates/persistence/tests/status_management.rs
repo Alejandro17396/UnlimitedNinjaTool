@@ -2,6 +2,77 @@ use application::{AppResult, catalogue::*, desktop::reference_catalogue, status_
 use persistence::SqliteCatalogue;
 
 #[test]
+fn edited_original_help_survives_restart_and_backup_restoration() -> AppResult<()> {
+    let dir = tempfile::tempdir()?;
+    let path = dir.path().join("catalogue.sqlite");
+    let mut repo = SqliteCatalogue::open(&path)?;
+    import_catalogue(&mut repo, &reference_catalogue()?)?;
+    let stored = repo.stored_catalogue()?.unwrap();
+    let original = list(&stored)?
+        .into_iter()
+        .find(|s| s.id == "status:seal")
+        .unwrap();
+    let before = repo.backup_with_reason(dir.path(), "edit")?;
+    let draft = StatusDraft {
+        base_revision: stored.revision,
+        target_id: Some(original.id.clone()),
+        id: original.id.clone(),
+        name: original.name,
+        description: "Edited Seal: {value}%.".into(),
+        category: original.category,
+        aliases: original.aliases,
+        default_magnitude: Some(45.0),
+        removal_policy: original.removal_policy,
+        icon: None,
+        builtin_icon: original.builtin_icon.clone(),
+    };
+    let plan = plan_save(&draft, &stored).unwrap();
+    repo.write_runtime(plan.expected_revision, &plan.catalogue, &plan.states)?;
+    let edited = repo.backup_with_reason(dir.path(), "edit")?;
+    drop(repo);
+    let mut repo = SqliteCatalogue::open(&path)?;
+    let check = |repo: &SqliteCatalogue| -> AppResult<()> {
+        let stored = repo.stored_catalogue()?.unwrap();
+        let e = list(&stored)?
+            .into_iter()
+            .find(|s| s.id == draft.id)
+            .unwrap();
+        assert!(!e.custom && e.edited);
+        assert_eq!(e.description, draft.description);
+        assert_eq!(e.builtin_icon, original.builtin_icon);
+        assert_eq!(e.default_magnitude, Some(45.0));
+        assert_eq!(
+            stored
+                .validate()?
+                .snapshot()
+                .stats
+                .status(&draft.id)
+                .unwrap()
+                .control_function,
+            reference_catalogue()?
+                .snapshot()
+                .stats
+                .status(&draft.id)
+                .unwrap()
+                .control_function
+        );
+        Ok(())
+    };
+    check(&repo)?;
+    repo.restore_from(&before, dir.path())?;
+    assert!(
+        !list(&repo.stored_catalogue()?.unwrap())?
+            .into_iter()
+            .find(|s| s.id == draft.id)
+            .unwrap()
+            .edited
+    );
+    repo.restore_from(&edited, dir.path())?;
+    check(&repo)?;
+    Ok(())
+}
+
+#[test]
 fn statuses_survive_restart_edits_deletion_and_both_backup_restores() -> AppResult<()> {
     let dir = tempfile::tempdir()?;
     let path = dir.path().join("catalogue.sqlite");
@@ -20,6 +91,7 @@ fn statuses_survive_restart_edits_deletion_and_both_backup_restores() -> AppResu
         default_magnitude: Some(30.0),
         removal_policy: None,
         icon: None,
+        builtin_icon: None,
     };
     let plan = plan_save(&draft, &stored).unwrap();
     repo.write_runtime(plan.expected_revision, &plan.catalogue, &plan.states)?;

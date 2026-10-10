@@ -1,5 +1,5 @@
-//! Custom status identities and help, stored in the catalogue and applied by the normal GDM
-//! transaction. These definitions deliberately carry no inferred combat mechanics.
+//! Status identity/help edits stored by normal GDM transactions. Original mechanics are
+//! preserved; new custom definitions deliberately carry no inferred combat mechanics.
 use crate::catalogue_apply::Operation;
 use crate::{
     AppResult,
@@ -14,6 +14,29 @@ use std::collections::BTreeSet;
 
 pub const CUSTOM_PREFIX: &str = "status:custom_";
 const BUILTIN_HELP: &str = include_str!("../../../frontend/src/status-help/catalogue.json");
+const HELP_BINDINGS: &str = include_str!("../../../frontend/src/status-help/cc-mechanics.json");
+
+fn help_id(id: &str) -> String {
+    let bindings: Value = serde_json::from_str(HELP_BINDINGS).expect("embedded help bindings");
+    bindings[id]["help_id"].as_str().unwrap_or(id).into()
+}
+fn builtin_help(id: &str) -> Option<Value> {
+    let help: Value = serde_json::from_str(BUILTIN_HELP).expect("embedded status help");
+    let identity = help_id(id);
+    help["definitions"]
+        .as_array()?
+        .iter()
+        .find(|h| h["id"] == identity)
+        .cloned()
+}
+fn category(help: &Value) -> String {
+    match help["category"].as_str() {
+        Some("Crowd control") => "CONTROL",
+        Some("Buff" | "Protection") => "BUFF",
+        _ => "DEBUFF",
+    }
+    .into()
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -29,6 +52,8 @@ pub struct StatusDraft {
     pub removal_policy: Option<RemovalPolicy>,
     /// Null removes the icon. A registered source must already belong to this catalogue.
     pub icon: Option<MediaSource>,
+    #[serde(default)]
+    pub builtin_icon: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -42,6 +67,8 @@ pub struct StatusEntry {
     pub removal_policy: Option<RemovalPolicy>,
     pub icon: Option<AssetDefinition>,
     pub custom: bool,
+    pub edited: bool,
+    pub builtin_icon: Option<String>,
 }
 
 fn custom(s: &StatusDefinition) -> bool {
@@ -53,29 +80,69 @@ pub fn list(stored: &StoredCatalogue) -> AppResult<Vec<StatusEntry>> {
     let mut entries: Vec<_> = stats
         .statuses
         .iter()
-        .map(|s| StatusEntry {
-            id: s.id.clone(),
-            name: s.display_name.clone(),
-            aliases: s.aliases.clone(),
-            default_magnitude: s.default_magnitude,
-            removal_policy: s.removal_policy,
-            category: s
-                .help
-                .as_ref()
-                .map(|h| h.category.clone())
-                .unwrap_or_default(),
-            description: s
-                .help
-                .as_ref()
-                .map(|h| h.description.clone())
-                .unwrap_or_default(),
-            icon: s
-                .help
-                .as_ref()
-                .and_then(|h| h.icon_asset_id.as_ref())
-                .and_then(|id| stored.assets.assets.iter().find(|a| &a.id == id))
-                .cloned(),
-            custom: custom(s),
+        .map(|s| {
+            let builtin = builtin_help(&s.id);
+            let mut aliases = s.aliases.clone();
+            if s.help.is_none() {
+                if let Some(help) = &builtin {
+                    aliases.extend(
+                        help["aliases"]
+                            .as_array()
+                            .into_iter()
+                            .flatten()
+                            .filter_map(Value::as_str)
+                            .map(str::to_owned),
+                    );
+                    if let Some(name) = help["name"].as_str() {
+                        aliases.push(name.into());
+                    }
+                }
+                aliases.sort();
+                aliases.dedup();
+            }
+            StatusEntry {
+                id: s.id.clone(),
+                name: s.display_name.clone(),
+                aliases,
+                default_magnitude: s.default_magnitude,
+                removal_policy: s.removal_policy,
+                category: s
+                    .help
+                    .as_ref()
+                    .map(|h| h.category.clone())
+                    .unwrap_or_else(|| {
+                        builtin
+                            .as_ref()
+                            .map(category)
+                            .unwrap_or_else(|| "DEBUFF".into())
+                    }),
+                description: s
+                    .help
+                    .as_ref()
+                    .map(|h| h.description.clone())
+                    .unwrap_or_else(|| {
+                        builtin
+                            .as_ref()
+                            .and_then(|h| h["description"].as_str())
+                            .unwrap_or("")
+                            .into()
+                    }),
+                icon: s
+                    .help
+                    .as_ref()
+                    .and_then(|h| h.icon_asset_id.as_ref())
+                    .and_then(|id| stored.assets.assets.iter().find(|a| &a.id == id))
+                    .cloned(),
+                custom: custom(s),
+                edited: s.help.is_some(),
+                builtin_icon: match &s.help {
+                    Some(h) => h.builtin_icon.clone(),
+                    None => builtin
+                        .as_ref()
+                        .and_then(|h| h["icon"].as_str())
+                        .map(str::to_owned),
+                },
+            }
         })
         .collect();
     entries.sort_by(|a, b| a.name.cmp(&b.name).then(a.id.cmp(&b.id)));
@@ -102,6 +169,14 @@ pub fn validate_help_assets(stats: &StatCatalogue, assets: &AssetManifest) -> Ap
         }
     }
     for s in &stats.statuses {
+        if let Some(icon) = s.help.as_ref().and_then(|h| h.builtin_icon.as_ref())
+            && builtin_help(&s.id)
+                .as_ref()
+                .and_then(|h| h["icon"].as_str())
+                != Some(icon.as_str())
+        {
+            return Err("Unknown original status icon".into());
+        }
         if let Some(help) = &s.help
             && (!["BUFF", "DEBUFF", "CONTROL"].contains(&help.category.as_str())
                 || help.description.trim().is_empty())
@@ -139,7 +214,7 @@ fn ensure_custom(stats: &StatCatalogue, id: &str) -> Result<(), WriteRefusal> {
     if !custom(s) {
         return Err(refusal(
             "STATUS_READ_ONLY",
-            "Original statuses are read-only",
+            "Original statuses cannot be deleted",
         ));
     }
     Ok(())
@@ -147,10 +222,11 @@ fn ensure_custom(stats: &StatCatalogue, id: &str) -> Result<(), WriteRefusal> {
 
 fn validate_names(draft: &StatusDraft, stats: &StatCatalogue) -> Result<Vec<String>, WriteRefusal> {
     let slug = draft.id.strip_prefix(CUSTOM_PREFIX).unwrap_or("");
-    if slug.is_empty()
-        || !slug
-            .bytes()
-            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_')
+    if draft.target_id.is_none()
+        && (slug.is_empty()
+            || !slug
+                .bytes()
+                .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_'))
     {
         return Err(refusal(
             "INVALID",
@@ -186,6 +262,13 @@ fn validate_names(draft: &StatusDraft, stats: &StatCatalogue) -> Result<Vec<Stri
         .as_array()
         .expect("embedded definitions")
     {
+        if draft
+            .target_id
+            .as_ref()
+            .is_some_and(|id| s["id"] == help_id(id))
+        {
+            continue;
+        }
         for name in std::iter::once(s["name"].as_str())
             .chain(std::iter::once(s["id"].as_str()))
             .chain(
@@ -236,7 +319,9 @@ fn normalized_name(name: &str) -> String {
 pub fn plan_save(draft: &StatusDraft, stored: &StoredCatalogue) -> Result<WritePlan, WriteRefusal> {
     let mut stats = read(stored, draft.base_revision)?;
     let operation = if let Some(target) = &draft.target_id {
-        ensure_custom(&stats, target)?;
+        if !stats.statuses.iter().any(|s| &s.id == target) {
+            return Err(refusal("NOT_FOUND", "Status not found"));
+        }
         if target != &draft.id {
             return Err(refusal("INVALID", "A saved status ID cannot change"));
         }
@@ -245,6 +330,15 @@ pub fn plan_save(draft: &StatusDraft, stored: &StoredCatalogue) -> Result<WriteP
         Operation::Create
     };
     let aliases = validate_names(draft, &stats)?;
+    if let Some(icon) = &draft.builtin_icon
+        && (draft.icon.is_some()
+            || builtin_help(&draft.id)
+                .as_ref()
+                .and_then(|h| h["icon"].as_str())
+                != Some(icon.as_str()))
+    {
+        return Err(refusal("INVALID", "Invalid original status icon"));
+    }
     let mut next = stored.clone();
     let mut staged = vec![];
     let icon = if let Some(source) = &draft.icon {
@@ -302,12 +396,22 @@ pub fn plan_save(draft: &StatusDraft, stored: &StoredCatalogue) -> Result<WriteP
         aliases,
         default_magnitude: draft.default_magnitude,
         removal_policy: draft.removal_policy,
-        mechanics: vec![],
-        control_function: None,
+        mechanics: stats
+            .statuses
+            .iter()
+            .find(|s| s.id == draft.id)
+            .map(|s| s.mechanics.clone())
+            .unwrap_or_default(),
+        control_function: stats
+            .statuses
+            .iter()
+            .find(|s| s.id == draft.id)
+            .and_then(|s| s.control_function),
         help: Some(StatusHelp {
             category: draft.category.clone(),
             description: draft.description.trim().into(),
             icon_asset_id: icon,
+            builtin_icon: draft.builtin_icon.clone(),
         }),
     };
     if let Some(old) = stats.statuses.iter_mut().find(|s| s.id == draft.id) {

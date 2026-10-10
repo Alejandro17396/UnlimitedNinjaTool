@@ -104,6 +104,195 @@ const invoke = (page, command, args = {}) =>
   );
 
 test(
+  "edit a bundled state without creating a new state, retain rules/image and restore",
+  { timeout: 180_000 },
+  async () => {
+    const data = join(suite, "original-profile");
+    let app = await start(data, "original-states");
+    const rows = (value) => {
+      if (!value || typeof value !== "object") return [];
+      return [
+        ...(value.status_help?.status_id === "status:seal" ? [value] : []),
+        ...Object.values(value).flatMap(rows),
+      ];
+    };
+    try {
+      let page = app.page;
+      await page.setViewportSize({ width: 1280, height: 900 });
+      const beforeUserData = await readFile(join(data, "user-data.sqlite"));
+      assert.equal(
+        (await invoke(page, "list_game_data_statuses")).filter((e) => e.custom)
+          .length,
+        0,
+      );
+      const refs = await invoke(page, "game_data_status_references", {
+        id: "status:seal",
+      });
+      let source, beforeRows;
+      for (const candidate of refs.filter((r) => r.id.startsWith("ninja:"))) {
+        const detail = await invoke(page, "get_ninja", { id: candidate.id });
+        const found = rows(detail.player);
+        if (found.length) {
+          source = candidate;
+          beforeRows = found;
+          break;
+        }
+      }
+      assert.ok(source, "Existing Ninja must reference Seal");
+      await page
+        .getByRole("button", { name: "Manage Game Data", exact: true })
+        .click();
+      await page
+        .getByRole("button", { name: "Enable data editing", exact: true })
+        .click();
+      await page
+        .getByRole("button", {
+          name: "I understand, enable data editing",
+          exact: true,
+        })
+        .click();
+      await page.getByRole("tab", { name: "Statuses", exact: true }).click();
+      await page.getByLabel("Search statuses", { exact: true }).fill("Seal");
+      await page
+        .locator(".gdm-status-list")
+        .getByRole("button", { name: /^Seal/ })
+        .click();
+      assert.equal(
+        await page
+          .getByRole("button", { name: "Delete status", exact: true })
+          .count(),
+        0,
+      );
+      await page
+        .getByRole("button", { name: "Edit status", exact: true })
+        .click();
+      await expect(page.getByLabel("Status ID", { exact: true })).toHaveValue(
+        "status:seal",
+      );
+      await expect(
+        page.getByRole("textbox", { name: "Description", exact: true }),
+      ).not.toHaveValue("");
+      const preview = page.getByRole("complementary", { name: "Help preview" });
+      await expect
+        .poll(() => preview.locator("img").evaluate((img) => img.naturalWidth))
+        .toBeGreaterThan(0);
+      await page
+        .getByLabel("Status name", { exact: true })
+        .fill("Seal reviewed");
+      await page
+        .getByRole("textbox", { name: "Description", exact: true })
+        .fill("Edited original help: {value}%.");
+      await page.getByLabel("Default strength (%)", { exact: true }).fill("45");
+      await page
+        .getByRole("button", { name: "Validate status", exact: true })
+        .click();
+      await page
+        .getByRole("button", { name: "Apply status", exact: true })
+        .click();
+      await page
+        .getByRole("alertdialog")
+        .getByRole("button", { name: "Apply status", exact: true })
+        .click();
+      await expect(page.getByTestId("write-success")).toBeVisible();
+      const backup = (await invoke(page, "list_catalogue_backups")).find(
+        (b) => b.reason === "edit",
+      ).file_name;
+      const entries = await invoke(page, "list_game_data_statuses");
+      const edited = entries.find((e) => e.id === "status:seal");
+      assert.equal(entries.filter((e) => e.custom).length, 0);
+      assert.equal(edited.custom, false);
+      assert.equal(edited.edited, true);
+      assert.ok(edited.builtin_icon);
+      const afterRows = rows(
+        (await invoke(page, "get_ninja", { id: source.id })).player,
+      );
+      assert.deepEqual(
+        afterRows.map((r) => r.cc_attempt),
+        beforeRows.map((r) => r.cc_attempt),
+      );
+      assert.deepEqual(
+        afterRows.map((r) => r.status_help),
+        beforeRows.map((r) => r.status_help),
+      );
+      await app.close();
+      app = await start(data, "original-states");
+      page = app.page;
+      await page.getByRole("searchbox").fill(source.name);
+      await page
+        .locator(".entity-list")
+        .getByRole("button", {
+          name: new RegExp(source.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
+        })
+        .click();
+      await page
+        .getByRole("tab", { name: "Structured Effects", exact: true })
+        .click();
+      await page
+        .getByRole("combobox", { name: "Rows per page", exact: true })
+        .selectOption("50");
+      const target = page.getByRole("button", {
+        name: "Seal reviewed",
+        exact: true,
+      });
+      for (let n = 0; (await target.count()) === 0 && n < 10; n++)
+        await page.getByRole("button", { name: "Next", exact: true }).click();
+      await target.first().hover();
+      const magnitude = afterRows[0].status_help.magnitude ?? 45;
+      await expect(page.getByRole("tooltip")).toContainText(
+        `Edited original help: ${magnitude}%.`,
+      );
+      await expect
+        .poll(() =>
+          page
+            .getByRole("tooltip")
+            .locator("img")
+            .evaluate((img) => img.naturalWidth),
+        )
+        .toBeGreaterThan(0);
+      await page.screenshot({
+        path: join(suite, "original-status-tooltip.png"),
+      });
+      assert.deepEqual(
+        await readFile(join(data, "user-data.sqlite")),
+        beforeUserData,
+      );
+      const restored = await invoke(page, "restore_catalogue_backup", {
+        fileName: backup,
+        expectedRevision: (await invoke(page, "get_catalogue_revision"))
+          .revision,
+      });
+      assert.ok(restored.outcome);
+      const original = (await invoke(page, "list_game_data_statuses")).find(
+        (e) => e.id === "status:seal",
+      );
+      assert.equal(original.edited, false);
+      assert.equal(original.name, "Seal");
+      assert.deepEqual(
+        await readFile(join(data, "user-data.sqlite")),
+        beforeUserData,
+      );
+      assert.deepEqual(app.errors, []);
+      await writeFile(
+        join(suite, "original-verification.json"),
+        JSON.stringify(
+          {
+            edited,
+            source,
+            ccPreserved: true,
+            userDataUnchanged: true,
+            restored: true,
+          },
+          null,
+          2,
+        ),
+      );
+    } finally {
+      await app.close().catch(() => undefined);
+    }
+  },
+);
+
+test(
   "custom states: UI authoring, native icons, content references, help, restart and restore",
   { timeout: 240_000 },
   async () => {

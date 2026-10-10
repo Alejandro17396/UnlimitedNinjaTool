@@ -63,6 +63,9 @@ pub struct StatusHelp {
     pub category: String,
     pub description: String,
     pub icon_asset_id: Option<crate::AssetId>,
+    /// Original contextual-help image, retained without importing a duplicate asset.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub builtin_icon: Option<String>,
 }
 
 /// Composition separates status identity from reusable mechanics. A missing magnitude

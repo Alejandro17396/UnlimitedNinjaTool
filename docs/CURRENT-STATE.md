@@ -1,5 +1,11 @@
 # Current state — start here
 
+**2026-10-10: editing original statuses enabled; manual user review pending.**
+Existing GDM states can now be edited with their current description/image preloaded.
+Status IDs remain immutable and original mechanics/control functions are preserved.
+Original deletion and removal-policy unification are deferred at the user's request.
+See [original editing and validation](reports/2026-10-10-original-status-editing.md). Earlier unrelated EN/ES changes stay outside this commit.
+
 **2026-10-10: custom status registration implemented; manual user review pending.**
 Game Data Manager has a Statuses tab for descriptive custom states: name, aliases,
 description, icon, default percentage and removal policy. Ninja/Equipment/Accessories

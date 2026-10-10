@@ -5,6 +5,7 @@ import passiveExclusions from "./passive-stat-exclusions.json";
 import ccMechanics from "./cc-mechanics.json";
 
 export interface HelpDefinition {
+  edited?: boolean;
   controlFunction?: "TURN_LOSS" | "FORCE_NORMAL" | "SELF_ATTACK";
   id: string;
   name: string;
@@ -97,16 +98,51 @@ const builtinById = new Map(byId);
 let version = 0;
 const listeners = new Set<() => void>();
 export function setCustomHelpDefinitions(definitions: HelpDefinition[]) {
-  helpDefinitions = [...builtinDefinitions, ...definitions];
+  const bindings = ccMechanics as Record<string, { help_id: string }>;
+  const overrides = new Map(
+    definitions.map((d) => [bindings[d.id]?.help_id ?? d.id, d]),
+  );
+  const originals = new Set(builtinDefinitions.map((d) => d.id));
+  helpDefinitions = [
+    ...builtinDefinitions.map((base) => {
+      const override = overrides.get(base.id);
+      return override
+        ? {
+            ...base,
+            ...override,
+            id: base.id,
+            defaultMagnitude:
+              override.defaultMagnitude ?? base.defaultMagnitude,
+            partialDescription:
+              override.description === base.description
+                ? base.partialDescription
+                : undefined,
+          }
+        : base;
+    }),
+    ...definitions.filter(
+      (d) => !originals.has(bindings[d.id]?.help_id ?? d.id),
+    ),
+  ];
   byId.clear();
-  for (const [id, d] of builtinById) byId.set(id, d);
-  for (const d of definitions) byId.set(d.id, d);
+  const resolved = new Map(helpDefinitions.map((d) => [d.id, d]));
+  for (const [id, d] of builtinById)
+    byId.set(id, {
+      ...(resolved.get(d.id) ?? d),
+      controlFunction: d.controlFunction,
+    });
+  for (const d of definitions)
+    byId.set(d.id, {
+      ...(resolved.get(bindings[d.id]?.help_id ?? d.id) ?? d),
+      controlFunction: byId.get(d.id)?.controlFunction ?? d.controlFunction,
+    });
   aliases = helpDefinitions.flatMap((definition) =>
     definition.aliases.map((alias) => ({
       definition,
       pattern: expression(alias),
     })),
   );
+  rebuildScoped();
   version++;
   listeners.forEach((listener) => listener());
 }
@@ -123,15 +159,19 @@ export function useStatusHelpVersion() {
     () => 0,
   );
 }
-const scoped = new Map(
-  sourceBindings.map((b) => [
-    b.text,
-    b.bindings.flatMap(({ alias, id }) => {
-      const definition = byId.get(id);
-      return definition ? [{ definition, pattern: expression(alias) }] : [];
-    }),
-  ]),
-);
+let scoped: Map<string, { definition: HelpDefinition; pattern: RegExp }[]>;
+function rebuildScoped() {
+  scoped = new Map(
+    sourceBindings.map((b) => [
+      b.text,
+      b.bindings.flatMap(({ alias, id }) => {
+        const definition = byId.get(id);
+        return definition ? [{ definition, pattern: expression(alias) }] : [];
+      }),
+    ]),
+  );
+}
+rebuildScoped();
 
 function parameters(text: string, mention: StatusMention): StatusMention {
   const left = text.slice(Math.max(0, mention.start - 220), mention.start);
@@ -268,7 +308,10 @@ export function recognizeStatuses(
 
 export function explainStatus(mention: StatusMention) {
   const d = mention.definition;
-  const value = mention.magnitude ?? d.defaultMagnitude;
+  const value =
+    mention.magnitude ??
+    d.defaultMagnitude ??
+    (d.edited ? builtinById.get(d.id)?.defaultMagnitude : undefined);
   let description = d.description;
   let magnitudeNote: string | undefined;
   if (d.partialDescription && value !== undefined && value < 100) {
@@ -297,7 +340,7 @@ export function explainStatus(mention: StatusMention) {
     }
   }
   if (
-    d.id.startsWith("status:custom_") &&
+    (d.id.startsWith("status:custom_") || d.edited) &&
     value !== undefined &&
     !magnitudeNote
   ) {

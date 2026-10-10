@@ -29,6 +29,7 @@ const en = {
   stRemoveIcon: "Remove icon",
   stPreview: "Help preview",
   stReadOnly: "Original status · read-only",
+  stOriginal: "Original status",
   stCustom: "Custom status",
   stSearch: "Search statuses",
   stHint:
@@ -95,6 +96,7 @@ const es: Record<keyof typeof en, string> = {
   stRemoveIcon: "Quitar icono",
   stPreview: "Vista previa de la ayuda",
   stReadOnly: "Estado original · solo lectura",
+  stOriginal: "Estado original",
   stCustom: "Estado personalizado",
   stSearch: "Buscar estados",
   stHint:

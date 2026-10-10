@@ -12,6 +12,7 @@ import {
   setCustomHelpDefinitions,
   recognizeStatuses,
   explainStatus,
+  getHelpDefinition,
 } from "./status-help/recognition";
 import {
   RuntimeStatusHelp,
@@ -204,11 +205,17 @@ it("requires editing and validation before applying and shows a percentage previ
   expect(await screen.findByRole("alert")).toHaveTextContent("server refusal");
 });
 
-it("keeps originals read-only and lists references that block custom deletion", async () => {
+it("allows original editing while keeping original deletion unavailable", async () => {
   mockPanel();
   vi.spyOn(statusManagementApi, "list").mockResolvedValue([
     entry,
-    { ...entry, id: "status:seal", name: "Seal", custom: false },
+    {
+      ...entry,
+      id: "status:seal",
+      name: "Seal",
+      custom: false,
+      builtin_icon: "seal-documented-1074299186251563100.png",
+    },
   ]);
   vi.spyOn(statusManagementApi, "references").mockResolvedValue([
     { id: "ninja:custom_test", name: "New Ninja" },
@@ -216,7 +223,16 @@ it("keeps originals read-only and lists references that block custom deletion", 
   render(<Panel />);
   const user = userEvent.setup();
   await user.click(await screen.findByRole("button", { name: /Seal/ }));
-  expect(screen.queryByRole("button", { name: "Edit status" })).toBeNull();
+  expect(screen.getByRole("button", { name: "Edit status" })).toBeEnabled();
+  expect(screen.queryByRole("button", { name: "Delete status" })).toBeNull();
+  await user.click(screen.getByRole("button", { name: "Edit status" }));
+  expect(screen.getByLabelText("Status ID")).toHaveValue("status:seal");
+  expect(screen.getByLabelText("Status ID")).toHaveAttribute("readonly");
+  expect(screen.getByLabelText("Description")).toHaveValue(entry.description);
+  expect(
+    screen.getByLabelText("Help preview").querySelector("img"),
+  ).not.toBeNull();
+  await user.click(screen.getByRole("button", { name: "Cancel" }));
   await user.click(screen.getByRole("button", { name: /Stormveil/ }));
   await user.click(screen.getByRole("button", { name: "Delete status" }));
   const dialog = await screen.findByRole("alertdialog");
@@ -224,6 +240,88 @@ it("keeps originals read-only and lists references that block custom deletion", 
   expect(
     within(dialog).getByRole("button", { name: "Delete status" }),
   ).toBeDisabled();
+});
+
+it("refreshes original text and typed help through canonical and guide identities", () => {
+  const original = getHelpDefinition("status:charm")!;
+  setCustomHelpDefinitions([
+    statusHelpDefinition({
+      ...entry,
+      id: "status:charm",
+      name: "Charm",
+      description: "Updated original {value}%.",
+      aliases: ["Charm"],
+      builtin_icon: original.icon,
+    }),
+  ]);
+  expect(
+    explainStatus(recognizeStatuses("Applies Charm.")[0]).description,
+  ).toBe("Updated original 30%.");
+  for (const id of ["status:charm", "guide:charm"]) {
+    expect(
+      explainStatus(
+        recognizeStatuses("Charm", {
+          reference: { status_id: id, magnitude: 45 },
+        })[0],
+      ).description,
+    ).toBe("Updated original 45%.");
+  }
+  expect(getHelpDefinition("status:charm")?.controlFunction).toBe(
+    original.controlFunction,
+  );
+  setCustomHelpDefinitions([
+    statusHelpDefinition({
+      ...entry,
+      id: "status:charm",
+      name: "Charm",
+      description: "Edited plain description.",
+    }),
+  ]);
+  expect(
+    explainStatus(
+      recognizeStatuses("Charm", {
+        reference: { status_id: "status:charm", magnitude: 0 },
+      })[0],
+    ).magnitudeNote,
+  ).toContain("0%");
+  setCustomHelpDefinitions([]);
+  expect(getHelpDefinition("status:charm")?.description).toBe(
+    original.description,
+  );
+  const text =
+    "Weaken Enemy Attack +20%\nAfter be attacked there has 40% chance to make a random enemy enter Weak State for 2 rounds";
+  setCustomHelpDefinitions([
+    statusHelpDefinition({
+      ...entry,
+      id: "status:weakened_state",
+      name: "Edited weakness",
+      aliases: [],
+      description: "Edited scoped help.",
+    }),
+  ]);
+  expect(
+    recognizeStatuses(text).some(
+      (m) => m.definition.description === "Edited scoped help.",
+    ),
+  ).toBe(true);
+  const strong = statusHelpDefinition({
+    ...entry,
+    id: "status:strong",
+    name: "Strong State",
+    description: "Edited strength: {value}%.",
+    default_magnitude: null,
+  });
+  expect(
+    explainStatus({ start: 0, end: 12, definition: strong }).description,
+  ).toBe("Edited strength: 20%.");
+  setCustomHelpDefinitions([strong]);
+  expect(
+    explainStatus(
+      recognizeStatuses("Strong State", {
+        reference: { status_id: "status:strong" },
+      })[0],
+    ).description,
+  ).toBe("Edited strength: 20%.");
 });
 
 it("offers status applications in the content form and preserves advanced fields", async () => {

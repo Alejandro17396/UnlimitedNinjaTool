@@ -94,7 +94,9 @@ APPLY_STATUS validates identity, positive duration and optional nonnegative magn
 ## Custom status help (2026-10-10)
 
 The stats document accepts optional `StatusDefinition.help` with `category`,
-`description` and optional `icon_asset_id`. Existing identity, aliases, removal policy
+`description`, optional `icon_asset_id` and optional `builtin_icon` for the retained
+original help image. Original status edits preserve their mechanics and control
+function. Existing identity, aliases, removal policy
 and `default_magnitude` fields remain the source of truth. `{value}` in help text uses
 the explicit application magnitude, including zero, or the default when absent.
 Custom statuses authored in GDM use stable `status:custom_` IDs and initially carry no

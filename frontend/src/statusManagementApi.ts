@@ -18,6 +18,8 @@ export interface StatusEntry {
   removal_policy: RemovalPolicy | null;
   icon: AssetDefinition | null;
   custom: boolean;
+  edited?: boolean;
+  builtin_icon?: string | null;
 }
 export interface StatusDraft {
   base_revision: number;
@@ -30,6 +32,7 @@ export interface StatusDraft {
   default_magnitude: number | null;
   removal_policy: RemovalPolicy | null;
   icon: MediaSource | null;
+  builtin_icon?: string | null;
 }
 export const statusManagementApi = {
   list: () => invoke<StatusEntry[]>("list_game_data_statuses"),

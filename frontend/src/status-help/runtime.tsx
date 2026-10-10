@@ -22,9 +22,10 @@ export function statusHelpDefinition(
     | "aliases"
     | "default_magnitude"
     | "removal_policy"
-  > & { icon?: StatusEntry["icon"] },
+  > & { icon?: StatusEntry["icon"]; builtin_icon?: string | null },
 ): HelpDefinition {
   return {
+    edited: true,
     id: entry.id,
     name: entry.name,
     category:
@@ -43,6 +44,7 @@ export function statusHelpDefinition(
     iconVariants: [],
     evidence: [],
     iconAssetId: entry.icon?.id,
+    icon: entry.builtin_icon ?? undefined,
   };
 }
 const refreshEvent = "status-help-catalogue-changed";
@@ -64,7 +66,7 @@ export function RuntimeStatusHelp({ children }: { children: ReactNode }) {
         const entries = await statusManagementApi.list();
         if (!live || current !== generation) return;
         setCustomHelpDefinitions(
-          entries.filter((e) => e.custom).map(statusHelpDefinition),
+          entries.filter((e) => e.custom || e.edited).map(statusHelpDefinition),
         );
         setError("");
         setReady(true);

@@ -3,6 +3,8 @@
 Implementation authorized on 2026-10-10. This delivers descriptive status authoring;
 registering a state does not invent mechanics or certify calculation support.
 Manual user acceptance remains pending.
+Follow-up: [original status editing](2026-10-10-original-status-editing.md) enables
+editing the existing registry entries; the earlier read-only limitation below is superseded.
 Feature branch: `codex/gdm-custom-statuses`; commit subject:
 `feat(game-data): register custom status help and defaults`.
 

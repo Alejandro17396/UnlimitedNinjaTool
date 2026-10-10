@@ -93,7 +93,7 @@ export function StatusesPanel({
       // The same bytes may be selected twice; do not discard the newly staged file.
       if (draft?.icon?.kind === "STAGED" && draft.icon.sha256 !== image.sha256)
         discard(draft);
-      change({ icon: stagedSource(image) });
+      change({ icon: stagedSource(image), builtin_icon: null });
     } catch (e) {
       setError(errorMessage(e));
     } finally {
@@ -162,7 +162,7 @@ export function StatusesPanel({
         icon: draft.icon?.kind === "REGISTERED" ? draft.icon.asset : null,
       })
     : active
-      ? active.custom
+      ? active.description
         ? statusHelpDefinition(active)
         : (getHelpDefinition(active.id) ??
           statusHelpDefinition({
@@ -246,7 +246,7 @@ export function StatusesPanel({
                     >
                       {e.name}
                       <small>
-                        {e.custom ? t("stCustom") : t("stReadOnly")}
+                        {e.custom ? t("stCustom") : t("stOriginal")}
                       </small>
                     </button>
                   </li>
@@ -256,14 +256,14 @@ export function StatusesPanel({
               <div>
                 <h3>{active.name}</h3>
                 <code>{active.id}</code>
-                <p>{active.custom ? t("stCustom") : t("stReadOnly")}</p>
+                <p>{active.custom ? t("stCustom") : t("stOriginal")}</p>
                 <p>
                   {t("stDefault")}:{" "}
                   {active.default_magnitude === null
                     ? t("stUnknown")
                     : `${active.default_magnitude}%`}
                 </p>
-                {active.custom && (
+                {
                   <>
                     <button
                       disabled={!editing || busy || !loaded}
@@ -282,19 +282,22 @@ export function StatusesPanel({
                           icon: active.icon
                             ? { kind: "REGISTERED", asset: active.icon }
                             : null,
+                          builtin_icon: active.builtin_icon ?? null,
                         });
                       }}
                     >
                       {t("stEdit")}
                     </button>
-                    <button
-                      disabled={!editing || busy || !loaded}
-                      onClick={() => void deleteStatus()}
-                    >
-                      {t("stDelete")}
-                    </button>
+                    {active.custom && (
+                      <button
+                        disabled={!editing || busy || !loaded}
+                        onClick={() => void deleteStatus()}
+                      >
+                        {t("stDelete")}
+                      </button>
+                    )}
                   </>
-                )}
+                }
               </div>
             )}
           </div>
@@ -422,12 +425,12 @@ export function StatusesPanel({
             <button type="button" onClick={() => void chooseIcon()}>
               {t("stChooseIcon")}
             </button>
-            {draft.icon && (
+            {(draft.icon || draft.builtin_icon) && (
               <button
                 type="button"
                 onClick={() => {
                   discard(draft);
-                  change({ icon: null });
+                  change({ icon: null, builtin_icon: null });
                 }}
               >
                 {t("stRemoveIcon")}
