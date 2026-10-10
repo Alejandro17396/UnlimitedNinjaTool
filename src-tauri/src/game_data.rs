@@ -464,6 +464,98 @@ fn file_name(path: &std::path::Path) -> String {
         .unwrap_or_default()
 }
 
+#[tauri::command]
+pub async fn list_game_data_statuses(
+    catalogue: tauri::State<'_, DesktopState>,
+) -> Result<Vec<application::status_management::StatusEntry>, ApiError> {
+    let catalogue = catalogue.inner().clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        let (stored, _) = read_stored(&catalogue, false)?;
+        application::status_management::list(&stored).map_err(ApiError::from_read)
+    })
+    .await
+    .map_err(ApiError::unavailable)?
+}
+
+#[tauri::command]
+pub async fn validate_game_data_status(
+    catalogue: tauri::State<'_, DesktopState>,
+    draft: application::status_management::StatusDraft,
+) -> Result<Option<WriteRefusal>, ApiError> {
+    let catalogue = catalogue.inner().clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        let (stored, _) = read_stored(&catalogue, false)?;
+        Ok(application::status_management::plan_save(&draft, &stored).err())
+    })
+    .await
+    .map_err(ApiError::unavailable)?
+}
+
+#[tauri::command]
+pub async fn save_game_data_status(
+    catalogue: tauri::State<'_, DesktopState>,
+    generators: tauri::State<'_, GeneratorState>,
+    paths: tauri::State<'_, DataPaths>,
+    staging: tauri::State<'_, StagingArea>,
+    draft: application::status_management::StatusDraft,
+) -> Result<WriteResponse, ApiError> {
+    let (catalogue, generators, staging) = (
+        catalogue.inner().clone(),
+        generators.inner().clone(),
+        staging.inner().clone(),
+    );
+    let paths = DataPaths::new(paths.data.as_ref());
+    tauri::async_runtime::spawn_blocking(move || {
+        run_write(&catalogue, &generators, &paths, &staging, |stored, _| {
+            Ok(application::status_management::plan_save(&draft, stored))
+        })
+    })
+    .await
+    .map_err(ApiError::unavailable)?
+}
+
+#[tauri::command]
+pub async fn game_data_status_references(
+    catalogue: tauri::State<'_, DesktopState>,
+    id: String,
+) -> Result<Vec<application::status_management::StatusReferenceEntry>, ApiError> {
+    let catalogue = catalogue.inner().clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        let (stored, _) = read_stored(&catalogue, false)?;
+        application::status_management::references(&stored, &id).map_err(ApiError::from_read)
+    })
+    .await
+    .map_err(ApiError::unavailable)?
+}
+
+#[tauri::command]
+pub async fn delete_game_data_status(
+    catalogue: tauri::State<'_, DesktopState>,
+    generators: tauri::State<'_, GeneratorState>,
+    paths: tauri::State<'_, DataPaths>,
+    staging: tauri::State<'_, StagingArea>,
+    id: String,
+    expected_revision: u64,
+) -> Result<WriteResponse, ApiError> {
+    let (catalogue, generators, staging) = (
+        catalogue.inner().clone(),
+        generators.inner().clone(),
+        staging.inner().clone(),
+    );
+    let paths = DataPaths::new(paths.data.as_ref());
+    tauri::async_runtime::spawn_blocking(move || {
+        run_write(&catalogue, &generators, &paths, &staging, |stored, _| {
+            Ok(application::status_management::plan_delete(
+                stored,
+                &id,
+                expected_revision,
+            ))
+        })
+    })
+    .await
+    .map_err(ApiError::unavailable)?
+}
+
 /// Every stored definition with its provenance and local state (archived ones included).
 #[tauri::command]
 pub async fn list_game_data_entries(

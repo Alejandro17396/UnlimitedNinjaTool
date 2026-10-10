@@ -37,6 +37,7 @@ import {
 } from "./libraryFilters";
 import { FormationBuilder } from "./FormationBuilder";
 import { GameDataManager, emptyGameDataSession } from "./GameDataManager";
+import { refreshStatusHelp } from "./status-help/runtime";
 import type { WriteOutcome } from "./gameDataApi";
 import { emptyFormationSession } from "./formationSession";
 import { NinjaBuilder, emptyNinjaSession } from "./NinjaBuilder";
@@ -487,6 +488,7 @@ export default function App() {
   // Views other than the Game Data Manager are not mounted while it writes, so they read the new
   // catalogue when they are opened; Rust refuses any Generator session of an older revision.
   const onCatalogueChanged = useCallback((_outcome: WriteOutcome) => {
+    refreshStatusHelp();
     setCatalogues((previous) => ({
       Ninjas: { ...previous.Ninjas, rows: undefined },
       Equipment: { ...previous.Equipment, rows: undefined },

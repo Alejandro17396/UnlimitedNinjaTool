@@ -91,6 +91,17 @@ SetBonus and PairBonus add optional nonblank display_text and typed editorial_no
 
 APPLY_STATUS validates identity, positive duration and optional nonnegative magnitude. DEAL_DAMAGE validates basis, nonnegative percentage coefficient and NORMAL/PIERCE category. CURRENT_HP means absolute current HP. Effects can record chance_scope PER_ACTIVATION/PER_TARGET. AFTER_ATTACK_ACTION requires ON_ATTACKED, PER_ATTACK_ACTION and requires_source_alive=true. AFTER_SKILL requires ON_SKILL. See ADR-020.
 
+## Custom status help (2026-10-10)
+
+The stats document accepts optional `StatusDefinition.help` with `category`,
+`description` and optional `icon_asset_id`. Existing identity, aliases, removal policy
+and `default_magnitude` fields remain the source of truth. `{value}` in help text uses
+the explicit application magnitude, including zero, or the default when absent.
+Custom statuses authored in GDM use stable `status:custom_` IDs and initially carry no
+mechanics or control function. APPLY_STATUS can reference them with calculation
+support NONE. Icons reference the existing asset manifest. No content schema bump or
+SQLite migration is required. See [status management](reports/2026-10-10-custom-status-management.md).
+
 ## M5B: build request/result (not catalogue content)
 
 The IPC request is `{loadout: {weapon, armor, headband, cloak, boots, belt}}`; each field is null or `{set_id, piece_id, stage}`. Unknown fields and invalid catalogue references/stages/slots are rejected. The application result includes equipped pieces, active_bonuses, summary, ledger, conditional_effects and raw engine data. Summary ledger_indices preserve provenance. No content schema version, pack version, SQL migration or saved-build schema changes. See ADR-021.

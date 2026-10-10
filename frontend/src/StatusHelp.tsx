@@ -12,9 +12,11 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { t } from "./i18n";
+import { assetUrl } from "./api";
 import {
   explainStatus,
   recognizeStatuses,
+  useStatusHelpVersion,
   type StatusMention,
   type StatusReference,
 } from "./status-help/recognition";
@@ -33,13 +35,25 @@ interface EmbeddedHelp {
 }
 const EmbeddedContext = createContext<EmbeddedHelp | null>(null);
 
-function HelpContent({ mention }: { mention: StatusMention }) {
+export function HelpContent({
+  mention,
+  iconSource,
+}: {
+  mention: StatusMention;
+  iconSource?: string;
+}) {
   const { definition } = mention;
   const explanation = explainStatus(mention);
   const [failed, setFailed] = useState(false);
-  useEffect(() => setFailed(false), [definition.icon]);
+  useEffect(
+    () => setFailed(false),
+    [definition.icon, definition.iconAssetId, iconSource],
+  );
   const src =
-    definition.icon && icons[`./status-help/icons/${definition.icon}`];
+    iconSource ??
+    (definition.iconAssetId
+      ? assetUrl(definition.iconAssetId)
+      : definition.icon && icons[`./status-help/icons/${definition.icon}`]);
   return (
     <>
       <div className="status-help-heading">
@@ -125,11 +139,12 @@ export function StatusText({
   effectRowId?: string;
 }) {
   const embedded = useContext(EmbeddedContext);
+  const registryVersion = useStatusHelpVersion();
   const instance = useId();
   const tooltipId = `${instance}-tooltip`;
   const mentions = useMemo(
     () => recognizeStatuses(text, { heading, reference, effectRowId }),
-    [text, heading, reference, effectRowId],
+    [text, heading, reference, effectRowId, registryVersion],
   );
   const [selection, setSelection] = useState<{
     mention: StatusMention;
@@ -159,7 +174,7 @@ export function StatusText({
   }, [instance]);
   useEffect(() => {
     setSelection(undefined);
-  }, [text, heading, reference, effectRowId]);
+  }, [text, heading, reference, effectRowId, registryVersion]);
 
   useLayoutEffect(() => {
     if (!selection || !tooltip.current) return;

@@ -262,6 +262,33 @@ export function newAction(
     : { type, mechanic_id: mechanic };
 }
 
+/** A descriptive application, independently editable from its source prose. */
+export function newStatusEffect(
+  document: JsonObject,
+  statusId: string,
+): JsonObject {
+  return {
+    id: newEffectId(document),
+    trigger: "ON_SKILL",
+    resolution_timing: "IMMEDIATE",
+    lifetime: { type: "TIMED", duration_rounds: 2 },
+    target: { side: "ENEMY", selection: "ALL" },
+    conditions: [],
+    actions: [
+      { type: "APPLY_STATUS", status_id: statusId, duration_rounds: 2 },
+    ],
+    calculation_support: "NONE",
+  };
+}
+export function isStatusApplication(effect: Json | undefined): boolean {
+  const actions = getAt(effect, ["actions"]);
+  return (
+    Array.isArray(actions) &&
+    actions.length === 1 &&
+    getAt(actions[0], ["type"]) === "APPLY_STATUS"
+  );
+}
+
 /** The stages of a set: the source stage, then each variant's (index into `variants`). */
 export function setStages(
   document: JsonObject,

@@ -1166,6 +1166,10 @@ pub fn audit(input: &AuditInput) -> AuditReport {
                 map.entry(&link.asset_id).or_default().push(link);
                 map
             });
+    let status_icons = stats
+        .as_ref()
+        .map(|(s, _)| crate::status_management::icon_ids(s))
+        .unwrap_or_default();
     for asset in &stored.assets.assets {
         let links = linked.get(&asset.id);
         let owner = links.and_then(|l| l.first()).map(|l| l.entity_id.0.clone());
@@ -1178,7 +1182,8 @@ pub fn audit(input: &AuditInput) -> AuditReport {
                 None => issue,
             }
         };
-        if links.is_none() {
+        let status_icon = status_icons.contains(&asset.id);
+        if links.is_none() && !status_icon {
             out.push(issue(
                 Severity::Warning,
                 "ASSET_UNUSED",

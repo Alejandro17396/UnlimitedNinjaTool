@@ -11,7 +11,10 @@ import {
   isObject,
   newAction,
   newStaticEffect,
+  newStatusEffect,
+  isStatusApplication,
   setStages,
+  setAt,
   type EffectSite,
   type Json,
   type JsonObject,
@@ -19,6 +22,8 @@ import {
 } from "./draftDocument";
 import type { DraftKind, DraftMode, DraftVocabulary } from "./gameDataApi";
 import { t, tf, type MessageKey } from "./i18n";
+import { st } from "./statusManagementText";
+import { StatusText } from "./StatusHelp";
 
 export interface FormContext {
   document: JsonObject;
@@ -437,7 +442,9 @@ function EffectsEditor({ ctx, site }: { ctx: FormContext; site: EffectSite }) {
       {effects.length === 0 && <p className="muted">{t("gdEffectNone")}</p>}
       {effects.map((effect, i) => {
         const reasons = advancedReasons(effect);
-        return reasons.length === 0 ? (
+        return isStatusApplication(effect) ? (
+          <StatusApplicationEditor key={i} ctx={ctx} path={[...site.path, i]} />
+        ) : reasons.length === 0 ? (
           <SimpleEffect key={i} ctx={ctx} path={[...site.path, i]} />
         ) : (
           <AdvancedEffect key={i} effect={effect} reasons={reasons} />
@@ -454,7 +461,119 @@ function EffectsEditor({ ctx, site }: { ctx: FormContext; site: EffectSite }) {
       >
         {t("gdEffectAdd")}
       </button>
+      <button
+        type="button"
+        disabled={!ctx.vocabulary?.statuses.length}
+        onClick={() =>
+          ctx.set(
+            [...site.path, effects.length],
+            newStatusEffect(
+              ctx.document,
+              ctx.vocabulary?.statuses[0]?.id ?? "",
+            ),
+          )
+        }
+      >
+        {st("stApplyAction")}
+      </button>
     </section>
+  );
+}
+
+function StatusApplicationEditor({
+  ctx,
+  path,
+}: {
+  ctx: FormContext;
+  path: Path;
+}) {
+  const action = [...path, "actions", 0];
+  const statusId = asText(getAt(ctx.document, [...action, "status_id"]));
+  const name =
+    ctx.vocabulary?.statuses.find((s) => s.id === statusId)?.label ?? statusId;
+  const magnitude = getAt(ctx.document, [...action, "magnitude"]);
+  return (
+    <div className="gdf-effect" data-testid="status-application-editor">
+      <code>{asText(getAt(ctx.document, [...path, "id"]))}</code>
+      <p className="muted">{st("stEffectHint")}</p>
+      <div className="gdf-grid">
+        <SelectInput
+          name={st("stStatus")}
+          ctx={ctx}
+          path={[...action, "status_id"]}
+          options={choices(ctx.vocabulary?.statuses)}
+        />
+        <NumberInput
+          name={st("stSourceStrength")}
+          ctx={ctx}
+          path={[...action, "magnitude"]}
+          optional
+        />
+        <NumberInput
+          name={st("stDuration")}
+          ctx={{
+            ...ctx,
+            set: (at, value) => {
+              if (typeof value === "number") {
+                // Both declarations describe this single status application's duration.
+                const doc = setAt(ctx.document, at, value);
+                const updated = getAt(doc, path);
+                if (isObject(updated))
+                  ctx.set(path, {
+                    ...updated,
+                    lifetime: { type: "TIMED", duration_rounds: value },
+                  });
+              }
+            },
+          }}
+          path={[...action, "duration_rounds"]}
+          integer
+        />
+        <SelectInput
+          name={st("stTrigger")}
+          ctx={ctx}
+          path={[...path, "trigger"]}
+          options={codes(ctx.vocabulary?.triggers)}
+        />
+        <SelectInput
+          name={st("stSide")}
+          ctx={ctx}
+          path={[...path, "target", "side"]}
+          options={codes(ctx.vocabulary?.sides)}
+        />
+        <SelectInput
+          name={st("stSelection")}
+          ctx={ctx}
+          path={[...path, "target", "selection"]}
+          options={codes(ctx.vocabulary?.selections)}
+        />
+        <NumberInput
+          name={st("stChance")}
+          ctx={ctx}
+          path={[...path, "chance"]}
+          optional
+        />
+      </div>
+      <TextInput
+        name={st("stSource")}
+        ctx={ctx}
+        path={[...path, "source_text"]}
+        optional
+        multiline
+      />
+      <p>
+        <StatusText
+          text={name}
+          reference={{
+            status_id: statusId,
+            magnitude: typeof magnitude === "number" ? magnitude : undefined,
+          }}
+        />
+      </p>
+      <button type="button" onClick={() => ctx.set(path, undefined)}>
+        {st("stEffectRemove")}
+      </button>
+    </div>
   );
 }
 

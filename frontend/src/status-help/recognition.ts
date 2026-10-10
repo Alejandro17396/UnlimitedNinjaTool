@@ -1,4 +1,5 @@
 import catalogue from "./catalogue.json";
+import { useSyncExternalStore } from "react";
 import sourceBindings from "./source-bindings.json";
 import passiveExclusions from "./passive-stat-exclusions.json";
 import ccMechanics from "./cc-mechanics.json";
@@ -15,6 +16,7 @@ export interface HelpDefinition {
   recognition: string;
   defaultMagnitude?: number;
   icon?: string;
+  iconAssetId?: string;
   iconVariants: { variant: string; file: string }[];
   evidence: string[];
 }
@@ -32,7 +34,7 @@ export interface StatusMention {
   removal?: string;
   qualification?: string;
 }
-export const helpDefinitions: HelpDefinition[] = catalogue.definitions;
+export let helpDefinitions: HelpDefinition[] = catalogue.definitions;
 const byId = new Map(helpDefinitions.map((d) => [d.id, d]));
 // Generated from the Rust mechanical catalogue. Descriptions/icons keep their help identity.
 for (const [canonicalId, binding] of Object.entries(ccMechanics)) {
@@ -84,12 +86,43 @@ const expression = (alias: string) =>
     `(?<![a-zA-Z0-9_])${alias.split(/\s+/).map(escape).join("\\s+")}(?![a-zA-Z0-9_])`,
     "gi",
   );
-const aliases = helpDefinitions.flatMap((definition) =>
+let aliases = helpDefinitions.flatMap((definition) =>
   definition.aliases.map((alias) => ({
     definition,
     pattern: expression(alias),
   })),
 );
+const builtinDefinitions = [...helpDefinitions];
+const builtinById = new Map(byId);
+let version = 0;
+const listeners = new Set<() => void>();
+export function setCustomHelpDefinitions(definitions: HelpDefinition[]) {
+  helpDefinitions = [...builtinDefinitions, ...definitions];
+  byId.clear();
+  for (const [id, d] of builtinById) byId.set(id, d);
+  for (const d of definitions) byId.set(d.id, d);
+  aliases = helpDefinitions.flatMap((definition) =>
+    definition.aliases.map((alias) => ({
+      definition,
+      pattern: expression(alias),
+    })),
+  );
+  version++;
+  listeners.forEach((listener) => listener());
+}
+export const getHelpDefinition = (id: string) => byId.get(id);
+export function useStatusHelpVersion() {
+  return useSyncExternalStore(
+    (listener) => {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+    () => version,
+    () => 0,
+  );
+}
 const scoped = new Map(
   sourceBindings.map((b) => [
     b.text,
@@ -235,7 +268,7 @@ export function recognizeStatuses(
 
 export function explainStatus(mention: StatusMention) {
   const d = mention.definition;
-  const value = mention.magnitude;
+  const value = mention.magnitude ?? d.defaultMagnitude;
   let description = d.description;
   let magnitudeNote: string | undefined;
   if (d.partialDescription && value !== undefined && value < 100) {
@@ -243,7 +276,10 @@ export function explainStatus(mention: StatusMention) {
   } else if (description.includes("{value}")) {
     if (value !== undefined) {
       description = description.replaceAll("{value}", String(value));
-      magnitudeNote = "Uses the strength specified by this source.";
+      magnitudeNote =
+        mention.magnitude === undefined
+          ? `If no strength is specified: ${value}${description.includes("percentage points") ? " percentage points" : "%"}.`
+          : "Uses the strength specified by this source.";
     } else {
       const points = description.includes("{value} percentage points");
       description = description
@@ -254,10 +290,21 @@ export function explainStatus(mention: StatusMention) {
         .replaceAll(
           "{value}%",
           "the percentage specified by the applying source",
-        );
+        )
+        .replaceAll("{value}", "the amount specified by the applying source");
       if (d.defaultMagnitude !== undefined)
         magnitudeNote = `If no strength is specified: ${d.defaultMagnitude}${points ? " percentage points" : "%"}.`;
     }
+  }
+  if (
+    d.id.startsWith("status:custom_") &&
+    value !== undefined &&
+    !magnitudeNote
+  ) {
+    magnitudeNote =
+      mention.magnitude === undefined
+        ? `If no strength is specified: ${value}%.`
+        : `Strength specified by this source: ${value}%.`;
   }
   return {
     description,

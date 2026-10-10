@@ -1,5 +1,13 @@
 # Start Here — Next Implementation Session
 
+**2026-10-10: custom status registration implemented; manual user review pending.**
+Game Data Manager has a Statuses tab for descriptive custom states: name, aliases,
+description, icon, default percentage and removal policy. Ninja/Equipment/Accessories
+drafts can reference them; library help uses explicit source strength or the default.
+No mechanics or combat calculations are inferred. Normal revision checks, backups,
+reference-protected deletion and restoration apply. See [implementation and validation](docs/reports/2026-10-10-custom-status-management.md).
+This feature is committed separately from the earlier uncommitted EN/ES work.
+
 **2026-10-10: Hito B manually accepted and closed; commit authorized.**
 Application B v6 and unified Boost B v8 are integrated in the original Mechanical Impact.
 One original minimum (Minor/Moderate/High/Very High) controls all five profiles;

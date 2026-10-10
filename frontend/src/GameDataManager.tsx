@@ -32,6 +32,9 @@ import { Media } from "./Media";
 import { issueHelp, issueLabel } from "./issueLabels";
 import { RecordedEntries } from "./RecordedEntries";
 import { RefusalBox } from "./RefusalBox";
+import { StatusesPanel } from "./StatusesPanel";
+import { st } from "./statusManagementText";
+import type { StatusDraft } from "./statusManagementApi";
 
 const severities: Severity[] = ["ERROR", "WARNING", "INFO"];
 const scopes: IssueScope[] = [
@@ -384,12 +387,13 @@ function FindingDetail({
   );
 }
 
-export type GameDataTab = "AUDIT" | Category | "BACKUPS";
+export type GameDataTab = "AUDIT" | Category | "BACKUPS" | "STATUSES";
 const tabs: GameDataTab[] = [
   "AUDIT",
   "Ninjas",
   "Equipment",
   "Accessories",
+  "STATUSES",
   "BACKUPS",
 ];
 const tabLabel = (tab: GameDataTab): MessageKey =>
@@ -406,6 +410,7 @@ const kindOf: Record<Category, DraftKind> = {
 /** What the Game Data Manager keeps while the user is elsewhere in the application (memory only:
  * a Draft is never persisted and is lost when the application closes). */
 export interface GameDataSession {
+  statusDraft?: StatusDraft | null;
   tab: GameDataTab;
   draft: DraftSession | null;
   query: Record<Category, string>;
@@ -1176,6 +1181,7 @@ export function GameDataManager({
   const [opening, setOpening] = useState(false);
   const [error, setError] = useState("");
   const written = (outcome: WriteOutcome) => {
+    setVocabulary(undefined);
     setSession((s) => ({ ...s, lastWrite: outcome }));
     onCatalogueChanged?.(outcome);
   };
@@ -1286,9 +1292,10 @@ export function GameDataManager({
                 key={tab}
                 role="tab"
                 aria-selected={session.tab === tab}
+                disabled={session.statusDraft != null}
                 onClick={() => setSession((s) => ({ ...s, tab }))}
               >
-                {t(tabLabel(tab))}
+                {tab === "STATUSES" ? st("stTitle") : t(tabLabel(tab))}
               </button>
             ))}
           </div>
@@ -1309,6 +1316,15 @@ export function GameDataManager({
             />
           ) : session.tab === "BACKUPS" ? (
             <BackupsTab editing={editing.enabled} onWritten={written} />
+          ) : session.tab === "STATUSES" ? (
+            <StatusesPanel
+              editing={editing.enabled}
+              draft={session.statusDraft ?? null}
+              setDraft={(statusDraft) =>
+                setSession((s) => ({ ...s, statusDraft }))
+              }
+              onWritten={written}
+            />
           ) : (
             <CatalogueTab
               key={session.tab}
@@ -1318,14 +1334,18 @@ export function GameDataManager({
               editing={editing.enabled}
               onQuery={(query) =>
                 setSession((s) =>
-                  s.tab === "AUDIT" || s.tab === "BACKUPS"
+                  s.tab === "AUDIT" ||
+                  s.tab === "BACKUPS" ||
+                  s.tab === "STATUSES"
                     ? s
                     : { ...s, query: { ...s.query, [s.tab]: query } },
                 )
               }
               onSelect={(id) =>
                 setSession((s) =>
-                  s.tab === "AUDIT" || s.tab === "BACKUPS"
+                  s.tab === "AUDIT" ||
+                  s.tab === "BACKUPS" ||
+                  s.tab === "STATUSES"
                     ? s
                     : { ...s, selected: { ...s.selected, [s.tab]: id } },
                 )

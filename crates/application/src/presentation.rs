@@ -270,7 +270,13 @@ pub(crate) fn rows(
                     let name = v
                         .get("status_id")
                         .and_then(Value::as_str)
-                        .map(label)
+                        .map(|id| {
+                            stats
+                                .status(id)
+                                .filter(|s| s.help.is_some())
+                                .map(|s| s.display_name.clone())
+                                .unwrap_or_else(|| label(id))
+                        })
                         .unwrap_or_else(|| label(kind));
                     let mut parameters = v.as_object().cloned().unwrap_or_default();
                     parameters.remove("type");

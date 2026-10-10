@@ -186,7 +186,7 @@ describe("evidence-backed state recognition", () => {
     expect(explainStatus(mention).magnitudeNote).toBe(
       "If no strength is specified: 20%.",
     );
-    expect(explainStatus(mention).description).toContain("applying source");
+    expect(explainStatus(mention).description).toContain("by 20%");
   });
   it("retains typed identity, zero strength and source removal overrides", () => {
     const mention = recognizeStatuses("Untreatment", {

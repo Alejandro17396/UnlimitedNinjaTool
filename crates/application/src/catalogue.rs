@@ -349,6 +349,7 @@ impl ValidatedCatalogue {
             .map(|text| parse_content(text))
             .collect::<AppResult<Vec<_>>>()?;
         let stats = crate::mechanics::parse_stats(&stats_json)?;
+        crate::status_management::validate_help_assets(&stats, &assets)?;
         let ids = check_stat_registry(&stats)?;
         let mut content_ids = BTreeSet::new();
         let mut entities = Vec::new();

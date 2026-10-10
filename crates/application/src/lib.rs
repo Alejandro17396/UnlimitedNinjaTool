@@ -37,6 +37,7 @@ pub mod search_session;
 pub mod semantic_filter;
 pub mod sort_options;
 pub mod stat_maximum;
+pub mod status_management;
 pub mod strategic_discovery;
 pub mod strategic_impact;
 pub mod strategic_impact_evidence;

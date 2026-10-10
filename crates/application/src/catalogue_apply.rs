@@ -428,12 +428,17 @@ pub fn plan_delete(
     next.assets
         .entity_assets
         .retain(|l| !entities.contains(&l.entity_id.0));
-    let still_used: BTreeSet<AssetId> = next
+    let mut still_used: BTreeSet<AssetId> = next
         .assets
         .entity_assets
         .iter()
         .map(|l| l.asset_id.clone())
         .collect();
+    still_used.extend(
+        crate::mechanics::parse_stats(&next.stats_json)
+            .map(|s| crate::status_management::icon_ids(&s))
+            .map_err(|e| refuse("CATALOGUE_INVALID", e.to_string()))?,
+    );
     next.assets
         .assets
         .retain(|a| !removed.contains(&a.id) || still_used.contains(&a.id));

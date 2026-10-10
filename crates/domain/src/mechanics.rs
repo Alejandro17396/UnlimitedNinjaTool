@@ -52,6 +52,17 @@ pub struct StatusDefinition {
     pub mechanics: Vec<StatusMechanic>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub control_function: Option<CcFunction>,
+    /// User-authored presentation. No formulas or executable mechanics are inferred from it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub help: Option<StatusHelp>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct StatusHelp {
+    pub category: String,
+    pub description: String,
+    pub icon_asset_id: Option<crate::AssetId>,
 }
 
 /// Composition separates status identity from reusable mechanics. A missing magnitude

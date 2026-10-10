@@ -1,0 +1,337 @@
+use application::{
+    catalogue::*,
+    desktop::reference_catalogue,
+    draft::{DraftMode, MediaSource, draft_vocabulary, new_draft},
+    mechanics,
+    status_management::*,
+};
+use domain::*;
+use serde_json::{Value, json};
+
+fn stored() -> StoredCatalogue {
+    StoredCatalogue::from(&reference_catalogue().unwrap().at_revision(7))
+}
+fn draft() -> StatusDraft {
+    StatusDraft {
+        base_revision: 7,
+        target_id: None,
+        id: "status:custom_stormveil".into(),
+        name: "Stormveil".into(),
+        description: "Reduces Speed and Damage Rate by {value}%.".into(),
+        category: "DEBUFF".into(),
+        aliases: vec!["Storm Veil".into()],
+        default_magnitude: Some(30.0),
+        removal_policy: Some(RemovalPolicy::Cleansable),
+        icon: None,
+    }
+}
+fn apply(d: &StatusDraft, s: &StoredCatalogue) -> StoredCatalogue {
+    let p = plan_save(d, s).unwrap();
+    StoredCatalogue::from(&p.catalogue.at_revision(s.revision + 1))
+}
+fn with_status() -> StoredCatalogue {
+    apply(&draft(), &stored())
+}
+fn icon() -> MediaSource {
+    MediaSource::Staged {
+        sha256: "ab".repeat(32),
+        media_type: "image/png".into(),
+        extension: "png".into(),
+        size: 100,
+        file_name: Some("icon.png".into()),
+    }
+}
+
+#[test]
+fn creates_descriptive_status_with_default_and_explicit_override() {
+    let s = with_status();
+    let stats = mechanics::parse_stats(&s.stats_json).unwrap();
+    let state = stats.status("Storm Veil").unwrap();
+    assert_eq!(state.magnitude(None), Some(30.0));
+    assert_eq!(state.magnitude(Some(45.0)), Some(45.0));
+    assert_eq!(state.magnitude(Some(0.0)), Some(0.0));
+    assert!(state.mechanics.is_empty());
+    assert!(state.control_function.is_none());
+    assert_eq!(
+        state.help.as_ref().unwrap().description,
+        draft().description
+    );
+    assert!(
+        draft_vocabulary(&s)
+            .unwrap()
+            .statuses
+            .iter()
+            .any(|c| c.id == draft().id)
+    );
+    mechanics::validate_actions(
+        &json!({"type":"APPLY_STATUS","status_id":draft().id,"duration_rounds":2}),
+        Some(&stats.statuses),
+    )
+    .unwrap();
+    assert!(
+        mechanics::validate_actions(
+            &json!({"type":"APPLY_STATUS","status_id":"status:unregistered","duration_rounds":2}),
+            Some(&stats.statuses)
+        )
+        .is_err()
+    );
+}
+
+#[test]
+fn edits_and_deletes_only_custom_states_with_revision_lock() {
+    let s = with_status();
+    let mut d = draft();
+    d.base_revision = s.revision;
+    d.target_id = Some(d.id.clone());
+    d.default_magnitude = Some(40.0);
+    let edited = apply(&d, &s);
+    assert_eq!(
+        list(&edited)
+            .unwrap()
+            .iter()
+            .find(|s| s.id == d.id)
+            .unwrap()
+            .default_magnitude,
+        Some(40.0)
+    );
+    assert_eq!(plan_save(&d, &edited).unwrap_err().code, "STALE_REVISION");
+    let deleted = plan_delete(&edited, &d.id, edited.revision).unwrap();
+    assert!(
+        list(&StoredCatalogue::from(&deleted.catalogue))
+            .unwrap()
+            .iter()
+            .all(|s| s.id != d.id)
+    );
+    assert_eq!(
+        plan_delete(&edited, "status:seal", edited.revision)
+            .unwrap_err()
+            .code,
+        "STATUS_READ_ONLY"
+    );
+    d.base_revision = s.revision;
+    d.target_id = Some("status:seal".into());
+    d.id = "status:seal".into();
+    assert_eq!(plan_save(&d, &s).unwrap_err().code, "STATUS_READ_ONLY");
+}
+
+#[test]
+fn validates_names_aliases_magnitudes_and_stable_ids() {
+    let s = stored();
+    for name in ["Stun", "sTuN", "Strong", "Seal"] {
+        let mut d = draft();
+        d.name = name.into();
+        assert_eq!(plan_save(&d, &s).unwrap_err().code, "STATUS_NAME_CONFLICT");
+    }
+    let mut d = draft();
+    d.aliases.push("Stun".into());
+    assert_eq!(plan_save(&d, &s).unwrap_err().code, "STATUS_NAME_CONFLICT");
+    d = draft();
+    d.default_magnitude = Some(-1.0);
+    assert_eq!(plan_save(&d, &s).unwrap_err().code, "INVALID");
+    d = draft();
+    d.description = " ".into();
+    assert_eq!(plan_save(&d, &s).unwrap_err().code, "INVALID");
+    d = draft();
+    d.id = "status:custom_bad-name".into();
+    assert_eq!(plan_save(&d, &s).unwrap_err().code, "INVALID");
+    let s = with_status();
+    d = draft();
+    d.base_revision = s.revision;
+    assert_eq!(plan_save(&d, &s).unwrap_err().code, "STATUS_NAME_CONFLICT");
+    d.target_id = Some(d.id.clone());
+    d.id = "status:custom_changed".into();
+    assert_eq!(plan_save(&d, &s).unwrap_err().code, "INVALID");
+}
+
+#[test]
+fn supports_nonnumeric_states_and_large_percentages() {
+    let mut d = draft();
+    d.default_magnitude = None;
+    d.category = "CONTROL".into();
+    let s = apply(&d, &stored());
+    let state = mechanics::parse_stats(&s.stats_json)
+        .unwrap()
+        .status(&d.id)
+        .unwrap()
+        .clone();
+    assert_eq!(state.magnitude(None), None);
+    assert!(!state.is_cc());
+    d.target_id = Some(d.id.clone());
+    d.base_revision = s.revision;
+    d.default_magnitude = Some(250.0);
+    apply(&d, &s);
+}
+
+#[test]
+fn no_change_and_conflicting_alias_refuse_without_mutating_input() {
+    let s = with_status();
+    let original = s.stats_json.clone();
+    let mut d = draft();
+    d.target_id = Some(d.id.clone());
+    d.base_revision = s.revision;
+    assert_eq!(plan_save(&d, &s).unwrap_err().code, "NO_CHANGES");
+    d.target_id = None;
+    d.id = "status:custom_second".into();
+    d.name = "Second".into();
+    d.aliases = vec!["storm veil".into()];
+    assert_eq!(plan_save(&d, &s).unwrap_err().code, "STATUS_NAME_CONFLICT");
+    assert_eq!(s.stats_json, original);
+}
+
+#[test]
+fn blocks_deletion_for_typed_and_source_references_in_all_content_kinds() {
+    for kind in [
+        ContentKind::NinjaDefinition,
+        ContentKind::EquipmentSetDefinition,
+        ContentKind::AccessorySetDefinition,
+    ] {
+        let mut s = with_status();
+        let d = new_draft(kind, &s);
+        let mut value: Value = serde_json::from_str(&d.document).unwrap();
+        value["test_reference"] =
+            json!({"type":"APPLY_STATUS","status_id":draft().id,"duration_rounds":2});
+        s.documents.push(value.to_string());
+        assert_eq!(references(&s, &draft().id).unwrap().len(), 1);
+        assert_eq!(
+            plan_delete(&s, &draft().id, s.revision).unwrap_err().code,
+            "DELETE_REFERENCED"
+        );
+        value["test_reference"] = json!("Applies Storm Veil to all enemies.");
+        *s.documents.last_mut().unwrap() = value.to_string();
+        assert_eq!(references(&s, &draft().id).unwrap().len(), 1);
+        value["test_reference"] = json!("Stormveiling is not this state.");
+        *s.documents.last_mut().unwrap() = value.to_string();
+        assert!(references(&s, &draft().id).unwrap().is_empty());
+    }
+}
+
+#[test]
+fn installs_and_retrieves_icon_metadata_and_rejects_forged_registered_sources() {
+    let mut d = draft();
+    d.icon = Some(icon());
+    let p = plan_save(&d, &stored()).unwrap();
+    assert_eq!(p.staged.len(), 1);
+    let s = StoredCatalogue::from(&p.catalogue.at_revision(8));
+    let entry = list(&s).unwrap().into_iter().find(|e| e.custom).unwrap();
+    assert_eq!(entry.icon, Some(icon().definition().unwrap()));
+    d.base_revision = s.revision;
+    d.target_id = Some(d.id.clone());
+    d.icon = Some(MediaSource::Registered {
+        asset: entry.icon.unwrap(),
+    });
+    d.description = "Updated help".into();
+    let s = apply(&d, &s);
+    assert_eq!(
+        list(&s)
+            .unwrap()
+            .iter()
+            .find(|e| e.custom)
+            .unwrap()
+            .description,
+        "Updated help"
+    );
+    if let Some(MediaSource::Registered { asset }) = &mut d.icon {
+        asset.relative_path = "fake.png".to_owned().try_into().unwrap();
+    }
+    d.base_revision = s.revision;
+    assert_eq!(plan_save(&d, &s).unwrap_err().code, "INVALID");
+    d.icon = Some(MediaSource::Staged {
+        sha256: "ab".repeat(32),
+        media_type: "image/gif".into(),
+        extension: "gif".into(),
+        size: 2,
+        file_name: None,
+    });
+    assert_eq!(plan_save(&d, &s).unwrap_err().code, "INVALID");
+}
+
+#[test]
+fn preserves_shared_assets_when_status_is_deleted_or_image_removed() {
+    let mut d = draft();
+    d.icon = Some(icon());
+    let mut s = apply(&d, &stored());
+    let asset = icon().definition().unwrap();
+    s.assets.entity_assets.push(EntityAssetRef {
+        entity_id: EntityId("ninja:natsu_dragneel".into()),
+        role: AssetRole::Portrait,
+        asset_id: asset.id.clone(),
+    });
+    let p = plan_delete(&s, &d.id, s.revision).unwrap();
+    assert!(
+        p.catalogue
+            .snapshot()
+            .assets
+            .assets
+            .iter()
+            .any(|a| a.id == asset.id)
+    );
+    d.target_id = Some(d.id.clone());
+    d.base_revision = s.revision;
+    d.icon = None;
+    let edited = apply(&d, &s);
+    assert!(edited.assets.assets.iter().any(|a| a.id == asset.id));
+    // Removing the last owner drops only metadata; physical files remain for backups.
+    s.assets.entity_assets.retain(|l| l.asset_id != asset.id);
+    let p = plan_delete(&s, &d.id, s.revision).unwrap();
+    assert!(
+        p.catalogue
+            .snapshot()
+            .assets
+            .assets
+            .iter()
+            .all(|a| a.id != asset.id)
+    );
+}
+
+#[test]
+fn package_updates_preserve_custom_states_and_icons() {
+    let mut d = draft();
+    d.icon = Some(icon());
+    let s = apply(&d, &stored());
+    let seed = reference_catalogue().unwrap();
+    let baseline = serde_json::to_value(seed.snapshot()).unwrap();
+    let (updated, report) = application::catalogue_update::plan_update(
+        Some(s.validate().unwrap().snapshot()),
+        &seed,
+        Some(&baseline),
+    )
+    .unwrap();
+    assert!(updated.snapshot().stats.status(&d.id).is_some());
+    assert!(
+        updated
+            .snapshot()
+            .assets
+            .assets
+            .iter()
+            .any(|a| a.id == icon().definition().unwrap().id)
+    );
+    assert!(report.conflicts.is_empty());
+}
+
+#[test]
+fn replacing_content_image_keeps_status_icon_alive() {
+    use application::draft::{DraftMediaChange, draft_overlay, edit_draft};
+    let mut d = draft();
+    d.icon = Some(icon());
+    let mut s = apply(&d, &stored());
+    let asset = icon().definition().unwrap();
+    s.assets
+        .entity_assets
+        .retain(|l| !(l.entity_id.0 == "ninja:natsu_dragneel" && l.role == AssetRole::Portrait));
+    s.assets.entity_assets.push(EntityAssetRef {
+        entity_id: EntityId("ninja:natsu_dragneel".into()),
+        role: AssetRole::Portrait,
+        asset_id: asset.id.clone(),
+    });
+    let mut content = edit_draft("ninja:natsu_dragneel", &s).unwrap();
+    assert_eq!(content.mode, DraftMode::Edit);
+    content.media.push(DraftMediaChange {
+        entity_id: "ninja:natsu_dragneel".into(),
+        role: AssetRole::Portrait,
+        source: None,
+    });
+    let definition = application::parse_content(&content.document).unwrap();
+    let overlay = draft_overlay(&content, &s, &definition);
+    overlay.validate().unwrap();
+    assert!(overlay.assets.assets.iter().any(|a| a.id == asset.id));
+}

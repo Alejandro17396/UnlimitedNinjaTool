@@ -1,0 +1,63 @@
+.gdm-status-layout {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) minmax(240px, 2fr);
+  gap: 20px;
+  margin-top: 16px;
+}
+.gdm-status-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 420px;
+  overflow-y: auto;
+}
+.gdm-status-list button {
+  width: 100%;
+  text-align: left;
+  margin-bottom: 6px;
+}
+.gdm-status-list button small {
+  display: block;
+  opacity: 0.65;
+  margin-top: 4px;
+}
+.gdm-status-list button[aria-pressed="true"] {
+  border-color: var(--accent, #cfa95c);
+}
+.gdm-statuses label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.gdm-statuses textarea {
+  width: 100%;
+  resize: vertical;
+}
+.gdm-statuses fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.gdm-statuses button {
+  margin-right: 8px;
+}
+.status-help-preview {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid var(--border, #3c4050);
+  border-radius: 8px;
+  max-width: 600px;
+}
+.status-help-preview p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 800px) {
+  .gdm-status-layout {
+    grid-template-columns: 1fr;
+  }
+  .gdm-status-list {
+    max-height: 240px;
+  }
+}

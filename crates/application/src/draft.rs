@@ -1349,7 +1349,23 @@ pub fn draft_overlay(
             overlay.documents.push(draft.document.clone());
         }
     }
+    // An icon can share its content-addressed asset with a portrait/piece image.
+    let status_icons = crate::mechanics::parse_stats(&overlay.stats_json)
+        .map(|s| crate::status_management::icon_ids(&s))
+        .unwrap_or_default();
+    let protected: Vec<_> = overlay
+        .assets
+        .assets
+        .iter()
+        .filter(|a| status_icons.contains(&a.id))
+        .cloned()
+        .collect();
     apply_media_changes(&mut overlay.assets, content, &draft.media);
+    for asset in protected {
+        if !overlay.assets.assets.iter().any(|a| a.id == asset.id) {
+            overlay.assets.assets.push(asset);
+        }
+    }
     overlay
 }
 /// What is wrong with the Draft's image changes.
