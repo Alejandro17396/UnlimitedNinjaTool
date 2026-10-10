@@ -1,9 +1,61 @@
 import { render, screen, within, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, expect, it, vi } from "vitest";
+import { beforeEach, afterEach, expect, it, vi } from "vitest";
+import { setLocale } from "./i18n";
 import { invoke } from "@tauri-apps/api/core";
 import App from "./App";
 import { allInfo, allPool, collectionPool } from "./collectionsFixtures";
+afterEach(() => setLocale("en"));
+
+it("keeps an in-flight search when switching language and displays its answer in the selected language", async () => {
+  let release!: () => void;
+  generate = (request) =>
+    new Promise((resolve) => {
+      release = () => resolve(serve(5)(request));
+    });
+  const user = userEvent.setup();
+  await openGenerator(user);
+  await generateWith(user);
+  await screen.findByText("Searching…");
+  const commands = vi.mocked(invoke).mock.calls.length;
+  await user.click(screen.getByRole("button", { name: "Español" }));
+  expect(screen.getByText("Buscando…")).toBeInTheDocument();
+  expect(screen.getByRole("spinbutton", { name: "Valor 1" })).toHaveValue(50);
+  expect(vi.mocked(invoke).mock.calls).toHaveLength(commands);
+  release();
+  await waitFor(() =>
+    expect(
+      screen.getAllByRole("listitem", { name: /^Combinación \d+$/ }),
+    ).toHaveLength(2),
+  );
+  expect(calls("start_equipment_search")).toHaveLength(1);
+});
+
+it("preserves generated results, criteria and their frozen request when toggling EN/ES", async () => {
+  const user = userEvent.setup();
+  await openGenerator(user);
+  await generateWith(user);
+  await waitFor(() => expect(cards()).toHaveLength(2));
+  const request = structuredClone(lastRequest());
+  const commands = vi.mocked(invoke).mock.calls.length;
+  await user.click(screen.getByRole("button", { name: "Español" }));
+  expect(screen.getByRole("spinbutton", { name: "Valor 1" })).toHaveValue(50);
+  expect(
+    screen.getAllByRole("listitem", { name: /^Combinación \d+$/ }),
+  ).toHaveLength(2);
+  expect(
+    screen.getByRole("button", { name: "Generar combinaciones" }),
+  ).toBeInTheDocument();
+  expect(screen.getByRole("combobox", { name: "Estadística 1" })).toHaveValue(
+    "stat:attack",
+  );
+  expect(lastRequest()).toEqual(request);
+  expect(vi.mocked(invoke).mock.calls).toHaveLength(commands);
+  await user.click(screen.getByRole("button", { name: "English" }));
+  expect(cards()).toHaveLength(2);
+  expect(screen.getByLabelText("Value 1")).toHaveValue(50);
+  expect(vi.mocked(invoke).mock.calls).toHaveLength(commands);
+});
 
 it("uses a Collection for Generate and Maximum and keeps its frozen pool for pages and variants after changing source", async () => {
   const original = vi.mocked(invoke).getMockImplementation()!;

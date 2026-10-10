@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { render, screen, within, waitFor } from "@testing-library/react";
+import { render, screen, within, waitFor, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
+import { setLocale, useLocale } from "./i18n";
 import { invoke } from "@tauri-apps/api/core";
 import App from "./App";
 import {
@@ -27,6 +28,7 @@ vi.mock("@tauri-apps/api/core", () => ({
   invoke: vi.fn(),
   convertFileSrc: (id: string) => id,
 }));
+afterEach(() => setLocale("en"));
 
 // ---- a stand-in for the Rust commands ------------------------------------------------------
 // It answers what Rust answers (typed Ninja data, weapon rules, issues, the composed result) so
@@ -799,6 +801,7 @@ function seedSaved(
 }
 
 function Harness({ initial }: { initial?: NinjaSession }) {
+  useLocale();
   const [session, setSession] = useState(initial ?? emptyNinjaSession());
   return (
     <>
@@ -1585,6 +1588,37 @@ describe("the composed result", () => {
     ).toBeInTheDocument();
     expect(within(panel).getByText("Yin-Yang R2 Scroll")).toBeInTheDocument();
     expect(within(panel).getByText("Senju Headband")).toBeInTheDocument();
+  });
+
+  it("translates an open ledger while preserving its sort, columns, row size and calculation", async () => {
+    const user = userEvent.setup();
+    await built(user);
+    await user.click(screen.getByRole("tab", { name: /^Detailed Ledger/ }));
+    const panel = screen.getByRole("tabpanel", { name: /Detailed Ledger/ });
+    await user.click(within(panel).getByRole("button", { name: "Origin" }));
+    await user.selectOptions(
+      within(panel).getByRole("combobox", { name: /Rows per page/ }),
+      "25",
+    );
+    const sources = () =>
+      within(panel)
+        .getAllByRole("row")
+        .slice(1)
+        .map((row) => within(row).getAllByRole("cell")[4].textContent);
+    const before = sources();
+    const commands = vi.mocked(invoke).mock.calls.length;
+    act(() => setLocale("es"));
+    expect(
+      screen.getByRole("tab", { name: /^Registro detallado/ }),
+    ).toHaveAttribute("aria-selected", "true");
+    expect(
+      within(panel).getByRole("columnheader", { name: /Origen/ }),
+    ).toHaveAttribute("aria-sort", "ascending");
+    expect(
+      within(panel).getByRole("combobox", { name: /Filas por página/ }),
+    ).toHaveValue("25");
+    expect(sources()).toEqual(before);
+    expect(vi.mocked(invoke).mock.calls).toHaveLength(commands);
   });
 
   it("keeps the raw Rust result in Technical", async () => {

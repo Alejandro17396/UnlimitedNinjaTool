@@ -1,3 +1,4 @@
+import { displayLabel } from "./i18n/presentation";
 import type {
   Comparator,
   NinjaEffectCriterion,
@@ -356,8 +357,8 @@ export const commonStats = (options: NinjaFilterOptions, ids: string[]) =>
 
 /** `Allies · Earth, Water, Thunder` from `Allies · Earth`, `Allies · Water`, ... */
 export function targetsText(options: NinjaFilterOptions, ids: string[]) {
-  const labels = ids.map(
-    (id) => options.targets.find((x) => x.id === id)?.label ?? id,
+  const labels = ids.map((id) =>
+    displayLabel(options.targets.find((x) => x.id === id)?.label ?? id),
   );
   const parts = labels.map((l) => l.split(" · "));
   const head = parts[0]?.[0];
@@ -373,7 +374,7 @@ export function lineText(
   symbols: Record<Comparator, string>,
 ) {
   const stat = options.stats.find((s) => s.stat_id === line.stat_id);
-  const label = stat?.label ?? line.stat_id;
+  const label = displayLabel(stat?.label ?? line.stat_id);
   const unit = resolvedKind(stat, line.kind)?.unit ?? "";
   if (line.direction === "SIGNED")
     return `${label} ${symbols[line.comparator]} ${line.value}${unit}`;

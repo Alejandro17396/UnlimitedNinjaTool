@@ -1,3 +1,4 @@
+import { displayLabel } from "./i18n/presentation";
 import "./controlDiscovery.css";
 import { locale } from "./i18n";
 import type { CcCapability } from "./ccTypes";
@@ -19,7 +20,7 @@ const x = controlText;
 export const controlHelp = () =>
   x(
     "Discover real CC dealers and compatible supports. Components are kept separate; no final success probability or Speed formula is assumed.",
-    "Descubre aplicadores reales de CC y apoyos compatibles. Los componentes se mantienen separados; no se presupone una probabilidad final ni una fórmula de Speed.",
+    "Descubre aplicadores reales de CC y apoyos compatibles. Los componentes se mantienen separados; no se presupone una probabilidad final ni una fórmula de Velocidad.",
   );
 export function controlTarget(t: CcCapability["target"]): string {
   if (t.side === "SELF") return x("self", "propio ninja");
@@ -340,7 +341,7 @@ function Contribution({
     ),
     DIRECT_ONLY: x(
       "DIRECT-only dealer: Control Rate / resistance changes do not boost these applications",
-      "aplicador solo DIRECT: Control Rate / resistencia no mejoran estas aplicaciones",
+      "aplicador solo DIRECT: Tasa de control / resistencia no mejoran estas aplicaciones",
     ),
   };
   return (
@@ -451,8 +452,11 @@ export function ControlSummary({
           <p key={`support-${i}`}>
             <strong>
               {p.atom.signal.stat_id === "stat:control_rate"
-                ? "Control Rate"
-                : x("Enemy CC Resistance", "CC Resistance enemiga")}{" "}
+                ? displayLabel("Control Rate")
+                : x(
+                    "Enemy CC Resistance",
+                    "Resistencia al control enemiga",
+                  )}{" "}
               {p.atom.value != null
                 ? `${p.atom.value > 0 ? "+" : ""}${p.atom.value}`
                 : "?"}
@@ -565,7 +569,7 @@ export function ControlSummary({
                         {p.stat_id} {p.value} ·{" "}
                         {x(
                           "state source property, not opening buff",
-                          "propiedad de la fuente del estado, no buff de apertura",
+                          "propiedad de la fuente del estado, no bonificación de apertura",
                         )}
                       </p>
                     ))}
@@ -623,7 +627,7 @@ export function ControlSummary({
           <p>
             {x(
               "Control Rate and compatible resistance reductions use the same nominal point difference for RATE_BASED attempts. DIRECT is not base 100 and receives no fictitious rate boost. Restricted enemy reductions retain their targets and remain contextual.",
-              "Control Rate y reducciones compatibles de resistencia afectan a la misma diferencia nominal de puntos para intentos RATE_BASED. DIRECT no es tasa base 100 ni recibe aumentos ficticios. Las reducciones enemigas restringidas conservan sus objetivos y dependen del contexto.",
+              "Tasa de control y reducciones compatibles de resistencia afectan a la misma diferencia nominal de puntos para intentos RATE_BASED. DIRECT no es tasa base 100 ni recibe aumentos ficticios. Las reducciones enemigas restringidas conservan sus objetivos y dependen del contexto.",
             )}
           </p>
           <ul>
@@ -641,7 +645,7 @@ export function ControlSummary({
           <p>
             {x(
               "Agility and Speed modifiers are separate evidence. Role scaling and the final Speed formula are unknown; this is not a promise to act first. Skill-triggered modifiers cannot improve initial initiative.",
-              "Agility y los modificadores de Speed son evidencias separadas. El escalado del rol y la fórmula final de Speed son desconocidos; no se garantiza actuar primero. Los modificadores activados por la habilidad no mejoran la iniciativa inicial.",
+              "Agilidad y los modificadores de Velocidad son evidencias separadas. El escalado del rol y la fórmula final de Velocidad son desconocidos; no se garantiza actuar primero. Los modificadores activados por la habilidad no mejoran la iniciativa inicial.",
             )}
           </p>
           <ul>
@@ -660,7 +664,7 @@ export function ControlSummary({
               <p>
                 {x(
                   "Only modifiers whose selector can reach the paired dealer are listed. They require using this candidate together with the dealer; no external buff is already attributed to either ninja.",
-                  "Solo se listan modificadores cuyo selector puede alcanzar al aplicador elegido. Requieren utilizar ambos ninjas juntos; no se atribuye ningún buff externo ya activo a ninguno.",
+                  "Solo se listan modificadores cuyo selector puede alcanzar al aplicador elegido. Requieren utilizar ambos ninjas juntos; no se atribuye ninguna bonificación externa ya activa a ninguno.",
                 )}
               </p>
               <ul>
@@ -674,7 +678,7 @@ export function ControlSummary({
           <p>
             {x(
               "Non-cleansable does not mean irresistible: immunity or documented protection can prevent application. Cleansable CC can be removed by compatible cleanses. Enemy builds and equipment/accessory protections are not assumed. State relevance remains contextual, not a fixed meta tier.",
-              "No limpiable no significa irresistible: inmunidades o protecciones documentadas pueden impedir la aplicación. El CC limpiable puede eliminarse mediante limpieza compatible. No se presuponen builds ni protecciones de equipos/accesorios enemigos. La relevancia del estado depende del contexto, no de un tier inmutable del meta.",
+              "No limpiable no significa irresistible: inmunidades o protecciones documentadas pueden impedir la aplicación. El CC limpiable puede eliminarse mediante limpieza compatible. No se presuponen configuraciones ni protecciones de equipos/accesorios enemigos. La relevancia del estado depende del contexto, no de un tier inmutable del meta.",
             )}
           </p>
           <details>

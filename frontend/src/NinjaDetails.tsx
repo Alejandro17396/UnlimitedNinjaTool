@@ -1,3 +1,4 @@
+import { displayLabel } from "./i18n/presentation";
 import { useMemo, type RefObject } from "react";
 import {
   api,
@@ -14,7 +15,7 @@ import { useEvaluation } from "./useEvaluation";
 function Ability({ ability }: { ability: AbilityEffects }) {
   return (
     <section className="resolved-group">
-      <h4>{ability.label}</h4>
+      <h4>{displayLabel(ability.label)}</h4>
       <EffectTable rows={ability.rows} />
     </section>
   );
@@ -25,8 +26,11 @@ function Resolved({ resolved }: { resolved: ResolvedNinja }) {
     <>
       <p className="notice">{t("nbResolvedHint")}</p>
       {resolved.talent.map((group, i) => (
-        <section className="resolved-group" key={`${group.label}-${i}`}>
-          <h4>{group.label}</h4>
+        <section
+          className="resolved-group"
+          key={`${displayLabel(group.label)}-${i}`}
+        >
+          <h4>{displayLabel(group.label)}</h4>
           <EffectTable rows={group.rows} />
         </section>
       ))}

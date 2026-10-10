@@ -190,6 +190,26 @@ footer small {
   margin: 0 14px;
   color: #515d6c;
 }
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.language-switch {
+  display: flex;
+  flex-shrink: 0;
+  gap: 3px;
+}
+.language-switch button {
+  padding: 5px 8px;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+.language-switch button[aria-pressed="true"] {
+  color: #e8c99a;
+  border-color: #9a7950;
+  background: #302c27;
+}
 .tag {
   font-size: 10px;
   letter-spacing: 1px;

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, expect, it, vi } from "vitest";
+import { beforeEach, afterEach, expect, it, vi } from "vitest";
+import { setLocale, useLocale } from "./i18n";
 import { invoke } from "@tauri-apps/api/core";
 import { EquipmentBuilder, emptyLoadout } from "./EquipmentBuilder";
 import type {
@@ -225,6 +226,7 @@ const filterCalls = (command = "filter_equipment_sets") =>
     .map((c) => (c[1] as { query: Record<string, unknown> }).query);
 
 function EquipmentHarness() {
+  useLocale();
   const [loadout, setLoadout] = useState(emptyLoadout);
   return <EquipmentBuilder loadout={loadout} onChange={setLoadout} />;
 }
@@ -272,6 +274,56 @@ const visibleSets = (name = "Equipment Library") =>
       .getAllByRole("article")
       .map((a) => a.querySelector("strong")!.textContent!.split(" ")[0]),
   );
+
+afterEach(() => setLocale("en"));
+it("translates a selected stat and scope without changing the filter sent to Rust", async () => {
+  const user = userEvent.setup();
+  render(<EquipmentHarness />);
+  await ready();
+  const d = await open(user);
+  const stat = within(d).getByLabelText("Stat 1");
+  await user.selectOptions(stat, "stat:crit_rate");
+  const kind = within(d).getByLabelText("Contribution type 1");
+  await user.selectOptions(kind, "ADD_PERCENT_POINTS|ADDITIVE|CAN_EXCEED_CAP");
+  await user.selectOptions(within(d).getByLabelText("Scope"), "6");
+  await setValue(user, 1, "30");
+  const calls = vi.mocked(invoke).mock.calls.length;
+  act(() => setLocale("es"));
+  expect(stat).toHaveValue("stat:crit_rate");
+  expect(
+    within(stat).getByRole("option", { name: "Probabilidad de crítico" }),
+  ).toHaveProperty("selected", true);
+  expect(kind).toHaveValue("ADD_PERCENT_POINTS|ADDITIVE|CAN_EXCEED_CAP");
+  expect(
+    within(kind).getByRole("option", {
+      name: "Puntos porcentuales · Puede superar el límite",
+    }),
+  ).toHaveProperty("selected", true);
+  expect(within(d).getByRole("option", { name: "6 piezas" })).toHaveProperty(
+    "selected",
+    true,
+  );
+  expect(vi.mocked(invoke).mock.calls).toHaveLength(calls);
+  await user.click(within(d).getByRole("button", { name: "Aplicar" }));
+  await waitFor(() => expect(filterCalls()).toHaveLength(1));
+  expect(filterCalls()[0]).toMatchObject({
+    threshold: 6,
+    criteria: [
+      {
+        stat_id: "stat:crit_rate",
+        kind: "ADD_PERCENT_POINTS|ADDITIVE|CAN_EXCEED_CAP",
+        comparator: "GTE",
+        value: 30,
+      },
+    ],
+  });
+  expect(
+    screen.getByText("Probabilidad de crítico >= 30%"),
+  ).toBeInTheDocument();
+  act(() => setLocale("en"));
+  expect(screen.getByText("Crit Rate >= 30%")).toBeInTheDocument();
+  expect(filterCalls()).toHaveLength(1);
+});
 
 it("adds an Advanced Filters button to the toolbar without touching the simple filters", async () => {
   render(<EquipmentHarness />);

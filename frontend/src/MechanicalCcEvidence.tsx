@@ -1,3 +1,4 @@
+import { displayLabel, uiText } from "./i18n/presentation";
 import { MechanicalBand } from "./MechanicalBand";
 import {
   ControlSummary,
@@ -117,7 +118,9 @@ function Assessment({
                 {Object.entries(a.witness.values).map(([key, value]) => {
                   const ref =
                     a.reference_components[
-                      key === "growth" ? `role_growth:${a.witness.role}` : key
+                      key === "growth"
+                        ? `role_growth:${displayLabel(a.witness.role)}`
+                        : key
                     ];
                   const labels: Record<string, string> = {
                     persistence: x(
@@ -148,23 +151,23 @@ function Assessment({
                     ),
                     speed_bonus: x(
                       "Pre-skill Speed modifiers (percentage points)",
-                      "Modificadores de Speed previos (puntos porcentuales)",
+                      "Modificadores de Velocidad previos (puntos porcentuales)",
                     ),
                     agility_bonus: x(
                       "Pre-skill Agility modifiers (percentage points)",
-                      "Modificadores de Agility previos (puntos porcentuales)",
+                      "Modificadores de Agilidad previos (puntos porcentuales)",
                     ),
                     growth: x(
                       "Agility growth (same-role reference)",
-                      "Growth de Agility (referencia del mismo rol)",
+                      "Crecimiento de Agilidad (referencia del mismo rol)",
                     ),
                     speed: x(
                       "Pre-skill Speed modifiers",
-                      "Modificadores de Speed previos a la habilidad",
+                      "Modificadores de Velocidad previos a la habilidad",
                     ),
                     agility: x(
                       "Pre-skill Agility modifiers",
-                      "Modificadores de Agility previos a la habilidad",
+                      "Modificadores de Agilidad previos a la habilidad",
                     ),
                     magnitude: x(
                       "Nominal RATE_BASED-compatible points",
@@ -206,7 +209,7 @@ function Assessment({
             <p>
               {x(
                 "Indicators and logical proportions are not probabilities of enemy composition. Agility and Speed remain separate; initiative is not final battle Speed.",
-                "Los indicadores y proporciones lógicas no son probabilidades de composición rival. Agility y Speed se mantienen separados; la iniciativa no es la Speed final del combate.",
+                "Los indicadores y proporciones lógicas no son probabilidades de composición rival. Agilidad y Velocidad se mantienen separados; la iniciativa no es la Velocidad final del combate.",
               )}
             </p>
           </details>
@@ -221,9 +224,15 @@ function Assessment({
           </p>
           <p>
             {x("Coherent witness", "Testigo coherente")}:{" "}
-            {a.witness.source_nature} · {a.witness.evidence.ability} ·{" "}
-            {a.witness.evidence.variant} · {a.witness.evidence.stage} ·{" "}
-            {a.witness.role}
+            {displayLabel(a.witness.source_nature)} ·{" "}
+            {a.witness.evidence.ability
+              ? displayLabel(a.witness.evidence.ability)
+              : ""}{" "}
+            · {a.witness.evidence.variant} ·{" "}
+            {a.witness.evidence.stage
+              ? displayLabel(a.witness.evidence.stage)
+              : ""}{" "}
+            · {a.witness.role}
           </p>
           {a.witness.evidence.primary && (
             <p>
@@ -249,11 +258,11 @@ function Assessment({
               {a.witness.evidence.mechanism === "ENEMY_CC_RES_DOWN"
                 ? x(
                     "Enemy CC Resistance reduction",
-                    "Reducción de CC Resistance enemiga",
+                    "Reducción de Resistencia al control enemiga",
                   )
                 : x(
                     "Ally Control Rate increase",
-                    "Aumento de Control Rate aliado",
+                    "Aumento de Tasa de control aliado",
                   )}
               : {a.witness.values.magnitude}{" "}
               {x("nominal points", "puntos nominales")} ·{" "}
@@ -277,7 +286,7 @@ function constraintNotes(cc: MechanicalCcContext) {
       notes.add(
         x(
           "Enemy restrictions remain contextual; no opposing build is assumed.",
-          "Las restricciones enemigas siguen siendo contextuales; no se presupone una build rival.",
+          "Las restricciones enemigas siguen siendo contextuales; no se presupone una configuración rival.",
         ),
       );
     } else {
@@ -285,7 +294,7 @@ function constraintNotes(cc: MechanicalCcContext) {
         notes.add(
           x(
             "Ally Nature is a build choice you can prepare.",
-            "La naturaleza aliada es una elección de build que puedes preparar.",
+            "La naturaleza aliada es una elección de configuración que puedes preparar.",
           ),
         );
       if (
@@ -332,7 +341,8 @@ export function MechanicalCcEvidence({
         <>
           <strong>
             {ccProfileLabel("CC_APPLICATION")} ·{" "}
-            {x("Own ability", "Capacidad propia")} · {cc.source_nature}
+            {x("Own ability", "Capacidad propia")} ·{" "}
+            {displayLabel(cc.source_nature)}
           </strong>
           <Assessment a={cc.application_assessment} details={details} />
           <ControlSummary
@@ -342,7 +352,7 @@ export function MechanicalCcEvidence({
           />
           {cc.opening_comparison && (
             <p>
-              {x("Agility growth", "Crecimiento de Agility")}:{" "}
+              {x("Agility growth", "Crecimiento de Agilidad")}:{" "}
               {cc.opening_comparison.growth.value} ·{" "}
               {x(
                 "same-role dealer median",
@@ -355,7 +365,7 @@ export function MechanicalCcEvidence({
               {(100 * cc.opening_comparison.growth.role_percentile).toFixed(1)}.{" "}
               {x(
                 "Role and Speed modifiers remain separate; this is not a final initiative calculation.",
-                "Rol y modificadores de Speed permanecen separados; no es un cálculo de iniciativa final.",
+                "Rol y modificadores de Velocidad permanecen separados; no es un cálculo de iniciativa final.",
               )}
             </p>
           )}
@@ -374,7 +384,7 @@ export function MechanicalCcEvidence({
           <p className="muted">
             {x(
               "DIRECT applications receive no Control Rate increase. Ally auras count for this ninja only when their selector includes it.",
-              "Las aplicaciones DIRECT no reciben aumento de Control Rate. Las auras aliadas cuentan para este ninja solo si el selector lo incluye.",
+              "Las aplicaciones DIRECT no reciben aumento de Tasa de control. Las auras aliadas cuentan para este ninja solo si el selector lo incluye.",
             )}
           </p>
         </>
@@ -399,7 +409,13 @@ export function MechanicalCcEvidence({
                   "La composición rival, coincidencia de objetivos o activación necesaria permanece sin confirmar.",
                 )}
           </p>
-          {details && <p>{cc.boost_feasibility?.reason}</p>}
+          {details && (
+            <p>
+              {cc.boost_feasibility?.reason
+                ? uiText(cc.boost_feasibility.reason)
+                : ""}
+            </p>
+          )}
           <p>
             {x(
               "General nominal improvement before the skill",
@@ -427,10 +443,11 @@ export function MechanicalCcEvidence({
                   "Documented restricted offensive boost",
                   "Potenciación ofensiva restringida documentada",
                 )}
-                : −{e.points} CC Resistance · {controlTarget(e.target)}.{" "}
+                : −{e.points} {displayLabel("CC Resistance")} ·{" "}
+                {controlTarget(e.target)}.{" "}
                 {x(
                   "Potential benefit to RATE_BASED applications on that target; no universal own or allied Control Rate increase.",
-                  "Beneficio potencial para aplicaciones RATE_BASED sobre ese objetivo; no es un aumento universal de Control Rate propio ni aliado.",
+                  "Beneficio potencial para aplicaciones RATE_BASED sobre ese objetivo; no es un aumento universal de Tasa de control propio ni aliado.",
                 )}
               </p>
               {details && (
@@ -444,7 +461,7 @@ export function MechanicalCcEvidence({
           <p className="muted">
             {x(
               "This is a controllable pairing hypothesis, not an already active buff or an equipped formation. Own-only increases do not qualify as CC Boost.",
-              "Esta es una hipótesis de pareja controlable, no un buff ya activo ni una formación equipada. Los aumentos exclusivamente propios no califican como Potenciación de CC.",
+              "Esta es una hipótesis de pareja controlable, no una bonificación ya activa ni una formación equipada. Los aumentos exclusivamente propios no califican como Potenciación de CC.",
             )}
           </p>
         </>

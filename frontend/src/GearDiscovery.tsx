@@ -1,3 +1,4 @@
+import { displayLabel } from "./i18n/presentation";
 import {
   useEffect,
   useMemo,
@@ -6,6 +7,7 @@ import {
   type ComponentProps,
 } from "react";
 import type { GuidedDiscovery } from "./GuidedDiscovery";
+import { useLocale } from "./i18n";
 import { controlText as x } from "./ControlDiscovery";
 import { errorMessage } from "./api";
 import { Media } from "./Media";
@@ -53,7 +55,7 @@ const sideLabel = (s: GearSide) =>
 const layerLabel = (l: string) =>
   ({
     DR_AIR: "DR/AIR",
-    FINAL_DAMAGE: "Final Damage",
+    FINAL_DAMAGE: displayLabel("Final Damage"),
     ATTACK_DEFENSE: "ATK/DEF",
     ANTI_CONTROL: x("CC Resistance", "Resistencia CC"),
   })[l] ?? l;
@@ -172,7 +174,7 @@ function GearWhy({
       </p>
       <p>
         {x("Compatible wearer example", "Ejemplo de portador compatible")}:{" "}
-        {e.card.wearer} · {e.card.nature}.{" "}
+        {e.card.wearer} · {displayLabel(e.card.nature)}.{" "}
         {x(
           "Restricted bonuses require this compatible context.",
           "Las bonificaciones restringidas requieren un contexto compatible como este.",
@@ -373,6 +375,7 @@ export function GearDiscovery(
     active?: boolean;
   },
 ) {
+  useLocale();
   const { kind, active = true } = props;
   const [q, setQ] = useState<GearSession>(
     () => props.session.gear?.[kind] ?? emptyGearSession(),

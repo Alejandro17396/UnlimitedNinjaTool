@@ -146,14 +146,22 @@ export function AccessoryEditor({
     () => [
       {
         id: "set",
-        label: t("ebFilterSet"),
-        allLabel: t("ebAllSets"),
+        get label() {
+          return t("ebFilterSet");
+        },
+        get allLabel() {
+          return t("ebAllSets");
+        },
         value: (p: PieceEntry) => p.set_name,
       },
       {
         id: "slot",
-        label: t("abFilterSlot"),
-        allLabel: t("abAllSlots"),
+        get label() {
+          return t("abFilterSlot");
+        },
+        get allLabel() {
+          return t("abAllSlots");
+        },
         value: (p: PieceEntry) => slotLabel(p.slot),
       },
     ],

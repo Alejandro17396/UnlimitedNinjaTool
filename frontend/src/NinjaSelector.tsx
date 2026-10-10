@@ -1,6 +1,7 @@
+import { displayLabel } from "./i18n/presentation";
 import { useEffect, useMemo, useState, type RefObject } from "react";
 import { api, errorMessage, type Summary } from "./api";
-import { t, tf } from "./i18n";
+import { t, tf, useUiTextState } from "./i18n";
 import { Media } from "./Media";
 import {
   MAX_REASON_LINES,
@@ -46,7 +47,7 @@ export function NinjaSelector({
   onClose: () => void;
 }) {
   const [rows, setRows] = useState<Summary[]>();
-  const [error, setError] = useState("");
+  const [error, setError] = useUiTextState();
   const [attempt, setAttempt] = useState(0);
   const [query, setQuery] = useState("");
   const [role, setRole] = useState("");
@@ -63,7 +64,7 @@ export function NinjaSelector({
         if (live) setRows(data);
       })
       .catch((e) => {
-        if (live) setError(errorMessage(e));
+        if (live) setError(() => errorMessage(e));
       });
     return () => {
       live = false;
@@ -131,7 +132,7 @@ export function NinjaSelector({
           <option value="">{t("filterRole")}</option>
           {roles.map(([code, label]) => (
             <option key={code} value={code}>
-              {label}
+              {displayLabel(label)}
             </option>
           ))}
         </select>
@@ -147,7 +148,7 @@ export function NinjaSelector({
           <option value="">{t("filterCombat")}</option>
           {combats.map(([code, label]) => (
             <option key={code} value={code}>
-              {label}
+              {displayLabel(label)}
             </option>
           ))}
         </select>
@@ -202,7 +203,13 @@ export function NinjaSelector({
                       <span>
                         <strong>{ninja.name}</strong>
                         <small>
-                          {[ninja.role, ninja.combat_type, ninja.rating]
+                          {[
+                            ninja.role ? displayLabel(ninja.role) : ninja.role,
+                            ninja.combat_type
+                              ? displayLabel(ninja.combat_type)
+                              : ninja.combat_type,
+                            ninja.rating,
+                          ]
                             .filter(Boolean)
                             .join(" · ")}
                         </small>

@@ -1,3 +1,4 @@
+import { displayLabel } from "./i18n/presentation";
 import type {
   SemanticKind,
   SemanticStat,
@@ -50,12 +51,12 @@ export function sortTargets(
     ...groups.flatMap((g) => [
       {
         id: `H:${g.group_id}`,
-        label: tf("soHighest", { group: g.label }),
+        label: tf("soHighest", { group: displayLabel(g.label) }),
         kinds: g.kinds,
       },
       {
         id: `L:${g.group_id}`,
-        label: tf("soLowest", { group: g.label }),
+        label: tf("soLowest", { group: displayLabel(g.label) }),
         kinds: g.kinds,
       },
     ]),
@@ -140,8 +141,10 @@ export function describeSort(keys: SortKey[], targets: Target[]): string {
       const target = targetOf(targets, id);
       const kind = target?.kinds.find((x) => x.id === k.target.kind);
       const name =
-        (target?.label ?? id) +
-        (kind && target && target.kinds.length > 1 ? ` (${kind.label})` : "");
+        displayLabel(target?.label ?? id) +
+        (kind && target && target.kinds.length > 1
+          ? ` (${displayLabel(kind.label)})`
+          : "");
       return `${name} ${k.direction === "DESC" ? "↓" : "↑"}`;
     })
     .join(", ");
@@ -154,7 +157,7 @@ export function SortValues({ values }: { values: SortValue[] }) {
     <ul className="generated-criteria sort-values" aria-label={t("soValues")}>
       {values.map((v, i) => (
         <li key={i} className="matched">
-          <span>{v.label}</span>
+          <span>{displayLabel(v.label)}</span>
           <strong>{v.text ?? t("egNoContribution")}</strong>
           <span className="muted">{t("soOrderTag")}</span>
         </li>
@@ -237,7 +240,7 @@ export function SortOrder({
               >
                 {targets.map((x) => (
                   <option key={x.id} value={x.id}>
-                    {x.label}
+                    {displayLabel(x.label)}
                   </option>
                 ))}
               </select>
@@ -249,7 +252,7 @@ export function SortOrder({
                 >
                   {target.kinds.map((k) => (
                     <option key={k.id} value={k.id}>
-                      {k.label}
+                      {displayLabel(k.label)}
                     </option>
                   ))}
                 </select>

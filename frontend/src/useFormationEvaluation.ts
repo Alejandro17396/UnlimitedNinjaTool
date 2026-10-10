@@ -1,3 +1,4 @@
+import { resolveUiText, type UiText } from "./i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   errorMessage,
@@ -33,7 +34,7 @@ export function useFormationEvaluation(
     epoch: number;
     key: string;
     result?: FormationEvaluation;
-    error?: string;
+    error?: UiText;
   }>();
   const latest = useRef(formation);
   latest.current = formation;
@@ -51,7 +52,7 @@ export function useFormationEvaluation(
         if (current) setState({ epoch, key, result });
       })
       .catch((e) => {
-        if (current) setState({ epoch, key, error: errorMessage(e) });
+        if (current) setState({ epoch, key, error: () => errorMessage(e) });
       });
     return () => {
       current = false;
@@ -66,7 +67,10 @@ export function useFormationEvaluation(
   return {
     // Never a result of another document.
     result: mine && state?.error === undefined ? state?.result : undefined,
-    error: fresh ? state?.error : undefined,
+    error:
+      fresh && state?.error !== undefined
+        ? resolveUiText(state.error)
+        : undefined,
     pending: !empty && !fresh,
     retry,
   };

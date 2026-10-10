@@ -1,4 +1,10 @@
 import {
+  engineText,
+  sourceLabel,
+  contributionLabel,
+} from "./i18n/engine-presentation";
+import { displayLabel } from "./i18n/presentation";
+import {
   useEffect,
   useRef,
   useState,
@@ -52,7 +58,7 @@ import {
   type GeneratorSearch,
   type GeneratorSearchController,
 } from "./generatorSearch";
-import { t, tf } from "./i18n";
+import { t, tf, useUiTextState, resolveUiText, type UiText } from "./i18n";
 import { DetailsPopover } from "./ItemDetailsPopover";
 import { Media } from "./Media";
 import { LoadoutPreview } from "./PiecePreview";
@@ -288,7 +294,7 @@ export function EquipmentGenerator({
         />
         {options.error && (
           <div role="alert" className="error">
-            {options.error}{" "}
+            {engineText(options.error)}{" "}
             <button onClick={options.retry}>{t("retry")}</button>
           </div>
         )}
@@ -301,7 +307,7 @@ export function EquipmentGenerator({
                   source:
                     session.source.type === "ALL"
                       ? t("coWholeCatalogue")
-                      : data.source.label,
+                      : sourceLabel(data.source.label),
                   count: count(data.pool_size),
                   space: count(data.search_space),
                 })}
@@ -558,7 +564,7 @@ function FrozenPoolNote({ pool }: { pool?: ResolvedPool }) {
   const info = pool.info;
   return (
     <p className="muted frozen-pool" data-testid="frozen-pool">
-      {tf("coFrozenPool", { label: info.label })}
+      {tf("coFrozenPool", { label: sourceLabel(info.label) })}
       {info.kind === "COLLECTION" &&
         ` · ${tf("coFrozenPoolUsable", {
           usable: info.members_usable,
@@ -584,7 +590,7 @@ function useVariantsPage(
   const [state, setState] = useState<{
     data?: VariantsPage;
     status: "idle" | "loading" | "failed";
-    error?: string;
+    error?: UiText;
   }>({ status: "idle" });
   const [attempt, setAttempt] = useState(0);
   // The pool the search froze and the order it was ranked by: variants never leave either.
@@ -604,14 +610,18 @@ function useVariantsPage(
           setState((s) => ({
             ...s,
             status: "failed",
-            error: errorMessage(error),
+            error: () => errorMessage(error),
           }));
       });
     return () => {
       current = false;
     };
   }, [profile.key, query, sort, pool, page, size, enabled, attempt]);
-  return { ...state, retry: () => setAttempt((n) => n + 1) };
+  return {
+    ...state,
+    error: state.error === undefined ? undefined : resolveUiText(state.error),
+    retry: () => setAttempt((n) => n + 1),
+  };
 }
 
 /** Presentation size only; Rust's VariantIndex and API defaults are unchanged. */
@@ -725,7 +735,7 @@ function CombinationCard({
               {profiles[0].representative.criteria.map((c, i) => (
                 <li key={i} className={c.matched ? "matched" : "unmatched"}>
                   <span>
-                    {c.stat_label}
+                    {displayLabel(c.stat_label)}
                     {(statOf(options, c.stat_id)?.kinds.length ?? 0) > 1 &&
                       c.kind_label && (
                         <small className="muted"> · {c.kind_label}</small>
@@ -858,8 +868,8 @@ function ProfileRow({
     n: number;
   }>();
   const [busy, setBusy] = useState(false);
-  const [dialogError, setDialogError] = useState("");
-  const [notice, setNotice] = useState("");
+  const [dialogError, setDialogError] = useUiTextState();
+  const [notice, setNotice] = useUiTextState();
   const restore = useRef<HTMLElement | null>(null);
   const close = () => {
     setDialog(undefined);
@@ -877,10 +887,10 @@ function ProfileRow({
         name,
         dialog.variant.loadout,
       );
-      setNotice(tf("egSavedNotice", { name: saved.name }));
+      setNotice(() => tf("egSavedNotice", { name: saved.name }));
       close();
     } catch (error) {
-      setDialogError(errorMessage(error));
+      setDialogError(() => errorMessage(error));
     } finally {
       setBusy(false);
     }
@@ -918,7 +928,7 @@ function ProfileRow({
           {representative.criteria.map((c, i) => (
             <li key={i} className={c.matched ? "matched" : "unmatched"}>
               <span>
-                {c.stat_label}
+                {displayLabel(c.stat_label)}
                 {(statOf(options, c.stat_id)?.kinds.length ?? 0) > 1 &&
                   c.kind_label && (
                     <small className="muted"> · {c.kind_label}</small>
@@ -936,7 +946,10 @@ function ProfileRow({
                   <ul>
                     {c.contributions.map((p, j) => (
                       <li key={j}>
-                        {p.label} <span className="tag">{p.stage_label}</span>{" "}
+                        {contributionLabel(p.label)}{" "}
+                        <span className="tag">
+                          {displayLabel(p.stage_label)}
+                        </span>{" "}
                         {p.value}
                       </li>
                     ))}
@@ -969,7 +982,7 @@ function ProfileRow({
           )}
           {variants.error && (
             <div role="alert" className="error">
-              {variants.error}{" "}
+              {engineText(variants.error)}{" "}
               <button type="button" onClick={variants.retry}>
                 {t("retry")}
               </button>

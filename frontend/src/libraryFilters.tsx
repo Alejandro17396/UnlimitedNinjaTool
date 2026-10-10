@@ -1,3 +1,4 @@
+import { displayLabel } from "./i18n/presentation";
 import {
   useCallback,
   useEffect,
@@ -21,7 +22,7 @@ import {
   groupHeadline,
   useAccessoryFilter,
 } from "./AccessoryFilters";
-import { t, tf } from "./i18n";
+import { t, tf, useUiTextState } from "./i18n";
 import {
   NinjaFiltersDrawer,
   chipModel,
@@ -96,7 +97,7 @@ function useOptions(
   load: () => Promise<SemanticOptions>,
 ): { options?: SemanticOptions; error: string; retry: () => void } {
   const [options, setOptions] = useState<SemanticOptions>();
-  const [error, setError] = useState("");
+  const [error, setError] = useUiTextState();
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     if (!enabled) return;
@@ -107,7 +108,7 @@ function useOptions(
         if (live) setOptions(o);
       })
       .catch((e) => {
-        if (live) setError(errorMessage(e));
+        if (live) setError(() => errorMessage(e));
       });
     return () => {
       live = false;
@@ -126,7 +127,7 @@ export interface FilterChip {
 const stagesText = (labels: string[]) =>
   labels.length > 3
     ? tf("lfStagesMany", { count: labels.length })
-    : labels.join(", ");
+    : labels.map((label) => displayLabel(label)).join(", ");
 
 export function useLibraryFilter(domain: FilterDomain, session: FilterSession) {
   const state = session.states[domain];
@@ -204,7 +205,7 @@ export function useLibraryFilter(domain: FilterDomain, session: FilterSession) {
       ninja.options.stages.find((s) => s.stage === state.ninja?.stage)?.label ??
       t("nfAnyAwakening");
     headline = [
-      ...(state.ninja.effects.length ? [stage] : []),
+      ...(state.ninja.effects.length ? [displayLabel(stage)] : []),
       t(state.ninja.match_mode === "ALL" ? "nfMatchAll" : "nfMatchAny"),
     ].join(" · ");
   } else if (domain === "EQUIPMENT" && state.equipment) {
@@ -221,7 +222,7 @@ export function useLibraryFilter(domain: FilterDomain, session: FilterSession) {
     chips = state.accessory.groups.map((g) => {
       const scope = options.scopes.find((s) => s.id === g.scope);
       return {
-        text: `${scope?.short_label ?? g.scope}: ${g.criteria.map((c) => chipText(options, c)).join(", ")}`,
+        text: `${displayLabel(scope?.short_label ?? g.scope)}: ${g.criteria.map((c) => chipText(options, c)).join(", ")}`,
         remove: () => accessory.removeGroup(g.scope),
       };
     });
@@ -292,7 +293,7 @@ export function useLibraryFilter(domain: FilterDomain, session: FilterSession) {
         return found
           ? [
               tf("lfGroupMatchesAt", {
-                scope: g.short_label,
+                scope: displayLabel(g.short_label),
                 stages: stagesText(found.stages.map((s) => s.stage_label)),
               }),
             ]
@@ -411,7 +412,7 @@ export function LibraryFilterBar({
             <option value="">{t("filterRole")}</option>
             {roles.map(([code, label]) => (
               <option key={code} value={code}>
-                {label}
+                {displayLabel(label)}
               </option>
             ))}
           </select>
@@ -423,7 +424,7 @@ export function LibraryFilterBar({
             <option value="">{t("filterCombat")}</option>
             {combats.map(([code, label]) => (
               <option key={code} value={code}>
-                {label}
+                {displayLabel(label)}
               </option>
             ))}
           </select>

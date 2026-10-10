@@ -14,7 +14,7 @@ import {
   type FormationSession,
   type FormationUpdate,
 } from "./formationSession";
-import { t, tf } from "./i18n";
+import { t, tf, useUiTextState, type UiText } from "./i18n";
 import { Media } from "./Media";
 import {
   ConfirmDialog,
@@ -67,10 +67,10 @@ export function FormationDocumentControls({
   const [query, setQuery] = useState("");
   const [refresh, setRefresh] = useState(0);
   const [dialog, setDialog] = useState<Dialog>();
-  const [dialogError, setDialogError] = useState("");
-  const [drawerError, setDrawerError] = useState("");
-  const [saveError, setSaveError] = useState("");
-  const [notice, setNotice] = useState("");
+  const [dialogError, setDialogError] = useUiTextState();
+  const [drawerError, setDrawerError] = useUiTextState();
+  const [saveError, setSaveError] = useUiTextState();
+  const [notice, setNotice] = useUiTextState();
   const [busy, setBusy] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const saveButton = useRef<HTMLButtonElement>(null);
@@ -104,13 +104,13 @@ export function FormationDocumentControls({
   async function act<T>(
     work: () => Promise<T>,
     done: (result: T) => void,
-    report: (message: string) => void,
+    report: (message: UiText) => void,
   ) {
     setBusy(true);
     try {
       done(await work());
     } catch (error) {
-      report(errorMessage(error));
+      report(() => errorMessage(error));
     } finally {
       setBusy(false);
     }
@@ -139,7 +139,7 @@ export function FormationDocumentControls({
       );
     setSaveError("");
     setRefresh((n) => n + 1);
-    setNotice(
+    setNotice(() =>
       stillHere
         ? tf(verb === "saved" ? "fbSavedNotice" : "fbCreatedNotice", {
             name: saved.name,
@@ -174,7 +174,7 @@ export function FormationDocumentControls({
           "code" in error &&
           error.code === "NOT_FOUND";
         if (latest.current.epoch === epoch)
-          setSaveError(
+          setSaveError(() =>
             gone
               ? `${errorMessage(error)} ${t("fbUseSaveAs")}`
               : errorMessage(error),
@@ -233,7 +233,7 @@ export function FormationDocumentControls({
     setSaveError("");
     closeDialog();
     setOpen(false);
-    setNotice(tf("fbLoadedNotice", { name: item.name }));
+    setNotice(() => tf("fbLoadedNotice", { name: item.name }));
   }
   function startNew() {
     operation.current += 1;
@@ -242,14 +242,14 @@ export function FormationDocumentControls({
     closeDialog();
   }
 
-  function changed(message: string) {
+  function changed(message: UiText) {
     setNotice(message);
     setRefresh((n) => n + 1);
     closeDialog();
   }
   const dialogAction = (
     work: () => Promise<SavedFormation | void>,
-    message: (name: string) => string,
+    message: (name: string) => UiText,
     after?: (saved: SavedFormation | void) => void,
     name?: string,
   ) =>
@@ -314,7 +314,7 @@ export function FormationDocumentControls({
             confirm={t("fbLoadConfirm")}
             onConfirm={() => {
               if (latest.current.epoch !== dialog.epoch) {
-                setDialogError(t("fbLoadStale"));
+                setDialogError(() => t("fbLoadStale"));
                 return;
               }
               apply(dialog.item, dialog.formation);
@@ -331,7 +331,7 @@ export function FormationDocumentControls({
             onSubmit={(name) =>
               dialogAction(
                 () => api.rename(dialog.item.id, name),
-                (n) => tf("svRenamedNotice", { name: n }),
+                (n) => () => tf("svRenamedNotice", { name: n }),
                 (saved) => {
                   // The name of the bound document follows its saved Formation.
                   if (saved && saved.id === latest.current.document.id)
@@ -358,7 +358,7 @@ export function FormationDocumentControls({
             onSubmit={(name) =>
               dialogAction(
                 () => api.duplicate(dialog.item.id, name),
-                (n) => tf("svDuplicatedNotice", { name: n }),
+                (n) => () => tf("svDuplicatedNotice", { name: n }),
               )
             }
           />
@@ -374,11 +374,11 @@ export function FormationDocumentControls({
             onConfirm={() =>
               dialogAction(
                 () => api.remove(dialog.item.id),
-                (n) => tf("svDeletedNotice", { name: n }),
+                (n) => () => tf("svDeletedNotice", { name: n }),
                 () => {
                   // The workspace keeps its work; the document is simply no longer saved there.
                   if (dialog.item.id === latest.current.document.id)
-                    setSaveError(t("fbBoundDeleted"));
+                    setSaveError(() => t("fbBoundDeleted"));
                 },
                 dialog.item.name,
               )

@@ -1,3 +1,4 @@
+import { displayLabel } from "./i18n/presentation";
 import type { RefObject } from "react";
 import type {
   NatureCode,
@@ -64,7 +65,13 @@ export function NinjaCard({
         <h2>{options?.name ?? t("nbLoadingNinja")}</h2>
         {options && (
           <p className="muted">
-            {[options.role.label, options.combat_type?.label, options.rating]
+            {[
+              displayLabel(options.role.label),
+              options.combat_type
+                ? displayLabel(options.combat_type.label)
+                : undefined,
+              options.rating,
+            ]
               .filter(Boolean)
               .join(" · ")}
           </p>
@@ -81,7 +88,7 @@ export function NinjaCard({
       <dl className="ninja-attributes" aria-label={t("nbAttributes")}>
         {(options?.attributes ?? []).map((a) => (
           <div key={a.code}>
-            <dt>{a.label}</dt>
+            <dt>{displayLabel(a.label)}</dt>
             <dd>
               {attributeText(a)}
               {a.growth !== null && (
@@ -105,7 +112,7 @@ export function NinjaCard({
               ]
             ).map((n) => (
               <option key={n.code} value={n.code}>
-                {n.label}
+                {displayLabel(n.label)}
               </option>
             ))}
           </select>
@@ -133,7 +140,7 @@ export function NinjaCard({
           >
             {(options?.awakening_stages ?? []).map((s) => (
               <option key={s.stage} value={s.stage}>
-                {s.label}
+                {displayLabel(s.label)}
               </option>
             ))}
             {options && !known && (

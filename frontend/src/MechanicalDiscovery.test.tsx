@@ -1,6 +1,7 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, expect, it, vi } from "vitest";
+import { beforeEach, afterEach, expect, it, vi } from "vitest";
+import { setLocale } from "./i18n";
 import { MechanicalDiscovery, MechanicalWhy } from "./MechanicalDiscovery";
 import { DiscoveryEvaluation } from "./DiscoveryEvaluation";
 import {
@@ -262,6 +263,76 @@ beforeEach(() => {
   vi.mocked(mechanicalApi.discover).mockResolvedValue(response);
   vi.mocked(mechanicalApi.explain).mockResolvedValue(explanation);
 });
+afterEach(() => setLocale("en"));
+it("translates discovery controls and bands without reevaluating the current query", async () => {
+  const user = userEvent.setup();
+  render(<MechanicalDiscovery {...props} />);
+  await screen.findByRole("heading", { name: "Shodai Hokage" });
+  await user.selectOptions(screen.getByLabelText("Role"), "VANGUARD");
+  await waitFor(() =>
+    expect(mechanicalApi.discover).toHaveBeenLastCalledWith(
+      expect.objectContaining({ role: "VANGUARD" }),
+    ),
+  );
+  const calls = vi.mocked(mechanicalApi.discover).mock.calls.length;
+  act(() => setLocale("es"));
+  expect(screen.getByLabelText("Rol")).toHaveValue("VANGUARD");
+  expect(
+    screen.getByRole("button", { name: "Alto o superior" }),
+  ).toBeInTheDocument();
+  expect(screen.getByRole("option", { name: "Catálogo completo" })).toHaveValue(
+    "FULL_CATALOGUE",
+  );
+  expect(
+    screen.getByRole("button", { name: "¿Por qué? Shodai Hokage" }),
+  ).toBeInTheDocument();
+  expect(mechanicalApi.discover).toHaveBeenCalledTimes(calls);
+  act(() => setLocale("en"));
+  expect(screen.getByLabelText("Role")).toHaveValue("VANGUARD");
+  expect(mechanicalApi.discover).toHaveBeenCalledTimes(calls);
+});
+it("translates card notes, Refine and the open Why without changing evidence or invoking the engine again", async () => {
+  const user = userEvent.setup();
+  render(<MechanicalDiscovery {...props} />);
+  await screen.findByRole("heading", { name: "Shodai Hokage" });
+  await user.click(screen.getByRole("button", { name: "Why? Shodai Hokage" }));
+  await screen.findByRole("article", { name: "Mechanical Why Shodai Hokage" });
+  const calls = [
+    vi.mocked(mechanicalApi.discover).mock.calls.length,
+    vi.mocked(mechanicalApi.explain).mock.calls.length,
+  ];
+  const original = structuredClone(explanation);
+  act(() => setLocale("es"));
+  expect(screen.getAllByText(/Mejor con Fuego \/ Tierra \/ Rayo/)).toHaveLength(
+    2,
+  );
+  expect(screen.getByText("Cómo se evalúa esta consulta")).toBeInTheDocument();
+  expect(
+    screen.getByRole("article", {
+      name: "Explicación mecánica de Shodai Hokage",
+    }),
+  ).toBeVisible();
+  expect(
+    screen.getByRole("columnheader", { name: "Mínimo general" }),
+  ).toBeInTheDocument();
+  expect(
+    screen.getByRole("columnheader", { name: "Máximo por enfrentamiento" }),
+  ).toBeInTheDocument();
+  expect(
+    screen.getByLabelText("Caso de destinatario / naturaleza"),
+  ).toHaveValue("0");
+  expect(
+    screen.getAllByText(/Propio ninja Tanqueo — Excepcional/),
+  ).toHaveLength(2);
+  expect(explanation).toEqual(original);
+  act(() => setLocale("en"));
+  expect(screen.getByLabelText("Recipient / Nature witness")).toHaveValue("0");
+  expect([
+    vi.mocked(mechanicalApi.discover).mock.calls.length,
+    vi.mocked(mechanicalApi.explain).mock.calls.length,
+  ]).toEqual(calls);
+});
+
 it("uses Current by default and carries Adjusted into results and lazy Why", async () => {
   const user = userEvent.setup();
   render(<MechanicalDiscovery {...props} />);

@@ -27,7 +27,7 @@ import {
   type WriteRefusal,
   type WriteResponse,
 } from "./gameDataApi";
-import { t, tf, type MessageKey } from "./i18n";
+import { t, tf, type MessageKey, useUiTextState } from "./i18n";
 import { Media } from "./Media";
 import { issueHelp, issueLabel } from "./issueLabels";
 import { RecordedEntries } from "./RecordedEntries";
@@ -80,7 +80,7 @@ function Audit({
 }) {
   const [report, setReport] = useState<AuditReport>();
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useUiTextState();
   const [shown, setShown] = useState<Record<Severity, boolean>>({
     ERROR: true,
     WARNING: true,
@@ -99,7 +99,7 @@ function Audit({
       setReport(next);
       setSelected("");
     } catch (e) {
-      setError(errorMessage(e));
+      setError(() => errorMessage(e));
     } finally {
       setBusy(false);
     }
@@ -613,7 +613,7 @@ function ImportPanel({
   const [label, setLabel] = useState<string | null>(null);
   const [issues, setIssues] = useState<Finding[]>([]);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useUiTextState();
   const run = async () => {
     setBusy(true);
     setError("");
@@ -622,7 +622,7 @@ function ImportPanel({
       if (outcome.draft) onDraft(outcome.draft);
       else setIssues(outcome.issues);
     } catch (e) {
-      setError(errorMessage(e));
+      setError(() => errorMessage(e));
     } finally {
       setBusy(false);
     }
@@ -717,7 +717,7 @@ function CatalogueTab({
 }) {
   const [rows, setRows] = useState<GameDataEntry[]>();
   const [revision, setRevision] = useState<number>();
-  const [error, setError] = useState("");
+  const [error, setError] = useUiTextState();
   const [attempt, setAttempt] = useState(0);
   const [importing, setImporting] = useState(false);
   const [shown, setShown] = useState<Shown>("ACTIVE");
@@ -734,7 +734,7 @@ function CatalogueTab({
         setRows(list);
         setRevision(info.revision);
       })
-      .catch((e) => current && setError(errorMessage(e)));
+      .catch((e) => current && setError(() => errorMessage(e)));
     return () => {
       current = false;
     };
@@ -761,7 +761,7 @@ function CatalogueTab({
         );
       } catch (e) {
         setConfirm(null);
-        setError(errorMessage(e));
+        setError(() => errorMessage(e));
       }
     }
   };
@@ -791,7 +791,7 @@ function CatalogueTab({
       );
     } catch (e) {
       setConfirm(null);
-      setError(errorMessage(e));
+      setError(() => errorMessage(e));
     } finally {
       setBusy(false);
     }
@@ -1009,7 +1009,7 @@ function BackupsTab({
 }) {
   const [rows, setRows] = useState<BackupInfo[]>();
   const [revision, setRevision] = useState<number>();
-  const [error, setError] = useState("");
+  const [error, setError] = useUiTextState();
   const [attempt, setAttempt] = useState(0);
   const [confirm, setConfirm] = useState<BackupInfo | null>(null);
   const [busy, setBusy] = useState(false);
@@ -1023,7 +1023,7 @@ function BackupsTab({
         setRows(list);
         setRevision(info.revision);
       })
-      .catch((e) => current && setError(errorMessage(e)));
+      .catch((e) => current && setError(() => errorMessage(e)));
     return () => {
       current = false;
     };
@@ -1048,7 +1048,7 @@ function BackupsTab({
       );
     } catch (e) {
       setConfirm(null);
-      setError(errorMessage(e));
+      setError(() => errorMessage(e));
     } finally {
       setBusy(false);
     }
@@ -1179,7 +1179,7 @@ export function GameDataManager({
   const editing = useDataEditing();
   const [vocabulary, setVocabulary] = useState<DraftVocabulary>();
   const [opening, setOpening] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useUiTextState();
   const written = (outcome: WriteOutcome) => {
     setVocabulary(undefined);
     setSession((s) => ({ ...s, lastWrite: outcome }));
@@ -1199,7 +1199,7 @@ export function GameDataManager({
     gameDataApi
       .vocabulary()
       .then(setVocabulary)
-      .catch((e) => setError(errorMessage(e)));
+      .catch((e) => setError(() => errorMessage(e)));
   }, [session.draft, vocabulary]);
   /** Opens a Draft; with `jsonFocus`, on its JSON panel at that entry (e.g. from a finding). */
   const open = async (make: () => Promise<Draft>, jsonFocus?: string) => {
@@ -1214,7 +1214,7 @@ export function GameDataManager({
         lastWrite: null,
       }));
     } catch (e) {
-      setError(errorMessage(e));
+      setError(() => errorMessage(e));
     } finally {
       setOpening(false);
     }

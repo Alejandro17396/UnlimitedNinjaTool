@@ -1,3 +1,9 @@
+import {
+  engineText,
+  contributionLabel,
+  scopeLabel as displayScope,
+} from "./i18n/engine-presentation";
+import { displayLabel } from "./i18n/presentation";
 import { useEffect, useRef, useState } from "react";
 import {
   errorMessage,
@@ -10,7 +16,14 @@ import {
 } from "./api";
 import { ConfirmDialog } from "./SavedDialogs";
 import { occupiedCount, sameSelections } from "./SavedLoadouts";
-import { t, tf } from "./i18n";
+import {
+  t,
+  tf,
+  type MessageKey,
+  resolveUiText,
+  type UiText,
+  useLocale,
+} from "./i18n";
 
 type Loadout = EquipmentLoadout | AccessoryLoadout;
 type Evaluation = BuildCommon & {
@@ -21,11 +34,11 @@ type Evaluation = BuildCommon & {
     stage: string;
   }[];
 };
-const statusText: Record<Exclude<MaximumStatus, "EXACT">, string> = {
-  NO_VALID_LOADOUT: t("maximumNoLoadout"),
-  NO_COMPATIBLE_CONTRIBUTION: t("maximumNoContribution"),
-  UNSUPPORTED_OBJECTIVE: t("maximumUnsupported"),
-  WORK_LIMIT_EXCEEDED: t("maximumLimit"),
+const statusText: Record<Exclude<MaximumStatus, "EXACT">, MessageKey> = {
+  NO_VALID_LOADOUT: "maximumNoLoadout",
+  NO_COMPATIBLE_CONTRIBUTION: "maximumNoContribution",
+  UNSUPPORTED_OBJECTIVE: "maximumUnsupported",
+  WORK_LIMIT_EXCEEDED: "maximumLimit",
 };
 
 /** A deliberately small, explicit calculation. Identity excludes thresholds and ALL/ANY.
@@ -51,10 +64,11 @@ export function StatMaximum<L extends Loadout, B extends Evaluation, S>({
   onOpenInBuilder: (loadout: L) => void;
   disabled?: boolean;
 }) {
+  useLocale();
   const [state, setState] = useState<{
     busy: boolean;
     result?: MaximumResult<L, B, S>;
-    error?: string;
+    error?: UiText;
   }>();
   const [open, setOpen] = useState(false);
   const [confirm, setConfirm] = useState(false);
@@ -78,7 +92,7 @@ export function StatMaximum<L extends Loadout, B extends Evaluation, S>({
         setState({ busy: false, result });
     } catch (error) {
       if (mounted.current && number === attempt.current)
-        setState({ busy: false, error: errorMessage(error) });
+        setState({ busy: false, error: () => errorMessage(error) });
     }
   }
   function apply() {
@@ -94,7 +108,10 @@ export function StatMaximum<L extends Loadout, B extends Evaluation, S>({
         ref={trigger}
         type="button"
         className="maximum-trigger"
-        aria-label={tf("maximumFindFor", { stat: label, kind: kindLabel })}
+        aria-label={tf("maximumFindFor", {
+          stat: displayLabel(label),
+          kind: displayLabel(kindLabel),
+        })}
         aria-expanded={open}
         disabled={disabled || state?.busy}
         onClick={() => void find()}
@@ -109,22 +126,24 @@ export function StatMaximum<L extends Loadout, B extends Evaluation, S>({
         >
           <header>
             <strong>
-              {label} · {kindLabel}
+              {displayLabel(label)} · {displayLabel(kindLabel)}
             </strong>
             <button type="button" onClick={() => setOpen(false)}>
               {t("maximumHide")}
             </button>
           </header>
           <p className="muted">
-            {result
-              ? `${result.pool.label} · ${result.scope_label}`
-              : scopeLabel}
+            {displayScope(
+              result
+                ? `${result.pool.label} · ${result.scope_label}`
+                : scopeLabel,
+            )}
           </p>
           <p className="muted">{t("maximumHint")}</p>
           {state?.busy && <p role="status">{t("maximumCalculating")}</p>}
           {state?.error && (
             <p className="error" role="alert">
-              {state.error}
+              {engineText(resolveUiText(state.error))}
             </p>
           )}
           {result &&
@@ -150,7 +169,8 @@ export function StatMaximum<L extends Loadout, B extends Evaluation, S>({
                       <ul>
                         {result.contributions.map((p, i) => (
                           <li key={i}>
-                            {p.label} · {p.stat}: {p.value}
+                            {contributionLabel(p.label)} ·{" "}
+                            {displayLabel(p.stat)}: {engineText(p.value)}
                           </li>
                         ))}
                       </ul>
@@ -174,8 +194,10 @@ export function StatMaximum<L extends Loadout, B extends Evaluation, S>({
               </>
             ) : (
               <>
-                <p role="status">{statusText[result.status]}</p>
-                {result.reason && <p className="muted">{result.reason}</p>}
+                <p role="status">{t(statusText[result.status])}</p>
+                {result.reason && (
+                  <p className="muted">{engineText(result.reason)}</p>
+                )}
               </>
             ))}
           {confirm && (

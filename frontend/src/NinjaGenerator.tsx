@@ -1,3 +1,6 @@
+import { engineText, sourceLabel } from "./i18n/engine-presentation";
+import { uiText, uiFormat, displayLabel } from "./i18n/presentation";
+import { useLocale } from "./i18n";
 import {
   useEffect,
   useLayoutEffect,
@@ -401,10 +404,10 @@ function Choices({
       <legend>{title}</legend>
       <div className="ng-choice-actions">
         <button type="button" onClick={() => onChange([...offered])}>
-          Select all
+          {uiText("Select all")}
         </button>
         <button type="button" onClick={() => onChange([])}>
-          Clear all
+          {uiText("Clear all")}
         </button>
       </div>
       <div className="ng-choices">
@@ -421,7 +424,7 @@ function Choices({
                 )
               }
             />
-            {value}
+            {displayLabel(value)}
           </label>
         ))}
       </div>
@@ -441,12 +444,24 @@ function Structure({
         <li key={s.set_id}>
           {names[s.set_id] ?? s.set_id} ×{s.pieces}
           {s.slots !== null
-            ? ` · ${["Headband", "Necklace", "Pendant", "Amulet", "Bangle", "Bracelet", "Gloves", "Ring"].filter((_, i) => (s.slots! & (1 << i)) !== 0).join(", ")}`
+            ? ` · ${[
+                "Headband",
+                "Necklace",
+                "Pendant",
+                "Amulet",
+                "Bangle",
+                "Bracelet",
+                "Gloves",
+                "Ring",
+              ]
+                .filter((_, i) => (s.slots! & (1 << i)) !== 0)
+                .map((slot) => displayLabel(slot))
+                .join(", ")}`
             : ""}
           <span className="muted">
             {s.bonuses.length
-              ? ` · ${s.bonuses.map((b) => `${b.pair === null ? `${b.threshold}-piece` : ["Force pair", "Chakra pair", "Agility pair", "Power pair"][b.pair]} ${b.stage}`).join(", ")}`
-              : " · no active bonuses"}
+              ? ` · ${s.bonuses.map((b) => `${displayLabel(b.pair === null ? `${b.threshold}-piece` : ["Force pair", "Chakra pair", "Agility pair", "Power pair"][b.pair])} ${displayLabel(b.stage)}`).join(", ")}`
+              : uiText(" · no active bonuses")}
           </span>
         </li>
       ))}
@@ -456,7 +471,10 @@ function Structure({
 /** `Defense Lowest ↓ · CC Resistance ↓`: what the applied order reads, in priority order. */
 function orderText(labels: string[], keys: SortKey[]) {
   return keys
-    .map((k, i) => `${labels[i] ?? ""} ${k.direction === "DESC" ? "↓" : "↑"}`)
+    .map(
+      (k, i) =>
+        `${displayLabel(labels[i] ?? "")} ${k.direction === "DESC" ? "↓" : "↑"}`,
+    )
     .join(" · ");
 }
 /**
@@ -468,16 +486,21 @@ function RankLine({ rank, position }: { rank?: NinjaRank; position?: number }) {
   if (!rank.exact)
     return (
       <p className="ng-rank muted" data-testid="ng-rank">
-        No exact ranking (not certified) · listed after the ranked ones
+        {uiText(
+          "No exact ranking (not certified) · listed after the ranked ones",
+        )}
       </p>
     );
   return (
     <p className="ng-rank" data-testid="ng-rank">
       {position !== undefined && <strong>#{position} · </strong>}
       {rank.values
-        .map((v) => `${v.label}: ${v.text ?? "no contribution"}`)
+        .map(
+          (v) =>
+            `${displayLabel(v.label)}: ${v.text ?? uiText("no contribution")}`,
+        )
         .join(" · ")}{" "}
-      <span className="muted">· Exact</span>
+      <span className="muted">{uiText("· Exact")}</span>
     </p>
   );
 }
@@ -495,6 +518,7 @@ export function NinjaGenerator({
   hasBuilderDraft: boolean;
 }) {
   const [replace, setReplace] = useState<NinjaBuildDraft>();
+  useLocale();
   const restore = useRef<HTMLButtonElement>(null);
   const pane = useRef<HTMLElement>(null);
   const wasInspecting = useRef(Boolean(s.inspected));
@@ -553,14 +577,14 @@ export function NinjaGenerator({
   if (!o)
     return (
       <section className="ninja-generator">
-        <h2>Ninja Generator</h2>
+        <h2>{uiText("Ninja Generator")}</h2>
         {s.error ? (
           <p role="alert">
-            {resolveUiText(s.error)}
-            <button onClick={() => void c.options()}>Retry</button>
+            {engineText(resolveUiText(s.error))}
+            <button onClick={() => void c.options()}>{uiText("Retry")}</button>
           </p>
         ) : (
-          <p role="status">Loading catalogue…</p>
+          <p role="status">{uiText("Loading catalogue…")}</p>
         )}
       </section>
     );
@@ -701,10 +725,11 @@ export function NinjaGenerator({
     s.applied?.criteria
       .map(
         (d) =>
-          `${o.stats.find((stat) => stat.stat_id === d.stat_id)?.label ?? d.stat_id} ${SYMBOL[d.comparator]} ${d.value}`,
+          `${displayLabel(o.stats.find((stat) => stat.stat_id === d.stat_id)?.label ?? d.stat_id)} ${SYMBOL[d.comparator]} ${d.value}`,
       )
-      .join(s.applied.match_mode === "ALL" ? " · AND · " : " · OR · ") ||
-    "No requirements — complete compatible builds";
+      .join(
+        uiText(s.applied.match_mode === "ALL" ? " · AND · " : " · OR · "),
+      ) || uiText("No requirements — complete compatible builds");
   const open = (b: NinjaBuildDraft) => {
     if (hasBuilderDraft) setReplace(b);
     else onOpenInBuilder(b);
@@ -720,19 +745,21 @@ export function NinjaGenerator({
     accessoryOk;
   return (
     <section className="ninja-generator" ref={pane}>
-      <h2>Ninja Generator</h2>
+      <h2>{uiText("Ninja Generator")}</h2>
       <p className="muted">
-        Complete builds · certified static contributions ·{" "}
-        {ranked ? "ranked Ninjas and Build Families" : "canonical order"}
+        {uiText("Complete builds · certified static contributions ·")}{" "}
+        {ranked
+          ? uiText("ranked Ninjas and Build Families")
+          : uiText("canonical order")}
       </p>
       <details className="ng-query" open={!s.result}>
-        <summary>Query and scopes</summary>
+        <summary>{uiText("Query and scopes")}</summary>
         <div className="ng-query-grid">
           <section
             className="ng-scope ng-scope-ninja"
             aria-labelledby="ng-ninja-scope"
           >
-            <h3 id="ng-ninja-scope">Ninja scope</h3>
+            <h3 id="ng-ninja-scope">{uiText("Ninja scope")}</h3>
             <CandidateSourceSelect
               domain="NINJA"
               noun="Ninjas"
@@ -741,49 +768,56 @@ export function NinjaGenerator({
               onResolved={setNinjaResolved}
             />
             <label className="ng-field">
-              <span>Role</span>
+              <span>{uiText("Role")}</span>
               <select
-                aria-label="Ninja role"
+                aria-label={uiText("Ninja role")}
                 value={s.role}
                 onChange={(e) => patch({ role: e.target.value })}
               >
-                <option value="">Any role</option>
+                <option value="">{uiText("Any role")}</option>
                 {["VANGUARD", "ASSAULTER", "SUPPORT"].map((v) => (
-                  <option key={v}>{v}</option>
+                  <option key={v} value={v}>
+                    {displayLabel(v)}
+                  </option>
                 ))}
               </select>
             </label>
             <label className="ng-field ng-manual-toggle">
               <input
                 type="checkbox"
-                aria-label="Restrict to a manual selection"
+                aria-label={uiText("Restrict to a manual selection")}
                 checked={s.manualOn}
                 onChange={(e) => patch({ manualOn: e.target.checked })}
               />
-              <span>Restrict to a manual selection</span>
+              <span>{uiText("Restrict to a manual selection")}</span>
             </label>
             <p className="ng-pool-summary">
-              {candidates.length} candidate Ninjas
+              {candidates.length}
+              {uiText(" candidate Ninjas")}
             </p>
             <p className="muted ng-scope-note">
-              Candidates are the Ninjas that satisfy the source, the role and
-              the manual selection together.
+              {uiText(
+                "Candidates are the Ninjas that satisfy the source, the role and the manual selection together.",
+              )}
             </p>
             {s.manualOn && candidates.length === 0 && (
               <p role="alert" className="error">
-                Nothing can be searched: no Ninja satisfies the source, the role
-                and the manual selection together.
+                {uiText(
+                  "Nothing can be searched: no Ninja satisfies the source, the role and the manual selection together.",
+                )}
               </p>
             )}
             {s.manualOn && (
               <fieldset>
-                <legend>Manual Ninja selection</legend>
+                <legend>{uiText("Manual Ninja selection")}</legend>
                 <button
                   onClick={() => patch({ manual: allowed.map((n) => n.id) })}
                 >
-                  Select all
+                  {uiText("Select all")}
                 </button>
-                <button onClick={() => patch({ manual: [] })}>Clear all</button>
+                <button onClick={() => patch({ manual: [] })}>
+                  {uiText("Clear all")}
+                </button>
                 <div className="ng-manual">
                   {allowed.map((n) => (
                     <label key={n.id}>
@@ -806,13 +840,13 @@ export function NinjaGenerator({
             )}
             <div className="ng-contexts">
               <Choices
-                title="Awakening"
+                title={uiText("Awakening")}
                 offered={stages}
                 selected={s.awakenings}
                 onChange={(awakenings) => patch({ awakenings })}
               />
               <Choices
-                title="Nature"
+                title={uiText("Nature")}
                 offered={o.natures}
                 selected={s.natures}
                 onChange={(natures) =>
@@ -821,8 +855,9 @@ export function NinjaGenerator({
               />
             </div>
             <p className="muted ng-scope-note">
-              Unavailable contexts are excluded for each Ninja without
-              substitution.
+              {uiText(
+                "Unavailable contexts are excluded for each Ninja without substitution.",
+              )}
             </p>
             <OpponentContext
               value={s.opponent}
@@ -830,7 +865,7 @@ export function NinjaGenerator({
             />
           </section>
           <section className="ng-scope" aria-labelledby="ng-equipment-scope">
-            <h3 id="ng-equipment-scope">Equipment scope</h3>
+            <h3 id="ng-equipment-scope">{uiText("Equipment scope")}</h3>
             <CandidateSourceSelect
               domain="EQUIPMENT"
               noun="Equipment"
@@ -839,9 +874,10 @@ export function NinjaGenerator({
               onResolved={setEquipmentResolved}
             />
             <p className="ng-pool-summary">
-              Pool: {equipmentInfo?.label ?? "All Equipment"} ·{" "}
+              {uiText("Pool: ")}
+              {sourceLabel(equipmentInfo?.label ?? "All Equipment")} ·{" "}
               {equipmentInfo?.candidate_count ?? o.equipment.candidates.length}{" "}
-              candidates
+              {uiText("candidates")}
             </p>
             <CompositionFilter
               offered={offeredCompositions.map((parts) => ({
@@ -851,10 +887,12 @@ export function NinjaGenerator({
               selected={s.compositions}
               onChange={(compositions) => patch({ compositions })}
             />
-            <p className="muted ng-scope-note">Equipment relevance: AnyValid</p>
+            <p className="muted ng-scope-note">
+              {uiText("Equipment relevance: AnyValid")}
+            </p>
           </section>
           <section className="ng-scope" aria-labelledby="ng-accessory-scope">
-            <h3 id="ng-accessory-scope">Accessory scope</h3>
+            <h3 id="ng-accessory-scope">{uiText("Accessory scope")}</h3>
             <CandidateSourceSelect
               domain="ACCESSORY"
               noun="Accessories"
@@ -863,49 +901,52 @@ export function NinjaGenerator({
               onResolved={setAccessoryResolved}
             />
             <p className="ng-pool-summary">
-              Pool: {accessoryInfo?.label ?? "All Accessories"} ·{" "}
+              {uiText("Pool: ")}
+              {sourceLabel(accessoryInfo?.label ?? "All Accessories")} ·{" "}
               {accessoryInfo?.candidate_count ??
                 o.accessories.candidates.length}{" "}
-              candidates
+              {uiText("candidates")}
             </p>
             <label className="ng-field">
-              <span>Accessory scope</span>
+              <span>{uiText("Accessory scope")}</span>
               <select
-                aria-label="Accessory scope"
+                aria-label={uiText("Accessory scope")}
                 value={s.scope}
                 onChange={(e) =>
                   patch({ scope: e.target.value as typeof s.scope })
                 }
               >
-                <option value="ACTIVE_PAIRS">ActivePairs</option>
-                <option value="ALL_COMPLETE">AllComplete</option>
+                <option value="ACTIVE_PAIRS">{uiText("ActivePairs")}</option>
+                <option value="ALL_COMPLETE">{uiText("AllComplete")}</option>
               </select>
             </label>
             <label className="ng-field">
-              <span>Accessory source</span>
+              <span>{uiText("Accessory source")}</span>
               <select
-                aria-label="Accessory source"
+                aria-label={uiText("Accessory source")}
                 value={s.source}
                 onChange={(e) =>
                   patch({ source: e.target.value as ContributionSource })
                 }
               >
-                <option value="TOTAL_ACCESSORY">Total Accessory</option>
-                <option value="SET_BONUSES">Set bonuses</option>
+                <option value="TOTAL_ACCESSORY">
+                  {uiText("Total Accessory")}
+                </option>
+                <option value="SET_BONUSES">{uiText("Set bonuses")}</option>
               </select>
             </label>
             <label className="ng-field">
-              <span>Accessory relevance</span>
+              <span>{uiText("Accessory relevance")}</span>
               <select
-                aria-label="Accessory relevance"
+                aria-label={uiText("Accessory relevance")}
                 value={s.relevance}
                 onChange={(e) =>
                   patch({ relevance: e.target.value as Relevance })
                 }
               >
-                <option value="ANY_VALID">AnyValid</option>
+                <option value="ANY_VALID">{uiText("AnyValid")}</option>
                 <option value="EVERY_SET_CONTRIBUTES">
-                  Every set contributes
+                  {uiText("Every set contributes")}
                 </option>
               </select>
             </label>
@@ -915,16 +956,16 @@ export function NinjaGenerator({
           className="ng-requirements-editor"
           aria-labelledby="ng-static-requirements"
         >
-          <h3 id="ng-static-requirements">Static requirements</h3>
+          <h3 id="ng-static-requirements">{uiText("Static requirements")}</h3>
           <label className="ng-field ng-match">
-            <span>Match</span>
+            <span>{uiText("Match")}</span>
             <select
-              aria-label="Match requirements"
+              aria-label={uiText("Match requirements")}
               value={s.mode}
               onChange={(e) => patch({ mode: e.target.value as MatchMode })}
             >
-              <option>ALL</option>
-              <option>ANY</option>
+              <option value="ALL">{uiText("ALL")}</option>
+              <option value="ANY">{uiText("ANY")}</option>
             </select>
           </label>
           <CriteriaEditor
@@ -959,11 +1000,12 @@ export function NinjaGenerator({
             }}
           />
           <p className="muted">
-            Requirements constrain static contributions. They do not maximize or
-            rank stats.
+            {uiText(
+              "Requirements constrain static contributions. They do not maximize or rank stats.",
+            )}
           </p>
           <button disabled={!valid} onClick={generate}>
-            Generate complete builds
+            {uiText("Generate complete builds")}
           </button>
         </section>
       </details>
@@ -984,10 +1026,12 @@ export function NinjaGenerator({
           note={t("soNinjaNote")}
         />
       )}
-      {s.pending && <p role="status">Computing the requested page…</p>}
+      {s.pending && (
+        <p role="status">{uiText("Computing the requested page…")}</p>
+      )}
       {s.error && (
         <p role="alert" className="error">
-          {resolveUiText(s.error)}
+          {engineText(resolveUiText(s.error))}
         </p>
       )}
       {s.result && (
@@ -1044,7 +1088,9 @@ export function NinjaGenerator({
                 </>
               )}
               {s.result.progress.status === "INCOMPLETE" && (
-                <p role="alert">{s.result.reason || t("ngResourceLimit")}</p>
+                <p role="alert">
+                  {engineText(s.result.reason) || t("ngResourceLimit")}
+                </p>
               )}
               {s.result.progress.status !== "COMPLETE" && (
                 <p>{t("ngPartialResults")}</p>
@@ -1075,8 +1121,9 @@ export function NinjaGenerator({
                               <p
                                 key={`${p.context.awakening_stage}/${p.context.nature}`}
                               >
-                                {p.context.awakening_stage} / {p.context.nature}
-                                : {p.issue}
+                                {p.context.awakening_stage} /{" "}
+                                {displayLabel(p.context.nature)}:{" "}
+                                {engineText(p.issue)}
                               </p>
                             ))}
                         </li>
@@ -1088,38 +1135,47 @@ export function NinjaGenerator({
           )}
           {changed && (
             <p role="status">
-              Form changed. These results still use the previous query.
+              {uiText(
+                "Form changed. These results still use the previous query.",
+              )}
             </p>
           )}
           <p className="ng-requirements">{requirements}</p>
           {s.result.sources && (
             <p className="muted" data-testid="frozen-sources">
-              Searched in: Ninjas {s.result.sources.ninja_source.label} ·
-              Equipment {s.result.sources.equipment.label} · Accessories{" "}
-              {s.result.sources.accessories.label}. The candidates were fixed
-              when this search started; changing a Collection does not change
-              it.
+              {uiText("Searched in: Ninjas ")}
+              {sourceLabel(s.result.sources.ninja_source.label)}
+              {uiText(" · Equipment ")}
+              {sourceLabel(s.result.sources.equipment.label)}
+              {uiText(" · Accessories")}{" "}
+              {sourceLabel(s.result.sources.accessories.label)}
+              {uiText(
+                ". The candidates were fixed when this search started; changing a Collection does not change it.",
+              )}
             </p>
           )}
           <p className="muted">
-            Applied scope: Equipment{" "}
-            {s.applied?.compositions.map((c) => c.join("+")).join(" / ")} ·
-            Accessories {s.applied?.accessory_scope} /{" "}
-            {s.applied?.accessory_source} / {s.applied?.accessory_relevance}
+            {uiText("Applied scope: Equipment")}{" "}
+            {s.applied?.compositions.map((c) => c.join("+")).join(" / ")}
+            {uiText(" · Accessories ")}
+            {displayLabel(s.applied?.accessory_scope ?? "")} /{" "}
+            {displayLabel(s.applied?.accessory_source ?? "")} /{" "}
+            {displayLabel(s.applied?.accessory_relevance ?? "")}
           </p>
           <p>
-            {s.result.ninjas.length} candidate Ninjas ·{" "}
-            {s.result.preflight.length} eligible contexts ·{" "}
+            {s.result.ninjas.length}
+            {uiText(" candidate Ninjas ·")} {s.result.preflight.length}
+            {uiText(" eligible contexts ·")}{" "}
             {s.result.preflight.filter((p) => p.baseline_satisfies).length}{" "}
-            baselines satisfy ·{" "}
+            {uiText("baselines satisfy ·")}{" "}
             {s.result.preflight.filter((p) => p.status === "UNIVERSAL").length}{" "}
-            certified universes
+            {uiText("certified universes")}
           </p>
           {s.result.preflight.some((p) => p.issue) && (
             <p role="alert">
-              Some contexts are not certified within the search budget or
-              precision contract. Unknown counts are not zero. Certified
-              families remain available.
+              {uiText(
+                "Some contexts are not certified within the search budget or precision contract. Unknown counts are not zero. Certified families remain available.",
+              )}
             </p>
           )}
           {order?.requested &&
@@ -1139,39 +1195,47 @@ export function NinjaGenerator({
                 className="muted"
                 data-testid="ng-order-not-applied"
               >
-                The requested order could not be applied: {order.reason} The
-                results are listed in the default order.
+                {uiText("The requested order could not be applied: ")}
+                {engineText(order.reason)}
+                {uiText(" The results are listed in the default order.")}
               </p>
             )}
           {ranked && (
             <p className="muted" data-testid="ng-order-note">
-              Ordered by {orderText(order!.labels, orderApplied)}. Ninja Results
-              and Build Families are ranked; Combined Profiles and Concrete
-              Builds keep their canonical order.
+              {uiText("Ordered by ")}
+              {orderText(order!.labels, orderApplied)}
+              {uiText(
+                ". Ninja Results and Build Families are ranked; Combined Profiles and Concrete Builds keep their canonical order.",
+              )}
             </p>
           )}
           {ranked && order!.uncertified_ninjas > 0 && (
             <p className="muted" data-testid="ng-order-uncertified">
               {order!.uncertified_ninjas}{" "}
-              {order!.uncertified_ninjas === 1 ? "Ninja has" : "Ninjas have"} no
-              exact ranking (a context could not be certified) and{" "}
-              {order!.uncertified_ninjas === 1 ? "is" : "are"} listed after the
-              ranked ones.
+              {order!.uncertified_ninjas === 1
+                ? uiText("Ninja has")
+                : uiText("Ninjas have")}
+              {uiText(
+                " no exact ranking (a context could not be certified) and",
+              )}{" "}
+              {order!.uncertified_ninjas === 1 ? uiText("is") : uiText("are")}
+              {uiText(" listed after the ranked ones.")}
             </p>
           )}
-          <nav className="ng-path" aria-label="Result navigation">
+          <nav className="ng-path" aria-label={uiText("Result navigation")}>
             <button
               disabled={s.level === "ninjas"}
               onClick={() => c.navigate("ninjas")}
             >
-              Ninja Results
+              {uiText("Ninja Results")}
             </button>
             {selected && (
               <button
                 disabled={s.level === "families"}
                 onClick={() => c.navigate("families")}
               >
-                {selected.name} · Build Families
+                {selected.name}
+                {uiText(" · Build Families")}
               </button>
             )}
             {s.family && (
@@ -1182,7 +1246,7 @@ export function NinjaGenerator({
                 {ranked && s.familyPosition
                   ? `Family #${s.familyPosition}`
                   : `Family ${s.family.id + 1}`}{" "}
-                · Combined Profiles
+                {uiText("· Combined Profiles")}
               </button>
             )}
             {s.profile !== undefined && s.concrete && (
@@ -1190,7 +1254,9 @@ export function NinjaGenerator({
                 disabled={s.level === "concrete" && !s.inspected}
                 onClick={() => c.navigate("concrete")}
               >
-                Profile {s.profile + 1} · Concrete Builds
+                {uiText("Profile ")}
+                {s.profile + 1}
+                {uiText(" · Concrete Builds")}
               </button>
             )}
           </nav>
@@ -1200,30 +1266,31 @@ export function NinjaGenerator({
                 <h3>
                   {s.result.progress && s.result.progress.status !== "COMPLETE"
                     ? t("ngFoundResults")
-                    : "Ninja Results"}{" "}
+                    : uiText("Ninja Results")}{" "}
                   {"\u00b7"} {validNinjas.length}{" "}
-                  {validNinjas.length === 1 ? "Ninja" : "Ninjas"} with valid
-                  builds
+                  {validNinjas.length === 1 ? uiText("Ninja") : "Ninjas"}
+                  {uiText(" with valid builds")}
                 </h3>
                 <nav
                   className="ng-ninja-pager"
-                  aria-label="Ninja Results pages"
+                  aria-label={uiText("Ninja Results pages")}
                 >
                   <button
                     disabled={s.pending || s.ninjaPage === 0}
                     onClick={() => patch({ ninjaPage: s.ninjaPage - 1 })}
                   >
-                    Previous
+                    {uiText("Previous")}
                   </button>
                   <span>
-                    Page {ninjaPageCount === 0 ? 0 : s.ninjaPage + 1} of{" "}
+                    {uiText("Page ")}
+                    {ninjaPageCount === 0 ? 0 : s.ninjaPage + 1} of{" "}
                     {ninjaPageCount}
                   </span>
                   <button
                     disabled={s.pending || s.ninjaPage + 1 >= ninjaPageCount}
                     onClick={() => patch({ ninjaPage: s.ninjaPage + 1 })}
                   >
-                    Next
+                    {uiText("Next")}
                   </button>
                 </nav>
               </div>
@@ -1233,8 +1300,12 @@ export function NinjaGenerator({
                   s.result.progress?.status === "CANCELLED"
                     ? t("ngNoFoundYet")
                     : s.result.ninjas.some((n) => n.families.status !== "EXACT")
-                      ? "No certified Build Families found. Some counts remain uncertified."
-                      : "No Ninjas with valid builds found for this query."}
+                      ? uiText(
+                          "No certified Build Families found. Some counts remain uncertified.",
+                        )
+                      : uiText(
+                          "No Ninjas with valid builds found for this query.",
+                        )}
                 </p>
               )}
               <div className="ng-ninjas">
@@ -1250,11 +1321,16 @@ export function NinjaGenerator({
                       <div>
                         <h3>{n.name}</h3>
                         <p>
-                          {n.role} · {n.combat_type ?? "Unknown combat type"}
+                          {displayLabel(n.role)} ·{" "}
+                          {displayLabel(
+                            n.combat_type ?? uiText("Unknown combat type"),
+                          )}
                         </p>
                         <p>
-                          {countText(r.families)} Build Families ·{" "}
-                          {countText(r.concrete_builds)} Concrete Builds
+                          {countText(r.families)}
+                          {uiText(" Build Families ·")}{" "}
+                          {countText(r.concrete_builds)}
+                          {uiText(" Concrete Builds")}
                         </p>
                         {r.families.status !== "EXACT" &&
                           r.found_families !== undefined && (
@@ -1267,7 +1343,7 @@ export function NinjaGenerator({
                           )}
                         <p className="muted">
                           {r.baseline_satisfied_contexts}/{r.eligible_contexts}{" "}
-                          eligible baselines satisfy
+                          {uiText("eligible baselines satisfy")}
                         </p>
                         {ranked && (
                           <RankLine
@@ -1283,7 +1359,7 @@ export function NinjaGenerator({
                           }
                           onClick={() => void c.families(id!, n.id, 0)}
                         >
-                          View families
+                          {uiText("View families")}
                         </button>
                       </div>
                     </article>
@@ -1294,49 +1370,72 @@ export function NinjaGenerator({
           )}
           {s.level === "families" && (
             <>
-              <h3>{selected?.name} — Build Families</h3>
+              <h3>
+                {selected?.name}
+                {uiText(" — Build Families")}
+              </h3>
               {s.result.preflight
                 .filter((p) => p.context.character_id === s.ninja && p.issue)
                 .map((p, i) => (
                   <p key={i} role="alert">
-                    {p.context.awakening_stage} / {p.context.nature}: {p.issue}
+                    {p.context.awakening_stage} /{" "}
+                    {displayLabel(p.context.nature)}: {engineText(p.issue)}
                   </p>
                 ))}
               {!s.families.length && !s.pending && (
                 <p>
                   {result?.families.status === "EXACT"
-                    ? "No complete builds satisfy this query."
-                    : "No certified families are available. This does not establish impossibility."}
+                    ? uiText("No complete builds satisfy this query.")
+                    : uiText(
+                        "No certified families are available. This does not establish impossibility.",
+                      )}
                 </p>
               )}
               {ranked && (
                 <p className="muted" data-testid="ng-families-ranked">
-                  Build Families are ranked by{" "}
-                  {orderText(order!.labels, orderApplied)}. Combined Profiles
-                  and Concrete Builds keep their canonical order.
+                  {uiText("Build Families are ranked by")}{" "}
+                  {orderText(order!.labels, orderApplied)}
+                  {uiText(
+                    ". Combined Profiles and Concrete Builds keep their canonical order.",
+                  )}
                 </p>
               )}
               {s.families.map((f, index) => (
                 <article className="ng-family" key={f.id}>
                   <h4>
-                    {ranked
-                      ? `Build Family #${s.familyOffset + index + 1}`
-                      : `Build Family ${f.id + 1}`}
+                    {uiFormat(
+                      ranked
+                        ? "Build Family #{number}"
+                        : "Build Family {number}",
+                      {
+                        number: ranked ? s.familyOffset + index + 1 : f.id + 1,
+                      },
+                    )}
                   </h4>
                   {ranked && <RankLine rank={f.rank} />}
                   <p>
-                    Awakening: {f.context.awakening_stage} · Nature:{" "}
-                    {f.context.nature}
+                    {uiText("Awakening: ")}
+                    {f.context.awakening_stage}
+                    {uiText(" · Nature:")} {displayLabel(f.context.nature)}
                   </p>
-                  <p>Equipment: {f.equipment}</p>
-                  <p>Accessories: {f.accessories}</p>
                   <p>
-                    {countText(f.concrete_builds)} Concrete Builds · Combined
-                    Profiles: {countText(f.combined_profiles)}
+                    {uiText("Equipment: ")}
+                    {engineText(f.equipment)}
+                  </p>
+                  <p>
+                    {uiText("Accessories: ")}
+                    {engineText(f.accessories)}
+                  </p>
+                  <p>
+                    {countText(f.concrete_builds)}
+                    {uiText(" Concrete Builds · Combined Profiles: ")}
+                    {countText(f.combined_profiles)}
                   </p>
                   <p className="muted">
-                    Guarantees the complete {s.applied?.match_mode} query
-                    predicate. Other stats may vary.
+                    {uiFormat(
+                      "Guarantees the complete {mode} query predicate. Other stats may vary.",
+                      { mode: uiText(s.applied?.match_mode ?? "") },
+                    )}
                   </p>
                   <button
                     disabled={s.pending}
@@ -1344,7 +1443,7 @@ export function NinjaGenerator({
                       void c.profiles(id!, f, 0, s.familyOffset + index + 1)
                     }
                   >
-                    Explore Combined Profiles
+                    {uiText("Explore Combined Profiles")}
                   </button>
                 </article>
               ))}
@@ -1359,9 +1458,12 @@ export function NinjaGenerator({
                     )
                   }
                 >
-                  Previous families
+                  {uiText("Previous families")}
                 </button>
-                <span>Page {Math.floor(s.familyOffset / 10) + 1}</span>
+                <span>
+                  {uiText("Page ")}
+                  {Math.floor(s.familyOffset / 10) + 1}
+                </span>
                 <button
                   disabled={
                     s.pending ||
@@ -1374,7 +1476,7 @@ export function NinjaGenerator({
                     void c.families(id!, s.ninja!, s.familyOffset + 10)
                   }
                 >
-                  Next families
+                  {uiText("Next families")}
                 </button>
               </div>
             </>
@@ -1382,30 +1484,41 @@ export function NinjaGenerator({
           {s.level === "profiles" && s.profiles && (
             <>
               <h3>
-                Combined Profiles · {s.family?.context.awakening_stage} /{" "}
-                {s.family?.context.nature}
+                {uiText("Combined Profiles · ")}
+                {s.family?.context.awakening_stage} / {s.family?.context.nature}
               </h3>
-              <p>Count: {countText(s.profiles.count)}</p>
+              <p>
+                {uiText("Count: ")}
+                {countText(s.profiles.count)}
+              </p>
               {ranked && (
                 <p className="muted" data-testid="ng-profiles-canonical">
-                  Combined Profiles keep their canonical order: the order ranks
-                  Ninjas and Build Families only.
+                  {uiText(
+                    "Combined Profiles keep their canonical order: the order ranks Ninjas and Build Families only.",
+                  )}
                 </p>
               )}
-              {s.profiles.issue && <p role="alert">{s.profiles.issue}</p>}
+              {s.profiles.issue && (
+                <p role="alert">{engineText(s.profiles.issue)}</p>
+              )}
               {s.profiles.items.map((p) => (
                 <article className="ng-profile" key={p.id}>
-                  <h4>Profile {p.id + 1}</h4>
+                  <h4>
+                    {uiText("Profile ")}
+                    {p.id + 1}
+                  </h4>
                   <div className="ng-selections">
                     <section>
-                      <h5>Equipment structure / effective bonuses</h5>
+                      <h5>
+                        {uiText("Equipment structure / effective bonuses")}
+                      </h5>
                       <Structure
                         profile={p.equipment}
                         names={o.equipment_sets}
                       />
                     </section>
                     <section>
-                      <h5>Accessory structure / bonus state</h5>
+                      <h5>{uiText("Accessory structure / bonus state")}</h5>
                       <Structure
                         profile={p.accessories}
                         names={o.accessory_sets}
@@ -1415,25 +1528,27 @@ export function NinjaGenerator({
                   <table>
                     <thead>
                       <tr>
-                        <th>Requirement / contribution kind</th>
-                        <th>Ninja</th>
-                        <th>Equipment</th>
+                        <th>{uiText("Requirement / contribution kind")}</th>
+                        <th>{uiText("Ninja")}</th>
+                        <th>{uiText("Equipment")}</th>
                         <th>
-                          Accessories
+                          {uiText("Accessories")}
                           {s.applied?.accessory_source === "SET_BONUSES"
-                            ? " · set bonuses"
+                            ? uiText(" · set bonuses")
                             : ""}
                         </th>
-                        <th>Total</th>
+                        <th>{uiText("Total")}</th>
                       </tr>
                     </thead>
                     <tbody>
                       {s.result!.dimensions.map((d, i) => (
                         <tr key={i}>
                           <th>
-                            {o.stats.find(
-                              (stat) => stat.stat_id === d.criterion.stat_id,
-                            )?.label ?? d.criterion.stat_id}{" "}
+                            {displayLabel(
+                              o.stats.find(
+                                (stat) => stat.stat_id === d.criterion.stat_id,
+                              )?.label ?? d.criterion.stat_id,
+                            )}{" "}
                             {SYMBOL[d.criterion.comparator]} {d.criterion.value}
                             <small>
                               {d.kind.operation} ·{" "}
@@ -1454,7 +1569,8 @@ export function NinjaGenerator({
                     </tbody>
                   </table>
                   <p>
-                    {BigInt(p.concrete_count).toLocaleString()} Concrete Builds
+                    {BigInt(p.concrete_count).toLocaleString()}
+                    {uiText(" Concrete Builds")}
                   </p>
                   <button
                     disabled={s.pending}
@@ -1462,7 +1578,7 @@ export function NinjaGenerator({
                       void c.concrete(id!, s.family!.id, p.id, "0")
                     }
                   >
-                    Request Concrete Builds
+                    {uiText("Request Concrete Builds")}
                   </button>
                 </article>
               ))}
@@ -1477,16 +1593,19 @@ export function NinjaGenerator({
                     )
                   }
                 >
-                  Previous profiles
+                  {uiText("Previous profiles")}
                 </button>
-                <span>Page {Math.floor(s.profiles.offset / 5) + 1}</span>
+                <span>
+                  {uiText("Page ")}
+                  {Math.floor(s.profiles.offset / 5) + 1}
+                </span>
                 <button
                   disabled={s.pending || !s.profiles.has_more}
                   onClick={() =>
                     void c.profiles(id!, s.family!, s.profiles!.offset + 5)
                   }
                 >
-                  Next profiles
+                  {uiText("Next profiles")}
                 </button>
               </div>
             </>
@@ -1496,13 +1615,14 @@ export function NinjaGenerator({
               scope={`ninja-concrete/${id}/${s.family?.id}/${s.profile}/${s.concrete.offset}`}
             >
               <h3>
-                Concrete Builds · {s.family?.context.awakening_stage} /{" "}
-                {s.family?.context.nature}
+                {uiText("Concrete Builds · ")}
+                {s.family?.context.awakening_stage} / {s.family?.context.nature}
               </h3>
               {ranked && (
                 <p className="muted" data-testid="ng-concrete-canonical">
-                  Concrete Builds keep their canonical order: the order ranks
-                  Ninjas and Build Families only.
+                  {uiText(
+                    "Concrete Builds keep their canonical order: the order ranks Ninjas and Build Families only.",
+                  )}
                 </p>
               )}
               {s.concrete.items.map((b, i) => {
@@ -1512,7 +1632,8 @@ export function NinjaGenerator({
                 return (
                   <article className="ng-concrete" key={rank}>
                     <h4>
-                      Concrete Build {(BigInt(rank) + 1n).toLocaleString()}
+                      {uiText("Concrete Build ")}
+                      {(BigInt(rank) + 1n).toLocaleString()}
                     </h4>
                     <p>
                       {selected?.name} · {b.profile.awakening_stage} /{" "}
@@ -1540,22 +1661,25 @@ export function NinjaGenerator({
                           );
                         }}
                       >
-                        Inspect build
+                        {uiText("Inspect build")}
                       </button>
                       <button ref={restore} onClick={() => open(b)}>
-                        Open in Ninja Builder
+                        {uiText("Open in Ninja Builder")}
                       </button>
                     </div>
                     {s.inspected?.rank === rank && (
                       <section
                         className="ng-concrete-inspector"
                         id={`ng-inspector-${rank}`}
-                        aria-label={`Concrete Build ${(BigInt(rank) + 1n).toString()} inspector`}
+                        aria-label={uiFormat(
+                          "Concrete Build {number} inspector",
+                          { number: (BigInt(rank) + 1n).toString() },
+                        )}
                       >
                         <header className="ng-inspector-heading">
-                          <h3>Inspect build · read-only</h3>
+                          <h3>{uiText("Inspect build · read-only")}</h3>
                           <button onClick={() => c.navigate("concrete")}>
-                            Close inspector
+                            {uiText("Close inspector")}
                           </button>
                         </header>
                         <NinjaResults
@@ -1582,10 +1706,11 @@ export function NinjaGenerator({
                     )
                   }
                 >
-                  Previous builds
+                  {uiText("Previous builds")}
                 </button>
                 <span>
-                  Page {(BigInt(s.concrete.offset) / 6n + 1n).toLocaleString()}
+                  {uiText("Page ")}
+                  {(BigInt(s.concrete.offset) / 6n + 1n).toLocaleString()}
                 </span>
                 <button
                   disabled={s.pending || !s.concrete.has_more}
@@ -1598,7 +1723,7 @@ export function NinjaGenerator({
                     )
                   }
                 >
-                  Next builds
+                  {uiText("Next builds")}
                 </button>
               </div>
             </PopoverProvider>
@@ -1607,9 +1732,11 @@ export function NinjaGenerator({
       )}
       {replace && (
         <ConfirmDialog
-          title="Replace Ninja Builder draft?"
-          body="This copies this exact complete build into the temporary Ninja Builder draft. Saved Ninjas are unaffected."
-          confirm="Open in Ninja Builder"
+          title={uiText("Replace Ninja Builder draft?")}
+          body={uiText(
+            "This copies this exact complete build into the temporary Ninja Builder draft. Saved Ninjas are unaffected.",
+          )}
+          confirm={uiText("Open in Ninja Builder")}
           busy={false}
           error=""
           restore={restore}

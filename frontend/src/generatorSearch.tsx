@@ -1,3 +1,4 @@
+import { engineText } from "./i18n/engine-presentation";
 import {
   createContext,
   useCallback,
@@ -13,7 +14,7 @@ import {
   type FrozenPool,
   type ResolvedPool,
 } from "./collectionsApi";
-import { t, tf } from "./i18n";
+import { t, tf, resolveUiText, type UiText } from "./i18n";
 
 /**
  * The lifecycle both Generators share (M9.2): Rust ranks the Structural Combinations of a query
@@ -91,7 +92,7 @@ export interface GeneratorSearch<Q, P extends SearchPage> {
   /** The ranking covers the whole query; otherwise it stopped at its work limit. */
   orderComplete: boolean;
   status: SearchStatus;
-  error?: string;
+  error?: UiText;
   /** The first answer's stats: they include what the ranking cost. */
   stats?: P["stats"];
 }
@@ -209,7 +210,7 @@ export function useGeneratorSearch<
         patch(gen, (search) => ({
           ...search,
           status: "failed",
-          error: errorMessage(error),
+          error: () => errorMessage(error),
         }));
       }
     },
@@ -264,7 +265,7 @@ export function useGeneratorSearch<
           patch(gen, (current) => ({
             ...current,
             status: "failed",
-            error: errorMessage(error),
+            error: () => errorMessage(error),
           })),
         );
     },
@@ -444,7 +445,7 @@ export function SearchNotices<Q, P extends SearchPage>({
       </p>
       {search.orderNote && (
         <p role="note" className="notice" data-testid="order-not-applied">
-          {search.orderNote}
+          {engineText(search.orderNote)}
         </p>
       )}
       {answered && !search.orderComplete && (
@@ -454,7 +455,7 @@ export function SearchNotices<Q, P extends SearchPage>({
       )}
       {search.error && (
         <div role="alert" className="error">
-          {search.error}
+          {engineText(resolveUiText(search.error))}
         </div>
       )}
       {search.status === "failed" && (

@@ -1,3 +1,6 @@
+import { engineText } from "./i18n/engine-presentation";
+import { uiText, uiFormat, displayLabel } from "./i18n/presentation";
+import { useUiTextState, useLocale } from "./i18n";
 import { useEffect, useRef, useState, type ComponentProps } from "react";
 import { GuidedDiscovery } from "./GuidedDiscovery";
 import { Media } from "./Media";
@@ -25,7 +28,7 @@ import {
   type ReleasePeriod,
 } from "./mechanicalApi";
 
-export const metricLabels = {
+export const metricLabels: Record<string, string> = {
   DEFENSIVE_DR_AIR: "Defensive DR/AIR",
   OFFENSIVE_DR_AIR: "Offensive DR/AIR",
   DEFENSIVE_FINAL_DAMAGE: "Defensive Final Damage",
@@ -40,9 +43,15 @@ export const metricLabels = {
   ENEMY_DEFENSE_STRATEGY: "Enemy strategy DEF suppression",
 };
 const profileLabels = {
-  TANKING: "Tanking",
-  DAMAGE: "Damage",
-  ANTI_CONTROL: "Anti-Control",
+  get TANKING() {
+    return displayLabel("Tanking");
+  },
+  get DAMAGE() {
+    return displayLabel("Damage");
+  },
+  get ANTI_CONTROL() {
+    return displayLabel("Anti-Control");
+  },
   get CC_APPLICATION() {
     return ccProfileLabel("CC_APPLICATION");
   },
@@ -58,13 +67,16 @@ function Fulfillment({ f }: { f: MechanicalFulfillment }) {
       !r.calibration_pending,
   );
   return (
-    <section className="mechanical-fulfillment" aria-label="Query fulfillment">
+    <section
+      className="mechanical-fulfillment"
+      aria-label={uiText("Query fulfillment")}
+    >
       <strong>
         {f.met}/{f.total}{" "}
         {f.requirements.some((r) => r.minimum && r.minimum !== f.minimum)
           ? x("meet their respective minima", "cumplen sus mínimos respectivos")
-          : `at ${band(f.minimum)}+`}{" "}
-        · {f.present}/{f.total} contributions present
+          : uiFormat("at {level}+", { level: band(f.minimum) })}{" "}
+        · {f.present}/{f.total} {uiText("contributions present")}
       </strong>
       {f.requirements.some((r) => r.evidence_state === "CONDITIONAL") && (
         <p>
@@ -86,11 +98,11 @@ function Fulfillment({ f }: { f: MechanicalFulfillment }) {
       )}
       {below.length > 0 && (
         <p>
-          Below minimum:{" "}
+          {uiText("Below minimum:")}{" "}
           {below
             .map(
               (r) =>
-                `${r.side === "SELF_ONLY" ? "Self" : "Ally"} ${profileLabels[r.profile]} (${band(r.band)})`,
+                `${r.side === "SELF_ONLY" ? uiText("Self") : uiText("Ally")} ${profileLabels[r.profile]} (${band(r.band)})`,
             )
             .join("; ")}
         </p>
@@ -101,18 +113,21 @@ function Fulfillment({ f }: { f: MechanicalFulfillment }) {
 function RolePosition({ position }: { position: MechanicalRolePosition }) {
   const role =
     position.role === "SUPPORT"
-      ? "Supports"
+      ? uiText("Supports")
       : position.role === "VANGUARD"
-        ? "Vanguards"
-        : "Assaulters";
+        ? uiText("Vanguards")
+        : uiText("Assaulters");
   return (
     <small className="mechanical-role-position">
       {position.rank_first === position.rank_last
         ? `#${position.rank_first}`
-        : `Tied #${position.rank_first}–${position.rank_last}`}{" "}
+        : uiFormat("Tied #{first}–{last}", {
+            first: position.rank_first,
+            last: position.rank_last,
+          })}{" "}
       / {position.total_candidates} {role} ·{" "}
-      {position.side === "SELF_ONLY" ? "Self" : "Allies"}{" "}
-      {metricLabels[position.metric]} · MAX benchmark
+      {position.side === "SELF_ONLY" ? uiText("Self") : uiText("Allies")}{" "}
+      {uiText(metricLabels[position.metric])} {uiText("· MAX benchmark")}
     </small>
   );
 }
@@ -123,38 +138,52 @@ const layerLabels = {
   ANTI_CONTROL: "Defensive CC",
 };
 const label = (s: string) =>
-  s === "NONE"
-    ? "Unassigned"
-    : s === "SUPPORT"
-      ? "Supporter"
-      : s
-          .toLowerCase()
-          .replaceAll("_", " ")
-          .replace(/^./, (c) => c.toUpperCase());
+  uiText(
+    displayLabel(
+      s === "NONE"
+        ? "Unassigned"
+        : s === "SUPPORT"
+          ? "Supporter"
+          : s
+              .toLowerCase()
+              .replaceAll("_", " ")
+              .replace(/^./, (c) => c.toUpperCase()),
+    ),
+  );
 const signed = (n: number) => `${n > 0 ? "+" : ""}${n}`;
 function selector(s: Selector) {
   const parts = [
-    s.roles?.length ? `role ${s.roles.map(label).join(" / ")}` : "",
-    s.natures?.length ? `Nature ${s.natures.map(label).join(" / ")}` : "",
-    s.genders?.length ? `gender ${s.genders.map(label).join(" / ")}` : "",
+    s.roles?.length
+      ? `${uiText("role")} ${s.roles.map(label).join(" / ")}`
+      : "",
+    s.natures?.length
+      ? `${uiText("Nature")} ${s.natures.map(label).join(" / ")}`
+      : "",
+    s.genders?.length
+      ? `${uiText("gender")} ${s.genders.map(label).join(" / ")}`
+      : "",
     s.combat_types?.length
-      ? `combat ${s.combat_types.map(label).join(" / ")}`
+      ? `${uiText("combat")} ${s.combat_types.map(label).join(" / ")}`
       : "",
     s.character_ids?.length ? `ID ${s.character_ids.join(" / ")}` : "",
     s.character_group_ids?.length
-      ? `groups ${s.character_group_ids.join(" / ")}`
+      ? `${uiText("groups")} ${s.character_group_ids.join(" / ")}`
       : "",
-    s.is_main_character != null ? `main ${s.is_main_character}` : "",
+    s.is_main_character != null
+      ? `${uiText("main")} ${uiText(String(s.is_main_character))}`
+      : "",
   ].filter(Boolean);
-  return parts.length ? parts.join(" · ") : "Universal selector";
+  return parts.length ? parts.join(" · ") : uiText("Universal selector");
 }
 function NatureNote({ w }: { w: MechanicalWitness }) {
   return (
     <p className="mi-context">
       {w.natures.length === 6
-        ? "Any Nature (including unassigned)"
-        : `Best with ${w.natures.map(label).join(" / ")}`}{" "}
-      · discovery assumption
+        ? uiText("Any Nature (including unassigned)")
+        : uiFormat("Best with {natures}", {
+            natures: w.natures.map(label).join(" / "),
+          })}{" "}
+      {uiText("· discovery assumption")}
     </p>
   );
 }
@@ -171,27 +200,33 @@ function Witness({
     <section className="mi-witness">
       <strong>
         {w.side === "SELF_ONLY"
-          ? "Self"
-          : `Compatible ally: ${w.recipient_name}`}
+          ? uiText("Self")
+          : uiFormat("Compatible ally: {name}", { name: w.recipient_name })}
       </strong>
       <NatureNote w={w} />
-      {w.requirements.some((r) => selector(r) !== "Universal selector") && (
+      {w.requirements.some(
+        (r) => selector(r) !== uiText("Universal selector"),
+      ) && (
         <p>
-          Requires:{" "}
+          {uiText("Requires:")}{" "}
           {Array.from(
             new Set(
               w.requirements
                 .map(selector)
-                .filter((r) => r !== "Universal selector"),
+                .filter((r) => r !== uiText("Universal selector")),
             ),
           ).join("; ")}
         </p>
       )}
       {w.side === "ALLIES" && (
         <p>
-          One real {label(w.recipient.role)} recipient;{" "}
-          {w.equivalent_recipients.length} equivalent catalogue recipients in
-          this selector class. This is not team coverage.
+          {uiFormat(
+            "One real {role} recipient; {count} equivalent catalogue recipients in this selector class. This is not team coverage.",
+            {
+              role: label(w.recipient.role),
+              count: w.equivalent_recipients.length,
+            },
+          )}
         </p>
       )}
       {w.profiles
@@ -210,15 +245,15 @@ function Witness({
           return (
             <div key={p.profile}>
               <MechanicalBand band={p.band}>
-                {w.side === "SELF_ONLY" ? "Self" : "Ally"}{" "}
+                {w.side === "SELF_ONLY" ? uiText("Self") : uiText("Ally")}{" "}
                 {profileLabels[p.profile]} — {band(p.band)}
               </MechanicalBand>
               <p>
                 <strong>
-                  {selectedLayer ? "Selected layer" : "Primary"}:{" "}
-                  {layerLabels[p.primary_layer]}
+                  {selectedLayer ? uiText("Selected layer") : uiText("Primary")}
+                  : {uiText(layerLabels[p.primary_layer])}
                 </strong>{" "}
-                · {p.breadth}
+                · {engineText(p.breadth)}
               </p>
               {p.layers
                 .filter(
@@ -230,28 +265,35 @@ function Witness({
                 )
                 .map((l) => (
                   <p key={l.layer}>
-                    {l.layer !== p.primary_layer ? "Other strong layer: " : ""}
+                    {l.layer !== p.primary_layer
+                      ? uiText("Other strong layer: ")
+                      : ""}
                     {l.components
                       .map((m) => {
                         const v = w.values.find((v) => v.metric === m)!;
-                        return `${metricLabels[m]} ${signed(v.general_floor)} nominal (${v.general_floor > 0 ? band(v.band) : "No positive general contribution"})`;
+                        return `${uiText(metricLabels[m])} ${signed(v.general_floor)} nominal (${v.general_floor > 0 ? band(v.band) : uiText("No positive general contribution")})`;
                       })
                       .join("; ")}{" "}
                     {l.layer === "ATTACK_DEFENSE"
-                      ? `· ${l.independent_strong_components} independent High components`
+                      ? uiFormat("· {count} independent High components", {
+                          count: l.independent_strong_components,
+                        })
                       : ""}
                     {l.layer === "ATTACK_DEFENSE" &&
                       l.primary_component &&
-                      ` · Primary component: ${metricLabels[l.primary_component]}; other vector components are supporting / separate channels.`}
+                      uiFormat(
+                        " · Primary component: {component}; other vector components are supporting / separate channels.",
+                        {
+                          component: uiText(metricLabels[l.primary_component]),
+                        },
+                      )}
                     {l.layer === "ATTACK_DEFENSE" &&
                       p.profile === "TANKING" && (
                         <>
                           {" "}
-                          Tanking vector: both mechanisms Moderate+ give at
-                          least High; both High+ give at least Very High. The
-                          stronger band drops one level when the other mechanism
-                          is absent or more than two levels below. DEF channels
-                          count as one mechanism; no percentages are summed.
+                          {uiText(
+                            "Tanking vector: both mechanisms Moderate+ give at least High; both High+ give at least Very High. The stronger band drops one level when the other mechanism is absent or more than two levels below. DEF channels count as one mechanism; no percentages are summed.",
+                          )}
                         </>
                       )}
                   </p>
@@ -265,7 +307,8 @@ function Witness({
         )
         .map((r, i) => (
           <p key={i}>
-            Robustness: RID {signed(r.atom.value ?? 0)} · no points or band lift
+            {uiText("Robustness: RID ")}
+            {signed(r.atom.value ?? 0)} {uiText("· no points or band lift")}
           </p>
         ))}
     </section>
@@ -275,15 +318,21 @@ function AtomDetail({ a, value }: { a: Atom; value?: number }) {
   return (
     <li>
       <strong>
-        {a.signal.stat_id ?? "Counter / capability"} {signed(a.value ?? 0)}
+        {a.signal.stat_id ?? uiText("Counter / capability")}{" "}
+        {signed(a.value ?? 0)}
       </strong>{" "}
-      · {a.availability.level}
+      · {label(a.availability.level)}
       <div>{selector(a.recipients.selector)}</div>
       {value !== undefined && (
         <p>
           {a.signal.stat_id === "stat:control_rate"
-            ? `Enemy Control Rate ${signed(a.value ?? 0)} → certified defensive CC ${signed(value)}`
-            : `Effective nominal contribution: ${signed(value)}`}
+            ? uiFormat(
+                "Enemy Control Rate {rate} → certified defensive CC {value}",
+                { rate: signed(a.value ?? 0), value: signed(value) },
+              )
+            : uiFormat("Effective nominal contribution: {value}", {
+                value: signed(value),
+              })}
         </p>
       )}
       {a.provenance.source_text && (
@@ -292,7 +341,7 @@ function AtomDetail({ a, value }: { a: Atom; value?: number }) {
         </p>
       )}
       <details>
-        <summary>Provenance / operation</summary>
+        <summary>{uiText("Provenance / operation")}</summary>
         <pre>{JSON.stringify(a, null, 2)}</pre>
       </details>
     </li>
@@ -301,44 +350,54 @@ function AtomDetail({ a, value }: { a: Atom; value?: number }) {
 function EnvelopeDetails({ e }: { e: Envelope }) {
   return (
     <>
-      <h4>General opponent floor / matchup alternatives</h4>
+      <h4>{uiText("General opponent floor / matchup alternatives")}</h4>
       <p>
-        {e.universe.equivalence_classes} selector classes from{" "}
-        {e.universe.logical_contexts} logical contexts. Coverage is not a
-        probability.
+        {uiFormat(
+          "{classes} selector classes from {contexts} logical contexts. Coverage is not a probability.",
+          {
+            classes: e.universe.equivalence_classes,
+            contexts: e.universe.logical_contexts,
+          },
+        )}
       </p>
       <p>
-        {e.universe.dimensions.join("; ") || "No enemy metadata restrictions"}
+        {e.universe.dimensions.map((value) => engineText(value)).join("; ") ||
+          uiText("No enemy metadata restrictions")}
       </p>
       <details>
-        <summary>Floor / maximum / coverage proof</summary>
+        <summary>{uiText("Floor / maximum / coverage proof")}</summary>
         <ul>
           {e.values.map((v) => (
             <li key={v.metric}>
-              {label(v.metric)}: general {signed(v.general_floor)} · matchup{" "}
-              {signed(v.matchup_max)} · floor scenarios{" "}
-              {v.floor_scenarios.map((i) => i + 1).join(", ")} · positive
-              classes {v.positive_classes} / {e.universe.equivalence_classes}
+              {uiText(metricLabels[v.metric] ?? label(v.metric))}
+              {uiText(": general ")}
+              {signed(v.general_floor)} {uiText("· matchup")}{" "}
+              {signed(v.matchup_max)} {uiText("· floor scenarios")}{" "}
+              {v.floor_scenarios.map((i) => i + 1).join(", ")}{" "}
+              {uiText("· positive classes ")}
+              {v.positive_classes} / {e.universe.equivalence_classes}
             </li>
           ))}
         </ul>
-        <p>{e.universe.note}</p>
+        <p>{engineText(e.universe.note)}</p>
       </details>
       {e.scenarios.map((s, i) => (
         <details key={i} open={e.scenarios.length === 1}>
           <summary>
-            Scenario {i + 1}:{" "}
+            {uiText("Scenario ")}
+            {i + 1}:{" "}
             {Array.from(
               new Set(
                 s.selectors_matched
                   .map(selector)
-                  .filter((x) => x !== "Universal selector"),
+                  .filter((x) => x !== uiText("Universal selector")),
               ),
-            ).join("; ") || "Other / universal selectors only"}
+            ).join("; ") || uiText("Other / universal selectors only")}
           </summary>
           <p>
-            Selectors shown are jointly satisfied in this class. Different
-            scenarios are alternative opponents.
+            {uiText(
+              "Selectors shown are jointly satisfied in this class. Different scenarios are alternative opponents.",
+            )}
           </p>
           {Object.entries({
             "DR/AIR — defensive": s.impact.mitigation.dr_air,
@@ -351,11 +410,12 @@ function EnvelopeDetails({ e }: { e: Envelope }) {
           }).map(([name, value]) => (
             <section key={name}>
               <h5>
-                {name}: {signed(value.value)}
+                {uiText(name)}: {signed(value.value)}
               </h5>
               <p>
                 {value.parts.map((p) => signed(p.signed_shift)).join(" ")} ={" "}
-                {signed(value.value)} nominal points in the applicable segment
+                {signed(value.value)}{" "}
+                {uiText("nominal points in the applicable segment")}
               </p>
               <ul>
                 {value.parts.map((p, j) => (
@@ -364,7 +424,7 @@ function EnvelopeDetails({ e }: { e: Envelope }) {
               </ul>
               {value.parts.some((p) => p.restrictions.length > 0) && (
                 <details>
-                  <summary>Mechanical restrictions / caps</summary>
+                  <summary>{uiText("Mechanical restrictions / caps")}</summary>
                   <pre>
                     {JSON.stringify(
                       value.parts.map((p) => p.restrictions),
@@ -376,7 +436,7 @@ function EnvelopeDetails({ e }: { e: Envelope }) {
               )}
             </section>
           ))}
-          <h5>ATK/DEF — components, never a summed scalar</h5>
+          <h5>{uiText("ATK/DEF — components, never a summed scalar")}</h5>
           <ul>
             {s.impact.attack_defense.components.map((p, j) => (
               <AtomDetail key={j} a={p.atom} />
@@ -384,7 +444,9 @@ function EnvelopeDetails({ e }: { e: Envelope }) {
           </ul>
           <details>
             <summary>
-              Scenario robustness / counters — requirements retained, no points
+              {uiText(
+                "Scenario robustness / counters — requirements retained, no points",
+              )}
             </summary>
             <ul>
               {s.impact.robustness.map((r, j) => (
@@ -393,7 +455,9 @@ function EnvelopeDetails({ e }: { e: Envelope }) {
             </ul>
           </details>
           <details>
-            <summary>Conditional / Event / excluded / not evaluated</summary>
+            <summary>
+              {uiText("Conditional / Event / excluded / not evaluated")}
+            </summary>
             <ul>
               {s.impact.excluded.map((p, j) => (
                 <li key={j}>
@@ -421,6 +485,7 @@ export function MechanicalWhy({
   onClose: () => void;
   layer?: MechanicalLayer | null;
 }) {
+  useLocale();
   const panel = useRef<HTMLElement>(null);
   useEffect(() => {
     if (panel.current?.closest("[hidden]")) return;
@@ -433,46 +498,50 @@ export function MechanicalWhy({
       ref={panel}
       tabIndex={-1}
       className="gd-explanation"
-      aria-label={`Mechanical Why ${e.entity.name}`}
+      aria-label={uiFormat("Mechanical Why {name}", { name: e.entity.name })}
     >
-      <button onClick={onClose}>Close Why?</button>
-      <h3>{e.entity.name} · Mechanical Impact</h3>
-      <p>{e.scope_note}</p>
+      <button onClick={onClose}>{x("Close Why?", "Cerrar explicación")}</button>
+      <h3>
+        {e.entity.name} {uiText("· Mechanical Impact")}
+      </h3>
+      <p>{engineText(e.scope_note)}</p>
       {e.cc_source_nature && (
         <p>
           {x(
             `CC explanation fixes the candidate's build Nature to ${e.cc_source_nature}, chosen by the query. Recipient/Nature alternatives below share that build; the query evaluated the other source builds separately.`,
-            `La explicación CC fija la naturaleza de build del candidato en ${e.cc_source_nature}, elegida por la consulta. Las alternativas de destinatario/naturaleza comparten esa build; la consulta evaluó las otras builds propias por separado.`,
+            `La explicación CC fija la naturaleza de build del candidato en ${label(e.cc_source_nature)}, elegida por la consulta. Las alternativas de destinatario/naturaleza comparten esa build; la consulta evaluó las otras builds propias por separado.`,
           )}
         </p>
       )}
       <Fulfillment f={e.fulfillment} />
       <ScopeNote scope={e.scope} />
       <p>
-        {e.model_version} · stage {e.stage} · Opponent: General · Static +
-        Compatible setup counted
+        {e.model_version} {uiText("· stage ")}
+        {e.stage}{" "}
+        {uiText("· Opponent: General · Static + Compatible setup counted")}
       </p>
       {e.witness_indices.length === 2 && (
         <p>
-          Self + Allies: compatible witnesses selected together{" "}
+          {uiText("Self + Allies: compatible witnesses selected together")}{" "}
           {e.witness_indices
             .map(
               (i) =>
-                `${i + 1} (${e.witnesses[i].side === "SELF_ONLY" ? "Self" : "Ally"})`,
+                `${i + 1} (${e.witnesses[i].side === "SELF_ONLY" ? uiText("Self") : uiText("Ally")})`,
             )
-            .join(" and ")}
-          . Neither values nor bands are added.
+            .join(uiText(" and "))}
+          {uiText(". Neither values nor bands are added.")}
         </p>
       )}
       <label>
-        Recipient / Nature witness{" "}
+        {uiText("Recipient / Nature witness")}{" "}
         <select
           value={index}
           onChange={(event) => setIndex(Number(event.target.value))}
         >
           {e.witnesses.map((w, i) => (
             <option value={i} key={i}>
-              {i + 1}. {w.side === "SELF_ONLY" ? "Self" : w.recipient_name} ·{" "}
+              {i + 1}.{" "}
+              {w.side === "SELF_ONLY" ? uiText("Self") : w.recipient_name} ·{" "}
               {label(w.recipient.nature)}
             </option>
           ))}
@@ -503,15 +572,17 @@ export function MechanicalWhy({
         ))}
       {!e.matching_witness_indices.includes(index) && (
         <p className="mi-context">
-          Alternative evidence: this witness does not satisfy the complete
-          current discovery query.
+          {uiText(
+            "Alternative evidence: this witness does not satisfy the complete current discovery query.",
+          )}
         </p>
       )}
       <details>
-        <summary>Recipient requirements / metadata</summary>
+        <summary>{uiText("Recipient requirements / metadata")}</summary>
         <p>
-          Requirements for this selected witness; Nature alternatives retain
-          their own contexts.
+          {uiText(
+            "Requirements for this selected witness; Nature alternatives retain their own contexts.",
+          )}
         </p>
         <ul>
           {Array.from(new Set(w.requirements.map(selector))).map((s) => (
@@ -522,38 +593,45 @@ export function MechanicalWhy({
       </details>
       <table>
         <caption>
-          Independent general components (Self / Allies MAX reference)
+          {uiText(
+            "Independent general components (Self / Allies MAX reference)",
+          )}
         </caption>
         <thead>
           <tr>
-            <th>Component</th>
-            <th>General floor</th>
-            <th>Matchup maximum</th>
-            <th>Band / state</th>
+            <th>{uiText("Component")}</th>
+            <th>{uiText("General floor")}</th>
+            <th>{uiText("Matchup maximum")}</th>
+            <th>{uiText("Band / state")}</th>
           </tr>
         </thead>
         <tbody>
           {w.values.map((v) => (
             <tr key={v.metric}>
-              <th>{metricLabels[v.metric]}</th>
+              <th>{uiText(metricLabels[v.metric])}</th>
               <td>{signed(v.general_floor)}</td>
               <td>{signed(v.matchup_max)}</td>
               <td>
                 {v.general_floor <= 0
-                  ? "No positive general contribution"
+                  ? uiText("No positive general contribution")
                   : band(v.band)}{" "}
-                · {v.state}
+                · {label(v.state)}
               </td>
             </tr>
           ))}
         </tbody>
       </table>
       <p>
-        <strong>Survivability: HP {signed(w.hp_survivability)}</strong> — no eHP
-        calculation; does not change Tanking.
+        <strong>
+          {uiText("Survivability: HP ")}
+          {signed(w.hp_survivability)}
+        </strong>{" "}
+        {uiText("— no eHP calculation; does not change Tanking.")}
       </p>
       <details>
-        <summary>Robustness / counters — no points or band lift</summary>
+        <summary>
+          {uiText("Robustness / counters — no points or band lift")}
+        </summary>
         <ul>
           {w.robustness.map((r, i) => (
             <AtomDetail key={i} a={r.atom} />
@@ -562,11 +640,11 @@ export function MechanicalWhy({
       </details>
       <EnvelopeDetails e={e.envelopes[index]} />
       <details>
-        <summary>Text / capabilities not evaluated</summary>
+        <summary>{uiText("Text / capabilities not evaluated")}</summary>
         <pre>{JSON.stringify(e.not_evaluated, null, 2)}</pre>
       </details>
       <details>
-        <summary>Population / normalization details</summary>
+        <summary>{uiText("Population / normalization details")}</summary>
         <pre>
           {JSON.stringify(
             { values: w.values, populations: e.populations },
@@ -576,11 +654,15 @@ export function MechanicalWhy({
         </pre>
       </details>
       <p className="muted">
-        Projection {e.projection_ms.toFixed(1)} ms · ally resolution{" "}
-        {e.ally_resolution_ms.toFixed(1)} ms ·{" "}
-        {e.real_recipient_contexts_examined} real recipient/Nature contexts
-        examined → {e.contexts_projected} projections. Explanation loaded on
-        demand.
+        {uiFormat(
+          "Projection {projection} ms · ally resolution {allies} ms · {examined} real recipient/Nature contexts examined → {projected} projections. Explanation loaded on demand.",
+          {
+            projection: e.projection_ms.toFixed(1),
+            allies: e.ally_resolution_ms.toFixed(1),
+            examined: e.real_recipient_contexts_examined,
+            projected: e.contexts_projected,
+          },
+        )}
       </p>
     </article>
   );
@@ -588,26 +670,36 @@ export function MechanicalWhy({
 function periodLabel(p: ReleasePeriod | null) {
   const month = (d: { year: number; month: number }) =>
     `${d.year}-${String(d.month).padStart(2, "0")}`;
-  return p ? `${month(p.from)} – ${month(p.through)}` : "All time";
+  return p ? `${month(p.from)} – ${month(p.through)}` : uiText("All time");
 }
 function ScopeNote({ scope }: { scope: MechanicalScope }) {
   return (
     <p className="mechanical-scope" role="note">
-      Results: {periodLabel(scope.release_period)} · {scope.eligible_ninjas}{" "}
-      eligible Ninjas. Benchmark:{" "}
+      {uiText("Results: ")}
+      {periodLabel(scope.release_period)} · {scope.eligible_ninjas}{" "}
+      {uiText("eligible Ninjas. Benchmark:")}{" "}
       {scope.benchmark === "FULL_CATALOGUE"
-        ? "Full catalogue"
-        : `Selected period (${periodLabel(scope.reference_period)})`}{" "}
-      · {scope.reference_ninjas} Ninjas · MAX reference · allies from full
-      catalogue. ATK/DEF reference:{" "}
+        ? uiText("Full catalogue")
+        : uiFormat("Selected period ({period})", {
+            period: periodLabel(scope.reference_period),
+          })}{" "}
+      · {scope.reference_ninjas}{" "}
+      {uiText(
+        "Ninjas · MAX reference · allies from full catalogue. ATK/DEF reference:",
+      )}{" "}
       {scope.atk_def_reference === "ADJUSTED_25"
-        ? "Adjusted · 25% zeros (review calibration)"
-        : "Current"}
+        ? uiText("Adjusted · 25% zeros (review calibration)")
+        : uiText("Current")}
       .
       {scope.unknown_dates_excluded > 0 &&
-        ` ${scope.unknown_dates_excluded} Ninjas with unknown dates excluded from the period.`}
+        uiFormat(
+          " {count} Ninjas with unknown dates excluded from the period.",
+          { count: scope.unknown_dates_excluded },
+        )}
       {scope.reference_ninjas <= 3 &&
-        " Small reference population: some components may remain unbanded."}
+        uiText(
+          " Small reference population: some components may remain unbanded.",
+        )}
     </p>
   );
 }
@@ -626,18 +718,20 @@ function CardWitness({
     <section className="mechanical-card-witness">
       <strong>
         {w.side === "SELF_ONLY"
-          ? "Self"
-          : `Compatible ally: ${w.recipient_name}`}
+          ? uiText("Self")
+          : uiFormat("Compatible ally: {name}", { name: w.recipient_name })}
       </strong>
       <NatureNote w={w} />
-      {w.requirements.some((r) => selector(r) !== "Universal selector") && (
+      {w.requirements.some(
+        (r) => selector(r) !== uiText("Universal selector"),
+      ) && (
         <p className="muted">
-          Requires:{" "}
+          {uiText("Requires:")}{" "}
           {Array.from(
             new Set(
               w.requirements
                 .map(selector)
-                .filter((s) => s !== "Universal selector"),
+                .filter((s) => s !== uiText("Universal selector")),
             ),
           ).join("; ")}
         </p>
@@ -664,20 +758,21 @@ function CardWitness({
           return (
             <div key={p.profile} className="mechanical-card-profile">
               <MechanicalBand band={primary.band}>
-                {w.side === "SELF_ONLY" ? "Self" : "Ally"}{" "}
+                {w.side === "SELF_ONLY" ? uiText("Self") : uiText("Ally")}{" "}
                 {profileLabels[p.profile]} — {band(primary.band)}
               </MechanicalBand>
               <small>
-                Primary: {layerLabels[primary.layer]} · {p.breadth}
+                {uiText("Primary: ")}
+                {uiText(layerLabels[primary.layer])} · {engineText(p.breadth)}
               </small>
               <p>
                 {primary.components
                   .map(
                     (m) =>
-                      `${metricLabels[m]} ${signed(w.values.find((v) => v.metric === m)!.general_floor)}`,
+                      `${uiText(metricLabels[m])} ${signed(w.values.find((v) => v.metric === m)!.general_floor)}`,
                   )
                   .join("; ")}{" "}
-                · nominal
+                {uiText("· nominal")}
               </p>
               {p.layers.some(
                 (l) =>
@@ -685,14 +780,14 @@ function CardWitness({
                   ["HIGH", "VERY_HIGH", "EXCEPTIONAL"].includes(l.band),
               ) && (
                 <small>
-                  Other strong layers:{" "}
+                  {uiText("Other strong layers:")}{" "}
                   {p.layers
                     .filter(
                       (l) =>
                         l.layer !== primary.layer &&
                         ["HIGH", "VERY_HIGH", "EXCEPTIONAL"].includes(l.band),
                     )
-                    .map((l) => layerLabels[l.layer])
+                    .map((l) => uiText(layerLabels[l.layer]))
                     .join(" / ")}
                 </small>
               )}
@@ -712,11 +807,14 @@ function CardWitness({
         )
         .map((r, i) => (
           <small key={i}>
-            RID {signed(r.atom.value ?? 0)} · robustness, no band lift
+            {uiText("RID ")}
+            {signed(r.atom.value ?? 0)} {uiText("· robustness, no band lift")}
           </small>
         ))}
       {w.side === "ALLIES" && (
-        <small>One real compatible recipient; not whole-team coverage.</small>
+        <small>
+          {uiText("One real compatible recipient; not whole-team coverage.")}
+        </small>
       )}
     </section>
   );
@@ -724,6 +822,7 @@ function CardWitness({
 export function MechanicalDiscovery(
   props: ComponentProps<typeof GuidedDiscovery>,
 ) {
+  useLocale();
   const [q, setQ] = useState<MechanicalRequest>(
     props.session.mechanical ?? {
       profiles: ["TANKING"],
@@ -739,10 +838,10 @@ export function MechanicalDiscovery(
     },
   );
   const [response, setResponse] = useState<MechanicalResponse>();
-  const [error, setError] = useState("");
+  const [error, setError] = useUiTextState();
   const [loading, setLoading] = useState(true);
   const [why, setWhy] = useState<MechanicalExplanation>();
-  const [whyError, setWhyError] = useState("");
+  const [whyError, setWhyError] = useUiTextState();
   const [selected, setSelected] = useState<{ id: string; stage: string }>();
   const [page, setPage] = useState(0);
   const list = useRef<HTMLElement>(null);
@@ -759,7 +858,7 @@ export function MechanicalDiscovery(
         if (live) setResponse(r);
       })
       .catch((e) => {
-        if (live) setError(errorMessage(e));
+        if (live) setError(() => errorMessage(e));
       })
       .finally(() => {
         if (live) setLoading(false);
@@ -779,7 +878,7 @@ export function MechanicalDiscovery(
           if (live) setWhy(e);
         })
         .catch((e) => {
-          if (live) setWhyError(errorMessage(e));
+          if (live) setWhyError(() => errorMessage(e));
         });
     return () => {
       live = false;
@@ -817,7 +916,7 @@ export function MechanicalDiscovery(
   return (
     <section
       className="discovery guided-discovery"
-      aria-label="Mechanical Impact discovery"
+      aria-label={uiText("Mechanical Impact discovery")}
     >
       <header className="dsc-header">
         <div>
@@ -825,9 +924,9 @@ export function MechanicalDiscovery(
           <h2>{x("Guided Discovery", "Descubrimiento guiado")}</h2>
         </div>
         <p className="muted gd-intro">
-          Every selected contribution must be present in a coherent setup. Match
-          controls how many must reach the minimum. HP and counters stay
-          separate.
+          {uiText(
+            "Every selected contribution must be present in a coherent setup. Match controls how many must reach the minimum. HP and counters stay separate.",
+          )}
         </p>
       </header>
       <div className="dsc-toolbar mechanical-toolbar">
@@ -839,7 +938,7 @@ export function MechanicalDiscovery(
         </button>
         <div className="dsc-toolbar-row">
           <fieldset className="gd-profiles">
-            <legend>Profiles · all contributions required</legend>
+            <legend>{uiText("Profiles · all contributions required")}</legend>
             <div className="gd-chips">
               {(
                 [
@@ -872,7 +971,7 @@ export function MechanicalDiscovery(
             </div>
           </fieldset>
           <fieldset className="gd-choice">
-            <legend>Impact</legend>
+            <legend>{uiText("Impact")}</legend>
             {q.profiles.length > 0 && q.profiles.every(isCcProfile) && (
               <small>
                 {x(
@@ -892,10 +991,10 @@ export function MechanicalDiscovery(
                   >
                     {
                       {
-                        ANY: "Any",
-                        SELF_ONLY: "Self",
-                        ALLIES: "Allies",
-                        SELF_AND_ALLIES: "Self + Allies",
+                        ANY: uiText("Any"),
+                        SELF_ONLY: displayLabel(uiText("Self")),
+                        ALLIES: displayLabel(uiText("Allies")),
+                        SELF_AND_ALLIES: uiText("Self + Allies"),
                       }[m]
                     }
                   </button>
@@ -904,10 +1003,13 @@ export function MechanicalDiscovery(
             </div>
           </fieldset>
           <label className="mechanical-match-control">
-            Match · {requirements}{" "}
-            {requirements === 1 ? "requirement" : "requirements"}
+            {uiText("Match · ")}
+            {requirements}{" "}
+            {requirements === 1
+              ? uiText("requirement")
+              : uiText("requirements")}
             <select
-              aria-label="Match"
+              aria-label={uiText("Match")}
               value={q.match_count ?? "ALL"}
               disabled={requirements <= 1}
               onChange={(e) =>
@@ -917,34 +1019,42 @@ export function MechanicalDiscovery(
                 })
               }
             >
-              <option value="ALL">All ({requirements})</option>
+              <option value="ALL">
+                {uiText("All (")}
+                {requirements})
+              </option>
               {Array.from(
                 { length: Math.max(0, requirements - 1) },
                 (_, i) => requirements - i - 1,
               ).map((k) => (
                 <option key={k} value={k}>
-                  At least {k} of {requirements}
+                  {uiText("At least ")}
+                  {k} {uiText("of")} {requirements}
                 </option>
               ))}
             </select>
             <small>
-              All {requirements} contributions must exist;{" "}
-              {q.match_count ?? requirements} must reach {band(q.min_band)}+.
+              {uiText("All ")}
+              {requirements}
+              {uiText(" contributions must exist;")}{" "}
+              {q.match_count ?? requirements}
+              {uiText(" must reach ")}
+              {band(q.min_band)}+.
             </small>
           </label>
         </div>
         <details className="gd-refine" open>
-          <summary>Refine</summary>
+          <summary>{uiText("Refine")}</summary>
           <div className="mechanical-refine-grid">
             <fieldset className="gd-choice mechanical-minimum">
-              <legend>Minimum</legend>
+              <legend>{uiText("Minimum")}</legend>
               <div className="gd-segmented">
                 {(["MINOR", "MODERATE", "HIGH", "VERY_HIGH"] as const).map(
                   (m) => (
                     <button
                       key={m}
                       type="button"
-                      aria-label={`${label(m)} or better`}
+                      aria-label={`${label(m)} ${uiText("or better")}`}
                       aria-pressed={q.min_band === m}
                       onClick={() => update({ min_band: m })}
                     >
@@ -955,9 +1065,9 @@ export function MechanicalDiscovery(
               </div>
             </fieldset>
             <label>
-              Stage{" "}
+              {uiText("Stage")}{" "}
               <select
-                aria-label="Stage"
+                aria-label={uiText("Stage")}
                 value={q.stage}
                 onChange={(e) =>
                   update({
@@ -973,9 +1083,9 @@ export function MechanicalDiscovery(
               </select>
             </label>
             <label>
-              Layer{" "}
+              {uiText("Layer")}{" "}
               <select
-                aria-label="Layer"
+                aria-label={uiText("Layer")}
                 disabled={!q.profiles.some(usesMechanicalLayer)}
                 value={q.layer ?? "ALL"}
                 onChange={(e) =>
@@ -987,20 +1097,20 @@ export function MechanicalDiscovery(
                   })
                 }
               >
-                <option value="ALL">Best valid layer</option>
+                <option value="ALL">{uiText("Best valid layer")}</option>
                 {(["DR_AIR", "FINAL_DAMAGE", "ATTACK_DEFENSE"] as const).map(
                   (l) => (
                     <option key={l} value={l}>
-                      {layerLabels[l]}
+                      {displayLabel(uiText(layerLabels[l]))}
                     </option>
                   ),
                 )}
               </select>
             </label>
             <label>
-              Role{" "}
+              {uiText("Role")}{" "}
               <select
-                aria-label="Role"
+                aria-label={uiText("Role")}
                 value={q.role}
                 onChange={(e) =>
                   update({ role: e.target.value as MechanicalRequest["role"] })
@@ -1014,15 +1124,15 @@ export function MechanicalDiscovery(
               </select>
             </label>
             <label>
-              Released since{" "}
+              {uiText("Released since")}{" "}
               <select
-                aria-label="Release year"
+                aria-label={uiText("Release year")}
                 value={year ?? "ALL"}
                 onChange={(e) =>
                   changePeriod(e.target.value === "ALL" ? "" : e.target.value)
                 }
               >
-                <option value="ALL">All time</option>
+                <option value="ALL">{uiText("All time")}</option>
                 {years.map((y) => (
                   <option key={y} value={y}>
                     {y}
@@ -1031,9 +1141,9 @@ export function MechanicalDiscovery(
               </select>
             </label>
             <label>
-              Month{" "}
+              {uiText("Month")}{" "}
               <select
-                aria-label="Release month"
+                aria-label={uiText("Release month")}
                 disabled={!year}
                 value={q.release_period?.from.month ?? 1}
                 onChange={(e) =>
@@ -1052,9 +1162,9 @@ export function MechanicalDiscovery(
               </select>
             </label>
             <label>
-              Benchmark{" "}
+              {uiText("Benchmark")}{" "}
               <select
-                aria-label="Benchmark"
+                aria-label={uiText("Benchmark")}
                 value={q.benchmark}
                 onChange={(e) =>
                   update({
@@ -1062,19 +1172,23 @@ export function MechanicalDiscovery(
                   })
                 }
               >
-                <option value="FULL_CATALOGUE">Full catalogue</option>
+                <option value="FULL_CATALOGUE">
+                  {uiText("Full catalogue")}
+                </option>
                 <option value="SELECTED_PERIOD" disabled={!year}>
-                  Selected period
+                  {uiText("Selected period")}
                 </option>
               </select>
             </label>
             <p className="muted">
-              Opponent: <strong>General</strong> · matchups in Why?
+              {uiText("Opponent: ")}
+              <strong>{uiText("General")}</strong>
+              {uiText(" · matchups in Why?")}
             </p>
             <label>
-              ATK/DEF reference{" "}
+              {uiText("ATK/DEF reference")}{" "}
               <select
-                aria-label="ATK/DEF reference"
+                aria-label={uiText("ATK/DEF reference")}
                 aria-describedby="atk-def-reference-note"
                 value={q.atk_def_reference ?? "CURRENT"}
                 onChange={(e) =>
@@ -1084,15 +1198,16 @@ export function MechanicalDiscovery(
                   })
                 }
               >
-                <option value="CURRENT">Current</option>
-                <option value="ADJUSTED_25">Adjusted · 25% zeros</option>
+                <option value="CURRENT">{uiText("Current")}</option>
+                <option value="ADJUSTED_25">
+                  {uiText("Adjusted · 25% zeros")}
+                </option>
               </select>
             </label>
             <p className="muted" id="atk-def-reference-note">
-              Review calibration for defensive ATK/DEF only. Adjusted uses 75%
-              real contribution weight and 25% zero reference weight. Kit values
-              and requirements stay the same; bands, matches and order can
-              change.
+              {uiText(
+                "Review calibration for defensive ATK/DEF only. Adjusted uses 75% real contribution weight and 25% zero reference weight. Kit values and requirements stay the same; bands, matches and order can change.",
+              )}
             </p>
           </div>
           {q.profiles.includes("CC_BOOST") && (
@@ -1111,36 +1226,26 @@ export function MechanicalDiscovery(
             </label>
           )}
           <details className="mechanical-policy">
-            <summary>How this query is evaluated</summary>
+            <summary>{uiText("How this query is evaluated")}</summary>
             <p>
-              Any evaluates the requirements in Self OR one compatible Ally,
-              never split between sides. Self + Allies counts both sides in a
-              compatible pair. Every selected requirement must have a positive
-              general contribution, even below the minimum. Match relaxes
-              intensity, never presence. Nature is a controllable discovery
-              hypothesis; no values are added.
+              {uiText(
+                "Any evaluates the requirements in Self OR one compatible Ally, never split between sides. Self + Allies counts both sides in a compatible pair. Every selected requirement must have a positive general contribution, even below the minimum. Match relaxes intensity, never presence. Nature is a controllable discovery hypothesis; no values are added.",
+              )}
             </p>
             <p>
-              Static + Compatible setup counted for numerical profiles. CC uses
-              declarative skill capabilities with fixed scopes and adaptive
-              bands. Conditional CC Boost candidates never certify confirmed
-              minima. Individual component bands compare percentile and
-              magnitude; baseline can remain unbanded.
+              {uiText(
+                "Static + Compatible setup counted for numerical profiles. CC uses declarative skill capabilities with fixed scopes and adaptive bands. Conditional CC Boost candidates never certify confirmed minima. Individual component bands compare percentile and magnitude; baseline can remain unbanded.",
+              )}
             </p>
             <p>
-              Tanking ATK/DEF evaluates DEF reinforcement and general Enemy ATK
-              suppression together: both Moderate+ give at least High; both
-              High+ give at least Very High. The stronger band drops one level
-              if the other mechanism is absent or more than two levels below.
-              Component bands use the selected reference; positive Minor stays
-              Minor. Damage keeps its existing vector evaluation.
+              {uiText(
+                "Tanking ATK/DEF evaluates DEF reinforcement and general Enemy ATK suppression together: both Moderate+ give at least High; both High+ give at least Very High. The stronger band drops one level if the other mechanism is absent or more than two levels below. Component bands use the selected reference; positive Minor stays Minor. Damage keeps its existing vector evaluation.",
+              )}
             </p>
             <p>
-              Release dates filter source Ninjas through the current month. Full
-              catalogue uses the full MAX reference; Selected period rebuilds
-              MAX populations using that period. Role does not change
-              benchmarks. Neither setting restricts compatible allies or adds
-              growth stats.
+              {uiText(
+                "Release dates filter source Ninjas through the current month. Full catalogue uses the full MAX reference; Selected period rebuilds MAX populations using that period. Role does not change benchmarks. Neither setting restricts compatible allies or adds growth stats.",
+              )}
             </p>
           </details>
         </details>
@@ -1150,12 +1255,12 @@ export function MechanicalDiscovery(
           className="gd-pane mechanical-result-list"
           ref={list}
           tabIndex={0}
-          aria-label="Mechanical discovery scroll area"
+          aria-label={uiText("Mechanical discovery scroll area")}
         >
           {loading ? (
-            <p role="status">Evaluating mechanical contexts…</p>
+            <p role="status">{uiText("Evaluating mechanical contexts…")}</p>
           ) : error ? (
-            <p role="alert">{error}</p>
+            <p role="alert">{engineText(error)}</p>
           ) : (
             response && (
               <>
@@ -1165,26 +1270,36 @@ export function MechanicalDiscovery(
                         `${response.total} matches / ${response.evaluated} evaluated Ninjas`,
                         `${response.total} resultados / ${response.evaluated} ninjas evaluados`,
                       )
-                    : `${response.total} matches / ${response.evaluated} evaluated Ninjas`}
+                    : x(
+                        `${response.total} matches / ${response.evaluated} evaluated Ninjas`,
+                        `${response.total} resultados / ${response.evaluated} ninjas evaluados`,
+                      )}
                 </p>
                 <ScopeNote scope={response.scope} />
-                <p className="muted mechanical-order">{response.order_note}</p>
+                <p className="muted mechanical-order">
+                  {engineText(response.order_note)}
+                </p>
                 {response.omitted_current.length > 0 && (
                   <details>
                     <summary>
-                      {response.omitted_current.length} Current stages
-                      unavailable / ambiguous / missing
+                      {response.omitted_current.length}
+                      {uiText(
+                        " Current stages unavailable / ambiguous / missing",
+                      )}
                     </summary>
                     <p>{response.omitted_current.join(", ")}</p>
-                    <p>Saved Builds supply awakening only, never Nature.</p>
+                    <p>
+                      {uiText(
+                        "Saved Builds supply awakening only, never Nature.",
+                      )}
+                    </p>
                   </details>
                 )}
                 {response.total === 0 && (
                   <p className="gd-empty">
-                    No Ninjas satisfy this query. You can lower Match or
-                    Minimum; every selected contribution must still exist. Check
-                    the release period too; small benchmarks can leave positive
-                    contributions unbanded.
+                    {uiText(
+                      "No Ninjas satisfy this query. You can lower Match or Minimum; every selected contribution must still exist. Check the release period too; small benchmarks can leave positive contributions unbanded.",
+                    )}
                   </p>
                 )}
                 <ul className="gd-results">
@@ -1204,7 +1319,7 @@ export function MechanicalDiscovery(
                           <small>
                             {label(c.role)} · {c.stage}
                             {c.release_year &&
-                              ` · ${c.release_year}${c.release_month ? `-${String(c.release_month).padStart(2, "0")}` : " (month unknown)"}`}
+                              ` · ${c.release_year}${c.release_month ? `-${String(c.release_month).padStart(2, "0")}` : uiText(" (month unknown)")}`}
                           </small>
                         </div>
                         <button
@@ -1218,7 +1333,8 @@ export function MechanicalDiscovery(
                             )
                           }
                         >
-                          Why? {c.entity.name}
+                          {uiText("Why? ")}
+                          {c.entity.name}
                         </button>
                       </div>
                       <Fulfillment f={c.fulfillment} />
@@ -1237,29 +1353,30 @@ export function MechanicalDiscovery(
                           props.onOpenInLibrary("Ninjas", c.entity.id)
                         }
                       >
-                        Open in Library →
+                        {uiText("Open in Library →")}
                       </button>
                     </li>
                   ))}
                 </ul>
                 <nav
-                  aria-label="Mechanical result pages"
+                  aria-label={uiText("Mechanical result pages")}
                   className="mechanical-pager"
                 >
                   <button
                     disabled={page === 0}
                     onClick={() => changePage(page - 1)}
                   >
-                    Previous
+                    {uiText("Previous")}
                   </button>
                   <span>
-                    Page {page + 1} / {pages}
+                    {uiText("Page ")}
+                    {page + 1} / {pages}
                   </span>
                   <button
                     disabled={page + 1 >= pages}
                     onClick={() => changePage(page + 1)}
                   >
-                    Next
+                    {uiText("Next")}
                   </button>
                 </nav>
               </>
@@ -1268,7 +1385,7 @@ export function MechanicalDiscovery(
         </section>
         <section
           className="detail-pane dsc-detail"
-          aria-label="Mechanical explanation"
+          aria-label={uiText("Mechanical explanation")}
         >
           {!selected ? (
             <div className="welcome dsc-welcome">
@@ -1276,14 +1393,15 @@ export function MechanicalDiscovery(
                 探
               </span>
               <p>
-                Select Why? to inspect the recipient, layers and opponent
-                coverage.
+                {uiText(
+                  "Select Why? to inspect the recipient, layers and opponent coverage.",
+                )}
               </p>
             </div>
           ) : whyError ? (
             <p role="alert">{whyError}</p>
           ) : !why ? (
-            <p role="status">Loading Mechanical Why…</p>
+            <p role="status">{uiText("Loading Mechanical Why…")}</p>
           ) : (
             <MechanicalWhy
               key={`${why.entity.id}:${JSON.stringify(q)}`}

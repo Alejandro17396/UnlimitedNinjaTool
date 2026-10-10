@@ -1,3 +1,4 @@
+import { uiText, displayLabel } from "./i18n/presentation";
 import {
   useEffect,
   useId,
@@ -253,7 +254,7 @@ export function ItemDetailsPopover({
           </span>
           {piece.stats.map((s) => (
             <p key={s.label}>
-              {s.label}: {s.value}
+              {displayLabel(s.label)}: {s.value}
             </p>
           ))}
           <BonusDescriptions bonuses={bonuses} />
@@ -304,7 +305,7 @@ export function BonusText({ bonus }: { bonus: Bonus }) {
       {(Boolean(bonus.display_text) ||
         (bonus.editorial_notes?.length ?? 0) > 0) && (
         <details>
-          <summary>Original source</summary>
+          <summary>{uiText("Original source")}</summary>
           <p className="original-text">
             <StatusText text={bonus.source_text ?? t("sourceMissing")} />
           </p>

@@ -1,13 +1,26 @@
+import {
+  engineText,
+  contributionLabel,
+  scopeLabel as displayScope,
+} from "./i18n/engine-presentation";
+import { displayLabel } from "./i18n/presentation";
 import { useEffect, useRef, useState } from "react";
 import { errorMessage, type MaximumStatus, type NinjaBuildDraft } from "./api";
 import type { NinjaMaximumResult } from "./ninjaGeneratorApi";
-import { t, tf } from "./i18n";
+import {
+  t,
+  tf,
+  type MessageKey,
+  resolveUiText,
+  type UiText,
+  useLocale,
+} from "./i18n";
 
-const statusText: Record<Exclude<MaximumStatus, "EXACT">, string> = {
-  NO_VALID_LOADOUT: t("nmNoBuild"),
-  NO_COMPATIBLE_CONTRIBUTION: t("maximumNoContribution"),
-  UNSUPPORTED_OBJECTIVE: t("maximumUnsupported"),
-  WORK_LIMIT_EXCEEDED: t("maximumLimit"),
+const statusText: Record<Exclude<MaximumStatus, "EXACT">, MessageKey> = {
+  NO_VALID_LOADOUT: "nmNoBuild",
+  NO_COMPATIBLE_CONTRIBUTION: "maximumNoContribution",
+  UNSUPPORTED_OBJECTIVE: "maximumUnsupported",
+  WORK_LIMIT_EXCEEDED: "maximumLimit",
 };
 
 /**
@@ -36,10 +49,11 @@ export function NinjaMaximum({
   onOpenInBuilder: (build: NinjaBuildDraft) => void;
   disabled?: boolean;
 }) {
+  useLocale();
   const [state, setState] = useState<{
     busy: boolean;
     result?: NinjaMaximumResult;
-    error?: string;
+    error?: UiText;
   }>();
   const [open, setOpen] = useState(false);
   const mounted = useRef(true);
@@ -61,7 +75,7 @@ export function NinjaMaximum({
         setState({ busy: false, result });
     } catch (error) {
       if (mounted.current && number === attempt.current)
-        setState({ busy: false, error: errorMessage(error) });
+        setState({ busy: false, error: () => errorMessage(error) });
     }
   }
   const result = state?.result;
@@ -71,7 +85,10 @@ export function NinjaMaximum({
       <button
         type="button"
         className="maximum-trigger"
-        aria-label={tf("maximumFindFor", { stat: label, kind: kindLabel })}
+        aria-label={tf("maximumFindFor", {
+          stat: displayLabel(label),
+          kind: displayLabel(kindLabel),
+        })}
         aria-expanded={open}
         disabled={disabled || state?.busy}
         onClick={() => void find()}
@@ -85,18 +102,20 @@ export function NinjaMaximum({
         >
           <header>
             <strong>
-              {label} · {kindLabel}
+              {displayLabel(label)} · {displayLabel(kindLabel)}
             </strong>
             <button type="button" onClick={() => setOpen(false)}>
               {t("maximumHide")}
             </button>
           </header>
-          <p className="muted">{result ? result.scope_label : ""}</p>
+          <p className="muted">
+            {result ? displayScope(result.scope_label) : ""}
+          </p>
           <p className="muted">{t("nmHint")}</p>
           {state?.busy && <p role="status">{t("maximumCalculating")}</p>}
           {state?.error && (
             <p className="error" role="alert">
-              {state.error}
+              {engineText(resolveUiText(state.error))}
             </p>
           )}
           {result &&
@@ -140,7 +159,7 @@ export function NinjaMaximum({
                           ...witness.evaluation.accessories.slots,
                         ].map((slot) => (
                           <li key={slot.slot}>
-                            {slot.slot_label}:{" "}
+                            {displayLabel(slot.slot_label)}:{" "}
                             {slot.selection
                               ? `${slot.selection.piece_name ?? slot.selection.piece_id} · ${
                                   slot.selection.set_name ?? ""
@@ -155,7 +174,8 @@ export function NinjaMaximum({
                       <ul>
                         {result.contributions.map((p, i) => (
                           <li key={i}>
-                            {p.label} · {p.stat}: {p.value}
+                            {contributionLabel(p.label)} ·{" "}
+                            {displayLabel(p.stat)}: {engineText(p.value)}
                           </li>
                         ))}
                       </ul>
@@ -178,8 +198,10 @@ export function NinjaMaximum({
               </>
             ) : (
               <>
-                <p role="status">{statusText[result.status]}</p>
-                {result.reason && <p className="muted">{result.reason}</p>}
+                <p role="status">{t(statusText[result.status])}</p>
+                {result.reason && (
+                  <p className="muted">{engineText(result.reason)}</p>
+                )}
               </>
             ))}
         </section>

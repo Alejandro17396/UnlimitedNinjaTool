@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { render, screen, within, waitFor, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, expect, it, vi } from "vitest";
+import { beforeEach, afterEach, expect, it, vi } from "vitest";
+import { setLocale } from "./i18n";
 import { invoke } from "@tauri-apps/api/core";
 import {
   EquipmentBuilder,
@@ -10,6 +11,47 @@ import {
 } from "./EquipmentBuilder";
 import type { EquipmentOption, EquipmentBuild, EquipmentLoadout } from "./api";
 import App from "./App";
+afterEach(() => setLocale("en"));
+
+it("keeps the equipped draft and filter selections while switching the builder language", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  await user.click(screen.getByRole("button", { name: "Equipment Builder" }));
+  await ready();
+  await addWithStage(user, "Izanami Kunai", "R1");
+  await waitFor(() => expect(lastLoadout().weapon?.stage).toBe("R1"));
+  await user.selectOptions(
+    within(library()).getByRole("combobox", { name: "Filter by set" }),
+    "Izanami",
+  );
+  const draft = structuredClone(lastLoadout());
+  const commands = vi.mocked(invoke).mock.calls.length;
+  await user.click(screen.getByRole("button", { name: "Español" }));
+  const spanishLibrary = screen.getByRole("region", {
+    name: "Biblioteca de equipamiento",
+  });
+  expect(within(spanishLibrary).getByRole("searchbox")).toHaveValue(
+    "Izanami Kunai",
+  );
+  expect(
+    within(spanishLibrary).getByRole("combobox", {
+      name: "Filtrar por conjunto",
+    }),
+  ).toHaveValue("Izanami");
+  expect(
+    within(
+      screen.getByRole("region", { name: "Configuración actual" }),
+    ).getByRole("group", { name: "Arma" }),
+  ).toHaveTextContent("Izanami Kunai");
+  expect(lastLoadout()).toEqual(draft);
+  expect(vi.mocked(invoke).mock.calls).toHaveLength(commands);
+  await user.click(screen.getByRole("button", { name: "English" }));
+  expect(
+    within(library()).getByRole("combobox", { name: "Filter by set" }),
+  ).toHaveValue("Izanami");
+  expect(lastLoadout()).toEqual(draft);
+  expect(vi.mocked(invoke).mock.calls).toHaveLength(commands);
+});
 vi.mock("@tauri-apps/api/core", () => ({
   invoke: vi.fn(),
   convertFileSrc: (id: string) => id,

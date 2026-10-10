@@ -1,3 +1,4 @@
+import { engineText } from "./i18n/engine-presentation";
 import { useEffect, useId, useRef, useState } from "react";
 import { errorMessage } from "./api";
 import {
@@ -10,14 +11,15 @@ import {
   type CollectionDomain,
   type SourceInfo,
 } from "./collectionsApi";
-import { t, tf } from "./i18n";
+import { t, tf, resolveUiText, type UiText } from "./i18n";
+import { uiText } from "./i18n/presentation";
 
 /** What a form knows about its source: whether it can be searched and why not. */
 export interface ResolvedSource {
   source: CandidateSource;
   /** Absent while it is being read, and for `All` (the whole catalogue needs no reading). */
   info?: SourceInfo;
-  error?: string;
+  error?: UiText;
   /** The Collection was read and can be searched (`All` always can). */
   ready: boolean;
 }
@@ -107,7 +109,7 @@ export function CandidateSourceSelect({
         if (!live) return;
         const resolved: ResolvedSource = {
           source: value,
-          error: errorMessage(error),
+          error: () => errorMessage(error),
           ready: false,
         };
         setDescribed(resolved);
@@ -129,18 +131,18 @@ export function CandidateSourceSelect({
     <div
       className="candidate-source"
       role="group"
-      aria-label={`${noun} ${t("coSource")}`}
+      aria-label={`${uiText(noun)} ${t("coSource")}`}
     >
       <label className="ng-field" htmlFor={id}>
         <span>{t("coSource")}</span>
       </label>
       <select
         id={id}
-        aria-label={`${noun} ${t("coSource")}`}
+        aria-label={`${uiText(noun)} ${t("coSource")}`}
         value={key}
         onChange={(e) => onChange(sourceOf(e.target.value))}
       >
-        <option value="ALL">{tf("coSourceAll", { noun })}</option>
+        <option value="ALL">{tf("coSourceAll", { noun: uiText(noun) })}</option>
         {value.type === "COLLECTION" && !known && (
           <option value={key}>
             {tf("coSourceCollection", { name: `#${value.id}` })}
@@ -163,7 +165,7 @@ export function CandidateSourceSelect({
       )}
       {shown?.error && (
         <div role="alert" className="error source-note">
-          <p>{shown.error}</p>
+          <p>{engineText(resolveUiText(shown.error))}</p>
           <button type="button" onClick={() => onChange(ALL_SOURCE)}>
             {t("coSourceUseAll")}
           </button>
@@ -187,7 +189,8 @@ export function CandidateSourceSelect({
           <ul>
             {info.unusable.map((m) => (
               <li key={m.content_id}>
-                <strong>{m.name ?? m.content_id}</strong> — {m.reason}
+                <strong>{m.name ?? m.content_id}</strong> —{" "}
+                {engineText(m.reason)}
               </li>
             ))}
           </ul>

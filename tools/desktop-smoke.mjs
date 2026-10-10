@@ -235,6 +235,25 @@ test(
       await page.screenshot({
         path: join(suite, "complete-sets-accessory-states.png"),
       });
+      await page.evaluate(() =>
+        document.querySelector('button[aria-label="Español"]').click(),
+      );
+      await expect(
+        page.getByRole("heading", {
+          name: "Descubrimiento guiado",
+          exact: true,
+        }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("checkbox", {
+          name: "Aplicación de estados",
+          exact: true,
+        }),
+      ).toBeChecked();
+      await page.screenshot({ path: join(suite, "complete-sets-spanish.png") });
+      await page.evaluate(() =>
+        document.querySelector('button[aria-label="English"]').click(),
+      );
       await acc
         .getByRole("button", { name: "Close Why?", exact: true })
         .click();
@@ -276,6 +295,386 @@ test(
       );
       assert.deepEqual(app.errors, []);
       console.log(`Complete-set discovery screenshots: ${suite}`);
+    } finally {
+      await app.close().catch(() => undefined);
+    }
+  },
+);
+
+test(
+  "real desktop: EN ES switch preserves live UI state, game text, requests and the saved preference",
+  { timeout: 180_000 },
+  async () => {
+    const data = join(suite, "ui-language");
+    const profile = "ui-language";
+    let app = await start(data, profile);
+    try {
+      const page = app.page;
+      await page.setViewportSize({ width: 1280, height: 850 });
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      const catalogueBefore = await readFile(join(data, "catalogue.sqlite"));
+      await page.evaluate(() => {
+        window.__languageSmokeCalls = [];
+        const invoke = window.__TAURI_INTERNALS__.invoke;
+        window.__TAURI_INTERNALS__.invoke = (command, args, options) => {
+          window.__languageSmokeCalls.push({ command, args });
+          return invoke(command, args, options);
+        };
+      });
+      const calls = () =>
+        page.evaluate(() => window.__languageSmokeCalls.length);
+      const english = page.getByRole("button", {
+        name: "English",
+        exact: true,
+      });
+      const spanish = page.getByRole("button", {
+        name: "Español",
+        exact: true,
+      });
+      await expect(english).toHaveAttribute("aria-pressed", "true");
+      const pages = page.getByRole("group", { name: "Catalogue pages" });
+      const nextPage = pages.getByRole("button", { name: "Next", exact: true });
+      const currentPage = (await nextPage.isEnabled()) ? 2 : 1;
+      if (currentPage === 2) await nextPage.click();
+      const names = await page.locator(".entity-list strong").allTextContents();
+      const catalogueCalls = await calls();
+      await page.screenshot({ path: join(suite, "language-library-en.png") });
+      await spanish.click();
+      await expect(page.locator("html")).toHaveAttribute("lang", "es");
+      await expect(
+        page.getByRole("group", { name: "Páginas del catálogo" }),
+      ).toContainText(`Página ${currentPage} de`);
+      assert.deepEqual(
+        await page.locator(".entity-list strong").allTextContents(),
+        names,
+      );
+      assert.equal(await calls(), catalogueCalls);
+      await page.screenshot({ path: join(suite, "language-library-es.png") });
+      await page.getByRole("searchbox").fill("Natsu");
+      await page.getByRole("button", { name: /Natsu Dragneel/ }).click();
+      await expect(
+        page.getByRole("heading", { name: "Blaze Dragon King Mode" }),
+      ).toBeVisible();
+      const originals = await page.locator(".original-text").allTextContents();
+      assert.ok(originals.length > 0);
+      await page
+        .getByRole("button", { name: "Vista previa de habilidad" })
+        .click();
+      await expect(
+        page.getByRole("dialog", { name: "Vista previa de habilidad" }),
+      ).toBeVisible();
+      const modalCalls = await calls();
+      // A native modal blocks pointer access to the topbar. Dispatch the selector's
+      // normal event to verify that its handler also preserves an already open modal.
+      await page.evaluate(() =>
+        document.querySelector('button[aria-label="English"]').click(),
+      );
+      await expect(
+        page.getByRole("dialog", { name: "Skill Preview" }),
+      ).toBeVisible();
+      assert.equal(await calls(), modalCalls);
+      assert.deepEqual(
+        await page.locator(".original-text").allTextContents(),
+        originals,
+      );
+      await page.getByRole("button", { name: "Close", exact: true }).click();
+      await page.getByRole("tab", { name: "Structured Effects" }).click();
+      await page
+        .getByRole("combobox", { name: /Rows per page/ })
+        .selectOption("25");
+      const detailCalls = await calls();
+      await spanish.click();
+      await expect(
+        page.getByRole("tab", { name: "Efectos estructurados" }),
+      ).toHaveAttribute("aria-selected", "true");
+      await expect(
+        page.getByRole("columnheader", { name: "Estadística / Efecto" }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("combobox", { name: /Filas por página/ }),
+      ).toHaveValue("25");
+      assert.equal(await calls(), detailCalls);
+      await english.click();
+
+      await page
+        .getByRole("button", { name: "Equipment Builder", exact: true })
+        .click();
+      const library = page.getByRole("region", {
+        name: "Equipment Library",
+        exact: true,
+      });
+      await library.getByRole("searchbox").fill("Izanami Kunai");
+      await library
+        .getByRole("button", { name: "Add Izanami Kunai", exact: true })
+        .click();
+      await library
+        .getByRole("button", { name: "R1 Izanami Kunai", exact: true })
+        .click();
+      const weapon = page
+        .locator(".slot-card")
+        .filter({ hasText: "Izanami Kunai" });
+      await expect(weapon).toContainText("Izanami Kunai");
+      await expect(weapon.getByRole("combobox")).toHaveValue("R1");
+      await expect(page.getByText("Evaluating selections...")).toHaveCount(0);
+      await library
+        .getByRole("combobox", { name: "Filter by set" })
+        .selectOption("Izanami");
+      const builderCalls = await calls();
+      await spanish.click();
+      const translatedLibrary = page.getByRole("region", {
+        name: "Biblioteca de equipamiento",
+        exact: true,
+      });
+      await expect(translatedLibrary.getByRole("searchbox")).toHaveValue(
+        "Izanami Kunai",
+      );
+      await expect(
+        translatedLibrary.getByRole("combobox", {
+          name: "Filtrar por conjunto",
+        }),
+      ).toHaveValue("Izanami");
+      await expect(weapon.getByRole("combobox")).toHaveValue("R1");
+      assert.equal(await calls(), builderCalls);
+      await page.screenshot({ path: join(suite, "language-builder-es.png") });
+      await english.click();
+
+      await page
+        .getByRole("button", { name: "Equipment Generator", exact: true })
+        .click();
+      await expect(page.getByTestId("pool-scope")).toBeVisible();
+      await page
+        .getByLabel("Stat 1", { exact: true })
+        .selectOption("stat:attack");
+      await page.getByLabel("Value 1", { exact: true }).fill("40");
+      await page
+        .getByRole("button", { name: "Generate combinations", exact: true })
+        .click();
+      await expect(
+        page.getByText("The whole pool was searched."),
+      ).toBeVisible();
+      const resultCounts = await page.getByTestId("result-counts").innerText();
+      const resultTotal = await page
+        .getByRole("listitem", { name: /^Combination \d+$/ })
+        .count();
+      assert.ok(resultTotal > 0);
+      const generatorCalls = await calls();
+      await spanish.click();
+      await expect(
+        page.getByLabel("Estadística 1", { exact: true }),
+      ).toHaveValue("stat:attack");
+      await expect(
+        page
+          .getByLabel("Estadística 1", { exact: true })
+          .locator("option:checked"),
+      ).toHaveText("Ataque");
+      await expect(page.getByLabel("Valor 1", { exact: true })).toHaveValue(
+        "40",
+      );
+      await expect(
+        page.getByRole("listitem", { name: /^Combinación \d+$/ }),
+      ).toHaveCount(resultTotal);
+      await expect(
+        page.getByRole("button", {
+          name: "Generar combinaciones",
+          exact: true,
+        }),
+      ).toBeVisible();
+      assert.equal(await calls(), generatorCalls);
+      await page.screenshot({ path: join(suite, "language-generator-es.png") });
+      await page.setViewportSize({ width: 900, height: 600 });
+      await page.screenshot({
+        path: join(suite, "language-generator-es-900.png"),
+      });
+      const selector = page.locator(".language-switch");
+      const bounds = await selector.boundingBox();
+      assert.ok(bounds && bounds.x >= 0 && bounds.x + bounds.width <= 900);
+      await english.click();
+      await expect(page.getByTestId("result-counts")).toHaveText(resultCounts);
+      assert.equal(await calls(), generatorCalls);
+      await spanish.click();
+      await page
+        .getByRole("button", { name: "Generador de Ninja", exact: true })
+        .click();
+      await page
+        .getByRole("button", { name: "Añadir criterio", exact: true })
+        .click();
+      await page
+        .getByLabel("Estadística 1", { exact: true })
+        .selectOption("stat:agility");
+      await expect(
+        page
+          .getByLabel("Estadística 1", { exact: true })
+          .locator("option:checked"),
+      ).toHaveText("Agilidad");
+      await expect(page.getByLabel("Fuego", { exact: true })).toBeVisible();
+      const ninjaControlCalls = await calls();
+      await english.click();
+      await expect(page.getByLabel("Stat 1", { exact: true })).toHaveValue(
+        "stat:agility",
+      );
+      assert.equal(await calls(), ninjaControlCalls);
+      await spanish.click();
+      await page.screenshot({
+        path: join(suite, "language-ninja-generator-es-900.png"),
+      });
+      await page.setViewportSize({ width: 1280, height: 850 });
+      await page.screenshot({
+        path: join(suite, "language-ninja-generator-es.png"),
+      });
+      await page
+        .getByRole("navigation")
+        .getByRole("button", { name: /Descubrimiento guiado/ })
+        .click();
+      await expect(
+        page.getByRole("button", { name: "Alto o superior", exact: true }),
+      ).toBeVisible();
+      await expect(page.getByLabel("Rol", { exact: true })).toBeVisible();
+      await page.screenshot({ path: join(suite, "language-discovery-es.png") });
+      await page.reload();
+      await expect(spanish).toHaveAttribute("aria-pressed", "true");
+      await expect(page.locator("html")).toHaveAttribute("lang", "es");
+      await expect(
+        page.getByRole("button", {
+          name: "Constructor de equipamiento",
+          exact: true,
+        }),
+      ).toBeVisible();
+      assert.deepEqual(
+        await readFile(join(data, "catalogue.sqlite")),
+        catalogueBefore,
+      );
+      assert.deepEqual(app.errors, []);
+      await app.close();
+      app = await start(data, profile);
+      await expect(
+        app.page.getByRole("button", { name: "Español", exact: true }),
+      ).toHaveAttribute("aria-pressed", "true");
+      await expect(
+        app.page.getByRole("button", {
+          name: "Constructor de equipamiento",
+          exact: true,
+        }),
+      ).toBeVisible();
+      await app.page
+        .getByRole("button", { name: "English", exact: true })
+        .click();
+      await expect(
+        app.page.getByRole("button", {
+          name: "Equipment Builder",
+          exact: true,
+        }),
+      ).toBeVisible();
+      assert.deepEqual(app.errors, []);
+      assert.deepEqual(
+        await readFile(join(data, "catalogue.sqlite")),
+        catalogueBefore,
+      );
+      console.log(`EN/ES desktop review: ${suite}`);
+    } finally {
+      await app.close().catch(() => undefined);
+    }
+  },
+);
+
+test(
+  "real desktop: Spanish mechanical details preserve selected evidence and original game text",
+  { timeout: 180_000 },
+  async () => {
+    const data = join(suite, "mechanical-es");
+    await mkdir(data, { recursive: true });
+    const importer = spawn(
+      join(root, "target/debug/persistence.exe"),
+      [
+        "apply-package",
+        join(data, "catalogue.sqlite"),
+        "catalogue.json",
+        join(root, "data/intake/package"),
+      ],
+      { cwd: root, stdio: ["ignore", "pipe", "pipe"], windowsHide: true },
+    );
+    let output = "";
+    importer.stdout.on("data", (b) => (output += b));
+    importer.stderr.on("data", (b) => (output += b));
+    const [code] = await once(importer, "exit");
+    assert.equal(code, 0, output);
+    const app = await start(data, "mechanical-es");
+    try {
+      const page = app.page;
+      const before = await readFile(join(data, "catalogue.sqlite"));
+      await page.getByRole("button", { name: "Español", exact: true }).click();
+      await page
+        .getByRole("navigation")
+        .getByRole("button", { name: /Descubrimiento guiado/ })
+        .click();
+      await expect(
+        page.getByRole("checkbox", { name: "Tanqueo", exact: true }),
+      ).toBeChecked();
+      await expect(
+        page.locator(".mechanical-result-list .gd-card").first(),
+      ).toBeVisible({ timeout: 30_000 });
+      const policy = page.locator(".mechanical-policy");
+      await policy.locator("summary").click();
+      await expect(policy).toContainText(
+        "Coincidencia flexibiliza la intensidad, nunca la presencia",
+      );
+      await policy.scrollIntoViewIfNeeded();
+      await page.screenshot({
+        path: join(suite, "language-refine-details-es.png"),
+      });
+      await policy.locator("summary").click();
+      await page.locator(".mechanical-result-list .gd-why").first().click();
+      const why = page.getByRole("article", {
+        name: /Explicación mecánica de/,
+      });
+      await expect(why).toBeVisible({ timeout: 30_000 });
+      await expect(why).toContainText(
+        "Los mínimos generales son variaciones nominales garantizadas",
+      );
+      const selected = why.getByLabel("Caso de destinatario / naturaleza");
+      if ((await selected.locator("option").count()) > 1)
+        await selected.selectOption("1");
+      const selectedValue = await selected.inputValue();
+      const headings = await why.locator("th").allTextContents();
+      const originals = await why.locator("q").allTextContents();
+      await page.evaluate(() => {
+        window.__detailsLanguageCalls = [];
+        const invoke = window.__TAURI_INTERNALS__.invoke;
+        window.__TAURI_INTERNALS__.invoke = (command, args, options) => {
+          window.__detailsLanguageCalls.push({ command, args });
+          return invoke(command, args, options);
+        };
+      });
+      await page.getByRole("button", { name: "English", exact: true }).click();
+      const englishWhy = page.getByRole("article", { name: /Mechanical Why/ });
+      await expect(
+        englishWhy.getByLabel("Recipient / Nature witness"),
+      ).toHaveValue(selectedValue);
+      assert.deepEqual(
+        await englishWhy.locator("q").allTextContents(),
+        originals,
+      );
+      await page.getByRole("button", { name: "Español", exact: true }).click();
+      await expect(selected).toHaveValue(selectedValue);
+      assert.deepEqual(await why.locator("th").allTextContents(), headings);
+      assert.equal(
+        await page.evaluate(() => window.__detailsLanguageCalls.length),
+        0,
+      );
+      await page.getByText("Afinar", { exact: true }).click();
+      await page.setViewportSize({ width: 1280, height: 850 });
+      await why.evaluate((el) => (el.scrollTop = 0));
+      await page.screenshot({
+        path: join(suite, "language-why-details-es.png"),
+      });
+      await page.setViewportSize({ width: 900, height: 600 });
+      await page.screenshot({
+        path: join(suite, "language-why-details-es-900.png"),
+      });
+      assert.deepEqual(await readFile(join(data, "catalogue.sqlite")), before);
+      assert.deepEqual(app.errors, []);
+      console.log(`Spanish mechanical details review: ${suite}`);
     } finally {
       await app.close().catch(() => undefined);
     }
@@ -1100,6 +1499,25 @@ test(
         await expect(
           library.getByRole("button", { name: /Pagination 07/ }),
         ).toBeVisible();
+        const namesBeforeSwitch = await library
+          .locator(".entity-list strong")
+          .allTextContents();
+        await page
+          .getByRole("button", { name: "Español", exact: true })
+          .click();
+        const translatedPane = page.locator(".list-pane");
+        await expect(
+          translatedPane.getByRole("group", { name: "Páginas del catálogo" }),
+        ).toContainText("Página 2 de 3");
+        assert.deepEqual(
+          await translatedPane.locator(".entity-list strong").allTextContents(),
+          namesBeforeSwitch,
+        );
+        await expect(translatedPane.getByRole("listitem")).toHaveCount(6);
+        await page
+          .getByRole("button", { name: "English", exact: true })
+          .click();
+        await expect(pager).toContainText("Page 2 of 3");
         await pager.getByRole("button", { name: "Next" }).click();
         await expect(library.getByRole("listitem")).toHaveCount(2);
         await expect(

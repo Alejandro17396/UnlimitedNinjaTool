@@ -1,4 +1,10 @@
 import {
+  engineText,
+  sourceLabel,
+  contributionLabel,
+} from "./i18n/engine-presentation";
+import { displayLabel } from "./i18n/presentation";
+import {
   useEffect,
   useCallback,
   useRef,
@@ -54,7 +60,7 @@ import {
   type GeneratorSearch,
   type GeneratorSearchController,
 } from "./generatorSearch";
-import { t, tf } from "./i18n";
+import { t, tf, useUiTextState, resolveUiText, type UiText } from "./i18n";
 import { DetailsPopover } from "./ItemDetailsPopover";
 import { Media } from "./Media";
 import { LoadoutPreview } from "./PiecePreview";
@@ -148,7 +154,7 @@ export interface AccessoryGeneratorSession {
   /** The order being composed (Order results); empty is the default order. */
   sort: DraftSort[];
   /** Said once after the contribution source changed the criteria on offer. */
-  notice?: string;
+  notice?: UiText;
   search?: AccessorySearchState;
   /** Per-combination/profile selections, expansion and visited variant windows, kept in session. */
   ui: AccessoryGeneratorUi;
@@ -317,7 +323,9 @@ export function AccessoryGenerator({
           ),
         ),
         criteria: kept,
-        notice: dropped ? tf("agSourceDropped", { count: dropped }) : undefined,
+        notice: dropped
+          ? () => tf("agSourceDropped", { count: dropped })
+          : undefined,
       };
     });
   };
@@ -369,7 +377,7 @@ export function AccessoryGenerator({
         />
         {options.error && (
           <div role="alert" className="error">
-            {options.error}{" "}
+            {engineText(options.error)}{" "}
             <button onClick={options.retry}>{t("retry")}</button>
           </div>
         )}
@@ -382,7 +390,7 @@ export function AccessoryGenerator({
                   source:
                     session.candidates.type === "ALL"
                       ? t("coWholeCatalogue")
-                      : data.source.label,
+                      : sourceLabel(data.source.label),
                   count: count(data.pool_size),
                   sets: count(data.set_count),
                   space: count(data.search_space),
@@ -444,7 +452,7 @@ export function AccessoryGenerator({
               </section>
               {session.notice && (
                 <p role="status" className="muted">
-                  {session.notice}
+                  {engineText(resolveUiText(session.notice))}
                 </p>
               )}
               <div className="drawer-fields">
@@ -712,7 +720,7 @@ function FrozenPoolNote({ pool }: { pool?: ResolvedPool }) {
   const info = pool.info;
   return (
     <p className="muted frozen-pool" data-testid="frozen-pool">
-      {tf("coFrozenPool", { label: info.label })}
+      {tf("coFrozenPool", { label: sourceLabel(info.label) })}
       {info.kind === "COLLECTION" &&
         ` · ${tf("coFrozenPoolUsable", {
           usable: info.members_usable,
@@ -737,7 +745,7 @@ function useVariantsPage(
   const [state, setState] = useState<{
     page: number;
     status: "idle" | "loading" | "failed";
-    error?: string;
+    error?: UiText;
   }>({ page, status: "idle" });
   const [attempt, setAttempt] = useState(0);
   // The pool the search froze and the order it was ranked by: variants never leave either.
@@ -772,7 +780,11 @@ function useVariantsPage(
       })
       .catch((error) => {
         if (current)
-          setState({ page, status: "failed", error: errorMessage(error) });
+          setState({
+            page,
+            status: "failed",
+            error: () => errorMessage(error),
+          });
       });
     return () => {
       current = false;
@@ -793,7 +805,10 @@ function useVariantsPage(
   return {
     data: cached,
     status: failed ? "failed" : enabled && !cached ? "loading" : "idle",
-    error: failed ? state.error : undefined,
+    error:
+      failed && state.error !== undefined
+        ? resolveUiText(state.error)
+        : undefined,
     retry: () => setAttempt((n) => n + 1),
   };
 }
@@ -948,7 +963,9 @@ function CombinationCard({
           <ul className="pair-sets">
             {combination.sets.map((s) => (
               <li key={s.family} className="pair-set">
-                <span className="pair-family">{s.family_label}</span>
+                <span className="pair-family">
+                  {displayLabel(s.family_label)}
+                </span>
                 <b>{s.set_name}</b>
                 <small className="muted">{s.slots.join(" + ")}</small>
               </li>
@@ -967,7 +984,7 @@ function CombinationCard({
               {profiles[0].representative.criteria.map((c, i) => (
                 <li key={i} className={c.matched ? "matched" : "unmatched"}>
                   <span>
-                    {c.stat_label}
+                    {displayLabel(c.stat_label)}
                     {(statOf(options, c.stat_id)?.kinds.length ?? 0) > 1 &&
                       c.kind_label && (
                         <small className="muted"> · {c.kind_label}</small>
@@ -1127,8 +1144,8 @@ function ProfileRow({
     n: number;
   }>();
   const [busy, setBusy] = useState(false);
-  const [dialogError, setDialogError] = useState("");
-  const [notice, setNotice] = useState("");
+  const [dialogError, setDialogError] = useUiTextState();
+  const [notice, setNotice] = useUiTextState();
   const restore = useRef<HTMLElement | null>(null);
   const close = () => {
     setDialog(undefined);
@@ -1146,10 +1163,10 @@ function ProfileRow({
         name,
         dialog.variant.loadout,
       );
-      setNotice(tf("egSavedNotice", { name: saved.name }));
+      setNotice(() => tf("egSavedNotice", { name: saved.name }));
       close();
     } catch (error) {
-      setDialogError(errorMessage(error));
+      setDialogError(() => errorMessage(error));
     } finally {
       setBusy(false);
     }
@@ -1171,7 +1188,7 @@ function ProfileRow({
           {profile.pairs.map((p) => (
             <li key={p.family}>
               {tf("agPairChip", {
-                family: p.family_label,
+                family: displayLabel(p.family_label),
                 set: p.set_name,
                 stage: p.stage_label,
               })}
@@ -1194,7 +1211,7 @@ function ProfileRow({
           {representative.criteria.map((c, i) => (
             <li key={i} className={c.matched ? "matched" : "unmatched"}>
               <span>
-                {c.stat_label}
+                {displayLabel(c.stat_label)}
                 {(statOf(options, c.stat_id)?.kinds.length ?? 0) > 1 &&
                   c.kind_label && (
                     <small className="muted"> · {c.kind_label}</small>
@@ -1212,7 +1229,10 @@ function ProfileRow({
                   <ul>
                     {c.contributions.map((p, j) => (
                       <li key={j}>
-                        {p.label} <span className="tag">{p.stage_label}</span>{" "}
+                        {contributionLabel(p.label)}{" "}
+                        <span className="tag">
+                          {displayLabel(p.stage_label)}
+                        </span>{" "}
                         {p.value}
                       </li>
                     ))}
@@ -1251,7 +1271,7 @@ function ProfileRow({
           )}
           {variants.error && (
             <div role="alert" className="error">
-              {variants.error}{" "}
+              {engineText(variants.error)}{" "}
               <button type="button" onClick={variants.retry}>
                 {t("retry")}
               </button>
@@ -1392,7 +1412,7 @@ function VariantCard({
                       set: pair.set_name ?? "",
                       stage: pair.stage_label ?? "",
                     })
-                  : tf("abPairInactive", { reason: pair.reason ?? "" })}
+                  : tf("abPairInactive", { reason: engineText(pair.reason) })}
               </span>
             </header>
             <ul className="generated-slots">
@@ -1454,7 +1474,9 @@ function VariantCard({
               set: variant.full_set.set_name ?? "",
               stage: variant.full_set.stage_label ?? "",
             })
-          : tf("abPairInactive", { reason: variant.full_set.reason ?? "" })}
+          : tf("abPairInactive", {
+              reason: engineText(variant.full_set.reason),
+            })}
       </p>
     </li>
   );

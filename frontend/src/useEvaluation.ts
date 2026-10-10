@@ -1,3 +1,4 @@
+import { resolveUiText, type UiText } from "./i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { errorMessage } from "./api";
 
@@ -14,7 +15,7 @@ export function useEvaluation<L, R>(
   const [state, setState] = useState<{
     input: L;
     result?: R;
-    error?: string;
+    error?: UiText;
   }>();
   const call = useRef(evaluate);
   call.current = evaluate;
@@ -30,7 +31,7 @@ export function useEvaluation<L, R>(
         if (current) setState({ input, result });
       })
       .catch((e) => {
-        if (current) setState({ input, error: errorMessage(e) });
+        if (current) setState({ input, error: () => errorMessage(e) });
       });
     return () => {
       current = false;
@@ -42,7 +43,10 @@ export function useEvaluation<L, R>(
   }, []);
   return {
     result: state?.error === undefined ? state?.result : undefined,
-    error: state?.input === input ? state?.error : undefined,
+    error:
+      state?.input === input && state?.error !== undefined
+        ? resolveUiText(state.error)
+        : undefined,
     pending: input !== undefined && state?.input !== input,
     retry,
   };

@@ -38,7 +38,7 @@ import {
   type FormationSession,
   type FormationUpdate,
 } from "./formationSession";
-import { t, tf } from "./i18n";
+import { t, tf, useUiTextState } from "./i18n";
 import { NinjaBuildEditor, type NinjaTab } from "./NinjaBuildEditor";
 import { NinjaDetails } from "./NinjaDetails";
 import { NinjaSelector } from "./NinjaSelector";
@@ -120,10 +120,10 @@ export function FormationBuilder({
   const [protection, setProtection] = useState<Protection>();
   const [saving, setSaving] = useState(false);
   const [protectBusy, setProtectBusy] = useState(false);
-  const [protectError, setProtectError] = useState("");
+  const [protectError, setProtectError] = useUiTextState();
   const [details, setDetails] = useState(false);
-  const [notice, setNotice] = useState("");
-  const [error, setError] = useState("");
+  const [notice, setNotice] = useUiTextState();
+  const [error, setError] = useUiTextState();
   const addRef = useRef<HTMLButtonElement>(null);
   const restore = useRef<HTMLElement | null>(null);
   const changeRef = useRef<HTMLButtonElement>(null);
@@ -160,7 +160,7 @@ export function FormationBuilder({
     token === operation.current &&
     latest.current.epoch === epoch &&
     persistKey(latest.current.formation) === key;
-  const stale = () => setNotice(t("fbStaleNotice"));
+  const stale = () => setNotice(() => t("fbStaleNotice"));
   /** Takes a Formation Rust accepted; the evaluation that follows is the effect of the change. */
   const adopt = useCallback(
     (next: ManualFormation, memberId: number | null) =>
@@ -207,7 +207,7 @@ export function FormationBuilder({
         resolve(target, source, label, outcome, token, epoch);
       })
       .catch((e) => {
-        if (token === operation.current) setError(errorMessage(e));
+        if (token === operation.current) setError(() => errorMessage(e));
       });
   }
   function resolve(
@@ -234,7 +234,7 @@ export function FormationBuilder({
       return;
     }
     if (outcome.status === "UNCHANGED") {
-      setNotice(t("fbUnchangedNotice"));
+      setNotice(() => t("fbUnchangedNotice"));
       return;
     }
     // Replacing destroys the member's whole configuration: offer to save it first.
@@ -317,7 +317,7 @@ export function FormationBuilder({
         );
       return "done";
     } catch (e) {
-      if (p.token === operation.current) setProtectError(errorMessage(e));
+      if (p.token === operation.current) setProtectError(() => errorMessage(e));
       return "kept";
     }
   }
@@ -343,7 +343,7 @@ export function FormationBuilder({
         if (outcome.formation) adopt(outcome.formation, null);
       })
       .catch((e) => {
-        if (token === operation.current) setError(errorMessage(e));
+        if (token === operation.current) setError(() => errorMessage(e));
       });
   };
 
@@ -593,7 +593,7 @@ export function FormationBuilder({
             restore={restore}
             onCancel={cancelFlows}
             onLate={(saved) =>
-              setNotice(tf("fbSavedOnlyNotice", { name: saved.name }))
+              setNotice(() => tf("fbSavedOnlyNotice", { name: saved.name }))
             }
             onSaved={(saved) => {
               // The copy exists. Whether the change may still go ahead is decided now, against the
@@ -604,7 +604,7 @@ export function FormationBuilder({
                 // Saved and changed: say so. Saved but the change did not go ahead (the
                 // workspace moved on, or Rust refused it): the copy stays and so does the member.
                 const result = await carryOut(p);
-                setNotice(
+                setNotice(() =>
                   result === "done"
                     ? tf("fbSavedNinjaNotice", { name: saved.name })
                     : tf("fbSavedOnlyNotice", { name: saved.name }),

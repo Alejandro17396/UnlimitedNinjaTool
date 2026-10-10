@@ -131,14 +131,22 @@ export function EquipmentEditor({
     () => [
       {
         id: "set",
-        label: t("ebFilterSet"),
-        allLabel: t("ebAllSets"),
+        get label() {
+          return t("ebFilterSet");
+        },
+        get allLabel() {
+          return t("ebAllSets");
+        },
         value: (p: PieceEntry) => p.set_name,
       },
       {
         id: "kind",
-        label: t("ebFilterKind"),
-        allLabel: t("ebAllKinds"),
+        get label() {
+          return t("ebFilterKind");
+        },
+        get allLabel() {
+          return t("ebAllKinds");
+        },
         value: (p: PieceEntry) => p.kind,
       },
     ],

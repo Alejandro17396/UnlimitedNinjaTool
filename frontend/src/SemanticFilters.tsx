@@ -1,3 +1,4 @@
+import { displayLabel } from "./i18n/presentation";
 import {
   useEffect,
   useId,
@@ -96,7 +97,7 @@ export const kindFor = (stat: SemanticStat | undefined, kind: string | null) =>
 export function chipText(options: SemanticOptions, c: SemanticCriterion) {
   const stat = statOf(options, c.stat_id);
   const unit = kindFor(stat, c.kind)?.unit ?? "";
-  return `${stat?.label ?? c.stat_id} ${SYMBOL[c.comparator]} ${c.value}${unit}`;
+  return `${displayLabel(stat?.label ?? c.stat_id)} ${SYMBOL[c.comparator]} ${c.value}${unit}`;
 }
 const aggregationText = (a: Aggregation) =>
   t(a === "CUMULATIVE" ? "sfCumulative" : "sfBonusOnly");
@@ -110,9 +111,9 @@ export function queryHeadline(options: SemanticOptions, q: SemanticQuery) {
     q.stage ??
     t("sfAnyStage");
   return [
-    scope?.label ?? q.scope,
+    displayLabel(scope?.label ?? q.scope),
     ...(scope?.aggregation ? [aggregationText(q.aggregation)] : []),
-    stage,
+    displayLabel(stage),
     matchText(q.match_mode),
   ].join(" · ");
 }
@@ -356,7 +357,7 @@ function DrawerForm({ filter }: { filter: SemanticFilter }) {
         >
           {options.scopes.map((s) => (
             <option key={s.id} value={s.id}>
-              {s.label}
+              {displayLabel(s.label)}
             </option>
           ))}
         </select>
@@ -369,7 +370,7 @@ function DrawerForm({ filter }: { filter: SemanticFilter }) {
           <option value="">{t("sfAnyStage")}</option>
           {options.stages.map((s) => (
             <option key={s.stage} value={s.stage}>
-              {s.label}
+              {displayLabel(s.label)}
             </option>
           ))}
         </select>
@@ -457,7 +458,7 @@ export function CriteriaEditor({
               >
                 {options.stats.map((s) => (
                   <option key={s.stat_id} value={s.stat_id}>
-                    {s.label}
+                    {displayLabel(s.label)}
                   </option>
                 ))}
               </select>
@@ -471,7 +472,7 @@ export function CriteriaEditor({
                 >
                   {stat.kinds.map((k) => (
                     <option key={k.id} value={k.id}>
-                      {k.label}
+                      {displayLabel(k.label)}
                     </option>
                   ))}
                 </select>
@@ -638,12 +639,12 @@ export function MatchExplanation({
       <p className="preview-meta">{t("sfMatchNote")}</p>
       {match.stages.map((stage) => (
         <section key={stage.stage}>
-          <h4>{stage.stage_label}</h4>
+          <h4>{displayLabel(stage.stage_label)}</h4>
           {stage.criteria.map((c, index) => {
             const stat = statOf(options, c.stat_id);
             const detail =
               stat && stat.kinds.length > 1 && c.kind_label
-                ? ` (${c.kind_label})`
+                ? ` (${displayLabel(c.kind_label ?? "")})`
                 : "";
             return (
               <div key={index} className="match-criterion">
@@ -657,7 +658,7 @@ export function MatchExplanation({
                     {c.matched ? "✓" : "✕"}
                   </span>{" "}
                   <b>
-                    {c.stat_label}
+                    {displayLabel(c.stat_label)}
                     {detail} {c.calculated_text ?? "—"}
                   </b>{" "}
                   {c.comparator_symbol} {c.required_text}
@@ -698,7 +699,7 @@ export function MatchBadge({
   title: string;
 }) {
   const { applied, options } = filter;
-  const stages = match.stages.map((s) => s.stage_label);
+  const stages = match.stages.map((s) => displayLabel(s.stage_label));
   const tag =
     stages.length > 3
       ? tf("sfMatchTagMany", { count: stages.length })

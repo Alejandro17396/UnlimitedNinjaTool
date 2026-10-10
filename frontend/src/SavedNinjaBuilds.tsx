@@ -1,3 +1,4 @@
+import { displayLabel } from "./i18n/presentation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
@@ -6,7 +7,7 @@ import {
   type SavedNinjaApi,
   type SavedNinjaBuild,
 } from "./api";
-import { t, tf } from "./i18n";
+import { t, tf, useUiTextState, type UiText } from "./i18n";
 import { Media } from "./Media";
 import {
   ConfirmDialog,
@@ -66,9 +67,9 @@ export function SavedNinjaControls({
   const [query, setQuery] = useState("");
   const [refresh, setRefresh] = useState(0);
   const [dialog, setDialog] = useState<Dialog>();
-  const [dialogError, setDialogError] = useState("");
-  const [drawerError, setDrawerError] = useState("");
-  const [notice, setNotice] = useState("");
+  const [dialogError, setDialogError] = useUiTextState();
+  const [drawerError, setDrawerError] = useUiTextState();
+  const [notice, setNotice] = useUiTextState();
   const [busy, setBusy] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const search = useRef<HTMLInputElement>(null);
@@ -88,13 +89,13 @@ export function SavedNinjaControls({
   async function act<T>(
     work: () => Promise<T>,
     done: (result: T) => void,
-    report: (message: string) => void,
+    report: (message: UiText) => void,
   ) {
     setBusy(true);
     try {
       done(await work());
     } catch (error) {
-      report(errorMessage(error));
+      report(() => errorMessage(error));
     } finally {
       setBusy(false);
     }
@@ -108,7 +109,7 @@ export function SavedNinjaControls({
     setDialog(undefined);
     setDialogError("");
   };
-  const changed = (message: string) => {
+  const changed = (message: UiText) => {
     setNotice(message);
     setRefresh((n) => n + 1);
     closeDialog();
@@ -117,7 +118,7 @@ export function SavedNinjaControls({
     onLoad(next);
     closeDialog();
     setOpen(false);
-    setNotice(tf("snbLoadedNotice", { name: item.name }));
+    setNotice(() => tf("snbLoadedNotice", { name: item.name }));
   }
   async function load(item: SavedNinjaBuild) {
     setDrawerError("");
@@ -132,7 +133,7 @@ export function SavedNinjaControls({
   }
   const dialogAction = (
     work: () => Promise<SavedNinjaBuild | void>,
-    message: (name: string) => string,
+    message: (name: string) => UiText,
     name?: string,
   ) =>
     act(
@@ -164,7 +165,7 @@ export function SavedNinjaControls({
           onSubmit={(name) =>
             dialogAction(
               () => api.create(name, build),
-              (n) => tf("snbSavedNotice", { name: n }),
+              (n) => () => tf("snbSavedNotice", { name: n }),
             )
           }
         />
@@ -179,7 +180,7 @@ export function SavedNinjaControls({
           onSubmit={(name) =>
             dialogAction(
               () => api.rename(dialog.item.id, name),
-              (n) => tf("svRenamedNotice", { name: n }),
+              (n) => () => tf("svRenamedNotice", { name: n }),
             )
           }
         />
@@ -194,7 +195,7 @@ export function SavedNinjaControls({
           onSubmit={(name) =>
             dialogAction(
               () => api.duplicate(dialog.item.id, name),
-              (n) => tf("svDuplicatedNotice", { name: n }),
+              (n) => () => tf("svDuplicatedNotice", { name: n }),
             )
           }
         />
@@ -219,7 +220,7 @@ export function SavedNinjaControls({
           onConfirm={() =>
             dialogAction(
               () => api.update(dialog.item.id, build),
-              (n) => tf("snbUpdatedNotice", { name: n }),
+              (n) => () => tf("snbUpdatedNotice", { name: n }),
             )
           }
         />
@@ -235,7 +236,7 @@ export function SavedNinjaControls({
         onConfirm={() =>
           dialogAction(
             () => api.remove(dialog.item.id),
-            (n) => tf("svDeletedNotice", { name: n }),
+            (n) => () => tf("svDeletedNotice", { name: n }),
             dialog.item.name,
           )
         }
@@ -404,8 +405,8 @@ function SavedNinjaCard({
             </small>
             <small>
               {tf("snbChoices", {
-                nature: ninja.nature.label,
-                awakening: ninja.awakening_label,
+                nature: displayLabel(ninja.nature.label),
+                awakening: displayLabel(ninja.awakening_label),
               })}
             </small>
           </div>

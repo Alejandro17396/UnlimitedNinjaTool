@@ -8,7 +8,7 @@ import {
   type CollectionDomain,
   type CollectionMember,
 } from "./collectionsApi";
-import { t, tf } from "./i18n";
+import { t, tf, useUiTextState } from "./i18n";
 import {
   LibraryFilterBar,
   ReasonLines,
@@ -51,11 +51,11 @@ export function Collections({ filters }: { filters?: FilterSession } = {}) {
   const candidateFilters = filters ?? ownFilters;
   const [domain, setDomain] = useState<CollectionDomain>("NINJA");
   const [list, setList] = useState<Collection[]>();
-  const [failed, setFailed] = useState("");
+  const [failed, setFailed] = useUiTextState();
   const [selected, setSelected] = useState<number>();
   const [dialog, setDialog] = useState<"new" | "rename" | "delete">();
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useUiTextState();
   const opener = useRef<HTMLButtonElement>(null);
   const listPaging = usePaging(list ?? [], COLLECTION_PAGE, domain);
 
@@ -70,7 +70,7 @@ export function Collections({ filters }: { filters?: FilterSession } = {}) {
         if (live) setList(rows);
       })
       .catch((e) => {
-        if (live) setFailed(errorMessage(e));
+        if (live) setFailed(() => errorMessage(e));
       });
     return () => {
       live = false;
@@ -89,7 +89,7 @@ export function Collections({ filters }: { filters?: FilterSession } = {}) {
       await work();
       return true;
     } catch (e) {
-      setError(errorMessage(e));
+      setError(() => errorMessage(e));
       return false;
     } finally {
       setBusy(false);

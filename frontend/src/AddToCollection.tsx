@@ -7,7 +7,7 @@ import {
   type CollectionDomain,
   type StagePolicy,
 } from "./collectionsApi";
-import { t, tf } from "./i18n";
+import { t, tf, useUiTextState } from "./i18n";
 import { DrawerFrame } from "./SemanticFilters";
 
 const ALL_STAGES: StagePolicy = { type: "ALL_REGISTERED_STAGES" };
@@ -77,7 +77,7 @@ export function AddToCollection({
 }) {
   const [collections, setCollections] = useState<Collection[]>();
   const [entity, setEntity] = useState<CandidateEntity>();
-  const [error, setError] = useState("");
+  const [error, setError] = useUiTextState();
   const [busy, setBusy] = useState(false);
   const [policy, setPolicy] = useState<StagePolicy>(ALL_STAGES);
   const [newName, setNewName] = useState("");
@@ -97,7 +97,7 @@ export function AddToCollection({
       .catch((e) => {
         if (alive.current) {
           setCollections([]);
-          setError(errorMessage(e));
+          setError(() => errorMessage(e));
         }
       });
     return () => {
@@ -116,7 +116,7 @@ export function AddToCollection({
     try {
       await work();
     } catch (e) {
-      setError(errorMessage(e));
+      setError(() => errorMessage(e));
     } finally {
       if (alive.current) setBusy(false);
     }

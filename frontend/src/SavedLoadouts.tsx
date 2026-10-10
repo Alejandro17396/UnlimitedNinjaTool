@@ -1,3 +1,4 @@
+import { displayLabel } from "./i18n/presentation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
@@ -6,7 +7,7 @@ import {
   type SavedLoadoutApi,
   type SavedSlot,
 } from "./api";
-import { t, tf } from "./i18n";
+import { t, tf, useUiTextState, type UiText } from "./i18n";
 import {
   ConfirmDialog,
   NameDialog,
@@ -73,9 +74,9 @@ export function SavedLoadoutsControls<L extends Selections>({
   const [query, setQuery] = useState("");
   const [refresh, setRefresh] = useState(0);
   const [dialog, setDialog] = useState<Dialog>();
-  const [dialogError, setDialogError] = useState("");
-  const [drawerError, setDrawerError] = useState("");
-  const [notice, setNotice] = useState("");
+  const [dialogError, setDialogError] = useUiTextState();
+  const [drawerError, setDrawerError] = useUiTextState();
+  const [notice, setNotice] = useUiTextState();
   const [busy, setBusy] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const search = useRef<HTMLInputElement>(null);
@@ -98,13 +99,13 @@ export function SavedLoadoutsControls<L extends Selections>({
   async function act<T>(
     work: () => Promise<T>,
     done: (result: T) => void,
-    report: (message: string) => void,
+    report: (message: UiText) => void,
   ) {
     setBusy(true);
     try {
       done(await work());
     } catch (error) {
-      report(errorMessage(error));
+      report(() => errorMessage(error));
     } finally {
       setBusy(false);
     }
@@ -119,7 +120,7 @@ export function SavedLoadoutsControls<L extends Selections>({
     setDialog(undefined);
     setDialogError("");
   };
-  const changed = (message: string) => {
+  const changed = (message: UiText) => {
     setNotice(message);
     setRefresh((n) => n + 1);
     closeDialog();
@@ -128,7 +129,7 @@ export function SavedLoadoutsControls<L extends Selections>({
     onApply(next as L);
     closeDialog();
     setOpen(false);
-    setNotice(tf("svAppliedNotice", { name: item.name }));
+    setNotice(() => tf("svAppliedNotice", { name: item.name }));
   }
   async function apply(item: SavedLoadout) {
     setDrawerError("");
@@ -143,7 +144,7 @@ export function SavedLoadoutsControls<L extends Selections>({
   }
   const dialogAction = (
     work: () => Promise<SavedLoadout | void>,
-    message: (name: string) => string,
+    message: (name: string) => UiText,
     name?: string,
   ) =>
     act(
@@ -168,7 +169,7 @@ export function SavedLoadoutsControls<L extends Selections>({
           onSubmit={(name) =>
             dialogAction(
               () => api.create(name, loadout),
-              (n) => tf("svSavedNotice", { name: n }),
+              (n) => () => tf("svSavedNotice", { name: n }),
             )
           }
         />
@@ -186,7 +187,7 @@ export function SavedLoadoutsControls<L extends Selections>({
           onSubmit={(name) =>
             dialogAction(
               () => api.rename(dialog.item.id, name),
-              (n) => tf("svRenamedNotice", { name: n }),
+              (n) => () => tf("svRenamedNotice", { name: n }),
             )
           }
         />
@@ -204,7 +205,7 @@ export function SavedLoadoutsControls<L extends Selections>({
           onSubmit={(name) =>
             dialogAction(
               () => api.duplicate(dialog.item.id, name),
-              (n) => tf("svDuplicatedNotice", { name: n }),
+              (n) => () => tf("svDuplicatedNotice", { name: n }),
             )
           }
         />
@@ -238,7 +239,7 @@ export function SavedLoadoutsControls<L extends Selections>({
           onConfirm={() =>
             dialogAction(
               () => api.update(dialog.item.id, loadout),
-              (n) => tf("svUpdatedNotice", { name: n }),
+              (n) => () => tf("svUpdatedNotice", { name: n }),
             )
           }
         />
@@ -256,7 +257,7 @@ export function SavedLoadoutsControls<L extends Selections>({
         onConfirm={() =>
           dialogAction(
             () => api.remove(dialog.item.id),
-            (n) => tf("svDeletedNotice", { name: n }),
+            (n) => () => tf("svDeletedNotice", { name: n }),
             dialog.item.name,
           )
         }
@@ -470,7 +471,7 @@ export function SlotRow({ slot }: { slot: SavedSlot }) {
   const s = slot.selection;
   return (
     <li className={slot.issue ? "slot-issue" : undefined}>
-      <b>{slot.slot_label}</b>
+      <b>{displayLabel(slot.slot_label)}</b>
       {s ? (
         <span>
           {[s.set_name ?? s.set_id, s.piece_name ?? s.piece_id].join(" ")} ·{" "}

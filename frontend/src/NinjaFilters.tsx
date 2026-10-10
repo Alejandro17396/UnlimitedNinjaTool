@@ -1,3 +1,4 @@
+import { displayLabel } from "./i18n/presentation";
 import {
   useCallback,
   useEffect,
@@ -15,7 +16,7 @@ import {
   type NinjaMatch,
   type NinjaQuery,
 } from "./api";
-import { t, tf } from "./i18n";
+import { t, tf, useUiTextState } from "./i18n";
 import {
   COMPARATORS,
   DrawerFrame,
@@ -58,7 +59,7 @@ export const MAX_REASON_LINES = 3;
 
 export function useNinjaFilter(persist?: Persisted<NinjaQuery>) {
   const [options, setOptions] = useState<NinjaFilterOptions>();
-  const [optionsError, setOptionsError] = useState("");
+  const [optionsError, setOptionsError] = useUiTextState();
   const [applied, setApplied] = useAppliedState(persist);
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -82,7 +83,7 @@ export function useNinjaFilter(persist?: Persisted<NinjaQuery>) {
       })
       .catch((e) => {
         requested.current = false;
-        if (live.current) setOptionsError(errorMessage(e));
+        if (live.current) setOptionsError(() => errorMessage(e));
       });
   }, []);
   // A query that outlived the view (kept by the caller) needs the options to be read again.
@@ -363,7 +364,7 @@ export function chipModel(
   const none = { attributes: [], effects: [], immunities: [] };
   return [
     ...query.attributes.map((c, index) => ({
-      text: `${options.attributes.find((a) => a.code === c.attribute)?.label ?? c.attribute} (${measureText(c.measure)}) ${SYMBOL[c.comparator]} ${c.value}`,
+      text: `${displayLabel(options.attributes.find((a) => a.code === c.attribute)?.label ?? c.attribute)} (${measureText(c.measure)}) ${SYMBOL[c.comparator]} ${c.value}`,
       remove: { ...none, attributes: [index] },
     })),
     ...groupAtoms(options, query.effects).flatMap((block) =>
@@ -391,14 +392,17 @@ export function matchReasons(match: NinjaMatch, applied: NinjaQuery): string[] {
     .filter((a) => a.matched && a.recorded_text !== null)
     .map(
       (a) =>
-        `${a.attribute_label}${a.measure === "GROWTH" ? ` ${measureText("GROWTH").toLowerCase()}` : ""} ${a.recorded_text}`,
+        `${displayLabel(a.attribute_label)}${a.measure === "GROWTH" ? ` ${measureText("GROWTH").toLowerCase()}` : ""} ${a.recorded_text}`,
     );
   if (attributes.length) lines.push(attributes.join(" · "));
   const grouped = new Map<string, string[]>();
   for (const stage of match.stages) {
     const text = stage.effects
       .filter((e) => e.matched)
-      .map((e) => `${e.target_label} · ${e.stat_label} ${e.calculated_text}`)
+      .map(
+        (e) =>
+          `${displayLabel(e.target_label)} · ${displayLabel(e.stat_label)} ${e.calculated_text}`,
+      )
       .join(" · ");
     if (text)
       grouped.set(text, [...(grouped.get(text) ?? []), stage.stage_label]);
@@ -635,7 +639,7 @@ function AdvancedForm({
           <option value="">{t("nfAnyAwakening")}</option>
           {options.stages.map((s) => (
             <option key={s.stage} value={s.stage}>
-              {s.label}
+              {displayLabel(s.label)}
             </option>
           ))}
         </select>
@@ -675,7 +679,7 @@ function AdvancedForm({
               >
                 {options.attributes.map((a) => (
                   <option key={a.code} value={a.code}>
-                    {a.label}
+                    {displayLabel(a.label)}
                   </option>
                 ))}
               </select>
@@ -819,7 +823,7 @@ function AdvancedForm({
                           )
                         }
                       />
-                      {x.label}
+                      {displayLabel(x.label)}
                     </label>
                   ))}
                 </fieldset>
@@ -858,7 +862,7 @@ function AdvancedForm({
                       >
                         {stats.map((s) => (
                           <option key={s.stat_id} value={s.stat_id}>
-                            {s.label}
+                            {displayLabel(s.label)}
                           </option>
                         ))}
                       </select>
@@ -879,7 +883,7 @@ function AdvancedForm({
                         >
                           {stat.kinds.map((x) => (
                             <option key={x.id} value={x.id}>
-                              {x.label}
+                              {displayLabel(x.label)}
                             </option>
                           ))}
                         </select>

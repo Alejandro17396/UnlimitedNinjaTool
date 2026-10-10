@@ -6,6 +6,7 @@ import { ItemDetailsPopover, BonusText } from "./ItemDetailsPopover";
 import { t } from "./i18n";
 import { StatusText } from "./StatusHelp";
 import { ccChanceText } from "./ccPresentation";
+import { displayLabel } from "./i18n/presentation";
 export const effectColumns: Column<EffectRow>[] = (
   [
     "effect",
@@ -22,13 +23,15 @@ export const effectColumns: Column<EffectRow>[] = (
   ] as const
 ).map((id) => ({
   id,
-  label: t(id),
+  get label() {
+    return t(id);
+  },
   value: (row) => row[id],
   render:
     id === "effect"
       ? (row: EffectRow) => (
           <StatusText
-            text={row.effect}
+            text={row.status_help ? row.effect : displayLabel(row.effect)}
             reference={row.status_help ?? undefined}
             effectRowId={row.id}
           />
@@ -50,7 +53,10 @@ export function PlayerDetail({
   equipment?: boolean;
   stage?: string;
 }) {
-  const [preview, setPreview] = useState<{ id: string; name: string }>();
+  const [preview, setPreview] = useState<{
+    id: string;
+    name: "statsCard" | "skillPreview";
+  }>();
   const player = detail.player;
   const cards = detail.assets.filter((a) => a.role === "STATS_CARD");
   const previews = detail.assets.filter((a) => a.role === "SKILL_PREVIEW");
@@ -60,9 +66,9 @@ export function PlayerDetail({
       <dl className="facts">
         {player.facts.map((f) => (
           <div key={f.label}>
-            <dt>{f.label}</dt>
+            <dt>{displayLabel(f.label)}</dt>
             <dd>
-              {f.value}
+              {displayLabel(f.value)}
               {f.growth !== null && (
                 <small>
                   {t("growth")} {f.growth}
@@ -79,9 +85,7 @@ export function PlayerDetail({
               className="stats-card-button"
               key={a.asset_id}
               aria-label={t("enlarge")}
-              onClick={() =>
-                setPreview({ id: a.asset_id, name: t("statsCard") })
-              }
+              onClick={() => setPreview({ id: a.asset_id, name: "statsCard" })}
             >
               <Media
                 id={a.asset_id}
@@ -97,7 +101,7 @@ export function PlayerDetail({
                 className="primary"
                 key={a.asset_id}
                 onClick={() =>
-                  setPreview({ id: a.asset_id, name: t("skillPreview") })
+                  setPreview({ id: a.asset_id, name: "skillPreview" })
                 }
               >
                 {t("skillPreview")} ▷
@@ -109,7 +113,7 @@ export function PlayerDetail({
       <div className="prose-sections">
         {player.prose.map((p, i) => (
           <section className="prose-card" key={`${p.heading}-${i}`}>
-            <span className="eyebrow">{p.heading}</span>
+            <span className="eyebrow">{displayLabel(p.heading)}</span>
             <h3>{p.name}</h3>
             {p.original ? (
               <>
@@ -133,7 +137,7 @@ export function PlayerDetail({
       </div>
       {groups.map((group) => (
         <section className="piece-group" key={group}>
-          <h3>{group}</h3>
+          <h3>{displayLabel(group)}</h3>
           <div className="piece-grid">
             {player.pieces
               .filter((p) => p.group === group)
@@ -161,7 +165,7 @@ export function PlayerDetail({
                     <h4>{p.name}</h4>
                     {p.stats.map((s) => (
                       <p key={s.label}>
-                        {s.label} <strong>{s.value}</strong>
+                        {displayLabel(s.label)} <strong>{s.value}</strong>
                       </p>
                     ))}
                   </div>
@@ -197,10 +201,10 @@ export function PlayerDetail({
         </section>
       )}
       {preview && (
-        <Modal title={preview.name} onClose={() => setPreview(undefined)}>
+        <Modal title={t(preview.name)} onClose={() => setPreview(undefined)}>
           <Media
             id={preview.id}
-            name={preview.name}
+            name={t(preview.name)}
             className="expanded-media"
           />
         </Modal>

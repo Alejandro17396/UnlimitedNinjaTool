@@ -130,8 +130,8 @@ it("translates scores and references while preserving the CONFIRMED proof state"
       details
     />,
   );
-  expect(screen.getByText(/Score 60.13/)).toHaveTextContent("High");
-  expect(screen.getByText("High")).toHaveClass("gd-band", "gd-band-high");
+  expect(screen.getByText(/Score 60.13/)).toHaveTextContent("Alto");
+  expect(screen.getByText("Alto")).toHaveClass("gd-band", "gd-band-high");
   expect(screen.getByText(/Referencia MAX.*n=34/)).toBeVisible();
   expect(
     screen.getByRole("columnheader", { name: "Aporte al Score" }),
@@ -228,8 +228,8 @@ it("explains controllable ally Nature, actual recipient stage and contextual con
   render(<MechanicalCcEvidence cc={paired} profiles={["CC_BOOST"]} />);
   expect(screen.getByText(/Shikamaru Nara.*AW1/)).toBeVisible();
   expect(
-    screen.getByText(/naturaleza aliada es una elección de build/),
+    screen.getByText(/naturaleza aliada es una elección de configuración/),
   ).toBeVisible();
-  expect(screen.getByText(/no un buff ya activo/)).toBeVisible();
+  expect(screen.getByText(/no una bonificación ya activa/)).toBeVisible();
   expect(screen.queryByText(/Capacidad propia/)).not.toBeInTheDocument();
 });

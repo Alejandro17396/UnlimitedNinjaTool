@@ -1,3 +1,4 @@
+import { displayLabel } from "./i18n/presentation";
 import type { ReactNode } from "react";
 import { t, tf } from "./i18n";
 import { DetailsPopover } from "./ItemDetailsPopover";
@@ -67,7 +68,8 @@ export function LoadoutSlotCard({
         {warning && <span className="slot-warning">{warning}</span>}
         {piece.stats.map((s) => (
           <span key={s.label} className="slot-stat">
-            {s.label} <b>{s.value.startsWith("-") ? s.value : `+${s.value}`}</b>
+            {displayLabel(s.label)}{" "}
+            <b>{s.value.startsWith("-") ? s.value : `+${s.value}`}</b>
           </span>
         ))}
       </div>
@@ -80,7 +82,7 @@ export function LoadoutSlotCard({
         >
           {piece.stages.map((s) => (
             <option key={s} value={s}>
-              {formatStage(s)}
+              {displayLabel(formatStage(s))}
             </option>
           ))}
         </select>

@@ -1,3 +1,4 @@
+import { displayLabel } from "./i18n/presentation";
 import { useId, useMemo, useRef, useState, type RefObject } from "react";
 import {
   errorMessage,
@@ -6,7 +7,7 @@ import {
   type SavedNinjaApi,
   type SavedNinjaBuild,
 } from "./api";
-import { t, tf } from "./i18n";
+import { t, tf, useUiTextState } from "./i18n";
 import { Media } from "./Media";
 import { when } from "./SavedDialogs";
 import { DrawerFrame } from "./SemanticFilters";
@@ -30,7 +31,7 @@ export function SavedNinjaPicker({
   onClose: () => void;
 }) {
   const [query, setQuery] = useState("");
-  const [error, setError] = useState("");
+  const [error, setError] = useUiTextState();
   const [busy, setBusy] = useState(false);
   const listing = useEvaluation(
     useMemo(() => ({ query }), [query]),
@@ -55,7 +56,8 @@ export function SavedNinjaPicker({
       const build = await api.load(item.id);
       if (live.current && mine === pick.current) onPick(build, item);
     } catch (e) {
-      if (live.current && mine === pick.current) setError(errorMessage(e));
+      if (live.current && mine === pick.current)
+        setError(() => errorMessage(e));
     } finally {
       if (live.current && mine === pick.current) setBusy(false);
     }
@@ -163,8 +165,8 @@ function PickerCard({
             </small>
             <small>
               {tf("snbChoices", {
-                nature: ninja.nature.label,
-                awakening: ninja.awakening_label,
+                nature: displayLabel(ninja.nature.label),
+                awakening: displayLabel(ninja.awakening_label),
               })}
             </small>
             <small>

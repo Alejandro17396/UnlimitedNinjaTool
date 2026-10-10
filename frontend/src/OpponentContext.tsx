@@ -1,5 +1,6 @@
 import type { OpponentScope } from "./api";
 import { t } from "./i18n";
+import { displayLabel } from "./i18n/presentation";
 
 /** Opponent qualification for static CC equivalents, shared by all build contexts. */
 export function OpponentContext({
@@ -32,7 +33,7 @@ export function OpponentContext({
           <option value="">{t("nbUnspecified")}</option>
           {["SUPPORT", "ASSAULTER", "VANGUARD"].map((role) => (
             <option key={role} value={role}>
-              {role}
+              {displayLabel(role)}
             </option>
           ))}
         </select>
@@ -48,7 +49,7 @@ export function OpponentContext({
           {["NONE", "FIRE", "WATER", "EARTH", "WIND", "THUNDER"].map(
             (nature) => (
               <option key={nature} value={nature}>
-                {nature}
+                {displayLabel(nature)}
               </option>
             ),
           )}
@@ -66,8 +67,8 @@ export function OpponentContext({
           }
         >
           <option value="">{t("nbUnspecified")}</option>
-          <option value="MALE">Male</option>
-          <option value="FEMALE">Female</option>
+          <option value="MALE">{displayLabel("Male")}</option>
+          <option value="FEMALE">{displayLabel("Female")}</option>
         </select>
       </label>
       <p className="muted">{t("nbOpponentHint")}</p>

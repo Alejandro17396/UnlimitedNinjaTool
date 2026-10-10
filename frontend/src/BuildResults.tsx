@@ -2,28 +2,57 @@ import { useMemo, type ReactNode } from "react";
 import type { BuildCommon, BuildContribution } from "./api";
 import { DataTable, type Column } from "./DataTable";
 import { t, tf } from "./i18n";
+import { displayLabel } from "./i18n/presentation";
 import { effectColumns } from "./PlayerDetail";
 import { Tabs } from "./Tabs";
 
 export const contributionColumns: Column<BuildContribution>[] = [
-  { id: "stat", label: t("ebColStat"), value: (r) => r.stat, visible: true },
+  {
+    id: "stat",
+    get label() {
+      return t("ebColStat");
+    },
+    value: (r) => r.stat,
+    render: (r) => displayLabel(r.stat),
+    visible: true,
+  },
   {
     id: "value",
-    label: t("ebColContribution"),
+    get label() {
+      return t("ebColContribution");
+    },
     value: (r) => r.value,
     visible: true,
   },
   {
     id: "operation",
-    label: t("operation"),
+    get label() {
+      return t("operation");
+    },
     value: (r) => r.operation,
     visible: true,
   },
-  { id: "source", label: t("source"), value: (r) => r.source, visible: true },
-  { id: "cap", label: t("cap"), value: (r) => r.cap, visible: false },
+  {
+    id: "source",
+    get label() {
+      return t("source");
+    },
+    value: (r) => r.source,
+    visible: true,
+  },
+  {
+    id: "cap",
+    get label() {
+      return t("cap");
+    },
+    value: (r) => r.cap,
+    visible: false,
+  },
   {
     id: "stacking",
-    label: t("stacking"),
+    get label() {
+      return t("stacking");
+    },
     value: (r) => r.stacking,
     visible: false,
   },
@@ -76,13 +105,17 @@ export function BuildResultTabs({
       tabs={[
         {
           id: "bonuses",
-          label: t("ebTabBonuses"),
+          get label() {
+            return t("ebTabBonuses");
+          },
           badge: bonuses.count,
           content: bonuses.content,
         },
         {
           id: "summary",
-          label: t("ebTabSummary"),
+          get label() {
+            return t("ebTabSummary");
+          },
           badge: result.summary.length,
           content: (
             <>
@@ -98,7 +131,9 @@ export function BuildResultTabs({
         },
         {
           id: "conditional",
-          label: t("ebTabConditional"),
+          get label() {
+            return t("ebTabConditional");
+          },
           badge: result.conditional_effects.length,
           content: (
             <>
@@ -135,7 +170,9 @@ export function BuildResultTabs({
         },
         {
           id: "ledger",
-          label: t("ebTabLedger"),
+          get label() {
+            return t("ebTabLedger");
+          },
           badge: result.ledger.length,
           content: (
             <DataTable
@@ -147,7 +184,9 @@ export function BuildResultTabs({
         },
         {
           id: "technical",
-          label: t("ebTabTechnical"),
+          get label() {
+            return t("ebTabTechnical");
+          },
           content: (
             <>
               <h3>{t("ebTechnicalTitle")}</h3>

@@ -1,3 +1,4 @@
+import { displayLabel } from "./i18n/presentation";
 import { useId, useMemo, useRef, useState } from "react";
 import type {
   AccessoryFilterGroup,
@@ -122,9 +123,9 @@ export function groupHeadline(
 ) {
   const scope = scopeOf(options, g.scope);
   return [
-    scope?.label ?? g.scope,
+    displayLabel(scope?.label ?? g.scope),
     ...(scope?.aggregation ? [aggregationText(g.aggregation)] : []),
-    stageText(options, g.stage),
+    displayLabel(stageText(options, g.stage)),
     t(g.match_mode === "ALL" ? "sfMatchAll" : "sfMatchAny"),
     ...(scope?.projection
       ? [
@@ -290,7 +291,7 @@ function DrawerForm({
             disabled={draft.some((g) => g.scope === s.id)}
             onClick={() => add(s.id)}
           >
-            {tf("sfaAddScope", { scope: s.label })}
+            {tf("sfaAddScope", { scope: displayLabel(s.label) })}
           </button>
         ))}
       </div>
@@ -337,9 +338,9 @@ function GroupEditor({
     <section
       className="filter-group"
       role="group"
-      aria-label={tf("sfaGroupTitle", { scope: scope.label })}
+      aria-label={tf("sfaGroupTitle", { scope: displayLabel(scope.label) })}
     >
-      <h3>{scope.label}</h3>
+      <h3>{displayLabel(scope.label)}</h3>
       <div className="drawer-fields">
         <label htmlFor={`${id}-stage`}>{t("sfStage")}</label>
         <select
@@ -350,7 +351,7 @@ function GroupEditor({
           <option value="">{t("sfAnyStage")}</option>
           {options.stages.map((s) => (
             <option key={s.stage} value={s.stage}>
-              {s.label}
+              {displayLabel(s.label)}
             </option>
           ))}
         </select>

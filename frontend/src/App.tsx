@@ -25,7 +25,8 @@ import {
   emptyGeneratorUi,
 } from "./EquipmentGenerator";
 import { useGeneratorSearch } from "./generatorSearch";
-import { t } from "./i18n";
+import { t, setLocale, useLocale, useUiTextState } from "./i18n";
+import { displayLabel } from "./i18n/presentation";
 import {
   LibraryFilterBar,
   ReasonLines,
@@ -62,7 +63,7 @@ function ErrorBox({ message, retry }: { message: string; retry?: () => void }) {
 }
 function EntityDetail({ category, id }: { category: Category; id: string }) {
   const [detail, setDetail] = useState<Detail>();
-  const [error, setError] = useState("");
+  const [error, setError] = useUiTextState();
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let current = true;
@@ -74,7 +75,7 @@ function EntityDetail({ category, id }: { category: Category; id: string }) {
         if (current) setDetail(data);
       })
       .catch((e) => {
-        if (current) setError(errorMessage(e));
+        if (current) setError(() => errorMessage(e));
       });
     return () => {
       current = false;
@@ -131,7 +132,7 @@ function Catalogue({
   onDiscover: () => void;
 }) {
   const { rows, selected, query, page } = session;
-  const [error, setError] = useState("");
+  const [error, setError] = useUiTextState();
   const [attempt, setAttempt] = useState(0);
   const filter = useLibraryFilter(domainOf[category], filters);
   const facets = useMemo(() => summaryFacets(rows ?? []), [rows]);
@@ -152,7 +153,7 @@ function Catalogue({
         if (current) update(category, { rows: data });
       })
       .catch((e) => {
-        if (current) setError(errorMessage(e));
+        if (current) setError(() => errorMessage(e));
       });
     return () => {
       current = false;
@@ -223,6 +224,7 @@ function Catalogue({
                       <small>
                         {[row.role, row.combat_type]
                           .filter(Boolean)
+                          .map((value) => displayLabel(value!))
                           .join(" · ")}
                       </small>
                       <ReasonLines lines={filter.reasons(row.id)} />
@@ -301,7 +303,7 @@ function Catalogue({
 function Evaluator() {
   const [result, setResult] = useState<Evaluation>();
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useUiTextState();
   async function run() {
     setBusy(true);
     setError("");
@@ -309,7 +311,7 @@ function Evaluator() {
     try {
       setResult(await api.evaluate());
     } catch (e) {
-      setError(errorMessage(e));
+      setError(() => errorMessage(e));
     } finally {
       setBusy(false);
     }
@@ -401,6 +403,7 @@ function Evaluator() {
   );
 }
 export default function App() {
+  const language = useLocale();
   const [view, setView] = useState<
     | "GuidedDiscovery"
     | Category
@@ -643,16 +646,46 @@ export default function App() {
           <span>
             {t("workspace")} <b>/</b> {t(view)}
           </span>
-          <span className="tag">
-            {view === "EquipmentBuilder" ||
-            view === "AccessoryBuilder" ||
-            view === "NinjaBuilder" ||
-            view === "FormationBuilder"
-              ? t("temporaryBuild")
-              : view === "GameDataManager"
-                ? t("gdTopbarTag")
-                : t("readOnly")}
-          </span>
+          <div className="topbar-actions">
+            <span className="tag">
+              {view === "EquipmentBuilder" ||
+              view === "AccessoryBuilder" ||
+              view === "NinjaBuilder" ||
+              view === "FormationBuilder"
+                ? t("temporaryBuild")
+                : view === "GameDataManager"
+                  ? t("gdTopbarTag")
+                  : t("readOnly")}
+            </span>
+            <div
+              className="language-switch"
+              role="group"
+              aria-label={
+                language === "es"
+                  ? "Idioma de la interfaz"
+                  : "Interface language"
+              }
+            >
+              <button
+                type="button"
+                lang="en"
+                aria-label="English"
+                aria-pressed={language === "en"}
+                onClick={() => setLocale("en")}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                lang="es"
+                aria-label="Español"
+                aria-pressed={language === "es"}
+                onClick={() => setLocale("es")}
+              >
+                ES
+              </button>
+            </div>
+          </div>
         </header>
         {view === "GuidedDiscovery" ? (
           <GuidedDiscovery

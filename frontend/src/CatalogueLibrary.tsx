@@ -1,3 +1,4 @@
+import { displayLabel } from "./i18n/presentation";
 import { useId, useMemo, useState, type ReactNode } from "react";
 import { CollapsibleSection } from "./CollapsibleSection";
 import { t, tf } from "./i18n";
@@ -98,7 +99,7 @@ export function CatalogueLibrary<T>({
             <option value="">{filter.allLabel}</option>
             {values.map((v) => (
               <option key={v} value={v}>
-                {v}
+                {displayLabel(v)}
               </option>
             ))}
           </select>

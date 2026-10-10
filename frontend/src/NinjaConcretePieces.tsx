@@ -1,3 +1,4 @@
+import { uiText, displayLabel } from "./i18n/presentation";
 import type {
   ConcreteBuildPresentation,
   ConcreteGear,
@@ -18,9 +19,15 @@ function PieceTile({
   label: string;
 }) {
   const selection = piece.selection;
-  if (!selection) return <li>{piece.slot_label}: Missing</li>;
+  if (!selection)
+    return (
+      <li>
+        {displayLabel(piece.slot_label)}
+        {uiText(": Missing")}
+      </li>
+    );
   const name = selection.piece_name ?? piece.slot_label;
-  const title = `${selection.set_name ?? "Unknown set"} ${name}`;
+  const title = `${selection.set_name ?? uiText("Unknown set")} ${name}`;
   const preview = previews.find(
     (p) =>
       p.slot === piece.slot &&
@@ -31,7 +38,7 @@ function PieceTile({
   return (
     <li className="ng-piece-tile">
       <DetailsPopover
-        label={`${label} · ${piece.slot_label} · ${title} · ${selection.stage} — Loadout preview`}
+        label={`${label} · ${displayLabel(piece.slot_label)} · ${title} · ${selection.stage} — ${uiText("Loadout preview")}`}
         className="preview-trigger"
         panelClassName="builder-preview"
         panelSize={{ width: 440, height: 480 }}
@@ -49,9 +56,9 @@ function PieceTile({
         <Media id={piece.asset_id} name={title} className="piece-image" />
       </DetailsPopover>
       <span className="generated-slot-text">
-        <b>{piece.slot_label}</b>
+        <b>{displayLabel(piece.slot_label)}</b>
         {name !== piece.slot_label && <small>{name}</small>}
-        <small>{selection.set_name ?? "Unknown set"}</small>
+        <small>{selection.set_name ?? uiText("Unknown set")}</small>
         <span className="tag" title={selection.stage_label}>
           {selection.stage}
         </span>
@@ -69,33 +76,33 @@ export function NinjaConcretePieces({
 }) {
   return (
     <div className="ng-concrete-pieces">
-      <section aria-label="Concrete Equipment">
-        <h3>Equipment</h3>
+      <section aria-label={uiText("Concrete Equipment")}>
+        <h3>{uiText("Equipment")}</h3>
         <ul className="generated-slots ng-equipment-pieces">
           {presentation.equipment.slots.map((piece) => (
             <PieceTile
               key={piece.slot}
               piece={piece}
               previews={presentation.equipment.previews}
-              label={`Concrete Build ${number} · Equipment`}
+              label={`${uiText("Concrete Build")} ${number} · ${uiText("Equipment")}`}
             />
           ))}
         </ul>
       </section>
-      <section aria-label="Concrete Accessories">
-        <h3>Accessories</h3>
+      <section aria-label={uiText("Concrete Accessories")}>
+        <h3>{uiText("Accessories")}</h3>
         <div className="variant-pairs ng-accessory-pieces">
           {presentation.pairs.map((pair) => (
             <div
               key={pair.family}
               role="group"
               aria-label={tf("abPairGroup", {
-                family: pair.category ?? pair.family ?? "",
+                family: displayLabel(pair.category ?? pair.family ?? ""),
               })}
               className={pair.active ? "pair-block active" : "pair-block"}
             >
               <header className="pair-heading">
-                <h3>{pair.family}</h3>
+                <h3>{displayLabel(pair.family ?? "")}</h3>
                 <span className="pair-status">
                   {pair.active
                     ? tf("abPairActive", {
@@ -113,7 +120,7 @@ export function NinjaConcretePieces({
                       key={piece.slot}
                       piece={piece}
                       previews={presentation.accessories.previews}
-                      label={`Concrete Build ${number} · Accessories`}
+                      label={`${uiText("Concrete Build")} ${number} · ${uiText("Accessories")}`}
                     />
                   ))}
               </ul>

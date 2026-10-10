@@ -1,3 +1,4 @@
+import { displayLabel } from "./i18n/presentation";
 import { useState } from "react";
 import type {
   BonusProgress,
@@ -45,7 +46,7 @@ function StatLines({ stats }: { stats: Fact[] }) {
     <ul className="preview-stats">
       {stats.map((s) => (
         <li key={s.label}>
-          {s.label} <b>{signed(s.value)}</b>
+          {displayLabel(s.label)} <b>{signed(s.value)}</b>
         </li>
       ))}
     </ul>
@@ -103,7 +104,8 @@ export function LibraryPreview({
         {variant && <span className="tag">{variant.stageLabel}</span>}
       </header>
       <p className="preview-meta">
-        {t("pvSet")}: <b>{setName}</b> · {kindLabel}: <b>{kind}</b>
+        {t("pvSet")}: <b>{setName}</b> · {kindLabel}:{" "}
+        <b>{displayLabel(kind)}</b>
       </p>
       {variants.length > 1 && (
         <div

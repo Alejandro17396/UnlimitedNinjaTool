@@ -10,7 +10,8 @@ import userEvent from "@testing-library/user-event";
 import { invoke } from "@tauri-apps/api/core";
 import { collectionPool } from "./collectionsFixtures";
 import { useState } from "react";
-import { beforeEach, expect, it, vi } from "vitest";
+import { beforeEach, afterEach, expect, it, vi } from "vitest";
+import { setLocale } from "./i18n";
 import {
   NinjaGenerator,
   emptyNinjaGeneratorSession,
@@ -313,6 +314,60 @@ function serveNinjas(count: number) {
       .map((n) => ({ ...response.ninjas[0], ninja_id: n.id })),
   });
 }
+
+afterEach(() => setLocale("en"));
+it("switches the generator controls and preserves role, nature and mode codes in the query", async () => {
+  const user = userEvent.setup();
+  render(<Harness />);
+  await screen.findByRole("button", { name: "Generate complete builds" });
+  await user.selectOptions(screen.getByLabelText("Ninja role"), "ASSAULTER");
+  const calls = vi.mocked(ninjaGeneratorApi.options).mock.calls.length;
+  act(() => setLocale("es"));
+  expect(
+    screen.getByRole("heading", { name: "Generador de Ninja" }),
+  ).toBeInTheDocument();
+  expect(screen.getByLabelText("Rol del Ninja")).toHaveValue("ASSAULTER");
+  await user.selectOptions(
+    screen.getByLabelText("Cumplimiento de requisitos"),
+    "ANY",
+  );
+  await user.click(screen.getByLabelText("Fuego"));
+  await user.click(screen.getByRole("button", { name: "Añadir criterio" }));
+  await user.type(screen.getByLabelText("Valor 1"), "30");
+  expect(
+    screen
+      .getAllByRole("option", { name: "Tasa de daño" })
+      .some((option) => option.getAttribute("value") === "stat:damage_rate"),
+  ).toBe(true);
+  expect(ninjaGeneratorApi.options).toHaveBeenCalledTimes(calls);
+  await user.click(
+    screen.getByRole("button", { name: "Generar configuraciones completas" }),
+  );
+  await waitFor(() => expect(ninjaGeneratorApi.start).toHaveBeenCalledTimes(1));
+  expect(ninjaGeneratorApi.start).toHaveBeenCalledWith(
+    expect.objectContaining({
+      match_mode: "ANY",
+      criteria: [
+        {
+          stat_id: "stat:damage_rate",
+          kind: null,
+          comparator: "GTE",
+          value: 30,
+        },
+      ],
+      ninjas: expect.objectContaining({
+        roles: ["ASSAULTER"],
+        natures: ["NONE", "FIRE"],
+      }),
+    }),
+  );
+  await screen.findByRole("button", { name: "Ver familias" });
+  act(() => setLocale("en"));
+  expect(
+    screen.getByRole("button", { name: "View families" }),
+  ).toBeInTheDocument();
+  expect(ninjaGeneratorApi.start).toHaveBeenCalledTimes(1);
+});
 function visibleNinjas() {
   return within(document.querySelector<HTMLElement>(".ng-ninjas")!)
     .queryAllByRole("heading")

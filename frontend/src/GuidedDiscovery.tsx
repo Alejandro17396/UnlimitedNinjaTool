@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { errorMessage, type Category } from "./api";
-import { t, tf, type MessageKey } from "./i18n";
+import { t, tf, type MessageKey, useUiTextState } from "./i18n";
 import { Media } from "./Media";
 import { Pager } from "./Pager";
 import { MechanicalImpact } from "./MechanicalImpact";
@@ -808,12 +808,12 @@ export function GuidedDiscovery({
   onAdvancedFilters: (category: Category) => void;
 }) {
   const [options, setOptions] = useState<DiscoveryOptions>();
-  const [optionsError, setOptionsError] = useState("");
+  const [optionsError, setOptionsError] = useUiTextState();
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useUiTextState();
   const [attempt, setAttempt] = useState(0);
   const [explanation, setExplanation] = useState<Explanation>();
-  const [explainError, setExplainError] = useState("");
+  const [explainError, setExplainError] = useUiTextState();
   const [explainAttempt, setExplainAttempt] = useState(0);
   const latest = useRef("");
   const sessionRef = useRef(session);
@@ -833,7 +833,7 @@ export function GuidedDiscovery({
             stage: s.stage ?? o.default_stage,
           });
       })
-      .catch((e) => live && setOptionsError(errorMessage(e)));
+      .catch((e) => live && setOptionsError(() => errorMessage(e)));
     return () => {
       live = false;
     };
@@ -882,7 +882,7 @@ export function GuidedDiscovery({
         });
       })
       .catch((e) => {
-        if (latest.current === requestKey) setError(errorMessage(e));
+        if (latest.current === requestKey) setError(() => errorMessage(e));
       })
       .finally(() => {
         if (latest.current === requestKey) setLoading(false);
@@ -913,7 +913,7 @@ export function GuidedDiscovery({
         ...(stage ? { reference_stage: stage } : {}),
       })
       .then((e) => live && setExplanation(e))
-      .catch((e) => live && setExplainError(errorMessage(e)));
+      .catch((e) => live && setExplainError(() => errorMessage(e)));
     return () => {
       live = false;
     };

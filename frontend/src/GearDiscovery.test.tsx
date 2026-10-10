@@ -14,6 +14,7 @@ import {
   type GearCard,
   type GearExplanation,
 } from "./gearApi";
+import { setLocale } from "./i18n";
 
 vi.mock("./gearApi", async (original) => ({
   ...(await original<typeof import("./gearApi")>()),
@@ -75,6 +76,7 @@ function Harness({ initial = emptyGearSession() }) {
   );
 }
 beforeEach(() => {
+  setLocale("en");
   vi.clearAllMocks();
   vi.mocked(gearApi.discover).mockResolvedValue({
     model: "test",
@@ -179,6 +181,22 @@ it("ignores a stale Why response when the query changes", async () => {
   expect(
     screen.queryByRole("article", { name: "Why Example" }),
   ).not.toBeInTheDocument();
+});
+it("retains filters when changing language without querying again", async () => {
+  const user = userEvent.setup();
+  render(<Harness />);
+  await screen.findByRole("heading", { name: "Example" });
+  await user.selectOptions(screen.getByLabelText("Layer"), "FINAL_DAMAGE");
+  const calls = vi.mocked(gearApi.discover).mock.calls.length;
+  act(() => setLocale("es"));
+  expect(
+    screen.getByRole("heading", { name: "Descubrimiento guiado" }),
+  ).toBeVisible();
+  expect(screen.getByLabelText("Capa")).toHaveValue("FINAL_DAMAGE");
+  expect(
+    screen.getByRole("checkbox", { name: "Aplicación de estados" }),
+  ).toBeVisible();
+  expect(gearApi.discover).toHaveBeenCalledTimes(calls);
 });
 it("does not query an empty selection", async () => {
   const user = userEvent.setup();

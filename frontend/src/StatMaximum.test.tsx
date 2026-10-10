@@ -1,6 +1,7 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { expect, it, vi } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
+import { setLocale } from "./i18n";
 import { StatMaximum } from "./StatMaximum";
 import type {
   BuildCommon,
@@ -17,6 +18,7 @@ type Evaluation = BuildCommon & {
     stage: string;
   }[];
 };
+afterEach(() => setLocale("en"));
 const empty: EquipmentLoadout = {
   weapon: null,
   armor: null,
@@ -142,6 +144,33 @@ it("runs only on request, shows the exact scope, parts and an inspectable copied
   expect(p.onOpenInBuilder).toHaveBeenCalledWith(loadout);
   expect(p.onOpenInBuilder.mock.calls[0][0]).not.toBe(loadout);
 });
+it("switches an open maximum and its scope without recalculating or changing the objective", async () => {
+  const p = props();
+  render(<StatMaximum {...p} />);
+  await userEvent
+    .setup()
+    .click(screen.getByRole("button", { name: /Find maximum for/ }));
+  await screen.findByText("Maximum in current pool: 120%");
+  act(() => setLocale("es"));
+  expect(
+    screen.getByText("Todo el equipamiento · Composiciones estándar"),
+  ).toBeVisible();
+  expect(
+    screen.getByText("A Base Bonificación de 2 piezas · Tasa de daño: +120%"),
+  ).toBeInTheDocument();
+  expect(
+    screen.getByRole("region", { name: "Máximo de una estadística" }),
+  ).toHaveAttribute(
+    "data-objective",
+    "stat:damage_rate|ADD_PERCENT_POINTS|ADDITIVE",
+  );
+  act(() => setLocale("en"));
+  expect(
+    screen.getByText("All Equipment · Standard compositions"),
+  ).toBeVisible();
+  expect(p.calculate).toHaveBeenCalledTimes(1);
+});
+
 it.each([
   "NO_VALID_LOADOUT",
   "NO_COMPATIBLE_CONTRIBUTION",

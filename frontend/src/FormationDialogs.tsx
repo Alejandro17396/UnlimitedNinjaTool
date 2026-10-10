@@ -1,3 +1,4 @@
+import { displayLabel } from "./i18n/presentation";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import {
   errorMessage,
@@ -8,7 +9,7 @@ import {
   type SavedNinjaBuild,
   type FormationIssue,
 } from "./api";
-import { t, tf } from "./i18n";
+import { t, tf, useUiTextState } from "./i18n";
 import { Media } from "./Media";
 import { Modal, NameDialog } from "./SavedDialogs";
 
@@ -38,7 +39,7 @@ export function SaveNinjaDialog({
   onLate?: (saved: SavedNinjaBuild) => void;
 }) {
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useUiTextState();
   const live = useRef(true);
   const sending = useRef(false);
   useEffect(
@@ -72,7 +73,7 @@ export function SaveNinjaDialog({
         sending.current = false;
         if (!live.current) return;
         setBusy(false);
-        setError(errorMessage(e));
+        setError(() => errorMessage(e));
       });
   }
   return (
@@ -197,7 +198,8 @@ export function CapacityDialog({
                 <span>
                   <b>{c.name}</b>{" "}
                   <small className="muted">
-                    {c.role?.label} · {tf("fbMemberN", { n: c.position + 1 })}
+                    {c.role ? displayLabel(c.role.label) : undefined} ·{" "}
+                    {tf("fbMemberN", { n: c.position + 1 })}
                   </small>
                 </span>
                 <button type="button" onClick={() => onReplace(c)}>

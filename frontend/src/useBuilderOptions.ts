@@ -1,3 +1,4 @@
+import { useUiTextState } from "./i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { errorMessage } from "./api";
 
@@ -15,7 +16,7 @@ import { errorMessage } from "./api";
 export function useBuilderOptions<R>(load: () => Promise<R>, key = "") {
   const [data, setData] = useState<R>();
   const [loadedKey, setLoadedKey] = useState<string>();
-  const [error, setError] = useState("");
+  const [error, setError] = useUiTextState();
   const [attempt, setAttempt] = useState(0);
   const loader = useRef(load);
   loader.current = load;
@@ -36,7 +37,7 @@ export function useBuilderOptions<R>(load: () => Promise<R>, key = "") {
         setLoadedKey(key);
       })
       .catch((e) => {
-        if (current) setError(errorMessage(e));
+        if (current) setError(() => errorMessage(e));
       });
     return () => {
       current = false;

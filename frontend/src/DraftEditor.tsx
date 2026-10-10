@@ -34,7 +34,7 @@ import {
   type WriteOutcome,
   type WriteRefusal,
 } from "./gameDataApi";
-import { t, tf, type MessageKey } from "./i18n";
+import { t, tf, type MessageKey, useUiTextState } from "./i18n";
 import { Media } from "./Media";
 import { issueHelp, issueLabel } from "./issueLabels";
 import { RecordedEntries } from "./RecordedEntries";
@@ -212,7 +212,7 @@ function ImagesPanel({
   ) => void;
 }) {
   const [busy, setBusy] = useState("");
-  const [error, setError] = useState("");
+  const [error, setError] = useUiTextState();
   const document = parseDocument(session.draft.document).value ?? {};
   const slots = imageSlots(session.draft.kind, document);
   const changes = session.draft.media ?? [];
@@ -229,7 +229,7 @@ function ImagesPanel({
       const image = await gameDataApi.pickImage();
       if (image) setMedia(slot.entity, slot.role, stagedSource(image));
     } catch (e) {
-      setError(errorMessage(e));
+      setError(() => errorMessage(e));
     } finally {
       setBusy("");
     }
@@ -355,7 +355,7 @@ function ApplySection({
   const [reviewed, setReviewed] = useState(false);
   const [applying, setApplying] = useState(false);
   const [refusal, setRefusal] = useState<WriteRefusal | null>(null);
-  const [error, setError] = useState("");
+  const [error, setError] = useUiTextState();
   const inFlight = useRef(false);
   const warnings = evaluation.issues.filter((i) => i.severity === "WARNING");
   const ready =
@@ -391,7 +391,7 @@ function ApplySection({
         setConfirming(false);
       }
     } catch (e) {
-      setError(errorMessage(e));
+      setError(() => errorMessage(e));
     } finally {
       inFlight.current = false;
       setApplying(false);

@@ -4,10 +4,12 @@ import { MechanicalDiscovery } from "./MechanicalDiscovery";
 import { GearDiscovery } from "./GearDiscovery";
 import { MechanicalBand } from "./MechanicalBand";
 import { controlText as x } from "./ControlDiscovery";
+import { useLocale } from "./i18n";
 
 export function DiscoveryEvaluation(
   props: ComponentProps<typeof GuidedDiscovery>,
 ) {
+  useLocale();
   const kind = props.session.kind;
   const [visited, setVisited] = useState([kind]);
   function show(next: typeof kind) {

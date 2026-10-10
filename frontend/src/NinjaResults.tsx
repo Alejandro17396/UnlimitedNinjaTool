@@ -1,8 +1,9 @@
+import { displayLabel } from "./i18n/presentation";
 import { useMemo, useState, type ReactNode } from "react";
 import { errorMessage, type ContributionOrigin, type NinjaBuild } from "./api";
 import { contributionColumns } from "./BuildResults";
 import { DataTable, type Column } from "./DataTable";
-import { t, tf } from "./i18n";
+import { t, tf, resolveUiText, type Locale, type UiText } from "./i18n";
 import { attributeText } from "./NinjaCard";
 import { BonusText } from "./ItemDetailsPopover";
 import {
@@ -15,13 +16,14 @@ import {
 import { effectColumns } from "./PlayerDetail";
 import { Tabs } from "./Tabs";
 
-const originLabel = (origin: ContributionOrigin) =>
+const originLabel = (origin: ContributionOrigin, language?: Locale) =>
   t(
     origin === "NINJA"
       ? "nbOriginNinja"
       : origin === "EQUIPMENT"
         ? "nbOriginEquipment"
         : "nbOriginAccessory",
+    language,
   );
 
 /** Text of a build issue's scope. */
@@ -32,7 +34,8 @@ function ledgerColumns(formation: boolean): Column<LedgerRow>[] {
     {
       id: "origin",
       label: t("nbColOrigin"),
-      value: (r) => originLabel(r.origin),
+      value: (r) => originLabel(r.origin, "en"),
+      render: (r) => originLabel(r.origin),
       visible: true,
     },
     ...(formation
@@ -41,6 +44,10 @@ function ledgerColumns(formation: boolean): Column<LedgerRow>[] {
             id: "from",
             label: t("fbColFrom"),
             value: (r: LedgerRow) =>
+              r.scope === "OWN"
+                ? t("fbOwn", "en")
+                : (r.source_member_name ?? t("fbOwn", "en")),
+            render: (r: LedgerRow) =>
               r.scope === "OWN"
                 ? t("fbOwn")
                 : (r.source_member_name ?? t("fbOwn")),
@@ -54,6 +61,12 @@ function ledgerColumns(formation: boolean): Column<LedgerRow>[] {
         const text = c.value(r);
         // A piece with an issue stays in the ledger and says so where it is read.
         return c.id === "source" && r.flagged
+          ? `${text} · ${t("nbNeedsAttention", "en")}`
+          : text;
+      },
+      render: (r: LedgerRow) => {
+        const text = c.render ? c.render(r) : c.value(r);
+        return c.id === "source" && r.flagged
           ? `${text} · ${t("nbNeedsAttention")}`
           : text;
       },
@@ -65,6 +78,8 @@ function ledgerColumns(formation: boolean): Column<LedgerRow>[] {
             id: "scope",
             label: t("nbColScope"),
             value: (r: LedgerRow) =>
+              t(r.shared_scope ? "nbScopeShared" : "nbScopeThisNinja", "en"),
+            render: (r: LedgerRow) =>
               t(r.shared_scope ? "nbScopeShared" : "nbScopeThisNinja"),
             visible: false,
           },
@@ -195,8 +210,9 @@ function Overview({ result }: { result: NinjaBuildView }) {
           </span>
         </p>
         <p>
-          {t("nbNature")}: <strong>{ninja.nature.label}</strong> ·{" "}
-          {t("nbAwakening")}: <strong>{ninja.awakening.label}</strong>
+          {t("nbNature")}: <strong>{displayLabel(ninja.nature.label)}</strong> ·{" "}
+          {t("nbAwakening")}:{" "}
+          <strong>{displayLabel(ninja.awakening.label)}</strong>
         </p>
         <p className="muted">{t("nbAttributesHint")}</p>
         <div className="table-scroll">
@@ -212,7 +228,7 @@ function Overview({ result }: { result: NinjaBuildView }) {
             <tbody>
               {ninja.attributes.map((a) => (
                 <tr key={a.code}>
-                  <th scope="row">{a.label}</th>
+                  <th scope="row">{displayLabel(a.label)}</th>
                   <td className="numeric">{attributeText(a)}</td>
                   <td className="numeric">
                     {a.growth === null ? t("nbNotRecorded") : a.growth}
@@ -375,7 +391,7 @@ function Overview({ result }: { result: NinjaBuildView }) {
 /** The engine's result for a Formation member is large, so it is only asked for when wanted. */
 function TechnicalOnDemand({ load }: { load: () => Promise<unknown> }) {
   const [state, setState] = useState<
-    { text: string } | { error: string } | "loading" | undefined
+    { text: string } | { error: UiText } | "loading" | undefined
   >();
   return (
     <>
@@ -388,7 +404,7 @@ function TechnicalOnDemand({ load }: { load: () => Promise<unknown> }) {
               .then((value) =>
                 setState({ text: JSON.stringify(value, null, 2) }),
               )
-              .catch((e) => setState({ error: errorMessage(e) }));
+              .catch((e) => setState({ error: () => errorMessage(e) }));
           }}
         >
           {t("fbShowTechnical")}
@@ -397,7 +413,7 @@ function TechnicalOnDemand({ load }: { load: () => Promise<unknown> }) {
       {state === "loading" && <p role="status">{t("ebEvaluating")}</p>}
       {state && typeof state === "object" && "error" in state && (
         <p role="alert" className="error">
-          {state.error}
+          {resolveUiText(state.error)}
         </p>
       )}
       {state && typeof state === "object" && "text" in state && (
@@ -491,7 +507,7 @@ function ViewResults({
     () => result.conditional_effects.filter((c) => c.scope === "ALLY"),
     [result.conditional_effects],
   );
-  const columns = useMemo(() => ledgerColumns(formation), [formation]);
+  const columns = ledgerColumns(formation);
   return (
     <div className={stale ? "results stale" : "results"}>
       <Tabs
