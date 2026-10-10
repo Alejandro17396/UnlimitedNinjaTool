@@ -19,6 +19,270 @@ await mkdir(join(root, "target"), { recursive: true });
 const suite = await mkdtemp(join(root, "target/desktop-smoke-"));
 
 test(
+  "real desktop: unified complete-set discovery",
+  { timeout: 120_000 },
+  async () => {
+    const data = join(suite, "complete-sets");
+    await mkdir(data, { recursive: true });
+    const importer = spawn(
+      join(root, "target/debug/persistence.exe"),
+      [
+        "apply-package",
+        join(data, "catalogue.sqlite"),
+        "catalogue.json",
+        join(root, "data/intake/package"),
+      ],
+      { cwd: root, stdio: ["ignore", "pipe", "pipe"] },
+    );
+    let output = "";
+    importer.stdout.on("data", (b) => (output += b));
+    importer.stderr.on("data", (b) => (output += b));
+    const [code] = await once(importer, "exit");
+    assert.equal(code, 0, output);
+    const app = await start(data, "complete-sets");
+    try {
+      const page = app.page;
+      await page.setViewportSize({ width: 1280, height: 850 });
+      const ipc = (command, args) =>
+        page.evaluate(
+          ({ command, args }) =>
+            window.__TAURI_INTERNALS__.invoke(command, args),
+          { command, args },
+        );
+      const before = await readFile(join(data, "catalogue.sqlite"));
+      const userBefore = await readFile(join(data, "user-data.sqlite"));
+      const query = {
+        kind: "EQUIPMENT",
+        profiles: ["TANKING", "ANTI_CONTROL"],
+        min_band: "HIGH",
+        layer: null,
+        match_count: null,
+      };
+      const equipment = await ipc("discover_complete_sets", { request: query });
+      assert.equal(equipment.evaluated, 55);
+      assert.ok(equipment.total > 0);
+      const accessories = await ipc("discover_complete_sets", {
+        request: { ...query, kind: "ACCESSORY" },
+      });
+      assert.equal(accessories.evaluated, 49);
+      assert.ok(accessories.total > 0);
+      const pain = await ipc("explain_complete_set", {
+        id: "equipment_set:pain",
+        request: { ...query, profiles: ["TANKING"] },
+      });
+      assert.equal(pain.card.requirements[0].band, "VERY_HIGH");
+      assert.equal(
+        pain.values.find((v) => v.metric === "DEFENSE_PHYSICAL").general_floor,
+        150,
+      );
+      assert.equal(
+        pain.values.find((v) => v.metric === "WEAKEN_ENEMY_ATTACK")
+          .general_floor,
+        30,
+      );
+      const truth = await ipc("explain_complete_set", {
+        id: "equipment_set:truth_seeking",
+        request: { ...query, profiles: ["DAMAGE"] },
+      });
+      assert.equal(truth.card.requirements[0].band, "EXCEPTIONAL");
+      assert.equal(
+        truth.values.find((v) => v.metric === "ATTACK").general_floor,
+        50,
+      );
+      const tankAtkDef = await ipc("discover_complete_sets", {
+        request: {
+          ...query,
+          kind: "ACCESSORY",
+          profiles: ["TANKING"],
+          layer: "ATTACK_DEFENSE",
+        },
+      });
+      const three = tankAtkDef.cards.filter((c) =>
+        [
+          "accessory_set:flamvell",
+          "accessory_set:yaksa",
+          "accessory_set:sand_burial",
+        ].includes(c.entity.id),
+      );
+      assert.deepEqual(
+        three.map((c) => c.entity.id),
+        [
+          "accessory_set:flamvell",
+          "accessory_set:yaksa",
+          "accessory_set:sand_burial",
+        ],
+      );
+      assert.ok(three.every((c) => c.requirements[0].band === "VERY_HIGH"));
+      assert.ok(
+        Math.abs(three[0].atk_def_tie_break.index - Math.sqrt(100 / 37.5)) <
+          1e-9,
+      );
+      await page
+        .getByRole("navigation", { name: "LIBRARY" })
+        .getByRole("button", { name: /Guided Discovery/ })
+        .click();
+      await expect(
+        page.getByRole("button", { name: "Current Profiles", exact: true }),
+      ).toHaveCount(0);
+      await expect(
+        page.getByRole("button", { name: "Mechanical Impact", exact: true }),
+      ).toHaveCount(0);
+      await page.getByLabel("Layer", { exact: true }).selectOption("DR_AIR");
+      await page.getByRole("radio", { name: "Equipment", exact: true }).click();
+      const gear = page.getByRole("region", {
+        name: "Complete set discovery",
+        exact: true,
+      });
+      await expect(
+        gear.getByRole("button", { name: "Enemies", exact: true }),
+      ).toBeDisabled();
+      await gear
+        .getByRole("checkbox", { name: "Anti-Control", exact: true })
+        .check();
+      await gear
+        .getByRole("button", { name: "High or better", exact: true })
+        .click();
+      await expect(gear.locator(".gd-card-title h3").first()).toHaveText(
+        equipment.cards[0].entity.name,
+      );
+      const first = gear.locator(".gd-card").first();
+      await expect(first).toContainText("Wearer · Tanking");
+      await expect(first).toContainText("Wearer · Anti-Control");
+      await first.getByRole("button", { name: /Why\?/ }).click();
+      await expect(gear.getByRole("article")).toContainText(
+        "Maximum recorded refinement",
+      );
+      await expect(gear.getByRole("article")).toContainText(
+        "Weaken Enemy Attack (wearer suppression)",
+      );
+      await expect(gear.getByRole("article")).toContainText(
+        "Adjusted percentile",
+      );
+      await page.screenshot({
+        path: join(suite, "complete-sets-equipment.png"),
+      });
+      await gear
+        .getByRole("button", { name: "Close Why?", exact: true })
+        .click();
+      await gear
+        .getByRole("checkbox", { name: "State Application", exact: true })
+        .check();
+      await gear.getByRole("button", { name: "Enemies", exact: true }).click();
+      await expect(
+        gear.getByRole("button", { name: "Enemies", exact: true }),
+      ).toHaveAttribute("aria-pressed", "true");
+      await page
+        .getByRole("radio", { name: "Accessories", exact: true })
+        .click();
+      const acc = page.getByRole("region", {
+        name: "Complete set discovery",
+        exact: true,
+      });
+      await acc
+        .getByLabel("Layer", { exact: true })
+        .selectOption("ATTACK_DEFENSE");
+      await expect(acc.locator(".gd-card-title h3").first()).toHaveText(
+        "Flamvell",
+      );
+      await acc
+        .locator(".gd-card")
+        .first()
+        .getByRole("button", { name: /Why\?/ })
+        .click();
+      await expect(acc.getByRole("article")).toContainText(
+        "ATK/DEF tie-break: √(2.67 × 1) = 1.63",
+      );
+      await acc.getByText(/ATK\/DEF tie-break:/).scrollIntoViewIfNeeded();
+      await page.screenshot({
+        path: join(suite, "complete-sets-atkdef-tie-break.png"),
+      });
+      await acc
+        .getByRole("button", { name: "Close Why?", exact: true })
+        .click();
+      await acc
+        .getByRole("checkbox", { name: "Tanking", exact: true })
+        .uncheck();
+      await acc
+        .getByRole("checkbox", { name: "State Application", exact: true })
+        .check();
+      await acc
+        .getByRole("button", { name: "Both sides", exact: true })
+        .click();
+      await acc
+        .getByRole("button", { name: "Minor or better", exact: true })
+        .click();
+      await expect(acc.locator(".gd-card").first()).toContainText(
+        "Your side · State Application",
+      );
+      await expect(acc.locator(".gd-card").first()).toContainText(
+        "Enemies · State Application",
+      );
+      await acc
+        .locator(".gd-card")
+        .first()
+        .getByRole("button", { name: /Why\?/ })
+        .click();
+      await expect(acc.getByRole("article")).toContainText(
+        "State applications",
+      );
+      const stateHelp = acc
+        .locator(".gear-state-evidence strong .status-help-trigger")
+        .first();
+      await stateHelp.scrollIntoViewIfNeeded();
+      await stateHelp.hover();
+      await expect(page.getByRole("tooltip")).toBeVisible();
+      await page.mouse.move(250, 180);
+      await page.screenshot({
+        path: join(suite, "complete-sets-accessory-states.png"),
+      });
+      await acc
+        .getByRole("button", { name: "Close Why?", exact: true })
+        .click();
+      await page.getByRole("radio", { name: "Ninjas", exact: true }).click();
+      await expect(
+        page
+          .getByRole("region", {
+            name: "Mechanical Impact discovery",
+            exact: true,
+          })
+          .getByLabel("Layer", { exact: true }),
+      ).toHaveValue("DR_AIR");
+      await page.getByRole("radio", { name: "Equipment", exact: true }).click();
+      await expect(
+        page.getByRole("checkbox", { name: "State Application", exact: true }),
+      ).toBeChecked();
+      await expect(
+        page.getByRole("button", { name: "Enemies", exact: true }),
+      ).toHaveAttribute("aria-pressed", "true");
+      await page
+        .getByRole("button", { name: "Advanced Filters →", exact: true })
+        .click();
+      await page
+        .getByRole("navigation", { name: "LIBRARY" })
+        .getByRole("button", { name: /Guided Discovery/ })
+        .click();
+      await expect(
+        page.getByRole("checkbox", { name: "State Application", exact: true }),
+      ).toBeChecked();
+      await expect(
+        page.getByRole("button", { name: "Enemies", exact: true }),
+      ).toHaveAttribute("aria-pressed", "true");
+      await page.setViewportSize({ width: 960, height: 640 });
+      await page.screenshot({ path: join(suite, "complete-sets-compact.png") });
+      assert.deepEqual(await readFile(join(data, "catalogue.sqlite")), before);
+      assert.deepEqual(
+        await readFile(join(data, "user-data.sqlite")),
+        userBefore,
+      );
+      assert.deepEqual(app.errors, []);
+      console.log(`Complete-set discovery screenshots: ${suite}`);
+    } finally {
+      await app.close().catch(() => undefined);
+    }
+  },
+);
+
+test(
   "real desktop: Collections freeze pools across edits, deletion and session rebuild",
   { timeout: 120_000 },
   async () => {
@@ -5151,105 +5415,6 @@ test(
 );
 
 test(
-  "real desktop: Guided Discovery queries the strategic engine and explains a result",
-  { timeout: 120_000 },
-  async () => {
-    const data = join(suite, "guided-discovery");
-    const app = await start(data, "guided-discovery");
-    try {
-      const page = app.page;
-      const before = await readFile(join(data, "catalogue.sqlite"));
-      const userBefore = await readFile(join(data, "user-data.sqlite"));
-      await page
-        .getByRole("navigation", { name: "LIBRARY" })
-        .getByRole("button", { name: /Guided Discovery/ })
-        .click();
-      await page
-        .getByRole("button", { name: "Current Profiles", exact: true })
-        .click();
-      await expect(
-        page.getByRole("heading", { name: "Guided Discovery" }),
-      ).toBeVisible();
-      const ipc = (command, args) =>
-        page.evaluate(
-          ({ command, args }) =>
-            window.__TAURI_INTERNALS__.invoke(command, args),
-          { command, args },
-        );
-      // The defaults come from the engine.
-      const options = await ipc("get_strategic_discovery_options");
-      assert.equal(options.default_min_band, "MODERATE");
-      assert.equal(options.default_tier, "BASE");
-      assert.equal(options.default_stage, "MAX");
-      // AND over real IPC: every Tanking + Damage result is in both single queries.
-      const query = (profiles, extra = {}) =>
-        ipc("discover_strategic_profiles", {
-          request: {
-            profiles,
-            min_band: "MINOR",
-            tier: "BASE",
-            lens: null,
-            stage: "MAX",
-            kind: "NINJA",
-            ...extra,
-          },
-        });
-      const both = await query(["TANKING", "DAMAGE"]);
-      const tanking = await query(["TANKING"]);
-      const damage = await query(["DAMAGE"]);
-      const ids = (r) => r.results.map((c) => c.entity.id);
-      for (const id of ids(both)) {
-        assert.ok(ids(tanking).includes(id));
-        assert.ok(ids(damage).includes(id));
-      }
-      const current = await query(["TANKING"], { stage: "CURRENT" });
-      assert.equal(current.current.kind_supported, true);
-      assert.equal(current.evaluated, 0, "no Saved Ninja Build: no Current");
-      // The UI: choose a profile, open Why? of the first result, close it.
-      await page.getByRole("button", { name: /^Tanking$/ }).click();
-      const first = (await query(["TANKING"], { min_band: "MODERATE" }))
-        .results[0];
-      if (first) {
-        await page
-          .getByRole("button", { name: `Why is ${first.entity.name} listed?` })
-          .click();
-        const why = page.getByRole("article", { name: "Why?" });
-        await expect(
-          why.getByRole("heading", { name: first.entity.name }),
-        ).toBeVisible();
-        await expect(
-          why.getByRole("region", { name: "Mechanical Impact" }),
-        ).toBeVisible();
-        await expect(
-          why.getByText(/Current Profiles still uses legacy search/),
-        ).toBeVisible();
-        await page.screenshot({
-          path: join(suite, "guided-mechanical-impact.png"),
-          fullPage: false,
-        });
-        await why.getByRole("button", { name: "Close" }).click();
-        await expect(why).toHaveCount(0);
-      } else {
-        await expect(page.getByText(/No Ninjas reach Tanking/)).toBeVisible();
-      }
-      await page.getByRole("radio", { name: "Current" }).click();
-      await expect(
-        page.getByText(/No Saved Ninja Build exists yet/),
-      ).toBeVisible();
-      // Read-only: neither the catalogue nor the user data changed.
-      assert.deepEqual(await readFile(join(data, "catalogue.sqlite")), before);
-      assert.deepEqual(
-        await readFile(join(data, "user-data.sqlite")),
-        userBefore,
-      );
-      assert.deepEqual(app.errors, []);
-    } finally {
-      await app.close().catch(() => undefined);
-    }
-  },
-);
-
-test(
   "real desktop: B1 B2 mechanical evidence uses the real catalogue without changing discovery",
   { timeout: 180_000 },
   async () => {
@@ -5407,76 +5572,6 @@ test(
           assert.equal(e.mechanical_impact, undefined);
         }
       }
-      await page
-        .getByRole("navigation", { name: "LIBRARY" })
-        .getByRole("button", { name: /Guided Discovery/ })
-        .click();
-      await page
-        .getByRole("button", { name: "Current Profiles", exact: true })
-        .click();
-      await page.getByRole("button", { name: /^Tanking$/ }).click();
-      await page
-        .locator(".discovery:not(.guided-discovery)")
-        .getByText("Refine", { exact: true })
-        .click();
-      const why = page.getByRole("article", { name: "Why?" });
-      for (const name of names) {
-        const position = before.results.findIndex(
-          (c) => c.entity.name === name,
-        );
-        if (position < 0) continue;
-        const pager = page.getByRole("group", { name: "Result pages" });
-        if (before.results.length > 8) {
-          const previous = pager.getByRole("button", { name: "Previous" });
-          while (await previous.isEnabled()) await previous.click();
-          for (let p = 0; p < Math.floor(position / 8); p++) {
-            await pager.getByRole("button", { name: "Next" }).click();
-          }
-        }
-        await page
-          .getByRole("button", { name: `Why is ${name} listed?` })
-          .click();
-        const impact = why.getByRole("region", { name: "Mechanical Impact" });
-        await expect(impact).toBeVisible();
-        if (name.includes("Madara")) {
-          await page.screenshot({
-            path: join(suite, "mechanical-context.png"),
-            fullPage: false,
-          });
-        }
-        await impact
-          .getByRole("tabpanel", { name: "Self", exact: true })
-          .getByText(/^Defensive CC contribution/)
-          .click();
-        if (name.includes("Madara"))
-          await expect(
-            impact.getByText("Best with Fire / Earth / Thunder"),
-          ).toBeVisible();
-        if (name.includes("Neji"))
-          await expect(
-            impact.getByText(
-              "Enemy Control Rate -30 → certified defensive CC +30",
-            ),
-          ).toBeVisible();
-        await page.screenshot({
-          path: join(
-            suite,
-            `mechanical-${name.replaceAll(/[^a-zA-Z0-9]/g, "-")}.png`,
-          ),
-          fullPage: false,
-        });
-        await impact.getByRole("tab", { name: "Compatible ally" }).click();
-        await expect(
-          impact.getByText(/receiver's own kit is not added/),
-        ).toBeVisible();
-        await why.getByRole("button", { name: "Close" }).click();
-      }
-      await page
-        .locator(".discovery:not(.guided-discovery)")
-        .getByText("Refine", { exact: true })
-        .click();
-      await page.getByRole("radio", { name: "Supporter", exact: true }).click();
-      await expect(page.getByText(/Role filter:/)).toBeVisible();
       assert.deepEqual(
         await readFile(join(data, "catalogue.sqlite")),
         databaseBefore,
@@ -5498,7 +5593,7 @@ test(
 );
 
 test(
-  "real desktop: Mechanical discovery uses general envelope and preserves Current Profiles",
+  "real desktop: Mechanical discovery uses general envelope in the unified view",
   { timeout: 180_000 },
   async () => {
     const data = join(suite, "mechanical-discovery");
@@ -5688,7 +5783,7 @@ test(
         .click();
       await expect(
         page.getByRole("button", { name: "Mechanical Impact", exact: true }),
-      ).toHaveAttribute("aria-pressed", "true");
+      ).toHaveCount(0);
       // Native wheel scrolling, not scrollIntoView alone: clipped overflow can still
       // pass programmatic locator scrolling while users cannot reach the pager.
       await page.setViewportSize({ width: 1280, height: 640 });
@@ -5888,58 +5983,6 @@ test(
         path: join(suite, "mechanical-impact-result-cards.png"),
         fullPage: false,
       });
-      await page
-        .getByRole("button", { name: "Current Profiles", exact: true })
-        .click();
-      await page.getByRole("button", { name: "Tanking", exact: true }).click();
-      await page
-        .getByRole("button", { name: "Anti-Control", exact: true })
-        .click();
-      await page
-        .getByRole("radio", { name: "High or better", exact: true })
-        .click();
-      const legacyPane = page.getByRole("region", {
-        name: "Guided Discovery",
-        exact: true,
-      });
-      await expect(legacyPane.locator(".gd-card").first()).toBeVisible();
-      await expect(legacyPane).not.toContainText(
-        "Comparing with the catalogue",
-      );
-      await page.screenshot({
-        path: join(suite, "current-profiles-comparison.png"),
-        fullPage: false,
-      });
-      const legacyResultNames = await legacyPane
-        .locator(".gd-card-title strong")
-        .allTextContents();
-      assert.deepEqual(legacyResultNames.sort(), ["Jugo Sage", "Utakata"]);
-      await legacyPane.locator(".gd-card").first().scrollIntoViewIfNeeded();
-      await page.screenshot({
-        path: join(suite, "current-profiles-result-cards.png"),
-        fullPage: false,
-      });
-      await page
-        .getByRole("button", { name: "Mechanical Impact", exact: true })
-        .click();
-      await expect(page.getByLabel("Role", { exact: true })).toHaveValue("ALL");
-      await page.getByRole("radio", { name: "Equipment", exact: true }).click();
-      await expect(
-        page.getByRole("button", { name: "Mechanical Impact", exact: true }),
-      ).toBeDisabled();
-      await page
-        .getByRole("radio", { name: "Accessories", exact: true })
-        .click();
-      await expect(
-        page.getByRole("button", { name: "Mechanical Impact", exact: true }),
-      ).toBeDisabled();
-      await page.getByRole("radio", { name: "Ninjas", exact: true }).click();
-      await expect(
-        page.getByRole("button", { name: "Mechanical Impact", exact: true }),
-      ).toHaveAttribute("aria-pressed", "true");
-      await expect(mechanicalResults.getByRole("status")).toContainText(
-        "8 matches",
-      );
       const flexibleRequest = {
         ...request,
         profiles: ["TANKING", "ANTI_CONTROL"],
@@ -6195,7 +6238,7 @@ test(
             cold_ipc_ms: coldMs,
             cold_index_ms: tank.index_build_ms,
             cold_query_ms: tank.query_ms,
-            legacy_visible_result_names: legacyResultNames,
+            legacy_api_result_names: before.results.map((c) => c.entity.name),
             cohort: {
               scope: cohort.scope,
               ipc_ms: cohortMs,

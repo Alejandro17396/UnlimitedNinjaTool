@@ -831,6 +831,8 @@ pub fn run() {
             strategic::discover_strategic_profiles,
             strategic::explain_strategic_profile,
             strategic::discover_mechanical_impact,
+            strategic::discover_complete_sets,
+            strategic::explain_complete_set,
             strategic::explain_mechanical_impact,
             strategic::get_mechanical_populations,
             stat_maximum::maximize_equipment_stat,

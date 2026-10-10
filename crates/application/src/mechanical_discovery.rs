@@ -251,6 +251,9 @@ pub enum MechanicalMetric {
     Attack,
     EnemyDefensePhysical,
     EnemyDefenseStrategy,
+    /// Gear-only comparison of the bearer's defensive stat (ADR-005).
+    /// Kept out of ALL to preserve the existing Ninja reference model.
+    WeakenEnemyAttack,
 }
 impl MechanicalMetric {
     pub const ALL: [Self; 11] = [
@@ -543,7 +546,7 @@ fn actor(n: &NinjaDefinition, nature: Nature) -> Actor {
         },
     )
 }
-fn metric_number(c: &ContextImpact, m: MechanicalMetric) -> f64 {
+pub(crate) fn metric_number(c: &ContextImpact, m: MechanicalMetric) -> f64 {
     if let Some(s) = m.scalar() {
         return c.metric(s).value;
     }
@@ -570,6 +573,9 @@ fn metric_number(c: &ContextImpact, m: MechanicalMetric) -> f64 {
                     (AttackDefenseComponent::StrategyDefenseReinforcement, 1.)
                 }
                 MechanicalMetric::EnemyAttack => (AttackDefenseComponent::EnemyAttackChange, -1.),
+                MechanicalMetric::WeakenEnemyAttack => {
+                    (AttackDefenseComponent::WeakenEnemyAttack, 1.)
+                }
                 MechanicalMetric::Attack => (AttackDefenseComponent::AttackReinforcement, 1.),
                 MechanicalMetric::EnemyDefensePhysical => {
                     (AttackDefenseComponent::EnemyPhysicalDefenseChange, -1.)
@@ -773,11 +779,18 @@ fn source_rows(index: &DiscoveryIndex, signals: &EntitySignals) -> AppResult<Sou
         not_evaluated: signals.not_evaluated.clone(),
     })
 }
-fn band_value(value: f64, p: &PopulationStats) -> (Band, Option<Normalization>, String) {
+pub(crate) fn band_value(value: f64, p: &PopulationStats) -> (Band, Option<Normalization>, String) {
+    band_value_with_config(value, p, &NormalizationConfig::default())
+}
+pub(crate) fn band_value_with_config(
+    value: f64,
+    p: &PopulationStats,
+    config: &NormalizationConfig,
+) -> (Band, Option<Normalization>, String) {
     if value <= 0. {
         return (Band::None, None, "No positive general contribution".into());
     }
-    let n = normalize(value, p, &NormalizationConfig::default());
+    let n = normalize(value, p, config);
     let state = match n.outcome {
         NormalizationOutcome::AtOrBelowTemplate { .. } => "Baseline / below template (not absent)",
         NormalizationOutcome::RareCapability => "Insufficient population (unbanded)",
@@ -915,16 +928,19 @@ fn defensive_vector_band(defense: (Band, bool), suppression: (Band, bool)) -> Ba
     balanced.max(combined)
 }
 
-fn assessment(w: &MechanicalWitness, p: MechanicalProfile) -> ProfileAssessment {
+pub(crate) fn assessment(w: &MechanicalWitness, p: MechanicalProfile) -> ProfileAssessment {
     use MechanicalMetric::*;
     let components: Vec<(MechanicalLayer, Vec<_>)> = match p {
         MechanicalProfile::Tanking => vec![
             (MechanicalLayer::DrAir, vec![DefensiveDrAir]),
             (MechanicalLayer::FinalDamage, vec![DefensiveFinalDamage]),
-            (
-                MechanicalLayer::AttackDefense,
-                vec![DefensePhysical, DefenseStrategy, EnemyAttack],
-            ),
+            (MechanicalLayer::AttackDefense, {
+                let mut metrics = vec![DefensePhysical, DefenseStrategy, EnemyAttack];
+                if w.values.iter().any(|v| v.metric == WeakenEnemyAttack) {
+                    metrics.push(WeakenEnemyAttack);
+                }
+                metrics
+            }),
         ],
         MechanicalProfile::Damage => vec![
             (MechanicalLayer::DrAir, vec![OffensiveDrAir]),
@@ -952,12 +968,19 @@ fn assessment(w: &MechanicalWitness, p: MechanicalProfile) -> ProfileAssessment 
                 let physical = value(DefensePhysical);
                 let strategy = value(DefenseStrategy);
                 let attack = value(EnemyAttack);
+                // Enemy ATK down and bearer-local Weaken Enemy Attack stay separate
+                // populations and values. Either supports this defensive channel;
+                // percentages of distinct mechanics are never added together.
+                let weaken = w.values.iter().find(|v| v.metric == WeakenEnemyAttack);
+                let suppression_band = attack.band.max(weaken.map_or(Band::None, |v| v.band));
+                let suppression_present =
+                    attack.general_floor > 0. || weaken.is_some_and(|v| v.general_floor > 0.);
                 band = defensive_vector_band(
                     (
                         physical.band.max(strategy.band),
                         physical.general_floor > 0. || strategy.general_floor > 0.,
                     ),
-                    (attack.band, attack.general_floor > 0.),
+                    (suppression_band, suppression_present),
                 );
             }
             // Physical/strategy DEF are channels of one mechanism, not two independent mechanisms.
@@ -970,7 +993,7 @@ fn assessment(w: &MechanicalWitness, p: MechanicalProfile) -> ProfileAssessment 
                 match p {
                     MechanicalProfile::Tanking => {
                         usize::from(strong(DefensePhysical) || strong(DefenseStrategy))
-                            + usize::from(strong(EnemyAttack))
+                            + usize::from(strong(EnemyAttack) || strong(WeakenEnemyAttack))
                     }
                     _ => {
                         usize::from(strong(Attack))

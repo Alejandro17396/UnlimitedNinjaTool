@@ -24,6 +24,7 @@ export type MechanicalMetric =
   | "DEFENSE_PHYSICAL"
   | "DEFENSE_STRATEGY"
   | "ENEMY_ATTACK"
+  | "WEAKEN_ENEMY_ATTACK"
   | "ATTACK"
   | "ENEMY_DEFENSE_PHYSICAL"
   | "ENEMY_DEFENSE_STRATEGY";
@@ -114,6 +115,7 @@ export interface MechanicalValue {
   state: string;
   normalization: {
     value: number;
+    n?: number;
     population_median: number;
     raw_percentile: number;
     ratio_to_median?: number;

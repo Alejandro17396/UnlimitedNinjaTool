@@ -4,6 +4,8 @@ import { t, tf, type MessageKey } from "./i18n";
 import { Media } from "./Media";
 import { Pager } from "./Pager";
 import { MechanicalImpact } from "./MechanicalImpact";
+import type { MechanicalRequest } from "./mechanicalApi";
+import type { GearKind, GearSession } from "./gearApi";
 import {
   strategicApi,
   type AtomView,
@@ -30,6 +32,8 @@ import {
  * Advanced Filters in the Library remain the precise tool.
  */
 export interface DiscoverySession {
+  mechanical?: MechanicalRequest;
+  gear?: Partial<Record<GearKind, GearSession>>;
   profiles: StrategicProfile[];
   /** Null until the engine's defaults are known. */
   minBand: Band | null;

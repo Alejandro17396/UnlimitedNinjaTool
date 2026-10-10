@@ -198,6 +198,45 @@ pub async fn get_mechanical_populations(
     .map_err(ApiError::unavailable)?
 }
 
+#[tauri::command]
+pub async fn discover_complete_sets(
+    catalogue: tauri::State<'_, DesktopState>,
+    snapshots: tauri::State<'_, SharedSnapshot>,
+    strategic: tauri::State<'_, StrategicState>,
+    request: application::gear_discovery::GearRequest,
+) -> Result<application::gear_discovery::GearResponse, ApiError> {
+    let snapshot = snapshots.get_active(&catalogue)?;
+    let state = strategic.inner().clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        state
+            .index_for(snapshot)
+            .discover_gear(&request)
+            .map_err(|e| ApiError::invalid(e.to_string()))
+    })
+    .await
+    .map_err(ApiError::unavailable)?
+}
+
+#[tauri::command]
+pub async fn explain_complete_set(
+    catalogue: tauri::State<'_, DesktopState>,
+    snapshots: tauri::State<'_, SharedSnapshot>,
+    strategic: tauri::State<'_, StrategicState>,
+    id: domain::ContentId,
+    request: application::gear_discovery::GearRequest,
+) -> Result<application::gear_discovery::GearExplanation, ApiError> {
+    let snapshot = snapshots.get_active(&catalogue)?;
+    let state = strategic.inner().clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        state
+            .index_for(snapshot)
+            .explain_gear(&id, &request)
+            .map_err(|e| ApiError::invalid(e.to_string()))
+    })
+    .await
+    .map_err(ApiError::unavailable)?
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

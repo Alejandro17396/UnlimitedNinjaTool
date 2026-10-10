@@ -18,6 +18,7 @@ pub struct NinjaImpactProjector {
     atoms: Vec<SignalAtom>,
     certified_cc: BTreeMap<usize, f64>,
     normal_caps: BTreeMap<StatId, f64>,
+    full_set: bool,
 }
 impl NinjaImpactProjector {
     pub fn new(
@@ -74,7 +75,58 @@ impl NinjaImpactProjector {
                 .iter()
                 .filter_map(|s| s.normal_cap.map(|cap| (s.id.clone(), cap)))
                 .collect(),
+            full_set: false,
         })
+    }
+    /// Full-set projection for a real wearer. Ninja construction and admission stay unchanged.
+    /// Callers must supply the six-piece equipment unit or all accessory pair/full units once.
+    pub fn for_full_set(
+        signals: &EntitySignals,
+        wearer: Actor,
+        stats: &StatCatalogue,
+    ) -> Result<Self> {
+        if signals.entity.kind == EntityKind::Ninja
+            || signals.atoms.iter().any(|a| {
+                a.entity_id != signals.entity.id
+                    || a.stage != signals.stage
+                    || a.entity_kind != signals.entity.kind
+                    || !matches!(
+                        a.unit.class(),
+                        UnitClass::EquipmentSet { pieces: 6 }
+                            | UnitClass::AccessoryPair
+                            | UnitClass::AccessoryFullSet
+                    )
+            })
+        {
+            return Err(EvaluationError(
+                "Full-set projection requires one complete set at one stage".into(),
+            ));
+        }
+        Ok(Self {
+            entity: signals.entity.clone(),
+            stage: signals.stage.clone(),
+            source: wearer,
+            atoms: signals.atoms.clone(),
+            certified_cc: BTreeMap::new(),
+            normal_caps: stats
+                .stats
+                .iter()
+                .filter_map(|s| s.normal_cap.map(|cap| (s.id.clone(), cap)))
+                .collect(),
+            full_set: true,
+        })
+    }
+    fn simultaneous_unit(&self, atom: &SignalAtom) -> bool {
+        if self.full_set {
+            matches!(
+                atom.unit.class(),
+                UnitClass::EquipmentSet { pieces: 6 }
+                    | UnitClass::AccessoryPair
+                    | UnitClass::AccessoryFullSet
+            )
+        } else {
+            atom.unit.class() == UnitClass::NinjaTalent
+        }
     }
     pub fn entity(&self) -> &EntityRef {
         &self.entity
@@ -94,7 +146,7 @@ impl NinjaImpactProjector {
                         a.availability.level,
                         AvailabilityLevel::Static | AvailabilityLevel::Formation
                     )
-                    && a.unit.class() == UnitClass::NinjaTalent
+                    && self.simultaneous_unit(a)
             })
             .map(|a| &a.recipients.selector)
             .filter(|s| {
@@ -229,7 +281,7 @@ impl NinjaImpactProjector {
             if !matches!(
                 atom.availability.level,
                 AvailabilityLevel::Static | AvailabilityLevel::Formation
-            ) || atom.unit.class() != UnitClass::NinjaTalent
+            ) || !self.simultaneous_unit(atom)
             {
                 exclude(&mut out, NotSimultaneous);
                 continue;

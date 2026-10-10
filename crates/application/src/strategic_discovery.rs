@@ -522,6 +522,7 @@ pub struct DiscoveryIndex {
     meta: HashMap<ContentId, EntityMeta>,
     at_stage: Mutex<HashMap<(String, String), Arc<EntitySignals>>>,
     pub(crate) mechanical: Mutex<Option<Arc<crate::mechanical_discovery::MechanicalIndex>>>,
+    pub(crate) gear: Mutex<Option<Arc<crate::gear_discovery::GearIndex>>>,
 }
 impl std::fmt::Debug for DiscoveryIndex {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -613,6 +614,7 @@ impl DiscoveryIndex {
             meta,
             at_stage: Mutex::new(HashMap::new()),
             mechanical: Mutex::new(None),
+            gear: Mutex::new(None),
         }
     }
     pub fn identity(&self) -> &CatalogueIdentity {

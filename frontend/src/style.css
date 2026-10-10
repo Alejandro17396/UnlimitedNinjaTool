@@ -4964,6 +4964,45 @@ button.primary:hover:not(:disabled) {
 .mechanical-content[hidden] {
   display: none;
 }
+.gear-destination:disabled {
+  opacity: 0.55;
+}
+.gear-destination-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+}
+.gear-refine-grid {
+  grid-template-columns: minmax(270px, 1.3fr) minmax(170px, 1fr) minmax(
+      180px,
+      1fr
+    );
+}
+.gear-complete-note {
+  align-self: end;
+}
+.gear-requirements {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0;
+}
+.gear-requirements .mechanical-card-profile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+.gear-state-evidence > ul {
+  padding-left: 20px;
+}
+.gear-state-evidence > ul > li {
+  padding: 12px 0;
+  border-bottom: 1px solid #303743;
+}
+@media (max-height: 700px) {
+  .mechanical-toolbar.gear-toolbar {
+    max-height: 34vh;
+  }
+}
 .discovery-navigation {
   display: flex;
   flex-wrap: wrap;

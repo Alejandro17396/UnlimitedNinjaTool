@@ -46,6 +46,9 @@ vi.mock("./mechanicalApi", async (importOriginal) => ({
 vi.mock("./GuidedDiscovery", () => ({
   GuidedDiscovery: () => <div>Legacy discovery model</div>,
 }));
+vi.mock("./GearDiscovery", () => ({
+  GearDiscovery: () => <div>Complete set discovery</div>,
+}));
 vi.mock("./Media", () => ({ Media: () => null }));
 const actor = {
   actor_id: "source",
@@ -487,19 +490,17 @@ it("drops late lazy explanation after changing the query", async () => {
     ).not.toBeInTheDocument(),
   );
 });
-it("offers Mechanical by default and keeps gear on Current Profiles only", async () => {
+it("offers one unified view with category-specific discovery and no model selector", async () => {
   const user = userEvent.setup();
   const { unmount } = render(<DiscoveryEvaluation {...props} />);
   await screen.findByRole("heading", { name: "Shodai Hokage" });
   expect(
-    screen.getByRole("button", { name: "Mechanical Impact" }),
-  ).toHaveAttribute("aria-pressed", "true");
+    screen.queryByRole("button", { name: "Mechanical Impact" }),
+  ).not.toBeInTheDocument();
   expect(
-    screen.getByText(/CC bands use adaptive MAX catalogue references/),
-  ).toBeVisible();
+    screen.queryByRole("button", { name: "Current Profiles" }),
+  ).not.toBeInTheDocument();
   expect(screen.queryByText(/calibration is pending/)).not.toBeInTheDocument();
-  await user.click(screen.getByRole("button", { name: "Current Profiles" }));
-  expect(screen.getByText("Legacy discovery model")).toBeVisible();
   unmount();
   vi.clearAllMocks();
   render(
@@ -508,11 +509,8 @@ it("offers Mechanical by default and keeps gear on Current Profiles only", async
       session={{ ...session, kind: "EQUIPMENT" }}
     />,
   );
-  expect(
-    screen.getByRole("button", { name: "Mechanical Impact" }),
-  ).toBeDisabled();
   expect(mechanicalApi.discover).not.toHaveBeenCalled();
-  expect(screen.getByText("Legacy discovery model")).toBeVisible();
+  expect(screen.getByText("Complete set discovery")).toBeVisible();
 });
 it("shows opponent alternatives and floors separately with provenance, not a probability", async () => {
   render(
@@ -543,21 +541,21 @@ it("retains Ninja mechanical filters across gear navigation with a persistent ki
   await user.click(screen.getByRole("button", { name: "High or better" }));
   const calls = vi.mocked(mechanicalApi.discover).mock.calls.length;
   await user.click(screen.getByRole("radio", { name: "Equipment" }));
-  expect(screen.getByText("Legacy discovery model")).toBeVisible();
+  expect(screen.getByText("Complete set discovery")).toBeVisible();
   expect(screen.getByRole("radio", { name: "Ninjas" })).toBeVisible();
   expect(
-    screen.getByRole("button", { name: "Mechanical Impact" }),
-  ).toBeDisabled();
+    screen.queryByRole("button", { name: "Mechanical Impact" }),
+  ).not.toBeInTheDocument();
   await user.click(screen.getByRole("radio", { name: "Accessories" }));
   await user.click(screen.getByRole("radio", { name: "Ninjas" }));
-  expect(screen.getByLabelText("Layer")).toHaveValue("DR_AIR");
+  expect(screen.getByRole("combobox", { name: "Layer" })).toHaveValue("DR_AIR");
   expect(
     screen.getByRole("button", { name: "High or better" }),
   ).toHaveAttribute("aria-pressed", "true");
   expect(mechanicalApi.discover).toHaveBeenCalledTimes(calls);
   expect(
     screen.getByLabelText("Band order, lowest to highest"),
-  ).toHaveTextContent("5 · Exceptional");
+  ).toHaveTextContent("Exceptional");
 });
 
 it("sends an explicit month period and benchmark and resets reference when choosing All time", async () => {

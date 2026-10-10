@@ -34,6 +34,7 @@ export const metricLabels = {
   DEFENSE_PHYSICAL: "Physical DEF",
   DEFENSE_STRATEGY: "Strategy DEF",
   ENEMY_ATTACK: "Enemy ATK suppression",
+  WEAKEN_ENEMY_ATTACK: "Weaken Enemy Attack",
   ATTACK: "ATK",
   ENEMY_DEFENSE_PHYSICAL: "Enemy physical DEF suppression",
   ENEMY_DEFENSE_STRATEGY: "Enemy strategy DEF suppression",
@@ -723,18 +724,20 @@ function CardWitness({
 export function MechanicalDiscovery(
   props: ComponentProps<typeof GuidedDiscovery>,
 ) {
-  const [q, setQ] = useState<MechanicalRequest>({
-    profiles: ["TANKING"],
-    min_band: "MODERATE",
-    impact: "ANY",
-    role: "ALL",
-    stage: "MAX",
-    layer: null,
-    release_period: null,
-    benchmark: "FULL_CATALOGUE",
-    atk_def_reference: "CURRENT",
-    match_count: null,
-  });
+  const [q, setQ] = useState<MechanicalRequest>(
+    props.session.mechanical ?? {
+      profiles: ["TANKING"],
+      min_band: "MODERATE",
+      impact: "ANY",
+      role: "ALL",
+      stage: "MAX",
+      layer: null,
+      release_period: null,
+      benchmark: "FULL_CATALOGUE",
+      atk_def_reference: "CURRENT",
+      match_count: null,
+    },
+  );
   const [response, setResponse] = useState<MechanicalResponse>();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -783,16 +786,15 @@ export function MechanicalDiscovery(
     };
   }, [selected, q]);
   function update(patch: Partial<MechanicalRequest>) {
-    setQ((prev) => {
-      const next = { ...prev, ...patch };
-      // Mechanical Impact has one visible minimum for every selected profile.
-      delete next.profile_minimums;
-      if (patch.profiles) delete next.include_unclassified;
-      const count = mechanicalRequirementCount(next);
-      if (next.match_count != null && next.match_count >= count)
-        next.match_count = null;
-      return next;
-    });
+    const next = { ...q, ...patch };
+    // Mechanical Impact has one visible minimum for every selected profile.
+    delete next.profile_minimums;
+    if (patch.profiles) delete next.include_unclassified;
+    const count = mechanicalRequirementCount(next);
+    if (next.match_count != null && next.match_count >= count)
+      next.match_count = null;
+    props.update({ mechanical: next });
+    setQ(next);
   }
   function changePage(p: number) {
     setPage(p);
@@ -819,8 +821,8 @@ export function MechanicalDiscovery(
     >
       <header className="dsc-header">
         <div>
-          <span className="eyebrow">Mechanical Impact</span>
-          <h2>Guided Discovery</h2>
+          <span className="eyebrow">{x("Ninjas", "Ninjas")}</span>
+          <h2>{x("Guided Discovery", "Descubrimiento guiado")}</h2>
         </div>
         <p className="muted gd-intro">
           Every selected contribution must be present in a coherent setup. Match
@@ -829,6 +831,12 @@ export function MechanicalDiscovery(
         </p>
       </header>
       <div className="dsc-toolbar mechanical-toolbar">
+        <button
+          className="gd-link"
+          onClick={() => props.onAdvancedFilters("Ninjas")}
+        >
+          {x("Advanced Filters →", "Filtros avanzados →")}
+        </button>
         <div className="dsc-toolbar-row">
           <fieldset className="gd-profiles">
             <legend>Profiles · all contributions required</legend>

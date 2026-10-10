@@ -1,102 +1,73 @@
-import { useEffect, useState, type ComponentProps } from "react";
-import { GuidedDiscovery } from "./GuidedDiscovery";
+import { useState, type ComponentProps } from "react";
+import type { GuidedDiscovery } from "./GuidedDiscovery";
 import { MechanicalDiscovery } from "./MechanicalDiscovery";
-import { controlText } from "./ControlDiscovery";
+import { GearDiscovery } from "./GearDiscovery";
+import { MechanicalBand } from "./MechanicalBand";
+import { controlText as x } from "./ControlDiscovery";
 
 export function DiscoveryEvaluation(
   props: ComponentProps<typeof GuidedDiscovery>,
 ) {
-  const [model, setModel] = useState("MECHANICAL");
-  const ninja = props.session.kind === "NINJA";
-  const [visitedNinjas, setVisitedNinjas] = useState(ninja);
-  useEffect(() => {
-    if (ninja) setVisitedNinjas(true);
-  }, [ninja]);
+  const kind = props.session.kind;
+  const [visited, setVisited] = useState([kind]);
+  function show(next: typeof kind) {
+    setVisited((old) => (old.includes(next) ? old : [...old, next]));
+    props.update({ kind: next, page: 0, selected: null });
+  }
   return (
     <div className="mechanical-review">
       <div className="discovery-navigation">
         <fieldset className="gd-choice">
-          <legend>Show</legend>
+          <legend>{x("Show", "Mostrar")}</legend>
           <div
             className="gd-segmented"
             role="radiogroup"
-            aria-label="Entity kind"
+            aria-label={x("Entity kind", "Tipo de entidad")}
           >
-            {(["NINJA", "EQUIPMENT", "ACCESSORY"] as const).map((kind) => (
+            {(["NINJA", "EQUIPMENT", "ACCESSORY"] as const).map((k) => (
               <button
-                key={kind}
+                key={k}
                 type="button"
                 role="radio"
-                aria-checked={props.session.kind === kind}
-                onClick={() => props.update({ kind, page: 0, selected: null })}
+                aria-checked={kind === k}
+                onClick={() => show(k)}
               >
-                {kind === "NINJA"
+                {k === "NINJA"
                   ? "Ninjas"
-                  : kind === "EQUIPMENT"
-                    ? "Equipment"
-                    : "Accessories"}
+                  : k === "EQUIPMENT"
+                    ? x("Equipment", "Equipos")
+                    : x("Accessories", "Accesorios")}
               </button>
             ))}
           </div>
         </fieldset>
-        <fieldset className="gd-choice">
-          <legend>Evaluation</legend>
-          <div className="gd-segmented">
-            <button
-              type="button"
-              disabled={!ninja}
-              aria-pressed={ninja && model === "MECHANICAL"}
-              onClick={() => setModel("MECHANICAL")}
-            >
-              Mechanical Impact
-            </button>
-            <button
-              type="button"
-              aria-pressed={!ninja || model === "CURRENT"}
-              onClick={() => {
-                if (ninja) setModel("CURRENT");
-              }}
-            >
-              Current Profiles
-            </button>
-          </div>
-        </fieldset>
-        <p className="muted discovery-model-note">
-          {ninja
-            ? controlText(
-                "Mechanical Impact: five independent profiles. CC bands use adaptive MAX catalogue references.",
-                "Mechanical Impact: cinco perfiles independientes. Las bandas de CC utilizan referencias adaptativas del catálogo MAX.",
-              )
-            : "Equipment and Accessories use Current Profiles. Your Ninja evaluation and filters are retained."}
-        </p>
       </div>
       <div
         className="discovery-band-legend"
-        aria-label="Band order, lowest to highest"
+        aria-label={x(
+          "Band order, lowest to highest",
+          "Valoraciones, de menor a mayor",
+        )}
       >
-        <small>Band order:</small>
+        <small>{x("Band order:", "Valoraciones:")}</small>
         {(
-          ["Minor", "Moderate", "High", "Very High", "Exceptional"] as const
-        ).map((band, i) => (
-          <span
-            key={band}
-            className={`gd-band gd-band-${band.toLowerCase().replace(" ", "_")}`}
-            title={`${i + 1} of 5 — ${band}`}
-          >
-            {i + 1} · {band}
-          </span>
+          ["MINOR", "MODERATE", "HIGH", "VERY_HIGH", "EXCEPTIONAL"] as const
+        ).map((b) => (
+          <MechanicalBand key={b} band={b} />
         ))}
       </div>
-      {(visitedNinjas || ninja) && (
-        <div
-          className="mechanical-content"
-          hidden={!ninja || model !== "MECHANICAL"}
-        >
+      {(visited.includes("NINJA") || kind === "NINJA") && (
+        <div className="mechanical-content" hidden={kind !== "NINJA"}>
           <MechanicalDiscovery {...props} />
         </div>
       )}
-      {(!ninja || model === "CURRENT") && (
-        <GuidedDiscovery {...props} hideKind />
+      {(["EQUIPMENT", "ACCESSORY"] as const).map(
+        (k) =>
+          (visited.includes(k) || kind === k) && (
+            <div className="mechanical-content" hidden={kind !== k} key={k}>
+              <GearDiscovery {...props} kind={k} active={kind === k} />
+            </div>
+          ),
       )}
     </div>
   );

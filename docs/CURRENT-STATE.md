@@ -1,5 +1,12 @@
 # Current state — start here
 
+**2026-10-10: unified Guided Discovery for complete sets manually accepted and closed.**
+Ninjas retain their existing evaluation; Equipment and Accessories use complete sets
+at maximum recorded refinement, state-application filters and the shared band legend.
+Weaken Enemy Attack totals count toward tanking; ATK/DEF magnitude guards and the
+geometric tie-break place Flamvell and Yaksa above Sand Burial in that layer.
+See [implementation and validation](reports/2026-10-10-guided-discovery-complete-sets.md). Earlier EN/ES work stays separate.
+
 **2026-10-10: all 104 status/help entries are searchable and editable; manually accepted and closed.**
 Help-only originals such as Attack Reduction now appear in GDM; edits keep their
 existing identity and image without inferred mechanics. Native search/edit/restart

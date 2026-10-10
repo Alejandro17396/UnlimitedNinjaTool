@@ -302,6 +302,25 @@ beforeEach(() => {
   mockInvoke.mockImplementation(async (command, args) => {
     const a = args as Record<string, unknown> | undefined;
     if (command === "get_strategic_discovery_options") return options;
+    if (command === "discover_mechanical_impact")
+      return {
+        total: 0,
+        evaluated: 81,
+        cards: [],
+        release_years: [],
+        omitted_current: [],
+        order_note: "Stable order",
+        scope: {
+          eligible_ninjas: 81,
+          unknown_dates_excluded: 0,
+          benchmark: "FULL_CATALOGUE",
+          reference_ninjas: 81,
+          release_period: null,
+          reference_period: null,
+          atk_def_reference: "CURRENT",
+          reference_build_ms: 0,
+        },
+      };
     if (command === "discover_strategic_profiles") {
       const request = a!.request as DiscoveryRequest;
       requests.push(request);
@@ -647,25 +666,22 @@ describe("Guided Discovery in the application", () => {
     await user.click(
       await screen.findByRole("button", { name: /Try Guided Discovery/ }),
     );
-    await user.click(screen.getByRole("button", { name: "Current Profiles" }));
     expect(
       await screen.findByRole("heading", { name: "Guided Discovery" }),
     ).toBeVisible();
-    await user.click(screen.getByRole("button", { name: /Tanking/ }));
-    await screen.findByText("Hashirama-Madara");
+    await user.selectOptions(screen.getByLabelText("Layer"), "DR_AIR");
     await user.click(
-      screen.getByRole("button", { name: /Use Advanced filters/ }),
+      screen.getByRole("button", { name: /Advanced Filters →/ }),
     );
     expect(
       await screen.findByRole("button", { name: "Advanced filters" }),
     ).toBeVisible();
-    // The discovery state survives navigation (no new query).
+    // The discovery filters survive leaving and remounting the view.
     const before = requests.length;
     await user.click(
       within(library).getByRole("button", { name: /Guided Discovery/ }),
     );
-    await user.click(screen.getByRole("button", { name: "Current Profiles" }));
-    expect(await screen.findByText("Hashirama-Madara")).toBeVisible();
+    expect(screen.getByLabelText("Layer")).toHaveValue("DR_AIR");
     expect(requests.length).toBe(before);
     expect(
       within(library).getByRole("button", { name: /Collections/ }),
