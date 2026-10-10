@@ -75,11 +75,58 @@ fn custom(s: &StatusDefinition) -> bool {
     s.id.starts_with(CUSTOM_PREFIX) && s.help.is_some()
 }
 
+/// Help-only originals are exposed without changing the stored mechanics registry on reads.
+/// Their existing help identity is persisted only when the user applies an edit.
+fn unregistered_help(stats: &StatCatalogue) -> Vec<StatusDefinition> {
+    let represented: BTreeSet<_> = stats.statuses.iter().map(|s| help_id(&s.id)).collect();
+    let help: Value = serde_json::from_str(BUILTIN_HELP).expect("embedded status help");
+    help["definitions"]
+        .as_array()
+        .expect("embedded definitions")
+        .iter()
+        .filter(|h| !represented.contains(h["id"].as_str().expect("help identity")))
+        .map(|h| StatusDefinition {
+            id: h["id"].as_str().expect("help identity").into(),
+            display_name: h["name"].as_str().expect("help name").into(),
+            aliases: h["aliases"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .filter_map(Value::as_str)
+                .map(str::to_owned)
+                .collect(),
+            removal_policy: Some(match h["removal"].as_str() {
+                Some(
+                    "Can be cleansed."
+                    | "Can be cleansed unless the applying source explicitly states otherwise.",
+                ) => RemovalPolicy::Cleansable,
+                Some("Cannot be cleansed.") => RemovalPolicy::Uncleansable,
+                _ => RemovalPolicy::Special,
+            }),
+            default_magnitude: h["defaultMagnitude"].as_f64(),
+            mechanics: vec![],
+            control_function: None,
+            help: None,
+        })
+        .collect()
+}
+
+fn editable_status(stats: &StatCatalogue, id: &str) -> Option<StatusDefinition> {
+    stats
+        .statuses
+        .iter()
+        .find(|s| s.id == id)
+        .cloned()
+        .or_else(|| unregistered_help(stats).into_iter().find(|s| s.id == id))
+}
+
 pub fn list(stored: &StoredCatalogue) -> AppResult<Vec<StatusEntry>> {
     let stats = crate::mechanics::parse_stats(&stored.stats_json)?;
+    let help_only = unregistered_help(&stats);
     let mut entries: Vec<_> = stats
         .statuses
         .iter()
+        .chain(help_only.iter())
         .map(|s| {
             let builtin = builtin_help(&s.id);
             let mut aliases = s.aliases.clone();
@@ -206,12 +253,8 @@ fn read(stored: &StoredCatalogue, revision: u64) -> Result<StatCatalogue, WriteR
 }
 
 fn ensure_custom(stats: &StatCatalogue, id: &str) -> Result<(), WriteRefusal> {
-    let s = stats
-        .statuses
-        .iter()
-        .find(|s| s.id == id)
-        .ok_or_else(|| refusal("NOT_FOUND", "Status not found"))?;
-    if !custom(s) {
+    let s = editable_status(stats, id).ok_or_else(|| refusal("NOT_FOUND", "Status not found"))?;
+    if !custom(&s) {
         return Err(refusal(
             "STATUS_READ_ONLY",
             "Original statuses cannot be deleted",
@@ -319,7 +362,7 @@ fn normalized_name(name: &str) -> String {
 pub fn plan_save(draft: &StatusDraft, stored: &StoredCatalogue) -> Result<WritePlan, WriteRefusal> {
     let mut stats = read(stored, draft.base_revision)?;
     let operation = if let Some(target) = &draft.target_id {
-        if !stats.statuses.iter().any(|s| &s.id == target) {
+        if editable_status(&stats, target).is_none() {
             return Err(refusal("NOT_FOUND", "Status not found"));
         }
         if target != &draft.id {
@@ -463,15 +506,11 @@ fn referenced(value: &Value, s: &StatusDefinition) -> bool {
 }
 pub fn references(stored: &StoredCatalogue, id: &str) -> AppResult<Vec<StatusReferenceEntry>> {
     let stats = crate::mechanics::parse_stats(&stored.stats_json)?;
-    let s = stats
-        .statuses
-        .iter()
-        .find(|s| s.id == id)
-        .ok_or("Status not found")?;
+    let s = editable_status(&stats, id).ok_or("Status not found")?;
     let mut out = vec![];
     for doc in &stored.documents {
         let value: Value = serde_json::from_str(doc)?;
-        if referenced(&value, s) {
+        if referenced(&value, &s) {
             out.push(StatusReferenceEntry {
                 id: value["id"].as_str().unwrap_or_default().into(),
                 name: value["name"].as_str().unwrap_or_default().into(),

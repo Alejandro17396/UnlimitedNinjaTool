@@ -128,6 +128,113 @@ fn original_draft(s: &StoredCatalogue, id: &str) -> StatusDraft {
 }
 
 #[test]
+fn help_only_originals_are_visible_editable_and_keep_one_identity() {
+    let s = stored();
+    let before = mechanics::parse_stats(&s.stats_json).unwrap();
+    let entries = list(&s).unwrap();
+    let help: Value = serde_json::from_str(include_str!(
+        "../../../frontend/src/status-help/catalogue.json"
+    ))
+    .unwrap();
+    let bindings: Value = serde_json::from_str(include_str!(
+        "../../../frontend/src/status-help/cc-mechanics.json"
+    ))
+    .unwrap();
+    for h in help["definitions"].as_array().unwrap() {
+        assert_eq!(
+            entries
+                .iter()
+                .filter(|e| {
+                    bindings[&e.id]["help_id"].as_str().unwrap_or(&e.id)
+                        == h["id"].as_str().unwrap()
+                })
+                .count(),
+            1,
+            "{}",
+            h["id"]
+        );
+    }
+    for e in entries.iter().filter(|e| before.status(&e.id).is_none()) {
+        assert!(!e.custom && !e.edited);
+        assert!(!e.description.is_empty());
+        references(&s, &e.id).unwrap();
+        assert_eq!(
+            plan_delete(&s, &e.id, s.revision).unwrap_err().code,
+            "STATUS_READ_ONLY"
+        );
+        let d = original_draft(&s, &e.id);
+        let p = plan_save(&d, &s).unwrap_or_else(|error| panic!("{}: {error:?}", e.id));
+        assert_eq!(p.operation, application::catalogue_apply::Operation::Edit);
+        let saved = StoredCatalogue::from(&p.catalogue);
+        assert_eq!(list(&saved).unwrap().len(), entries.len());
+        let definition = p.catalogue.snapshot().stats.status(&e.id).unwrap();
+        assert!(definition.mechanics.is_empty());
+        assert!(definition.control_function.is_none());
+        assert_eq!(
+            definition.help.as_ref().unwrap().builtin_icon,
+            e.builtin_icon
+        );
+        assert!(
+            draft_vocabulary(&saved)
+                .unwrap()
+                .statuses
+                .iter()
+                .any(|c| c.id == e.id)
+        );
+    }
+    assert_eq!(
+        mechanics::parse_stats(&s.stats_json)
+            .unwrap()
+            .statuses
+            .len(),
+        before.statuses.len()
+    );
+}
+
+#[test]
+fn edits_attack_reduction_instead_of_creating_a_conflicting_custom_copy() {
+    let s = stored();
+    let mut copy = draft();
+    copy.name = "Attack Reduction".into();
+    assert_eq!(
+        plan_save(&copy, &s).unwrap_err().code,
+        "STATUS_NAME_CONFLICT"
+    );
+    let mut d = original_draft(&s, "guide:attack-reduction");
+    d.name = "Attack Reduction".into();
+    d.aliases = vec!["Attack Reduction".into()];
+    d.default_magnitude = Some(20.0);
+    d.description = "Reduces Attack by {value}%.".into();
+    let saved = apply(&d, &s);
+    let mut again = original_draft(&saved, &d.id);
+    again.description = "Updated Attack Reduction: {value}%.".into();
+    let saved = apply(&again, &saved);
+    assert_eq!(
+        list(&saved)
+            .unwrap()
+            .iter()
+            .filter(|e| e.id == d.id)
+            .count(),
+        1
+    );
+    let stats = mechanics::parse_stats(&saved.stats_json).unwrap();
+    assert_eq!(stats.status(&d.id).unwrap().magnitude(None), Some(20.0));
+    assert_eq!(
+        stats.status(&d.id).unwrap().magnitude(Some(45.0)),
+        Some(45.0)
+    );
+    mechanics::validate_actions(
+        &json!({"type":"APPLY_STATUS", "status_id": d.id, "duration_rounds":2}),
+        Some(&stats.statuses),
+    )
+    .unwrap();
+    let mut forged = original_draft(&s, "guide:attack-reduction");
+    forged.id = "guide:unregistered".into();
+    forged.target_id = Some(forged.id.clone());
+    assert_eq!(plan_save(&forged, &s).unwrap_err().code, "NOT_FOUND");
+}
+
+#[test]
 fn every_original_can_be_edited_without_losing_its_rules_or_original_image() {
     let s = stored();
     let before = mechanics::parse_stats(&s.stats_json).unwrap();

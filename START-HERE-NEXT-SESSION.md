@@ -1,5 +1,10 @@
 # Start Here — Next Implementation Session
 
+**2026-10-10: all 104 status/help entries are searchable and editable.**
+Help-only originals such as Attack Reduction now appear in GDM; edits keep their
+existing identity and image without inferred mechanics. Native search/edit/restart
+verification passed. See the help-only status editing report for validation.
+
 **2026-10-10: editing original statuses enabled; manual user review pending.**
 Existing GDM states can now be edited with their current description/image preloaded.
 Status IDs remain immutable and original mechanics/control functions are preserved.

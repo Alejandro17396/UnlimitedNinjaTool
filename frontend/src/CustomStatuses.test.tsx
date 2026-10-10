@@ -166,6 +166,65 @@ function mockPanel() {
   vi.spyOn(statusManagementApi, "validate").mockResolvedValue(null);
 }
 
+it("finds the original Attack Reduction help entry and edits its existing identity", async () => {
+  mockPanel();
+  const original = getHelpDefinition("guide:attack-reduction")!;
+  vi.mocked(statusManagementApi.list).mockResolvedValue([
+    {
+      ...entry,
+      id: original.id,
+      name: original.name,
+      aliases: original.aliases,
+      description: original.description,
+      default_magnitude: null,
+      custom: false,
+      edited: false,
+      builtin_icon: original.icon,
+    },
+  ]);
+  vi.spyOn(statusManagementApi, "references").mockResolvedValue([]);
+  render(<Panel />);
+  const user = userEvent.setup();
+  await user.type(await screen.findByLabelText("Search statuses"), "Attack");
+  await user.click(screen.getByRole("button", { name: /^Attack reduction/ }));
+  await user.click(screen.getByRole("button", { name: "Edit status" }));
+  expect(screen.getByLabelText("Status ID")).toHaveValue(original.id);
+  expect(screen.getByLabelText("Status ID")).toHaveAttribute("readonly");
+  expect(screen.getByLabelText("Description", { exact: true })).toHaveValue(
+    original.description,
+  );
+  expect(screen.queryByRole("button", { name: "Delete status" })).toBeNull();
+  await user.type(screen.getByLabelText("Default strength (%)"), "20");
+  await user.clear(screen.getByLabelText("Description", { exact: true }));
+  await user.type(
+    screen.getByLabelText("Description", { exact: true }),
+    "Reduces Attack by ",
+  );
+  await user.click(
+    screen.getByRole("button", { name: "Insert strength placeholder" }),
+  );
+  await user.click(screen.getByRole("button", { name: "Validate status" }));
+  const d = vi.mocked(statusManagementApi.validate).mock.calls.at(-1)![0];
+  expect(d.target_id).toBe(original.id);
+  expect(d.id).toBe(original.id);
+  expect(d.builtin_icon).toBe(original.icon);
+  setCustomHelpDefinitions([
+    statusHelpDefinition({ ...entry, ...d, icon: null }),
+  ]);
+  expect(getHelpDefinition(original.id)?.recognition).toBe(
+    original.recognition,
+  );
+  for (const magnitude of [undefined, 45, 0]) {
+    expect(
+      explainStatus(
+        recognizeStatuses("Attack reduction", {
+          reference: { status_id: original.id, magnitude },
+        })[0],
+      ).description,
+    ).toContain(`${magnitude ?? 20}%`);
+  }
+});
+
 it("requires editing and validation before applying and shows a percentage preview", async () => {
   mockPanel();
   const save = vi.spyOn(statusManagementApi, "save").mockResolvedValue({

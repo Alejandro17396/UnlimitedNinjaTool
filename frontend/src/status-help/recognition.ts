@@ -111,6 +111,7 @@ export function setCustomHelpDefinitions(definitions: HelpDefinition[]) {
             ...base,
             ...override,
             id: base.id,
+            recognition: base.recognition,
             defaultMagnitude:
               override.defaultMagnitude ?? base.defaultMagnitude,
             partialDescription:

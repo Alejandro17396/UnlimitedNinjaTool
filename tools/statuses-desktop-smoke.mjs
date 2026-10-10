@@ -104,6 +104,120 @@ const invoke = (page, command, args = {}) =>
   );
 
 test(
+  "help-only originals: search and edit Attack Reduction, then reopen it",
+  { timeout: 180_000 },
+  async () => {
+    const data = join(suite, "help-only-profile");
+    let app = await start(data, "help-only-states");
+    try {
+      let page = app.page;
+      const beforeUserData = await readFile(join(data, "user-data.sqlite"));
+      const before = await invoke(page, "list_game_data_statuses");
+      const original = before.find((e) => e.id === "guide:attack-reduction");
+      assert.ok(original && !original.custom && !original.edited);
+      assert.ok(original.builtin_icon);
+      await page
+        .getByRole("button", { name: "Manage Game Data", exact: true })
+        .click();
+      await page
+        .getByRole("button", { name: "Enable data editing", exact: true })
+        .click();
+      await page
+        .getByRole("button", {
+          name: "I understand, enable data editing",
+          exact: true,
+        })
+        .click();
+      await page.getByRole("tab", { name: "Statuses", exact: true }).click();
+      await page.getByLabel("Search statuses", { exact: true }).fill("Attack");
+      await page
+        .locator(".gdm-status-list")
+        .getByRole("button", { name: /^Attack reduction/ })
+        .click();
+      assert.equal(
+        await page
+          .getByRole("button", { name: "Delete status", exact: true })
+          .count(),
+        0,
+      );
+      await page
+        .getByRole("button", { name: "Edit status", exact: true })
+        .click();
+      await expect(page.getByLabel("Status ID", { exact: true })).toHaveValue(
+        original.id,
+      );
+      await expect(
+        page.getByLabel("Status ID", { exact: true }),
+      ).toHaveAttribute("readonly", "");
+      await expect(
+        page.getByRole("textbox", { name: "Description", exact: true }),
+      ).toHaveValue(original.description);
+      await page
+        .getByLabel("Status name", { exact: true })
+        .fill("Attack Reduction");
+      await page
+        .getByRole("textbox", { name: "Aliases (one per line)", exact: true })
+        .fill("Attack Reduction");
+      await page.getByLabel("Default strength (%)", { exact: true }).fill("20");
+      await page
+        .getByRole("textbox", { name: "Description", exact: true })
+        .fill("Reduces Attack by {value}%.");
+      await page
+        .getByRole("button", { name: "Validate status", exact: true })
+        .click();
+      await page
+        .getByRole("button", { name: "Apply status", exact: true })
+        .click();
+      await page
+        .getByRole("alertdialog")
+        .getByRole("button", { name: "Apply status", exact: true })
+        .click();
+      await expect(page.getByTestId("write-success")).toBeVisible();
+      await app.close();
+      app = await start(data, "help-only-states");
+      page = app.page;
+      const after = await invoke(page, "list_game_data_statuses");
+      const edited = after.find((e) => e.id === original.id);
+      assert.equal(after.length, before.length);
+      assert.equal(after.filter((e) => e.id === original.id).length, 1);
+      assert.equal(edited.edited, true);
+      assert.equal(edited.custom, false);
+      assert.equal(edited.builtin_icon, original.builtin_icon);
+      assert.equal(edited.default_magnitude, 20);
+      await page
+        .getByRole("button", { name: "Manage Game Data", exact: true })
+        .click();
+      await page.getByRole("tab", { name: "Statuses", exact: true }).click();
+      await page.getByLabel("Search statuses", { exact: true }).fill("Attack");
+      await page
+        .locator(".gdm-status-list")
+        .getByRole("button", { name: /^Attack Reduction/ })
+        .click();
+      const preview = page.getByRole("complementary", { name: "Help preview" });
+      await expect(preview).toContainText("Reduces Attack by 20%.");
+      await expect
+        .poll(() => preview.locator("img").evaluate((img) => img.naturalWidth))
+        .toBeGreaterThan(0);
+      await page.screenshot({
+        path: join(suite, "attack-reduction-edited.png"),
+        fullPage: true,
+      });
+      await writeFile(
+        join(suite, "help-only-verification.json"),
+        JSON.stringify({ original, edited, entries: after.length }, null, 2),
+      );
+      assert.deepEqual(
+        await readFile(join(data, "user-data.sqlite")),
+        beforeUserData,
+      );
+      assert.deepEqual(app.errors, []);
+    } finally {
+      await app.close();
+    }
+  },
+);
+
+test(
   "edit a bundled state without creating a new state, retain rules/image and restore",
   { timeout: 180_000 },
   async () => {
