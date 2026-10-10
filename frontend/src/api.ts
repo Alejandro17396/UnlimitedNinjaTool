@@ -473,6 +473,7 @@ export interface GeneratorPageRequest {
   /** Counted from 1. */
   page: number;
   limit?: number;
+  progress?: import("./generatorSearch").GeneratorProgress;
 }
 export interface GeneratedLoadout {
   /** Exactly one selection per slot; copying it copies exactly this. */
@@ -610,6 +611,10 @@ export interface VariantsPage {
   stats: SearchStatsDto;
 }
 export const equipmentGeneratorApi = {
+  advance: (request: { session: string; resume?: boolean }) =>
+    invoke<GeneratorPage>("advance_equipment_search", { request }),
+  cancel: (request: { session: string }) =>
+    invoke<GeneratorPage>("cancel_equipment_search", { request }),
   options: (source?: CandidateSource) =>
     invoke<GeneratorOptions>("get_equipment_generator_options", {
       source: source ?? null,
@@ -852,6 +857,7 @@ export interface AccessorySearchStats {
 }
 /** One page of the Structural Combinations of a search session (M9.2); the total is known from the first answer. */
 export interface AccessoryGeneratorPage {
+  progress?: import("./generatorSearch").GeneratorProgress;
   /** Opaque identifier of the Rust session the page came from. */
   session: string;
   page: number;
@@ -899,6 +905,10 @@ export const accessoryGeneratorApi = {
     invoke<AccessoryGeneratorPage>("start_accessory_search", { request }),
   page: (request: AccessoryPageRequest) =>
     invoke<AccessoryGeneratorPage>("get_accessory_search_page", { request }),
+  advance: (request: { session: string; resume?: boolean }) =>
+    invoke<AccessoryGeneratorPage>("advance_accessory_search", { request }),
+  cancel: (request: { session: string }) =>
+    invoke<AccessoryGeneratorPage>("cancel_accessory_search", { request }),
   variants: (request: AccessoryVariantsRequest) =>
     invoke<AccessoryVariantsPage>("list_accessory_profile_variants", {
       request,

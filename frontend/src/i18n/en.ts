@@ -652,6 +652,27 @@ export const en = {
   egResults: "Generated combinations",
   egShowingFor: "Showing combinations where {query}.",
   egSearching: "Searching…",
+  gsProgressLabel: "Search progress",
+  gsProgress: "{complete} of {total} search blocks completed",
+  gsRunning: "Search in progress",
+  gsCancelled: "Search cancelled · partial results",
+  gsIncomplete: "Incomplete search · resource limit or calculation error",
+  gsOrdering: "All search blocks completed. Calculating the final order…",
+  gsPartialResults:
+    "These are the combinations found so far. More may appear; totals are not final.",
+  gsFinalOrderApplied:
+    "Search complete: final ordering has been applied and the view has returned to page 1.",
+  gsOrderPending:
+    "Browse the combinations found so far in discovery order. Final ordering will be applied when the search completes.",
+  gsIncompleteResults:
+    "The search stopped. Only the combinations found are shown; missing results cannot be ruled out.",
+  gsOrderIncomplete:
+    "Pages cover the combinations found. Their global order is not final; generate again with fewer candidates or narrower criteria.",
+  gsCombinationsFoundOne: "1 structural combination found so far",
+  gsCombinationsFound: "{count} structural combinations found so far",
+  gsCancel: "Cancel search",
+  gsResume: "Resume search",
+  gsResumeNote: "Progress is retained. Resume continues the same calculation.",
   egLoadingDetails: "Loading combination details…",
   egFoundAll: "The whole pool was searched.",
   gsCombinationsOne: "1 Structural Combination",

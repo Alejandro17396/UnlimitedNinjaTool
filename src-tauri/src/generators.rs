@@ -318,7 +318,7 @@ pub async fn start_equipment_search(
                 equipment::resolve_source(&snapshot, repository, &request.source)
             })?,
         };
-        equipment::start_search(&generators.0.equipment, &snapshot, pool, &request)
+        equipment::start_progressive(&generators.0.equipment, &snapshot, pool, &request)
             .map_err(ApiError::from_generator)
     })
     .await
@@ -332,7 +332,7 @@ pub async fn get_equipment_search_page(
     let (catalogue, generators) = (catalogue.inner().clone(), generators.inner().clone());
     heavy(move || {
         let snapshot = generators.snapshot(&catalogue)?;
-        equipment::search_page(&generators.0.equipment, &snapshot, &request)
+        equipment::progressive_page(&generators.0.equipment, &snapshot, &request)
             .map_err(ApiError::from_generator)
     })
     .await
@@ -395,7 +395,7 @@ pub async fn start_accessory_search(
                 accessory::resolve_source(&snapshot, repository, &request.source)
             })?,
         };
-        accessory::start_search(&generators.0.accessory, &snapshot, pool, &request)
+        accessory::start_progressive(&generators.0.accessory, &snapshot, pool, &request)
             .map_err(ApiError::from_generator)
     })
     .await
@@ -409,10 +409,46 @@ pub async fn get_accessory_search_page(
     let (catalogue, generators) = (catalogue.inner().clone(), generators.inner().clone());
     heavy(move || {
         let snapshot = generators.snapshot(&catalogue)?;
-        accessory::search_page(&generators.0.accessory, &snapshot, &request)
+        accessory::progressive_page(&generators.0.accessory, &snapshot, &request)
             .map_err(ApiError::from_generator)
     })
     .await
+}
+#[tauri::command]
+pub async fn advance_equipment_search(
+    generators: tauri::State<'_, GeneratorState>,
+    request: equipment::BatchRequest,
+) -> Result<equipment::SearchPageDto, ApiError> {
+    let g = generators.inner().clone();
+    heavy(move || equipment::advance(&g.0.equipment, request).map_err(ApiError::from_generator))
+        .await
+}
+#[tauri::command]
+pub async fn cancel_equipment_search(
+    generators: tauri::State<'_, GeneratorState>,
+    request: equipment::CancelRequest,
+) -> Result<equipment::SearchPageDto, ApiError> {
+    let g = generators.inner().clone();
+    heavy(move || equipment::cancel(&g.0.equipment, request).map_err(ApiError::from_generator))
+        .await
+}
+#[tauri::command]
+pub async fn advance_accessory_search(
+    generators: tauri::State<'_, GeneratorState>,
+    request: accessory::BatchRequest,
+) -> Result<accessory::SearchPageDto, ApiError> {
+    let g = generators.inner().clone();
+    heavy(move || accessory::advance(&g.0.accessory, request).map_err(ApiError::from_generator))
+        .await
+}
+#[tauri::command]
+pub async fn cancel_accessory_search(
+    generators: tauri::State<'_, GeneratorState>,
+    request: accessory::CancelRequest,
+) -> Result<accessory::SearchPageDto, ApiError> {
+    let g = generators.inner().clone();
+    heavy(move || accessory::cancel(&g.0.accessory, request).map_err(ApiError::from_generator))
+        .await
 }
 #[tauri::command]
 pub async fn list_accessory_profile_variants(

@@ -142,6 +142,23 @@ const messages: Record<string, string> = {
   "The search session was replaced or closed":
     "La sesión de búsqueda se sustituyó o se cerró",
   "The search session was closed": "Se cerró la sesión de búsqueda",
+  "This accessory search expired; generate again":
+    "Esta búsqueda de accesorios ha caducado; vuelve a generar",
+  "This search has no continuation": "Esta búsqueda no se puede reanudar",
+  "The accessory search reached its partition-state resource limit; remaining combinations are not certified":
+    "La búsqueda de accesorios alcanzó el límite de estados conservados por partición; las combinaciones restantes no están certificadas",
+  "The accessory search reached its retained-result resource limit; remaining combinations are not certified":
+    "La búsqueda de accesorios alcanzó el límite de resultados conservados; las combinaciones restantes no están certificadas",
+  "The accessory search reached its ordering-vector resource limit; remaining combinations are not certified":
+    "La búsqueda de accesorios alcanzó el límite de valores de ordenación conservados; las combinaciones restantes no están certificadas",
+  "This equipment search expired; generate again":
+    "Esta búsqueda de equipos ha caducado; vuelve a generar",
+  "The equipment search reached its partition-state resource limit; remaining combinations are not certified":
+    "La búsqueda de equipos alcanzó el límite de estados conservados por partición; las combinaciones restantes no están certificadas",
+  "The equipment search reached its retained-result resource limit; remaining combinations are not certified":
+    "La búsqueda de equipos alcanzó el límite de resultados conservados; las combinaciones restantes no están certificadas",
+  "The equipment search reached its ordering-vector resource limit; remaining combinations are not certified":
+    "La búsqueda de equipos alcanzó el límite de valores de ordenación conservados; las combinaciones restantes no están certificadas",
   "The order needs more work than the ranking may do":
     "La ordenación necesita más trabajo del permitido",
   "This order needs more work than a search may do over these candidates, so the results keep the default order. Try fewer or simpler values (percentages cost far less than flat piece stats).":

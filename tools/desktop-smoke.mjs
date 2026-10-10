@@ -772,9 +772,15 @@ test(
         ],
         compositions: [[6]],
       };
-      const eq = await ipc("start_equipment_search", {
+      let eq = await ipc("start_equipment_search", {
         request: { query: eqQuery, source, limit: 10 },
       });
+      while (eq.progress?.status === "RUNNING") {
+        eq = await ipc("advance_equipment_search", {
+          request: { session: eq.session },
+        });
+      }
+      assert.equal(eq.progress?.status, "COMPLETE");
       assert.ok(eq.combinations.length > 0);
       const accessories = await ipc("create_collection", {
         domain: "ACCESSORY",
@@ -800,13 +806,19 @@ test(
         source: "SET_BONUSES",
         relevance: "ANY_VALID",
       };
-      const acc = await ipc("start_accessory_search", {
+      let acc = await ipc("start_accessory_search", {
         request: {
           query: accQuery,
           source: { type: "COLLECTION", id: accessories.id },
           limit: 10,
         },
       });
+      while (acc.progress?.status === "RUNNING") {
+        acc = await ipc("advance_accessory_search", {
+          request: { session: acc.session },
+        });
+      }
+      assert.equal(acc.progress?.status, "COMPLETE");
       assert.ok(acc.combinations.length > 0);
       const ninjas = await ipc("create_collection", {
         domain: "NINJA",
@@ -816,7 +828,7 @@ test(
         id: ninjas.id,
         member: { content_id: "ninja:natsu_dragneel" },
       });
-      const ng = await ipc("start_ninja_search", {
+      let ng = await ipc("start_ninja_search", {
         request: {
           query: {
             ninjas: {
@@ -837,6 +849,11 @@ test(
           },
         },
       });
+      while (ng.progress.status === "RUNNING") {
+        ng = await ipc("advance_ninja_search", {
+          request: { session_id: ng.session_id },
+        });
+      }
       assert.deepEqual(ng.sources.ninja_ids, ["ninja:natsu_dragneel"]);
 
       await ipc("rename_collection", { id: equipment.id, name: "Renamed" });
@@ -852,12 +869,27 @@ test(
       );
       for (const id of [equipment.id, accessories.id, ninjas.id])
         await ipc("delete_collection", { id });
-      // Live pages and deliberately expired sessions both retain the original candidate universe.
+      // Live pages retain the frozen universe. Lost continuations require Generate again.
       for (const [domain, first, query] of [
         ["equipment", eq, eqQuery],
         ["accessory", acc, accQuery],
       ]) {
         for (const session of [first.session, "expired-smoke"]) {
+          if (session === "expired-smoke") {
+            await assert.rejects(
+              ipc(`get_${domain}_search_page`, {
+                request: {
+                  query,
+                  pool: first.pool.frozen,
+                  session,
+                  page: 1,
+                  limit: 10,
+                },
+              }),
+              (error) => error.code === "INVALID_CURSOR",
+            );
+            continue;
+          }
           const rebuilt = await ipc(`get_${domain}_search_page`, {
             request: {
               query,

@@ -39,7 +39,11 @@ use engine::{
 };
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
+mod progressive;
+pub use progressive::{
+    BatchRequest, CancelRequest, advance, cancel, progressive_page, start_progressive,
+};
 
 /// Results a page holds when the request does not say, and the most it may ask for.
 pub const PAGE_SIZE: usize = 20;
@@ -475,6 +479,8 @@ pub struct EquipmentSearch {
     pool: Vec<EquipmentSelection>,
     resolved: ResolvedPoolDto,
     ranking: StructuralRanking,
+    runtime: Option<Mutex<progressive::Runtime>>,
+    cancellation: Option<engine::generator_execution::Cancellation>,
 }
 impl EquipmentSearch {
     /// Ranks the query over the whole catalogue: the one expensive step of a search.
@@ -574,6 +580,8 @@ impl EquipmentSearch {
             pool,
             resolved,
             ranking,
+            runtime: None,
+            cancellation: None,
         })
     }
     /// The order the listing has (empty: the default one).
@@ -589,14 +597,19 @@ impl EquipmentSearch {
     }
     /// Structural Combinations in the ranking.
     pub fn total_combinations(&self) -> usize {
-        self.ranking.len()
+        self.runtime
+            .as_ref()
+            .map_or_else(|| self.ranking.len(), |r| r.lock().unwrap().ranking.len())
     }
     pub fn order_complete(&self) -> bool {
-        self.ranking.is_complete()
+        self.runtime.as_ref().map_or_else(
+            || self.ranking.is_complete(),
+            |r| r.lock().unwrap().ranking.is_complete(),
+        )
     }
     /// Bytes the ranking keeps (the part of a session that grows with the query).
     pub fn retained_bytes(&self) -> usize {
-        self.ranking.len() * StructuralRanking::bytes_per_entry()
+        self.total_combinations() * StructuralRanking::bytes_per_entry()
     }
     /// Expands one page from the ranking; `with_ranking_work` adds what the ranking cost to the
     /// stats (the first answer of a search).
@@ -608,6 +621,16 @@ impl EquipmentSearch {
         with_ranking_work: bool,
         started: std::time::Instant,
     ) -> AppResult<SearchPageDto> {
+        if let Some(runtime) = &self.runtime {
+            return progressive::page(
+                self,
+                &mut runtime.lock().unwrap(),
+                session,
+                page,
+                limit,
+                started,
+            );
+        }
         let total = self.ranking.len();
         let pages = page_count(total, limit);
         if page == 0 || (page > pages && page > 1) {
@@ -661,6 +684,7 @@ impl EquipmentSearch {
             page_count: pages,
             total_combinations: total,
             order_complete: self.ranking.is_complete(),
+            progress: None,
             order: self.order.clone(),
             combinations,
             counts,

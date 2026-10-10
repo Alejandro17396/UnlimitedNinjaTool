@@ -8,8 +8,9 @@
 //! keeps at most one session per Generator, the rule that the latest request wins, the gate that
 //! stops two rankings from running at once (each can need gigabytes for a moment), the opaque
 //! session identifiers and the page DTO both Generators answer with. Nothing here is persisted,
-//! cached between runs or kept as history. A session is an optimization, never a dependency: a
-//! page request that names a session that no longer exists is answered by ranking again.
+//! cached between runs or kept as history. Legacy synchronous pages may rebuild a lost ranking.
+//! A progressive continuation requires its live session: a lost worker cannot be silently
+//! reconstructed as if it still had the same progress.
 //!
 //! A session belongs to the catalogue revision it was built from (`CatalogueBound`). When the
 //! catalogue changes, `invalidate` drops the session, abandons the builds still running and
@@ -260,7 +261,8 @@ impl<S: CatalogueBound> SearchSlot<S> {
 }
 
 /// One page of Structural Combinations of a search session, in the ranking's listing order. The
-/// page number, size and count come from the ranking, which is known from the first answer on.
+/// page number, size and count come from the ranking. Progressive discovery rankings grow until
+/// completion, when global ordering replaces the provisional listing.
 #[derive(Debug, Serialize)]
 pub struct SearchPageDto<C, S> {
     /// Opaque identifier of the session this page was taken from; send it back with page requests.
@@ -271,12 +273,14 @@ pub struct SearchPageDto<C, S> {
     /// Pages the ranking makes (0 when it holds no combination).
     pub page_count: usize,
     /// Structural Combinations in the ranking. Exact when `order_complete`; otherwise only those the
-    /// search examined before its work limit, and others may be missing.
+    /// search has certified so far, and others may be missing.
     pub total_combinations: usize,
     /// The ranking examined the whole query, so the listing order covers every combination. When
-    /// false the search reached its work limit: combinations may be MISSING and the order shown is
-    /// partial, not proven.
+    /// false the search is pending or incomplete: combinations may be MISSING and the listing
+    /// uses provisional discovery order. `progress` distinguishes the states.
     pub order_complete: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub progress: Option<GeneratorProgressDto>,
     /// Whether the listing has the order the request asked for (see `OrderDto`).
     pub order: OrderDto,
     pub combinations: Vec<C>,
@@ -286,6 +290,26 @@ pub struct SearchPageDto<C, S> {
     /// stages). Every later request of the search sends `pool.frozen` back, so pages, variants and a
     /// rebuilt session never resolve a Collection again.
     pub pool: ResolvedPoolDto,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+pub enum GeneratorStatus {
+    Running,
+    Cancelled,
+    Complete,
+    Incomplete,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct GeneratorProgressDto {
+    pub status: GeneratorStatus,
+    pub phase: &'static str,
+    pub batches: u64,
+    pub completed_partitions: usize,
+    pub total_partitions: usize,
+    pub found_combinations: usize,
+    pub reason: Option<String>,
 }
 
 /// Pages of `page_size` that `total` entries make.

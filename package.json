@@ -6,6 +6,8 @@
   "scripts": {
     "format:check": "prettier --check frontend/src frontend/index.html frontend/*.json frontend/vite.config.ts tools/desktop-smoke.mjs package.json src-tauri/tauri.conf.json",
     "test:desktop": "node --test tools/desktop-smoke.mjs",
+    "test:generators-progressive": "node --test tools/accessory-progressive-ui-smoke.mjs",
+    "test:accessory-progressive": "node --test tools/accessory-progressive-ui-smoke.mjs",
     "dev": "vite --config frontend/vite.config.ts",
     "build": "tsc -p frontend/tsconfig.json && vite build --config frontend/vite.config.ts",
     "test": "vitest run --config frontend/vite.config.ts",

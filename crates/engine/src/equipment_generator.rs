@@ -78,6 +78,8 @@ use serde::Deserialize;
 use std::collections::HashMap;
 use std::hash::{BuildHasherDefault, Hasher};
 
+pub mod progressive;
+
 /// Criteria a query may combine (they index a `u32` mask).
 pub const MAX_CRITERIA: usize = 12;
 const DEPTH: usize = 6;
@@ -588,6 +590,7 @@ pub struct EquipmentSolver<'a> {
     /// What the solver was built from, to rebuild the M8 reference in tests.
     #[cfg_attr(not(feature = "reference"), allow(dead_code))]
     origin: (GeneratorQuery, Vec<EquipmentSelection>),
+    run: Option<progressive::Run>,
 }
 
 /// Every stat and contribution type a loadout can carry: piece stats and set bonuses of every
@@ -1271,6 +1274,7 @@ impl<'a> EquipmentSolver<'a> {
             #[cfg(feature = "reference")]
             rank_calls: std::sync::atomic::AtomicU64::new(0),
             origin: (query.clone(), pool.to_vec()),
+            run: None,
         })
     }
 
@@ -2414,11 +2418,24 @@ impl<'s, 'a> Dp<'s, 'a> {
         );
         self.stats.states_processed += 1;
         for depth in 0..DEPTH {
-            let transitions = self.transitions(depth, only_first);
+            let progressive_target = s.run.is_some() && target.is_some();
+            let transitions = if progressive_target {
+                target
+                    .unwrap()
+                    .iter()
+                    .enumerate()
+                    .filter(|(_, count)| **count > 0)
+                    .flat_map(|(set, _)| s.by_set[depth][set].iter().copied())
+                    .collect()
+            } else {
+                self.transitions(depth, only_first)
+            };
             // With wanted compositions every state is extended only by the classes of the sets
             // the composition still admits; the fixed first-slot candidate of a part is not
             // filtered (its composition is checked after placing, as before).
-            let filtered = !s.compositions.is_empty() && !(depth == 0 && only_first.is_some());
+            let filtered = !progressive_target
+                && !s.compositions.is_empty()
+                && !(depth == 0 && only_first.is_some());
             let mut admitted: Vec<Transition> = vec![];
             let mut next: Layer = Layer::default();
             for (key, payload) in &current {
@@ -2429,6 +2446,9 @@ impl<'s, 'a> Dp<'s, 'a> {
                 }
                 let list: &[Transition] = if filtered { &admitted } else { &transitions };
                 for &(class_index, mult, first) in list {
+                    if let Some(run) = &s.run {
+                        run.step(Some(&self.stats))?;
+                    }
                     self.used_transitions += 1;
                     self.stats.transitions_considered += 1;
                     if self.used_transitions > self.cap.transitions {
@@ -2575,6 +2595,9 @@ impl<'s, 'a> Dp<'s, 'a> {
         ranked: &mut FxMap<SKey, ([u16; DEPTH], [i64; ORDER_WIDTH])>,
     ) -> Solved<()> {
         for (key, payload) in finals {
+            if let Some(run) = &self.s.run {
+                run.step(Some(&self.stats))?;
+            }
             let eval = self.finish(key)?;
             let structure = self.s.skey_of_cells(&key.cells);
             if !self.wanted(&eval, &structure) {

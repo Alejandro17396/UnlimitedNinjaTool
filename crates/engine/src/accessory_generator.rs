@@ -85,6 +85,9 @@ use super::sort_order::{MAX_DIMS, ORDER_WIDTH, SortKey, SortPlan, SortValue};
 use super::*;
 use serde::Deserialize;
 use std::collections::HashMap;
+use std::{cell::RefCell, rc::Rc};
+
+pub mod progressive;
 
 /// Pair units and slots of a loadout.
 const UNITS: usize = ACCESSORY_PAIRS.len();
@@ -460,6 +463,7 @@ pub struct AccessorySolver<'a> {
     full_lo: Vec<Vec<f64>>,
     witness_exact: bool,
     rank_cap: WorkCap,
+    run: Option<progressive::Run>,
     profile_cap: WorkCap,
     empty_slots: Vec<AccessorySlot>,
     empty_pairs: Vec<AttributeFamily>,
@@ -566,6 +570,8 @@ struct PKey {
 #[derive(Clone, Copy)]
 enum Restrict {
     Nothing,
+    /// Disjoint ranking partitions: every stage of the first pair's set.
+    FirstSet(u16),
     /// One Structural Combination: the set of each unit.
     Sets([u16; UNITS]),
     /// One set of pair bonuses (what a Stage Profile fixes).
@@ -1131,6 +1137,7 @@ impl<'a> AccessorySolver<'a> {
             full_lo,
             witness_exact,
             rank_cap: RANK_CAP,
+            run: None,
             profile_cap: PROFILE_CAP,
             empty_slots,
             empty_pairs,
@@ -2157,6 +2164,10 @@ impl<'s, 'a> Dp<'s, 'a> {
         if fine || by_candidate {
             let list: Vec<u32> = match restrict {
                 Restrict::Nothing => (0..s.members[unit].len() as u32).collect(),
+                Restrict::FirstSet(set) if unit == 0 => {
+                    s.members_by_set[unit][usize::from(set)].clone()
+                }
+                Restrict::FirstSet(_) => (0..s.members[unit].len() as u32).collect(),
                 Restrict::Sets(sets) => s.members_by_set[unit][usize::from(sets[unit])].clone(),
                 Restrict::Outcomes(outs) => s.members_by_out[unit]
                     .get(&outs[unit])
@@ -2170,6 +2181,11 @@ impl<'s, 'a> Dp<'s, 'a> {
         } else {
             match restrict {
                 Restrict::Nothing => s.classes[unit].iter().collect(),
+                Restrict::FirstSet(set) if unit == 0 => s.classes_by_set[unit][usize::from(set)]
+                    .iter()
+                    .map(|i| &s.classes[unit][*i as usize])
+                    .collect(),
+                Restrict::FirstSet(_) => s.classes[unit].iter().collect(),
                 Restrict::Sets(sets) => s.classes_by_set[unit][usize::from(sets[unit])]
                     .iter()
                     .map(|i| &s.classes[unit][*i as usize])
@@ -2256,6 +2272,9 @@ impl<'s, 'a> Dp<'s, 'a> {
             let mut next: Layer = Layer::default();
             for (key, payload) in &current {
                 for &class in &transitions {
+                    if let Some(run) = &self.s.run {
+                        run.step(Some(&self.stats))?;
+                    }
                     self.used_transitions += 1;
                     self.stats.transitions_considered += 1;
                     if self.used_transitions > self.cap.transitions {
@@ -2400,6 +2419,9 @@ impl<'s, 'a> Dp<'s, 'a> {
         ranked: &mut FxMap<[u16; UNITS], ([u16; DEPTH], [i64; ORDER_WIDTH])>,
     ) -> Solved<()> {
         for (key, payload) in finals {
+            if let Some(run) = &self.s.run {
+                run.step(Some(&self.stats))?;
+            }
             let Some(eval) = self.evaluate(key)? else {
                 continue;
             };

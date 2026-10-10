@@ -14,6 +14,7 @@ pub mod equipment_generator_reference;
 pub mod equipment_maximum;
 pub mod equipment_pool;
 pub mod formation;
+pub mod generator_execution;
 pub mod ninja_build;
 pub mod ninja_filter;
 pub mod ninja_generator;

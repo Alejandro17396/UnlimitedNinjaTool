@@ -661,6 +661,50 @@ const lastRequest = () =>
     }
   ).request;
 
+it("retries an expired progressive search as a new search over its frozen pool", async () => {
+  const original = vi.mocked(invoke).getMockImplementation()!;
+  let first = true;
+  vi.mocked(invoke).mockImplementation(async (command, args) => {
+    if (
+      command === "advance_equipment_search" ||
+      command === "cancel_equipment_search"
+    )
+      throw {
+        code: "INVALID_CURSOR",
+        message: "This equipment search expired; generate again",
+      };
+    const answer = await original(command, args);
+    if (command === "start_equipment_search" && first) {
+      first = false;
+      return {
+        ...(answer as GeneratorPage),
+        order_complete: false,
+        progress: {
+          status: "RUNNING",
+          phase: "SEARCHING",
+          batches: 1,
+          completed_partitions: 1,
+          total_partitions: 4,
+          found_combinations: 5,
+          reason: null,
+        },
+      };
+    }
+    return answer;
+  });
+  const user = userEvent.setup();
+  await openGenerator(user);
+  await generateWith(user);
+  expect(await screen.findByRole("alert")).toHaveTextContent(
+    "expired; generate again",
+  );
+  await user.click(screen.getByRole("button", { name: "Retry" }));
+  await waitFor(() => expect(calls("start_equipment_search")).toHaveLength(2));
+  expect(lastRequest().pool).toEqual(allPool().frozen);
+  expect(calls("get_equipment_search_page")).toHaveLength(0);
+  await screen.findByText("The whole pool was searched.");
+});
+
 async function openGenerator(user: ReturnType<typeof userEvent.setup>) {
   render(<App />);
   await user.click(screen.getByRole("button", { name: "Equipment Generator" }));

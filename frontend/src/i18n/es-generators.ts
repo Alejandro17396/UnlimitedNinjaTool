@@ -17,6 +17,28 @@ export const generators = {
   egResults: "Combinaciones generadas",
   egShowingFor: "Se muestran combinaciones donde {query}.",
   egSearching: "Buscando…",
+  gsProgressLabel: "Progreso de búsqueda",
+  gsProgress: "{complete} de {total} bloques de búsqueda completados",
+  gsRunning: "Búsqueda en curso",
+  gsCancelled: "Búsqueda cancelada · resultados parciales",
+  gsIncomplete: "Búsqueda incompleta · límite de recursos o error de cálculo",
+  gsOrdering: "Todos los bloques explorados. Calculando el orden definitivo…",
+  gsPartialResults:
+    "Estas son las combinaciones encontradas hasta ahora. Pueden aparecer más; los totales no son definitivos.",
+  gsFinalOrderApplied:
+    "Búsqueda completada: se ha aplicado el orden definitivo y la vista ha vuelto a la página 1.",
+  gsOrderPending:
+    "Puedes recorrer las combinaciones encontradas por orden de descubrimiento. Al terminar se aplicará el orden definitivo.",
+  gsIncompleteResults:
+    "La búsqueda se detuvo. Solo se muestran las combinaciones encontradas; no se puede descartar que falten resultados.",
+  gsOrderIncomplete:
+    "Las páginas contienen las combinaciones encontradas. Su orden global no es definitivo; vuelve a generar con menos candidatos o criterios más restrictivos.",
+  gsCombinationsFoundOne: "1 combinación estructural encontrada hasta ahora",
+  gsCombinationsFound:
+    "{count} combinaciones estructurales encontradas hasta ahora",
+  gsCancel: "Cancelar búsqueda",
+  gsResume: "Reanudar búsqueda",
+  gsResumeNote: "El progreso se conserva. Reanudar continúa el mismo cálculo.",
   egLoadingDetails: "Cargando detalles de la combinación…",
   egFoundAll: "Se buscaron todos los candidatos.",
   gsCombinationsOne: "1 combinación estructural",

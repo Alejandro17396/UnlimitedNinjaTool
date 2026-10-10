@@ -46,6 +46,7 @@ import {
 import {
   CombinationPager,
   SearchNotices,
+  SearchProgress,
   SearchPoolContext,
   SearchSortContext,
   SearchSummary,
@@ -662,6 +663,7 @@ function Results({
           : t("agOrderCombinations")}
       </p>
       <SearchSummary search={search} />
+      <SearchProgress search={search} controller={controller} />
       <SearchNotices
         search={search}
         emptyNotice={
@@ -672,7 +674,7 @@ function Results({
               : null
         }
         onRetry={() =>
-          search.pages[1]
+          search.pages[1] && !search.progress
             ? controller.go(search, search.requested)
             : controller.start(
                 search.query,
@@ -683,7 +685,7 @@ function Results({
                 }),
                 search.source,
                 search.sort,
-                search.intendedPool,
+                search.pool?.frozen ?? search.intendedPool,
               )
         }
       />
