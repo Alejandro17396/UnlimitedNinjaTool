@@ -1,0 +1,17 @@
+{
+  "edition": "2026-10-10",
+  "application": "0.1.0",
+  "pages_per_language": 31,
+  "screenshots_per_language": 24,
+  "review": "All pages rendered with Poppler; visual review completed in both languages.",
+  "checks": [
+    "Page count",
+    "All chapter titles",
+    "Clickable table of contents",
+    "30 bookmarks",
+    "Screen dimensions",
+    "No replacement glyphs",
+    "Body text 10.5pt",
+    "No layout overflow"
+  ]
+}

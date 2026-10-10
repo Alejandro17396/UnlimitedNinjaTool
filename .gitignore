@@ -22,6 +22,9 @@ __pycache__/
 *.tmp
 *.py[cod]
 
+# Generated guide PDFs; editable sources and screenshots live in docs/guides/.
+/output/
+
 # Tauri-generated ACL/config schemas and frontend test output.
 /src-tauri/gen/
 coverage/
