@@ -1,5 +1,13 @@
 # Current state — start here
 
+**2026-10-11: Android master plan documented; application implementation not started.**
+The user requested a resumable phase/task guide, not application changes. See
+[ANDROID-PLAN.md](ANDROID-PLAN.md) for scope, dependencies, acceptance criteria, the progress
+board and commit/report handoff rules. Android tools were installed and checked locally;
+no native Android project, APK or application validation exists yet. All implementation
+units remain pending; the next unit, when requested, is **AND-0.1**. Preserve Windows behavior
+and the pre-existing unrelated working-tree changes. This handoff adds documentation only.
+
 **2026-10-10: full-catalogue Windows x64 distribution accepted for closure.**
 The CATALOGO-COMPLETO ZIP contains the current 185 definitions and 1075 media records and
 initializes a new profile automatically. Existing profiles and personal data remain intact.

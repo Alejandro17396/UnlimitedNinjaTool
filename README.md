@@ -4,6 +4,8 @@ This revision freezes the first application architecture before production imple
 
 **Continuing development? Start with [docs/CURRENT-STATE.md](docs/CURRENT-STATE.md)** for current status, acceptance evidence, architecture, commands and commit anchors.
 
+The requested Android version is planned in [docs/ANDROID-PLAN.md](docs/ANDROID-PLAN.md): phases, task dependencies, acceptance criteria and a resumable progress board. Application implementation has not started; installed tools are recorded separately from functional milestones.
+
 ## Added in v0.4
 
 - `docs/06-application-architecture.md`: Rust-core / React-Tauri boundary and crate responsibilities.

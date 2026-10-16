@@ -1,5 +1,12 @@
 # Start Here — Next Implementation Session
 
+**2026-10-11: Android roadmap documented; no implementation started.**
+Read [docs/ANDROID-PLAN.md](docs/ANDROID-PLAN.md) for the parent plan, task IDs, dependencies,
+acceptance criteria and resumption procedure. Android tooling is installed; no Android native
+project or APK has been generated. The next unit, only when the user requests implementation,
+is **AND-0.1**. Check the plan, latest Android report, Git history and working tree together;
+do not infer Android completion from the latest unrelated commit.
+
 **2026-10-10: catalogue exchange, AI guide and Windows distribution accepted for closure.**
 Full-catalogue Windows ZIP now prepared for distribution: 185 definitions / 1075 media records,
 automatic first-run initialization, existing profiles preserved. Original 11-definition trial ZIP
