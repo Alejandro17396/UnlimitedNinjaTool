@@ -18,6 +18,7 @@ import {
 } from "./SavedDialogs";
 import { DrawerFrame } from "./SemanticFilters";
 import { useEvaluation } from "./useEvaluation";
+import { CompareButton } from "./Comparison";
 
 /**
  * Saved Loadouts of a builder (M5E): a temporary drawer to manage persisted presets, and the
@@ -462,6 +463,12 @@ function SavedCard({
           updateHint={t("svUpdateHint")}
           onApply={onApply}
           onAction={onAction}
+        />
+        <CompareButton
+          saved={{
+            domain: item.kind === "equipment" ? "EQUIPMENT" : "ACCESSORY",
+            id: item.id,
+          }}
         />
       </article>
     </li>

@@ -19,6 +19,1018 @@ await mkdir(join(root, "target"), { recursive: true });
 const suite = await mkdtemp(join(root, "target/desktop-smoke-"));
 
 test(
+  "real desktop: formation comparison snapshots, Package, Applied, Members and SQLite opponent",
+  { timeout: 240_000 },
+  async () => {
+    const data = join(suite, "formation-comparison");
+    const app = await start(data, "formation-comparison");
+    try {
+      const page = app.page;
+      await page.setViewportSize({ width: 1500, height: 1050 });
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      const ipc = (command, args) =>
+        page.evaluate(
+          ({ command, args }) =>
+            window.__TAURI_INTERNALS__.invoke(command, args),
+          { command, args },
+        );
+      const build = (character_id, nature) => ({
+        profile: {
+          character_id,
+          nature,
+          awakening_stage: "BASE",
+          opponent: { nature: "WATER", role: "SUPPORT", gender: "FEMALE" },
+        },
+        equipment: Object.fromEntries(
+          ["weapon", "armor", "headband", "cloak", "boots", "belt"].map(
+            (slot) => [slot, null],
+          ),
+        ),
+        accessories: Object.fromEntries(
+          [
+            "headband",
+            "necklace",
+            "pendant",
+            "amulet",
+            "bangle",
+            "bracelet",
+            "gloves",
+            "ring",
+          ].map((slot) => [slot, null]),
+        ),
+      });
+      const formation = {
+        members: [
+          { member_id: 4, build: build("ninja:natsu_dragneel", "FIRE") },
+          null,
+          { member_id: 9, build: build("ninja:shodai_hokage", "WATER") },
+          null,
+        ],
+        next_member_id: 15,
+      };
+      const saved = await ipc("create_saved_formation", {
+        name: "Comparison fixture",
+        formation,
+      });
+      const a = await ipc("capture_comparison", {
+        source: { kind: "SAVED", domain: "FORMATION", id: saved.id },
+      });
+      assert.deepEqual(a.recipe.formation, formation);
+      const changed = structuredClone(formation);
+      changed.members[0].build.profile.nature = "WATER";
+      const b = await ipc("capture_comparison", {
+        source: {
+          kind: "RECIPE",
+          recipe: { type: "FORMATION_BUILD", formation: changed },
+          origin: "BUILDER",
+          name: "Alternative",
+        },
+      });
+      const catalogueBefore = await readFile(join(data, "catalogue.sqlite"));
+      const userBefore = await readFile(join(data, "user-data.sqlite"));
+      const result = await ipc("evaluate_comparison", { request: { a, b } });
+      assert.equal(result.a.formation.scope, "TALENTS_ONLY");
+      assert.equal(result.formation.package.length, 6);
+      assert.equal(result.formation.members.length, 4);
+      assert.equal(result.differences.numeric.length, 0);
+      assert.deepEqual(result.a.catalogue, result.b.catalogue);
+      assert.equal(result.a.formation.applied[0].actor.nature, "FIRE");
+      assert.equal(result.b.formation.applied[0].actor.nature, "WATER");
+      // Natsu also has Self policies: their Nature/identity branches follow the captured source.
+      assert.equal(result.formation.package_shared, false);
+      const fireBaseline = result.formation.package.find(
+        (p) => p.query.nature === "FIRE",
+      );
+      assert.equal(fireBaseline.scope, "NATURE_BASELINE");
+      for (const id of [
+        "stat:speed",
+        "stat:hp",
+        "basis:DAMAGE_AVOID_DEFENSE",
+      ]) {
+        const row = fireBaseline.differences.numeric.find(
+          (r) => r.key.stat_id === id,
+        );
+        assert.equal(row.a.value, row.b.value);
+        assert.equal(
+          row.delta,
+          0,
+          `${id}: Self additions must not block the Nature baseline delta`,
+        );
+      }
+      // Diagnostic evidence from the real catalogue, kept with isolated smoke artifacts.
+      await writeFile(
+        join(suite, "formation-baseline-diagnostics.json"),
+        JSON.stringify(
+          result.formation.package.map((p) => ({
+            nature: p.query.nature,
+            scope: p.scope,
+            rows: p.differences.numeric
+              .filter((r) =>
+                p.a.residual_terms.some(
+                  (t) =>
+                    t.key && JSON.stringify(t.key) === JSON.stringify(r.key),
+                ),
+              )
+              .map((r) => ({
+                stat: r.key.stat_id,
+                a: r.a.value,
+                b: r.b.value,
+                delta: r.delta,
+                residuals: ["a", "b"].flatMap((side) =>
+                  p[side].residual_terms
+                    .filter(
+                      (t) =>
+                        ["UNKNOWN", "QUALIFIED"].includes(t.availability) &&
+                        (t.key
+                          ? JSON.stringify(t.key) === JSON.stringify(r.key)
+                          : t.availability === "UNKNOWN" &&
+                            t.source.target?.side !== "ENEMY"),
+                    )
+                    .map((t) => ({
+                      side,
+                      provider: t.source.ninja_id,
+                      restrictions: t.restrictions,
+                      availability: t.availability,
+                      blocks_nature_baseline: t.blocks_nature_baseline,
+                      known_value: t.known_value,
+                      action: t.source.original_action,
+                    })),
+                ),
+              })),
+          })),
+          null,
+          2,
+        ),
+      );
+      const ccCapture = await ipc("capture_comparison", {
+        source: {
+          kind: "RECIPE",
+          origin: "BUILDER",
+          name: "CC component fixture",
+          recipe: {
+            type: "FORMATION_BUILD",
+            formation: {
+              members: [
+                { member_id: 1, build: build("ninja:kamado_nezuko", "WATER") },
+                null,
+                null,
+                null,
+              ],
+              next_member_id: 2,
+            },
+          },
+        },
+      });
+      const ccComparison = await ipc("evaluate_comparison", {
+        request: { a: ccCapture, b: ccCapture },
+      });
+      const waterControl = ccComparison.formation.package.find(
+        (p) => p.query.nature === "WATER",
+      ).control_offense;
+      assert.equal(
+        waterControl.numeric.find((r) => r.key.stat_id === "stat:control_rate")
+          .a.value,
+        25,
+      );
+      assert.ok(
+        waterControl.numeric.every((r) => !r.key.stat_id.startsWith("basis:")),
+      );
+      assert.ok(waterControl.numeric.every((r) => r.delta === 0));
+      assert.equal(
+        ccComparison.formation.package.find((p) => p.query.nature === "FIRE")
+          .control_offense.numeric.length,
+        0,
+      );
+      const query = await ipc("evaluate_comparison", {
+        request: { a, b },
+        formationQuery: {
+          nature: "FIRE",
+          role: "SUPPORT",
+          opponent: { nature: "WATER" },
+        },
+      });
+      assert.equal(query.formation.query.query.nature, "FIRE");
+      assert.equal(query.formation.query.query.role, "SUPPORT");
+      // Capture real unsaved Builder A, edit Nature, capture B; no Saved operation is required.
+      await page
+        .locator("aside")
+        .getByRole("button", { name: "Formation Builder", exact: true })
+        .click();
+      const strip = page.getByRole("region", {
+        name: "Formation",
+        exact: true,
+      });
+      await strip
+        .getByRole("button", { name: "Add Ninja", exact: true })
+        .click();
+      await page
+        .getByRole("dialog", { name: "Add a Ninja" })
+        .getByRole("button", { name: "From catalogue" })
+        .click();
+      await page
+        .getByRole("dialog", { name: "Select a Ninja" })
+        .getByRole("button", { name: "Select Natsu Dragneel", exact: true })
+        .click();
+      await page
+        .getByRole("combobox", { name: "Nature", exact: true })
+        .selectOption("FIRE");
+      await page
+        .locator(".formation-document")
+        .getByRole("button", { name: "Add to Compare", exact: true })
+        .click();
+      await expect(
+        page.getByRole("article", { name: "A Reference" }),
+      ).toContainText("Talents only");
+      await page
+        .locator("aside")
+        .getByRole("button", { name: "Formation Builder", exact: true })
+        .click();
+      await page
+        .getByRole("combobox", { name: "Nature", exact: true })
+        .selectOption("WATER");
+      await page
+        .locator(".formation-document")
+        .getByRole("button", { name: "Add to Compare", exact: true })
+        .click();
+      await expect(
+        page.getByRole("tab", { name: "Package / Synergy", exact: true }),
+      ).toBeVisible();
+      await page
+        .getByRole("tab", { name: "Package / Synergy", exact: true })
+        .click();
+      await page.getByRole("checkbox", { name: "Only differences" }).uncheck();
+      await expect(
+        page.getByRole("tabpanel", { name: "Package / Synergy", exact: true }),
+      ).toContainText("ONE logical receiver");
+      const packagePanel = page.getByRole("tabpanel", {
+        name: "Package / Synergy",
+        exact: true,
+      });
+      await expect(
+        packagePanel
+          .getByRole("tablist", { name: "Nature", exact: true })
+          .getByRole("tab"),
+      ).toHaveCount(6);
+      await packagePanel
+        .getByRole("tab", { name: "Water", exact: true })
+        .click();
+      await expect(
+        packagePanel.getByRole("tabpanel", { name: "Water", exact: true }),
+      ).toBeVisible();
+      await expect(
+        packagePanel.locator(".formation-package-profile:visible"),
+      ).toHaveCount(1);
+      await packagePanel
+        .getByRole("tab", { name: "Fire", exact: true })
+        .click();
+      const speedBaselineRow = packagePanel
+        .getByRole("rowheader", { name: /^Speed/ })
+        .locator("..");
+      await expect(speedBaselineRow).toContainText("Nature baseline");
+      await expect(speedBaselineRow).toContainText(
+        "+ additional qualified contributions",
+      );
+      await expect(speedBaselineRow.locator("td").last()).toHaveText("0 pp");
+      await page
+        .getByRole("tabpanel", { name: "Package / Synergy", exact: true })
+        .locator(".formation-package-profile")
+        .first()
+        .scrollIntoViewIfNeeded();
+      await page.screenshot({
+        path: join(suite, "formation-comparison-package.png"),
+      });
+      await page
+        .getByRole("tab", { name: "Applied Formation", exact: true })
+        .click();
+      const appliedPanel = page.getByRole("tabpanel", {
+        name: "Applied Formation",
+        exact: true,
+      });
+      await expect(appliedPanel.locator(".formation-distribution")).toHaveCount(
+        1,
+      );
+      const statNavigator = appliedPanel.getByRole("navigation", {
+        name: "Applied stat navigator",
+      });
+      const statSelect = statNavigator.getByRole("combobox");
+      const firstStat = await statSelect.inputValue();
+      await statNavigator.getByRole("button", { name: /Next/ }).click();
+      assert.notEqual(await statSelect.inputValue(), firstStat);
+      await statNavigator.getByRole("button", { name: /Previous/ }).click();
+      await expect(statSelect).toHaveValue(firstStat);
+      await statSelect.fill("unfinished search");
+      await statNavigator.getByRole("button", { name: /Next/ }).click();
+      assert.notEqual(await statSelect.inputValue(), "unfinished search");
+      await statNavigator.getByRole("button", { name: /Previous/ }).click();
+      await expect(statSelect).toHaveValue(firstStat);
+      await expect(appliedPanel).toContainText("Recipients: 1 / 1 members");
+      await appliedPanel
+        .getByText("Sources & breakdown", { exact: true })
+        .first()
+        .click();
+      await expect(
+        appliedPanel.getByText("Technical details", { exact: true }).first(),
+      ).toBeVisible();
+      await expect(
+        appliedPanel.locator(".formation-source pre:visible"),
+      ).toHaveCount(0);
+      const inspectTrigger = appliedPanel
+        .getByRole("button", {
+          name: "Inspect Ninja: Natsu Dragneel",
+          exact: true,
+        })
+        .first();
+      await inspectTrigger.click();
+      const inspect = page.getByRole("region", {
+        name: "Inspect Ninja: Natsu Dragneel",
+        exact: true,
+      });
+      await expect(inspect.locator(".original-text").first()).toBeVisible();
+      await expect(inspect).toContainText("Captured awakening: BASE");
+      const inspectSize = await inspect.boundingBox();
+      assert.ok(inspectSize.height <= 441 && inspectSize.width <= 421);
+      await page.screenshot({
+        path: join(suite, "formation-quick-inspect.png"),
+      });
+      await page.keyboard.press("Escape");
+      await page
+        .getByRole("tabpanel", { name: "Applied Formation", exact: true })
+        .locator(".formation-distribution")
+        .first()
+        .scrollIntoViewIfNeeded();
+      await page.screenshot({
+        path: join(suite, "formation-comparison-applied.png"),
+      });
+      await page.getByRole("tab", { name: "Members", exact: true }).click();
+      await expect(
+        page.getByText(
+          "Choose both members explicitly to compare their received profiles.",
+        ),
+      ).toBeVisible();
+      for (const side of ["A", "B"]) {
+        await page
+          .getByRole("combobox", { name: `Select member ${side}` })
+          .click();
+        await page
+          .getByRole("option", { name: "Natsu Dragneel", exact: true })
+          .click();
+      }
+      await page
+        .getByRole("tabpanel", { name: "Members", exact: true })
+        .locator("table")
+        .first()
+        .scrollIntoViewIfNeeded();
+      await page.screenshot({
+        path: join(suite, "formation-comparison-members.png"),
+      });
+      await page.getByRole("button", { name: "Swap", exact: true }).click();
+      await expect(
+        page.getByRole("combobox", { name: "Select member A" }),
+      ).toHaveValue("Natsu Dragneel");
+      await page
+        .getByRole("tab", { name: "Effects & Actions", exact: true })
+        .click();
+      await page.screenshot({
+        path: join(suite, "formation-comparison-effects.png"),
+      });
+      assert.deepEqual(
+        await readFile(join(data, "catalogue.sqlite")),
+        catalogueBefore,
+      );
+      assert.deepEqual(
+        await readFile(join(data, "user-data.sqlite")),
+        userBefore,
+      );
+      assert.deepEqual(app.errors, []);
+      console.log(`Formation Comparison screenshots: ${suite}`);
+    } finally {
+      await app.close().catch(() => undefined);
+    }
+  },
+);
+
+test(
+  "real desktop: comparison thumbnail hovers and searchable item picker",
+  { timeout: 180_000 },
+  async () => {
+    const data = join(suite, "comparison-interactions");
+    const app = await start(data, "comparison-interactions");
+    try {
+      const page = app.page;
+      await page.setViewportSize({ width: 1440, height: 1000 });
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      const before = await readFile(join(data, "catalogue.sqlite"));
+      const userBefore = await readFile(join(data, "user-data.sqlite"));
+      await page.getByRole("button", { name: "Compare", exact: true }).click();
+      await page.getByRole("button", { name: "Choose an item A" }).click();
+      let dialog = page.getByRole("dialog");
+      let item = dialog.getByRole("combobox", { name: "Item", exact: true });
+      await item.fill("no such Ninja 123");
+      await expect(dialog.getByRole("status")).toContainText(
+        "No matching items",
+      );
+      await expect(
+        dialog.getByRole("button", { name: "Capture selections" }),
+      ).toBeDisabled();
+      await dialog
+        .getByRole("combobox", { name: "Domain", exact: true })
+        .selectOption("EQUIPMENT");
+      item = dialog.getByRole("combobox", { name: "Item", exact: true });
+      await expect(item).toHaveValue("");
+      await item.fill("IZA");
+      await expect(
+        dialog.getByRole("option", { name: "Izanami", exact: true }),
+      ).toBeVisible();
+      await page.screenshot({
+        path: join(suite, "comparison-search-results.png"),
+      });
+      await item.press("Enter");
+      await expect(item).toHaveValue("Izanami");
+      await dialog
+        .getByRole("combobox", { name: "Variant / awakening" })
+        .selectOption("R1");
+      await dialog
+        .getByRole("combobox", { name: "Weapon alternative" })
+        .selectOption("equipment_piece:izanami_scroll");
+      await page.screenshot({
+        path: join(suite, "comparison-search-picker.png"),
+      });
+      await dialog.getByRole("button", { name: "Capture selections" }).click();
+      const card = page.getByRole("article", { name: "A Reference" });
+      const miniatures = card.locator(
+        ".comparison-mini-pieces .preview-trigger",
+      );
+      await expect(miniatures).toHaveCount(6);
+      const equipment = miniatures.filter({
+        has: page.getByRole("img", { name: /Scroll/ }),
+      });
+      const imageBox = await equipment.locator(".piece-image").boundingBox();
+      assert.equal(imageBox.width, 34);
+      assert.equal(imageBox.height, 34);
+      await equipment.hover();
+      let panel = page.getByRole("region", {
+        name: await equipment.getAttribute("aria-label"),
+        exact: true,
+      });
+      await expect(panel.getByText("R1", { exact: true })).toBeVisible();
+      for (const n of [2, 4, 6])
+        await expect(
+          panel.getByText(`${n}-piece bonus`, { exact: true }),
+        ).toBeVisible();
+      await page.screenshot({
+        path: join(suite, "comparison-equipment-hover.png"),
+      });
+      await page.keyboard.press("Escape");
+      await page
+        .getByRole("button", { name: "Clear both", exact: true })
+        .click();
+      await page.getByRole("button", { name: "Choose an item A" }).click();
+      dialog = page.getByRole("dialog");
+      await dialog
+        .getByRole("combobox", { name: "Domain", exact: true })
+        .selectOption("ACCESSORY");
+      item = dialog.getByRole("combobox", { name: "Item", exact: true });
+      await item.fill("iza");
+      await dialog
+        .getByRole("option", { name: "Izanami", exact: true })
+        .click();
+      await dialog
+        .getByRole("combobox", { name: "Variant / awakening" })
+        .selectOption("R1");
+      await dialog.getByRole("button", { name: "Capture selections" }).click();
+      await expect(
+        card.locator(".comparison-mini-pieces .preview-trigger"),
+      ).toHaveCount(8);
+      for (const [piece, family] of [
+        ["Headband", "Force"],
+        ["Pendant", "Chakra"],
+        ["Bangle", "Agility"],
+        ["Ring", "Power"],
+      ]) {
+        const trigger = card
+          .locator(".comparison-mini-pieces .preview-trigger")
+          .filter({ has: page.getByRole("img", { name: new RegExp(piece) }) });
+        await trigger.hover();
+        panel = page.getByRole("region", {
+          name: await trigger.getAttribute("aria-label"),
+          exact: true,
+        });
+        await expect(panel.getByText("R1", { exact: true })).toBeVisible();
+        await expect(
+          panel.getByText(`${family} pair`, { exact: true }),
+        ).toBeVisible();
+        await expect(
+          panel.getByText("Izanami full set", { exact: true }),
+        ).toBeVisible();
+        if (family === "Force")
+          await page.screenshot({
+            path: join(suite, "comparison-accessory-hover.png"),
+          });
+        await page.keyboard.press("Escape");
+        await page.mouse.move(0, 0);
+      }
+      assert.deepEqual(await readFile(join(data, "catalogue.sqlite")), before);
+      assert.deepEqual(
+        await readFile(join(data, "user-data.sqlite")),
+        userBefore,
+      );
+      assert.deepEqual(app.errors, []);
+      console.log(`Comparison interaction screenshots: ${suite}`);
+    } finally {
+      await app.close().catch(() => undefined);
+    }
+  },
+);
+
+test(
+  "real desktop: comparison snapshots, canonical adapters, UI and read-only persistence",
+  { timeout: 180_000 },
+  async () => {
+    const data = join(suite, "comparison");
+    const app = await start(data, "comparison");
+    try {
+      const page = app.page;
+      await page.setViewportSize({ width: 1440, height: 1000 });
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      const ipc = (command, args) =>
+        page.evaluate(
+          ({ command, args }) =>
+            window.__TAURI_INTERNALS__.invoke(command, args),
+          { command, args },
+        );
+      const before = await readFile(join(data, "catalogue.sqlite"));
+      const userBefore = await readFile(join(data, "user-data.sqlite"));
+      const capture = (recipe) =>
+        ipc("capture_comparison", {
+          source: { kind: "RECIPE", recipe, name: null, origin: "LIBRARY" },
+        });
+      for (const [aRecipe, bRecipe, domain] of [
+        [
+          {
+            type: "EQUIPMENT_SET",
+            set_id: "equipment_set:izanami",
+            stage: "BASE",
+            weapon: "equipment_piece:izanami_kunai",
+          },
+          {
+            type: "EQUIPMENT_SET",
+            set_id: "equipment_set:izanami",
+            stage: "R2",
+            weapon: "equipment_piece:izanami_kunai",
+          },
+          "EQUIPMENT",
+        ],
+        [
+          {
+            type: "ACCESSORY_SET",
+            set_id: "accessory_set:izanami",
+            stage: "BASE",
+          },
+          {
+            type: "ACCESSORY_SET",
+            set_id: "accessory_set:izanami",
+            stage: "R1",
+          },
+          "ACCESSORY",
+        ],
+        [
+          {
+            type: "NINJA_BASE",
+            character_id: "ninja:shodai_hokage",
+            awakening_stage: "AW2",
+          },
+          {
+            type: "NINJA_BASE",
+            character_id: "ninja:shodai_hokage",
+            awakening_stage: "AW3",
+          },
+          "NINJA",
+        ],
+      ]) {
+        const a = await capture(aRecipe);
+        const b = await capture(bRecipe);
+        const result = await ipc("evaluate_comparison", { request: { a, b } });
+        assert.equal(result.a.domain, domain);
+        assert.deepEqual(result.a.catalogue, result.b.catalogue);
+        assert.ok(
+          result.differences.numeric.length ||
+            result.differences.effects.length,
+        );
+        const same = await ipc("evaluate_comparison", { request: { a, b: a } });
+        for (const rows of Object.values(same.differences))
+          assert.ok(rows.every((row) => row.change === "UNCHANGED"));
+        const swapped = await ipc("evaluate_comparison", {
+          request: { a: b, b: a },
+        });
+        for (const row of result.differences.numeric.filter(
+          (r) => r.delta !== null,
+        )) {
+          const opposite = swapped.differences.numeric.find(
+            (r) => JSON.stringify(r.key) === JSON.stringify(row.key),
+          );
+          assert.equal(opposite.delta, row.delta === 0 ? 0 : -row.delta);
+        }
+        assert.equal(JSON.stringify(result).includes('"final_stats"'), false);
+      }
+      await page
+        .getByRole("navigation", { name: "LIBRARY" })
+        .getByRole("button", { name: /Equipment/ })
+        .click();
+      await page
+        .getByRole("button", { name: /Izanami/ })
+        .first()
+        .click();
+      await page
+        .getByRole("combobox", { name: "Variant", exact: true })
+        .selectOption("R1");
+      await page
+        .getByRole("button", { name: "Add to Compare", exact: true })
+        .click();
+      let dialog = page.getByRole("dialog");
+      await expect(
+        dialog.getByRole("combobox", { name: "Variant / awakening" }),
+      ).toHaveValue("R1");
+      await dialog
+        .getByRole("combobox", { name: "Weapon alternative" })
+        .selectOption("equipment_piece:izanami_kunai");
+      await dialog.getByRole("button", { name: "Capture selections" }).click();
+      await expect(
+        page.getByRole("heading", { name: "Compare", exact: true }),
+      ).toBeVisible();
+      await page.getByRole("button", { name: "Choose an item B" }).click();
+      dialog = page.getByRole("dialog");
+      await dialog
+        .getByRole("combobox", { name: "Item", exact: true })
+        .fill("iza");
+      await dialog
+        .getByRole("option", { name: "Izanami", exact: true })
+        .click();
+      await dialog
+        .getByRole("combobox", { name: "Variant / awakening" })
+        .selectOption("R2");
+      await dialog
+        .getByRole("combobox", { name: "Weapon alternative" })
+        .selectOption("equipment_piece:izanami_kunai");
+      await dialog.getByRole("button", { name: "Capture selections" }).click();
+      await expect(
+        page.getByRole("tab", { name: "Stats", exact: true }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("checkbox", { name: "Only differences" }),
+      ).toBeChecked();
+      await page.getByRole("tab", { name: "Stats", exact: true }).click();
+      await expect(
+        page.getByRole("tabpanel", { name: "Stats", exact: true }),
+      ).toContainText("pp");
+      await page.screenshot({ path: join(suite, "comparison-stats.png") });
+      await page
+        .getByRole("tab", { name: "Effects & Actions", exact: true })
+        .click();
+      await page.getByRole("checkbox", { name: "Only differences" }).uncheck();
+      await page.screenshot({ path: join(suite, "comparison-effects.png") });
+      await page
+        .getByRole("tab", { name: "Loadout & Bonuses", exact: true })
+        .click();
+      await page.screenshot({ path: join(suite, "comparison-loadout.png") });
+      await page.getByRole("button", { name: "Swap", exact: true }).click();
+      await expect(
+        page.getByRole("tab", { name: "Loadout & Bonuses", exact: true }),
+      ).toBeVisible();
+      await page
+        .getByRole("button", { name: "Open in Builder", exact: true })
+        .first()
+        .click();
+      await page
+        .getByRole("alertdialog")
+        .getByRole("button", { name: "Open in Builder", exact: true })
+        .click();
+      await expect(
+        page.getByRole("heading", { name: "Equipment Builder", exact: true }),
+      ).toBeVisible();
+      // Changing the Builder draft cannot alter either capture.
+      await page
+        .getByRole("button", { name: "Clear All", exact: true })
+        .click();
+      const clear = page.getByRole("alertdialog");
+      if (await clear.count())
+        await clear.getByRole("button", { name: /Clear/ }).click();
+      await page.getByRole("button", { name: "Compare", exact: true }).click();
+      await expect(
+        page.getByRole("article", { name: "A Reference" }),
+      ).toContainText("Library selection");
+      await expect(
+        page
+          .getByRole("article", { name: "A Reference" })
+          .locator(".comparison-mini-pieces > *"),
+      ).toHaveCount(6);
+      await page.getByRole("button", { name: "Español", exact: true }).click();
+      await expect(
+        page.getByRole("heading", { name: "Comparar", exact: true }),
+      ).toBeVisible();
+      await page.screenshot({ path: join(suite, "comparison-spanish.png") });
+      assert.deepEqual(await readFile(join(data, "catalogue.sqlite")), before);
+      assert.deepEqual(
+        await readFile(join(data, "user-data.sqlite")),
+        userBefore,
+      );
+      assert.deepEqual(app.errors, []);
+      console.log(`Comparison screenshots: ${suite}`);
+    } finally {
+      await app.close().catch(() => undefined);
+    }
+  },
+);
+
+test(
+  "real desktop: comparison Ninja identity, full loadouts and Builder capture",
+  { timeout: 180_000 },
+  async () => {
+    const data = join(suite, "comparison-ninja");
+    const app = await start(data, "comparison-ninja");
+    try {
+      const page = app.page;
+      await page.setViewportSize({ width: 1440, height: 1000 });
+      await expect(
+        page.getByRole("button", { name: /Natsu Dragneel/ }),
+      ).toBeVisible();
+      const ipc = (command, args) =>
+        page.evaluate(
+          ({ command, args }) =>
+            window.__TAURI_INTERNALS__.invoke(command, args),
+          { command, args },
+        );
+      const capture = (recipe) =>
+        ipc("capture_comparison", {
+          source: { kind: "RECIPE", recipe, name: null, origin: "LIBRARY" },
+        });
+      const e = await capture({
+        type: "EQUIPMENT_SET",
+        set_id: "equipment_set:izanami",
+        stage: "R1",
+        weapon: "equipment_piece:izanami_kunai",
+      });
+      const a = await capture({
+        type: "ACCESSORY_SET",
+        set_id: "accessory_set:izanami",
+        stage: "R1",
+      });
+      const build = {
+        profile: {
+          character_id: "ninja:shodai_hokage",
+          awakening_stage: "AW2",
+          nature: "EARTH",
+          opponent: null,
+        },
+        equipment: e.recipe.loadout,
+        accessories: a.recipe.loadout,
+      };
+      await ipc("create_saved_ninja_build", {
+        name: "Visual comparison fixture",
+        build,
+      });
+      const before = await readFile(join(data, "catalogue.sqlite"));
+      const userBefore = await readFile(join(data, "user-data.sqlite"));
+      await page.getByRole("button", { name: "Compare", exact: true }).click();
+      await page.getByRole("button", { name: "Choose an item A" }).click();
+      let dialog = page.getByRole("dialog");
+      await dialog
+        .getByRole("combobox", { name: "Item", exact: true })
+        .fill("shodai");
+      await dialog
+        .getByRole("option", { name: "Shodai Hokage", exact: true })
+        .click();
+      await dialog
+        .getByRole("combobox", { name: "Variant / awakening" })
+        .selectOption("AW2");
+      await dialog.getByRole("button", { name: "Capture selections" }).click();
+      const reference = page.getByRole("article", { name: "A Reference" });
+      await expect(reference).toContainText(
+        "Base Ninja · no Equipment or Accessories",
+      );
+      await expect(reference).not.toContainText("Incomplete");
+      await page.getByRole("button", { name: "Choose an item B" }).click();
+      dialog = page.getByRole("dialog");
+      await dialog
+        .getByRole("combobox", { name: "Source", exact: true })
+        .selectOption("saved");
+      await dialog
+        .getByRole("combobox", { name: "Item", exact: true })
+        .fill("Visual comparison");
+      await dialog
+        .getByRole("option", { name: "Visual comparison fixture", exact: true })
+        .click();
+      await dialog.getByRole("button", { name: "Capture selections" }).click();
+      const alternative = page.getByRole("article", { name: "B Alternative" });
+      await expect(alternative).toContainText("14/14");
+      await expect(alternative).toContainText("Nature: Earth");
+      await expect(
+        alternative.getByRole("img", { name: "Shodai Hokage", exact: true }),
+      ).toBeVisible();
+      await page.screenshot({
+        path: join(suite, "comparison-ninja-changes.png"),
+      });
+      await page
+        .getByRole("tab", { name: "Loadout & Bonuses", exact: true })
+        .click();
+      await expect(
+        page
+          .getByRole("tabpanel", { name: "Loadout & Bonuses" })
+          .locator(".comparison-slot"),
+      ).toHaveCount(14);
+      await page.screenshot({
+        path: join(suite, "comparison-ninja-loadout.png"),
+      });
+      await alternative
+        .getByRole("button", { name: "Open in Builder" })
+        .click();
+      await page
+        .getByRole("alertdialog")
+        .getByRole("button", { name: "Open in Builder" })
+        .click();
+      await expect(
+        page.getByRole("heading", { name: "Ninja Builder", exact: true }),
+      ).toBeVisible();
+      await page
+        .getByRole("combobox", { name: "Nature", exact: true })
+        .selectOption("FIRE");
+      await page
+        .getByRole("button", { name: "Add to Compare", exact: true })
+        .click();
+      await page
+        .getByRole("dialog")
+        .getByRole("button", { name: "Replace A" })
+        .click();
+      await expect(reference).toContainText("14/14");
+      await expect(reference).toContainText("Nature: Fire");
+      await expect(alternative).toContainText("Nature: Earth");
+      await page.getByRole("tab", { name: "Changes", exact: true }).click();
+      await page.screenshot({
+        path: join(suite, "comparison-ninja-builds.png"),
+      });
+      assert.deepEqual(await readFile(join(data, "catalogue.sqlite")), before);
+      assert.deepEqual(
+        await readFile(join(data, "user-data.sqlite")),
+        userBefore,
+      );
+      assert.deepEqual(app.errors, []);
+      console.log(`Ninja comparison screenshots: ${suite}`);
+    } finally {
+      await app.close().catch(() => undefined);
+    }
+  },
+);
+
+test(
+  "real desktop: comparison contribution profiles preserve known Nature magnitudes",
+  { timeout: 180_000 },
+  async () => {
+    const data = join(suite, "comparison-profiles");
+    await mkdir(data, { recursive: true });
+    const importer = spawn(
+      join(root, "target/debug/persistence.exe"),
+      [
+        "apply-package",
+        join(data, "catalogue.sqlite"),
+        "catalogue.json",
+        join(root, "data/intake/package"),
+      ],
+      { cwd: root, stdio: ["ignore", "pipe", "pipe"] },
+    );
+    let output = "";
+    importer.stdout.on("data", (b) => (output += b));
+    importer.stderr.on("data", (b) => (output += b));
+    const [code] = await once(importer, "exit");
+    assert.equal(code, 0, output);
+    const app = await start(data, "comparison-profiles");
+    try {
+      const page = app.page;
+      await page.setViewportSize({ width: 1440, height: 1000 });
+      await page.getByRole("button", { name: "Compare", exact: true }).click();
+      const before = await readFile(join(data, "catalogue.sqlite"));
+      const userBefore = await readFile(join(data, "user-data.sqlite"));
+      for (const [side, name] of [
+        ["A", "Orochimaru (Akatsuki)"],
+        ["B", "Uchiha Hikari"],
+      ]) {
+        await page
+          .getByRole("button", { name: `Choose an item ${side}` })
+          .click();
+        const dialog = page.getByRole("dialog");
+        await dialog
+          .getByRole("combobox", { name: "Item", exact: true })
+          .fill(name);
+        await dialog.getByRole("option", { name, exact: true }).click();
+        await dialog
+          .getByRole("combobox", { name: "Variant / awakening" })
+          .selectOption("BASE");
+        await dialog
+          .getByRole("button", { name: "Capture selections" })
+          .click();
+      }
+      await page.getByRole("tab", { name: "Stats", exact: true }).click();
+      const panel = page.getByRole("tabpanel", { name: "Stats", exact: true });
+      const row = panel
+        .getByRole("region", {
+          name: "Resistance to Ignore Defense",
+          exact: true,
+        })
+        .locator("table")
+        .first()
+        .locator("tbody tr")
+        .first();
+      await expect(row).toContainText("20%");
+      await expect(row).toContainText("45%");
+      await expect(row).toContainText("+25 pp");
+      await expect(row).toContainText("Different Nature coverage");
+      await expect(row).not.toContainText("Unknown");
+      await row.getByText("Sources & breakdown", { exact: true }).click();
+      await expect(row.getByText("Shared", { exact: true })).toBeVisible();
+      await expect(row).toContainText("Water");
+      await expect(row).toContainText("Earth");
+      await row.scrollIntoViewIfNeeded();
+      await page.screenshot({
+        path: join(suite, "comparison-profile-natures.png"),
+      });
+      const cc = panel.getByRole("region", {
+        name: "CC Resistance equivalent",
+        exact: true,
+      });
+      await expect(cc.locator("table").first().locator("tbody tr")).toHaveCount(
+        1,
+      );
+      await expect(cc).toContainText("0 pp");
+      await expect(cc).toContainText("Defensive equivalent");
+      await expect(cc).toContainText("Self eligible with compatible Nature");
+      await expect(
+        panel
+          .locator(".comparison-stat-groups")
+          .getByRole("heading", { name: "Control Rate", exact: true }),
+      ).toHaveCount(0);
+      await cc.scrollIntoViewIfNeeded();
+      await page.screenshot({
+        path: join(suite, "comparison-cc-equivalent.png"),
+      });
+      const avoid = panel.getByRole("region", {
+        name: "Avoid Injury Rate",
+        exact: true,
+      });
+      const rows = avoid.locator("table").first().locator("tbody tr");
+      await expect(rows).toHaveCount(2);
+      const baseline = rows.filter({
+        hasText:
+          "Baseline · Orochimaru (Akatsuki) is not the ally with the lowest current HP",
+      });
+      const selected = rows.filter({
+        hasText:
+          "If Orochimaru (Akatsuki) is the ally with the lowest current HP",
+      });
+      await expect(baseline).toContainText("75%");
+      await expect(baseline).toContainText("80%");
+      await expect(baseline).toContainText("+5 pp");
+      await expect(selected).toContainText("125%");
+      await expect(selected).toContainText("80%");
+      await expect(selected).toContainText("-45 pp");
+      await avoid.scrollIntoViewIfNeeded();
+      await page.screenshot({
+        path: join(suite, "comparison-lowest-hp-scenarios.png"),
+      });
+      await page.getByRole("tab", { name: "Changes", exact: true }).click();
+      await expect(
+        page
+          .getByRole("tabpanel", { name: "Changes", exact: true })
+          .getByRole("region", {
+            name: "Resistance to Ignore Defense",
+            exact: true,
+          }),
+      ).toContainText("+25 pp");
+      await page
+        .getByRole("tab", { name: "Effects & Actions", exact: true })
+        .click();
+      await expect(
+        page
+          .getByRole("tabpanel", { name: "Effects & Actions", exact: true })
+          .getByText("Source of the defensive CC equivalent", { exact: true }),
+      ).toBeVisible();
+      assert.deepEqual(await readFile(join(data, "catalogue.sqlite")), before);
+      assert.deepEqual(
+        await readFile(join(data, "user-data.sqlite")),
+        userBefore,
+      );
+      assert.deepEqual(app.errors, []);
+      console.log(`Contribution profile screenshots: ${suite}`);
+    } finally {
+      await app.close().catch(() => undefined);
+    }
+  },
+);
+
+test(
   "real desktop: unified complete-set discovery",
   { timeout: 120_000 },
   async () => {

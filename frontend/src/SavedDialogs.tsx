@@ -184,7 +184,9 @@ export function Modal({
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
     panel.current
-      ?.querySelector<HTMLElement>("input, button:not(:disabled)")
+      ?.querySelector<HTMLElement>(
+        "input:not(:disabled), select:not(:disabled), textarea:not(:disabled), button:not(:disabled)",
+      )
       ?.focus();
     return () => {
       const back = opener?.isConnected ? opener : restore?.current;
@@ -201,7 +203,7 @@ export function Modal({
     if (e.key !== "Tab") return;
     const items = [
       ...(panel.current?.querySelectorAll<HTMLElement>(
-        "input, button:not(:disabled)",
+        "input:not(:disabled), select:not(:disabled), textarea:not(:disabled), button:not(:disabled)",
       ) ?? []),
     ];
     if (!items.length) return;

@@ -26,6 +26,20 @@ pub fn parse_assets(text: &str) -> AppResult<AssetManifest> {
     Ok(manifest)
 }
 
+/// Shared display-only lookup for Library, Builders and comparison cards.
+pub(crate) fn asset_for(
+    snapshot: &CatalogueSnapshot,
+    entity_id: &str,
+    role: AssetRole,
+) -> Option<String> {
+    snapshot
+        .assets
+        .entity_assets
+        .iter()
+        .find(|r| r.entity_id.0 == entity_id && r.role == role)
+        .map(|r| r.asset_id.as_str().to_owned())
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ContentKind {
@@ -76,7 +90,7 @@ pub struct PackInfo {
 /// the catalogue changes locally; `revision` does: it is the stored catalogue's monotonic revision
 /// (see migration 003). Two catalogues are the same exactly when their identities are equal; a
 /// result of one identity must never be served for another.
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct CatalogueIdentity {
     pub pack_id: String,
     pub pack_version: String,

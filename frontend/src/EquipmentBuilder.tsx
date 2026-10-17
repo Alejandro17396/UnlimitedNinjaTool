@@ -32,6 +32,7 @@ import {
 } from "./SemanticFilters";
 import { useBuilderOptions } from "./useBuilderOptions";
 import { useEvaluation } from "./useEvaluation";
+import { CompareButton } from "./Comparison";
 
 /** Pieces shown per Equipment Library page (2 columns x 3 rows on desktop). */
 export const LIBRARY_PAGE_SIZE = 6;
@@ -390,6 +391,7 @@ export function EquipmentBuilder({
             <span className="eyebrow">{t("ebEyebrow")}</span>
             <h1>{t("EquipmentBuilder")}</h1>
             <p className="muted">{t("ebIntro")}</p>
+            <CompareButton recipe={{ type: "EQUIPMENT_BUILD", loadout }} />
           </div>
           <BuilderActions
             kind="equipment"

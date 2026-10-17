@@ -11,3 +11,6 @@ mod project;
 pub use envelope::*;
 pub use model::*;
 pub use project::NinjaImpactProjector;
+
+mod nominal;
+pub use nominal::*;

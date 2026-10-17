@@ -1752,6 +1752,53 @@ it("previews a piece of a variant with Rust's resolution of that exact loadout",
   expect(vi.mocked(invoke).mock.calls.length).toBe(before);
 });
 
+it("Compare captures exactly the visible concrete Accessory variant after paging", async () => {
+  const original = vi.mocked(invoke).getMockImplementation()!;
+  vi.mocked(invoke).mockImplementation(async (c, args, o) => {
+    if (c === "capture_comparison") {
+      const { source } = args as {
+        source: { recipe: unknown; name: string; origin: string };
+      };
+      return {
+        recipe: source.recipe,
+        catalogue_recipe: null,
+        name: source.name,
+        origin: source.origin,
+        captured_at: "now",
+      };
+    }
+    if (c === "evaluate_comparison")
+      return {
+        a: null,
+        b: null,
+        differences: null,
+        stat_labels: {},
+        catalogue: { pack_id: "test", pack_version: "1", revision: 1 },
+      };
+    return original(c, args, o);
+  });
+  const user = userEvent.setup();
+  listVariants = serveVariants(4050);
+  await openGenerator(user);
+  await generateWith(user);
+  await waitFor(() => expect(cards()).toHaveLength(2));
+  const row = await openProfile(user, 1, 0);
+  await waitFor(() => expect(variantRows(row)).toHaveLength(1));
+  await goVariant(user, row, 9);
+  await waitFor(() =>
+    expect(row.getByTestId("variants-range")).toHaveTextContent("Showing 9–9"),
+  );
+  await user.click(row.getByRole("button", { name: "Add to Compare" }));
+  await screen.findByRole("heading", { name: "Compare" });
+  expect(
+    (calls("capture_comparison")[0][1] as { source: { recipe: unknown } })
+      .source.recipe,
+  ).toEqual({
+    type: "ACCESSORY_BUILD",
+    loadout: loadoutOf(10000 * 2 + 100 * 1 + 9),
+  });
+  expect(calls("create_saved_accessory_loadout")).toHaveLength(0);
+});
 it("opens the chosen variant in the Accessory Builder as a copy and keeps the generator when coming back", async () => {
   const user = userEvent.setup();
   listVariants = serveVariants(4050);

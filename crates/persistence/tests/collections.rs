@@ -273,10 +273,10 @@ fn migration_005_leaves_saved_loadouts_ninja_builds_and_formations_untouched() -
         .prepare("SELECT version FROM user_migrations ORDER BY version")?
         .query_map([], |r| r.get(0))?
         .collect::<rusqlite::Result<_>>()?;
-    assert_eq!(history, [1, 2, 3, 4, 5]);
+    assert_eq!(history, [1, 2, 3, 4, 5, 6]);
     // Reopening applies nothing twice and keeps everything.
     drop(SqliteUserData::open(&path)?);
-    assert_eq!(count(&raw, "user_migrations"), 5);
+    assert_eq!(count(&raw, "user_migrations"), 6);
     assert_eq!(count(&raw, "collections"), 1);
     assert_eq!(count(&raw, "saved_equipment_loadouts"), 1);
     assert_eq!(count(&raw, "saved_ninja_builds"), 1);

@@ -31,6 +31,7 @@ import {
 import { AdvancedFiltersButton } from "./SemanticFilters";
 import { useBuilderOptions } from "./useBuilderOptions";
 import { useEvaluation } from "./useEvaluation";
+import { CompareButton } from "./Comparison";
 
 /** Pieces shown per Accessory Library page (2 columns x 3 rows on desktop). */
 export const ACCESSORY_PAGE_SIZE = 6;
@@ -442,6 +443,7 @@ export function AccessoryBuilder({
             <span className="eyebrow">{t("abEyebrow")}</span>
             <h1>{t("AccessoryBuilder")}</h1>
             <p className="muted">{t("abIntro")}</p>
+            <CompareButton recipe={{ type: "ACCESSORY_BUILD", loadout }} />
           </div>
           <BuilderActions
             kind="accessory"

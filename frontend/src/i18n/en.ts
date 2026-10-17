@@ -3,8 +3,10 @@ import { discovery } from "./discovery";
 import { formation } from "./formation";
 import { gameData } from "./gameData";
 import { library } from "./library";
+import { comparison } from "./comparison";
 
 export const en = {
+  ...comparison,
   ...formation,
   ...gameData,
   ...collections,

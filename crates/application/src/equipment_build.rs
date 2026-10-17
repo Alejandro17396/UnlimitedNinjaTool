@@ -80,6 +80,18 @@ pub(crate) fn stat_name(id: &StatId, stats: &StatCatalogue) -> String {
         .unwrap_or_else(|| id.0.clone())
 }
 pub(crate) fn options(snapshot: &CatalogueSnapshot) -> AppResult<Vec<EquipmentOptionDto>> {
+    options_for(snapshot, None)
+}
+pub(crate) fn selected_options(
+    snapshot: &CatalogueSnapshot,
+    loadout: &ManualEquipmentLoadout,
+) -> AppResult<Vec<EquipmentOptionDto>> {
+    options_for(snapshot, Some(loadout))
+}
+fn options_for(
+    snapshot: &CatalogueSnapshot,
+    loadout: Option<&ManualEquipmentLoadout>,
+) -> AppResult<Vec<EquipmentOptionDto>> {
     let mut result = vec![];
     for d in snapshot.contents.iter().filter_map(|c| {
         if let Content::EquipmentSetDefinition(d) = c {
@@ -88,8 +100,24 @@ pub(crate) fn options(snapshot: &CatalogueSnapshot) -> AppResult<Vec<EquipmentOp
             None
         }
     }) {
+        if loadout.is_some_and(|l| {
+            !l.slots()
+                .iter()
+                .any(|(_, s)| s.as_ref().is_some_and(|s| s.set_id == d.id))
+        }) {
+            continue;
+        }
         for stage in available_stages(d)? {
             for p in &d.pieces {
+                if loadout.is_some_and(|loadout| {
+                    !loadout.slots().iter().any(|(_, selection)| {
+                        selection.as_ref().is_some_and(|s| {
+                            s.set_id == d.id && s.piece_id == p.id && s.stage == stage
+                        })
+                    })
+                }) {
+                    continue;
+                }
                 let name = presentation::label(
                     &p.weapon_kind
                         .as_ref()
@@ -115,12 +143,7 @@ pub(crate) fn options(snapshot: &CatalogueSnapshot) -> AppResult<Vec<EquipmentOp
                             growth: None,
                         })
                         .collect(),
-                    asset_id: snapshot
-                        .assets
-                        .entity_assets
-                        .iter()
-                        .find(|a| a.entity_id.0 == p.id.0 && a.role == AssetRole::ItemImage)
-                        .map(|a| a.asset_id.as_str().to_owned()),
+                    asset_id: asset_for(snapshot, &p.id.0, AssetRole::ItemImage),
                 });
             }
         }

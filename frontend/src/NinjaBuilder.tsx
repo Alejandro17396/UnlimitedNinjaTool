@@ -18,6 +18,7 @@ import { viewOfNinjaBuild } from "./ninjaView";
 import { PopoverProvider } from "./PopoverProvider";
 import { SavedNinjaControls } from "./SavedNinjaBuilds";
 import { useEvaluation } from "./useEvaluation";
+import { CompareButton } from "./Comparison";
 
 export type { NinjaTab } from "./NinjaBuildEditor";
 /**
@@ -122,6 +123,9 @@ export function NinjaBuilder({
             <span className="eyebrow">{t("nbEyebrow")}</span>
             <h1>{t("NinjaBuilder")}</h1>
             <p className="muted">{t("nbIntro")}</p>
+            <CompareButton
+              recipe={draft ? { type: "NINJA_BUILD", build: draft } : undefined}
+            />
           </div>
         </header>
         <p className="notice">{t("nbNotice")}</p>

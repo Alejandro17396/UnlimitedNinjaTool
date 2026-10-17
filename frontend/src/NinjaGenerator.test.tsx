@@ -10,6 +10,7 @@ import userEvent from "@testing-library/user-event";
 import { invoke } from "@tauri-apps/api/core";
 import { collectionPool } from "./collectionsFixtures";
 import { useState } from "react";
+import { ComparisonProvider } from "./Comparison";
 import { beforeEach, afterEach, expect, it, vi } from "vitest";
 import { setLocale } from "./i18n";
 import {
@@ -535,6 +536,81 @@ it("sends sources, role, scopes and multiselect context with no maximization", a
   expect(q.accessory_scope).toBe("ALL_COMPLETE");
   expect(q.criteria).toEqual([]);
   expect(screen.queryByText(/best profile/i)).not.toBeInTheDocument();
+});
+it("Compare captures the selected concrete Ninja build including Nature and both loadouts", async () => {
+  const second = structuredClone(build);
+  second.profile.nature = "WATER";
+  second.equipment.weapon!.stage = "R2";
+  vi.mocked(ninjaGeneratorApi.concrete).mockResolvedValue({
+    ...concrete,
+    offset: "6",
+    items: [build, second],
+    presentation: [concretePresentation(build), concretePresentation(second)],
+  });
+  vi.mocked(invoke).mockImplementation(async (c, args) => {
+    if (c === "capture_comparison") {
+      const { source } = args as {
+        source: { recipe: unknown; name: string; origin: string };
+      };
+      return {
+        recipe: source.recipe,
+        catalogue_recipe: null,
+        name: source.name,
+        origin: source.origin,
+        captured_at: "now",
+      };
+    }
+    if (c === "evaluate_comparison")
+      return {
+        a: null,
+        b: null,
+        differences: null,
+        stat_labels: {},
+        catalogue: { pack_id: "test", pack_version: "1", revision: 1 },
+      };
+    return [];
+  });
+  const user = userEvent.setup();
+  render(
+    <ComparisonProvider
+      onNavigate={() => {}}
+      onOpenInBuilder={() => {}}
+      revision={0}
+      drafts={{ equipment: build.equipment, accessories: build.accessories }}
+    >
+      <Harness />
+    </ComparisonProvider>,
+  );
+  await user.click(
+    await screen.findByRole("button", { name: "Generate complete builds" }),
+  );
+  await user.click(
+    await screen.findByRole("button", { name: "View families" }),
+  );
+  await user.click(
+    screen.getByRole("button", { name: "Explore Combined Profiles" }),
+  );
+  await user.click(
+    await screen.findByRole("button", { name: "Request Concrete Builds" }),
+  );
+  const buttons = await screen.findAllByRole("button", {
+    name: "Add to Compare",
+  });
+  await user.click(buttons[1]);
+  await waitFor(() =>
+    expect(
+      vi.mocked(invoke).mock.calls.filter(([c]) => c === "capture_comparison"),
+    ).toHaveLength(1),
+  );
+  const source = (
+    vi
+      .mocked(invoke)
+      .mock.calls.find(([c]) => c === "capture_comparison")![1] as {
+      source: { recipe: unknown };
+    }
+  ).source;
+  expect(source.recipe).toEqual({ type: "NINJA_BUILD", build: second });
+  expect(opened).not.toHaveBeenCalled();
 });
 it("progressively discloses exact context, inspects without opening/mutation, opens exact build and preserves page on return", async () => {
   const user = userEvent.setup();

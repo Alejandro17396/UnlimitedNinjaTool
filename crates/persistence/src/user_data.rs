@@ -13,6 +13,7 @@ const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/user/003_saved_formations.sql"),
     include_str!("../migrations/user/004_formation_member_counter.sql"),
     include_str!("../migrations/user/005_collections.sql"),
+    include_str!("../migrations/user/006_formation_opponent.sql"),
 ];
 
 pub struct SqliteUserData {
@@ -572,15 +573,16 @@ fn insert_formation_members(
         let profile = &member.build.profile;
         tx.execute(
             "INSERT INTO saved_formation_members
-                 (formation_id, member_id, display_slot, character_id, nature, awakening_stage)
-             VALUES (?1,?2,?3,?4,?5,?6)",
+                 (formation_id, member_id, display_slot, character_id, nature, awakening_stage, opponent_json)
+             VALUES (?1,?2,?3,?4,?5,?6,?7)",
             params![
                 id,
                 member.member_id.0 as i64,
                 position as i64,
                 profile.character_id.0,
                 nature_text(&profile.nature)?,
-                profile.awakening_stage.0
+                profile.awakening_stage.0,
+                profile.opponent.map(|o| serde_json::to_string(&o)).transpose()?
             ],
         )?;
         insert_member_slots(
@@ -643,7 +645,7 @@ fn read_formation(
     };
     let rows = {
         let mut stmt = connection.prepare(
-            "SELECT member_id, display_slot, character_id, nature, awakening_stage
+            "SELECT member_id, display_slot, character_id, nature, awakening_stage, opponent_json
              FROM saved_formation_members WHERE formation_id = ?1 ORDER BY display_slot",
         )?;
         stmt.query_map([id.0], |r| {
@@ -653,17 +655,19 @@ fn read_formation(
                 r.get::<_, String>(2)?,
                 r.get::<_, String>(3)?,
                 r.get::<_, String>(4)?,
+                r.get::<_, Option<String>>(5)?,
             ))
         })?
         .collect::<rusqlite::Result<Vec<_>>>()?
     };
     let mut formation = ManualFormation::default();
-    for (member_id, slot, character_id, nature, awakening_stage) in rows {
+    for (member_id, slot, character_id, nature, awakening_stage, opponent) in rows {
         let build: ManualNinjaBuild = serde_json::from_value(serde_json::json!({
             "profile": {
                 "character_id": character_id,
                 "nature": nature,
                 "awakening_stage": awakening_stage,
+                "opponent": opponent.map(|o| serde_json::from_str::<OpponentScope>(&o)).transpose()?,
             },
             "equipment": member_slots(connection, FORMATION_EQUIPMENT_SLOTS, id.0, member_id)?,
             "accessories": member_slots(connection, FORMATION_ACCESSORY_SLOTS, id.0, member_id)?,

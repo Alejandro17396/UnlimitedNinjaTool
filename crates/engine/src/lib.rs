@@ -6,6 +6,7 @@ pub mod accessory_generator_reference;
 pub mod accessory_maximum;
 pub mod accessory_pool;
 pub mod combat_mechanics;
+pub mod comparison;
 pub mod defensive;
 pub mod equipment_build;
 pub mod equipment_generator;
@@ -148,7 +149,7 @@ impl EvaluationResult {
 
 /// Where an effect of a resolved Ninja comes from. Resolution is the only place that knows which
 /// awakening group an effect belongs to, so provenance is recorded here and never rebuilt later.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, serde::Deserialize)]
 #[serde(tag = "kind", rename_all = "SCREAMING_SNAKE_CASE")]
 pub enum NinjaAbility {
     Talent,

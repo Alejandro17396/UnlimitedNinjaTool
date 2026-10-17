@@ -18,6 +18,7 @@ export function DetailsPopover({
   className,
   panelClassName,
   panelSize = { width: 392, height: 380 },
+  hoverDelayMs = 0,
   children,
   content,
 }: {
@@ -27,6 +28,7 @@ export function DetailsPopover({
   panelClassName?: string;
   /** Approximate panel size used to keep it inside the viewport. */
   panelSize?: { width: number; height: number };
+  hoverDelayMs?: number;
   children: ReactNode;
   content: ReactNode;
 }) {
@@ -35,6 +37,9 @@ export function DetailsPopover({
   const trigger = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined,
+  );
   const dismissed = useRef(false);
   const settling = useRef(false);
   const openingFrame = useRef(0);
@@ -79,6 +84,7 @@ export function DetailsPopover({
   useEffect(
     () => () => {
       clearTimeout(timer.current);
+      clearTimeout(hoverTimer.current);
       cancelAnimationFrame(openingFrame.current);
       controller.close(id);
     },
@@ -169,8 +175,14 @@ export function DetailsPopover({
         aria-label={label}
         aria-expanded={open}
         aria-controls={open ? id : undefined}
-        onMouseEnter={() => show()}
+        onMouseEnter={() => {
+          clearTimeout(hoverTimer.current);
+          if (hoverDelayMs)
+            hoverTimer.current = setTimeout(() => show(), hoverDelayMs);
+          else show();
+        }}
         onMouseLeave={() => {
+          clearTimeout(hoverTimer.current);
           dismissed.current = false;
           leave();
         }}
@@ -234,11 +246,13 @@ export function ItemDetailsPopover({
   bonuses,
   stage,
   children,
+  actions,
 }: {
   piece: Piece;
   bonuses: Bonus[];
   stage?: string;
   children: ReactNode;
+  actions?: ReactNode;
 }) {
   return (
     <DetailsPopover
@@ -258,6 +272,7 @@ export function ItemDetailsPopover({
             </p>
           ))}
           <BonusDescriptions bonuses={bonuses} />
+          {actions}
         </>
       }
     >

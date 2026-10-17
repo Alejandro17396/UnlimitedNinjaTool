@@ -20,6 +20,7 @@ mod assets_staging;
 mod catalogue_exchange;
 mod catalogue_install;
 mod collections;
+mod comparison;
 mod formation;
 mod game_data;
 mod generators;
@@ -804,6 +805,8 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            comparison::capture_comparison,
+            comparison::evaluate_comparison,
             formation::evaluate_formation,
             formation::inspect_formation_member,
             formation::add_formation_member,

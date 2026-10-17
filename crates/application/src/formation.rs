@@ -601,6 +601,31 @@ pub fn inspect(
         .and_then(|m| m.technical)
         .ok_or_else(|| FormationError::member_not_found(member_id).into())
 }
+/// Canonical preparation for the Comparison Talents-only scope. The caller supplies the
+/// copied recipe with known-empty excluded loadouts; no catalogue definition is rewritten.
+pub(crate) fn evaluate_talents_raw(
+    snapshot: &CatalogueSnapshot,
+    formation: &ManualFormation,
+) -> AppResult<core::FormationEvaluation> {
+    let inputs: Vec<FormationMemberInput<'_>> = formation
+        .members_in_order()
+        .map(|(_, m)| {
+            Ok(FormationMemberInput {
+                member_id: m.member_id,
+                ninja: ninja_of(snapshot, &m.build.profile.character_id)?,
+                profile: &m.build.profile,
+                equipment: Some(&m.build.equipment),
+                accessories: Some(&m.build.accessories),
+            })
+        })
+        .collect::<AppResult<_>>()?;
+    Ok(core::evaluate_formation(&FormationInput {
+        members: &inputs,
+        equipment_sets: &[],
+        accessory_sets: &[],
+        stats: &snapshot.stats,
+    })?)
+}
 fn evaluate_with(
     snapshot: &CatalogueSnapshot,
     formation: &ManualFormation,

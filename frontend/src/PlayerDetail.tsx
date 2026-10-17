@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Detail, EffectRow } from "./api";
+import type { Detail, EffectRow, Prose } from "./api";
 import { DataTable, type Column } from "./DataTable";
 import { Media, Modal } from "./Media";
 import { ItemDetailsPopover, BonusText } from "./ItemDetailsPopover";
@@ -7,6 +7,7 @@ import { t } from "./i18n";
 import { StatusText } from "./StatusHelp";
 import { ccChanceText } from "./ccPresentation";
 import { displayLabel } from "./i18n/presentation";
+import { CompareButton } from "./ComparisonActions";
 export const effectColumns: Column<EffectRow>[] = (
   [
     "effect",
@@ -48,10 +49,12 @@ export function PlayerDetail({
   detail,
   equipment = false,
   stage,
+  comparePieces = false,
 }: {
   detail: Detail;
   equipment?: boolean;
   stage?: string;
+  comparePieces?: boolean;
 }) {
   const [preview, setPreview] = useState<{
     id: string;
@@ -110,31 +113,7 @@ export function PlayerDetail({
           </div>
         </div>
       )}
-      <div className="prose-sections">
-        {player.prose.map((p, i) => (
-          <section className="prose-card" key={`${p.heading}-${i}`}>
-            <span className="eyebrow">{displayLabel(p.heading)}</span>
-            <h3>{p.name}</h3>
-            {p.original ? (
-              <>
-                <p className="original-text" lang={p.original.language}>
-                  <StatusText text={p.original.text} heading={p.name} />
-                </p>
-                <small>
-                  {t("provenance")}: {p.original.provenance}
-                </small>
-              </>
-            ) : (
-              <p className="muted">{t("originalMissing")}</p>
-            )}
-            {p.note && (
-              <p className="interpretation">
-                <strong>{t("interpretation")}:</strong> {p.note}
-              </p>
-            )}
-          </section>
-        ))}
-      </div>
+      <ProseSections prose={player.prose} />
       {groups.map((group) => (
         <section className="piece-group" key={group}>
           <h3>{displayLabel(group)}</h3>
@@ -146,6 +125,22 @@ export function PlayerDetail({
                   key={p.id}
                   piece={p}
                   stage={stage ?? player.bonuses.find((b) => b.stage)?.stage}
+                  actions={
+                    equipment && comparePieces && stage ? (
+                      <CompareButton
+                        recipe={{
+                          type: "EQUIPMENT_PIECE",
+                          selection: {
+                            set_id: detail.id,
+                            piece_id: p.id,
+                            stage,
+                          },
+                        }}
+                        name={`${detail.name} · ${p.name}`}
+                        origin="LIBRARY"
+                      />
+                    ) : undefined
+                  }
                   bonuses={
                     equipment
                       ? player.bonuses
@@ -210,5 +205,36 @@ export function PlayerDetail({
         </Modal>
       )}
     </>
+  );
+}
+
+/** Original catalogue text, shared with compact Ninja inspection. */
+export function ProseSections({ prose }: { prose: Prose[] }) {
+  return (
+    <div className="prose-sections">
+      {prose.map((p, i) => (
+        <section className="prose-card" key={`${p.heading}-${i}`}>
+          <span className="eyebrow">{displayLabel(p.heading)}</span>
+          <h3>{p.name}</h3>
+          {p.original ? (
+            <>
+              <p className="original-text" lang={p.original.language}>
+                <StatusText text={p.original.text} heading={p.name} />
+              </p>
+              <small>
+                {t("provenance")}: {p.original.provenance}
+              </small>
+            </>
+          ) : (
+            <p className="muted">{t("originalMissing")}</p>
+          )}
+          {p.note && (
+            <p className="interpretation">
+              <strong>{t("interpretation")}:</strong> {p.note}
+            </p>
+          )}
+        </section>
+      ))}
+    </div>
   );
 }

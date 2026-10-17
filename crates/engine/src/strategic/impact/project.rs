@@ -380,60 +380,26 @@ impl NinjaImpactProjector {
                 continue;
             }
             let value = atom.value.unwrap_or_default();
-            use ImpactComponent::*;
-            let (component, shift, metric) = match (stat, enemy) {
-                ("stat:avoid_injury", false) => (ReceivedAir, value, ImpactMetric::DrAirDefensive),
-                ("stat:damage_rate", true) => {
-                    (EnemyDrSuppression, -value, ImpactMetric::DrAirDefensive)
-                }
-                ("stat:damage_rate", false) => (ReceivedDr, value, ImpactMetric::DrAirOffensive),
-                ("stat:avoid_injury", true) => {
-                    (EnemyAirSuppression, -value, ImpactMetric::DrAirOffensive)
-                }
-                ("stat:final_damage_reduction", false) => {
-                    (ReceivedFdr, value, ImpactMetric::FinalDamageDefensive)
-                }
-                ("stat:final_damage", true) => (
-                    EnemyFdSuppression,
-                    -value,
-                    ImpactMetric::FinalDamageDefensive,
-                ),
-                ("stat:final_damage", false) => {
-                    (ReceivedFd, value, ImpactMetric::FinalDamageOffensive)
-                }
-                ("stat:final_damage_reduction", true) => (
-                    EnemyFdrSuppression,
-                    -value,
-                    ImpactMetric::FinalDamageOffensive,
-                ),
-                ("stat:control_resistance", false) => {
-                    (ReceivedCcResistance, value, ImpactMetric::AntiControl)
-                }
-                ("stat:control_rate", true) if value < 0.0 => {
-                    let scope = request.opponent.as_ref().map(|o| OpponentScope {
-                        gender: o.gender,
-                        role: Some(o.role),
-                        nature: Some(o.nature),
-                    });
-                    let Some(certified) = self
-                        .certified_cc
-                        .get(&i)
-                        .filter(|_| defensive::opponent_is_covered(selector, scope))
-                    else {
-                        exclude(&mut out, DefensiveEquivalenceNotCertified);
-                        continue;
-                    };
-                    (
-                        CertifiedEnemyControlSuppression,
-                        *certified,
-                        ImpactMetric::AntiControl,
-                    )
-                }
-                ("stat:hp", false) => (ReceivedHp, value, ImpactMetric::HpSurvivability),
-                _ => {
-                    exclude(&mut out, OutsideMechanicalProjection);
-                    continue;
-                }
+            let certified = self.certified_cc.get(&i).copied().filter(|_| {
+                let scope = request.opponent.as_ref().map(|o| OpponentScope {
+                    gender: o.gender,
+                    role: Some(o.role),
+                    nature: Some(o.nature),
+                });
+                defensive::opponent_is_covered(selector, scope)
+            });
+            let Some((component, shift, metric)) =
+                super::nominal_components(stat, enemy, value, certified)
+            else {
+                exclude(
+                    &mut out,
+                    if stat == "stat:control_rate" && enemy && value < 0.0 {
+                        DefensiveEquivalenceNotCertified
+                    } else {
+                        OutsideMechanicalProjection
+                    },
+                );
+                continue;
             };
             let part = ImpactPart {
                 component,
@@ -458,36 +424,21 @@ impl NinjaImpactProjector {
         enemy: bool,
         metric: ImpactMetric,
     ) -> Vec<NominalRestriction> {
-        let mut restrictions = vec![];
-        if let Signal::Stat {
-            stat_id,
-            cap_policy,
-            ..
-        } = &atom.signal
-        {
-            if matches!(stat_id.0.as_str(), "stat:damage_rate" | "stat:avoid_injury")
-                || (stat_id.0 == "stat:final_damage_reduction"
-                    && enemy
-                    && atom.value.is_some_and(|v| v < 0.0))
-            {
-                restrictions.push(NominalRestriction::StatFloorZero {
-                    stat_id: stat_id.clone(),
-                    enemy,
-                });
-            }
-            if let Some(cap) = self.normal_caps.get(stat_id) {
-                restrictions.push(NominalRestriction::CatalogueCap {
-                    stat_id: stat_id.clone(),
-                    enemy,
-                    normal_cap: *cap,
-                    policy: *cap_policy,
-                });
-            }
+        match &atom.signal {
+            Signal::Stat {
+                stat_id,
+                cap_policy,
+                ..
+            } => super::nominal_restrictions(
+                stat_id,
+                enemy,
+                atom.value.unwrap_or_default(),
+                *cap_policy,
+                self.normal_caps.get(stat_id).copied(),
+                metric,
+            ),
+            _ => vec![],
         }
-        if metric == ImpactMetric::AntiControl {
-            restrictions.push(NominalRestriction::CcSuccessFormulaUnresolved);
-        }
-        restrictions
     }
 }
 

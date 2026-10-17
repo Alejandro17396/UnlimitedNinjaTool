@@ -51,6 +51,7 @@ import { EntityDetailView, Sections } from "./EntityDetailView";
 import { emptyDiscoverySession } from "./GuidedDiscovery";
 import { DiscoveryEvaluation as GuidedDiscovery } from "./DiscoveryEvaluation";
 import { Media } from "./Media";
+import { ComparisonProvider, ComparisonView } from "./Comparison";
 
 const categories: Category[] = ["Ninjas", "Equipment", "Accessories"];
 function ErrorBox({ message, retry }: { message: string; retry?: () => void }) {
@@ -417,6 +418,7 @@ export default function App() {
     | "EquipmentGenerator"
     | "AccessoryGenerator"
     | "GameDataManager"
+    | "Compare"
   >("Ninjas");
   // Lists and navigation survive view changes, but a fresh app reads the catalogue again.
   const [catalogues, setCatalogues] = useState<
@@ -439,6 +441,7 @@ export default function App() {
   // standalone builders and the Ninja Builder each own their drafts; Saved Loadouts are the
   // explicit, copying bridge between them.
   const [loadout, setLoadout] = useState(emptyLoadout);
+  const [comparisonRevision, setComparisonRevision] = useState(0);
   const [accessoryLoadout, setAccessoryLoadout] = useState(
     emptyAccessoryLoadout,
   );
@@ -491,6 +494,7 @@ export default function App() {
   // Views other than the Game Data Manager are not mounted while it writes, so they read the new
   // catalogue when they are opened; Rust refuses any Generator session of an older revision.
   const onCatalogueChanged = useCallback((_outcome: WriteOutcome) => {
+    setComparisonRevision((r) => r + 1);
     refreshStatusHelp();
     setCatalogues((previous) => ({
       Ninjas: { ...previous.Ninjas, rows: undefined },
@@ -536,247 +540,296 @@ export default function App() {
     }));
   }, []);
   return (
-    <div className="app">
-      <aside className="sidebar">
-        <div className="brand">
-          <span className="brand-mark">UN</span>
-          <div>
-            UNLIMITED<span>NINJA / TOOL</span>
-          </div>
-        </div>
-        <span className="nav-label">{t("library")}</span>
-        <nav aria-label={t("library")}>
-          <button
-            aria-current={view === "GuidedDiscovery" ? "page" : undefined}
-            onClick={() => setView("GuidedDiscovery")}
-          >
-            <span className="nav-number" aria-hidden="true">
-              ✦
-            </span>
-            {t("GuidedDiscovery")}
-          </button>
-          {categories.map((category, i) => (
-            <button
-              key={category}
-              aria-current={view === category ? "page" : undefined}
-              onClick={() => setView(category)}
-            >
-              <span className="nav-number">0{i + 1}</span>
-              {t(category)}
-            </button>
-          ))}
-          <button
-            aria-current={view === "Collections" ? "page" : undefined}
-            onClick={() => setView("Collections")}
-          >
-            <span className="nav-number">0{categories.length + 1}</span>
-            {t("Collections")}
-          </button>
-        </nav>
-        <div className="nav-divider" />
-        <span className="nav-label">{t("builders")}</span>
-        <button
-          aria-current={view === "NinjaBuilder" ? "page" : undefined}
-          onClick={() => setView("NinjaBuilder")}
-        >
-          {t("NinjaBuilder")}
-        </button>
-        <button
-          aria-current={view === "FormationBuilder" ? "page" : undefined}
-          onClick={() => setView("FormationBuilder")}
-        >
-          {t("FormationBuilder")}
-        </button>
-        <button
-          aria-current={view === "EquipmentBuilder" ? "page" : undefined}
-          onClick={() => setView("EquipmentBuilder")}
-        >
-          {t("EquipmentBuilder")}
-        </button>
-        <button
-          aria-current={view === "AccessoryBuilder" ? "page" : undefined}
-          onClick={() => setView("AccessoryBuilder")}
-        >
-          {t("AccessoryBuilder")}
-        </button>
-        <div className="nav-divider" />
-        <span className="nav-label">{t("generators")}</span>
-        <button
-          aria-current={view === "EquipmentGenerator" ? "page" : undefined}
-          onClick={() => setView("EquipmentGenerator")}
-        >
-          {t("EquipmentGenerator")}
-        </button>
-        <button
-          aria-current={view === "AccessoryGenerator" ? "page" : undefined}
-          onClick={() => setView("AccessoryGenerator")}
-        >
-          {t("AccessoryGenerator")}
-        </button>
-        <button
-          aria-current={view === "NinjaGenerator" ? "page" : undefined}
-          onClick={() => setView("NinjaGenerator")}
-        >
-          {t("NinjaGenerator")}
-        </button>
-
-        <div className="nav-divider" />
-        <span className="nav-label">{t("tools")}</span>
-        <button
-          aria-current={view === "GameDataManager" ? "page" : undefined}
-          onClick={() => setView("GameDataManager")}
-        >
-          {t("GameDataManager")}
-        </button>
-
-        <span className="nav-label">{t("laboratory")}</span>
-        <button
-          className="eval-nav"
-          aria-current={view === "Evaluator" ? "page" : undefined}
-          onClick={() => setView("Evaluator")}
-        >
-          ↗ {t("evaluator")}
-        </button>
-        <footer>
-          <span className="status-dot" /> {t("persistent")}
-        </footer>
-      </aside>
-      <main>
-        <header className="topbar">
-          <span>
-            {t("workspace")} <b>/</b> {t(view)}
-          </span>
-          <div className="topbar-actions">
-            <span className="tag">
-              {view === "EquipmentBuilder" ||
-              view === "AccessoryBuilder" ||
-              view === "NinjaBuilder" ||
-              view === "FormationBuilder"
-                ? t("temporaryBuild")
-                : view === "GameDataManager"
-                  ? t("gdTopbarTag")
-                  : t("readOnly")}
-            </span>
-            <div
-              className="language-switch"
-              role="group"
-              aria-label={
-                language === "es"
-                  ? "Idioma de la interfaz"
-                  : "Interface language"
-              }
-            >
-              <button
-                type="button"
-                lang="en"
-                aria-label="English"
-                aria-pressed={language === "en"}
-                onClick={() => setLocale("en")}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                lang="es"
-                aria-label="Español"
-                aria-pressed={language === "es"}
-                onClick={() => setLocale("es")}
-              >
-                ES
-              </button>
+    <ComparisonProvider
+      revision={comparisonRevision}
+      onNavigate={() => setView("Compare")}
+      drafts={{
+        formation: formationSession.formation,
+        equipment: loadout,
+        accessories: accessoryLoadout,
+        ninja: ninjaSession.ninja
+          ? {
+              profile: ninjaSession.ninja,
+              equipment: ninjaSession.equipment,
+              accessories: ninjaSession.accessories,
+            }
+          : undefined,
+      }}
+      onOpenInBuilder={(recipe) => {
+        if (recipe.type === "FORMATION_BUILD") {
+          setFormationSession((s) => ({
+            ...emptyFormationSession(),
+            formation: structuredClone(recipe.formation),
+            epoch: s.epoch + 1,
+          }));
+          setView("FormationBuilder");
+        } else if (recipe.type === "EQUIPMENT_BUILD") {
+          setLoadout(recipe.loadout);
+          setView("EquipmentBuilder");
+        } else if (recipe.type === "ACCESSORY_BUILD") {
+          setAccessoryLoadout(recipe.loadout);
+          setView("AccessoryBuilder");
+        } else if (recipe.type === "NINJA_BUILD") {
+          setNinjaSession({
+            ninja: recipe.build.profile,
+            equipment: recipe.build.equipment,
+            accessories: recipe.build.accessories,
+            tab: "equipment",
+          });
+          setView("NinjaBuilder");
+        }
+      }}
+    >
+      <div className="app">
+        <aside className="sidebar">
+          <div className="brand">
+            <span className="brand-mark">UN</span>
+            <div>
+              UNLIMITED<span>NINJA / TOOL</span>
             </div>
           </div>
-        </header>
-        {view === "GuidedDiscovery" ? (
-          <GuidedDiscovery
-            session={discoverySession}
-            update={updateDiscovery}
-            onOpenInLibrary={(category, id) => {
-              // Read-only navigation: the entry opens in its Library list, nothing else changes.
-              updateCatalogue(category, { selected: id, query: "", page: 0 });
-              setView(category);
-            }}
-            onAdvancedFilters={(category) => setView(category)}
-          />
-        ) : view === "NinjaGenerator" ? (
-          <NinjaGenerator
-            session={ninjaGeneratorSession}
-            update={setNinjaGeneratorSession}
-            controller={ninjaSearch}
-            hasBuilderDraft={ninjaSession.ninja !== null}
-            onOpenInBuilder={(build) => {
-              const next = structuredClone(build);
-              setNinjaSession({
-                ninja: next.profile,
-                equipment: next.equipment,
-                accessories: next.accessories,
-                tab: "equipment",
-              });
-              setView("NinjaBuilder");
-            }}
-          />
-        ) : view === "EquipmentGenerator" ? (
-          <EquipmentGenerator
-            session={generatorSession}
-            update={setGeneratorSession}
-            controller={equipmentSearch}
-            builderDraft={loadout}
-            onOpenInBuilder={(next) => {
-              setLoadout(next);
-              setView("EquipmentBuilder");
-            }}
-          />
-        ) : view === "AccessoryGenerator" ? (
-          <AccessoryGenerator
-            session={accessoryGeneratorSession}
-            update={setAccessoryGeneratorSession}
-            controller={accessorySearch}
-            builderDraft={accessoryLoadout}
-            onOpenInBuilder={(next) => {
-              setAccessoryLoadout(next);
-              setView("AccessoryBuilder");
-            }}
-          />
-        ) : view === "NinjaBuilder" ? (
-          <NinjaBuilder session={ninjaSession} update={setNinjaSession} />
-        ) : view === "FormationBuilder" ? (
-          <FormationBuilder
-            session={formationSession}
-            update={setFormationSession}
-          />
-        ) : view === "EquipmentBuilder" ? (
-          <EquipmentBuilder loadout={loadout} onChange={setLoadout} />
-        ) : view === "AccessoryBuilder" ? (
-          <AccessoryBuilder
-            loadout={accessoryLoadout}
-            onChange={setAccessoryLoadout}
-          />
-        ) : view === "Collections" ? (
-          <Collections filters={collectionFilters} />
-        ) : view === "Evaluator" ? (
-          <Evaluator />
-        ) : view === "GameDataManager" ? (
-          <GameDataManager
-            onOpenInLibrary={(category, id) => {
-              // Read-only navigation: the entry opens in its Library list, nothing else changes.
-              updateCatalogue(category, { selected: id, query: "", page: 0 });
-              setView(category);
-            }}
-            onCatalogueChanged={onCatalogueChanged}
-            session={gameDataSession}
-            setSession={setGameDataSession}
-          />
-        ) : (
-          <Catalogue
-            key={view}
-            category={view}
-            session={catalogues[view]}
-            update={updateCatalogue}
-            filters={libraryFilters}
-            onDiscover={() => setView("GuidedDiscovery")}
-          />
-        )}
-      </main>
-    </div>
+          <span className="nav-label">{t("library")}</span>
+          <nav aria-label={t("library")}>
+            <button
+              aria-current={view === "GuidedDiscovery" ? "page" : undefined}
+              onClick={() => setView("GuidedDiscovery")}
+            >
+              <span className="nav-number" aria-hidden="true">
+                ✦
+              </span>
+              {t("GuidedDiscovery")}
+            </button>
+            {categories.map((category, i) => (
+              <button
+                key={category}
+                aria-current={view === category ? "page" : undefined}
+                onClick={() => setView(category)}
+              >
+                <span className="nav-number">0{i + 1}</span>
+                {t(category)}
+              </button>
+            ))}
+            <button
+              aria-current={view === "Collections" ? "page" : undefined}
+              onClick={() => setView("Collections")}
+            >
+              <span className="nav-number">0{categories.length + 1}</span>
+              {t("Collections")}
+            </button>
+          </nav>
+          <div className="nav-divider" />
+          <span className="nav-label">{t("builders")}</span>
+          <button
+            aria-current={view === "NinjaBuilder" ? "page" : undefined}
+            onClick={() => setView("NinjaBuilder")}
+          >
+            {t("NinjaBuilder")}
+          </button>
+          <button
+            aria-current={view === "FormationBuilder" ? "page" : undefined}
+            onClick={() => setView("FormationBuilder")}
+          >
+            {t("FormationBuilder")}
+          </button>
+          <button
+            aria-current={view === "EquipmentBuilder" ? "page" : undefined}
+            onClick={() => setView("EquipmentBuilder")}
+          >
+            {t("EquipmentBuilder")}
+          </button>
+          <button
+            aria-current={view === "AccessoryBuilder" ? "page" : undefined}
+            onClick={() => setView("AccessoryBuilder")}
+          >
+            {t("AccessoryBuilder")}
+          </button>
+          <div className="nav-divider" />
+          <span className="nav-label">{t("generators")}</span>
+          <button
+            aria-current={view === "EquipmentGenerator" ? "page" : undefined}
+            onClick={() => setView("EquipmentGenerator")}
+          >
+            {t("EquipmentGenerator")}
+          </button>
+          <button
+            aria-current={view === "AccessoryGenerator" ? "page" : undefined}
+            onClick={() => setView("AccessoryGenerator")}
+          >
+            {t("AccessoryGenerator")}
+          </button>
+          <button
+            aria-current={view === "NinjaGenerator" ? "page" : undefined}
+            onClick={() => setView("NinjaGenerator")}
+          >
+            {t("NinjaGenerator")}
+          </button>
+
+          <div className="nav-divider" />
+          <span className="nav-label">{t("tools")}</span>
+          <button
+            aria-current={view === "Compare" ? "page" : undefined}
+            onClick={() => setView("Compare")}
+          >
+            {t("Compare")}
+          </button>
+          <button
+            aria-current={view === "GameDataManager" ? "page" : undefined}
+            onClick={() => setView("GameDataManager")}
+          >
+            {t("GameDataManager")}
+          </button>
+
+          <span className="nav-label">{t("laboratory")}</span>
+          <button
+            className="eval-nav"
+            aria-current={view === "Evaluator" ? "page" : undefined}
+            onClick={() => setView("Evaluator")}
+          >
+            ↗ {t("evaluator")}
+          </button>
+          <footer>
+            <span className="status-dot" /> {t("persistent")}
+          </footer>
+        </aside>
+        <main>
+          <header className="topbar">
+            <span>
+              {t("workspace")} <b>/</b> {t(view)}
+            </span>
+            <div className="topbar-actions">
+              <span className="tag">
+                {view === "EquipmentBuilder" ||
+                view === "AccessoryBuilder" ||
+                view === "NinjaBuilder" ||
+                view === "FormationBuilder"
+                  ? t("temporaryBuild")
+                  : view === "GameDataManager"
+                    ? t("gdTopbarTag")
+                    : t("readOnly")}
+              </span>
+              <div
+                className="language-switch"
+                role="group"
+                aria-label={
+                  language === "es"
+                    ? "Idioma de la interfaz"
+                    : "Interface language"
+                }
+              >
+                <button
+                  type="button"
+                  lang="en"
+                  aria-label="English"
+                  aria-pressed={language === "en"}
+                  onClick={() => setLocale("en")}
+                >
+                  EN
+                </button>
+                <button
+                  type="button"
+                  lang="es"
+                  aria-label="Español"
+                  aria-pressed={language === "es"}
+                  onClick={() => setLocale("es")}
+                >
+                  ES
+                </button>
+              </div>
+            </div>
+          </header>
+          {view === "Compare" ? (
+            <ComparisonView />
+          ) : view === "GuidedDiscovery" ? (
+            <GuidedDiscovery
+              session={discoverySession}
+              update={updateDiscovery}
+              onOpenInLibrary={(category, id) => {
+                // Read-only navigation: the entry opens in its Library list, nothing else changes.
+                updateCatalogue(category, { selected: id, query: "", page: 0 });
+                setView(category);
+              }}
+              onAdvancedFilters={(category) => setView(category)}
+            />
+          ) : view === "NinjaGenerator" ? (
+            <NinjaGenerator
+              session={ninjaGeneratorSession}
+              update={setNinjaGeneratorSession}
+              controller={ninjaSearch}
+              hasBuilderDraft={ninjaSession.ninja !== null}
+              onOpenInBuilder={(build) => {
+                const next = structuredClone(build);
+                setNinjaSession({
+                  ninja: next.profile,
+                  equipment: next.equipment,
+                  accessories: next.accessories,
+                  tab: "equipment",
+                });
+                setView("NinjaBuilder");
+              }}
+            />
+          ) : view === "EquipmentGenerator" ? (
+            <EquipmentGenerator
+              session={generatorSession}
+              update={setGeneratorSession}
+              controller={equipmentSearch}
+              builderDraft={loadout}
+              onOpenInBuilder={(next) => {
+                setLoadout(next);
+                setView("EquipmentBuilder");
+              }}
+            />
+          ) : view === "AccessoryGenerator" ? (
+            <AccessoryGenerator
+              session={accessoryGeneratorSession}
+              update={setAccessoryGeneratorSession}
+              controller={accessorySearch}
+              builderDraft={accessoryLoadout}
+              onOpenInBuilder={(next) => {
+                setAccessoryLoadout(next);
+                setView("AccessoryBuilder");
+              }}
+            />
+          ) : view === "NinjaBuilder" ? (
+            <NinjaBuilder session={ninjaSession} update={setNinjaSession} />
+          ) : view === "FormationBuilder" ? (
+            <FormationBuilder
+              session={formationSession}
+              update={setFormationSession}
+            />
+          ) : view === "EquipmentBuilder" ? (
+            <EquipmentBuilder loadout={loadout} onChange={setLoadout} />
+          ) : view === "AccessoryBuilder" ? (
+            <AccessoryBuilder
+              loadout={accessoryLoadout}
+              onChange={setAccessoryLoadout}
+            />
+          ) : view === "Collections" ? (
+            <Collections filters={collectionFilters} />
+          ) : view === "Evaluator" ? (
+            <Evaluator />
+          ) : view === "GameDataManager" ? (
+            <GameDataManager
+              onOpenInLibrary={(category, id) => {
+                // Read-only navigation: the entry opens in its Library list, nothing else changes.
+                updateCatalogue(category, { selected: id, query: "", page: 0 });
+                setView(category);
+              }}
+              onCatalogueChanged={onCatalogueChanged}
+              session={gameDataSession}
+              setSession={setGameDataSession}
+            />
+          ) : (
+            <Catalogue
+              key={view}
+              category={view}
+              session={catalogues[view]}
+              update={updateCatalogue}
+              filters={libraryFilters}
+              onDiscover={() => setView("GuidedDiscovery")}
+            />
+          )}
+        </main>
+      </div>
+    </ComparisonProvider>
   );
 }

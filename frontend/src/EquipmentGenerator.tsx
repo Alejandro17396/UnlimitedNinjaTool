@@ -1,3 +1,4 @@
+import { CompareButton } from "./Comparison";
 import {
   engineText,
   sourceLabel,
@@ -1155,6 +1156,11 @@ function VariantCard({
       <header>
         <h5>{tf("egVariantNumber", { n: number })}</h5>
         <div className="generated-actions">
+          <CompareButton
+            recipe={{ type: "EQUIPMENT_BUILD", loadout: variant.loadout }}
+            name={tf("egVariantNumber", { n: number })}
+            origin="GENERATOR"
+          />
           <button
             type="button"
             aria-label={tf("egOpenVariant", { n: number })}

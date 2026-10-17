@@ -18,6 +18,7 @@ import {
   type CardAction,
 } from "./SavedDialogs";
 import { SlotRow, sameSelections } from "./SavedLoadouts";
+import { CompareButton } from "./Comparison";
 import { DrawerFrame } from "./SemanticFilters";
 import { useEvaluation } from "./useEvaluation";
 
@@ -477,6 +478,7 @@ function SavedNinjaCard({
           onApply={onLoad}
           onAction={onAction}
         />
+        <CompareButton saved={{ domain: "NINJA", id: item.id }} />
       </article>
     </li>
   );

@@ -7,9 +7,11 @@ import { collections } from "./es-collections";
 import { formation } from "./es-formation";
 import { discovery } from "./es-discovery";
 import { gameData } from "./es-gameData";
+import { comparisonEs } from "./comparison";
 
 /** UI text only. Missing entries use English; game content keeps its own language. */
 export const es = {
+  ...comparisonEs,
   ...general,
   ...ninjaSaved,
   ...generators,

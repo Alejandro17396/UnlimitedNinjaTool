@@ -1,3 +1,4 @@
+import { CompareButton } from "./ComparisonActions";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
@@ -391,6 +392,10 @@ export function FormationDocumentControls({
   return (
     <>
       <div className="saved-controls formation-document">
+        <CompareButton
+          recipe={{ type: "FORMATION_BUILD", formation: session.formation }}
+          name={session.document.name ?? t("FormationBuilder")}
+        />
         <span className="formation-document-name">
           <b>{session.document.name ?? t("fbUntitled")}</b>
           {dirty && <span className="tag warn">{t("fbUnsaved")}</span>}
@@ -617,6 +622,7 @@ function SavedFormationCard({
             </ul>
           </div>
         )}
+        <CompareButton saved={{ domain: "FORMATION", id: item.id }} />
         <SavedCardActions
           label={label}
           busy={busy}

@@ -1,5 +1,17 @@
 # Start Here — Next Implementation Session
 
+**2026-10-17: Formation Comparison V1 manually accepted and closed for now.**
+
+Talents-only Formation comparison is complete on the common Ninja/Equipment/Accessories
+Comparison engine: immutable Builder/Saved captures, Package Nature baseline, shared-profile
+inspector, Applied, explicit Members, raw Effects & Actions and compact Ninja inspection.
+Nature baseline deltas remain available beside qualified additions; genuine numeric UNKNOWN
+stays protected. Control Offense shows separate components, without a new composite axis.
+Saved Formations retain opponent context through SQLite migration 006.
+Full Formation, combat simulation, final stats and scores remain outside this closure.
+See [closure and validation](docs/reports/2026-10-17-formation-comparison-closure.md).
+
+
 **2026-10-11: Android roadmap documented; no implementation started.**
 Read [docs/ANDROID-PLAN.md](docs/ANDROID-PLAN.md) for the parent plan, task IDs, dependencies,
 acceptance criteria and resumption procedure. Android tooling is installed; no Android native

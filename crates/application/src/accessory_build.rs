@@ -57,10 +57,38 @@ pub(crate) fn sets(snapshot: &CatalogueSnapshot) -> Vec<&AccessorySetDefinition>
         .collect()
 }
 pub(crate) fn options(snapshot: &CatalogueSnapshot) -> AppResult<Vec<AccessoryOptionDto>> {
+    options_for(snapshot, None)
+}
+pub(crate) fn selected_options(
+    snapshot: &CatalogueSnapshot,
+    loadout: &ManualAccessoryLoadout,
+) -> AppResult<Vec<AccessoryOptionDto>> {
+    options_for(snapshot, Some(loadout))
+}
+fn options_for(
+    snapshot: &CatalogueSnapshot,
+    loadout: Option<&ManualAccessoryLoadout>,
+) -> AppResult<Vec<AccessoryOptionDto>> {
     let mut result = vec![];
     for d in sets(snapshot) {
+        if loadout.is_some_and(|l| {
+            !l.slots()
+                .iter()
+                .any(|(_, s)| s.as_ref().is_some_and(|s| s.set_id == d.id))
+        }) {
+            continue;
+        }
         for stage in accessory_progression(d)?.stages {
             for p in &d.pieces {
+                if loadout.is_some_and(|loadout| {
+                    !loadout.slots().iter().any(|(_, selection)| {
+                        selection.as_ref().is_some_and(|s| {
+                            s.set_id == d.id && s.piece_id == p.id && s.stage == stage
+                        })
+                    })
+                }) {
+                    continue;
+                }
                 let values = d
                     .piece_stats_at(&p.id, &stage)
                     .ok_or("Piece stats unavailable")?;
@@ -86,12 +114,7 @@ pub(crate) fn options(snapshot: &CatalogueSnapshot) -> AppResult<Vec<AccessoryOp
                             growth: None,
                         })
                         .collect(),
-                    asset_id: snapshot
-                        .assets
-                        .entity_assets
-                        .iter()
-                        .find(|a| a.entity_id.0 == p.id.0 && a.role == AssetRole::ItemImage)
-                        .map(|a| a.asset_id.as_str().to_owned()),
+                    asset_id: asset_for(snapshot, &p.id.0, AssetRole::ItemImage),
                 });
             }
         }

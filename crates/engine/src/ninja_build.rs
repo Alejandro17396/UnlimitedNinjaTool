@@ -101,7 +101,7 @@ pub struct NinjaEvaluation {
 
 /// Every effect the Ninja can carry, with where it comes from, in resolution order: the resolved
 /// talent (Base and awakening groups), then the Normal Attack and the Skills.
-fn indexed_effects(resolved: &ResolvedNinja) -> Vec<(&Effect, NinjaAbility)> {
+pub(crate) fn indexed_effects(resolved: &ResolvedNinja) -> Vec<(&Effect, NinjaAbility)> {
     let mut all: Vec<(&Effect, NinjaAbility)> = resolved
         .effects
         .iter()

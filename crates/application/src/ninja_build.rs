@@ -158,12 +158,7 @@ pub(crate) fn ninja_of<'a>(
         .ok_or_else(|| format!("Unknown Ninja {id}").into())
 }
 pub(crate) fn portrait_of(snapshot: &CatalogueSnapshot, id: &ContentId) -> Option<String> {
-    snapshot
-        .assets
-        .entity_assets
-        .iter()
-        .find(|r| r.entity_id.0 == id.0 && r.role == AssetRole::Portrait)
-        .map(|r| r.asset_id.as_str().to_owned())
+    asset_for(snapshot, &id.0, AssetRole::Portrait)
 }
 
 /// What the Ninja Builder needs to configure one Ninja: typed identity, registered attributes,

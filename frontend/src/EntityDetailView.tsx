@@ -6,6 +6,7 @@ import { Media } from "./Media";
 import { EffectTable, PlayerDetail } from "./PlayerDetail";
 import { PopoverProvider } from "./PopoverProvider";
 import { RuntimeDetails } from "./RuntimeDetails";
+import { CompareLibraryButton } from "./Comparison";
 
 function Fields({ fields }: { fields: Field[] }) {
   return (
@@ -93,6 +94,19 @@ export function EntityDetailView({
           <p className="muted">{note ?? t("readOnly")}</p>
         </div>
         {actions}
+        {!eyebrow && (
+          <CompareLibraryButton
+            domain={
+              category === "Ninjas"
+                ? "NINJA"
+                : category === "Equipment"
+                  ? "EQUIPMENT"
+                  : "ACCESSORY"
+            }
+            id={detail.id}
+            stage={variant?.stage}
+          />
+        )}
       </header>
       <div className="set-context">
         {detail.player.variants.length > 0 && (
@@ -136,6 +150,7 @@ export function EntityDetailView({
           key={variant?.stage ?? detail.id}
           detail={selectedDetail}
           equipment={category === "Equipment"}
+          comparePieces={!eyebrow}
           stage={variant?.stage}
         />
       )}

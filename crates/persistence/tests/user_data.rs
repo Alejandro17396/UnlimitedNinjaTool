@@ -508,7 +508,7 @@ fn user_database_is_independent_of_the_catalogue() -> AppResult<()> {
     let version: i64 =
         raw.query_row("SELECT max(version) FROM user_migrations", [], |r| r.get(0))?;
     assert_eq!(
-        version, 5,
+        version, 6,
         "user data has its own schema version, unrelated to the pack version"
     );
     Ok(())
@@ -524,7 +524,7 @@ fn modified_or_newer_migration_history_is_rejected_without_writing() -> AppResul
         }
         let raw = Connection::open(&path)?;
         if newer {
-            raw.execute("INSERT INTO user_migrations VALUES (6,'future')", [])?;
+            raw.execute("INSERT INTO user_migrations VALUES (7,'future')", [])?;
         } else {
             raw.execute(
                 "UPDATE user_migrations SET sql='modified' WHERE version=1",
@@ -894,11 +894,11 @@ fn migration_002_upgrades_an_existing_m5e_database_without_touching_its_loadouts
         .prepare("SELECT version FROM user_migrations ORDER BY version")?
         .query_map([], |r| r.get(0))?
         .collect::<rusqlite::Result<_>>()?;
-    assert_eq!(history, [1, 2, 3, 4, 5]);
+    assert_eq!(history, [1, 2, 3, 4, 5, 6]);
     assert_eq!(count(&raw, "saved_equipment_loadouts"), 1);
     // Reopening applies nothing twice.
     drop(SqliteUserData::open(&path)?);
-    assert_eq!(count(&raw, "user_migrations"), 5);
+    assert_eq!(count(&raw, "user_migrations"), 6);
     Ok(())
 }
 #[test]
@@ -976,6 +976,37 @@ fn formation() -> ManualFormation {
 }
 fn saved_formations(db: &SqliteUserData) -> Vec<SavedFormation> {
     db.list_formations().unwrap()
+}
+
+#[test]
+fn formation_opponent_survives_every_write_path_and_reopen() -> AppResult<()> {
+    let dir = tempfile::tempdir()?;
+    let path = dir.path().join("opponent.sqlite");
+    let mut original = formation();
+    original.members[1].as_mut().unwrap().build.profile.opponent = Some(serde_json::from_value(
+        json!({"nature":"WATER", "role":"SUPPORT", "gender":"FEMALE"}),
+    )?);
+    let mut db = SqliteUserData::open(&path)?;
+    let saved = db.create_formation("Context", &original, T0)?;
+    assert_eq!(saved.formation, original);
+    let replaced = db.replace_formation(saved.id, &original, T1)?;
+    assert_eq!(replaced.formation, original);
+    assert_eq!(
+        db.rename_formation(saved.id, "Renamed", T2)?.formation,
+        original
+    );
+    let copy = db.duplicate_formation(saved.id, "Copy", T2)?;
+    assert_eq!(copy.formation, original);
+    drop(db);
+    let db = SqliteUserData::open(&path)?;
+    assert_eq!(db.get_formation(saved.id)?.unwrap().formation, original);
+    assert_eq!(db.get_formation(copy.id)?.unwrap().formation, original);
+    assert!(
+        db.list_formations()?
+            .iter()
+            .all(|s| s.formation == original)
+    );
+    Ok(())
 }
 
 #[test]
@@ -1286,11 +1317,11 @@ fn migration_003_upgrades_an_existing_m6_database_without_touching_what_is_saved
         .prepare("SELECT version FROM user_migrations ORDER BY version")?
         .query_map([], |r| r.get(0))?
         .collect::<rusqlite::Result<_>>()?;
-    assert_eq!(history, [1, 2, 3, 4, 5]);
+    assert_eq!(history, [1, 2, 3, 4, 5, 6]);
     assert_eq!(count(&raw, "saved_ninja_builds"), 1);
     assert_eq!(count(&raw, "saved_equipment_loadouts"), 1);
     drop(SqliteUserData::open(&path)?);
-    assert_eq!(count(&raw, "user_migrations"), 5);
+    assert_eq!(count(&raw, "user_migrations"), 6);
     Ok(())
 }
 #[test]

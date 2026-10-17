@@ -1,3 +1,4 @@
+import { CompareButton } from "./Comparison";
 import { engineText, sourceLabel } from "./i18n/engine-presentation";
 import { uiText, uiFormat, displayLabel } from "./i18n/presentation";
 import { useLocale } from "./i18n";
@@ -1644,6 +1645,11 @@ export function NinjaGenerator({
                       number={(BigInt(rank) + 1n).toString()}
                     />
                     <div className="generated-actions">
+                      <CompareButton
+                        recipe={{ type: "NINJA_BUILD", build: b }}
+                        name={`${selected?.name ?? ""} · ${uiText("Concrete Build ")}${(BigInt(rank) + 1n).toString()}`}
+                        origin="GENERATOR"
+                      />
                       <button
                         disabled={s.pending}
                         aria-expanded={s.inspected?.rank === rank}

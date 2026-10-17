@@ -710,6 +710,58 @@ async function openGenerator(user: ReturnType<typeof userEvent.setup>) {
   await user.click(screen.getByRole("button", { name: "Equipment Generator" }));
   await screen.findByTestId("pool-scope");
 }
+it("Compare captures exactly the visible concrete Equipment variant after paging", async () => {
+  const original = vi.mocked(invoke).getMockImplementation()!;
+  vi.mocked(invoke).mockImplementation(async (c, args, o) => {
+    if (c === "capture_comparison") {
+      const { source } = args as {
+        source: { recipe: unknown; name: string; origin: string };
+      };
+      return {
+        recipe: source.recipe,
+        catalogue_recipe: null,
+        name: source.name,
+        origin: source.origin,
+        captured_at: "now",
+      };
+    }
+    if (c === "evaluate_comparison")
+      return {
+        a: null,
+        b: null,
+        differences: null,
+        stat_labels: {},
+        catalogue: { pack_id: "test", pack_version: "1", revision: 1 },
+      };
+    return original(c, args, o);
+  });
+  const user = userEvent.setup();
+  listVariants = serveVariants(4050);
+  await openGenerator(user);
+  await generateWith(user);
+  await waitFor(() => expect(cards()).toHaveLength(2));
+  const row = await openProfile(user, 1, 0);
+  await waitFor(() => expect(variantRows(row)).toHaveLength(4));
+  await user.click(within(pageNav(row)).getByRole("button", { name: "Next" }));
+  await waitFor(() =>
+    expect(row.getByTestId("variants-range")).toHaveTextContent("Showing 5–8"),
+  );
+  await user.click(
+    within(row.getByRole("listitem", { name: "Variant 6" })).getByRole(
+      "button",
+      { name: "Add to Compare" },
+    ),
+  );
+  await screen.findByRole("heading", { name: "Compare" });
+  expect(
+    (calls("capture_comparison")[0][1] as { source: { recipe: unknown } })
+      .source.recipe,
+  ).toEqual({
+    type: "EQUIPMENT_BUILD",
+    loadout: loadoutOf(10000 * 2 + 100 * 1 + 6),
+  });
+  expect(calls("create_saved_equipment_loadout")).toHaveLength(0);
+});
 async function generateWith(
   user: ReturnType<typeof userEvent.setup>,
   value = "50",

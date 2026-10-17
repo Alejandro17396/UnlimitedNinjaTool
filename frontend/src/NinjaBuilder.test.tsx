@@ -3,6 +3,7 @@ import { render, screen, within, waitFor, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
 import { setLocale, useLocale } from "./i18n";
+import { ActionsContext } from "./ComparisonActions";
 import { invoke } from "@tauri-apps/api/core";
 import App from "./App";
 import {
@@ -1722,6 +1723,23 @@ const configured = (): NinjaSession => ({
     headband: accessorySelection("headband"),
   },
   tab: "equipment",
+});
+it("Compare from Ninja Builder captures its Nature, awakening and both current loadouts", async () => {
+  const user = userEvent.setup();
+  const capture = vi.fn();
+  const session = configured();
+  render(
+    <ActionsContext.Provider value={{ capture, library: vi.fn(), busy: false }}>
+      <NinjaBuilder session={session} update={vi.fn()} />
+    </ActionsContext.Provider>,
+  );
+  await user.click(screen.getByRole("button", { name: "Add to Compare" }));
+  expect(capture).toHaveBeenCalledWith({
+    kind: "RECIPE",
+    recipe: { type: "NINJA_BUILD", build: draftOf(session) },
+    name: null,
+    origin: "BUILDER",
+  });
 });
 const draftOf = (s: NinjaSession): NinjaBuildDraft => ({
   profile: s.ninja!,
